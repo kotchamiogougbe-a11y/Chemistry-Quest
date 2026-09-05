@@ -1,5 +1,5 @@
 /* Service worker — cache l'app pour un fonctionnement hors-ligne */
-const CACHE = "constructeur-atomes-v22";
+const CACHE = "chemistry-quest-v25";
 const ASSETS = [
   "./",
   "./index.html",

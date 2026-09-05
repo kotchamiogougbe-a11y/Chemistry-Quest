@@ -1,6 +1,6 @@
 import React from "react";
 import { createRoot } from "react-dom/client";
-import ChemistryQuest from "./atom-builder.jsx";
+import ChemistryQuest from "./chemistry-quest.jsx";
 
 const root = createRoot(document.getElementById("root"));
 root.render(<ChemistryQuest />);
