@@ -1,12 +1,12 @@
 /* Service worker — cache l'app pour un fonctionnement hors-ligne */
-const CACHE = "chemistry-quest-v26";
+const CACHE = "chemistry-quest-v27";
 const ASSETS = [
   "./",
   "./index.html",
   "./app.js",
   "./manifest.json",
-  "./icons/icon-192.png",
-  "./icons/icon-512.png"
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 self.addEventListener("install", (e) => {
