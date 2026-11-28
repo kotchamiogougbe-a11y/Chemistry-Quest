@@ -15,20 +15,20 @@ const ELEMENTS = [
   ["Cl","Chlore",35],["Ar","Argon",40],["K","Potassium",39],["Ca","Calcium",40],
   ["Sc","Scandium",45],["Ti","Titane",48],["V","Vanadium",51],["Cr","Chrome",52],
   ["Mn","Manganèse",55],["Fe","Fer",56],["Co","Cobalt",59],["Ni","Nickel",58],
-  ["Cu","Cuivre",64],["Zn","Zinc",65],["Ga","Gallium",70],["Ge","Germanium",73],
-  ["As","Arsenic",75],["Se","Sélénium",79],["Br","Brome",80],["Kr","Krypton",84],
-  ["Rb","Rubidium",85],["Sr","Strontium",88],["Y","Yttrium",89],["Zr","Zirconium",91],
-  ["Nb","Niobium",93],["Mo","Molybdène",96],["Tc","Technétium",98],["Ru","Ruthénium",101],
-  ["Rh","Rhodium",103],["Pd","Palladium",106],["Ag","Argent",108],["Cd","Cadmium",112],
-  ["In","Indium",115],["Sn","Étain",119],["Sb","Antimoine",122],["Te","Tellure",128],
-  ["I","Iode",127],["Xe","Xénon",131],["Cs","Césium",133],["Ba","Baryum",137],
-  ["La","Lanthane",139],["Ce","Cérium",140],["Pr","Praséodyme",141],["Nd","Néodyme",144],
-  ["Pm","Prométhium",145],["Sm","Samarium",150],["Eu","Europium",152],["Gd","Gadolinium",157],
-  ["Tb","Terbium",159],["Dy","Dysprosium",163],["Ho","Holmium",165],["Er","Erbium",167],
-  ["Tm","Thulium",169],["Yb","Ytterbium",173],["Lu","Lutécium",175],["Hf","Hafnium",178],
-  ["Ta","Tantale",181],["W","Tungstène",184],["Re","Rhénium",186],["Os","Osmium",190],
-  ["Ir","Iridium",192],["Pt","Platine",195],["Au","Or",197],["Hg","Mercure",201],
-  ["Tl","Thallium",204],["Pb","Plomb",207],["Bi","Bismuth",209],["Po","Polonium",209],
+  ["Cu","Cuivre",63],["Zn","Zinc",64],["Ga","Gallium",69],["Ge","Germanium",74],
+  ["As","Arsenic",75],["Se","Sélénium",80],["Br","Brome",79],["Kr","Krypton",84],
+  ["Rb","Rubidium",85],["Sr","Strontium",88],["Y","Yttrium",89],["Zr","Zirconium",90],
+  ["Nb","Niobium",93],["Mo","Molybdène",98],["Tc","Technétium",98],["Ru","Ruthénium",102],
+  ["Rh","Rhodium",103],["Pd","Palladium",106],["Ag","Argent",107],["Cd","Cadmium",114],
+  ["In","Indium",115],["Sn","Étain",120],["Sb","Antimoine",121],["Te","Tellure",130],
+  ["I","Iode",127],["Xe","Xénon",132],["Cs","Césium",133],["Ba","Baryum",138],
+  ["La","Lanthane",139],["Ce","Cérium",140],["Pr","Praséodyme",141],["Nd","Néodyme",142],
+  ["Pm","Prométhium",145],["Sm","Samarium",152],["Eu","Europium",153],["Gd","Gadolinium",158],
+  ["Tb","Terbium",159],["Dy","Dysprosium",164],["Ho","Holmium",165],["Er","Erbium",166],
+  ["Tm","Thulium",169],["Yb","Ytterbium",174],["Lu","Lutécium",175],["Hf","Hafnium",180],
+  ["Ta","Tantale",181],["W","Tungstène",184],["Re","Rhénium",187],["Os","Osmium",192],
+  ["Ir","Iridium",193],["Pt","Platine",195],["Au","Or",197],["Hg","Mercure",202],
+  ["Tl","Thallium",205],["Pb","Plomb",208],["Bi","Bismuth",209],["Po","Polonium",209],
   ["At","Astate",210],["Rn","Radon",222],["Fr","Francium",223],["Ra","Radium",226],
   ["Ac","Actinium",227],["Th","Thorium",232],["Pa","Protactinium",231],["U","Uranium",238],
   ["Np","Neptunium",237],["Pu","Plutonium",244],["Am","Américium",243],["Cm","Curium",247],
@@ -373,25 +373,7 @@ const ELDATA = [
   [294.0,null,null,7.0,null,"?",2002,"Joint Institute for Nuclear Research"]
 ];
 
-/* --- Configuration électronique (couches) par remplissage d'Aufbau --- */
-function shellsFor(Z) {
-  const order = [
-    [1,0],[2,0],[2,1],[3,0],[3,1],[4,0],[3,2],[4,1],[5,0],[4,2],[5,1],
-    [6,0],[4,3],[5,2],[6,1],[7,0],[5,3],[6,2],[7,1],
-  ];
-  const cap = { 0: 2, 1: 6, 2: 10, 3: 14 };
-  let e = Z;
-  const byN = {};
-  for (const [n, l] of order) {
-    if (e <= 0) break;
-    const c = Math.min(cap[l], e);
-    byN[n] = (byN[n] || 0) + c;
-    e -= c;
-  }
-  const arr = [];
-  for (let n = 1; n <= 7; n++) if (byN[n]) arr.push(byN[n]);
-  return arr;
-}
+/* shellsFor() est défini plus bas : il dérive de subshellsFor() (source unique de vérité). */
 
 const SHELL_LETTERS = ["K", "L", "M", "N", "O", "P", "Q"];
 
@@ -407,17 +389,135 @@ const SUB = {
   2: { k: "d", c: "#86D79A" },
   3: { k: "f", c: "#B98AE0" },
 };
-function subshellsFor(Z) {
+const SUB_LETTER = ["s", "p", "d", "f"];
+
+/* Exceptions réelles à la règle de Klechkowski (état fondamental mesuré, Z ≤ 103).
+   Pour chaque élément : sous-couches dont l'occupation diffère du remplissage « idéal ». */
+const CONFIG_EXC = {
+  24: { "3d": 5, "4s": 1 },                 // Cr
+  29: { "3d": 10, "4s": 1 },                // Cu
+  41: { "4d": 4, "5s": 1 },                 // Nb
+  42: { "4d": 5, "5s": 1 },                 // Mo
+  44: { "4d": 7, "5s": 1 },                 // Ru
+  45: { "4d": 8, "5s": 1 },                 // Rh
+  46: { "4d": 10, "5s": 0 },                // Pd
+  47: { "4d": 10, "5s": 1 },                // Ag
+  57: { "4f": 0, "5d": 1 },                 // La
+  58: { "4f": 1, "5d": 1 },                 // Ce
+  64: { "4f": 7, "5d": 1 },                 // Gd
+  78: { "5d": 9, "6s": 1 },                 // Pt
+  79: { "5d": 10, "6s": 1 },                // Au
+  89: { "5f": 0, "6d": 1 },                 // Ac
+  90: { "5f": 0, "6d": 2 },                 // Th
+  91: { "5f": 2, "6d": 1 },                 // Pa
+  92: { "5f": 3, "6d": 1 },                 // U
+  93: { "5f": 4, "6d": 1 },                 // Np
+  96: { "5f": 7, "6d": 1 },                 // Cm
+  103: { "6d": 0, "7p": 1 },                // Lr
+};
+const isConfigException = (Z) => !!CONFIG_EXC[Z];
+/* Au-delà du lawrencium, les configurations sont des prédictions (éléments quasi inobservables). */
+const isConfigPredicted = (Z) => Z >= 104;
+
+function subshellsFor(Z, q = 0) {
   let e = Z;
-  const out = [];
+  const cnt = {};
   for (const [n, l] of AUFBAU) {
     if (e <= 0) break;
     const c = Math.min(SUBCAP[l], e);
-    out.push({ n, l, count: c });
+    cnt[n + SUB_LETTER[l]] = c;
     e -= c;
+  }
+  const exc = CONFIG_EXC[Z];
+  if (exc) for (const k in exc) cnt[k] = exc[k];
+
+  // Ion de charge q : q > 0 = cation (électrons perdus), q < 0 = anion (électrons gagnés)
+  if (q > 0) {
+    // Cation : on arrache d'abord les électrons les plus externes (n le plus grand, puis l le plus grand).
+    // Ex. Fe²⁺ perd ses 4s avant ses 3d : [Ar] 3d⁶.
+    let r = Math.min(q, Z);
+    const order = Object.keys(cnt)
+      .map((k) => ({ k, n: +k[0], l: SUB_LETTER.indexOf(k[1]) }))
+      .sort((a, b) => b.n - a.n || b.l - a.l);
+    for (const s of order) {
+      if (r <= 0) break;
+      const t = Math.min(cnt[s.k], r);
+      cnt[s.k] -= t;
+      r -= t;
+    }
+  } else if (q < 0) {
+    // Anion : les électrons en plus comblent les premières places libres (ordre de Klechkowski).
+    let a = -q;
+    for (const [n, l] of AUFBAU) {
+      if (a <= 0) break;
+      const k = n + SUB_LETTER[l];
+      const t = Math.min(SUBCAP[l] - (cnt[k] || 0), a);
+      if (t > 0) { cnt[k] = (cnt[k] || 0) + t; a -= t; }
+    }
+  }
+
+  const out = [];
+  for (const [n, l] of AUFBAU) {
+    const c = cnt[n + SUB_LETTER[l]];
+    if (c > 0) out.push({ n, l, count: c });
   }
   return out;
 }
+
+/* Électrons par couche (K, L, M…) : somme des sous-couches de même n. */
+function shellsFor(Z, q = 0) {
+  const byN = {};
+  for (const s of subshellsFor(Z, q)) byN[s.n] = (byN[s.n] || 0) + s.count;
+  const arr = [];
+  for (let n = 1; n <= 7; n++) if (byN[n]) arr.push(byN[n]);
+  return arr;
+}
+
+/* Configuration écrite : liste ordonnée par n puis l (1s 2s 2p 3s 3p 3d 4s…). */
+const CORES = [[86, "Rn"], [54, "Xe"], [36, "Kr"], [18, "Ar"], [10, "Ne"], [2, "He"]];
+function configTokens(Z, q = 0) {
+  const e = Z - q;                                   // nombre d'électrons
+  const sortNL = (a, b) => a.n - b.n || a.l - b.l;
+  const subs = subshellsFor(Z, q);
+  const full = subs.slice().sort(sortNL);
+  const have = {};
+  for (const s of subs) have[s.n + SUB_LETTER[s.l]] = s.count;
+  // Cœur de gaz noble : strict pour un atome neutre (Ne = [He] 2s² 2p⁶), large pour un ion (Na⁺ = [Ne]).
+  // On ne retient un cœur que si l'ion possède bien toutes ses sous-couches.
+  let condensed = null;
+  for (const [cz, csym] of CORES) {
+    if (!(q === 0 ? cz < e : cz <= e)) continue;
+    const coreCnt = {};
+    for (const s of subshellsFor(cz)) coreCnt[s.n + SUB_LETTER[s.l]] = s.count;
+    if (Object.keys(coreCnt).some((k) => (have[k] || 0) < coreCnt[k])) continue;
+    const rest = full
+      .map((s) => ({ ...s, count: s.count - (coreCnt[s.n + SUB_LETTER[s.l]] || 0) }))
+      .filter((s) => s.count > 0);
+    condensed = { core: csym, rest };
+    break;
+  }
+  return { full, condensed };
+}
+
+/* Ions : charge affichée (Na⁺, Fe³⁺, O²⁻), bornes et « gaz noble » de même nombre d'électrons. */
+const MAX_CATION = 7, MAX_ANION = 3;
+const NOBLE_BY_E = { 2: 1, 10: 1, 18: 1, 36: 1, 54: 1, 86: 1 };
+/* Bornes de charge : pas plus d'électrons retirés que Z, et pas au-delà des 118 électrons que le modèle sait placer. */
+const chargeBounds = (Z) => ({ min: -Math.min(MAX_ANION, 118 - Z), max: Math.min(MAX_CATION, Z) });
+const chargeStr = (q) => (q === 0 ? "" : (Math.abs(q) > 1 ? String(Math.abs(q)) : "") + (q > 0 ? "+" : "−"));
+const SUPDIG = ["⁰", "¹", "²", "³", "⁴", "⁵", "⁶", "⁷", "⁸", "⁹"];
+const chargeSup = (q) =>
+  q === 0 ? "" :
+  (Math.abs(q) > 1 ? String(Math.abs(q)).split("").map((d) => SUPDIG[+d]).join("") : "") + (q > 0 ? "⁺" : "⁻");
+/* Ions courants proposés en défi : [Z, charge] */
+const COMMON_IONS = [[1, 1], [3, 1], [11, 1], [19, 1], [12, 2], [20, 2], [13, 3], [26, 3], [29, 2], [30, 2],
+                     [7, -3], [8, -2], [9, -1], [16, -2], [17, -1], [35, -1]];
+
+/* Période : ligne du tableau (indépendante du nombre de couches occupées : ex. Pd est en période 5
+   alors qu'il n'a que 4 couches occupées). */
+const periodOf = (Z) =>
+  Z <= 2 ? 1 : Z <= 10 ? 2 : Z <= 18 ? 3 : Z <= 36 ? 4 : Z <= 54 ? 5 : Z <= 86 ? 6 : 7;
+
 
 /* --- Position dans le tableau périodique (grille 18 colonnes) --- */
 /* Élément radioactif = sans aucun isotope stable : Tc(43), Pm(61) et tout à partir de Po(84) */
@@ -439,6 +539,24 @@ function gridPos(Z) {
   return null;
 }
 
+/* Bloc s / p / d / f, d'après la place dans le tableau affiché (15 lanthanides + 15 actinides = bloc f).
+   L'hélium (1s²) est un élément du bloc s, bien que placé en colonne 18. */
+function blockOf(Z) {
+  if (Z === 2) return "s";
+  const p = gridPos(Z);
+  if (!p || p.r > 7) return "f";
+  return p.c <= 2 ? "s" : p.c <= 12 ? "d" : "p";
+}
+
+/* Configuration lisible : 1s² 2s² … avec exposants, une couleur par type de sous-couche. */
+function ConfigLine({ tokens }) {
+  return tokens.map((s, i) => (
+    <span key={i} className="cq-tok" style={{ color: SUB[s.l].c }}>
+      {s.n}{SUB_LETTER[s.l]}<sup>{s.count}</sup>
+    </span>
+  ));
+}
+
 /* === Atome dessiné en SVG : orbites planétaires + noyau manipulable === */
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -455,15 +573,14 @@ const rotX = (t) => { const c = Math.cos(t), s = Math.sin(t); return [1, 0, 0, 0
 const rotY = (t) => { const c = Math.cos(t), s = Math.sin(t); return [c, 0, s, 0, 1, 0, -s, 0, c]; };
 const rotZ = (t) => { const c = Math.cos(t), s = Math.sin(t); return [c, -s, 0, s, c, 0, 0, 0, 1]; };
 
-function AtomView({ Z, neutrons, color, lang }) {
+function AtomView({ Z, neutrons, charge = 0, color, lang }) {
   const L = I18N[lang];
-  const shells = useMemo(() => shellsFor(Z), [Z]);
   const protons = Z;
   const [target, setTarget] = useState("orbits"); // 'orbits' | 'nucleus'
 
   // Un anneau par SOUS-COUCHE (s, p, d, f), regroupés par couche et espacés
   const orbits = useMemo(() => {
-    const subs = subshellsFor(Z).slice().sort((a, b) => a.n - b.n || a.l - b.l);
+    const subs = subshellsFor(Z, charge).slice().sort((a, b) => a.n - b.n || a.l - b.l);
     if (!subs.length) return [];
     const big = 26, small = 12;     // grand écart entre couches, petit entre sous-couches
     let raw = 0, prevN = subs[0].n;
@@ -485,7 +602,7 @@ function AtomView({ Z, neutrons, color, lang }) {
         espeed: 0.6 / (1 + i * 0.16),
       };
     });
-  }, [Z]);
+  }, [Z, charge]);
 
   const electronsMeta = useMemo(() => {
     const list = [];
@@ -770,7 +887,7 @@ function AtomView({ Z, neutrons, color, lang }) {
   return (
     <>
       <svg ref={svgRef} viewBox="-250 -250 500 500" className="cq-atom" role="img"
-           aria-label={`${NM(Z, lang)} — ${protons}p / ${neutrons}n`}
+           aria-label={`${NM(Z, lang)}${chargeStr(charge) ? " " + chargeStr(charge) : ""} — ${protons}p / ${neutrons}n / ${Z - charge}e`}
            onPointerDown={onPointerDown} onPointerMove={onPointerMove}
            onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
         <rect x="-250" y="-250" width="500" height="500" fill="transparent" />
@@ -994,7 +1111,22 @@ const I18N = {
     explore:"Explorer", defi:"Mode D\u00e9fi", categories:"\u2190 Cat\u00e9gories", pts:"pts", serie:"s\u00e9rie",
     defiN:"D\u00e9fi", correct:"\u2713 Bravo, c'est exact !", next:"D\u00e9fi suivant \u2192", needHint:"Besoin d'un indice ?",
     protons:"protons", neutrons:"neutrons", electrons:"\u00e9lectrons",
-    configuration:"Configuration", place:"Place", period:"P\u00e9riode", group:"Groupe", blockF:"Bloc f",
+    configuration:"Couches", place:"Place", period:"P\u00e9riode", group:"Groupe", blockF:"Bloc f",
+    subConfig:"Configuration \u00e9lectronique", condensed:"Condens\u00e9e", fullCfg:"Compl\u00e8te", blockTpl:"Bloc {b}",
+    cfgHint:"Lecture : 3d\u2075 = sous-couche 3d contenant 5 \u00e9lectrons.",
+    cfgExc:"Exception \u00e0 la r\u00e8gle de Klechkowski, observ\u00e9e exp\u00e9rimentalement.",
+    cfgPred:"Configuration pr\u00e9dite par le calcul : on n'a produit que quelques atomes de cet \u00e9l\u00e9ment.",
+    electronsLab:"\u00c9lectrons", removeE:"Retirer un \u00e9lectron", addE:"Ajouter un \u00e9lectron", neutralBtn:"neutre",
+    ionLab:"Ion", ionNeutral:"Atome neutre : autant d'\u00e9lectrons que de protons.",
+    lost1:"Cation : 1 \u00e9lectron perdu", lost2:"Cation : {n} \u00e9lectrons perdus", lostN:"Cation : {n} \u00e9lectrons perdus",
+    gained1:"Anion : 1 \u00e9lectron gagn\u00e9", gained2:"Anion : {n} \u00e9lectrons gagn\u00e9s", gainedN:"Anion : {n} \u00e9lectrons gagn\u00e9s",
+    isoTpl:"M\u00eame nombre d'\u00e9lectrons que {s} ({n}) : configuration de gaz noble, couche externe satur\u00e9e.",
+    commonIon:"Ion courant",
+    highCation:"Charge tr\u00e8s \u00e9lev\u00e9e : un tel ion libre n'existe que dans des conditions extr\u00eames (plasmas, \u00e9toiles). Dans un compos\u00e9, cette charge n'est que formelle.",
+    highAnion:"Anion \u00e0 forte charge : instable \u00e0 l'\u00e9tat libre, il n'existe en pratique que stabilis\u00e9 dans un cristal (nitrures, par exemple).",
+    cfgCation:"Cation : on retire d'abord les \u00e9lectrons de la couche la plus externe (4s avant 3d, par exemple).",
+    refIsotope:"Isotope de r\u00e9f\u00e9rence", abund:"Abondance naturelle", halfLife:"Demi-vie",
+    unstableIso:"Isotope instable ou tr\u00e8s rare dans la nature.", radioIso:"Tous les isotopes de cet \u00e9l\u00e9ment sont radioactifs.",
     nucleus:"Noyau", isotope:"Isotope", commonIsotope:"Isotope courant",
     sheet:"Fiche", at25:"\u00e0 25 \u00b0C", undetermined:"ind\u00e9termin\u00e9",
     atomicMass:"Masse atomique", electroneg:"\u00c9lectron\u00e9gativit\u00e9", melting:"Point de fusion",
@@ -1015,7 +1147,22 @@ const I18N = {
     explore:"Explore", defi:"Challenge Mode", categories:"\u2190 Categories", pts:"pts", serie:"streak",
     defiN:"Challenge", correct:"\u2713 Well done, that's correct!", next:"Next challenge \u2192", needHint:"Need a hint?",
     protons:"protons", neutrons:"neutrons", electrons:"electrons",
-    configuration:"Configuration", place:"Position", period:"Period", group:"Group", blockF:"f-block",
+    configuration:"Shells", place:"Position", period:"Period", group:"Group", blockF:"f-block",
+    subConfig:"Electron configuration", condensed:"Condensed", fullCfg:"Full", blockTpl:"{b}-block",
+    cfgHint:"Reading: 3d⁵ = the 3d subshell holding 5 electrons.",
+    cfgExc:"Exception to the Madelung (Aufbau) rule, observed experimentally.",
+    cfgPred:"Predicted by calculation: only a few atoms of this element have ever been made.",
+    electronsLab:"Electrons", removeE:"Remove an electron", addE:"Add an electron", neutralBtn:"neutral",
+    ionLab:"Ion", ionNeutral:"Neutral atom: as many electrons as protons.",
+    lost1:"Cation: 1 electron lost", lost2:"Cation: {n} electrons lost", lostN:"Cation: {n} electrons lost",
+    gained1:"Anion: 1 electron gained", gained2:"Anion: {n} electrons gained", gainedN:"Anion: {n} electrons gained",
+    isoTpl:"Same electron count as {s} ({n}): noble-gas configuration, filled outer shell.",
+    commonIon:"Common ion",
+    highCation:"Very high charge: such a free ion only exists under extreme conditions (plasmas, stars). In a compound, this charge is only formal.",
+    highAnion:"Highly charged anion: unstable as a free ion, it only exists in practice stabilised inside a crystal (nitrides, for example).",
+    cfgCation:"Cation: electrons are removed first from the outermost shell (4s before 3d, for instance).",
+    refIsotope:"Reference isotope", abund:"Natural abundance", halfLife:"Half-life",
+    unstableIso:"Unstable or very rare isotope in nature.", radioIso:"All isotopes of this element are radioactive.",
     nucleus:"Nucleus", isotope:"Isotope", commonIsotope:"Common isotope",
     sheet:"Card", at25:"at 25 \u00b0C", undetermined:"unknown",
     atomicMass:"Atomic mass", electroneg:"Electronegativity", melting:"Melting point",
@@ -1036,7 +1183,22 @@ const I18N = {
     explore:"استكشاف", defi:"وضع التحدّي", categories:"الفئات", pts:"نقطة", serie:"سلسلة",
     defiN:"تحدٍّ", correct:"✓ أحسنت، إجابة صحيحة!", next:"التحدّي التالي", needHint:"تحتاج تلميحًا؟",
     protons:"بروتونات", neutrons:"نيوترونات", electrons:"إلكترونات",
-    configuration:"التوزيع الإلكتروني", place:"الموقع", period:"الدور", group:"المجموعة", blockF:"الكتلة f",
+    configuration:"الأغلفة", place:"الموقع", period:"الدور", group:"المجموعة", blockF:"الكتلة f",
+    subConfig:"التوزيع الإلكتروني", condensed:"مختصر", fullCfg:"كامل", blockTpl:"الكتلة {b}",
+    cfgHint:"القراءة: 3d⁵ = الغلاف الفرعي 3d وفيه 5 إلكترونات.",
+    cfgExc:"استثناء من مبدأ أوفباو (يُلاحَظ تجريبيًا).",
+    cfgPred:"توزيع متوقَّع بالحساب: لم يُنتَج سوى بضع ذرّات من هذا العنصر.",
+    electronsLab:"إلكترونات", removeE:"إزالة إلكترون", addE:"إضافة إلكترون", neutralBtn:"متعادلة",
+    ionLab:"الأيون", ionNeutral:"ذرّة متعادلة: عدد الإلكترونات يساوي عدد البروتونات.",
+    lost1:"كاتيون: فقد إلكترونًا واحدًا", lost2:"كاتيون: فقد إلكترونين", lostN:"كاتيون: فقد {n} إلكترونات",
+    gained1:"أنيون: اكتسب إلكترونًا واحدًا", gained2:"أنيون: اكتسب إلكترونين", gainedN:"أنيون: اكتسب {n} إلكترونات",
+    isoTpl:"عدد الإلكترونات نفسه عند {s} ({n}): توزيع الغاز النبيل، الغلاف الخارجي مكتمل.",
+    commonIon:"أيون شائع",
+    highCation:"شحنة مرتفعة جدًا: لا يوجد أيون حرّ كهذا إلا في ظروف قصوى (البلازما، النجوم). أمّا في المركّبات فهذه الشحنة صورية فقط.",
+    highAnion:"أنيون عالي الشحنة: غير مستقرّ في الحالة الحرّة، ولا يوجد عمليًا إلا مستقرًّا داخل بلّورة (النيتريدات مثلًا).",
+    cfgCation:"الكاتيون: تُنزَع أولًا إلكترونات الغلاف الأبعد (4s قبل 3d مثلًا).",
+    refIsotope:"نظير مرجعي", abund:"الوفرة الطبيعية", halfLife:"عمر النصف",
+    unstableIso:"نظير غير مستقرّ أو نادر جدًا في الطبيعة.", radioIso:"جميع نظائر هذا العنصر مشعّة.",
     nucleus:"النواة", isotope:"نظير", commonIsotope:"النظير الشائع",
     sheet:"بطاقة", at25:"عند 25 °م", undetermined:"غير محدّد",
     atomicMass:"الكتلة الذرّية", electroneg:"الكهرسلبية", melting:"نقطة الانصهار",
@@ -1266,6 +1428,131 @@ const NOTABLE_ISOTOPES = {
   94:{fr:"le plutonium-239, utilisé dans les réacteurs",en:"plutonium-239, used in reactors",ar:"البلوتونيوم-239، يُستخدم في المفاعلات"},
 };
 
+/* ===================== Abondances naturelles & demi-vies ===================== */
+/* Abondance naturelle (en pourcentage) de chaque isotope, par numéro atomique Z (valeurs NIST/IUPAC arrondies).
+   Un isotope absent de cette liste n'existe pas (ou presque pas) à l'état naturel. */
+const NATURAL_ABUND = {
+  1:{1:99.9885,2:0.0115},
+  2:{3:0.0002,4:100},
+  3:{6:4.85,7:95.15},
+  4:{9:100},
+  5:{10:19.65,11:80.35},
+  6:{12:98.94,13:1.06},
+  7:{14:99.63,15:0.3663},
+  8:{16:99.76,17:0.03835,18:0.2045},
+  9:{19:100},
+  10:{20:90.48,21:0.27,22:9.25},
+  11:{23:100},
+  12:{24:78.96,25:10.01,26:11.02},
+  13:{27:100},
+  14:{28:92.25,29:4.67,30:3.07},
+  15:{31:100},
+  16:{32:94.86,33:0.763,34:4.37,36:0.0158},
+  17:{35:75.8,37:24.2},
+  18:{36:0.3336,38:0.06289,40:99.6},
+  19:{39:93.26,40:0.0117,41:6.73},
+  20:{40:96.94,42:0.647,43:0.135,44:2.09,46:0.004,48:0.187},
+  21:{45:100},
+  22:{46:8.25,47:7.44,48:73.72,49:5.41,50:5.18},
+  23:{50:0.25,51:99.75},
+  24:{50:4.35,52:83.79,53:9.5,54:2.37},
+  25:{55:100},
+  26:{54:5.85,56:91.75,57:2.12,58:0.282},
+  27:{59:100},
+  28:{58:68.08,60:26.22,61:1.14,62:3.63,64:0.9256},
+  29:{63:69.15,65:30.85},
+  30:{64:49.17,66:27.73,67:4.04,68:18.45,70:0.61},
+  31:{69:60.11,71:39.89},
+  32:{70:20.52,72:27.45,73:7.76,74:36.52,76:7.75},
+  33:{75:100},
+  34:{74:0.86,76:9.23,77:7.6,78:23.69,80:49.8,82:8.82},
+  35:{79:50.65,81:49.35},
+  36:{78:0.355,80:2.29,82:11.59,83:11.5,84:56.99,86:17.28},
+  37:{85:72.17,87:27.83},
+  38:{84:0.56,86:9.86,87:7,88:82.58},
+  39:{89:100},
+  40:{90:51.45,91:11.22,92:17.15,94:17.38,96:2.8},
+  41:{93:100},
+  42:{92:14.65,94:9.19,95:15.87,96:16.67,97:9.58,98:24.29,100:9.74},
+  44:{96:5.54,98:1.87,99:12.76,100:12.6,101:17.06,102:31.55,104:18.62},
+  45:{103:100},
+  46:{102:1.02,104:11.14,105:22.33,106:27.33,108:26.46,110:11.72},
+  47:{107:51.84,109:48.16},
+  48:{106:1.24,108:0.888,110:12.47,111:12.8,112:24.11,113:12.23,114:28.75,116:7.51},
+  49:{113:4.28,115:95.72},
+  50:{112:0.97,114:0.66,115:0.34,116:14.54,117:7.68,118:24.22,119:8.59,120:32.58,122:4.63,124:5.79},
+  51:{121:57.21,123:42.79},
+  52:{120:0.09,122:2.55,123:0.89,124:4.74,125:7.07,126:18.84,128:31.74,130:34.08},
+  53:{127:100},
+  54:{124:0.095,126:0.089,128:1.91,129:26.4,130:4.07,131:21.23,132:26.91,134:10.44,136:8.86},
+  55:{133:100},
+  56:{130:0.11,132:0.1,134:2.42,135:6.59,136:7.85,137:11.23,138:71.7},
+  57:{138:0.08881,139:99.91},
+  58:{136:0.185,138:0.251,140:88.45,142:11.11},
+  59:{141:100},
+  60:{142:27.15,143:12.17,144:23.8,145:8.29,146:17.19,148:5.76,150:5.64},
+  62:{144:3.08,147:15,148:11.25,149:13.82,150:7.37,152:26.74,154:22.74},
+  63:{151:47.81,153:52.19},
+  64:{152:0.2,154:2.18,155:14.8,156:20.47,157:15.65,158:24.84,160:21.86},
+  65:{159:100},
+  66:{156:0.056,158:0.095,160:2.33,161:18.89,162:25.47,163:24.9,164:28.26},
+  67:{165:100},
+  68:{162:0.139,164:1.6,166:33.5,167:22.87,168:26.98,170:14.91},
+  69:{169:100},
+  70:{168:0.126,170:3.02,171:14.22,172:21.75,173:16.1,174:31.9,176:12.89},
+  71:{175:97.4,176:2.6},
+  72:{174:0.161,176:5.24,177:18.58,178:27.28,179:13.63,180:35.12},
+  73:{180:0.01176,181:99.99},
+  74:{180:0.12,182:26.5,183:14.31,184:30.64,186:28.43},
+  75:{185:37.4,187:62.6},
+  76:{184:0.02,186:1.59,187:1.96,188:13.24,189:16.15,190:26.26,192:40.78},
+  77:{191:37.23,193:62.77},
+  78:{190:0.012,192:0.782,194:32.86,195:33.77,196:25.21,198:7.36},
+  79:{197:100},
+  80:{196:0.15,198:10.04,199:16.94,200:23.14,201:13.17,202:29.74,204:6.82},
+  81:{203:29.52,205:70.48},
+  82:{204:1.4,206:24.1,207:22.1,208:52.4},
+  83:{209:100},
+  90:{232:100},
+  91:{231:100},
+  92:{234:0.0054,235:0.72,238:99.27}
+};
+
+/* Demi-vies d'isotopes notables (clé « Z-A »), valeurs arrondies. */
+const HALF_LIFE = {
+  "1-3":   {fr:"≈ 12,3 ans", en:"≈ 12.3 years", ar:"≈ 12.3 سنة"},
+  "6-14":  {fr:"≈ 5\u00a0730 ans", en:"≈ 5,730 years", ar:"≈ 5730 سنة"},
+  "9-18":  {fr:"≈ 110 minutes", en:"≈ 110 minutes", ar:"≈ 110 دقيقة"},
+  "15-32": {fr:"≈ 14,3 jours", en:"≈ 14.3 days", ar:"≈ 14.3 يوم"},
+  "19-40": {fr:"≈ 1,25 milliard d'années", en:"≈ 1.25 billion years", ar:"≈ 1.25 مليار سنة"},
+  "27-60": {fr:"≈ 5,27 ans", en:"≈ 5.27 years", ar:"≈ 5.27 سنة"},
+  "38-90": {fr:"≈ 28,8 ans", en:"≈ 28.8 years", ar:"≈ 28.8 سنة"},
+  "43-99": {fr:"≈ 211\u00a0000 ans (son état excité, le technétium-99m, ne dure que ≈ 6 heures)", en:"≈ 211,000 years (its excited state, technetium-99m, lasts only ≈ 6 hours)", ar:"≈ 211000 سنة (أمّا حالته المثارة، التكنيشيوم-99m، فلا تدوم سوى ≈ 6 ساعات)"},
+  "43-98": {fr:"≈ 4,2 millions d'années", en:"≈ 4.2 million years", ar:"≈ 4.2 مليون سنة"},
+  "61-145":{fr:"≈ 17,7 ans", en:"≈ 17.7 years", ar:"≈ 17.7 سنة"},
+  "53-131":{fr:"≈ 8 jours", en:"≈ 8 days", ar:"≈ 8 أيام"},
+  "85-210":{fr:"≈ 8,1 heures", en:"≈ 8.1 hours", ar:"≈ 8.1 ساعة"},
+  "87-223":{fr:"≈ 22 minutes", en:"≈ 22 minutes", ar:"≈ 22 دقيقة"},
+  "89-227":{fr:"≈ 21,8 ans", en:"≈ 21.8 years", ar:"≈ 21.8 سنة"},
+  "91-231":{fr:"≈ 32 800 ans", en:"≈ 32,800 years", ar:"≈ 32800 سنة"},
+  "93-237":{fr:"≈ 2,14 millions d'années", en:"≈ 2.14 million years", ar:"≈ 2.14 مليون سنة"},
+  "94-244":{fr:"≈ 80 millions d'années", en:"≈ 80 million years", ar:"≈ 80 مليون سنة"},
+  "95-243":{fr:"≈ 7 370 ans", en:"≈ 7,370 years", ar:"≈ 7370 سنة"},
+  "96-247":{fr:"≈ 15,6 millions d'années", en:"≈ 15.6 million years", ar:"≈ 15.6 مليون سنة"},
+  "97-247":{fr:"≈ 1 380 ans", en:"≈ 1,380 years", ar:"≈ 1380 سنة"},
+  "98-251":{fr:"≈ 900 ans", en:"≈ 900 years", ar:"≈ 900 سنة"},
+  "100-257":{fr:"≈ 100 jours", en:"≈ 100 days", ar:"≈ 100 يوم"},
+  "55-137":{fr:"≈ 30 ans", en:"≈ 30 years", ar:"≈ 30 سنة"},
+  "84-210":{fr:"≈ 138 jours", en:"≈ 138 days", ar:"≈ 138 يومًا"},
+  "86-222":{fr:"≈ 3,8 jours", en:"≈ 3.8 days", ar:"≈ 3.8 يوم"},
+  "88-226":{fr:"≈ 1\u00a0600 ans", en:"≈ 1,600 years", ar:"≈ 1600 سنة"},
+  "90-232":{fr:"≈ 14 milliards d'années", en:"≈ 14 billion years", ar:"≈ 14 مليار سنة"},
+  "92-235":{fr:"≈ 704 millions d'années", en:"≈ 704 million years", ar:"≈ 704 مليون سنة"},
+  "92-238":{fr:"≈ 4,47 milliards d'années", en:"≈ 4.47 billion years", ar:"≈ 4.47 مليار سنة"},
+  "94-239":{fr:"≈ 24\u00a0100 ans", en:"≈ 24,100 years", ar:"≈ 24100 سنة"},
+  "95-241":{fr:"≈ 432 ans", en:"≈ 432 years", ar:"≈ 432 سنة"},
+};
+
 const FAMILY_POOL = [
   { key:"alcalin",    fr:"métal alcalin",          en:"alkali metal",          ar:"فلز قلوي" },
   { key:"alcalino",   fr:"métal alcalino-terreux", en:"alkaline-earth metal",  ar:"فلز قلوي ترابي" },
@@ -1301,7 +1588,29 @@ function genNeutrons(lang) {
   };
 }
 function genElectrons(lang) {
-  const sub = pick(["valence", "full", "shells"]);
+  const sub = pick(["valence", "full", "shells", "ion", "ion"]);
+  if (sub === "ion") {
+    const [Z, q] = pick(COMMON_IONS);
+    const k = Math.abs(q);
+    const ion = SY(Z) + chargeSup(q);
+    const eFr = `${k} électron${k > 1 ? "s" : ""}`;
+    const eEn = `${k} electron${k > 1 ? "s" : ""}`;
+    const eAr = k === 1 ? "إلكترونًا واحدًا" : k === 2 ? "إلكترونين" : `${k} إلكترونات`;
+    return {
+      ion: true,
+      prompt: T3(lang, `Construis l'ion ${ion} (${NM(Z,lang)}).`,
+        `Build the ion ${ion} (${NM(Z,lang)}).`,
+        `ابنِ الأيون ${ion} (${NM(Z,lang)}).`),
+      hint: q > 0
+        ? T3(lang, `Place-toi sur ${NM(Z,lang)} (Z=${Z}), puis retire ${eFr} avec le bouton − de la ligne Électrons : un cation a perdu des électrons.`,
+            `Go to ${NM(Z,lang)} (Z=${Z}), then remove ${eEn} with the − button on the Electrons line: a cation has lost electrons.`,
+            `اذهب إلى ${NM(Z,lang)} (Z=${Z})، ثم أزِل ${eAr} بالزرّ − في سطر الإلكترونات: الكاتيون فقد إلكترونات.`)
+        : T3(lang, `Place-toi sur ${NM(Z,lang)} (Z=${Z}), puis ajoute ${eFr} avec le bouton + de la ligne Électrons : un anion a gagné des électrons.`,
+            `Go to ${NM(Z,lang)} (Z=${Z}), then add ${eEn} with the + button on the Electrons line: an anion has gained electrons.`,
+            `اذهب إلى ${NM(Z,lang)} (Z=${Z})، ثم أضِف ${eAr} بالزرّ + في سطر الإلكترونات: الأنيون اكتسب إلكترونات.`),
+      check: (z, neu, ch) => z === Z && ch === q,
+    };
+  }
   if (sub === "valence") {
     const v = rnd(1, 8);
     return {
@@ -1331,9 +1640,9 @@ function genElectrons(lang) {
     prompt: T3(lang, `Construis un atome avec exactement ${k} couche${k>1?"s":""} électronique${k>1?"s":""}.`,
       `Build an atom with exactly ${k} electron shell${k>1?"s":""}.`,
       `ابنِ ذرّة لها ${k} أغلفة إلكترونية بالضبط.`),
-    hint: T3(lang, `Le nombre de couches occupées = le numéro de période.`,
-      `The number of occupied shells = the period number.`,
-      `عدد الأغلفة المملوءة = رقم الدور.`),
+    hint: T3(lang, `Le nombre de couches occupées correspond en général au numéro de période.`,
+      `The number of occupied shells usually matches the period number.`,
+      `عدد الأغلفة المملوءة يساوي عادةً رقم الدور.`),
     check: (z) => shellsFor(z).length === k,
   };
 }
@@ -1436,7 +1745,7 @@ function genMixte(lang) {
 const CATEGORIES = [
   { id:"protons",   label:{fr:"Par protons",en:"By protons",ar:"حسب البروتونات"},     desc:{fr:"Le nombre qui définit l'élément",en:"The number that defines the element",ar:"العدد الذي يحدّد العنصر"}, gen:genProtons },
   { id:"neutrons",  label:{fr:"Par neutrons",en:"By neutrons",ar:"حسب النيوترونات"},   desc:{fr:"Construis des isotopes",en:"Build isotopes",ar:"ابنِ النظائر"}, gen:genNeutrons },
-  { id:"electrons", label:{fr:"Par électrons",en:"By electrons",ar:"حسب الإلكترونات"}, desc:{fr:"Couches & configuration",en:"Shells & configuration",ar:"الأغلفة والتوزيع"}, gen:genElectrons },
+  { id:"electrons", label:{fr:"Par électrons",en:"By electrons",ar:"حسب الإلكترونات"}, desc:{fr:"Couches, configuration & ions",en:"Shells, configuration & ions",ar:"الأغلفة والتوزيع والأيونات"}, gen:genElectrons },
   { id:"familles",  label:{fr:"Familles",en:"Families",ar:"العائلات"},                 desc:{fr:"Alcalins, halogènes, gaz nobles…",en:"Alkali, halogens, noble gases…",ar:"قلوية، هالوجينات، غازات نبيلة…"}, gen:genFamilles },
   { id:"proprietes",label:{fr:"Propriétés",en:"Properties",ar:"الخصائص"},               desc:{fr:"État, masse molaire…",en:"State, molar mass…",ar:"الحالة، الكتلة المولية…"}, gen:genProprietes },
   { id:"usages",    label:{fr:"Usages & savants",en:"Uses & scientists",ar:"الاستخدامات والعلماء"}, desc:{fr:"Vie réelle, origines, savants & hommages",en:"Real life, origins, scientists & tributes",ar:"الحياة الواقعية، المصادر، العلماء والتكريمات"}, gen:genUsages },
@@ -1458,7 +1767,17 @@ export default function ChemistryQuest() {
   const [sym, name, A] = elem;
   const cat = catOf(Z);
   const color = CATS[cat].c;
-  const shells = useMemo(() => shellsFor(Z), [Z]);
+  // Ion : la charge n'est valable que pour l'élément où elle a été fixée (pas de fausse réussite après un changement de Z)
+  const [ion, setIon] = useState({ z: 6, q: 0 });
+  const charge = ion.z === Z ? ion.q : 0;
+  const bounds = chargeBounds(Z);
+  const changeCharge = (d) => setIon((prev) => {
+    const cur = prev.z === Z ? prev.q : 0;
+    const b = chargeBounds(Z);
+    return { z: Z, q: Math.max(b.min, Math.min(b.max, cur + d)) };
+  });
+  const electrons = Z - charge;
+  const shells = useMemo(() => shellsFor(Z, charge), [Z, charge]);
   const typicalN = A - Z;
   const [neutrons, setNeutrons] = useState(typicalN);
   const [visited, setVisited] = useState(() => new Set([6]));
@@ -1530,13 +1849,17 @@ export default function ChemistryQuest() {
   // Vérification en direct du défi courant
   useEffect(() => {
     if (mode !== "defi" || !challenge || solved) return;
-    if (challenge.check(Z, neutrons)) {
+    // Les défis « atome » exigent un atome neutre ; les défis « ion » lisent la charge
+    const ok = challenge.ion
+      ? challenge.check(Z, neutrons, charge)
+      : charge === 0 && challenge.check(Z, neutrons, 0);
+    if (ok) {
       setSolved(true);
       setScore((s) => s + (hintShown ? 5 : 10));
       setStreak((k) => k + 1);
       setDone((d) => d + 1);
     }
-  }, [Z, neutrons, mode, challenge, solved, hintShown]);
+  }, [Z, neutrons, charge, mode, challenge, solved, hintShown]);
 
   // Propriétés physico-chimiques de l'élément courant
   const [mass, mp, bp, dens, en, state, dy, who] = ELDATA[Z - 1];
@@ -1553,14 +1876,36 @@ export default function ChemistryQuest() {
   // À chaque changement d'élément : neutrons = isotope courant + mémoire d'exploration
   useEffect(() => {
     setNeutrons(A - Z);
+    setIon({ z: Z, q: 0 });
     setVisited((s) => { const n = new Set(s); n.add(Z); return n; });
   }, [Z, A]);
 
   const pos = gridPos(Z);
-  const period = shells.length;
-  const groupLabel = pos && pos.r <= 7 ? `${L.group} ${pos.c}` : L.blockF;
+  const period = periodOf(Z);
+  const placeLabel = [
+    `${L.period} ${period}`,
+    ...(pos && pos.r <= 7 ? [`${L.group} ${pos.c}`] : []),
+    L.blockTpl.replace("{b}", blockOf(Z)),
+  ].join(" · ");
   const config = shells.map((c, i) => `(${SHELL_LETTERS[i]})${c}`).join(" ");
+  const cfg = configTokens(Z, charge);
   const isIsotope = neutrons !== typicalN;
+
+  // Notation isotopique : A (nucléons) en haut, Z en bas, charge en exposant du symbole
+  const massNo = Z + neutrons;
+  const fmtNum = (v) => (lang === "fr" ? String(v).replace(".", ",") : String(v));
+  const abundV = (NATURAL_ABUND[Z] || {})[massNo];
+  const halfV = HALF_LIFE[Z + "-" + massNo];
+  const isoLabel = isIsotope ? L.isotope : isRadio(Z) ? L.refIsotope : L.commonIsotope;
+  const nLost = Math.abs(charge);
+  const ionDesc = charge > 0
+    ? L[nLost === 1 ? "lost1" : nLost === 2 ? "lost2" : "lostN"].replace("{n}", nLost)
+    : charge < 0
+      ? L[nLost === 1 ? "gained1" : nLost === 2 ? "gained2" : "gainedN"].replace("{n}", nLost)
+      : L.ionNeutral;
+  const isoNoble = charge !== 0 && NOBLE_BY_E[electrons]
+    ? L.isoTpl.replace("{s}", SY(electrons)).replace("{n}", electrons) : null;
+  const isCommonIon = charge !== 0 && COMMON_IONS.some(([z, q]) => z === Z && q === charge);
 
   const jump = (z) => setZ(Math.max(1, Math.min(118, z)));
 
@@ -1639,10 +1984,10 @@ export default function ChemistryQuest() {
       <div className="cq-left">
       {/* SCÈNE PRINCIPALE */}
       <div className="cq-stage">
-        <AtomView key={Z} Z={Z} neutrons={neutrons} color={color} lang={lang} />
+        <AtomView key={Z} Z={Z} neutrons={neutrons} charge={charge} color={color} lang={lang} />
 
         <div className="cq-id" style={{ "--cc": color }}>
-          <div className="cq-id-sym">{sym}</div>
+          <div className="cq-id-sym" dir="ltr">{sym}{charge !== 0 && <sup className="cq-id-charge">{chargeStr(charge)}</sup>}</div>
           <div className="cq-id-main">
             <div className="cq-id-name">{dispName}</div>
             <span className="cq-badge">{catL(cat)}</span>
@@ -1658,7 +2003,7 @@ export default function ChemistryQuest() {
       <div className="cq-counts">
         <div className="cq-count"><b style={{ color: "#E8C778" }}>{Z}</b> {L.protons}</div>
         <div className="cq-count"><b style={{ color: "#9FB0C8" }}>{neutrons}</b> {L.neutrons}</div>
-        <div className="cq-count"><b style={{ color: "#7FD3E8" }}>{Z}</b> {L.electrons}</div>
+        <div className="cq-count"><b style={{ color: "#7FD3E8" }}>{electrons}</b> {L.electrons}</div>
       </div>
       </div>
 
@@ -1671,14 +2016,71 @@ export default function ChemistryQuest() {
         </div>
         <div className="cq-info-row">
           <span className="cq-info-lab">{L.place}</span>
-          <span>{L.period} {period} · {groupLabel}</span>
+          <span>{placeLabel}</span>
         </div>
-        <div className="cq-info-row">
+        <div className="cq-info-row cq-cfg-row">
+          <span className="cq-info-lab">{L.subConfig}</span>
+          <div className="cq-cfg" dir="ltr">
+            {cfg.condensed && (
+              <div className="cq-cfg-line">
+                <i className="cq-cfg-tag">{L.condensed}</i>
+                <span className="cq-tok cq-tok-core">[{cfg.condensed.core}]</span>
+                <ConfigLine tokens={cfg.condensed.rest} />
+              </div>
+            )}
+            <div className="cq-cfg-line">
+              {cfg.condensed && <i className="cq-cfg-tag">{L.fullCfg}</i>}
+              <ConfigLine tokens={cfg.full} />
+            </div>
+          </div>
+        </div>
+        <div className="cq-cfg-sub">
+          {charge === 0 && (isConfigException(Z) || isConfigPredicted(Z)) && (
+            <div className="cq-cfg-note">
+              {isConfigException(Z) ? L.cfgExc : L.cfgPred}
+            </div>
+          )}
+          {charge > 0 && Z >= 21 && <div className="cq-cfg-note">{L.cfgCation}</div>}
+          <div>{L.cfgHint}</div>
+        </div>
+        <div className="cq-info-row cq-ion-row">
+          <span className="cq-info-lab">{L.ionLab}</span>
+          <div className="cq-ion">
+            {charge !== 0 && (
+              <div className="cq-ion-head">
+                <span className="cq-mono cq-ion-sym" dir="ltr">{sym}<sup>{chargeStr(charge)}</sup></span>
+                {isCommonIon && <span className="cq-ion-tag">{L.commonIon}</span>}
+              </div>
+            )}
+            <div>{ionDesc}</div>
+            {isoNoble && <div className="cq-ion-note cq-ion-noble">{isoNoble}</div>}
+            {charge >= 4 && <div className="cq-ion-note">{L.highCation}</div>}
+            {charge <= -3 && <div className="cq-ion-note">{L.highAnion}</div>}
+          </div>
+        </div>
+        <div className="cq-info-row cq-iso-row">
           <span className="cq-info-lab">{L.nucleus}</span>
-          <span className="cq-mono">
-            {isIsotope ? L.isotope : L.commonIsotope} :
-            {" "}<sup>{Z + neutrons}</sup>{sym}
-          </span>
+          <div className="cq-iso-wrap">
+            <div className="cq-iso-head">
+              <span className="cq-iso" dir="ltr" aria-label={`${NM(Z, lang)}-${massNo}`}>
+                <span className="cq-iso-nums"><span>{massNo}</span><span>{Z}</span></span>
+                <span className="cq-iso-sym">{sym}{charge !== 0 && <sup>{chargeStr(charge)}</sup>}</span>
+              </span>
+              <span className="cq-iso-name">
+                <i>{isoLabel}</i>
+                <b>{NM(Z, lang)}-{massNo}</b>
+              </span>
+            </div>
+            <div className="cq-iso-sub">
+              {abundV !== undefined && (
+                <div>{L.abund} : <b>{fmtNum(abundV)}{" "}%</b></div>
+              )}
+              {halfV && <div>{L.halfLife} : <b>{halfV[lang]}</b></div>}
+              {abundV === undefined && !halfV && (
+                <div>{isRadio(Z) ? L.radioIso : L.unstableIso}</div>
+              )}
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1758,6 +2160,18 @@ export default function ChemistryQuest() {
                   aria-label="+1">+</button>
           {isIsotope && (
             <button className="cq-reset" onClick={() => setNeutrons(typicalN)}>{L.reset}</button>
+          )}
+        </div>
+
+        <div className="cq-ctrl-line cq-ctrl-neutron cq-ctrl-electron">
+          <span className="cq-ctrl-lab">{L.electronsLab}</span>
+          <button className="cq-btn cq-btn-sm" onClick={() => changeCharge(1)}
+                  disabled={charge >= bounds.max} aria-label={L.removeE}>−</button>
+          <span className="cq-neutron-val">{electrons}</span>
+          <button className="cq-btn cq-btn-sm" onClick={() => changeCharge(-1)}
+                  disabled={charge <= bounds.min} aria-label={L.addE}>+</button>
+          {charge !== 0 && (
+            <button className="cq-reset" onClick={() => setIon({ z: Z, q: 0 })}>{L.neutralBtn}</button>
           )}
         </div>
 
@@ -2025,6 +2439,46 @@ const CSS = `
   text-align:right;}
 .cq-mono{font-family:'Space Mono',monospace;font-size:13px;color:#cfe0ff;}
 .cq-mono sup{font-size:9px;}
+.cq-cfg-row{flex-direction:column;align-items:flex-start;gap:5px;border-bottom:none;padding-bottom:2px;}
+.cq-cfg{display:flex;flex-direction:column;gap:5px;max-width:100%;}
+.cq-cfg-line{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 0;}
+.cq-cfg-tag{font-style:normal;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+  color:#8da0c4;margin-right:9px;}
+.cq-tok{display:inline-block;margin-right:8px;font-family:'Space Mono',monospace;
+  font-size:12.5px;white-space:nowrap;}
+.cq-tok sup{font-size:9px;margin-left:1px;}
+.cq-tok-core{color:#9FB0C8;}
+.cq-cfg-sub{padding:2px 0 8px;border-bottom:1px solid #ffffff08;font-size:11.5px;
+  line-height:1.45;color:#9fb0c8;}
+.cq-cfg-note{color:var(--gold);margin-bottom:3px;}
+.cq-rtl .cq-cfg-sub{text-align:right;}
+.cq-id-charge{font-family:'Space Mono',monospace;font-size:.36em;font-weight:700;
+  vertical-align:top;position:relative;top:.2em;margin-left:2px;letter-spacing:-.02em;}
+.cq-ion-row,.cq-iso-row{flex-direction:column;align-items:flex-start;gap:6px;}
+.cq-ion{display:flex;flex-direction:column;gap:4px;font-size:13px;color:#dbe6fb;max-width:100%;}
+.cq-ion-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.cq-ion-sym{font-size:17px;font-weight:700;color:#fff;}
+.cq-ion-sym sup{font-size:11px;margin-left:1px;}
+.cq-ion-tag{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:#0b1530;
+  background:var(--gold);border-radius:999px;padding:2px 9px;}
+.cq-ion-note{font-size:12px;line-height:1.4;color:var(--muted);}
+.cq-ion-noble{color:#7FD3E8;}
+.cq-iso-wrap{display:flex;flex-direction:column;gap:6px;max-width:100%;}
+.cq-iso-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+.cq-iso{display:inline-flex;align-items:center;gap:3px;font-family:'Cormorant Garamond',serif;
+  color:var(--cc,#fff);}
+.cq-iso-nums{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;
+  font-family:'Space Mono',monospace;font-size:13px;font-weight:700;line-height:1.15;
+  color:#cfe0ff;min-height:40px;}
+.cq-iso-sym{font-size:44px;font-weight:700;line-height:1;color:#fff;}
+.cq-iso-sym sup{font-family:'Space Mono',monospace;font-size:14px;color:#cfe0ff;
+  vertical-align:top;position:relative;top:-2px;margin-left:1px;}
+.cq-iso-name{display:flex;flex-direction:column;gap:2px;font-size:13px;}
+.cq-iso-name i{font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
+.cq-iso-name b{font-weight:600;color:#fff;}
+.cq-iso-sub{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:#aebbd6;}
+.cq-iso-sub b{color:#e7eefb;font-weight:600;}
+.cq-rtl .cq-ion,.cq-rtl .cq-iso-wrap{text-align:right;}
 .cq-fact{margin-top:9px;padding-top:10px;border-top:1px solid #ffffff0d;
   font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;
   line-height:1.35;color:#e7eefb;}
