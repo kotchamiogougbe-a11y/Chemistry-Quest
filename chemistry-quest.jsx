@@ -548,6 +548,34 @@ function blockOf(Z) {
   return p.c <= 2 ? "s" : p.c <= 12 ? "d" : "p";
 }
 
+/* --- Cases quantiques et nombres quantiques ---
+   Une sous-couche ℓ compte 2ℓ+1 cases (mℓ de −ℓ à +ℓ, de gauche à droite).
+   Pauli : au plus 2 électrons par case, de spins opposés.
+   Hund : on met d'abord un électron ↑ dans chaque case, puis on apparie (↓).
+   Convention : ↑ (ms = +½) avant ↓ (ms = −½) ; certains manuels adoptent l'ordre inverse. */
+function boxesFor(l, count) {
+  const nb = 2 * l + 1;
+  const boxes = Array.from({ length: nb }, (_, i) => ({ ml: i - l, up: false, down: false }));
+  for (let i = 0; i < Math.min(count, nb); i++) boxes[i].up = true;
+  for (let i = 0; i < count - nb; i++) boxes[i].down = true;
+  return boxes;
+}
+/* Les quatre nombres quantiques de l'électron n° k (1, 2, 3…) d'une sous-couche (n, ℓ). */
+function quantumOf(n, l, k) {
+  const nb = 2 * l + 1;
+  return k <= nb ? { n, l, ml: k - 1 - l, ms: 0.5 } : { n, l, ml: k - nb - 1 - l, ms: -0.5 };
+}
+/* Dernier électron placé selon l'ordre de remplissage (électron « différenciateur »). */
+function lastElectron(Z, q = 0) {
+  const subs = subshellsFor(Z, q);        // déjà classées dans l'ordre de remplissage
+  if (!subs.length) return null;
+  const s = subs[subs.length - 1];
+  return { ...quantumOf(s.n, s.l, s.count), k: s.count };
+}
+const sameQuantum = (a, b) => !!a && !!b && a.n === b.n && a.l === b.l && a.ml === b.ml && a.ms === b.ms;
+const msStr = (ms) => (ms > 0 ? "+½" : "−½");
+const mlStr = (ml) => (ml > 0 ? "+" + ml : ml < 0 ? "−" + Math.abs(ml) : "0");
+
 /* Configuration lisible : 1s² 2s² … avec exposants, une couleur par type de sous-couche. */
 function ConfigLine({ tokens }) {
   return tokens.map((s, i) => (
@@ -555,6 +583,92 @@ function ConfigLine({ tokens }) {
       {s.n}{SUB_LETTER[s.l]}<sup>{s.count}</sup>
     </span>
   ));
+}
+
+/* Carte « cases quantiques » : une ligne par sous-couche ; toucher une flèche affiche les 4 nombres quantiques. */
+function QuantumBoxes({ Z, charge, lang }) {
+  const L = I18N[lang];
+  const subs = useMemo(
+    () => subshellsFor(Z, charge).slice().sort((a, b) => a.n - b.n || a.l - b.l),
+    [Z, charge]
+  );
+  const last = useMemo(() => lastElectron(Z, charge), [Z, charge]);
+  const lastSub = subshellsFor(Z, charge).slice(-1)[0];
+  const [sel, setSel] = useState(null);       // { z, q, n, l, k } — valable seulement pour cet atome / cet ion
+  const valid = !!sel && sel.z === Z && sel.q === charge &&
+    subs.some((s) => s.n === sel.n && s.l === sel.l && sel.k <= s.count);
+  const cur = valid ? sel : lastSub ? { n: lastSub.n, l: lastSub.l, k: lastSub.count } : null;
+  const qn = cur ? quantumOf(cur.n, cur.l, cur.k) : null;
+  const isLast = !!qn && sameQuantum(qn, last);
+  if (!cur || !qn) return null;
+  const pick = (s, k) => setSel({ z: Z, q: charge, n: s.n, l: s.l, k });
+
+  return (
+    <div className="cq-qbox">
+      <div className="cq-qhint">{L.quantHint}</div>
+      <div className="cq-qrows" dir="ltr">
+        {subs.map((s) => {
+          const nb = 2 * s.l + 1;
+          const isSelSub = s.n === cur.n && s.l === cur.l;
+          const colour = SUB[s.l].c;
+          return (
+            <div className="cq-qrow" key={s.n + "-" + s.l}>
+              <span className="cq-qlab" style={{ color: colour }}>{s.n}{SUB_LETTER[s.l]}</span>
+              <div className="cq-qboxes">
+                {boxesFor(s.l, s.count).map((bx, i) => (
+                  <div className="cq-qcell" key={i}>
+                    <div className="cq-qbox-cell" style={{ borderColor: colour + "99" }}>
+                      {["up", "down"].map((dir) => {
+                        if (!bx[dir]) return <span className="cq-qgap" key={dir} />;
+                        const k = dir === "up" ? i + 1 : nb + i + 1;
+                        const on = isSelSub && cur.k === k;
+                        return (
+                          <button key={dir} type="button"
+                            className={"cq-qarrow" + (on ? " on" : "")}
+                            style={{ color: colour }}
+                            aria-pressed={on}
+                            aria-label={`${s.n}${SUB_LETTER[s.l]} ${dir === "up" ? "↑" : "↓"}`}
+                            onClick={() => pick(s, k)}>
+                            {dir === "up" ? "↑" : "↓"}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {isSelSub && <span className="cq-qml">{mlStr(bx.ml)}</span>}
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div className="cq-qread">
+        <div className="cq-qread-title">
+          {isLast ? L.quantLast : L.quantSel} :{" "}
+          <span dir="ltr" className="cq-qread-tok" style={{ color: SUB[qn.l].c }}>{qn.n}{SUB_LETTER[qn.l]}<sup>{cur.k}</sup></span>
+        </div>
+        <div className="cq-qnums" dir="ltr">
+          <span>n = <b>{qn.n}</b></span>
+          <span>ℓ = <b>{qn.l}</b></span>
+          <span>m<sub>ℓ</sub> = <b>{mlStr(qn.ml)}</b></span>
+          <span>m<sub>s</sub> = <b>{msStr(qn.ms)}</b></span>
+        </div>
+      </div>
+
+      <ul className="cq-qlegend">
+        <li>{L.qnN}</li>
+        <li>{L.qnL}</li>
+        <li>{L.qnMl}</li>
+        <li>{L.qnMs}</li>
+      </ul>
+      <div className="cq-qrules">
+        <div>{L.pauli}</div>
+        <div>{L.hund}</div>
+        <div className="cq-qconv">{L.quantConv}</div>
+      </div>
+    </div>
+  );
 }
 
 /* === Atome dessiné en SVG : orbites planétaires + noyau manipulable === */
@@ -1127,6 +1241,14 @@ const I18N = {
     cfgCation:"Cation : on retire d'abord les \u00e9lectrons de la couche la plus externe (4s avant 3d, par exemple).",
     refIsotope:"Isotope de r\u00e9f\u00e9rence", abund:"Abondance naturelle", halfLife:"Demi-vie",
     unstableIso:"Isotope instable ou tr\u00e8s rare dans la nature.", radioIso:"Tous les isotopes de cet \u00e9l\u00e9ment sont radioactifs.",
+    quantTitle:"Cases quantiques et nombres quantiques",
+    quantHint:"Touche une fl\u00e8che pour lire les quatre nombres quantiques de cet \u00e9lectron.",
+    quantLast:"Dernier \u00e9lectron (ordre de remplissage)", quantSel:"\u00c9lectron s\u00e9lectionn\u00e9",
+    qnN:"n : couche (1, 2, 3\u2026)", qnL:"\u2113 : sous-couche (s = 0, p = 1, d = 2, f = 3)",
+    qnMl:"m\u2113 : case, de \u2212\u2113 \u00e0 +\u2113", qnMs:"ms : spin, +\u00bd (\u2191) ou \u2212\u00bd (\u2193)",
+    pauli:"Pauli : une case contient au plus 2 \u00e9lectrons, de spins oppos\u00e9s.",
+    hund:"Hund : dans une sous-couche, on place d'abord un \u00e9lectron \u2191 dans chaque case, puis on apparie.",
+    quantConv:"Convention utilis\u00e9e : m\u2113 cro\u00eet de gauche \u00e0 droite et \u2191 se remplit avant \u2193. Certains manuels adoptent l'ordre inverse.",
     nucleus:"Noyau", isotope:"Isotope", commonIsotope:"Isotope courant",
     sheet:"Fiche", at25:"\u00e0 25 \u00b0C", undetermined:"ind\u00e9termin\u00e9",
     atomicMass:"Masse atomique", electroneg:"\u00c9lectron\u00e9gativit\u00e9", melting:"Point de fusion",
@@ -1163,6 +1285,14 @@ const I18N = {
     cfgCation:"Cation: electrons are removed first from the outermost shell (4s before 3d, for instance).",
     refIsotope:"Reference isotope", abund:"Natural abundance", halfLife:"Half-life",
     unstableIso:"Unstable or very rare isotope in nature.", radioIso:"All isotopes of this element are radioactive.",
+    quantTitle:"Orbital boxes and quantum numbers",
+    quantHint:"Tap an arrow to read the four quantum numbers of that electron.",
+    quantLast:"Last electron (filling order)", quantSel:"Selected electron",
+    qnN:"n: shell (1, 2, 3…)", qnL:"ℓ: subshell (s = 0, p = 1, d = 2, f = 3)",
+    qnMl:"mℓ: box, from −ℓ to +ℓ", qnMs:"ms: spin, +½ (↑) or −½ (↓)",
+    pauli:"Pauli: a box holds at most 2 electrons, with opposite spins.",
+    hund:"Hund: within a subshell, put one ↑ electron in each box first, then pair them up.",
+    quantConv:"Convention used: mℓ increases from left to right and ↑ is filled before ↓. Some textbooks use the opposite order.",
     nucleus:"Nucleus", isotope:"Isotope", commonIsotope:"Common isotope",
     sheet:"Card", at25:"at 25 \u00b0C", undetermined:"unknown",
     atomicMass:"Atomic mass", electroneg:"Electronegativity", melting:"Melting point",
@@ -1199,6 +1329,14 @@ const I18N = {
     cfgCation:"الكاتيون: تُنزَع أولًا إلكترونات الغلاف الأبعد (4s قبل 3d مثلًا).",
     refIsotope:"نظير مرجعي", abund:"الوفرة الطبيعية", halfLife:"عمر النصف",
     unstableIso:"نظير غير مستقرّ أو نادر جدًا في الطبيعة.", radioIso:"جميع نظائر هذا العنصر مشعّة.",
+    quantTitle:"الخانات الكمّية والأعداد الكمّية",
+    quantHint:"المس سهمًا لقراءة الأعداد الكمّية الأربعة لهذا الإلكترون.",
+    quantLast:"الإلكترون الأخير (حسب ترتيب الملء)", quantSel:"الإلكترون المحدَّد",
+    qnN:"n : الغلاف (1، 2، 3…)", qnL:"ℓ : الغلاف الفرعي (s = 0، p = 1، d = 2، f = 3)",
+    qnMl:"mℓ : الخانة، من −ℓ إلى +ℓ", qnMs:"ms : اللفّ المغزلي (السبين)، +½ (↑) أو −½ (↓)",
+    pauli:"مبدأ باولي: تتّسع الخانة لإلكترونين على الأكثر، بلفّين متعاكسين.",
+    hund:"قاعدة هوند: في الغلاف الفرعي الواحد نضع أولًا إلكترونًا ↑ في كل خانة، ثم نُزاوِج.",
+    quantConv:"الاصطلاح المعتمد: تزداد mℓ من اليسار إلى اليمين ويُملأ ↑ قبل ↓. بعض الكتب تعتمد الترتيب المعاكس.",
     nucleus:"النواة", isotope:"نظير", commonIsotope:"النظير الشائع",
     sheet:"بطاقة", at25:"عند 25 °م", undetermined:"غير محدّد",
     atomicMass:"الكتلة الذرّية", electroneg:"الكهرسلبية", melting:"نقطة الانصهار",
@@ -1588,7 +1726,25 @@ function genNeutrons(lang) {
   };
 }
 function genElectrons(lang) {
-  const sub = pick(["valence", "full", "shells", "ion", "ion"]);
+  const sub = pick(["valence", "full", "shells", "ion", "quantum"]);
+  if (sub === "quantum") {
+    // Atomes réguliers (sans exception de Klechkowski) jusqu'à Xe ; plusieurs Z valides sont acceptés si les quatre nombres coïncident.
+    const pool = [];
+    for (let z = 1; z <= 54; z++) if (!isConfigException(z)) pool.push(z);
+    const Z = pick(pool);
+    const t = lastElectron(Z, 0);
+    const letter = SUB_LETTER[t.l];
+    const nums = `n = ${t.n}, ℓ = ${t.l}, mℓ = ${mlStr(t.ml)}, ms = ${msStr(t.ms)}`;
+    return {
+      prompt: T3(lang, `Quel atome neutre a pour dernier électron : ${nums} ?`,
+        `Which neutral atom has this last electron: ${nums}?`,
+        `أيّ ذرّة متعادلة يكون إلكترونها الأخير: ${nums} ؟`),
+      hint: T3(lang, `ℓ = ${t.l} correspond à une sous-couche ${letter} : c'est la sous-couche ${t.n}${letter}, et ce dernier électron est le n° ${t.k} de cette sous-couche. Ouvre « Cases quantiques » pour vérifier.`,
+        `ℓ = ${t.l} is a ${letter} subshell: here ${t.n}${letter}, and this last electron is number ${t.k} of that subshell. Open "Orbital boxes" to check.`,
+        `ℓ = ${t.l} غلاف فرعي ${letter}: هنا ${t.n}${letter}، وهذا الإلكترون الأخير هو رقم ${t.k} في هذا الغلاف الفرعي. افتح «الخانات الكمّية» للتحقق.`),
+      check: (z, neu, ch) => ch === 0 && sameQuantum(lastElectron(z, 0), t),
+    };
+  }
   if (sub === "ion") {
     const [Z, q] = pick(COMMON_IONS);
     const k = Math.abs(q);
@@ -1745,7 +1901,7 @@ function genMixte(lang) {
 const CATEGORIES = [
   { id:"protons",   label:{fr:"Par protons",en:"By protons",ar:"حسب البروتونات"},     desc:{fr:"Le nombre qui définit l'élément",en:"The number that defines the element",ar:"العدد الذي يحدّد العنصر"}, gen:genProtons },
   { id:"neutrons",  label:{fr:"Par neutrons",en:"By neutrons",ar:"حسب النيوترونات"},   desc:{fr:"Construis des isotopes",en:"Build isotopes",ar:"ابنِ النظائر"}, gen:genNeutrons },
-  { id:"electrons", label:{fr:"Par électrons",en:"By electrons",ar:"حسب الإلكترونات"}, desc:{fr:"Couches, configuration & ions",en:"Shells, configuration & ions",ar:"الأغلفة والتوزيع والأيونات"}, gen:genElectrons },
+  { id:"electrons", label:{fr:"Par électrons",en:"By electrons",ar:"حسب الإلكترونات"}, desc:{fr:"Couches, ions & nombres quantiques",en:"Shells, ions & quantum numbers",ar:"الأغلفة والأيونات والأعداد الكمّية"}, gen:genElectrons },
   { id:"familles",  label:{fr:"Familles",en:"Families",ar:"العائلات"},                 desc:{fr:"Alcalins, halogènes, gaz nobles…",en:"Alkali, halogens, noble gases…",ar:"قلوية، هالوجينات، غازات نبيلة…"}, gen:genFamilles },
   { id:"proprietes",label:{fr:"Propriétés",en:"Properties",ar:"الخصائص"},               desc:{fr:"État, masse molaire…",en:"State, molar mass…",ar:"الحالة، الكتلة المولية…"}, gen:genProprietes },
   { id:"usages",    label:{fr:"Usages & savants",en:"Uses & scientists",ar:"الاستخدامات والعلماء"}, desc:{fr:"Vie réelle, origines, savants & hommages",en:"Real life, origins, scientists & tributes",ar:"الحياة الواقعية، المصادر، العلماء والتكريمات"}, gen:genUsages },
@@ -2043,6 +2199,10 @@ export default function ChemistryQuest() {
           {charge > 0 && Z >= 21 && <div className="cq-cfg-note">{L.cfgCation}</div>}
           <div>{L.cfgHint}</div>
         </div>
+        <details className="cq-qdet">
+          <summary>{L.quantTitle}</summary>
+          <QuantumBoxes Z={Z} charge={charge} lang={lang} />
+        </details>
         <div className="cq-info-row cq-ion-row">
           <span className="cq-info-lab">{L.ionLab}</span>
           <div className="cq-ion">
@@ -2479,6 +2639,48 @@ const CSS = `
 .cq-iso-sub{display:flex;flex-direction:column;gap:2px;font-size:12.5px;color:#aebbd6;}
 .cq-iso-sub b{color:#e7eefb;font-weight:600;}
 .cq-rtl .cq-ion,.cq-rtl .cq-iso-wrap{text-align:right;}
+.cq-qdet{padding:6px 0 8px;border-bottom:1px solid #ffffff08;}
+.cq-qdet summary{cursor:pointer;list-style:none;font-size:12px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--gold);padding:6px 0;display:flex;align-items:center;gap:8px;
+  -webkit-tap-highlight-color:transparent;}
+.cq-qdet summary::-webkit-details-marker{display:none;}
+.cq-qdet summary::before{content:"▸";font-size:11px;transition:transform .15s;display:inline-block;}
+.cq-qdet[open] summary::before{transform:rotate(90deg);}
+.cq-rtl .cq-qdet summary::before{content:"◂";}
+.cq-rtl .cq-qdet[open] summary::before{transform:rotate(-90deg);}
+.cq-qdet summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px;}
+.cq-qbox{display:flex;flex-direction:column;gap:10px;padding:4px 0 2px;}
+.cq-qhint{font-size:11.5px;color:#9fb0c8;line-height:1.45;}
+.cq-qrows{display:flex;flex-direction:column;gap:7px;max-width:100%;}
+.cq-qrow{display:flex;align-items:flex-start;gap:8px;}
+.cq-qlab{flex:none;width:30px;padding-top:8px;font-family:'Space Mono',monospace;font-size:12.5px;font-weight:700;}
+.cq-qboxes{display:flex;flex-wrap:wrap;gap:3px;min-width:0;}
+.cq-qcell{display:flex;flex-direction:column;align-items:center;gap:1px;}
+.cq-qbox-cell{display:flex;align-items:center;justify-content:center;width:31px;height:32px;
+  border:1.5px solid;border-radius:5px;background:#ffffff06;box-sizing:border-box;}
+.cq-qarrow{all:unset;box-sizing:border-box;cursor:pointer;width:13px;height:28px;display:flex;
+  align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1;
+  border-radius:4px;-webkit-tap-highlight-color:transparent;}
+.cq-qarrow.on{background:#ffffff1f;box-shadow:0 0 0 1.5px currentColor;}
+.cq-qarrow:focus-visible{outline:2px solid #fff;outline-offset:1px;}
+.cq-qgap{width:13px;height:28px;display:block;}
+.cq-qml{font-family:'Space Mono',monospace;font-size:9.5px;color:#9fb0c8;}
+.cq-qread{background:#ffffff0a;border:1px solid #ffffff12;border-radius:10px;padding:9px 11px;
+  display:flex;flex-direction:column;gap:6px;}
+.cq-qread-title{font-size:12px;color:#cfe0ff;line-height:1.5;}
+.cq-qread-tok{font-family:'Space Mono',monospace;font-size:13px;font-weight:700;}
+.cq-qread-tok sup{font-size:9px;}
+.cq-rtl .cq-qread{text-align:right;}
+.cq-rtl .cq-qnums{justify-content:flex-end;}
+.cq-qnums{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:'Space Mono',monospace;font-size:14px;color:#cfe0ff;}
+.cq-qnums b{color:#fff;}
+.cq-qnums sub{font-size:9.5px;}
+.cq-qlegend{margin:0;padding:0 0 0 16px;display:flex;flex-direction:column;gap:2px;
+  font-size:11.5px;line-height:1.45;color:#9fb0c8;}
+.cq-rtl .cq-qlegend{padding:0 16px 0 0;}
+.cq-qrules{display:flex;flex-direction:column;gap:4px;font-size:11.5px;line-height:1.45;color:#aebbd6;}
+.cq-qconv{color:#8da0c4;font-style:italic;}
+.cq-rtl .cq-qbox,.cq-rtl .cq-qrules{text-align:right;}
 .cq-fact{margin-top:9px;padding-top:10px;border-top:1px solid #ffffff0d;
   font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;
   line-height:1.35;color:#e7eefb;}
