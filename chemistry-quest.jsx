@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
+import qrcode from "qrcode-generator";
 
 /* =========================================================================
    CHEMISTRY QUEST — Le Constructeur d'Atomes (Module 1 · Royaume de la Matière)
@@ -1103,9 +1104,15 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
 /* === Tableau périodique compact === */
 function PeriodicTable({ Z, onPick, lang }) {
   const ref = useRef(null);
+  // Centre l'élément actif DANS le tableau (défilement horizontal du conteneur seulement) :
+  // scrollIntoView ferait aussi défiler toute la page vers le bas dès l'ouverture.
   useEffect(() => {
-    const el = ref.current?.querySelector(`[data-z="${Z}"]`);
-    if (el) el.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" });
+    const box = ref.current;
+    const el = box && box.querySelector(`[data-z="${Z}"]`);
+    if (!box || !el) return;
+    const b = box.getBoundingClientRect(), r = el.getBoundingClientRect();
+    const left = box.scrollLeft + (r.left + r.width / 2) - (b.left + b.width / 2);
+    try { box.scrollTo({ left, behavior: "smooth" }); } catch (e) { box.scrollLeft = left; }
   }, [Z]);
 
   return (
@@ -1249,6 +1256,24 @@ const I18N = {
     pauli:"Pauli : une case contient au plus 2 \u00e9lectrons, de spins oppos\u00e9s.",
     hund:"Hund : dans une sous-couche, on place d'abord un \u00e9lectron \u2191 dans chaque case, puis on apparie.",
     quantConv:"Convention utilis\u00e9e : m\u2113 cro\u00eet de gauche \u00e0 droite et \u2191 se remplit avant \u2193. Certains manuels adoptent l'ordre inverse.",
+    share:"Partager", shareTitle:"Partager Chemistry Quest", tabShare:"Partager", tabInstall:"Installer",
+    shareApp:"L'application", shareDefi:"Les d\u00e9fis", shareAtom:"Cet atome",
+    shareQrLabel:"QR code pour ouvrir Chemistry Quest", shareScan:"Scanne ce code avec l'appareil photo du t\u00e9l\u00e9phone.",
+    shareLangNote:"Le lien s'ouvre dans la langue actuelle.",
+    copyLink:"Copier le lien", linkCopied:"Lien copi\u00e9 \u2713", shareNative:"Partager\u2026",
+    posterBtn:"Enregistrer l'affiche", posterSaved:"Affiche enregistr\u00e9e \u2713", posterShared:"Affiche partag\u00e9e \u2713",
+    posterHeadline:"Les 118 \u00e9l\u00e9ments \u00b7 l'atome en 3D \u00b7 des d\u00e9fis", posterScan:"Scanne pour ouvrir l'application",
+    shareMsgApp:"D\u00e9couvre Chemistry Quest : les 118 \u00e9l\u00e9ments, l'atome en 3D et des d\u00e9fis, en fran\u00e7ais, anglais et arabe.",
+    shareMsgAtom:"{a} dans Chemistry Quest :", shareMsgDefi:"Teste-toi avec les d\u00e9fis de Chemistry Quest :",
+    close:"Fermer",
+    installTitle:"Installer Chemistry Quest", installIntro:"Gratuit, sans magasin d'applications. Apr\u00e8s la premi\u00e8re visite, elle fonctionne aussi sans connexion.",
+    installDetected:"Appareil d\u00e9tect\u00e9 : {d}", installDone:"D\u00e9j\u00e0 install\u00e9e : tu l'utilises comme une application. \u2713",
+    installSteps:"Comment faire", installEverywhere:"Fonctionne sur Android, iPhone et iPad, Windows, Mac, Linux et Chromebook, dans un navigateur r\u00e9cent.",
+    updateReady:"Nouvelle version disponible", updateBtn:"Actualiser", offlineReady:"Pr\u00eate pour une utilisation hors connexion \u2713",
+    searchPh:"Nom, symbole ou num\u00e9ro", searchLabel:"Chercher un \u00e9l\u00e9ment", searchNone:"Aucun \u00e9l\u00e9ment trouv\u00e9.",
+    supportShow:"Afficher le num\u00e9ro", supportHide:"Masquer", supportHow:"Ouvre ton application et envoie ton soutien \u00e0 ce num\u00e9ro.",
+    copyBtn:"Copier", copiedShort:"Copi\u00e9 \u2713",
+    contactCall:"Appeler", contactMail:"E-mail", contactWaMsg:"Bonjour, je vous \u00e9cris depuis Chemistry Quest.", privacy:"Confidentialit\u00e9",
     nucleus:"Noyau", isotope:"Isotope", commonIsotope:"Isotope courant",
     sheet:"Fiche", at25:"\u00e0 25 \u00b0C", undetermined:"ind\u00e9termin\u00e9",
     atomicMass:"Masse atomique", electroneg:"\u00c9lectron\u00e9gativit\u00e9", melting:"Point de fusion",
@@ -1256,7 +1281,7 @@ const I18N = {
     realLife:"Dans la vie r\u00e9elle :", where:"O\u00f9 le trouve-t-on :", techInterest:"Int\u00e9r\u00eat technologique :", namedAfter:"Nomm\u00e9 en l'honneur de",
     proton:"Proton", neutronsLab:"Neutrons", reset:"r\u00e9initialiser", goTo:"Aller \u00e0 l'\u00e9l\u00e9ment",
     mapTitle:"La carte se r\u00e9v\u00e8le", explored:"explor\u00e9s", mapHint:"Touche un \u00e9l\u00e9ment pour l'explorer.",
-    supportTitle:"Soutenir Chemistry Quest", supportText:"Derri\u00e8re cette app, une conviction : la science appartient \u00e0 tout le monde. Soutenez le projet, et devenez passeur \u00e0 votre tour.", supportPick:"Choisissez le moyen qui vous convient :", supportHint:"Touchez un logo pour afficher le num\u00e9ro", supportCopied:"Num\u00e9ro copi\u00e9 \u2713", supportThanks:"Merci d'\u00eatre un passeur, vous aussi. \ud83d\ude4f",
+    supportTitle:"Soutenir Chemistry Quest", supportText:"Derri\u00e8re cette app, une conviction : la science appartient \u00e0 tout le monde. Soutenez le projet, et devenez passeur \u00e0 votre tour.", supportPick:"Choisissez le moyen qui vous convient :", supportHint:"Touchez un logo pour afficher le num\u00e9ro", supportCopied:"Num\u00e9ro copi\u00e9 \u2713", supportThanks:"Merci d'\u00eatre un passeur, vous aussi.\u00a0\ud83d\ude4f",
     contactTitle:"Contact", contactLine:"Une question ? Appelle ou \u00e9cris :",
     antiquity:"Connu depuis l'Antiquit\u00e9",
     atomHint:"Glisse pour faire tourner — pince/molette pour zoomer jusque dans le noyau", rotate:"Rotation", orbits:"Orbites", quarks:"Quarks", subshells:"Sous-couches",
@@ -1293,6 +1318,24 @@ const I18N = {
     pauli:"Pauli: a box holds at most 2 electrons, with opposite spins.",
     hund:"Hund: within a subshell, put one ↑ electron in each box first, then pair them up.",
     quantConv:"Convention used: mℓ increases from left to right and ↑ is filled before ↓. Some textbooks use the opposite order.",
+    share:"Share", shareTitle:"Share Chemistry Quest", tabShare:"Share", tabInstall:"Install",
+    shareApp:"The app", shareDefi:"Challenges", shareAtom:"This atom",
+    shareQrLabel:"QR code to open Chemistry Quest", shareScan:"Scan this code with your phone's camera.",
+    shareLangNote:"The link opens in the current language.",
+    copyLink:"Copy link", linkCopied:"Link copied ✓", shareNative:"Share…",
+    posterBtn:"Save the poster", posterSaved:"Poster saved ✓", posterShared:"Poster shared ✓",
+    posterHeadline:"The 118 elements · the 3D atom · challenges", posterScan:"Scan to open the app",
+    shareMsgApp:"Discover Chemistry Quest: the 118 elements, the 3D atom and challenges, in French, English and Arabic.",
+    shareMsgAtom:"{a} in Chemistry Quest:", shareMsgDefi:"Test yourself with the Chemistry Quest challenges:",
+    close:"Close",
+    installTitle:"Install Chemistry Quest", installIntro:"Free, no app store needed. After the first visit it also works without a connection.",
+    installDetected:"Detected device: {d}", installDone:"Already installed: you are using it as an app. ✓",
+    installSteps:"How to", installEverywhere:"Works on Android, iPhone and iPad, Windows, Mac, Linux and Chromebook, in a recent browser.",
+    updateReady:"New version available", updateBtn:"Refresh", offlineReady:"Ready to use offline ✓",
+    searchPh:"Name, symbol or number", searchLabel:"Search for an element", searchNone:"No element found.",
+    supportShow:"Show number", supportHide:"Hide", supportHow:"Open your app and send your support to this number.",
+    copyBtn:"Copy", copiedShort:"Copied ✓",
+    contactCall:"Call", contactMail:"Email", contactWaMsg:"Hello, I am writing to you from Chemistry Quest.", privacy:"Privacy",
     nucleus:"Nucleus", isotope:"Isotope", commonIsotope:"Common isotope",
     sheet:"Card", at25:"at 25 \u00b0C", undetermined:"unknown",
     atomicMass:"Atomic mass", electroneg:"Electronegativity", melting:"Melting point",
@@ -1300,7 +1343,7 @@ const I18N = {
     realLife:"In real life:", where:"Where it's found:", techInterest:"Tech importance:", namedAfter:"Named in honour of",
     proton:"Proton", neutronsLab:"Neutrons", reset:"reset", goTo:"Go to element",
     mapTitle:"The map unfolds", explored:"explored", mapHint:"Tap an element to explore it.",
-    supportTitle:"Support Chemistry Quest", supportText:"Behind this app, one belief: science belongs to everyone. Support the project and become a passeur in turn.", supportPick:"Choose the method that suits you:", supportHint:"Tap a logo to reveal the number", supportCopied:"Number copied \u2713", supportThanks:"Thank you for being a passeur too. \ud83d\ude4f",
+    supportTitle:"Support Chemistry Quest", supportText:"Behind this app, one belief: science belongs to everyone. Support the project and become a passeur in turn.", supportPick:"Choose the method that suits you:", supportHint:"Tap a logo to reveal the number", supportCopied:"Number copied \u2713", supportThanks:"Thank you for being a passeur too.\u00a0\ud83d\ude4f",
     contactTitle:"Contact", contactLine:"A question? Call or write:",
     antiquity:"Known since antiquity",
     atomHint:"Drag to rotate — pinch/scroll to zoom into the nucleus", rotate:"Rotate", orbits:"Orbits", quarks:"Quarks", subshells:"Subshells",
@@ -1337,6 +1380,24 @@ const I18N = {
     pauli:"مبدأ باولي: تتّسع الخانة لإلكترونين على الأكثر، بلفّين متعاكسين.",
     hund:"قاعدة هوند: في الغلاف الفرعي الواحد نضع أولًا إلكترونًا ↑ في كل خانة، ثم نُزاوِج.",
     quantConv:"الاصطلاح المعتمد: تزداد mℓ من اليسار إلى اليمين ويُملأ ↑ قبل ↓. بعض الكتب تعتمد الترتيب المعاكس.",
+    share:"مشاركة", shareTitle:"شارك Chemistry Quest", tabShare:"مشاركة", tabInstall:"تثبيت",
+    shareApp:"التطبيق", shareDefi:"التحديات", shareAtom:"هذه الذرّة",
+    shareQrLabel:"رمز QR لفتح Chemistry Quest", shareScan:"امسح هذا الرمز بكاميرا الهاتف.",
+    shareLangNote:"يُفتح الرابط باللغة الحالية.",
+    copyLink:"نسخ الرابط", linkCopied:"تم نسخ الرابط ✓", shareNative:"مشاركة…",
+    posterBtn:"حفظ الملصق", posterSaved:"تم حفظ الملصق ✓", posterShared:"تمت مشاركة الملصق ✓",
+    posterHeadline:"العناصر الـ118 · الذرّة ثلاثية الأبعاد · تحديات", posterScan:"امسح الرمز لفتح التطبيق",
+    shareMsgApp:"اكتشف Chemistry Quest: العناصر الـ118 والذرّة ثلاثية الأبعاد وتحديات، بالفرنسية والإنجليزية والعربية.",
+    shareMsgAtom:"{a} في Chemistry Quest:", shareMsgDefi:"اختبر نفسك مع تحديات Chemistry Quest:",
+    close:"إغلاق",
+    installTitle:"تثبيت Chemistry Quest", installIntro:"مجاني ودون الحاجة إلى متجر التطبيقات. وبعد الزيارة الأولى يعمل أيضًا دون اتصال بالإنترنت.",
+    installDetected:"الجهاز المكتشَف: {d}", installDone:"التطبيق مثبَّت بالفعل: أنت تستخدمه كتطبيق. ✓",
+    installSteps:"الخطوات", installEverywhere:"يعمل على أندرويد وآيفون وآيباد وويندوز وماك ولينكس وكروم بوك، في متصفّح حديث.",
+    updateReady:"إصدار جديد متاح", updateBtn:"تحديث", offlineReady:"جاهز للاستخدام دون اتصال ✓",
+    searchPh:"الاسم أو الرمز أو الرقم", searchLabel:"البحث عن عنصر", searchNone:"لم يُعثر على عنصر.",
+    supportShow:"إظهار الرقم", supportHide:"إخفاء", supportHow:"افتح تطبيقك وأرسل دعمك إلى هذا الرقم.",
+    copyBtn:"نسخ", copiedShort:"تم النسخ ✓",
+    contactCall:"اتصال", contactMail:"بريد", contactWaMsg:"السلام عليكم، أكتب إليكم من تطبيق Chemistry Quest.", privacy:"الخصوصية",
     nucleus:"النواة", isotope:"نظير", commonIsotope:"النظير الشائع",
     sheet:"بطاقة", at25:"عند 25 °م", undetermined:"غير محدّد",
     atomicMass:"الكتلة الذرّية", electroneg:"الكهرسلبية", melting:"نقطة الانصهار",
@@ -1344,7 +1405,7 @@ const I18N = {
     realLife:"في الحياة الواقعية:", where:"أين يوجد:", techInterest:"الأهمية التقنية:", namedAfter:"سُمّي تكريمًا لـ",
     proton:"بروتون", neutronsLab:"نيوترونات", reset:"إعادة", goTo:"اذهب إلى العنصر",
     mapTitle:"الخريطة تنكشف", explored:"مُستكشَف", mapHint:"اضغط على عنصر لاستكشافه.",
-    supportTitle:"ادعم Chemistry Quest", supportText:"وراء هذا التطبيق قناعة: العلم مِلكٌ للجميع. ادعم المشروع، وكن ناقلًا للمعرفة بدورك.", supportPick:"اختر الوسيلة التي تناسبك:", supportHint:"اضغط على شعار لإظهار الرقم", supportCopied:"تم نسخ الرقم \u2713", supportThanks:"شكرًا لأنك ناقلٌ للمعرفة أيضًا. \ud83d\ude4f",
+    supportTitle:"ادعم Chemistry Quest", supportText:"وراء هذا التطبيق قناعة: العلم مِلكٌ للجميع. ادعم المشروع، وكن ناقلًا للمعرفة بدورك.", supportPick:"اختر الوسيلة التي تناسبك:", supportHint:"اضغط على شعار لإظهار الرقم", supportCopied:"تم نسخ الرقم \u2713", supportThanks:"شكرًا لأنك ناقلٌ للمعرفة أيضًا.\u00a0\ud83d\ude4f",
     contactTitle:"تواصل", contactLine:"سؤال؟ اتصل أو اكتب:",
     atomHint:"اسحب للتدوير — اقرص/مرّر للتكبير حتى داخل النواة", rotate:"التدوير", orbits:"المدارات", quarks:"كواركات", subshells:"الأغلفة الفرعية",
     atomicNumber:"العدد الذرّي", antiquity:"معروف منذ العصور القديمة",
@@ -1917,14 +1978,299 @@ const SUPPORT = [
   { id: "amana", label: "AMANA", kind: "tel", value: "+22788961209", display: "+227 88 96 12 09", color: "#2FA84F", logo: "data:image/png;base64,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" },
 ];
 
+/* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
+const APP_URL = "https://chimie.kotchami.com/";
+const APP_VERSION = "31";
+const STORE_KEY = "cq:v1";
+
+/* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
+function readDeepLink() {
+  const out = {};
+  try {
+    const p = new URLSearchParams(window.location.search);
+    const z = parseInt(p.get("z"), 10);
+    if (z >= 1 && z <= 118) {
+      out.z = z;
+      const b = chargeBounds(z);
+      const q = parseInt(p.get("q"), 10);
+      out.q = Number.isFinite(q) ? clamp(q, b.min, b.max) : 0;
+      const n = parseInt(p.get("n"), 10);
+      out.n = Number.isFinite(n) && n >= 0 && n <= 300 ? n : null;
+    }
+    const l = p.get("l");
+    if (l === "fr" || l === "en" || l === "ar") out.lang = l;
+    if (p.get("mode") === "defi") out.mode = "defi";
+  } catch (e) {}
+  return out;
+}
+const DEEP = readDeepLink();
+
+/* Mémoire locale (langue, progression) — tout est protégé : le stockage peut être bloqué (navigation privée…). */
+function loadStore() {
+  try {
+    const s = JSON.parse(window.localStorage.getItem(STORE_KEY) || "{}");
+    return s && typeof s === "object" ? s : {};
+  } catch (e) { return {}; }
+}
+const STORED = loadStore();
+function detectLang() {
+  try {
+    const l = (navigator.language || "fr").slice(0, 2).toLowerCase();
+    return l === "ar" || l === "en" ? l : "fr";
+  } catch (e) { return "fr"; }
+}
+
+/* Copie fiable : API moderne, sinon ancienne méthode (vieux navigateurs, contextes restreints). */
+async function copyText(t) {
+  try { await navigator.clipboard.writeText(t); return true; } catch (e) {}
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = t; ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none;";
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, t.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return !!ok;
+  } catch (e) { return false; }
+}
+
+/* --- QR code : généré dans l'app (aucun service externe, fonctionne hors connexion) --- */
+function qrMatrix(text) {
+  const q = qrcode(0, "M");            // niveau de correction M : bon compromis taille / robustesse
+  q.addData(text);
+  q.make();
+  const n = q.getModuleCount();
+  const rows = [];
+  for (let r = 0; r < n; r++) {
+    const row = [];
+    for (let c = 0; c < n; c++) row.push(q.isDark(r, c));
+    rows.push(row);
+  }
+  return rows;
+}
+const QR_QUIET = 4;                    // zone calme réglementaire : 4 modules
+function QrCode({ text, label }) {
+  const m = useMemo(() => qrMatrix(text), [text]);
+  const n = m.length, s = n + QR_QUIET * 2;
+  // Chaque module mesure un nombre ENTIER de pixels : un QR étiré à une taille fractionnaire donne des modules
+  // de largeurs inégales, que certains lecteurs (surtout sur les écrans à faible densité) lisent moins bien.
+  const [vw, setVw] = useState(() => (typeof window !== "undefined" ? window.innerWidth : 390));
+  useEffect(() => {
+    const on = () => setVw(window.innerWidth);
+    window.addEventListener("resize", on);
+    return () => window.removeEventListener("resize", on);
+  }, []);
+  const cell = Math.max(3, Math.floor(Math.min(240, Math.floor(vw * 0.72) - 20) / s));
+  const px = cell * s;
+  let d = "";
+  for (let r = 0; r < n; r++) {
+    let c = 0;
+    while (c < n) {
+      if (m[r][c]) {
+        let e = c;
+        while (e < n && m[r][e]) e++;
+        d += `M${c + QR_QUIET} ${r + QR_QUIET}h${e - c}v1h-${e - c}z`;
+        c = e;
+      } else c++;
+    }
+  }
+  return (
+    <svg className="cq-qr" width={px} height={px} viewBox={`0 0 ${s} ${s}`} role="img" aria-label={label} shapeRendering="crispEdges">
+      <rect width={s} height={s} fill="#ffffff" />
+      <path d={d} fill="#0b1430" />
+    </svg>
+  );
+}
+
+/* Affiche QR (PNG 1080×1350) à partager ou à imprimer. */
+function roundRectPath(x, cx, cy, w, h, r) {
+  x.beginPath();
+  x.moveTo(cx + r, cy);
+  x.arcTo(cx + w, cy, cx + w, cy + h, r);
+  x.arcTo(cx + w, cy + h, cx, cy + h, r);
+  x.arcTo(cx, cy + h, cx, cy, r);
+  x.arcTo(cx, cy, cx + w, cy, r);
+  x.closePath();
+}
+async function makePoster({ url, lang, headline, scanLine, tagline }) {
+  const m = qrMatrix(url);
+  const W = 1080, H = 1350;
+  const cv = document.createElement("canvas");
+  cv.width = W; cv.height = H;
+  const x = cv.getContext("2d");
+  try { await document.fonts.ready; } catch (e) {}
+  const serif = '"Cormorant Garamond", Georgia, "Times New Roman", serif';
+  const sans = '"Space Grotesk", "Segoe UI", Roboto, Arial, sans-serif';
+  const rtl = lang === "ar";
+  const spaced = (px) => { try { x.letterSpacing = px; } catch (e) {} };
+
+  const g = x.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, "#16224d"); g.addColorStop(0.45, "#0c1430"); g.addColorStop(1, "#070b1c");
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.strokeStyle = "rgba(216,177,90,.55)"; x.lineWidth = 3;
+  roundRectPath(x, 40, 40, W - 80, H - 80, 38); x.stroke();
+
+  x.textAlign = "center"; x.textBaseline = "alphabetic";
+  x.direction = rtl ? "rtl" : "ltr";
+  x.fillStyle = "#e8c46a"; x.font = `600 38px ${serif}`; spaced("14px");
+  x.fillText("KOTCHAMI", W / 2 + 7, 150);
+  spaced("0px");
+  x.fillStyle = "#ffffff"; x.font = `600 104px ${serif}`;
+  x.fillText("Chemistry Quest", W / 2, 275);
+  x.fillStyle = "#cfe0ff"; x.font = `400 40px ${sans}`;
+  x.fillText(headline, W / 2, 352, W - 160);
+  x.direction = "ltr";
+
+  const ms = Math.floor(600 / (m.length + QR_QUIET * 2));
+  const qrSize = ms * (m.length + QR_QUIET * 2);
+  const tile = qrSize + 44, tx = Math.round((W - tile) / 2), ty = 400;
+  x.fillStyle = "#ffffff"; roundRectPath(x, tx, ty, tile, tile, 34); x.fill();
+  const ox = tx + 22 + QR_QUIET * ms, oy = ty + 22 + QR_QUIET * ms;
+  x.fillStyle = "#0b1430";
+  for (let r = 0; r < m.length; r++)
+    for (let c = 0; c < m.length; c++)
+      if (m[r][c]) x.fillRect(ox + c * ms, oy + r * ms, ms, ms);
+
+  x.direction = rtl ? "rtl" : "ltr";
+  x.fillStyle = "#eaf0fb"; x.font = `500 44px ${sans}`;
+  x.fillText(scanLine, W / 2, ty + tile + 84, W - 160);
+  x.direction = "ltr";
+  x.fillStyle = "#e8c778"; x.font = `500 46px ${sans}`;
+  x.fillText("chimie.kotchami.com", W / 2, ty + tile + 150);
+  x.fillStyle = "#cdab63"; x.font = `italic 500 36px ${serif}`;
+  x.fillText(tagline + " · Soli Deo Gloria", W / 2, H - 84, W - 140);
+  return new Promise((resolve) => cv.toBlob((b) => resolve(b), "image/png"));
+}
+/* Partage direct du PNG quand l'appareil le permet (WhatsApp, etc.), sinon téléchargement. */
+async function deliverPoster(blob) {
+  try {
+    const file = new File([blob], "chemistry-quest-qr.png", { type: "image/png" });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({ files: [file], title: "Chemistry Quest" });
+      return "shared";
+    }
+  } catch (e) {
+    if (e && e.name === "AbortError") return "cancel";
+  }
+  const u = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = u; a.download = "chemistry-quest-qr.png";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(() => URL.revokeObjectURL(u), 5000);
+  return "saved";
+}
+
+/* --- Appareil de l'utilisateur : pour afficher le bon mode d'emploi d'installation --- */
+function detectPlatform() {
+  const nav = typeof navigator !== "undefined" ? navigator : {};
+  const ua = nav.userAgent || "";
+  const iPadDesktop = /Macintosh/.test(ua) && nav.maxTouchPoints > 1;   // iPadOS se présente comme un Mac
+  const ios = /iPhone|iPad|iPod/.test(ua) || iPadDesktop;
+  const android = /Android/i.test(ua);
+  const os = ios ? "ios" : android ? "android" : /Windows/i.test(ua) ? "windows" : /CrOS/.test(ua) ? "chromeos"
+    : /Macintosh/.test(ua) ? "mac" : /Linux/.test(ua) ? "linux" : "other";
+  const edge = /Edg(e|A|iOS)?\//.test(ua);
+  const firefox = /Firefox|FxiOS/.test(ua);
+  const samsung = /SamsungBrowser/.test(ua);
+  const opera = /OPR\/|Opera/.test(ua);
+  const chrome = !edge && !opera && !samsung && /Chrome|CriOS/.test(ua);
+  const safari = !chrome && !edge && !firefox && !opera && !samsung && /Safari/.test(ua);
+  const browser = edge ? "edge" : samsung ? "samsung" : firefox ? "firefox" : opera ? "opera"
+    : chrome ? "chrome" : safari ? "safari" : "other";
+  let standalone = false;
+  try {
+    standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || nav.standalone === true;
+  } catch (e) {}
+  return { os, browser, standalone };
+}
+const DEVICE_NAMES = { ios: "iPhone / iPad", android: "Android", windows: "Windows", mac: "Mac", linux: "Linux", chromeos: "Chromebook" };
+const BROWSER_NAMES = { chrome: "Chrome", edge: "Edge", safari: "Safari", firefox: "Firefox", samsung: "Samsung Internet", opera: "Opera" };
+
+function installGuide(p, lang) {
+  const t = (fr, en, ar) => T3(lang, fr, en, ar);
+  const { os, browser } = p;
+  if (os === "ios") return [
+    t("Ouvre cette page dans Safari.", "Open this page in Safari.", "افتح هذه الصفحة في متصفّح Safari."),
+    t("Touche le bouton Partager (le carré avec une flèche vers le haut).", "Tap the Share button (the square with an arrow pointing up).", "اضغط على زر المشاركة (المربّع الذي يخرج منه سهم إلى الأعلى)."),
+    t("Choisis « Sur l'écran d'accueil », puis « Ajouter ».", "Choose “Add to Home Screen”, then “Add”.", "اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة»."),
+  ];
+  if (os === "android") {
+    if (browser === "firefox") return [
+      t("Ouvre le menu ⋮ de Firefox.", "Open the Firefox ⋮ menu.", "افتح قائمة ⋮ في Firefox."),
+      t("Touche « Installer ».", "Tap “Install”.", "اضغط على «تثبيت»."),
+      t("Confirme : l'icône apparaît sur ton écran d'accueil.", "Confirm: the icon appears on your home screen.", "أكّد: ستظهر الأيقونة على شاشتك الرئيسية."),
+    ];
+    if (browser === "samsung") return [
+      t("Ouvre le menu ≡ de Samsung Internet.", "Open the Samsung Internet ≡ menu.", "افتح قائمة ≡ في Samsung Internet."),
+      t("Touche « Ajouter la page à », puis « Écran d'accueil ».", "Tap “Add page to”, then “Home screen”.", "اضغط «إضافة الصفحة إلى» ثم «الشاشة الرئيسية»."),
+      t("Confirme avec « Ajouter ».", "Confirm with “Add”.", "أكّد بالضغط على «إضافة»."),
+    ];
+    return [
+      t("Touche le bouton « Installer » ci-dessus, s'il s'affiche.", "Tap the “Install” button above, if it is shown.", "اضغط على زر «تثبيت» أعلاه إن ظهر."),
+      t("Sinon, ouvre le menu ⋮ du navigateur.", "Otherwise, open the browser ⋮ menu.", "وإلا افتح قائمة ⋮ في المتصفّح."),
+      t("Choisis « Installer l'application » (ou « Ajouter à l'écran d'accueil »).", "Choose “Install app” (or “Add to Home screen”).", "اختر «تثبيت التطبيق» (أو «إضافة إلى الشاشة الرئيسية»)."),
+    ];
+  }
+  // ordinateurs : Windows, Mac, Linux, Chromebook
+  if (browser === "safari") return [
+    t("Dans Safari 17 ou plus récent, ouvre le menu « Fichier ».", "In Safari 17 or newer, open the “File” menu.", "في Safari 17 أو أحدث، افتح قائمة «ملف»."),
+    t("Choisis « Ajouter au Dock ».", "Choose “Add to Dock”.", "اختر «إضافة إلى Dock»."),
+    t("Confirme : l'application s'ouvre dans sa propre fenêtre.", "Confirm: the app opens in its own window.", "أكّد: سيُفتح التطبيق في نافذته الخاصة."),
+  ];
+  if (browser === "firefox" && os === "windows") return [
+    // Firefox pour Windows gère les applications web depuis la version 143 (source : support.mozilla.org)
+    t("Dans Firefox 143 ou plus récent, clique sur le bouton d'application web qui apparaît dans la barre d'adresse.", "In Firefox 143 or newer, click the web app button that appears in the address bar.", "في Firefox 143 أو أحدث، اضغط على زر تطبيق الويب الذي يظهر في شريط العنوان."),
+    t("Firefox l'installe : elle apparaît dans la barre des tâches et dans le menu Démarrer.", "Firefox installs it: it appears on the taskbar and in the Start menu.", "يثبّته Firefox: سيظهر في شريط المهام وفي قائمة «ابدأ»."),
+    t("Si Windows propose de l'épingler à la barre des tâches, accepte.", "If you are asked to pin it to the taskbar, accept.", "إذا عُرض عليك تثبيته في شريط المهام، فوافق."),
+  ];
+  if (browser === "firefox") return [
+    t("Firefox ne permet pas encore d'installer une application web sur ce système.", "Firefox cannot yet install web apps on this system.", "لا يتيح Firefox بعدُ تثبيت تطبيقات الويب على هذا النظام."),
+    t("Ouvre cette page avec Chrome ou Edge (ou Safari sur Mac) pour l'installer.", "Open this page with Chrome or Edge (or Safari on Mac) to install it.", "افتح هذه الصفحة بمتصفّح Chrome أو Edge (أو Safari على ماك) لتثبيتها."),
+    t("Ou ajoute-la simplement à tes favoris (Ctrl + D, ou ⌘ + D sur Mac).", "Or simply bookmark it (Ctrl + D, or ⌘ + D on Mac).", "أو أضفها إلى المفضّلة (Ctrl + D، أو ⌘ + D على ماك)."),
+  ];
+  if (browser === "edge") return [
+    t("Regarde à droite de la barre d'adresse : clique sur l'icône d'installation (un écran avec une flèche).", "Look at the right end of the address bar: click the install icon (a screen with an arrow).", "انظر إلى يمين شريط العنوان: اضغط على أيقونة التثبيت (شاشة عليها سهم)."),
+    t("Ou ouvre le menu « … », choisis « Applications », puis « Installer ce site en tant qu'application ».", "Or open the “…” menu, choose “Apps”, then “Install this site as an app”.", "أو افتح قائمة «…» واختر «التطبيقات» ثم «تثبيت هذا الموقع كتطبيق»."),
+    t("Confirme : l'application s'ouvre dans sa propre fenêtre.", "Confirm: the app opens in its own window.", "أكّد: سيُفتح التطبيق في نافذته الخاصة."),
+  ];
+  return [
+    t("Regarde à droite de la barre d'adresse : clique sur l'icône d'installation (un écran avec une flèche).", "Look at the right end of the address bar: click the install icon (a screen with an arrow).", "انظر إلى يمين شريط العنوان: اضغط على أيقونة التثبيت (شاشة عليها سهم)."),
+    t("Sinon, ouvre le menu ⋮ et cherche l'entrée « Installer… » (souvent sous « Enregistrer et partager »).", "Otherwise, open the ⋮ menu, choose “Cast, save, and share”, then “Install page as app…”.", "وإلا افتح قائمة ⋮ وابحث عن خيار «تثبيت…» (غالبًا ضمن «حفظ ومشاركة»)."),
+    t("Confirme : l'application s'ouvre dans sa propre fenêtre.", "Confirm: the app opens in its own window.", "أكّد: سيُفتح التطبيق في نافذته الخاصة."),
+  ];
+}
+
+const ICONS = {
+  copy: <><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></>,
+  check: <polyline points="20 6 9 17 4 12" />,
+  phone: <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />,
+  mail: <><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" /><polyline points="22,6 12,13 2,6" /></>,
+  share: <><circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" /><line x1="8.59" y1="13.51" x2="15.42" y2="17.49" /><line x1="15.41" y1="6.51" x2="8.59" y2="10.49" /></>,
+  download: <><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></>,
+  phoneDevice: <><rect x="5" y="2" width="14" height="20" rx="2.5" /><line x1="12" y1="18" x2="12.01" y2="18" /></>,
+  chat: <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />,
+  send: <><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></>,
+  qr: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1" /></>,
+  heart: <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />,
+  refresh: <><polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" /></>,
+};
+function Icon({ name, size = 18 }) {
+  return (
+    <svg className="cq-ico" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{ICONS[name]}</svg>
+  );
+}
+
 export default function ChemistryQuest() {
-  const [Z, setZ] = useState(6); // on démarre sur le carbone, cœur du vivant
+  const [Z, setZ] = useState(DEEP.z || 6); // on démarre sur le carbone, cœur du vivant (ou l'atome du lien partagé)
   const elem = ELEMENTS[Z - 1];
   const [sym, name, A] = elem;
   const cat = catOf(Z);
   const color = CATS[cat].c;
   // Ion : la charge n'est valable que pour l'élément où elle a été fixée (pas de fausse réussite après un changement de Z)
-  const [ion, setIon] = useState({ z: 6, q: 0 });
+  const [ion, setIon] = useState({ z: DEEP.z || 6, q: DEEP.z ? DEEP.q || 0 : 0 });
+  const deepRef = useRef(DEEP.z ? DEEP : null);   // lien partagé : appliqué une seule fois, au premier rendu
   const charge = ion.z === Z ? ion.q : 0;
   const bounds = chargeBounds(Z);
   const changeCharge = (d) => setIon((prev) => {
@@ -1935,11 +2281,15 @@ export default function ChemistryQuest() {
   const electrons = Z - charge;
   const shells = useMemo(() => shellsFor(Z, charge), [Z, charge]);
   const typicalN = A - Z;
-  const [neutrons, setNeutrons] = useState(typicalN);
-  const [visited, setVisited] = useState(() => new Set([6]));
+  const [neutrons, setNeutrons] = useState(DEEP.z && DEEP.n !== null && DEEP.n !== undefined ? DEEP.n : typicalN);
+  const [visited, setVisited] = useState(() => {
+    const s = new Set(Array.isArray(STORED.visited) ? STORED.visited.filter((v) => Number.isInteger(v) && v >= 1 && v <= 118) : []);
+    s.add(DEEP.z || 6);
+    return s;
+  });
 
   // Mode Défi
-  const [mode, setMode] = useState("explore"); // 'explore' | 'defi'
+  const [mode, setMode] = useState(DEEP.mode === "defi" ? "defi" : "explore"); // 'explore' | 'defi'
   const [partie, setPartie] = useState(null);   // catégorie choisie
   const [challenge, setChallenge] = useState(null);
   const [solved, setSolved] = useState(false);
@@ -1949,7 +2299,8 @@ export default function ChemistryQuest() {
   const [done, setDone] = useState(0);
 
   // Langue (FR / EN)
-  const [lang, setLang] = useState("fr");
+  // Priorité : lien partagé > dernier choix mémorisé > langue de l'appareil
+  const [lang, setLang] = useState(() => DEEP.lang || (STORED.lang === "fr" || STORED.lang === "en" || STORED.lang === "ar" ? STORED.lang : detectLang()));
   const L = I18N[lang];
   const isEN = lang === "en";
   const m3 = (fr, en, ar) => (lang === "ar" ? ar : lang === "en" ? en : fr);
@@ -1967,16 +2318,24 @@ export default function ChemistryQuest() {
 
   // Soutien : on révèle (et copie) le numéro au toucher d'un logo
   const [revealed, setRevealed] = useState(null);
-  const pickSupport = async (m) => {
-    setRevealed(m);
-    try { await navigator.clipboard.writeText(m.value); } catch (e) {}
+  const [copiedKey, setCopiedKey] = useState("");          // "support" | "link" : retour visuel après une copie
+  const flashCopied = (key) => {
+    setCopiedKey(key);
+    setTimeout(() => setCopiedKey((k) => (k === key ? "" : k)), 2200);
+  };
+  const pickSupport = (m) => setRevealed((cur) => (cur && cur.id === m.id ? null : m));
+  const copySupport = async () => {
+    if (revealed && (await copyText(revealed.value))) flashCopied("support");
   };
 
-  // Bouton d'installation PWA : on capte l'événement natif du navigateur
-  const [installEvt, setInstallEvt] = useState(null);
+  // Installation : événement natif quand le navigateur le propose, sinon mode d'emploi adapté à l'appareil
+  // (index.html garde l'événement dans window.__cqInstallEvt s'il est arrivé avant le démarrage de l'application)
+  const [installEvt, setInstallEvt] = useState(() => (typeof window !== "undefined" && window.__cqInstallEvt) || null);
+  const [platform] = useState(() => detectPlatform());
+  const [standalone, setStandalone] = useState(platform.standalone);
   useEffect(() => {
     const onPrompt = (e) => { e.preventDefault(); setInstallEvt(e); };
-    const onInstalled = () => setInstallEvt(null);
+    const onInstalled = () => { setInstallEvt(null); setStandalone(true); };
     window.addEventListener("beforeinstallprompt", onPrompt);
     window.addEventListener("appinstalled", onInstalled);
     return () => {
@@ -1986,19 +2345,56 @@ export default function ChemistryQuest() {
   }, []);
   const doInstall = async () => {
     if (!installEvt) return;
-    installEvt.prompt();
-    try { await installEvt.userChoice; } catch (e) {}
+    try { installEvt.prompt(); await installEvt.userChoice; } catch (e) {}
+    window.__cqInstallEvt = null;       // l'événement ne peut servir qu'une fois
     setInstallEvt(null);
   };
 
+  // Fenêtre « Partager / Installer »
+  const [panel, setPanel] = useState(null);                // null | "share" | "install"
+  const [shareKind, setShareKind] = useState("app");       // "app" | "defi" | "atom"
+  const [posterState, setPosterState] = useState("");      // "" | "busy" | "saved" | "shared"
+  const closePanel = () => setPanel(null);
+  const openPanel = (which) => { setPanel(which); setPosterState(""); };
+  const canNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
+
+  // Mises à jour : signaux envoyés par le service worker (voir entry.jsx)
+  const [toast, setToast] = useState("");                  // "" | "update" | "offline"
+  useEffect(() => {
+    const onUpdate = () => setToast("update");
+    const onOffline = () => {
+      setToast((t) => (t === "update" ? t : "offline"));
+      setTimeout(() => setToast((t) => (t === "offline" ? "" : t)), 5000);
+    };
+    window.addEventListener("cq:update-ready", onUpdate);
+    window.addEventListener("cq:offline-ready", onOffline);
+    if (window.__cqUpdateReady) onUpdate();                // le signal est parfois arrivé avant le montage
+    return () => {
+      window.removeEventListener("cq:update-ready", onUpdate);
+      window.removeEventListener("cq:offline-ready", onOffline);
+    };
+  }, []);
+
+  // Recherche d'un élément (nom, symbole ou numéro)
+  const [query, setQuery] = useState("");
+
   const startDefi = () => { setMode("defi"); setPartie(null); setChallenge(null); };
+  // Un défi déjà réussi par l'atome affiché au moment où il apparaît ne rapporterait des points sans rien faire :
+  // on en tire un autre (jusqu'à 15 essais) tant que l'atome courant le satisfait.
+  const freshChallenge = (id) => {
+    const gen = catGen(id);
+    const metNow = (c) => (c.ion ? c.check(Z, neutrons, charge) : charge === 0 && c.check(Z, neutrons, 0));
+    let c = gen(lang);
+    for (let i = 0; i < 15 && metNow(c); i++) c = gen(lang);
+    return c;
+  };
   const selectPartie = (id) => {
-    setPartie(id); setChallenge(catGen(id)(lang));
+    setPartie(id); setChallenge(freshChallenge(id));
     setSolved(false); setHintShown(false);
   };
   const backToMenu = () => { setPartie(null); setChallenge(null); setSolved(false); };
   const nextChallenge = () => {
-    setChallenge(catGen(partie)(lang));
+    setChallenge(freshChallenge(partie));
     setSolved(false); setHintShown(false);
   };
 
@@ -2031,10 +2427,47 @@ export default function ChemistryQuest() {
 
   // À chaque changement d'élément : neutrons = isotope courant + mémoire d'exploration
   useEffect(() => {
-    setNeutrons(A - Z);
-    setIon({ z: Z, q: 0 });
+    const d = deepRef.current;
+    if (d && d.z === Z) {          // premier rendu d'un lien partagé : on garde l'ion et l'isotope reçus
+      deepRef.current = null;
+      setNeutrons(d.n !== null && d.n !== undefined ? d.n : A - Z);
+      setIon({ z: Z, q: d.q || 0 });
+    } else {
+      setNeutrons(A - Z);
+      setIon({ z: Z, q: 0 });
+    }
     setVisited((s) => { const n = new Set(s); n.add(Z); return n; });
   }, [Z, A]);
+
+  // Mémoire locale : langue et exploration survivent à la fermeture (silencieux si le stockage est bloqué)
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({ lang, visited: Array.from(visited) }));
+    } catch (e) {}
+  }, [lang, visited]);
+
+  // Le lien partagé a été lu : on nettoie l'adresse pour qu'un simple rechargement ne rejoue pas l'ancien état
+  useEffect(() => {
+    try {
+      if (window.location.search) window.history.replaceState(null, "", window.location.pathname + window.location.hash);
+    } catch (e) {}
+  }, []);
+
+  // Fenêtre ouverte : Échap pour fermer, défilement de la page figé, focus sur la fenêtre
+  const panelRef = useRef(null);
+  useEffect(() => {
+    if (!panel) return undefined;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKey = (e) => { if (e.key === "Escape") setPanel(null); };
+    window.addEventListener("keydown", onKey);
+    const t = setTimeout(() => { if (panelRef.current) panelRef.current.focus(); }, 30);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKey);
+      clearTimeout(t);
+    };
+  }, [panel]);
 
   const pos = gridPos(Z);
   const period = periodOf(Z);
@@ -2065,6 +2498,64 @@ export default function ChemistryQuest() {
 
   const jump = (z) => setZ(Math.max(1, Math.min(118, z)));
 
+  // --- Partage : le lien reprend la langue courante et, pour « cet atome », l'élément, l'ion et l'isotope affichés ---
+  const buildShareUrl = (kind) => {
+    const p = [];
+    if (kind === "atom") {
+      p.push("z=" + Z);
+      if (charge !== 0) p.push("q=" + charge);
+      if (isIsotope) p.push("n=" + neutrons);
+    }
+    if (kind === "defi") p.push("mode=defi");
+    p.push("l=" + lang);
+    return APP_URL + "?" + p.join("&");
+  };
+  const shareUrl = buildShareUrl(shareKind);
+  const atomShareName = `${dispName} (${sym}${chargeStr(charge)})`;
+  const shareText = shareKind === "atom" ? L.shareMsgAtom.replace("{a}", atomShareName)
+    : shareKind === "defi" ? L.shareMsgDefi : L.shareMsgApp;
+  const shareTo = (net) => {
+    const u = encodeURIComponent(shareUrl), t = encodeURIComponent(shareText);
+    const href = net === "whatsapp" ? `https://wa.me/?text=${encodeURIComponent(shareText + " " + shareUrl)}`
+      : net === "telegram" ? `https://t.me/share/url?url=${u}&text=${t}`
+      : net === "facebook" ? `https://www.facebook.com/sharer/sharer.php?u=${u}`
+      : `mailto:?subject=${encodeURIComponent("Chemistry Quest")}&body=${encodeURIComponent(shareText + "\n\n" + shareUrl)}`;
+    if (net === "email") window.location.href = href;          // mailto : pas d'onglet vide
+    else window.open(href, "_blank", "noopener");
+  };
+  const nativeShare = async () => {
+    try { await navigator.share({ title: "Chemistry Quest", text: shareText, url: shareUrl }); } catch (e) {}
+  };
+  const copyShareLink = async () => { if (await copyText(shareUrl)) flashCopied("link"); };
+  const savePoster = async () => {
+    setPosterState("busy");
+    try {
+      const blob = await makePoster({
+        url: shareUrl, lang, headline: L.posterHeadline, scanLine: L.posterScan,
+        tagline: "L'empreinte des passeurs",   // signature de la marque : la même dans toutes les langues
+      });
+      const r = await deliverPoster(blob);
+      setPosterState(r === "shared" ? "shared" : r === "saved" ? "saved" : "");
+    } catch (e) { setPosterState(""); }
+  };
+
+  // --- Recherche d'un élément ---
+  const norm = (s) => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+  const results = useMemo(() => {
+    const q = norm(query);
+    if (!q) return [];
+    const out = [];
+    for (let z = 1; z <= 118 && out.length < 6; z++) {
+      const e = ELEMENTS[z - 1];
+      const names = [e[1], NM(z, "fr"), NM(z, "en"), NM(z, "ar")].map(norm);
+      const hit = String(z) === q || norm(e[0]) === q || names.some((n) => n.startsWith(q))
+        || (q.length >= 3 && names.some((n) => n.includes(q)));
+      if (hit) out.push(z);
+    }
+    return out;
+  }, [query]);
+  const pickResult = (z) => { jump(z); setQuery(""); };
+
   return (
     <div className={"cq-root" + (lang === "ar" ? " cq-rtl" : "")} dir={lang === "ar" ? "rtl" : "ltr"}>
       <style>{CSS}</style>
@@ -2088,8 +2579,28 @@ export default function ChemistryQuest() {
 
       <p className="cq-lede">{L.lede}</p>
 
-      {installEvt && (
-        <button className="cq-install" onClick={doInstall}>⤓ {L.install}</button>
+      {/* BARRE D'ACTIONS : installer · partager */}
+      <div className="cq-actions">
+        {!standalone && (
+          <button className="cq-act cq-act-gold" onClick={() => (installEvt ? doInstall() : openPanel("install"))}>
+            <Icon name="download" size={16} /><span>{L.install}</span>
+          </button>
+        )}
+        <button className="cq-act" onClick={() => openPanel("share")}>
+          <Icon name="qr" size={16} /><span>{L.share}</span>
+        </button>
+      </div>
+
+      {/* BANDEAU : nouvelle version / prête hors connexion */}
+      {toast && (
+        <div className={"cq-toast" + (toast === "update" ? " cq-toast-update" : "")} role="status" aria-live="polite">
+          <span>{toast === "update" ? L.updateReady : L.offlineReady}</span>
+          {toast === "update" && (
+            <button className="cq-toast-btn" onClick={() => window.location.reload()}>
+              <Icon name="refresh" size={14} />{L.updateBtn}
+            </button>
+          )}
+        </div>
       )}
 
       {/* SÉLECTEUR DE MODE */}
@@ -2099,6 +2610,30 @@ export default function ChemistryQuest() {
         <button className={"cq-mode" + (mode === "defi" ? " on" : "")}
                 onClick={startDefi}>{L.defi}</button>
       </div>
+
+      {/* RECHERCHE (mode explorer seulement : en défi, trouver l'élément fait partie du jeu) */}
+      {mode === "explore" && (
+        <div className="cq-search">
+          <input className="cq-search-in" type="search" inputMode="search" autoComplete="off" spellCheck="false"
+                 value={query} onChange={(e) => setQuery(e.target.value)}
+                 onKeyDown={(e) => { if (e.key === "Enter" && results.length) pickResult(results[0]); if (e.key === "Escape") setQuery(""); }}
+                 placeholder={L.searchPh} aria-label={L.searchLabel} />
+          {query.trim() !== "" && (
+            <ul className="cq-search-list" role="listbox" aria-label={L.searchLabel}>
+              {results.length === 0 && <li className="cq-search-none">{L.searchNone}</li>}
+              {results.map((z) => (
+                <li key={z} role="option" aria-selected="false">
+                  <button className="cq-search-item" onClick={() => pickResult(z)}>
+                    <span className="cq-search-sym" style={{ color: CATS[catOf(z)].c }} dir="ltr">{ELEMENTS[z - 1][0]}</span>
+                    <span className="cq-search-name">{NM(z, lang)}</span>
+                    <span className="cq-search-z">{z}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       {/* MENU DES CATÉGORIES */}
       {mode === "defi" && !partie && (
@@ -2250,7 +2785,7 @@ export default function ChemistryQuest() {
           <span className="cq-sheet-title">{L.sheet} · {dispName}</span>
           <span className="cq-state">
             <i style={{ background: STATE_COLOR[state] }} />
-            {stLabel} {L.at25}
+            <span className="cq-state-w">{stLabel}</span> {L.at25}
           </span>
         </div>
         <div className="cq-sheet-grid">
@@ -2387,29 +2922,43 @@ export default function ChemistryQuest() {
       </section>
 
       {/* SOUTIEN */}
-      <section className="cq-support">
-        <div className="cq-support-title">{L.supportTitle}</div>
+      <section className="cq-support" aria-labelledby="cq-support-h">
+        <div className="cq-support-heart" aria-hidden="true"><Icon name="heart" size={20} /></div>
+        <h2 className="cq-support-title" id="cq-support-h">{L.supportTitle}</h2>
         <p className="cq-support-text">{L.supportText}</p>
         <div className="cq-support-pick">{L.supportPick}</div>
-        <div className="cq-support-logos">
+        <div className={"cq-support-logos" + (revealed ? " has-pick" : "")} role="group" aria-label={L.supportPick}>
           {SUPPORT.map((m) => (
-            <button key={m.id}
+            <button key={m.id} type="button"
                     className={"cq-logo-btn" + (revealed && revealed.id === m.id ? " on" : "")}
-                    onClick={() => pickSupport(m)} style={{ "--mc": m.color }}
-                    aria-label={m.label}>
-              <img className="cq-logo-img" src={m.logo} alt={m.label} />
+                    onClick={() => pickSupport(m)} style={{ "--mc": m.color, "--mc-soft": m.color + "22", "--mc-glow": m.color + "88" }}
+                    aria-pressed={!!(revealed && revealed.id === m.id)} aria-label={m.label}>
+              <img className="cq-logo-img" src={m.logo} alt="" width="56" height="56" />
               <span className="cq-logo-name">{m.label}</span>
             </button>
           ))}
         </div>
-        <div className={"cq-support-reveal" + (revealed ? " show" : "")}>
+        <div className={"cq-support-card" + (revealed ? " show" : "")} style={revealed ? { "--mc": revealed.color, "--mc-soft": revealed.color + "22", "--mc-glow": revealed.color + "66" } : undefined}
+             aria-live="polite">
           {revealed ? (
             <>
-              <span className="cq-reveal-num">{revealed.display || revealed.value}</span>
-              <span className="cq-reveal-copied">{L.supportCopied}</span>
+              <div className="cq-sc-head">
+                <img className="cq-sc-logo" src={revealed.logo} alt="" width="28" height="28" />
+                <span className="cq-sc-name">{revealed.label}</span>
+                <button type="button" className="cq-sc-hide" onClick={() => setRevealed(null)}>{L.supportHide}</button>
+              </div>
+              <button type="button" className="cq-sc-num" dir="ltr" onClick={copySupport}
+                      aria-label={L.copyBtn + " " + (revealed.display || revealed.value)}>
+                {revealed.display || revealed.value}
+              </button>
+              <button type="button" className={"cq-sc-copy" + (copiedKey === "support" ? " done" : "")} onClick={copySupport}>
+                <Icon name={copiedKey === "support" ? "check" : "copy"} size={15} />
+                <span>{copiedKey === "support" ? L.copiedShort : L.copyBtn}</span>
+              </button>
+              <div className="cq-sc-how">{L.supportHow}</div>
             </>
           ) : (
-            <span className="cq-reveal-hint">{L.supportHint}</span>
+            <div className="cq-sc-hint">{L.supportHint}</div>
           )}
         </div>
         <div className="cq-support-thanks">{L.supportThanks}</div>
@@ -2428,7 +2977,98 @@ export default function ChemistryQuest() {
       <footer className="cq-footer">
         <div className="cq-foot-brand">Kotchami Ogougbe</div>
         <div className="cq-foot-sdg">Soli Deo Gloria</div>
+        <div className="cq-foot-ver" dir="ltr">v{APP_VERSION}</div>
       </footer>
+
+      {/* FENÊTRE : PARTAGER · INSTALLER */}
+      {panel && (
+        <div className="cq-modal" onMouseDown={(e) => { if (e.target === e.currentTarget) closePanel(); }}>
+          <div className={"cq-modal-card" + (panel === "share" ? " cq-modal-card--share" : "")} role="dialog" aria-modal="true" aria-label={panel === "share" ? L.shareTitle : L.installTitle}
+               tabIndex={-1} ref={panelRef}>
+            <div className="cq-modal-top">
+              <div className="cq-tabs" role="tablist">
+                <button role="tab" aria-selected={panel === "share"} className={"cq-tab" + (panel === "share" ? " on" : "")}
+                        onClick={() => openPanel("share")}><Icon name="qr" size={15} />{L.tabShare}</button>
+                <button role="tab" aria-selected={panel === "install"} className={"cq-tab" + (panel === "install" ? " on" : "")}
+                        onClick={() => openPanel("install")}><Icon name="download" size={15} />{L.tabInstall}</button>
+              </div>
+              <button className="cq-modal-x" onClick={closePanel} aria-label={L.close}>×</button>
+            </div>
+
+            {panel === "share" && (
+              <div className="cq-modal-body">
+                <h2 className="cq-modal-title">{L.shareTitle}</h2>
+                <div className="cq-chips" role="group">
+                  {[["app", L.shareApp], ["defi", L.shareDefi], ["atom", `${L.shareAtom} · ${sym}${chargeStr(charge)}`]].map(([k, lab]) => (
+                    <button key={k} className={"cq-chip" + (shareKind === k ? " on" : "")} aria-pressed={shareKind === k}
+                            onClick={() => setShareKind(k)}>{lab}</button>
+                  ))}
+                </div>
+                <div className="cq-share-grid">
+                <div className="cq-share-qr">
+                  <div className="cq-qr-tile"><QrCode text={shareUrl} label={L.shareQrLabel} /></div>
+                  <p className="cq-qr-scan">{L.shareScan}</p>
+                </div>
+                <div className="cq-share-acts">
+                <div className="cq-link-box" dir="ltr">{shareUrl}</div>
+                <p className="cq-qr-note">{L.shareLangNote}</p>
+
+                <div className="cq-share-row">
+                  <button className={"cq-mb cq-mb-gold" + (copiedKey === "link" ? " done" : "")} onClick={copyShareLink}>
+                    <Icon name={copiedKey === "link" ? "check" : "copy"} size={16} />
+                    <span>{copiedKey === "link" ? L.linkCopied : L.copyLink}</span>
+                  </button>
+                  {canNativeShare && (
+                    <button className="cq-mb" onClick={nativeShare}><Icon name="share" size={16} /><span>{L.shareNative}</span></button>
+                  )}
+                </div>
+                <div className="cq-net-row">
+                  <button className="cq-net cq-net-wa" onClick={() => shareTo("whatsapp")}><Icon name="chat" size={16} />WhatsApp</button>
+                  <button className="cq-net cq-net-tg" onClick={() => shareTo("telegram")}><Icon name="send" size={16} />Telegram</button>
+                  <button className="cq-net cq-net-fb" onClick={() => shareTo("facebook")}><b aria-hidden="true">f</b>Facebook</button>
+                  <button className="cq-net cq-net-ml" onClick={() => shareTo("email")}><Icon name="mail" size={16} />E-mail</button>
+                </div>
+                <button className="cq-mb cq-mb-wide" onClick={savePoster} disabled={posterState === "busy"}>
+                  <Icon name={posterState === "saved" || posterState === "shared" ? "check" : "download"} size={16} />
+                  <span>{posterState === "saved" ? L.posterSaved : posterState === "shared" ? L.posterShared : L.posterBtn}</span>
+                </button>
+                </div>
+                </div>
+              </div>
+            )}
+
+            {panel === "install" && (
+              <div className="cq-modal-body">
+                <h2 className="cq-modal-title">{L.installTitle}</h2>
+                <p className="cq-modal-intro">{L.installIntro}</p>
+                <div className="cq-device">
+                  <Icon name="phoneDevice" size={16} />
+                  <span>{L.installDetected.replace("{d}", [DEVICE_NAMES[platform.os] || "", BROWSER_NAMES[platform.browser] || ""].filter(Boolean).join(" · "))}</span>
+                </div>
+                {standalone ? (
+                  <div className="cq-install-done"><Icon name="check" size={18} />{L.installDone}</div>
+                ) : (
+                  <>
+                    {installEvt && (
+                      <button className="cq-mb cq-mb-gold cq-mb-wide" onClick={doInstall}>
+                        <Icon name="download" size={16} /><span>{L.install}</span>
+                      </button>
+                    )}
+                    <div className="cq-steps-title">{L.installSteps}</div>
+                    <ol className="cq-steps">
+                      {installGuide(platform, lang).map((s, i) => <li key={i}>{s}</li>)}
+                    </ol>
+                  </>
+                )}
+                <p className="cq-qr-note">{L.installEverywhere}</p>
+                <button className="cq-mb cq-mb-wide" onClick={() => openPanel("share")}>
+                  <Icon name="qr" size={16} /><span>{L.shareTitle}</span>
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -2453,7 +3093,7 @@ const CSS = `
 .cq-cols{display:flex;flex-direction:column;}
 .cq-left,.cq-right{min-width:0;}
 
-.cq-stars{position:absolute; inset:0; pointer-events:none; opacity:.5;
+.cq-stars{position:absolute; top:0; right:0; bottom:0; left:0; inset:0; pointer-events:none; opacity:.5;
   background-image:
     radial-gradient(1px 1px at 12% 18%, #fff7, transparent),
     radial-gradient(1px 1px at 80% 12%, #cfe3ff8a, transparent),
@@ -2565,15 +3205,17 @@ const CSS = `
 .cq-id{display:flex;align-items:center;gap:14px;
   margin:8px 4px 0;padding:14px 16px;border-radius:16px;
   background:linear-gradient(160deg,#1a2c5444,#0c193866);
-  border:1px solid #ffffff14;backdrop-filter:blur(6px);}
+  border:1px solid #ffffff14;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);}
 .cq-id-sym{font-family:'Cormorant Garamond',serif;font-weight:700;
   font-size:52px;line-height:.9;color:var(--cc);
+  text-shadow:0 0 22px var(--cc);
   text-shadow:0 0 22px color-mix(in srgb,var(--cc) 45%,transparent);min-width:64px;}
 .cq-id-main{flex:1;}
 .cq-id-name{font-family:'Cormorant Garamond',serif;font-size:26px;
   font-weight:600;line-height:1;color:#fff;margin-bottom:7px;}
 .cq-badge{display:inline-block;font-size:11px;letter-spacing:.04em;
   padding:3px 9px;border-radius:20px;color:var(--cc);
+  background:#ffffff14;border:1px solid var(--cc);
   background:color-mix(in srgb,var(--cc) 14%,transparent);
   border:1px solid color-mix(in srgb,var(--cc) 35%,transparent);}
 .cq-id-z{text-align:center;}
@@ -2699,8 +3341,8 @@ const CSS = `
 .cq-sheet-head{display:flex;align-items:center;justify-content:space-between;
   gap:10px;margin-bottom:12px;flex-wrap:wrap;}
 .cq-sheet-title{font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:#fff;}
-.cq-state{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);
-  text-transform:capitalize;}
+.cq-state{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);}
+.cq-state-w{text-transform:capitalize;}
 .cq-state i{width:9px;height:9px;border-radius:50%;display:inline-block;
   box-shadow:0 0 7px currentColor;}
 .cq-sheet-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
@@ -2755,15 +3397,18 @@ const CSS = `
 .cq-ptable{display:grid;grid-template-columns:repeat(18,46px);
   grid-auto-rows:46px;gap:4px;width:max-content;padding:2px;}
 .cq-cell{position:relative;border-radius:7px;cursor:pointer;padding:3px 4px 4px;
+  background:#1a2f5c;border:1px solid var(--cc);
   background:color-mix(in srgb,var(--cc) 42%,#0a142e);
   border:1px solid color-mix(in srgb,var(--cc) 72%,transparent);
   display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;
   transition:transform .1s, box-shadow .15s;color:#f3f7ff;}
 .cq-cell:hover{transform:translateY(-2px);
+  background:#25427d;box-shadow:0 4px 14px #00000066;
   background:color-mix(in srgb,var(--cc) 55%,#0a142e);
   box-shadow:0 4px 14px color-mix(in srgb,var(--cc) 55%,transparent);}
 .cq-cell.is-active{border-color:var(--gold-bright);
   box-shadow:0 0 0 2px var(--gold-bright),0 0 16px #e8c77866;
+  background:#2d4f94;
   background:color-mix(in srgb,var(--cc) 62%,#0a142e);transform:translateY(-2px);}
 .cq-cell-head{display:flex;align-items:center;justify-content:space-between;
   font-family:'Space Mono',monospace;line-height:1;}
@@ -2789,6 +3434,7 @@ const CSS = `
    ce qui couvre les téléphones tournés à l'horizontale. */
 @media (min-width:700px), (orientation:landscape) and (min-width:560px){
   .cq-root{max-width:min(1600px,96vw);padding:24px clamp(16px,3vw,46px) 50px;}
+  .cq-actions{justify-content:flex-start;}
   .cq-cols{flex-direction:row;gap:clamp(16px,2.4vw,34px);align-items:flex-start;}
   .cq-left{flex:1.05;}
   .cq-right{flex:1;}
@@ -2827,6 +3473,14 @@ const CSS = `
   background:transparent;border:none;transition:all .15s;}
 .cq-lang-btn.on{color:#1a1304;background:linear-gradient(135deg,#E8C778,#d8b15a);
   box-shadow:0 2px 8px #d8b15a33;}
+/* très petits écrans (320 px) : l'en-tête reste sur une ligne propre, sans chevauchement avec la bascule de langue */
+@media (max-width:359px){
+  .cq-header{gap:9px;}
+  .cq-logo{width:36px;height:36px;font-size:20px;}
+  .cq-title{font-size:23px;}
+  .cq-eyebrow{font-size:10px;letter-spacing:.09em;}
+  .cq-lang-btn{padding:5px 7px;}
+}
 
 /* contact */
 .cq-contact{margin:26px 2px 0;padding:16px 18px;border-radius:16px;position:relative;z-index:1;
@@ -2840,30 +3494,192 @@ const CSS = `
   background:#ffffff0d;border:1px solid #d8b15a33;transition:all .15s;}
 .cq-contact-link:hover{background:#d8b15a22;border-color:#d8b15a66;}
 
-/* SOUTIEN */
-.cq-support{margin:26px 2px 0;padding:18px;border-radius:16px;position:relative;z-index:1;
-  text-align:center;background:linear-gradient(160deg,#1c2a5455,#0c193877);border:1px solid #E8C77822;}
-.cq-support-title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21px;color:var(--gold-bright);}
-.cq-support-text{font-size:13.5px;line-height:1.55;color:#d7def0;font-weight:300;margin:7px auto 0;max-width:520px;}
-.cq-support-pick{font-size:12px;color:var(--muted);margin:13px 0 11px;font-weight:400;}
-.cq-support-logos{display:flex;justify-content:center;gap:14px;flex-wrap:wrap;}
-.cq-logo-btn{display:flex;flex-direction:column;align-items:center;gap:7px;padding:11px 9px;
-  border-radius:15px;background:#ffffff0c;border:1px solid var(--mc,#ffffff22);cursor:pointer;
-  transition:all .15s;width:104px;font-family:inherit;}
-.cq-logo-btn:hover{background:color-mix(in srgb,var(--mc) 16%,transparent);transform:translateY(-1px);}
-.cq-logo-btn.on{border-color:var(--mc);
-  box-shadow:0 0 0 2px color-mix(in srgb,var(--mc) 38%,transparent);}
-.cq-logo-img{width:56px;height:56px;border-radius:13px;object-fit:cover;background:#fff;
-  box-shadow:0 1px 5px #00000044;}
-.cq-logo-name{font-size:12.5px;font-weight:600;color:#eef2fb;letter-spacing:.02em;}
-.cq-support-reveal{min-height:38px;margin-top:15px;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;gap:3px;}
-.cq-reveal-num{font-family:'Space Mono','Courier New',monospace;font-size:19px;font-weight:600;
-  color:var(--gold-bright);letter-spacing:1.5px;}
-.cq-reveal-copied{font-size:12px;color:#7ee0a0;font-weight:500;}
-.cq-reveal-hint{font-size:12.5px;color:var(--muted);font-style:italic;}
-.cq-support-thanks{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:15px;
-  color:#cdab63;margin-top:14px;}
+/* SOUTIEN — trois logos toujours sur une seule ligne, carte du numéro soignée */
+.cq-support{margin:26px 2px 0;padding:22px 16px 20px;border-radius:20px;position:relative;z-index:1;
+  text-align:center;border:1px solid #E8C77838;
+  background:linear-gradient(160deg,#1c2a54,#0c1938);
+  background:radial-gradient(120% 90% at 50% -25%,#e8c77826,transparent 60%),linear-gradient(160deg,#1c2a54,#0c1938);
+  box-shadow:0 18px 40px -22px #000c,inset 0 1px 0 #ffffff12;}
+.cq-support-heart{width:42px;height:42px;margin:0 auto 9px;border-radius:50%;display:flex;align-items:center;
+  justify-content:center;color:#1a1304;background:linear-gradient(135deg,#F2D98D,#d8b15a);
+  box-shadow:0 8px 22px -8px #E8C778aa;}
+.cq-support-heart .cq-ico{fill:currentColor;stroke:currentColor;}
+.cq-support-title{text-wrap:balance;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:25px;line-height:1.15;
+  color:var(--gold-bright);margin:0;}
+.cq-support-text{font-size:13.5px;line-height:1.6;color:#d7def0;font-weight:300;margin:8px auto 0;max-width:480px;}
+.cq-support-pick{display:flex;align-items:center;gap:12px;max-width:400px;margin:18px auto 12px;
+  font-size:12.5px;color:var(--muted);font-weight:400;}
+.cq-support-pick::before,.cq-support-pick::after{content:"";flex:1;height:1px;
+  background:linear-gradient(90deg,transparent,#E8C77855);}
+.cq-support-pick::after{transform:scaleX(-1);}
+.cq-support-logos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:400px;margin:0 auto;}
+.cq-logo-btn{display:flex;flex-direction:column;align-items:center;gap:8px;padding:13px 6px 11px;min-width:0;
+  border-radius:16px;background:#ffffff0b;border:1px solid #ffffff22;cursor:pointer;font-family:inherit;
+  transition:transform .15s,background .15s,border-color .15s,box-shadow .15s,opacity .15s;
+  -webkit-tap-highlight-color:transparent;}
+.cq-logo-btn:hover{border-color:var(--mc);background:var(--mc-soft);transform:translateY(-2px);}
+.cq-logo-btn.on{border-color:var(--mc);background:var(--mc-soft);
+  box-shadow:0 0 0 1px var(--mc),0 12px 26px -12px var(--mc-glow);}
+.cq-support-logos.has-pick .cq-logo-btn:not(.on){opacity:.74;}
+.cq-support-logos.has-pick .cq-logo-btn:not(.on):hover{opacity:1;}
+.cq-logo-img{display:block;width:100%;max-width:60px;height:auto;border-radius:14px;object-fit:cover;
+  background:#fff;box-shadow:0 2px 8px #00000055;}
+.cq-logo-name{font-size:12.5px;font-weight:600;color:#eef2fb;max-width:100%;overflow:hidden;text-overflow:ellipsis;}
+.cq-support-card{max-width:400px;min-height:58px;margin:14px auto 0;padding:14px 14px 13px;border-radius:16px;
+  background:#0a143080;border:1px dashed #ffffff26;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:9px;}
+.cq-support-card.show{border:1px solid var(--mc);background:linear-gradient(180deg,var(--mc-soft),#0a1430cc 75%);
+  box-shadow:0 14px 32px -18px var(--mc-glow);animation:cq-rise .22s ease-out;}
+.cq-sc-hint{font-size:12.5px;color:var(--muted);font-style:italic;}
+.cq-sc-head{display:flex;align-items:center;gap:9px;width:100%;}
+.cq-sc-logo{border-radius:8px;background:#fff;flex:none;}
+.cq-sc-name{flex:1;min-width:0;text-align:start;font-weight:600;font-size:14px;color:#fff;}
+.cq-sc-hide{background:none;border:none;color:var(--muted);font-family:inherit;font-size:12px;cursor:pointer;
+  text-decoration:underline;padding:6px 4px;}
+.cq-sc-num{font-family:'Space Mono','Courier New',monospace;font-size:clamp(18px,5.8vw,25px);font-weight:700;
+  color:var(--gold-bright);letter-spacing:.05em;background:none;border:none;cursor:pointer;padding:2px 6px;
+  max-width:100%;white-space:nowrap;}
+.cq-sc-copy{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 18px;border-radius:12px;
+  font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;color:#1a1304;border:none;
+  background:linear-gradient(135deg,#E8C778,#d8b15a);box-shadow:0 6px 16px -8px #E8C778aa;transition:filter .15s;}
+.cq-sc-copy:hover{filter:brightness(1.06);}
+.cq-sc-copy.done{background:linear-gradient(135deg,#8be3a8,#4fc27a);}
+.cq-sc-how{font-size:12.5px;line-height:1.5;color:#cbd6ee;font-weight:300;}
+.cq-support-thanks{text-wrap:balance;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:16px;
+  color:#cdab63;margin-top:16px;}
+
+/* BARRE D'ACTIONS · BANDEAU · RECHERCHE */
+.cq-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin:2px 2px 12px;position:relative;z-index:2;}
+.cq-act{flex:1 1 auto;justify-content:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 17px;border-radius:12px;
+  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;cursor:pointer;color:var(--gold-bright);
+  background:#ffffff0d;border:1px solid #d8b15a44;transition:background .15s,transform .15s,filter .15s;
+  -webkit-tap-highlight-color:transparent;}
+.cq-act:hover{background:#d8b15a22;}
+.cq-act:active{transform:scale(.98);}
+.cq-act-gold{color:#1a1304;background:linear-gradient(135deg,#E8C778,#d8b15a);border-color:transparent;
+  box-shadow:0 6px 18px -6px rgba(232,199,120,.5);}
+.cq-act-gold:hover{background:linear-gradient(135deg,#F2D98D,#e0bb63);filter:none;}
+@media (min-width:700px), (orientation:landscape) and (min-width:560px){
+  .cq-act{flex:0 0 auto;}   /* grand écran : boutons à leur taille naturelle, alignés à gauche comme le titre */
+}
+.cq-toast{position:fixed;left:12px;right:12px;bottom:16px;z-index:70;margin:0 auto;max-width:460px;
+  display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;padding:11px 14px;border-radius:14px;
+  background:#10355a;border:1px solid #7ee0a066;color:#dff7e8;font-size:13.5px;text-align:center;
+  box-shadow:0 14px 34px -10px #000d;animation:cq-rise .22s ease-out;}
+.cq-toast-update{background:#2b2410;border-color:#E8C778aa;color:#fbeab8;}
+.cq-toast-btn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 14px;border-radius:10px;
+  font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;color:#1a1304;border:none;
+  background:linear-gradient(135deg,#E8C778,#d8b15a);}
+.cq-search{position:relative;z-index:4;margin:12px 2px 12px;}
+.cq-search-in{display:block;width:100%;height:46px;padding:0 14px 0 42px;border-radius:12px;color:var(--ink);
+  font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:400;
+  background:#ffffff0d url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239FB0C8' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M21 21l-4.3-4.3'/%3E%3C/svg%3E") no-repeat 14px center;
+  border:1px solid #ffffff22;-webkit-appearance:none;appearance:none;}
+.cq-search-in::placeholder{color:#7f90b0;}
+.cq-search-in:focus{outline:none;border-color:#E8C778aa;box-shadow:0 0 0 3px #E8C77833;}
+.cq-rtl .cq-search-in{padding:0 42px 0 14px;background-position:right 14px center;}
+.cq-search-list{position:absolute;top:100%;left:0;right:0;margin:6px 0 0;padding:6px;list-style:none;
+  border-radius:14px;background:#0f1d40;border:1px solid #E8C77833;box-shadow:0 18px 40px -12px #000e;}
+.cq-search-item{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:6px 10px;
+  border-radius:10px;background:none;border:none;cursor:pointer;color:var(--ink);font-family:inherit;font-size:14.5px;text-align:start;}
+.cq-search-item:hover{background:#ffffff14;}
+.cq-search-item:focus-visible{background:#ffffff14;}
+.cq-search-sym{width:38px;flex:none;font-family:'Cormorant Garamond',serif;font-weight:700;font-size:22px;text-align:center;}
+.cq-search-name{flex:1;min-width:0;}
+.cq-search-z{font-size:12.5px;color:var(--muted);}
+.cq-search-none{padding:12px;font-size:13.5px;color:var(--muted);text-align:center;}
+
+/* FENÊTRE PARTAGER · INSTALLER */
+.cq-modal{position:fixed;top:0;right:0;bottom:0;left:0;z-index:80;display:flex;align-items:flex-end;
+  justify-content:center;background:rgba(4,8,20,.74);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  animation:cq-fade .18s ease-out;}
+.cq-modal-card{width:100%;max-width:520px;max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;outline:none;padding:14px 18px 22px;
+  background:linear-gradient(170deg,#16264e,#0b1632);border:1px solid #E8C77833;border-bottom:none;
+  border-radius:22px 22px 0 0;box-shadow:0 -18px 60px #000a;animation:cq-rise .24s ease-out;}
+@supports (padding:max(0px)){
+  .cq-modal-card{max-height:92vh;padding-bottom:max(22px,calc(env(safe-area-inset-bottom) + 14px));}
+}
+@supports (height:100dvh){ .cq-modal-card{max-height:92dvh;} }
+@media (min-width:640px){
+  .cq-modal{align-items:center;padding:20px;}
+  .cq-modal-card{border-radius:22px;border-bottom:1px solid #E8C77833;max-height:88vh;}
+}
+.cq-modal-top{display:flex;align-items:center;gap:10px;margin-bottom:14px;}
+.cq-tabs{flex:1;display:flex;gap:4px;padding:4px;border-radius:13px;background:#ffffff0d;border:1px solid #ffffff1a;}
+.cq-tab{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:40px;border-radius:10px;
+  font-family:'Space Grotesk',sans-serif;font-size:13.5px;font-weight:600;color:var(--muted);cursor:pointer;
+  background:transparent;border:none;transition:all .15s;}
+.cq-tab.on{color:#1a1304;background:linear-gradient(135deg,#E8C778,#d8b15a);box-shadow:0 2px 10px #d8b15a44;}
+.cq-modal-x{flex:none;width:42px;height:42px;border-radius:50%;font-size:24px;line-height:1;color:#dfe7f5;
+  cursor:pointer;background:#ffffff10;border:1px solid #ffffff22;}
+.cq-modal-x:hover{background:#ffffff22;}
+.cq-modal-body{text-align:center;}
+.cq-modal-title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:25px;line-height:1.15;
+  color:var(--gold-bright);margin:0 0 12px;}
+.cq-modal-intro{font-size:13.5px;line-height:1.55;color:#d7def0;font-weight:300;margin:-4px 0 12px;}
+.cq-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:14px;}
+.cq-chip{min-height:38px;padding:0 14px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:13px;
+  font-weight:600;color:var(--muted);cursor:pointer;background:#ffffff0d;border:1px solid #ffffff22;transition:all .15s;}
+.cq-chip.on{color:#1a1304;background:linear-gradient(135deg,#E8C778,#d8b15a);border-color:transparent;}
+.cq-qr-tile{display:table;margin:0 auto;padding:10px;border-radius:20px;background:#fff;
+  box-shadow:0 0 0 3px #E8C77866,0 18px 40px -14px #000d;}
+.cq-qr{display:block;max-width:none;}
+.cq-qr-scan{font-size:14px;font-weight:500;color:#eaf0fb;margin:13px 0 8px;}
+.cq-link-box{display:block;margin:0 auto;max-width:100%;padding:8px 11px;border-radius:10px;background:#00000040;
+  border:1px solid #ffffff18;color:#cfe0ff;font-family:'Space Mono','Courier New',monospace;font-size:11.5px;
+  line-height:1.45;word-break:break-all;text-align:center;-webkit-user-select:all;user-select:all;}
+.cq-qr-note{font-size:12px;line-height:1.5;color:var(--muted);margin:9px 0 14px;}
+.cq-share-grid{display:block;}
+/* ordinateur / tablette : QR à gauche, actions à droite — tout tient dans la fenêtre sans défiler */
+@media (min-width:760px){
+  .cq-modal-card--share{max-width:780px;}
+  .cq-share-grid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:30px;align-items:center;}
+  .cq-share-qr{padding-top:2px;}
+  .cq-share-acts .cq-link-box{margin-top:0;}
+}
+.cq-share-row{display:flex;gap:10px;margin-bottom:10px;}
+.cq-mb{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 14px;
+  border-radius:12px;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:var(--ink);
+  cursor:pointer;background:#ffffff12;border:1px solid #ffffff2e;transition:filter .15s,transform .15s,background .15s;}
+.cq-mb:hover:not(:disabled){background:#ffffff1f;}
+.cq-mb:active:not(:disabled){transform:scale(.98);}
+.cq-mb:disabled{opacity:.55;cursor:progress;}
+.cq-mb-gold{color:#1a1304;background:linear-gradient(135deg,#E8C778,#d8b15a);border-color:transparent;}
+.cq-mb-gold:hover:not(:disabled){background:linear-gradient(135deg,#F2D98D,#e0bb63);}
+.cq-mb-gold.done{background:linear-gradient(135deg,#8be3a8,#4fc27a);}
+.cq-mb-wide{display:flex;width:100%;margin-top:10px;}
+.cq-net-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.cq-net{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:12px;
+  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;color:#fff;cursor:pointer;
+  background:#ffffff10;border:1px solid var(--nc);transition:background .15s;}
+.cq-net b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;
+  background:#fff;color:#1877F2;font-size:13px;line-height:1;font-family:Arial,sans-serif;}
+.cq-net-wa{--nc:#25D366;} .cq-net-wa:hover{background:#25D36630;}
+.cq-net-tg{--nc:#2AABEE;} .cq-net-tg:hover{background:#2AABEE30;}
+.cq-net-fb{--nc:#1877F2;} .cq-net-fb:hover{background:#1877F240;}
+.cq-net-ml{--nc:#9FB0C8;} .cq-net-ml:hover{background:#9FB0C830;}
+.cq-device{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;margin-bottom:14px;border-radius:999px;
+  font-size:12.5px;color:#cfe0ff;background:#ffffff0d;border:1px solid #ffffff1f;}
+.cq-install-done{display:flex;align-items:center;justify-content:center;gap:9px;padding:13px 14px;border-radius:14px;
+  font-size:14px;font-weight:500;color:#c8f5d8;background:#1f6b3e44;border:1px solid #7ee0a066;}
+.cq-steps-title{font-size:12.5px;font-weight:600;color:var(--gold-bright);margin:16px 0 8px;}
+.cq-steps{list-style:none;counter-reset:cqs;margin:0 0 4px;padding:0;text-align:start;}
+.cq-steps li{counter-increment:cqs;position:relative;margin-bottom:8px;padding:11px 12px;border-radius:12px;
+  padding-inline-start:46px;font-size:13.5px;line-height:1.5;color:#e6ecf8;background:#ffffff0b;border:1px solid #ffffff14;}
+.cq-steps li::before{content:counter(cqs);position:absolute;top:10px;inset-inline-start:12px;width:24px;height:24px;
+  border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#1a1304;
+  background:linear-gradient(135deg,#E8C778,#d8b15a);}
+.cq-foot-ver{margin-top:8px;font-size:10.5px;color:#5f6f93;letter-spacing:.06em;}
+@keyframes cq-rise{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+@keyframes cq-fade{from{opacity:0;}to{opacity:1;}}
+@media (prefers-reduced-motion:reduce){
+  .cq-modal,.cq-modal-card,.cq-toast,.cq-support-card.show{animation:none!important;}
+  .cq-logo-btn,.cq-act,.cq-mb{transition:none!important;}
+}
+
+/* écrans à encoche : on ajoute les marges de sécurité sous forme de bordure transparente (ignoré si non pris en charge) */
+.cq-root{border:0 solid transparent;border-width:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);}
 
 
 /* ARABE — lecture droite à gauche, en gardant la partie scientifique en LTR */
@@ -2894,12 +3710,6 @@ const CSS = `
 .cq-defs{margin:26px 2px 0;position:relative;z-index:1;}
 .cq-defs-title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:21px;margin:0;
   color:#fff;margin:0 0 12px;}
-.cq-install{display:inline-flex;align-items:center;gap:8px;margin:0 2px 4px;
-  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;cursor:pointer;
-  color:#1a1304;background:linear-gradient(135deg,#E8C778,#d8b15a);
-  border:none;border-radius:11px;padding:10px 16px;
-  box-shadow:0 6px 18px -6px rgba(232,199,120,.5);}
-.cq-install:hover{filter:brightness(1.05);}
 .cq-defs-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;
   width:100%;cursor:pointer;background:rgba(255,255,255,.03);
   border:1px solid rgba(232,199,120,.18);border-radius:12px;padding:11px 15px;text-align:start;}

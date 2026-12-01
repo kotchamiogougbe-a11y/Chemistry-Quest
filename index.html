@@ -2,8 +2,15 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="format-detection" content="telephone=no" />
 <meta name="theme-color" content="#0b1430" />
+<script>
+  /* Capte le bouton d'installation natif dès le chargement : le navigateur peut l'envoyer avant que l'application ne soit prête. */
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); window.__cqInstallEvt = e; });
+  window.addEventListener("appinstalled", function () { window.__cqInstallEvt = null; });
+</script>
 
 <title>Chemistry Quest — Tableau périodique interactif & atome 3D | KOTCHAMI</title>
 <meta name="description" content="Construis les 118 éléments du tableau périodique et explore le noyau en 3D jusqu'aux quarks. Chimie interactive en français, anglais et arabe." />
@@ -74,18 +81,22 @@
   :root{--navy-0:#070b1c;--navy-1:#0c1430;--navy-2:#16224d;--gold:#e8c46a;--gold-mute:#b89a55;--ink:#dfe4f3}
   html,body{margin:0;padding:0;background:#0b1430;}
   #root{min-height:100vh;}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
+  #oldbrowser{display:none;position:fixed;top:0;right:0;bottom:0;left:0;z-index:10000;align-items:center;justify-content:center;
+    padding:28px;text-align:center;background:#0b1430;color:#dfe7f5;font-family:Georgia,serif;font-size:17px;line-height:1.55}
+  #oldbrowser b{display:block;color:#e8c46a;font-size:22px;margin-bottom:10px}
   .seo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);}
 
   /* ===== Splash « La Traversée » (signature KOTCHAMI) ===== */
-  #splash{position:fixed;inset:0;z-index:9999;overflow:hidden;
+  #splash{position:fixed;top:0;right:0;bottom:0;left:0;inset:0;z-index:9999;overflow:hidden;
     background:radial-gradient(120% 90% at 50% 38%, var(--navy-2) 0%, var(--navy-1) 38%, var(--navy-0) 72%);
     display:flex;align-items:center;justify-content:center;
     transition:opacity .6s ease;font-family:'Space Grotesk',sans-serif;color:var(--ink);}
   #splash.hide{opacity:0;pointer-events:none;}
-  #splash .stars{position:absolute;inset:0}
+  #splash .stars{position:absolute;top:0;right:0;bottom:0;left:0}
   #splash .star-dot{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d) ease-in-out infinite alternate;opacity:0}
   @keyframes tw{from{opacity:.12}to{opacity:var(--o)}}
-  #splash .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 30px}
+  #splash .stage{position:absolute;top:0;right:0;bottom:0;left:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 30px}
   #splash .markwrap{height:min(33vh,205px);display:flex;align-items:center;justify-content:center}
   #splash .mark{height:100%;max-width:78%;overflow:visible}
   #splash .kglyph{font-family:'Cormorant Garamond',serif;font-weight:600;fill:url(#goldgrad);
@@ -168,6 +179,16 @@
   </p>
 </noscript>
 
+<div id="oldbrowser" role="alert">
+  <div>
+    <b>Chemistry Quest</b>
+    Ce navigateur semble trop ancien pour afficher l'application.<br />
+    Mets-le à jour, ou ouvre cette page avec Chrome, Edge, Firefox ou Safari récents.<br /><br />
+    <span dir="ltr">This browser seems too old. Please update it, or open this page with a recent Chrome, Edge, Firefox or Safari.</span><br /><br />
+    <span dir="rtl">يبدو هذا المتصفّح قديمًا جدًا. حدّثه أو افتح الصفحة بمتصفّح حديث مثل Chrome أو Edge أو Firefox أو Safari.</span>
+  </div>
+</div>
+
 <div id="root"></div>
 <script src="app.js"></script>
 <script>
@@ -195,6 +216,14 @@
         sky.appendChild(s);
       }
     }
+
+    // garde-fou : si l'application ne s'est pas montée après 10 s (navigateur trop ancien, script bloqué), on l'explique
+    setTimeout(function () {
+      if (!window.__cqMounted) {
+        var ob = document.getElementById('oldbrowser');
+        if (ob) ob.style.display = 'flex';
+      }
+    }, 10000);
 
     // durée de l'animation puis fondu vers l'app (plus court si l'utilisateur réduit les animations)
     var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;

@@ -1,36 +1,130 @@
-/* Service worker — cache l'app pour un fonctionnement hors-ligne */
-const CACHE = "chemistry-quest-v30";
+/* Service worker — Chemistry Quest
+   - précache de l'essentiel : l'application fonctionne ensuite sans connexion ;
+   - « stale-while-revalidate » : réponse immédiate depuis le cache, rafraîchissement en arrière-plan ;
+   - si une nouvelle version est détectée, la page reçoit un message et propose « Actualiser » ;
+   - les polices Google sont gardées en cache pour que l'aspect reste le même hors connexion. */
+const CACHE = "chemistry-quest-v31";
+const FONTS = "chemistry-quest-fonts";
 const ASSETS = [
   "./",
   "./index.html",
   "./app.js",
   "./manifest.json",
+  "./favicon.svg",
   "./icon-192.png",
-  "./icon-512.png"
+  "./icon-512.png",
+  "./apple-touch-180.png"
 ];
+const WATCHED = ["app.js", "index.html"];   // un changement de ces fichiers déclenche le bandeau « nouvelle version »
+let notified = false;
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      // « reload » : on ignore le cache HTTP du navigateur, pour ne jamais précacher une ancienne copie
+      .then((c) => Promise.all(ASSETS.map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== FONTS).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
 });
 
+self.addEventListener("message", (e) => {
+  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
+});
+
+async function tell(type) {
+  const list = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+  list.forEach((c) => c.postMessage({ type }));
+}
+
+async function digest(res) {
+  const buf = await res.clone().arrayBuffer();
+  const h = await crypto.subtle.digest("SHA-1", buf);
+  return Array.from(new Uint8Array(h)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+/* Compare l'ancienne et la nouvelle copie ; prévient la page seulement si le contenu a vraiment changé. */
+async function checkChanged(url, oldRes, newRes) {
+  if (notified || !oldRes) return;
+  const name = url.pathname.split("/").pop() || "index.html";
+  if (!WATCHED.includes(name)) return;
+  const oe = oldRes.headers.get("etag"), ne = newRes.headers.get("etag");
+  const ol = oldRes.headers.get("last-modified"), nl = newRes.headers.get("last-modified");
+  if ((oe && ne && oe === ne) || (!oe && !ne && ol && nl && ol === nl)) return;   // mêmes en-têtes : rien à comparer
+  try {
+    if ((await digest(oldRes)) !== (await digest(newRes))) {
+      notified = true;
+      await tell("cq-updated");
+    }
+  } catch (err) {}
+}
+
+function isWatched(url) {
+  return WATCHED.includes(url.pathname.split("/").pop() || "index.html");
+}
+
+async function staleWhileRevalidate(req, cacheName, matchOpts) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(req, matchOpts);
+  // copie de l'ancienne version, prise AVANT que la page ne consomme la réponse (sinon elle serait illisible)
+  const before = cached && cacheName === CACHE && isWatched(new URL(req.url)) ? cached.clone() : null;
+  const refresh = fetch(req, cacheName === CACHE ? { cache: "no-cache" } : undefined)
+    .then(async (res) => {
+      if (res && (res.ok || res.type === "opaque")) {
+        if (before) await checkChanged(new URL(req.url), before, res.clone());
+        await cache.put(req, res.clone());
+      }
+      return res;
+    })
+    .catch(() => null);
+  if (cached) { refresh.catch(() => {}); return cached; }
+  const fresh = await refresh;
+  return fresh || null;
+}
+
 self.addEventListener("fetch", (e) => {
-  if (e.request.method !== "GET") return;
+  const req = e.request;
+  if (req.method !== "GET") return;
+  const url = new URL(req.url);
+
+  // polices Google
+  if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
+    e.respondWith(staleWhileRevalidate(req, FONTS).then((r) => r || Response.error()));
+    return;
+  }
+  if (url.origin !== self.location.origin) return;
+
+  // Pages : on ignore les paramètres (?z=26&l=ar, ?source=pwa…) pour toujours retrouver la même page en cache
+  if (req.mode === "navigate") {
+    e.respondWith(
+      (async () => {
+        const cache = await caches.open(CACHE);
+        const cached = (await cache.match("./index.html")) || (await cache.match(req, { ignoreSearch: true }));
+        const before = cached ? cached.clone() : null;
+        const refresh = fetch(new Request("./index.html", { cache: "no-cache" }))
+          .then(async (res) => {
+            if (res && res.ok) {
+              await checkChanged(new URL("./index.html", self.location.href), before, res.clone());
+              await cache.put("./index.html", res.clone());
+            }
+            return res;
+          })
+          .catch(() => null);
+        if (cached) { refresh.catch(() => {}); return cached; }
+        return (await refresh) || Response.error();
+      })()
+    );
+    return;
+  }
+
   e.respondWith(
-    caches.match(e.request).then((cached) =>
-      cached ||
-      fetch(e.request).then((res) => {
-        const copy = res.clone();
-        caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
-        return res;
-      }).catch(() => caches.match("./index.html"))
-    )
+    staleWhileRevalidate(req, CACHE, { ignoreSearch: true }).then((r) => r || Response.error())
   );
 });

@@ -1,0 +1,44 @@
+Chemistry Quest — KOTCHAMI · Mentions des composants tiers
+==========================================================
+
+Chemistry Quest embarque deux bibliothèques libres, toutes deux sous licence MIT.
+Leur code est inclus dans app.js ; leurs mentions de droits sont reproduites ici.
+
+
+1) React et React DOM
+   Copyright (c) Meta Platforms, Inc. and affiliates.
+   Licence MIT — https://github.com/facebook/react
+
+2) qrcode-generator (version 1.4.4) — génération du QR code de partage
+   Copyright (c) 2009 Kazuhiko Arase
+   Licence MIT — https://github.com/kazuhikoarase/qrcode-generator
+   « QR Code » est une marque déposée de DENSO WAVE INCORPORATED.
+
+
+Texte de la licence MIT (identique pour les deux composants, avec leurs
+propres lignes de copyright ci-dessus) :
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Données scientifiques : abondances isotopiques (NIST, via la bibliothèque Python
+« periodictable ») et périodes radioactives (ICRP 107, via « radioactivedecay »),
+recoupées avant intégration.
+Polices : Cormorant Garamond et Space Grotesk (Google Fonts, licence SIL Open Font License 1.1),
+chargées depuis les serveurs de Google quand une connexion est disponible.
