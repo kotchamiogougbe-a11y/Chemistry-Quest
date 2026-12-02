@@ -3,7 +3,7 @@
    - « stale-while-revalidate » : réponse immédiate depuis le cache, rafraîchissement en arrière-plan ;
    - si une nouvelle version est détectée, la page reçoit un message et propose « Actualiser » ;
    - les polices Google sont gardées en cache pour que l'aspect reste le même hors connexion. */
-const CACHE = "chemistry-quest-v31";
+const CACHE = "chemistry-quest-v33";
 const FONTS = "chemistry-quest-fonts";
 const ASSETS = [
   "./",
@@ -101,7 +101,17 @@ self.addEventListener("fetch", (e) => {
   }
   if (url.origin !== self.location.origin) return;
 
-  // Pages : on ignore les paramètres (?z=26&l=ar, ?source=pwa…) pour toujours retrouver la même page en cache
+  // Une page du site qui n'est PAS l'application (ex. confidentialite.html) est servie telle quelle :
+  // elle ne doit jamais être remplacée par l'écran de l'application.
+  if (req.mode === "navigate" && !/\/(index\.html)?$/.test(url.pathname)) {
+    e.respondWith(
+      staleWhileRevalidate(req, CACHE, { ignoreSearch: true }).then((r) => r || Response.error())
+    );
+    return;
+  }
+
+  // Application (« / » ou « index.html ») : on ignore les paramètres (?z=26&l=ar, ?source=pwa…)
+  // pour toujours retrouver la même page en cache
   if (req.mode === "navigate") {
     e.respondWith(
       (async () => {

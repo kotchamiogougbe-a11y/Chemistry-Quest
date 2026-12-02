@@ -677,6 +677,11 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 // --- petites matrices de rotation 3D (row-major) ---
 const IDENTITY = [1, 0, 0, 0, 1, 0, 0, 0, 1];
+// lettres « u » et « d » dessinées en tracés (un texte SVG forcerait une mise en page à chaque image)
+const QUARK_GLYPH = {
+  u: "M-2.4 -2.9V0.9Q-2.4 3 0 3Q2.4 3 2.4 0.9V-2.9M2.4 0.9V3",
+  d: "M2.4 -4.6V3M2.4 0.4Q2.4 -2.5 0 -2.5Q-2.4 -2.5 -2.4 0.25Q-2.4 3 0 3Q2.4 3 2.4 0.4",
+};
 const matMul = (a, b) => {
   const r = new Array(9);
   for (let i = 0; i < 3; i++)
@@ -688,15 +693,91 @@ const rotX = (t) => { const c = Math.cos(t), s = Math.sin(t); return [1, 0, 0, 0
 const rotY = (t) => { const c = Math.cos(t), s = Math.sin(t); return [c, 0, s, 0, 1, 0, -s, 0, c]; };
 const rotZ = (t) => { const c = Math.cos(t), s = Math.sin(t); return [c, -s, 0, s, c, 0, 0, 0, 1]; };
 
+// Modèles de l'atome : ordre historique, puis la vue pédagogique en premier (par défaut)
+const MODEL_ORDER = ["edu", "thomson", "rutherford", "bohr", "sommerfeld", "quantum"];
+const MODEL_KEYS = {
+  edu: ["mEdu", "cEdu"], thomson: ["mThomson", "cThomson"], rutherford: ["mRutherford", "cRutherford"],
+  bohr: ["mBohr", "cBohr"], sommerfeld: ["mSommerfeld", "cSommerfeld"], quantum: ["mQuantum", "cQuantum"],
+};
+const LAST_MODEL = { v: "edu" }; // garde le modèle choisi d'un élément à l'autre
+
 function AtomView({ Z, neutrons, charge = 0, color, lang }) {
   const L = I18N[lang];
   const protons = Z;
   const [target, setTarget] = useState("orbits"); // 'orbits' | 'nucleus'
+  // Modèle de l'atome : vue pédagogique (par défaut) ou un modèle historique
+  const [model, setModel] = useState(LAST_MODEL.v); // edu | thomson | rutherford | bohr | sommerfeld | quantum
 
-  // Un anneau par SOUS-COUCHE (s, p, d, f), regroupés par couche et espacés
+  const subs = useMemo(
+    () => subshellsFor(Z, charge).filter((s) => s.count > 0).sort((a, b) => a.n - b.n || a.l - b.l),
+    [Z, charge]);
+  const totalE = useMemo(() => subs.reduce((t, s) => t + s.count, 0), [subs]);
+  // Rayon de chaque COUCHE n (modèles de Bohr, Sommerfeld, quantique)
+  const shellR = useMemo(() => {
+    const ns = [...new Set(subs.map((s) => s.n))].sort((a, b) => a - b);
+    const map = {};
+    ns.forEach((n, i) => { map[n] = ns.length > 1 ? 64 + (i * 148) / (ns.length - 1) : 110; });
+    return map;
+  }, [subs]);
+  // Modèle de Thomson : sphère positive, électrons rangés en anneaux à l'intérieur
+  const thomson = useMemo(() => {
+    const caps = [1, 6, 12, 18, 24, 30, 36, 42];
+    const rings = [];
+    let left = totalE;
+    for (let k = 0; left > 0 && k < caps.length; k++) { const c = Math.min(caps[k], left); rings.push(c); left -= c; }
+    const Rp = 95 + 70 * Math.min(1, Z / 60);
+    const pts = [];
+    rings.forEach((c, k) => {
+      const rk = rings.length === 1 ? 0 : (Rp * 0.86 * k) / (rings.length - 0.5);
+      for (let j = 0; j < c; j++) {
+        const a = (2 * Math.PI * j) / c + k * 0.3;
+        pts.push({ x: rk * Math.cos(a), y: rk * Math.sin(a) });
+      }
+    });
+    let plus = "";
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let k = 0; k < 26; k++) {
+      const r = Rp * 0.9 * Math.sqrt((k + 0.5) / 26), a = k * golden;
+      const x = r * Math.cos(a), y = r * Math.sin(a);
+      plus += `M${(x - 3).toFixed(1)} ${y.toFixed(1)}h6M${x.toFixed(1)} ${(y - 3).toFixed(1)}v6`;
+    }
+    return { Rp, pts, plus };
+  }, [totalE, Z]);
+
+  // Orbites selon le modèle choisi (a = demi-grand axe, b = demi-petit axe, c = décalage du foyer)
   const orbits = useMemo(() => {
-    const subs = subshellsFor(Z, charge).slice().sort((a, b) => a.n - b.n || a.l - b.l);
     if (!subs.length) return [];
+    if (model === "bohr") {
+      const ns = [...new Set(subs.map((s) => s.n))].sort((a, b) => a - b);
+      return ns.map((n, i) => {
+        const R = shellR[n];
+        return { count: subs.filter((s) => s.n === n).reduce((t, s) => t + s.count, 0), n, l: 0,
+                 a: R, b: R, c: 0, sinAx: 0, cosAx: 1, ay0: 0, ay: 0, flat: true,
+                 espeed: 0.7 / (1 + i * 0.45), color: "#9AD8FF", path: true };
+      });
+    }
+    if (model === "sommerfeld") {
+      return subs.map((s, i) => {
+        // excentricité de Sommerfeld : b/a = k/n avec k = l + 1 ; le point le plus éloigné reste près de la couche
+        const kn = (s.l + 1) / s.n, e = Math.sqrt(Math.max(0, 1 - kn * kn));
+        const a = shellR[s.n] / (1 + 0.85 * e), b = a * kn, ax = 1.18 - Math.min(i, 7) * 0.05;
+        return { count: s.count, n: s.n, l: s.l, a, b, c: a * e,
+                 sinAx: Math.sin(ax), cosAx: Math.cos(ax), ay0: i * 0.9, ay: 0.05 + (i % 4) * 0.02,
+                 espeed: 0.6 / (1 + i * 0.16), color: SUB[s.l].c, path: true };
+      });
+    }
+    if (model === "rutherford") {
+      const arr = [];
+      for (let e = 0; e < totalE; e++) {
+        const a = 72 + 140 * ((e * 0.6180339887 + 0.1) % 1), ax = (e * 2.3999) % Math.PI;
+        arr.push({ count: 1, n: 0, l: 0, a, b: a, c: 0, sinAx: Math.sin(ax), cosAx: Math.cos(ax),
+                   ay0: e * 1.7, ay: 0.06, espeed: 0.45 + ((e * 0.37) % 1) * 0.5,
+                   color: "#BFE6FF", path: totalE <= 40 });
+      }
+      return arr;
+    }
+    if (model !== "edu") return []; // Thomson et quantique : pas d'orbites
+    // Vue pédagogique : un anneau par SOUS-COUCHE (s, p, d, f), regroupés par couche et espacés
     const big = 26, small = 12;     // grand écart entre couches, petit entre sous-couches
     let raw = 0, prevN = subs[0].n;
     const r0 = subs.map((s, i) => {
@@ -711,24 +792,36 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
       const R = inner + r0[i] * scale;
       const ax = 1.18 - Math.min(i, 7) * 0.05; // inclinaison du plan
       return {
-        count: s.count, n: s.n, l: s.l, R,
+        count: s.count, n: s.n, l: s.l, a: R, b: R, c: 0,
         sinAx: Math.sin(ax), cosAx: Math.cos(ax),
         ay0: i * 0.7, ay: 0.14 + (i % 5) * 0.03,
-        espeed: 0.6 / (1 + i * 0.16),
+        espeed: 0.6 / (1 + i * 0.16), color: SUB[s.l].c, path: true,
       };
     });
-  }, [Z, charge]);
+  }, [subs, model, shellR, totalE]);
 
   const electronsMeta = useMemo(() => {
     const list = [];
+    if (model === "thomson") {
+      thomson.pts.forEach((p) => list.push({ kind: "th", x0: p.x, y0: p.y, color: "#8FD0FF" }));
+      return list;
+    }
+    if (model === "quantum") {
+      subs.forEach((s) => {
+        for (let j = 0; j < s.count; j++) list.push({ kind: "q", R: shellR[s.n], color: SUB[s.l].c, qx: 0, qy: 0, qz: 0 });
+      });
+      return list;
+    }
     orbits.forEach((o, oi) => {
       for (let j = 0; j < o.count; j++) {
-        list.push({ oi, l: o.l, color: SUB[o.l].c,
-                    base: (j / o.count) * Math.PI * 2, speed: o.espeed });
+        list.push({ kind: "o", oi, color: o.color,
+                    base: (j / o.count) * Math.PI * 2 + (model === "rutherford" ? oi * 2.1 : 0), speed: o.espeed });
       }
     });
     return list;
-  }, [orbits]);
+  }, [orbits, model, thomson, subs, shellR]);
+  const haloColors = useMemo(() => [...new Set(electronsMeta.map((m) => m.color))], [electronsMeta]);
+  const shellList = useMemo(() => Object.keys(shellR).map(Number).sort((a, b) => a - b), [shellR]);
 
   const nodeRefs = useRef([]);
   const orbitPathRefs = useRef([]);
@@ -736,13 +829,18 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
   const quarkRefs = useRef([]);
   const quarkLabelRefs = useRef([]);
   const quarkGroupRef = useRef(null);
+  const haloRefs = useRef([]);
+  const coreRef = useRef(null);
+  const nucGroupRef = useRef(null);
   const sceneRef = useRef(null);
   const svgRef = useRef(null);
 
   // État de manipulation (hors React pour rester fluide)
   const view = useRef({ Ro: IDENTITY.slice(), Rn: IDENTITY.slice(), zoom: 1, dragging: false,
                         lx: 0, ly: 0, pinchD: 0, pinchZoom: 1, target: "orbits" });
-  view.current.target = target; // garde la cible de rotation à jour pour la boucle
+  // Bohr (plan) et quantique (nuage sphérique) : le geste fait tourner le noyau
+  const rotChoice = model === "edu" || model === "sommerfeld" || model === "rutherford";
+  view.current.target = rotChoice ? target : "nucleus"; // garde la cible de rotation à jour pour la boucle
   const pointers = useRef(new Map());
 
   const focal = 440; // perspective compacte → noyau structuré et contenu
@@ -776,6 +874,7 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
       e.preventDefault();
       const v = view.current;
       v.zoom = clamp(v.zoom * (1 - e.deltaY * 0.0015), 0.6, 200);
+      v.touched = performance.now();
     };
     el.addEventListener("wheel", onWheel, { passive: false });
     return () => el.removeEventListener("wheel", onWheel);
@@ -791,6 +890,22 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
     const order = pts.map((_, i) => i);
     const parent = () => nucleusRefs.current.find(Boolean)?.parentNode;
     let prevT = 0;
+    // v32 « fluidité » : tampons réutilisés, écritures DOM réduites au strict nécessaire
+    const NP = pts.length;
+    const depths = new Float64Array(NP), sxA = new Float64Array(NP), syA = new Float64Array(NP);
+    const rrA = new Float64Array(NP), dpA = new Float64Array(NP);
+    const parked = new Uint8Array(NP);            // nucléon hors champ déjà écrit une dernière fois
+    const QCAP = 120;
+    const slotCls = new Array(QCAP * 3).fill("");  // saveur affichée par emplacement de quark
+    let usedSlots = 0, lastZoomStr = "", lastShowQ = null;
+    let lastJump = -1;
+    const hasNuc = model !== "thomson";
+    // n'écrit un attribut que s'il a réellement changé (cache posé sur l'élément)
+    const setOp = (el, name, val) => {
+      const c = el.__cq || (el.__cq = {});
+      if (c[name] !== val) { c[name] = val; el.setAttribute(name, val); }
+    };
+    const qo = (x) => (Math.round(x * 20) / 20).toFixed(2); // opacité par paliers de 0,05
 
     const place = (t) => {
       const dt = Math.min(0.05, t - prevT);
@@ -807,7 +922,16 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
         if (dragT !== "nucleus") v.Rn = matMul(an, v.Rn);
       }
       // zoom appliqué à TOUTE la scène (noyau + orbites + électrons)
-      if (sceneRef.current) sceneRef.current.setAttribute("transform", `scale(${v.zoom.toFixed(3)})`);
+      const zs = v.zoom.toFixed(3);
+      if (sceneRef.current && zs !== lastZoomStr) { sceneRef.current.setAttribute("transform", `scale(${zs})`); lastZoomStr = zs; }
+      // fenêtre visible (coordonnées de la scène) : au zoom, on n'actualise que ce qui se voit
+      const cull = v.zoom > 1.25;
+      const lim = 250 / v.zoom + 6;
+      // battement lent du noyau (auparavant une animation CSS qui forçait 60 images/s)
+      if (nucGroupRef.current && !reduce) {
+        const ps = (1 + 0.0225 * (1 - Math.cos((t * Math.PI) / 2))).toFixed(4);
+        nucGroupRef.current.setAttribute("transform", `scale(${ps})`);
+      }
 
       const Ro = v.Ro; // matrice des orbites + électrons
       const Rn = v.Rn; // matrice du noyau + quarks
@@ -816,58 +940,83 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
       const focalE = 520, N = 40;
       const tE = reduce ? 0.6 : t;
       const ost = [];
+      // point d'une orbite (ellipse de foyer = noyau), dans son plan incliné puis tourné par le geste
+      const onOrbit = (o, s, th, out) => {
+        const px = o.a * Math.cos(th) - o.c, py = o.b * Math.sin(th);
+        const ox = px * s.cAng + py * o.sinAx * s.sAng;
+        const oy = py * o.cosAx;
+        const oz = -px * s.sAng + py * o.sinAx * s.cAng;
+        const M = o.flat ? IDENTITY : Ro;   // Bohr : orbites dans le plan de l'écran
+        out[0] = M[0] * ox + M[1] * oy + M[2] * oz;
+        out[1] = M[3] * ox + M[4] * oy + M[5] * oz;
+        out[2] = M[6] * ox + M[7] * oy + M[8] * oz;
+      };
+      const P = [0, 0, 0];
       for (let i = 0; i < orbits.length; i++) {
         const o = orbits[i];
         const ang = o.ay0 + o.ay * tE;
-        const cAng = Math.cos(ang), sAng = Math.sin(ang);
-        ost.push({ R: o.R, sAx: o.sinAx, cAx: o.cosAx, cAng, sAng });
+        const s = { cAng: Math.cos(ang), sAng: Math.sin(ang) };
+        ost.push(s);
         const path = orbitPathRefs.current[i];
         if (path) {
           let d = "";
           for (let k = 0; k <= N; k++) {
-            const th = (k / N) * Math.PI * 2;
-            const ct = Math.cos(th), st = Math.sin(th);
-            const ox = o.R * (ct * cAng + st * o.sinAx * sAng);
-            const oy = o.R * st * o.cosAx;
-            const oz = o.R * (-ct * sAng + st * o.sinAx * cAng);
-            const X = Ro[0] * ox + Ro[1] * oy + Ro[2] * oz;
-            const Y = Ro[3] * ox + Ro[4] * oy + Ro[5] * oz;
-            const Z = Ro[6] * ox + Ro[7] * oy + Ro[8] * oz;
-            const pp = focalE / (focalE - Z);
-            d += (k === 0 ? "M" : "L") + (X * pp).toFixed(1) + " " + (Y * pp).toFixed(1);
+            onOrbit(o, s, (k / N) * Math.PI * 2, P);
+            const pp = focalE / (focalE - P[2]);
+            d += (k === 0 ? "M" : "L") + (P[0] * pp).toFixed(1) + " " + (P[1] * pp).toFixed(1);
           }
           path.setAttribute("d", d + "Z");
         }
       }
-      // --- électrons : voyagent sur l'anneau mobile, eux aussi tournés par le geste ---
+      // modèle quantique : chaque électron « apparaît » à une position probable, ~11 fois par seconde
+      const jump = t - lastJump > 0.09 || lastJump < 0;
+      if (jump) lastJump = t;
+      // --- électrons ---
       for (let i = 0; i < meta.length; i++) {
         const n = nodeRefs.current[i];
         if (!n) continue;
         const m = meta[i];
-        const s = ost[m.oi];
-        if (!s) continue;
-        const th = m.base + m.speed * tE;
-        const ct = Math.cos(th), st = Math.sin(th);
-        const ex = s.R * (ct * s.cAng + st * s.sAx * s.sAng);
-        const ey = s.R * st * s.cAx;
-        const ez = s.R * (-ct * s.sAng + st * s.sAx * s.cAng);
-        const X = Ro[0] * ex + Ro[1] * ey + Ro[2] * ez;
-        const Y = Ro[3] * ex + Ro[4] * ey + Ro[5] * ez;
-        const Z = Ro[6] * ex + Ro[7] * ey + Ro[8] * ez;
-        const pp = focalE / (focalE - Z);
-        const depth = (Z / s.R + 1) / 2;
-        n.setAttribute("cx", (X * pp).toFixed(2));
-        n.setAttribute("cy", (Y * pp).toFixed(2));
-        n.setAttribute("r", (3 + depth * 2.8).toFixed(2));
-        n.style.opacity = (0.45 + depth * 0.55).toFixed(2);
+        let X, Y, Zd, depth, er, op;
+        if (m.kind === "th") {            // Thomson : électrons incrustés qui vibrent sur place
+          X = m.x0 + 2.2 * Math.sin(tE * 1.6 + i * 1.3);
+          Y = m.y0 + 2.2 * Math.cos(tE * 1.3 + i * 0.7);
+          Zd = 0; depth = 0.7; er = 4.2; op = 0.95;
+        } else if (m.kind === "q") {      // quantique : tirage d'une position selon la couche
+          if (jump) {
+            const r = m.R * (0.55 + 0.9 * Math.random());
+            const u = 2 * Math.random() - 1, ph = 2 * Math.PI * Math.random(), sq = Math.sqrt(1 - u * u);
+            m.qx = r * sq * Math.cos(ph); m.qy = r * u; m.qz = r * sq * Math.sin(ph);
+          }
+          X = m.qx; Y = m.qy; Zd = m.qz;
+          depth = clamp((Zd / (m.R * 1.45) + 1) / 2, 0, 1);
+          er = 2.2 + depth * 1.6; op = 0.35 + depth * 0.5;
+        } else {
+          const o = orbits[m.oi], s = ost[m.oi];
+          if (!o || !s) continue;
+          onOrbit(o, s, m.base + m.speed * tE, P);
+          X = P[0]; Y = P[1]; Zd = P[2];
+          depth = clamp((Zd / o.a + 1) / 2, 0, 1);
+          er = 3 + depth * 2.8; op = 0.45 + depth * 0.55;
+        }
+        const pp = focalE / (focalE - Zd);
+        const cx = (X * pp).toFixed(1), cy = (Y * pp).toFixed(1);
+        n.setAttribute("cx", cx);
+        n.setAttribute("cy", cy);
+        setOp(n, "r", er.toFixed(1));
+        setOp(n, "fill-opacity", qo(op));
+        const h = haloRefs.current[i];
+        if (h) {
+          h.setAttribute("cx", cx);
+          h.setAttribute("cy", cy);
+          setOp(h, "r", (er * 2.1).toFixed(1));
+          setOp(h, "fill-opacity", qo(op * 0.9));
+        }
       }
 
       // --- noyau : rotation 3D libre via matrice (horizontale, verticale, oblique) ---
-      const depths = new Array(pts.length);
-      const sxA = new Array(pts.length), syA = new Array(pts.length);
-      const rrA = new Array(pts.length), dpA = new Array(pts.length);
+      if (!hasNuc) return;                 // Thomson : pas de noyau
       const showQ = v.zoom >= 2.4;
-      for (let i = 0; i < pts.length; i++) {
+      for (let i = 0; i < NP; i++) {
         const node = nucleusRefs.current[i];
         if (!node) continue;
         const p = pts[i];
@@ -880,86 +1029,123 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
         const sx = xr * sphereR * persp, sy = yr * sphereR * persp;
         const rr = dotR * persp * (0.85 + depth * 0.2);
         sxA[i] = sx; syA[i] = sy; rrA[i] = rr; dpA[i] = depth;
+        // hors champ (au zoom) : on l'écrit une dernière fois, puis on ne le touche plus
+        const off = cull && (Math.abs(sx) - rr > lim || Math.abs(sy) - rr > lim);
+        if (off) { if (parked[i]) continue; parked[i] = 1; } else parked[i] = 0;
         node.setAttribute("cx", sx.toFixed(2));
         node.setAttribute("cy", sy.toFixed(2));
-        node.setAttribute("r", rr.toFixed(2));
-        node.style.opacity = (0.4 + depth * 0.6).toFixed(2);
+        setOp(node, "r", rr.toFixed(1));
+        const op = qo(0.4 + depth * 0.6);
+        setOp(node, "fill-opacity", op);
+        setOp(node, "stroke-opacity", op);
       }
 
-      // quarks : pool fixe des QCAP nucléons les plus en avant (fonctionne pour TOUS les éléments)
+      // ordre de tracé : fond d'abord (effet de volume) — tri en profondeur
+      order.sort((a, b) => depths[a] - depths[b]);
+
+      // quarks : les QCAP nucléons VISIBLES les plus en avant (fonctionne pour TOUS les éléments)
       if (showQ) {
-        const QCAP = 120;  // couvre le front des noyaux lourds (jusqu'a l'uranium)
-        const ord = pts.map((_, i) => i).sort((a, b) => depths[a] - depths[b]); // arrière -> avant
-        const start = Math.max(0, ord.length - QCAP);
         let slot = 0;
-        for (let k = ord.length - 1; k >= start; k--) { // les plus en avant d'abord
-          const i = ord[k];
-          const p = pts[i];
+        for (let k = NP - 1; k >= 0 && slot < QCAP; k--) { // les plus en avant d'abord
+          const i = order[k];
           const sx = sxA[i], sy = syA[i], rr = rrA[i], depth = dpA[i];
+          if (cull && (Math.abs(sx) - rr > lim || Math.abs(sy) - rr > lim)) continue;
+          const isP = pts[i].p;
+          const qop = qo(0.55 + depth * 0.45), lop = qo(0.7 + depth * 0.3);
+          const qr = (rr * 0.36).toFixed(1), fs = (rr * 0.05).toFixed(3); // étiquette : police fixe (10) mise à l'échelle
           for (let q = 0; q < 3; q++) {
             const idx = slot * 3 + q;
-            const flavor = p.p ? (q < 2 ? "u" : "d") : (q < 1 ? "u" : "d");
+            const flavor = isP ? (q < 2 ? "u" : "d") : (q < 1 ? "u" : "d");
             const a = q * 2.0944; // 120°
-            const qx = sx + rr * 0.45 * Math.cos(a);
-            const qy = sy + rr * 0.45 * Math.sin(a);
+            const qx = (sx + rr * 0.45 * Math.cos(a)).toFixed(2);
+            const qy = (sy + rr * 0.45 * Math.sin(a)).toFixed(2);
             const qn = quarkRefs.current[idx];
-            if (qn) {
-              qn.setAttribute("class", flavor === "u" ? "cq-quark-u" : "cq-quark-d");
-              qn.setAttribute("cx", qx.toFixed(2));
-              qn.setAttribute("cy", qy.toFixed(2));
-              qn.setAttribute("r", (rr * 0.36).toFixed(2));
-              qn.style.opacity = (0.55 + depth * 0.45).toFixed(2);
-              qn.style.display = "";
-            }
             const lb = quarkLabelRefs.current[idx];
+            const fresh = slotCls[idx] === "";
+            if (slotCls[idx] !== flavor) {
+              if (qn) qn.setAttribute("class", flavor === "u" ? "cq-quark-u" : "cq-quark-d");
+              if (lb) lb.setAttribute("d", QUARK_GLYPH[flavor]);
+              slotCls[idx] = flavor;
+            }
+            if (qn) {
+              qn.setAttribute("cx", qx);
+              qn.setAttribute("cy", qy);
+              setOp(qn, "r", qr);
+              setOp(qn, "fill-opacity", qop);
+              setOp(qn, "stroke-opacity", qop);
+              if (fresh) qn.style.display = "";
+            }
             if (lb) {
-              lb.textContent = flavor;
-              lb.setAttribute("x", qx.toFixed(2));
-              lb.setAttribute("y", qy.toFixed(2));
-              lb.setAttribute("font-size", (rr * 0.5).toFixed(2));
-              lb.style.opacity = (0.7 + depth * 0.3).toFixed(2);
-              lb.style.display = "";
+              lb.setAttribute("transform", `translate(${qx} ${qy}) scale(${fs})`);
+              setOp(lb, "stroke-opacity", lop);
+              if (fresh) lb.style.display = "";
             }
           }
           slot++;
         }
-        for (let s = slot; s < QCAP; s++) { // masquer les slots non utilisés
+        for (let s = slot; s < usedSlots; s++) { // masquer seulement les emplacements devenus inutiles
           for (let q = 0; q < 3; q++) {
             const idx = s * 3 + q;
             const qn = quarkRefs.current[idx]; if (qn) qn.style.display = "none";
             const lb = quarkLabelRefs.current[idx]; if (lb) lb.style.display = "none";
+            slotCls[idx] = "";
           }
         }
+        usedSlots = slot;
       }
-      if (quarkGroupRef.current) quarkGroupRef.current.style.display = showQ ? "" : "none";
-      // ordre de tracé : fond d'abord (effet de volume)
-      if (pts.length <= 400) {  // trie toujours en profondeur (volume net meme pour les noyaux denses)
+      if (quarkGroupRef.current && showQ !== lastShowQ) {
+        quarkGroupRef.current.style.display = showQ ? "" : "none";
+        lastShowQ = showQ;
+      }
+      // ne déplace dans le DOM que les nucléons dont la place a changé (au lieu de tout ré-insérer)
+      if (NP <= 400) {
         const par = parent();
         if (par) {
-          order.sort((a, b) => depths[a] - depths[b]);
-          for (const idx of order) {
-            const nd = nucleusRefs.current[idx];
-            if (nd) par.appendChild(nd);
+          let prev = coreRef.current && coreRef.current.parentNode === par ? coreRef.current : null;
+          for (let k = 0; k < NP; k++) {
+            const nd = nucleusRefs.current[order[k]];
+            if (!nd) continue;
+            const want = prev ? prev.nextSibling : par.firstChild;
+            if (want !== nd) par.insertBefore(nd, want);
+            prev = nd;
           }
-          if (quarkGroupRef.current) par.appendChild(quarkGroupRef.current); // quarks au-dessus
+          const qg = quarkGroupRef.current;
+          if (qg && par.lastChild !== qg) par.appendChild(qg); // quarks au-dessus
         }
       }
     };
 
-    let raf;
+    // Cadence : 60 images/s pendant un geste ; au repos, 30 images/s pour les gros noyaux
+    // (le mouvement automatique est lent) ; animation suspendue quand l'atome n'est pas visible.
+    const heavy = NP + meta.length > 70;
+    let raf, last = -1e9, frames = 0, visible = true;
+    let io = null;
+    if (typeof IntersectionObserver !== "undefined" && svgRef.current) {
+      io = new IntersectionObserver((es) => { visible = es[es.length - 1].isIntersecting; });
+      io.observe(svgRef.current);
+    }
     const loop = (ts) => {
-      place(ts / 1000);
       raf = requestAnimationFrame(loop);
+      if (!visible || document.hidden) return;
+      const v = view.current;
+      const busy = v.dragging || pointers.current.size > 0 || ts - (v.touched || -1e9) < 800;
+      if (!busy && frames > 2) {
+        if (reduce) return;                               // mouvement réduit : image fixe au repos
+        if ((heavy || v.zoom >= 2.4) && ts - last < 30) return;
+      }
+      last = ts; frames++;
+      place(ts / 1000);
     };
     raf = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(raf);
-  }, [electronsMeta, nucleus]);
+    return () => { cancelAnimationFrame(raf); if (io) io.disconnect(); };
+  }, [electronsMeta, nucleus, orbits, model]);
 
   // --- gestes tactiles / souris ---
   const onPointerDown = (e) => {
     if (e.pointerType !== "touch") e.currentTarget.setPointerCapture?.(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const v = view.current;
+    v.touched = performance.now();
     if (pointers.current.size === 1) {
       v.dragging = true; v.lx = e.clientX; v.ly = e.clientY;
     } else if (pointers.current.size === 2) {
@@ -973,6 +1159,7 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
     if (!pointers.current.has(e.pointerId)) return;
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
     const v = view.current;
+    v.touched = performance.now();
     if (pointers.current.size >= 2) {
       const [a, b] = [...pointers.current.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
@@ -996,42 +1183,117 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
       v.dragging = true; v.lx = p.x; v.ly = p.y; v.pinchD = 0;
     }
   };
-  const setZoom = (f) => { const v = view.current; v.zoom = clamp(v.zoom * f, 0.6, 200); };
-  const resetView = () => { const v = view.current; v.zoom = 1; v.Ro = IDENTITY.slice(); v.Rn = IDENTITY.slice(); };
+  const setZoom = (f) => { const v = view.current; v.zoom = clamp(v.zoom * f, 0.6, 200); v.touched = performance.now(); };
+  const resetView = () => { const v = view.current; v.zoom = 1; v.Ro = IDENTITY.slice(); v.Rn = IDENTITY.slice(); v.touched = performance.now(); };
 
   return (
     <>
+      <div className="cq-models" role="group" aria-label={L.modelLab}>
+        {MODEL_ORDER.map((k) => (
+          <button key={k} type="button" className={"cq-model-btn" + (model === k ? " on" : "")}
+                  aria-pressed={model === k}
+                  onClick={(e) => {
+                    LAST_MODEL.v = k; setModel(k);
+                    const b = e.currentTarget, row = b.parentNode;   // garde le bouton choisi visible dans la rangée
+                    try { row.scrollTo({ left: b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2, behavior: "smooth" }); } catch (er) {}
+                  }}>
+            {L[MODEL_KEYS[k][0]]}
+          </button>
+        ))}
+      </div>
       <svg ref={svgRef} viewBox="-250 -250 500 500" className="cq-atom" role="img"
            aria-label={`${NM(Z, lang)}${chargeStr(charge) ? " " + chargeStr(charge) : ""} — ${protons}p / ${neutrons}n / ${Z - charge}e`}
            onPointerDown={onPointerDown} onPointerMove={onPointerMove}
            onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
         <rect x="-250" y="-250" width="500" height="500" fill="transparent" />
         <g ref={sceneRef}>
-          {/* orbites mobiles (une par sous-couche, colorées s/p/d/f) + électrons */}
+          {/* Thomson : sphère de charge positive (« pudding ») où sont incrustés les électrons */}
+          {model === "thomson" && (
+            <g className="cq-thomson">
+              <defs>
+                <radialGradient id={`pud-${Z}`} cx="42%" cy="38%" r="70%">
+                  <stop offset="0%" stopColor="#F3A08F" stopOpacity="0.55" />
+                  <stop offset="70%" stopColor="#C2564A" stopOpacity="0.38" />
+                  <stop offset="100%" stopColor="#5a1d1a" stopOpacity="0.5" />
+                </radialGradient>
+              </defs>
+              <circle cx="0" cy="0" r={thomson.Rp} fill={`url(#pud-${Z})`} stroke="#F3A08F55" strokeWidth="1.2" />
+              <path d={thomson.plus} stroke="#FFD2C6" strokeOpacity="0.55" strokeWidth="1.4" strokeLinecap="round" fill="none" />
+            </g>
+          )}
+          {/* modèle quantique : nuages de probabilité, un par couche (simplifiés : sphériques) */}
+          {model === "quantum" && (
+            <g className="cq-clouds">
+              <defs>
+                {shellList.map((n) => {
+                  const rc = Math.min(shellR[n] * 1.4, 246), pk = (shellR[n] / rc) * 100;
+                  return (
+                    <radialGradient key={n} id={`qc-${Z}-${n}`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r={rc}>
+                      <stop offset="0%" stopColor="#6FD3E8" stopOpacity="0" />
+                      <stop offset={`${(pk * 0.55).toFixed(0)}%`} stopColor="#6FD3E8" stopOpacity="0" />
+                      <stop offset={`${pk.toFixed(0)}%`} stopColor="#6FD3E8" stopOpacity="0.17" />
+                      <stop offset="100%" stopColor="#6FD3E8" stopOpacity="0" />
+                    </radialGradient>
+                  );
+                })}
+              </defs>
+              {shellList.map((n) => (
+                <circle key={n} cx="0" cy="0" r={Math.min(shellR[n] * 1.4, 246)} fill={`url(#qc-${Z}-${n})`} />
+              ))}
+            </g>
+          )}
+          {/* Bohr : nom des couches K, L, M… */}
+          {model === "bohr" && (
+            <g className="cq-shell-lbl" aria-hidden="true">
+              {shellList.map((n) => (
+                <text key={n} x={shellR[n] * 0.707 + 5} y={-shellR[n] * 0.707 - 5}>{"KLMNOPQ"[n - 1]}</text>
+              ))}
+            </g>
+          )}
+          {/* orbites mobiles + électrons */}
           <g>
-            {orbits.map((o, i) => (
+            {orbits.map((o, i) => o.path && (
               <path key={i} className="cq-orbit" fill="none"
-                    style={{ stroke: SUB[o.l].c, strokeOpacity: 0.5 }}
+                    style={{ stroke: o.color, strokeOpacity: model === "rutherford" ? 0.3 : 0.5 }}
                     ref={(el) => { orbitPathRefs.current[i] = el; }} />
             ))}
+            {/* halo doux (dégradé partagé par couleur) : remplace les filtres drop-shadow, très coûteux */}
+            <defs>
+              {haloColors.map((c) => (
+                <radialGradient key={c} id={`eh-${Z}-${c.slice(1)}`}>
+                  <stop offset="0%" stopColor={c} stopOpacity="0.75" />
+                  <stop offset="45%" stopColor={c} stopOpacity="0.32" />
+                  <stop offset="100%" stopColor={c} stopOpacity="0" />
+                </radialGradient>
+              ))}
+            </defs>
             {electronsMeta.map((m, i) => (
-              <circle key={i} r="5" className="cq-electron"
-                      style={{ fill: m.color, filter: `drop-shadow(0 0 3px ${m.color}cc)` }}
-                      ref={(el) => { nodeRefs.current[i] = el; }} />
+              <React.Fragment key={i}>
+                <circle r="10" className="cq-ehalo" fill={`url(#eh-${Z}-${m.color.slice(1)})`}
+                        ref={(el) => { haloRefs.current[i] = el; }} />
+                <circle r="5" className="cq-electron" style={{ fill: m.color }}
+                        ref={(el) => { nodeRefs.current[i] = el; }} />
+              </React.Fragment>
             ))}
           </g>
-          {/* noyau compact manipulable */}
-          <g className="cq-nucleus">
+          {/* noyau compact manipulable (absent du modèle de Thomson) */}
+          {model !== "thomson" && <g className="cq-nucleus" ref={nucGroupRef}>
             <defs>
               <radialGradient id={`core-${Z}`} cx="40%" cy="36%" r="68%">
                 <stop offset="0%" stopColor="#ffffff" stopOpacity="0.40" />
                 <stop offset="34%" stopColor={color} stopOpacity="0.34" />
                 <stop offset="100%" stopColor="#070d1e" stopOpacity="0.92" />
               </radialGradient>
+              {/* lueur du noyau : dégradé (équivalent visuel de l'ancien flou, sans filtre coûteux) */}
+              <radialGradient id={`glow-${Z}`}>
+                <stop offset={`${Math.max(0, ((nucleus.coreR - 11) / (nucleus.coreR + 21)) * 100).toFixed(0)}%`} stopColor={color} stopOpacity="0.14" />
+                <stop offset={`${(((nucleus.coreR + 5) / (nucleus.coreR + 21)) * 100).toFixed(0)}%`} stopColor={color} stopOpacity="0.07" />
+                <stop offset="100%" stopColor={color} stopOpacity="0" />
+              </radialGradient>
             </defs>
-            <circle cx="0" cy="0" r={nucleus.coreR + 5} className="cq-nucleus-glow"
-                    style={{ fill: color }} />
-            <circle cx="0" cy="0" r={nucleus.coreR} fill={`url(#core-${Z})`} />
+            <circle cx="0" cy="0" r={nucleus.coreR + 21} className="cq-nucleus-glow"
+                    fill={`url(#glow-${Z})`} />
+            <circle cx="0" cy="0" r={nucleus.coreR} fill={`url(#core-${Z})`} ref={coreRef} />
             {nucleus.pts.map((n, i) => (
               <circle key={i} r={nucleus.dotR}
                       className={n.p ? "cq-proton" : "cq-neutron"}
@@ -1045,26 +1307,29 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
                     <React.Fragment key={idx}>
                       <circle r="1" className="cq-quark-u" style={{ display: "none" }}
                               ref={(el) => { quarkRefs.current[idx] = el; }} />
-                      <text className="cq-quark-lbl" textAnchor="middle"
-                            dominantBaseline="central" style={{ display: "none" }}
-                            ref={(el) => { quarkLabelRefs.current[idx] = el; }}>u</text>
+                      <path className="cq-quark-lbl" d={QUARK_GLYPH.u} style={{ display: "none" }}
+                            ref={(el) => { quarkLabelRefs.current[idx] = el; }} />
                     </React.Fragment>
                   );
                 })
               )}
             </g>
-          </g>
+          </g>}
         </g>
       </svg>
 
+      <p className="cq-model-cap" aria-live="polite">
+        <b>{L[MODEL_KEYS[model][0]]}</b> — {L[MODEL_KEYS[model][1]]}
+      </p>
+
       <div className="cq-atom-controls">
-        <div className="cq-rot-grp" role="group" aria-label={L.rotate}>
+        {rotChoice && <div className="cq-rot-grp" role="group" aria-label={L.rotate}>
           <span className="cq-rot-lab">{L.rotate} :</span>
           <button className={"cq-rot-btn" + (target === "orbits" ? " on" : "")}
                   onClick={() => setTarget("orbits")}>{L.orbits}</button>
           <button className={"cq-rot-btn" + (target === "nucleus" ? " on" : "")}
                   onClick={() => setTarget("nucleus")}>{L.nucleus}</button>
-        </div>
+        </div>}
         <span className="cq-hint">{L.atomHint}</span>
         <div className="cq-zoom-grp">
           <button className="cq-zoom-btn" onClick={() => setZoom(0.72)}
@@ -1076,27 +1341,36 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
         </div>
       </div>
 
-      <div className="cq-sub-legend">
+      {model !== "thomson" && <div className="cq-sub-legend">
         <span className="cq-sub-lab">{L.nucleus}</span>
         <span className="cq-sub-chip"><i style={{ background: "#E85A47" }} />{L.protons} ({protons})</span>
         <span className="cq-sub-chip"><i style={{ background: "#8C9AB4" }} />{L.neutrons} ({neutrons})</span>
-      </div>
+      </div>}
 
-      <div className="cq-sub-legend">
+      {model !== "thomson" && <div className="cq-sub-legend">
         <span className="cq-sub-lab">{L.quarks}</span>
         <span className="cq-sub-chip"><i style={{ background: "#F2A65A" }} />up (u)</span>
         <span className="cq-sub-chip"><i style={{ background: "#5A8CF2" }} />down (d)</span>
         <span className="cq-quark-note">— p = u·u·d · n = u·d·d</span>
-      </div>
+      </div>}
 
-      <div className="cq-sub-legend">
+      {(model === "edu" || model === "sommerfeld" || model === "quantum") && <div className="cq-sub-legend">
         <span className="cq-sub-lab">{L.subshells}</span>
-        {[...new Set(orbits.map((o) => o.l))].sort().map((l) => (
+        {[...new Set(subs.map((o) => o.l))].sort().map((l) => (
           <span key={l} className="cq-sub-chip">
             <i style={{ background: SUB[l].c }} />{SUB[l].k}
           </span>
         ))}
-      </div>
+      </div>}
+
+      {model === "bohr" && <div className="cq-sub-legend">
+        <span className="cq-sub-lab">{L.shells}</span>
+        {orbits.map((o) => (
+          <span key={o.n} className="cq-sub-chip" dir="ltr">
+            <i style={{ background: "#9AD8FF" }} />{"KLMNOPQ"[o.n - 1]} : {o.count}
+          </span>
+        ))}
+      </div>}
     </>
   );
 }
@@ -1285,6 +1559,14 @@ const I18N = {
     contactTitle:"Contact", contactLine:"Une question ? Appelle ou \u00e9cris :",
     antiquity:"Connu depuis l'Antiquit\u00e9",
     atomHint:"Glisse pour faire tourner — pince/molette pour zoomer jusque dans le noyau", rotate:"Rotation", orbits:"Orbites", quarks:"Quarks", subshells:"Sous-couches",
+    modelLab:"Modèle de l'atome", shells:"Couches",
+    mEdu:"Vue pédagogique", mThomson:"Thomson 1904", mRutherford:"Rutherford 1911", mBohr:"Bohr 1913", mSommerfeld:"Sommerfeld 1916", mQuantum:"Quantique 1926",
+    cEdu:"une orbite colorée par sous-couche (s, p, d, f), pratique pour compter les électrons. Ce ne sont pas de vraies trajectoires : le modèle quantique en donne une image plus fidèle.",
+    cThomson:"une sphère de charge positive où sont incrustés les électrons (« pudding aux raisins »). Abandonné en 1911 : il n'explique pas le rebond de particules alpha sur une feuille d'or (expérience de Geiger et Marsden).",
+    cRutherford:"presque toute la masse est dans un noyau minuscule, autour duquel tournent les électrons. Limite : un électron en orbite devrait rayonner et tomber sur le noyau. Échelle non respectée : le noyau est 10\u00a0000 à 100\u00a0000 fois plus petit que l'atome.",
+    cBohr:"les électrons occupent des couches d'énergie fixée (K, L, M…) et sautent de l'une à l'autre en absorbant ou en émettant de la lumière. Explique le spectre de l'hydrogène, mais échoue pour les atomes à plusieurs électrons.",
+    cSommerfeld:"Bohr complété par des orbites elliptiques, une forme par sous-couche, le noyau occupant un foyer. Explique mieux certaines raies (structure fine), mais garde l'idée fausse de trajectoires.",
+    cQuantum:"(Schrödinger) l'électron n'a pas de trajectoire. Chaque point est une position où il pourrait être détecté : les zones denses sont les plus probables. Image simplifiée ici : un nuage sphérique par couche.",
     atomicNumber:"numéro atomique",
     states:{gaz:"gazeux",liquide:"liquide",solide:"solide"},
   },
@@ -1347,6 +1629,14 @@ const I18N = {
     contactTitle:"Contact", contactLine:"A question? Call or write:",
     antiquity:"Known since antiquity",
     atomHint:"Drag to rotate — pinch/scroll to zoom into the nucleus", rotate:"Rotate", orbits:"Orbits", quarks:"Quarks", subshells:"Subshells",
+    modelLab:"Atomic model", shells:"Shells",
+    mEdu:"Teaching view", mThomson:"Thomson 1904", mRutherford:"Rutherford 1911", mBohr:"Bohr 1913", mSommerfeld:"Sommerfeld 1916", mQuantum:"Quantum 1926",
+    cEdu:"one coloured orbit per subshell (s, p, d, f), handy for counting electrons. These are not real paths: the quantum model gives a more faithful picture.",
+    cThomson:"a sphere of positive charge with electrons embedded in it (the \u201cplum pudding\u201d). Abandoned in 1911: it cannot explain alpha particles bouncing back from gold foil (Geiger\u2013Marsden experiment).",
+    cRutherford:"almost all the mass sits in a tiny nucleus, with electrons orbiting around it. Limit: an orbiting electron should radiate energy and spiral into the nucleus. Not to scale: the nucleus is 10,000 to 100,000\u00a0times smaller than the atom.",
+    cBohr:"electrons occupy shells of fixed energy (K, L, M\u2026) and jump between them by absorbing or emitting light. Explains the hydrogen spectrum, but fails for atoms with several electrons.",
+    cSommerfeld:"Bohr\u2019s model with elliptical orbits, one shape per subshell, the nucleus at one focus. Explains more spectral lines (fine structure), but keeps the false idea of paths.",
+    cQuantum:"(Schr\u00f6dinger) the electron has no path. Each dot is a place where it could be detected: dense regions are the most likely. Simplified here: one spherical cloud per shell.",
     atomicNumber:"atomic number",
     states:{gaz:"gaseous",liquide:"liquid",solide:"solid"},
   },
@@ -1408,6 +1698,14 @@ const I18N = {
     supportTitle:"ادعم Chemistry Quest", supportText:"وراء هذا التطبيق قناعة: العلم مِلكٌ للجميع. ادعم المشروع، وكن ناقلًا للمعرفة بدورك.", supportPick:"اختر الوسيلة التي تناسبك:", supportHint:"اضغط على شعار لإظهار الرقم", supportCopied:"تم نسخ الرقم \u2713", supportThanks:"شكرًا لأنك ناقلٌ للمعرفة أيضًا.\u00a0\ud83d\ude4f",
     contactTitle:"تواصل", contactLine:"سؤال؟ اتصل أو اكتب:",
     atomHint:"اسحب للتدوير — اقرص/مرّر للتكبير حتى داخل النواة", rotate:"التدوير", orbits:"المدارات", quarks:"كواركات", subshells:"الأغلفة الفرعية",
+    modelLab:"نموذج الذرّة", shells:"الطبقات",
+    mEdu:"عرض تعليمي", mThomson:"طومسون 1904", mRutherford:"رذرفورد 1911", mBohr:"بور 1913", mSommerfeld:"زومرفلد 1916", mQuantum:"الكمّي 1926",
+    cEdu:"مدار ملوَّن لكل غلاف فرعي (s، p، d، f)، مفيد لعدّ الإلكترونات. ليست مسارات حقيقية: النموذج الكمّي يعطي صورة أدق.",
+    cThomson:"كرة ذات شحنة موجبة تنغرس فيها الإلكترونات («كعكة الزبيب»). تمّ التخلّي عنه سنة 1911: لا يفسّر ارتداد جسيمات ألفا عن رقاقة الذهب (تجربة غايغر ومارسدن).",
+    cRutherford:"تتركّز كتلة الذرّة كلّها تقريبًا في نواة صغيرة جدًّا تدور حولها الإلكترونات. حدوده: الإلكترون الدائر يُفترض أن يُشعّ طاقة ويسقط على النواة. الرسم ليس بالمقياس الحقيقي: النواة أصغر من الذرّة بـ 10\u00a0000 إلى 100\u00a0000 مرة.",
+    cBohr:"تشغل الإلكترونات طبقات ذات طاقة محدّدة (K، L، M…) وتنتقل بينها بامتصاص الضوء أو إصداره. يفسّر طيف الهيدروجين، لكنه يفشل مع الذرّات متعدّدة الإلكترونات.",
+    cSommerfeld:"نموذج بور مع مدارات إهليلجية، شكل لكل غلاف فرعي، والنواة في إحدى البؤرتين. يفسّر خطوطًا طيفية أكثر (البنية الدقيقة)، لكنه يحتفظ بفكرة المسارات الخاطئة.",
+    cQuantum:"(شرودنغر) ليس للإلكترون مسار. كل نقطة موضع قد يُرصَد فيه: المناطق الكثيفة هي الأكثر احتمالًا. الصورة هنا مبسّطة: سحابة كروية لكل طبقة.",
     atomicNumber:"العدد الذرّي", antiquity:"معروف منذ العصور القديمة",
     states:{gaz:"غازي",liquide:"سائل",solide:"صلب"},
   },
@@ -1980,7 +2278,7 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "31";
+const APP_VERSION = "33";
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -2004,6 +2302,19 @@ function readDeepLink() {
   return out;
 }
 const DEEP = readDeepLink();
+
+/* Version Play Store (application Android, lancée avec ?source=play) : la section Soutien est masquée
+   pour respecter les règles de paiement de Google Play. Le site web, lui, la garde. */
+const IS_PLAY = (() => {
+  try {
+    const p = new URLSearchParams(window.location.search);
+    if (p.get("source") === "play" || String(document.referrer || "").indexOf("android-app://") === 0) {
+      try { window.sessionStorage.setItem("cq:play", "1"); } catch (e) {}
+      return true;
+    }
+    return window.sessionStorage.getItem("cq:play") === "1";
+  } catch (e) { return false; }
+})();
 
 /* Mémoire locale (langue, progression) — tout est protégé : le stockage peut être bloqué (navigation privée…). */
 function loadStore() {
@@ -2921,8 +3232,8 @@ export default function ChemistryQuest() {
         </div>
       </section>
 
-      {/* SOUTIEN */}
-      <section className="cq-support" aria-labelledby="cq-support-h">
+      {/* SOUTIEN (absent de la version Play Store) */}
+      {!IS_PLAY && <section className="cq-support" aria-labelledby="cq-support-h">
         <div className="cq-support-heart" aria-hidden="true"><Icon name="heart" size={20} /></div>
         <h2 className="cq-support-title" id="cq-support-h">{L.supportTitle}</h2>
         <p className="cq-support-text">{L.supportText}</p>
@@ -2962,7 +3273,7 @@ export default function ChemistryQuest() {
           )}
         </div>
         <div className="cq-support-thanks">{L.supportThanks}</div>
-      </section>
+      </section>}
 
       {/* CONTACT */}
       <section className="cq-contact">
@@ -2977,6 +3288,7 @@ export default function ChemistryQuest() {
       <footer className="cq-footer">
         <div className="cq-foot-brand">Kotchami Ogougbe</div>
         <div className="cq-foot-sdg">Soli Deo Gloria</div>
+        <a className="cq-foot-priv" href={`confidentialite.html#${lang}`}>{L.privacy}</a>
         <div className="cq-foot-ver" dir="ltr">v{APP_VERSION}</div>
       </footer>
 
@@ -3167,7 +3479,8 @@ const CSS = `
 .cq-atom:active{cursor:grabbing;}
 @keyframes cq-enter{from{opacity:.15;transform:scale(.9);}to{opacity:1;transform:scale(1);}}
 .cq-orbit{fill:none;stroke:#9fb6e236;stroke-width:1.1;}
-.cq-electron{fill:#bfe6ff;filter:drop-shadow(0 0 5px #7fd3e8cc);}
+.cq-electron{fill:#bfe6ff;}
+.cq-ehalo{pointer-events:none;}
 
 /* contrôles de manipulation */
 .cq-atom-controls{display:flex;align-items:center;justify-content:space-between;
@@ -3190,15 +3503,13 @@ const CSS = `
 .cq-sub-chip i{width:11px;height:11px;border-radius:50%;display:inline-block;
   box-shadow:0 0 6px currentColor;}
 .cq-quark-note{font-size:11px;color:var(--muted);font-style:italic;}
-.cq-nucleus{transform-box:view-box;transform-origin:center;
-  animation:cq-pulse 4s ease-in-out infinite;}
-@keyframes cq-pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.045);}}
-.cq-nucleus-glow{opacity:.14;filter:blur(8px);}
+.cq-nucleus{transform-box:view-box;transform-origin:center;}
+.cq-nucleus-glow{pointer-events:none;}
 .cq-proton{fill:#E85A47;stroke:#3a0f08;stroke-width:.4;}
 .cq-neutron{fill:#8C9AB4;stroke:#1a2536;stroke-width:.4;}
 .cq-quark-u{fill:#F2A65A;stroke:#5a2a0a;stroke-width:.3;}
 .cq-quark-d{fill:#5A8CF2;stroke:#0a1a40;stroke-width:.3;}
-.cq-quark-lbl{fill:#0a0e1a;font-family:'Space Mono',monospace;font-weight:700;
+.cq-quark-lbl{fill:none;stroke:#0a0e1a;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;
   pointer-events:none;}
 
 /* carte d'identité */
@@ -3426,6 +3737,9 @@ const CSS = `
 .cq-foot-brand{font-size:12px;color:var(--muted);letter-spacing:.03em;}
 .cq-foot-sdg{margin-top:5px;font-family:'Cormorant Garamond',serif;font-style:italic;
   font-size:15px;color:var(--gold);}
+.cq-foot-priv{display:inline-block;margin-top:8px;padding:6px 10px;font-size:12px;color:var(--muted);
+  text-decoration:underline;text-underline-offset:3px;}
+.cq-foot-priv:hover{color:var(--gold-bright);}
 
 :focus-visible{outline:2px solid var(--gold-bright);outline-offset:2px;border-radius:6px;}
 
@@ -3697,6 +4011,17 @@ const CSS = `
 .cq-rtl .cq-badge{margin-left:0;margin-right:8px;}
 
 /* sélecteur de cible de rotation (orbites / noyau) */
+.cq-models{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 8px;margin:0 0 2px;
+  -webkit-overflow-scrolling:touch;}
+.cq-models::-webkit-scrollbar{display:none;}
+.cq-model-btn{flex:none;padding:6px 11px;border-radius:999px;font-family:'Space Grotesk',sans-serif;font-size:12px;
+  font-weight:600;color:var(--muted);background:#ffffff0d;border:1px solid #ffffff1a;cursor:pointer;white-space:nowrap;
+  transition:all .15s;}
+.cq-model-btn.on{color:#1a1304;background:linear-gradient(135deg,#E8C778,#d8b15a);border-color:#d8b15a;
+  box-shadow:0 2px 8px #d8b15a33;}
+.cq-model-cap{margin:2px 2px 10px;font-size:12.5px;line-height:1.55;color:#c9d3ea;font-weight:300;min-height:3.1em;}
+.cq-model-cap b{font-weight:600;color:var(--gold);}
+.cq-shell-lbl text{fill:#9AD8FF;fill-opacity:.8;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;}
 .cq-rot-grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px;}
 .cq-rot-lab{font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--muted);}

@@ -16,6 +16,7 @@ Ce dossier est une **application web autonome (PWA)**, déjà en ligne et prête
 - Icônes de marque KOTCHAMI directement à la racine (`icon-*.png`, `favicon.*`, `apple-touch-180.png`) — **volontairement sans sous-dossier**, pour éviter tout risque d'oubli lors d'un glisser-déposer sur GitHub
 - `social-preview.png` — image affichée quand le lien est partagé (WhatsApp, Facebook, etc.)
 - `robots.txt`, `sitemap.xml` — référencement
+- `confidentialite.html` — la **politique de confidentialité** (français, anglais, arabe), en ligne à `https://chimie.kotchami.com/confidentialite.html` : c'est l'adresse à donner à la Play Console
 - `CNAME` — sous-domaine personnalisé (voir section dédiée ci-dessous)
 - `THIRD-PARTY-NOTICES.txt` — mentions de licence des deux bibliothèques libres embarquées (React et qrcode-generator, toutes deux MIT) : à laisser dans le dépôt
 - `_source/` — le code source pour les futures évolutions : `chemistry-quest.jsx` (l'application), `entry.jsx` (démarrage + service worker), `build.mjs` et `package.json` (compilation)
@@ -25,6 +26,28 @@ polices Google se chargent en ligne, avec repli si hors-ligne). Les logos des mo
 de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — aucun fichier
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
+
+## Nouveautés de la version 33 — « les modèles de l'atome »
+
+- **Sélecteur de modèles** au-dessus de l'atome : vue pédagogique (par défaut), Thomson 1904,
+  Rutherford 1911, Bohr 1913, Sommerfeld 1916 et quantique 1926. Chaque modèle a son dessin
+  et une phrase qui dit ce qu'il explique et ses limites (en français, anglais et arabe).
+  Le modèle choisi reste actif quand on change d'élément.
+- **Version Play Store** : lancée avec `?source=play`, l'application masque la section
+  Soutien (règles de paiement de Google Play). Le site web garde la section.
+- **Lien « Confidentialité »** en bas de l'application, vers la politique dans la bonne langue.
+
+## Nouveautés de la version 32 — « fluidité »
+
+- **Atome beaucoup plus fluide sur les téléphones modestes** (mesuré avec un processeur
+  ralenti ×4) : zoom jusqu'aux quarks 2 à 3 fois plus fluide (oganesson : 8 → 19 images/s ;
+  fer : 12 → 37 images/s ; carbone : 26 → 56 images/s), rotation du doigt sur les gros noyaux
+  ≈ 40 % plus fluide, réaction aux boutons de zoom ≈ 2 fois plus rapide.
+- Comment : lueurs dessinées en dégradés au lieu de filtres de flou, lettres u/d des quarks
+  dessinées en tracés, seuls les éléments visibles et réellement modifiés sont mis à jour,
+  cadence de 30 images/s au repos pour les gros atomes (60 pendant un geste), animation en
+  pause quand l'atome n'est pas à l'écran (économie de batterie).
+- Apparence inchangée.
 
 ## Nouveautés de la version 31
 
@@ -49,6 +72,9 @@ sans aucun service externe : il fonctionne hors connexion.
   le fer, ion Fe³⁺, 31 neutrons, en arabe. `?mode=defi` ouvre les défis. `?l=fr|en|ar`
   fixe la langue. Des raccourcis « Défis » et « Explorer » apparaissent aussi quand on
   appuie longuement sur l'icône installée (Android, Windows).
+- **Politique de confidentialité** (`confidentialite.html`) en trois langues, prête pour la
+  Play Console. Le service worker la sert telle quelle : elle n'est jamais remplacée par
+  l'écran de l'application, même chez quelqu'un qui a déjà installé l'app.
 
 ---
 
@@ -97,7 +123,9 @@ HTTPS). C'est la condition pour l'emballer en application Android.
 
 **A. PWABuilder (le plus simple, sans installation)**
 1. Va sur `https://www.pwabuilder.com`, colle l'URL ci-dessus.
-2. Onglet **Android → Generate Package**.
+2. Onglet **Android → Generate Package**. Dans les options, mets **Start URL** :
+   `/index.html?source=play` (IMPORTANT : c'est ce qui masque la section Soutien dans
+   l'application du Play Store ; le site web, lui, la garde).
 3. Tu obtiens un fichier **`.aab`** signé + un fichier **`assetlinks.json`**.
 
 **B. Bubblewrap (en ligne de commande, plus de contrôle)**
@@ -106,6 +134,7 @@ npm i -g @bubblewrap/cli
 bubblewrap init --manifest https://chimie.kotchami.com/manifest.json
 bubblewrap build
 ```
+Pendant `bubblewrap init`, réponds `/index.html?source=play` à la question « Start URL ».
 
 ## Étape 4 — Digital Asset Links (plein écran sans barre d'URL)
 
@@ -116,6 +145,11 @@ https://chimie.kotchami.com/.well-known/assetlinks.json
 ```
 Sans cela, l'app affichera une barre d'adresse Chrome. **Étape à ne pas oublier.**
 
+*Vérification :* une fois le fichier envoyé sur GitHub, ouvre l'adresse ci-dessus dans ton
+navigateur : tu dois voir le contenu du fichier. Si GitHub répond « 404 », ajoute à la racine
+du dépôt un fichier **vide** nommé `.nojekyll` (GitHub Pages ignore parfois les dossiers dont
+le nom commence par un point), puis attends 1-2 minutes.
+
 ## Étape 5 — Google Play Console
 
 1. Connecte-toi avec ton compte développeur **« Les Passeurs »**.
@@ -125,13 +159,17 @@ Sans cela, l'app affichera une barre d'adresse Chrome. **Étape à ne pas oublie
 
 ## Étape 6 — Public et sécurité des enfants (IMPORTANT)
 
-L'app vise des **élèves** : Google la traitera comme destinée aux enfants.
+L'app s'adresse à des élèves : la déclaration du public cible est donc importante.
 
-- **Public cible** : déclare la tranche d'âge réelle. Si elle inclut des mineurs,
-  l'app entre dans le programme **« Conçu pour les familles »** (règles renforcées).
-- **Politique de confidentialité** : une URL est **obligatoire**. L'app ne collecte
-  aucune donnée personnelle (tout est local, pas de compte, pas de traçage) —
-  une page simple le déclarant suffit.
+- **Public cible** : coche uniquement **13-15 ans, 16-17 ans et 18 ans et plus**. Dès qu'une
+  tranche de moins de 13 ans (5 ans et moins, 6-8 ans, 9-12 ans) est cochée, l'app entre
+  dans le programme **« Conçu pour les familles »** (règles renforcées). Ne cible donc pas
+  les moins de 13 ans, ni dans la fiche ni dans la promotion.
+- **Politique de confidentialité** : une URL est **obligatoire**. Elle est déjà prête dans ce
+  paquet : **https://chimie.kotchami.com/confidentialite.html** (français, anglais, arabe).
+  Une fois le site mis à jour, colle cette adresse dans la Play Console (Contenu de
+  l'application → Politique de confidentialité). L'app ne collecte aucune donnée
+  personnelle (tout est local, pas de compte, pas de traçage) ; la page le déclare.
 - **Section « Sécurité des données »** : déclare « aucune donnée collectée ».
 
 ---
@@ -150,7 +188,7 @@ La compilation produit `../app.js` (réglée pour les navigateurs d'environ 2018
 récents : Android 6+, iOS 12+, Windows 7+ avec un Chrome récent).
 
 Puis **incrémente le numéro de version** du cache dans `service-worker.js`
-(ex. `chemistry-quest-v31` → `v32`) et la constante `APP_VERSION` dans le fichier source
+(ex. `chemistry-quest-v33` → `v34`) et la constante `APP_VERSION` dans le fichier source
 (affichée en bas de l'app) pour forcer la mise à jour chez les utilisateurs — sinon leur
 navigateur continue d'afficher l'ancienne version en cache.
 
