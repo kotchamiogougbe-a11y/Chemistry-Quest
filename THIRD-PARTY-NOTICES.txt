@@ -40,5 +40,6 @@ SOFTWARE.
 Données scientifiques : abondances isotopiques (NIST, via la bibliothèque Python
 « periodictable ») et périodes radioactives (ICRP 107, via « radioactivedecay »),
 recoupées avant intégration.
-Polices : Cormorant Garamond et Space Grotesk (Google Fonts, licence SIL Open Font License 1.1),
-chargées depuis les serveurs de Google quand une connexion est disponible.
+Polices : Cormorant Garamond, Space Grotesk et Space Mono (licence SIL Open Font License 1.1),
+intégrées à l'application (fichiers font-*.woff2, issus des paquets @fontsource 5.3.0).
+Textes de licence et droits d'auteur : voir OFL-polices.txt.

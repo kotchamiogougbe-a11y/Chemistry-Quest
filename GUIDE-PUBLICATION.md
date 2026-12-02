@@ -27,6 +27,31 @@ de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — auc
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
 
+## Nouveautés de la version 35 — « les orbitales »
+
+- **Nouveau modèle « Orbitales »** (7e bouton) : la forme réelle de chaque orbitale s, p, d, f,
+  calculée pour l'atome d'hydrogène (nuage de points tiré selon |ψ|²). On choisit la
+  sous-couche (1s, 2p, 3d…) parmi celles de l'élément, puis l'orbitale (pz, dxy, fz³…).
+  Deux couleurs = signe de la fonction d'onde ; les zones vides sont les nœuds. On peut le
+  faire tourner au doigt et zoomer.
+- Fin de la phase A de la feuille de route.
+
+## Nouveautés de la version 34 — « solidité »
+
+- **Couche externe** : un bouton sous l'atome met en valeur les électrons de la couche la plus
+  éloignée du noyau (avec leur nombre et une phrase d'explication).
+- **Stabilité du noyau (carte N–Z)** dans la partie « Noyau » : les isotopes présents dans la
+  nature, la droite N = Z et l'isotope affiché, avec une phrase qui dit s'il est stable,
+  radioactif naturel, ou instable (trop ou trop peu de neutrons).
+- **Polices intégrées** : plus aucune requête vers Google. L'application a le même aspect hors
+  connexion, se charge mieux sur les réseaux lents, et la politique de confidentialité est mise à
+  jour (3 langues). Nouveaux fichiers : `fonts.css`, `OFL-polices.txt` et 22 fichiers `font-….woff2`.
+- **`.nojekyll`** : fichier vide (son nom commence par un point) qui garantit que GitHub Pages
+  publiera plus tard le dossier `.well-known` (nécessaire à l'application Android). Certains
+  téléphones cachent les fichiers dont le nom commence par un point : s'il n'apparaît pas dans
+  ton dépôt après l'envoi, crée-le dans GitHub avec « Add file → Create new file », nom
+  `.nojekyll`, contenu vide.
+
 ## Nouveautés de la version 33 — « les modèles de l'atome »
 
 - **Sélecteur de modèles** au-dessus de l'atome : vue pédagogique (par défaut), Thomson 1904,
@@ -188,7 +213,7 @@ La compilation produit `../app.js` (réglée pour les navigateurs d'environ 2018
 récents : Android 6+, iOS 12+, Windows 7+ avec un Chrome récent).
 
 Puis **incrémente le numéro de version** du cache dans `service-worker.js`
-(ex. `chemistry-quest-v33` → `v34`) et la constante `APP_VERSION` dans le fichier source
+(ex. `chemistry-quest-v35` → `v36`) et la constante `APP_VERSION` dans le fichier source
 (affichée en bas de l'app) pour forcer la mise à jour chez les utilisateurs — sinon leur
 navigateur continue d'afficher l'ancienne version en cache.
 

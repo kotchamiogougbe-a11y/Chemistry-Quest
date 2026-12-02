@@ -2,8 +2,8 @@
    - précache de l'essentiel : l'application fonctionne ensuite sans connexion ;
    - « stale-while-revalidate » : réponse immédiate depuis le cache, rafraîchissement en arrière-plan ;
    - si une nouvelle version est détectée, la page reçoit un message et propose « Actualiser » ;
-   - les polices Google sont gardées en cache pour que l'aspect reste le même hors connexion. */
-const CACHE = "chemistry-quest-v33";
+   - les polices sont intégrées (fichiers font-*.woff2), précachées : même aspect hors connexion. */
+const CACHE = "chemistry-quest-v35";
 const FONTS = "chemistry-quest-fonts";
 const ASSETS = [
   "./",
@@ -13,7 +13,19 @@ const ASSETS = [
   "./favicon.svg",
   "./icon-192.png",
   "./icon-512.png",
-  "./apple-touch-180.png"
+  "./apple-touch-180.png",
+  "./fonts.css",
+  "./font-cormorant-garamond-latin-400-normal.woff2",
+  "./font-cormorant-garamond-latin-500-italic.woff2",
+  "./font-cormorant-garamond-latin-500-normal.woff2",
+  "./font-cormorant-garamond-latin-600-normal.woff2",
+  "./font-cormorant-garamond-latin-700-normal.woff2",
+  "./font-space-grotesk-latin-300-normal.woff2",
+  "./font-space-grotesk-latin-400-normal.woff2",
+  "./font-space-grotesk-latin-500-normal.woff2",
+  "./font-space-grotesk-latin-600-normal.woff2",
+  "./font-space-mono-latin-400-normal.woff2",
+  "./font-space-mono-latin-700-normal.woff2"
 ];
 const WATCHED = ["app.js", "index.html"];   // un changement de ces fichiers déclenche le bandeau « nouvelle version »
 let notified = false;
@@ -30,7 +42,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE && k !== FONTS).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
