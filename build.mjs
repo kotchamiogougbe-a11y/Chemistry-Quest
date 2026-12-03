@@ -15,3 +15,17 @@ await build({
   outfile: "../app.js",
   logLevel: "info",
 });
+
+// Visionneuse 3D (Three.js), dans un fichier séparé chargé seulement à l'ouverture d'une vue 3D
+await build({
+  entryPoints: ["viewer3d.js"],
+  bundle: true,
+  minify: true,
+  format: "iife",
+  target: "es2018",
+  banner: {
+    js: "/*! Chemistry Quest - visionneuse 3D. Inclut three.js 0.170.0 (MIT, Copyright (c) 2010-2024 three.js authors). Voir THIRD-PARTY-NOTICES.txt */",
+  },
+  outfile: "../viewer3d.js",
+  logLevel: "info",
+});

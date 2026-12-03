@@ -27,6 +27,167 @@ de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — auc
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
 
+## Nouveautés de la version 51 — « l'estérification en 3D »
+
+- Dans le laboratoire de réactions (Expérimenter → ⚗ Réactions), le bilan des liaisons est
+  maintenant une **scène 3D** construite à partir des vraies molécules choisies (les 24
+  combinaisons acide × alcool) : les réactifs, l'arrivée de l'alcool par le côté du groupe
+  carboxyle, les liaisons qui se rompent (rouge) et se forment (vert), l'eau qui s'éloigne,
+  puis l'ester. On fait tourner et zoomer la scène à tout moment.
+- **Contrôleur d'animation réutilisable** : lecture, pause, étape précédente / suivante,
+  curseur de progression avec repères, 5 étapes nommées, vitesse ×0,5 / ×1 / ×2, lecture en
+  boucle. Il servira aux autres animations.
+- **Marquage ¹⁸O** visible en 3D (l'oxygène de l'alcool, en orange, reste dans l'ester).
+- Étiquette claire : animation pédagogique (bilan des liaisons), et non simulation calculée.
+  Sans WebGL, l'animation 2D précédente est utilisée.
+
+## Nouveautés de la version 50 — « le noyau en vraie 3D »
+
+- Le **constructeur de noyaux** (Construire → Noyau, et l'onglet Noyau du réacteur) utilise
+  maintenant le moteur 3D : rotation au doigt, zoom par pincement, Recentrer, Réinitialiser,
+  rotation automatique.
+- **Mouvement des nucléons** : ils frémissent en permanence autour de leur place ; avec les
+  quarks affichés, chaque quark bouge à l'intérieur de son nucléon sans pouvoir en sortir
+  (confinement).
+- **Vue éclatée** : un curseur écarte les nucléons (jusqu'à ×2,4) pour voir l'intérieur du
+  noyau et compter protons et neutrons.
+- **Sélection** : toucher un nucléon affiche « proton : charge +1, quarks u, u, d » ou
+  « neutron : charge 0, quarks u, d, d » ; toucher un quark affiche sa charge (+2/3 ou −1/3)
+  et explique sa « couleur » (charge de l'interaction forte).
+- Léger désordre dans la position des nucléons : un noyau n'est pas un cristal. Sans WebGL,
+  l'ancienne vue reste utilisée.
+
+## Nouveautés de la version 49 — « les molécules en mouvement »
+
+- Dans la vue 3D d'une molécule, un panneau **« Mettre en mouvement »** :
+  - **Agitation thermique** : les liaisons s'allongent et se raccourcissent, les angles
+    s'ouvrent et se ferment ; un curseur de température (20 à 1 200 K) règle l'intensité
+    (mouvement ralenti et agrandi, comme l'écran le précise).
+  - **Déplacer les atomes à la main** : on saisit un atome et on le tire ; les liaisons se
+    comportent comme des ressorts et entraînent les voisins ; au relâchement, la molécule
+    retrouve ses longueurs et ses angles. Les liaisons ne se cassent pas sans réaction.
+  - **Tourner autour d'une liaison** : en touchant une liaison simple, un curseur fait tourner
+    une partie de la molécule (conformations). Pour une double liaison, la rotation est
+    refusée avec l'explication de l'isomérie cis/trans ; dans un cycle, aussi.
+  - **Géométrie d'origine** remet la molécule dans sa forme de départ.
+
+## Nouveautés de la version 48 — « les couleurs des atomes »
+
+- Sous la vue 3D d'une molécule, une **légende des couleurs** (code CPK) liste les éléments
+  présents et leur nombre d'atomes ; toucher un élément fait ressortir tous ses atomes.
+- Explication : un atome n'a pas de couleur ; c'est une convention internationale des modèles
+  moléculaires pour reconnaître les éléments.
+- La fiche des éléments H, C, N, O, S, P, F, Cl, Br et I indique leur couleur dans les modèles
+  moléculaires.
+
+## Nouveautés de la version 47 — « le moteur 3D » (phases 1 et 2 du cahier 3D)
+
+- **Vraie 3D (WebGL, three.js)** dans l'atelier des molécules (Construire → Molécule →
+  « Boules et bâtons » ou « Compact ») : la molécule est construite à partir de données
+  (atomes, liaisons, coordonnées), pas d'une image. Rotation au doigt ou à la souris, zoom
+  (pincement, molette, boutons ＋ / －), déplacement (deux doigts ou clic droit), Recentrer,
+  Réinitialiser, Rotation auto.
+- **Quatre représentations** du même objet : boules et bâtons, bâtonnets, compact
+  (van der Waals), filaire (en plus du plan 2D et de Lewis).
+- **Sélection** distincte de la rotation (appui bref) : un atome affiche son élément, ses
+  liaisons, ses doublets non liants et sa géométrie, avec un lien vers la fiche de l'élément ;
+  une liaison affiche son type et sa longueur de référence.
+- **Sobriété** : le moteur (fichier viewer3d.js, ≈ 500 Ko) n'est téléchargé qu'à la première
+  ouverture d'une vue 3D, puis gardé pour le hors connexion ; l'image n'est redessinée que
+  lorsqu'elle change ; qualité réduite automatiquement sur les appareils modestes ; si le
+  navigateur n'a pas WebGL, l'ancien affichage 3D simplifié prend le relais.
+- **Licences** : nouveau fichier REGISTRE-LICENCES.md (composants intégrés, données,
+  références étudiées non intégrées, séparation des couches) ; three.js ajouté à
+  THIRD-PARTY-NOTICES.txt. **Publier aussi viewer3d.js** avec les autres fichiers.
+
+## Nouveautés de la version 46 — « le laboratoire de réactions chimiques » (estérification)
+
+- Nouvel onglet **⚗ Réactions** dans Expérimenter. Première expérience : l'**estérification**
+  et l'**hydrolyse** de l'ester. 4 acides carboxyliques × 6 alcools (primaires, secondaire,
+  tertiaire) : équation en formules semi-développées, nom de l'ester, odeur quand elle est
+  connue (banane, ananas, rhum, poire, pomme…), passerelles vers l'atelier des molécules.
+- **Liaisons rompues et formées** animées, avec un curseur pour examiner chaque étape, et
+  l'expérience historique du **marquage ¹⁸O** (l'oxygène de l'alcool se retrouve dans l'ester).
+- **Conditions** : température (chauffage à reflux), catalyseur H⁺, quantités d'acide et
+  d'alcool, élimination de l'eau ; 5 scénarios prêts. **Prédiction** du rendement avant de
+  lancer, puis verdict.
+- **Vue microscopique** du mélange : les molécules réagissent, et continuent de réagir dans
+  les deux sens à l'équilibre (équilibre dynamique). **Courbe** de la quantité d'ester sur
+  10 heures avec la ligne d'équilibre, comparaison de 3 courbes, Qr comparé à K, rendement.
+- **Profil énergétique** (le catalyseur abaisse l'énergie d'activation, ΔH ≈ 0),
+  **mécanisme** en 4 étapes pour aller plus loin, consignes de sécurité, limites du modèle.
+
+## Nouveautés de la version 45 — « la réaction en chaîne »
+
+- Nouvel onglet **« En chaîne »** du réacteur nucléaire (Expérimenter → ☢), aussi accessible
+  depuis l'onglet Fission. On règle le matériau fissile (²³⁵U ou ²³⁹Pu), le modérateur (eau,
+  graphite, aucun), la taille du cœur et l'enfoncement des barres de contrôle ; l'application
+  calcule le **facteur de multiplication k** et le régime (sous-critique, critique,
+  surcritique), et montre le devenir d'un neutron (fission, fuite, capture, absorption).
+- **Prédiction** avant de lancer (s'éteindre, se maintenir, s'emballer), puis comparaison
+  avec le résultat. Démarrer, pause, génération par génération, vitesse ×0,5 / ×1 / ×2,
+  nouvel essai.
+- **Arbre de propagation** (une chaîne, vue microscopique) : toucher une fission montre la
+  lignée de neutrons qui l'a déclenchée. **Courbe** du nombre de fissions par génération
+  (vue globale, échelle logarithmique), avec jusqu'à 3 courbes gardées pour comparer.
+  Compteurs : générations, fissions, énergie libérée (MeV et joules).
+- Explications : conditions d'entretien, masse critique, rôle des neutrons retardés,
+  différence entre réacteur et bombe, limites de la simulation.
+
+## Nouveautés de la version 44 — « les espaces et les passerelles »
+
+- **Quatre grands espaces** en haut de l'application : **Explorer** (un élément, son atome,
+  ses isotopes, ses ions, sa fiche), **Construire** (sous-onglets **Noyau** et **Molécule**),
+  **Expérimenter** (Labo de l'atome, Labo du tableau, réacteur nucléaire) et **Défis**.
+  Construire se souvient du dernier constructeur utilisé. Nouveau lien direct : `?mode=nuc`.
+- **Passerelles** : sous la fiche de chaque élément, les molécules de la bibliothèque qui le
+  contiennent, son noyau à construire et les réactions nucléaires où il intervient ; dans
+  l'atelier des molécules, les atomes de la molécule ; dans le constructeur de noyaux, les
+  réactions de ce noyau ; dans le réacteur, chaque noyau de l'équation s'ouvre dans le
+  constructeur. Un toucher suffit pour passer d'une notion à l'autre.
+- Base pour les modules à venir : chaque nouveau module (réactions chimiques, genèse de la
+  matière, entropie…) se range dans un espace et se relie aux autres par des passerelles.
+
+## Nouveautés de la version 43 — « laboratoire nucléaire 3D » (1re partie)
+
+- **Constructeur de noyaux en 3D** (Labo → ☢ → onglet « Noyau ») : ajouter ou retirer des
+  protons et des neutrons un par un, faire tourner le noyau au doigt, zoomer (×1, ×1,7, ×2,6),
+  **voir les quarks** de chaque nucléon (u, u, d pour le proton ; u, d, d pour le neutron, avec
+  leurs charges de couleur). L'application identifie l'élément et l'isotope, explique la
+  différence « changer de protons = changer d'élément / changer de neutrons = autre isotope »,
+  et indique la stabilité (stable, radioactif naturel, radioactif avec α/β⁻/β⁺, non lié).
+  Charge, N/Z, énergie de liaison, liaison par nucléon, défaut de masse, masse du noyau, E = Δm·c².
+- **Fusion réaliste** : les noyaux ne fusionnent plus automatiquement. Diagramme de la barrière
+  électrique (coulombienne) et de l'interaction forte, curseur d'énergie avec la température
+  équivalente (cœur du Soleil, étoile géante, ITER, accélérateur), probabilité de franchir la
+  barrière par effet tunnel, collisions qui rebondissent ou fusionnent au hasard selon cette
+  probabilité, et statistique sur 1 000 collisions dans le gaz. Notes sur p + p (interaction
+  faible) et la triple alpha.
+- **Explosion** plus visible : onde de choc et étincelles proportionnelles à l'énergie libérée
+  (fusion, fission, désintégration). Fission : le noyau composé excité apparaît dans l'équation
+  (n + ²³⁵U → ²³⁶U* → …).
+
+## Nouveautés de la version 42 — « soutien discret »
+
+- La section « Soutenir Chemistry Quest » est désormais **repliée** : on voit le cœur, le
+  titre et la phrase d'invitation, puis un bouton « Clique ici pour voir comment tu peux
+  soutenir ». Les logos Wave, NITA et AMANA et les numéros n'apparaissent qu'après ce clic
+  (un second clic les masque). Toujours absente de la version Google Play.
+
+## Nouveautés de la version 41 — « laboratoire numérique et amélioration continue »
+
+- **Quatre représentations** dans l'atelier des molécules : plan 2D, **Lewis** (hydrogènes
+  explicites et doublets non liants en paires de points), **boules et bâtons** (3D VSEPR) et
+  **modèle compact** (chaque atome à son rayon de van der Waals, pour voir l'encombrement).
+- **Statut scientifique** de chaque molécule : « connue et documentée » (bibliothèque),
+  « valide dans le modèle — à vérifier dans la littérature », ou « non valide » (valence
+  dépassée), avec des **alertes de plausibilité** : petit cycle tendu, liaison O–O (peroxyde),
+  triple liaison dans un petit cycle, cumulène, liaison N–N.
+- **Bouton « Signaler une erreur ou suggérer »** (atelier et bas de page) : il prépare un
+  message (version, écran, molécule) envoyé par le WhatsApp ou l'e-mail de l'utilisateur,
+  seulement s'il l'envoie. Aucune collecte automatique ; chaque suggestion est vérifiée avant
+  intégration. La politique de confidentialité l'explique (FR/EN/AR).
+
 ## Nouveautés de la version 40 — « l'atelier des molécules » (étape C1)
 
 - **Nouvel onglet « Molécules »** : un constructeur atome par atome (C, H, O, N, S, Cl, F, Br,
@@ -284,7 +445,7 @@ La compilation produit `../app.js` (réglée pour les navigateurs d'environ 2018
 récents : Android 6+, iOS 12+, Windows 7+ avec un Chrome récent).
 
 Puis **incrémente le numéro de version** du cache dans `service-worker.js`
-(ex. `chemistry-quest-v40` → `v41`) et la constante `APP_VERSION` dans le fichier source
+(ex. `chemistry-quest-v51` → `v52`) et la constante `APP_VERSION` dans le fichier source
 (affichée en bas de l'app) pour forcer la mise à jour chez les utilisateurs — sinon leur
 navigateur continue d'afficher l'ancienne version en cache.
 

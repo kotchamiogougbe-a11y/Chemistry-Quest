@@ -1,8 +1,9 @@
 Chemistry Quest — KOTCHAMI · Mentions des composants tiers
 ==========================================================
 
-Chemistry Quest embarque deux bibliothèques libres, toutes deux sous licence MIT.
-Leur code est inclus dans app.js ; leurs mentions de droits sont reproduites ici.
+Chemistry Quest embarque trois bibliothèques libres, toutes sous licence MIT.
+React et qrcode-generator sont inclus dans app.js ; three.js est inclus dans viewer3d.js
+(chargé seulement à l'ouverture d'une vue 3D). Leurs mentions de droits sont reproduites ici.
 
 
 1) React et React DOM
@@ -14,8 +15,12 @@ Leur code est inclus dans app.js ; leurs mentions de droits sont reproduites ici
    Licence MIT — https://github.com/kazuhikoarase/qrcode-generator
    « QR Code » est une marque déposée de DENSO WAVE INCORPORATED.
 
+3) three.js (version 0.170.0) — moteur de rendu 3D (WebGL) de la visionneuse moléculaire
+   Copyright © 2010-2024 three.js authors
+   Licence MIT — https://github.com/mrdoob/three.js
 
-Texte de la licence MIT (identique pour les deux composants, avec leurs
+
+Texte de la licence MIT (identique pour les trois composants, avec leurs
 propres lignes de copyright ci-dessus) :
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
