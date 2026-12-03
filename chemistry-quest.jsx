@@ -3750,7 +3750,7 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "62";
+const APP_VERSION = "63";
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -6690,24 +6690,184 @@ function EquationLab({ L, lang }) {
   );
 }
 
+/* ===================== Atelier des liaisons : construire une molécule électron par électron ===================== */
+const LW_COL = { H: ["#e8eef8", "#1b2436"], C: ["#59627a", "#fff"], N: ["#4a7bff", "#fff"], O: ["#ff5a5a", "#fff"], Cl: ["#3fcf6a", "#0c2416"], F: ["#9be37a", "#0c2416"] };
+const LW_MOLS = [
+  { id: "h2", f: "H₂", lib: "h2", at: [["H", 125, 95], ["H", 215, 95]] },
+  { id: "cl2", f: "Cl₂", at: [["Cl", 125, 95], ["Cl", 215, 95]] },
+  { id: "hcl", f: "HCl", lib: "hcl", at: [["H", 125, 95], ["Cl", 215, 95]] },
+  { id: "h2o", f: "H₂O", lib: "h2o", at: [["O", 170, 75], ["H", 105, 135], ["H", 235, 135]] },
+  { id: "nh3", f: "NH₃", lib: "nh3", at: [["N", 170, 70], ["H", 95, 120], ["H", 170, 150], ["H", 245, 120]] },
+  { id: "ch4", f: "CH₄", lib: "ch4", at: [["C", 170, 95], ["H", 170, 30], ["H", 250, 95], ["H", 170, 160], ["H", 90, 95]] },
+  { id: "o2", f: "O₂", lib: "o2", at: [["O", 130, 95], ["O", 210, 95]] },
+  { id: "n2", f: "N₂", lib: "n2", at: [["N", 130, 95], ["N", 210, 95]] },
+  { id: "co2", f: "CO₂", lib: "co2", at: [["C", 170, 95], ["O", 85, 95], ["O", 255, 95]] },
+  { id: "hcn", f: "HCN", at: [["C", 170, 95], ["H", 85, 95], ["N", 255, 95]] },
+  { id: "c2h4", f: "C₂H₄", lib: "ethene", at: [["C", 135, 95], ["C", 205, 95], ["H", 80, 45], ["H", 80, 145], ["H", 260, 45], ["H", 260, 145]] },
+  { id: "c2h2", f: "C₂H₂", lib: "ethyne", at: [["C", 140, 95], ["C", 200, 95], ["H", 70, 95], ["H", 270, 95]] },
+];
+const LW_TXT = {
+  fr: { tab: "Liaisons", intro: "Chaque atome arrive avec ses électrons de valence. Les points dorés sont des électrons célibataires : touche un atome, puis un autre, pour qu'ils mettent chacun un électron en commun. Cela forme un doublet liant. Touche une liaison pour la retirer.",
+    pick: "Molécule à construire :", pred: "Prédis d'abord : combien de liaisons l'atome {x} va-t-il former ?", ok: "Bonne prédiction.", no: "Pas tout à fait : construis la molécule pour le vérifier.",
+    val: "Électrons de valence au total :", bp: "doublets liants", lp: "doublets non liants", se: "électrons célibataires", dots: "Points (électrons)", lines: "Traits (liaisons)", reset: "Recommencer",
+    sel: "{x} est choisi : touche l'atome avec lequel il va partager un électron.", none: "{x} n'a plus d'électron célibataire à partager.", max: "Pas plus de trois liaisons entre deux atomes.",
+    split: "Chaque atome est complet, mais tu as formé plusieurs molécules séparées au lieu d'une seule. Retire une liaison et essaie autrement.",
+    dead: "Impasse : il reste des électrons célibataires qui ne peuvent plus s'associer. Retire une liaison en la touchant.",
+    done: "Molécule terminée : chaque atome a ses couches complètes et il ne reste aucun électron célibataire.",
+    rule: "Règle de l'octet : en mettant des électrons en commun, chaque atome s'entoure de 8 électrons (2 pour l'hydrogène, la règle du duet), comme le gaz noble le plus proche.",
+    check: "Vérification : {v} électrons de valence = 2 × ({b} + {l}) doublets.", see: "Voir cette molécule en 3D",
+    note: "Modèle de Lewis : une représentation simple, très utile pour prévoir les liaisons. Il ne montre ni la forme réelle dans l'espace (voir la 3D), ni les cas particuliers (molécules qui ne respectent pas l'octet)." },
+  en: { tab: "Bonds", intro: "Each atom arrives with its valence electrons. Gold dots are unpaired electrons: tap one atom, then another, so that each shares one electron. This makes a bonding pair. Tap a bond to remove it.",
+    pick: "Molecule to build:", pred: "Predict first: how many bonds will the {x} atom form?", ok: "Good prediction.", no: "Not quite: build the molecule to check.",
+    val: "Total valence electrons:", bp: "bonding pairs", lp: "lone pairs", se: "unpaired electrons", dots: "Dots (electrons)", lines: "Lines (bonds)", reset: "Start again",
+    sel: "{x} is selected: tap the atom it will share an electron with.", none: "{x} has no unpaired electron left to share.", max: "No more than three bonds between two atoms.",
+    split: "Every atom is complete, but you made several separate molecules instead of one. Remove a bond and try another way.",
+    dead: "Dead end: some unpaired electrons can no longer pair up. Remove a bond by tapping it.",
+    done: "Molecule complete: every atom has full shells and no unpaired electron is left.",
+    rule: "Octet rule: by sharing electrons, each atom surrounds itself with 8 electrons (2 for hydrogen, the duet rule), like the nearest noble gas.",
+    check: "Check: {v} valence electrons = 2 × ({b} + {l}) pairs.", see: "See this molecule in 3D",
+    note: "Lewis model: a simple picture, very useful to predict bonds. It shows neither the real shape in space (see 3D) nor special cases (molecules that break the octet rule)." },
+  ar: { tab: "الروابط", intro: "تأتي كل ذرّة بإلكترونات تكافئها. النقاط الذهبية إلكترونات منفردة: المس ذرّة ثم أخرى لتضع كلٌّ منهما إلكترونًا مشتركًا، فيتكوّن زوج رابط. المس رابطة لإزالتها.",
+    pick: "الجزيء المراد بناؤه:", pred: "تنبّأ أوّلًا: كم رابطة ستكوّن ذرّة {x}؟", ok: "تنبّؤ صحيح.", no: "ليس تمامًا: ابنِ الجزيء للتحقّق.",
+    val: "مجموع إلكترونات التكافؤ:", bp: "أزواج رابطة", lp: "أزواج غير رابطة", se: "إلكترونات منفردة", dots: "نقاط (إلكترونات)", lines: "خطوط (روابط)", reset: "أعد",
+    sel: "اختيرت {x}: المس الذرّة التي ستشاركها إلكترونًا.", none: "لم يبقَ لدى {x} إلكترون منفرد للمشاركة.", max: "لا أكثر من ثلاث روابط بين ذرّتين.",
+    split: "كل ذرّة مكتملة، لكنك كوّنت عدة جزيئات منفصلة بدل جزيء واحد. أزل رابطة وجرّب طريقة أخرى.",
+    dead: "طريق مسدود: بقيت إلكترونات منفردة لا يمكنها أن تتزاوج. أزل رابطة بلمسها.",
+    done: "اكتمل الجزيء: لكل ذرّة طبقات مكتملة ولم يبقَ أي إلكترون منفرد.",
+    rule: "قاعدة الثمانية: بمشاركة الإلكترونات تحيط كل ذرّة نفسها بـ8 إلكترونات (2 للهيدروجين، قاعدة الثنائية) مثل أقرب غاز نبيل.",
+    check: "تحقّق: {v} إلكترون تكافؤ = 2 × ({b} + {l}) زوجًا.", see: "شاهد هذا الجزيء ثلاثي الأبعاد",
+    note: "نموذج لويس: تمثيل بسيط ومفيد جدًّا لتوقّع الروابط. لا يُظهر الشكل الحقيقي في الفضاء (انظر العرض ثلاثي الأبعاد) ولا الحالات الخاصة (جزيئات لا تحترم قاعدة الثمانية)." },
+};
+const LW_V = { H: 1, C: 4, N: 5, O: 6, Cl: 7, F: 7 };
+function lwState(mol, bonds) {
+  return mol.at.map(([el], i) => {
+    const v = LW_V[el], s0 = v <= 4 ? v : 8 - v, nb = bonds.filter((b) => b.a === i || b.b === i).reduce((t, b) => t + b.o, 0);
+    const s = s0 - nb, lp = (v - nb - s) / 2, full = el === "H" ? 2 : 8;
+    return { el, v, nb, s, lp, around: v + nb, full };
+  });
+}
+function LewisLab({ L, lang, onMol }) {
+  const T = LW_TXT[lang] || LW_TXT.fr;
+  const [mi, setMi] = useState(3), [bonds, setBonds] = useState([]), [sel, setSel] = useState(null), [msg, setMsg] = useState(null);
+  const [lines, setLines] = useState(false), [pred, setPred] = useState({}), [flash, setFlash] = useState(null);
+  const mol = LW_MOLS[mi], st = lwState(mol, bonds);
+  const centre = st.reduce((best, a, i) => (a.full - a.v > st[best].full - st[best].v ? i : best), 0);
+  const need = st[centre].full - st[centre].v, p = pred[mol.id];
+  const nS = st.reduce((t, a) => t + a.s, 0), nB = bonds.reduce((t, b) => t + b.o, 0), nL = st.reduce((t, a) => t + a.lp, 0), nV = st.reduce((t, a) => t + a.v, 0);
+  const linked = (() => { const seen = new Set([0]), q = [0]; while (q.length) { const i = q.pop(); bonds.forEach((b) => { const j = b.a === i ? b.b : b.b === i ? b.a : -1; if (j >= 0 && !seen.has(j)) { seen.add(j); q.push(j); } }); } return seen.size === mol.at.length; })();
+  const full = nS === 0 && st.every((a) => a.around === a.full), done = full && linked, split = full && !linked;
+  const dead = !done && nS > 0 && st.filter((a) => a.s > 0).length <= 1;
+  const choose = (k) => { setMi(k); setBonds([]); setSel(null); setMsg(null); };
+  const tapAtom = (i) => {
+    if (sel === null) { if (st[i].s === 0) { setMsg(T.none.replace("{x}", st[i].el)); return; } setSel(i); setMsg(T.sel.replace("{x}", st[i].el)); return; }
+    if (sel === i) { setSel(null); setMsg(null); return; }
+    if (st[i].s === 0) { setMsg(T.none.replace("{x}", st[i].el)); return; }
+    const k = bonds.findIndex((b) => (b.a === sel && b.b === i) || (b.a === i && b.b === sel));
+    if (k >= 0 && bonds[k].o >= 3) { setMsg(T.max); setSel(null); return; }
+    setBonds(k >= 0 ? bonds.map((b, j) => (j === k ? { ...b, o: b.o + 1 } : b)) : [...bonds, { a: sel, b: i, o: 1 }]);
+    setFlash(sel + "-" + i + "-" + Date.now()); setSel(null); setMsg(null);
+  };
+  const tapBond = (k) => { setBonds(bonds.flatMap((b, j) => (j !== k ? [b] : b.o > 1 ? [{ ...b, o: b.o - 1 }] : []))); setSel(null); setMsg(null); };
+  // positions des électrons autour de chaque atome (4 directions : droite, bas, gauche, haut)
+  const DIRS = [0, 90, 180, 270];
+  const dots = [];
+  mol.at.forEach(([el, x, y], i) => {
+    const used = new Set();
+    bonds.filter((b) => b.a === i || b.b === i).forEach((b) => {
+      const j = b.a === i ? b.b : b.a, [, x2, y2] = mol.at[j];
+      const ang = ((Math.atan2(y2 - y, x2 - x) * 180) / Math.PI + 360) % 360;
+      let best = -1, bd = 999; DIRS.forEach((d, k) => { if (used.has(k)) return; const dd = Math.min(Math.abs(d - ang), 360 - Math.abs(d - ang)); if (dd < bd) { bd = dd; best = k; } });
+      if (best >= 0) used.add(best);
+    });
+    // éviter de mettre des électrons vers un atome voisin non encore lié
+    const free = DIRS.map((d, k) => k).filter((k) => !used.has(k));
+    const score = (k) => { const d = DIRS[k]; let m = 999; mol.at.forEach(([, x2, y2], j) => { if (j === i) return; const a = ((Math.atan2(y2 - y, x2 - x) * 180) / Math.PI + 360) % 360; m = Math.min(m, Math.min(Math.abs(d - a), 360 - Math.abs(d - a))); }); return -m; };
+    free.sort((a, b) => score(a) - score(b));
+    const a = st[i], items = [...Array(a.lp).fill(2), ...Array(a.s).fill(1)];
+    items.forEach((n, q) => {
+      const k = free[q]; if (k === undefined) return; const r = (DIRS[k] * Math.PI) / 180, R = el === "H" ? 25 : 31;
+      const cx = x + R * Math.cos(r), cy = y + R * Math.sin(r), px = -Math.sin(r) * 5, py = Math.cos(r) * 5;
+      if (n === 2) { dots.push({ x: cx + px, y: cy + py, c: "lp" }, { x: cx - px, y: cy - py, c: "lp" }); } else dots.push({ x: cx, y: cy, c: "s" });
+    });
+  });
+  return (
+    <div className="cq-ti">
+      <p className="cq-lab-intro">{T.intro}</p>
+      <p className="cq-nz-txt"><b>{T.pick}</b></p>
+      <div className="cq-rx-row cq-lw-mols" dir="ltr">{LW_MOLS.map((m, k) => <button key={m.id} type="button" className={"cq-orb-btn" + (k === mi ? " on" : "")} aria-pressed={k === mi} onClick={() => choose(k)}>{m.f}</button>)}</div>
+      <div className="cq-ch-pred"><p><b>{T.pred.replace("{x}", st[centre].el)}</b></p>
+        <div className="cq-rx-row cq-wi-btns" dir="ltr">{[1, 2, 3, 4].map((n) => <button key={n} type="button" data-n={n} disabled={p !== undefined} className={"cq-orb-btn" + (p === n ? " on" : "") + (p !== undefined && n === need ? " good" : "")} onClick={() => setPred((x) => ({ ...x, [mol.id]: n }))}>{n}</button>)}</div>
+        {p !== undefined && <p className={"cq-mol-status " + (p === need ? "ok" : "hyp")}>{p === need ? T.ok : T.no}</p>}
+      </div>
+      <div className="cq-so-row">
+        <svg viewBox="0 -8 340 206" className="cq-rx-svg cq-lw-svg" role="img" aria-label={mol.f} dir="ltr">
+          {bonds.map((b, k) => {
+            const [, x1, y1] = mol.at[b.a], [, x2, y2] = mol.at[b.b], dx = x2 - x1, dy = y2 - y1, d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, nx = -uy, ny = ux;
+            const offs = b.o === 1 ? [0] : b.o === 2 ? [-5, 5] : [-8, 0, 8];
+            const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+            return (
+              <g key={k} className="cq-lw-bond" role="button" tabIndex={0} aria-label={"−"} onClick={() => tapBond(k)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tapBond(k); } }}>
+                <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="transparent" strokeWidth="22" />
+                {lines ? offs.map((o, q) => <line key={q} x1={x1 + ux * 22 + nx * o} y1={y1 + uy * 22 + ny * o} x2={x2 - ux * 22 + nx * o} y2={y2 - uy * 22 + ny * o} stroke="#cfe0ff" strokeWidth="2.6" strokeLinecap="round" />)
+                  : offs.map((o, q) => <g key={q}>{[-1, 1].map((sgn) => <circle key={sgn} cx={mx + ux * sgn * 5 + nx * o * 1.1} cy={my + uy * sgn * 5 + ny * o * 1.1} r="3.3" fill="#6FD3E8" />)}</g>)}
+              </g>
+            );
+          })}
+          {mol.at.map(([el, x, y], i) => {
+            const [bg, fg] = LW_COL[el] || ["#888", "#fff"], a = st[i], ok = a.around === a.full;
+            return (
+              <g key={i} className="cq-lw-atom" role="button" tabIndex={0} aria-pressed={sel === i} aria-label={el} onClick={() => tapAtom(i)} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tapAtom(i); } }}>
+                <circle cx={x} cy={y} r="30" fill="transparent" />
+                {sel === i && <circle cx={x} cy={y} r={el === "H" ? 19 : 23} fill="none" stroke="#E8C778" strokeWidth="2.5" className="cq-lw-sel" />}
+                <circle cx={x} cy={y} r={el === "H" ? 14 : 18} fill={bg} />
+                <text x={x} y={y + 4.5} textAnchor="middle" fill={fg} fontSize={el === "Cl" ? 14 : 15.5} fontWeight="700">{el}</text>
+                <text x={x + (el === "H" ? 15 : 20)} y={y - (el === "H" ? 14 : 18)} fill={ok ? "#5fd39b" : "#f3e3b5"} fontSize="11" fontWeight="700">{a.around}{ok ? "✓" : "/" + a.full}</text>
+              </g>
+            );
+          })}
+          {dots.map((d, k) => <circle key={k} cx={d.x} cy={d.y} r={d.c === "s" ? 4 : 3.3} fill={d.c === "s" ? "#E8C778" : "#9fb1d1"} className={d.c === "s" ? "cq-lw-single" : ""} pointerEvents="none" />)}
+        </svg>
+        <div className="cq-rx-row cq-wi-btns">
+          <button type="button" className={"cq-orb-btn" + (!lines ? " on" : "")} aria-pressed={!lines} onClick={() => setLines(false)}>{T.dots}</button>
+          <button type="button" className={"cq-orb-btn" + (lines ? " on" : "")} aria-pressed={lines} onClick={() => setLines(true)}>{T.lines}</button>
+          <button type="button" className="cq-anim-btn" onClick={() => choose(mi)}>↺ {T.reset}</button>
+        </div>
+        <p className="cq-nz-txt cq-lw-count"><b>{T.val}</b> <span dir="ltr">{nV}</span> · <span style={{ color: "#6FD3E8" }}>● {nB} {T.bp}</span> · <span style={{ color: "#9fb1d1" }}>● {nL} {T.lp}</span> · <span style={{ color: "#E8C778" }}>● {nS} {T.se}</span></p>
+        {msg && !done && <p className="cq-mol-status hyp" aria-live="polite">{msg}</p>}
+        {dead && <p className="cq-mol-status hyp" aria-live="polite">{T.dead}</p>}
+        {split && <p className="cq-mol-status hyp" aria-live="polite">{T.split}</p>}
+        {done && <>
+          <p className="cq-mol-status ok" aria-live="polite">✓ {T.done}</p>
+          <p className="cq-nz-txt">{T.rule}</p>
+          <p className="cq-nz-txt" dir="ltr" style={{ textAlign: "center" }}><b>{T.check.replace("{v}", nV).replace("{b}", nB).replace("{l}", nL)}</b></p>
+          {mol.lib && onMol && <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => onMol(mol.lib)}>⚛ {T.see}</button></div>}
+        </>}
+      </div>
+      <p className="cq-nrg-src">{T.note}</p>
+    </div>
+  );
+}
+
 function ChemLab({ L, lang, onMol }) {
   const [exp, setExp] = useState("eq");
   return (
     <div>
       <div className="cq-rx-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={exp === "eq"} className={"cq-orb-btn" + (exp === "eq" ? " on" : "")} onClick={() => setExp("eq")}>⚖ {L.eqTab}</button>
+        <button type="button" role="tab" aria-selected={exp === "lw"} className={"cq-orb-btn" + (exp === "lw" ? " on" : "")} onClick={() => setExp("lw")}>e⁻ {(LW_TXT[lang] || LW_TXT.fr).tab}</button>
         <button type="button" role="tab" aria-selected={exp === "ester"} className={"cq-orb-btn" + (exp === "ester" ? " on" : "")} onClick={() => setExp("ester")}>{L.ceEster}</button>
         <button type="button" role="tab" aria-selected={exp === "tit"} className={"cq-orb-btn" + (exp === "tit" ? " on" : "")} onClick={() => setExp("tit")}>{L.tiTab}</button>
         <button type="button" role="tab" aria-selected={exp === "cond"} className={"cq-orb-btn" + (exp === "cond" ? " on" : "")} onClick={() => setExp("cond")}>🌡 {L.cdTab}</button>
         <button type="button" role="tab" aria-selected={exp === "sol"} className={"cq-orb-btn" + (exp === "sol" ? " on" : "")} onClick={() => setExp("sol")}>🧪 {L.soTab}</button>
         <button type="button" role="tab" aria-selected={exp === "redox"} className={"cq-orb-btn" + (exp === "redox" ? " on" : "")} onClick={() => setExp("redox")}>⚡ {L.rdTab}</button>
       </div>
-      {exp === "eq" ? <EquationLab L={L} lang={lang} /> : exp === "ester" ? <EsterLab L={L} lang={lang} onMol={onMol} /> : exp === "tit" ? <TitrationLab L={L} lang={lang} /> : exp === "cond" ? <ConditionsLab L={L} lang={lang} /> : exp === "sol" ? <SolutionsLab L={L} lang={lang} /> : <RedoxLab L={L} lang={lang} />}
+      {exp === "eq" ? <EquationLab L={L} lang={lang} /> : exp === "lw" ? <LewisLab L={L} lang={lang} onMol={onMol} /> : exp === "ester" ? <EsterLab L={L} lang={lang} onMol={onMol} /> : exp === "tit" ? <TitrationLab L={L} lang={lang} /> : exp === "cond" ? <ConditionsLab L={L} lang={lang} /> : exp === "sol" ? <SolutionsLab L={L} lang={lang} /> : <RedoxLab L={L} lang={lang} />}
     </div>
   );
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["63", { fr: "Atelier des liaisons : construire une molécule électron par électron (modèle de Lewis, règle de l'octet).", en: "Bond workshop: build a molecule electron by electron (Lewis model, octet rule).", ar: "ورشة الروابط: ابنِ جزيئًا إلكترونًا بإلكترون (نموذج لويس، قاعدة الثمانية)." }],
   ["62", { fr: "« Et si… ? » : trois expériences de pensée à manipuler (atome géant, eau sans liaisons hydrogène, électron classique).", en: "\u201cWhat if…?\u201d: three hands-on thought experiments (giant atom, water without hydrogen bonds, classical electron).", ar: "«ماذا لو…؟»: ثلاث تجارب فكرية للتجريب (ذرّة عملاقة، ماء دون روابط هيدروجينية، إلكترون كلاسيكي)." }],
   ["61", { fr: "Parcours des modèles de l'atome, de Dalton au modèle quantique.", en: "Journey through atomic models, from Dalton to the quantum model.", ar: "مسار نماذج الذرّة من دالتون إلى النموذج الكمومي." }],
   ["60", { fr: "Enquête de Bohr : niveaux d'énergie, émission et absorption, spectre de l'hydrogène.", en: "Bohr investigation: energy levels, emission and absorption, hydrogen spectrum.", ar: "تحقيق بور: مستويات الطاقة، الإصدار والامتصاص، طيف الهيدروجين." }],
@@ -10089,6 +10249,16 @@ const CSS = `
 .cq-wi-orb{animation:cqWiOrb 2.4s linear infinite;transform-box:view-box;}
 @keyframes cqWiOrb{to{transform:rotate(360deg);}}
 @media (prefers-reduced-motion:reduce){.cq-wi-orb{animation:none;}}
+.cq-lw-mols .cq-orb-btn{font-family:'Space Grotesk',sans-serif;letter-spacing:0;min-width:52px;}
+.cq-lw-svg{touch-action:manipulation;user-select:none;-webkit-user-select:none;}
+.cq-lw-atom,.cq-lw-bond{cursor:pointer;outline:none;}
+.cq-lw-atom:focus-visible circle:nth-child(1),.cq-lw-bond:focus-visible line:first-child{stroke:#E8C77899;}
+.cq-lw-sel{animation:cqLwSel 1s ease-in-out infinite alternate;}
+@keyframes cqLwSel{to{stroke-opacity:.35;}}
+.cq-lw-single{animation:cqLwS 1.4s ease-in-out infinite alternate;}
+@keyframes cqLwS{to{opacity:.55;}}
+@media (prefers-reduced-motion:reduce){.cq-lw-sel,.cq-lw-single{animation:none;}}
+.cq-lw-count{font-size:12.5px;}
 .cq-rx-svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;}
 .cq-rx-bg{fill:#081130;stroke:#ffffff14;}
 .cq-rx-lbl{fill:#e6ecf8;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;}

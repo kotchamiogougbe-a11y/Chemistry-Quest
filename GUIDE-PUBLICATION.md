@@ -27,6 +27,16 @@ de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — auc
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
 
+## Nouveautés de la version 63 — « atelier des liaisons »
+
+- Labo → Chimie → **e⁻ Liaisons** : 12 molécules (H₂, Cl₂, HCl, H₂O, NH₃, CH₄, O₂, N₂, CO₂,
+  HCN, C₂H₄, C₂H₂). Chaque atome arrive avec ses électrons de valence (points dorés =
+  célibataires, gris = doublets) ; on touche deux atomes pour mettre deux électrons en
+  commun (doublet liant), jusqu'à la triple liaison ; on touche une liaison pour la retirer.
+  Compteur par atome (8 ✓, 2 ✓ pour H), bilan des doublets, détection des impasses,
+  vérification « électrons de valence = 2 × doublets », affichage points ou traits, prédiction
+  du nombre de liaisons, et bouton vers la molécule en 3D.
+
 ## Nouveautés de la version 62 — « Et si… ? »
 
 - Enquêtes → **💭 Et si… ?** : trois expériences de pensée. On prédit d'abord, puis on
@@ -551,7 +561,7 @@ La compilation produit `../app.js` (réglée pour les navigateurs d'environ 2018
 récents : Android 6+, iOS 12+, Windows 7+ avec un Chrome récent).
 
 Puis **incrémente le numéro de version** du cache dans `service-worker.js`
-(ex. `chemistry-quest-v62` → `v63`) et la constante `APP_VERSION` dans le fichier source
+(ex. `chemistry-quest-v63` → `v64`) et la constante `APP_VERSION` dans le fichier source
 (affichée en bas de l'app) pour forcer la mise à jour chez les utilisateurs — sinon leur
 navigateur continue d'afficher l'ancienne version en cache.
 
