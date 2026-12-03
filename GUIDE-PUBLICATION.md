@@ -27,6 +27,112 @@ de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — auc
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
 
+## Nouveautés de la version 62 — « Et si… ? »
+
+- Enquêtes → **💭 Et si… ?** : trois expériences de pensée. On prédit d'abord, puis on
+  manipule : (1) l'atome agrandi à la taille d'un ballon, d'une salle, d'un stade ou de 1 km
+  (H ou Au), puis « et si on supprimait le vide ? » (étoiles à neutrons) ; (2) les
+  températures d'ébullition des hydrures (groupes 14 et 16) et l'eau sans liaisons hydrogène
+  (≈ −90 °C par extrapolation) ; (3) l'électron classique qui tombe en spirale en 16 ps,
+  avec son spectre continu, comparé à l'atome quantique stable et à ses raies. Chaque résultat
+  porte une étiquette : mesuré, extrapolation, hypothétique ou calcul classique contredit.
+  Enregistrable dans le carnet de laboratoire.
+
+## Nouveautés de la version 61 — « le parcours des modèles »
+
+- Enquêtes → **🕰 Parcours des modèles** (ouvert en premier) : frise Dalton (1808), Thomson
+  (1904), Rutherford (1911), Bohr (1913), Sommerfeld (1916), modèle quantique (1926). Pour
+  chacun : le modèle, ce qu'il explique, une question à choix (quelle observation l'a mis
+  en difficulté ?), puis ses limites ; bouton « Voir ce modèle en 3D » qui ouvre l'atome
+  dans l'espace Explorer avec le bon modèle.
+
+## Nouveautés de la version 60 — « l'enquête de Bohr »
+
+- Enquêtes → **1913 · Bohr** : même démarche en 7 étapes. Spectre observé de l'hydrogène ;
+  l'élève fait sauter l'électron entre les niveaux n = 1 à 6 (émission : photon coloré,
+  ultraviolet ou infrarouge) ou envoie une lumière d'énergie choisie (absorption « tout ou
+  rien », ionisation) ; il reconstruit son propre spectre jusqu'à retrouver les 4 raies de
+  Balmer (656, 486, 434, 410 nm). Conclusion, limites, carnet de laboratoire.
+
+## Nouveautés de la version 59 — « l'enquête de Rutherford »
+
+- Expérimenter → **🔍 Enquêtes** : l'expérience de la feuille d'or (Geiger et Marsden) menée
+  selon les 7 étapes de la démarche scientifique (observer, question, hypothèse, expérience,
+  résultats, conclusion, limites). Atome de Thomson ou de Rutherford, métal, énergie,
+  largeur du faisceau, épaisseur ; trajectoires animées ; comptages de 1 000 ou 100 000
+  particules calculés avec la formule de Rutherford (≈ 1 sur 26 000 renvoyée vers l'arrière
+  pour 0,4 µm d'or à 5 MeV).
+- **Carnet de laboratoire** : question, hypothèse, résultat et conclusion enregistrés sur
+  l'appareil (politique de confidentialité mise à jour).
+
+## Nouveautés de la version 58 — « l'atelier des équations »
+
+- Laboratoire de réactions → **⚖ Équations** (ouvert en premier) : 11 réactions (synthèses,
+  combustions, décompositions, substitution). L'élève ajoute ou retire des molécules, voit les
+  modèles et le compte des atomes et de la masse des deux côtés ; une fois l'équation
+  équilibrée, il regarde les atomes se réarranger (ligne du temps) et retrouve la loi de
+  Lavoisier. Indice disponible, compteur de réactions réussies.
+
+## Nouveautés de la version 57 — « de vraies solutions et l'identité des ions »
+
+- Oxydoréduction : la solution se choisit par son nom (sulfate de cuivre(II), sulfate de
+  fer(II), chlorure de fer(III), nitrate d'argent, etc.). Nouveau couple **Fe³⁺/Fe²⁺** : le
+  cuivre réagit avec le fer(III) sans dépôt de métal.
+- **Carte d'identité de l'ion** : couleur en solution et test de reconnaissance à déclencher
+  dans un tube à essai (précipité coloré avec la soude, chlorure pour l'argent, BBT pour H⁺).
+
+## Nouveautés de la version 56 — « acides, bases et oxydoréduction »
+
+- **🧪 Acides, bases, pH** : 10 espèces (acides forts et faibles, sel neutre, bases faibles et
+  fortes), concentration de 10⁻⁵ à 1 mol/L, bouton « Diluer 10 fois » ; pH, nature, taux de
+  dissociation, pKa, couleur des trois indicateurs, comparaison de deux solutions.
+- **⚡ Oxydoréduction** : une lame de métal (7 métaux) à plonger dans la solution de son choix
+  (8 ions dont H⁺) avec prédiction ; réaction animée (dépôt, changement de couleur, bulles)
+  ou « rien ne se passe » avec l'explication ; équation équilibrée, demi-équations, échelle
+  des couples. **Pile** à monter : deux électrodes au choix, circuit à fermer, tension,
+  anode, cathode, sens des électrons.
+
+## Nouveautés de la version 55 — « température et pression »
+
+- Laboratoire de réactions → **🌡 Température et pression** : deux curseurs (−40 à 200 °C,
+  0,1 à 5 atm) et des situations prêtes (conditions normales, laboratoire, Niamey en avril,
+  sommet de l'Everest, autocuiseur).
+  - **L'eau** : état solide, liquide ou gazeux animé au niveau des molécules, température
+    d'ébullition selon la pression.
+  - **Le pH** : pKe, pH neutre et pH d'une eau pure, d'un acide fort ou d'une base forte selon
+    la température (« pH = 7 » n'est neutre qu'à 25 °C).
+  - **Un gaz** : volume et volume molaire (P·V = n·R·T), piston et particules animés.
+  - Trois **défis** à réussir en trouvant soi-même les réglages.
+
+## Nouveautés de la version 54 — « explorer sans limite »
+
+- **Carnet de découvertes** (Construire → Molécule et Construire → Noyau) : chaque molécule
+  valide et chaque noyau lié construits par l'élève s'ajoutent automatiquement, sans limite
+  pratique (300 par liste), avec un message « Nouvelle découverte ». On rouvre une découverte
+  d'un toucher. Gardé sur l'appareil uniquement (politique de confidentialité mise à jour).
+- **🎲 Découvrir au hasard** : un bouton, sous les espaces, emmène vers un élément, une
+  molécule, un noyau ou une expérience tirés au sort.
+
+## Nouveautés de la version 53 — « à toi de verser » (titrage acide-base)
+
+- Laboratoire de réactions → **Titrage acide-base** : l'élève verse lui-même la soude
+  (maintenir pour verser, +1 goutte, +1 mL) dans un acide fort ou faible ; la couleur de
+  l'indicateur (BBT, phénolphtaléine, hélianthine), le pH-mètre et **sa** courbe de titrage
+  réagissent en direct. Prédiction du pH à l'équivalence, verdict sur le choix de l'indicateur,
+  calcul de la concentration. **Concentration inconnue** : un défi tiré au hasard, à résoudre
+  en lisant Vₑ sur sa propre courbe.
+- **Nouveautés** : en bas de page, un journal montre ce que chaque version a apporté.
+  À chaque version, ajouter une ligne dans CHANGELOG (fichier source).
+
+## Nouveautés de la version 52 — « la fission en 3D »
+
+- Onglet Fission du réacteur : **animation 3D étape par étape** (modèle de la goutte
+  liquide) avec la ligne du temps commune : neutron incident, absorption, allongement du
+  noyau, col, scission en deux fragments inégaux, fragments et neutrons qui s'éloignent.
+  Chaque nucléon est suivi du début à la fin ; les nombres de protons et de neutrons de
+  chaque fragment sont exacts pour les 3 voies proposées. Rotation et zoom à tout moment.
+- Étiquetée « animation pédagogique » ; l'ancienne scène 2D et le bilan restent en dessous.
+
 ## Nouveautés de la version 51 — « l'estérification en 3D »
 
 - Dans le laboratoire de réactions (Expérimenter → ⚗ Réactions), le bilan des liaisons est
@@ -445,7 +551,7 @@ La compilation produit `../app.js` (réglée pour les navigateurs d'environ 2018
 récents : Android 6+, iOS 12+, Windows 7+ avec un Chrome récent).
 
 Puis **incrémente le numéro de version** du cache dans `service-worker.js`
-(ex. `chemistry-quest-v51` → `v52`) et la constante `APP_VERSION` dans le fichier source
+(ex. `chemistry-quest-v62` → `v63`) et la constante `APP_VERSION` dans le fichier source
 (affichée en bas de l'app) pour forcer la mise à jour chez les utilisateurs — sinon leur
 navigateur continue d'afficher l'ancienne version en cache.
 

@@ -1070,6 +1070,11 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
     return () => el.removeEventListener("wheel", onWheel);
   }, []);
 
+  // Demande d'affichage d'un modèle (envoyée par le parcours des modèles)
+  useEffect(() => {
+    const h = (e) => { if (MODEL_ORDER.includes(e.detail)) { LAST_MODEL.v = e.detail; setModel(e.detail); } };
+    window.addEventListener("cq:model", h); return () => window.removeEventListener("cq:model", h);
+  }, []);
   // Demande d'animation nucléaire (envoyée par le panneau « Énergie du noyau »)
   useEffect(() => {
     const h = (e) => {
@@ -2071,6 +2076,134 @@ const I18N = {
     e3T4:"La nouvelle liaison C–O relie les deux parties ; le OH de l'acide et le H de l'alcool forment une molécule d'eau.",
     e3T5:"Produits : l'ester et l'eau. Fais tourner la scène, recommence ou reviens à une étape.",
     e3Note:"Animation pédagogique, pas une simulation calculée : elle montre le bilan des liaisons. La transformation réelle passe par plusieurs intermédiaires (voir le mécanisme plus bas) et ne se produit qu'avec le catalyseur et le temps.",
+    f3H:"La fission en 3D, étape par étape",
+    f3S1:"Neutron incident", f3S2:"Absorption", f3S3:"Le noyau s'allonge", f3S4:"Le col se resserre", f3S5:"Scission", f3S6:"Fragments et neutrons",
+    f3T1:"Un neutron lent s'approche du noyau fissile. Sans charge, il n'est pas repoussé.",
+    f3T2:"Le neutron est absorbé : le noyau composé reçoit de l'énergie et se met à osciller, comme une goutte de liquide.",
+    f3T3:"Le noyau s'allonge. L'interaction forte, de très courte portée, retient de moins en moins les deux moitiés, alors que la répulsion électrique entre protons agit toujours.",
+    f3T4:"Un col se forme entre deux lobes : la répulsion électrique l'emporte.",
+    f3T5:"Le noyau se coupe en deux fragments inégaux ; quelques neutrons sont libérés.",
+    f3T6:"Les deux fragments, chargés positivement, se repoussent violemment : c'est surtout leur vitesse qui emporte l'énergie libérée. Les neutrons peuvent déclencher d'autres fissions.",
+    f3Q:"Énergie libérée : environ {q} MeV.",
+    f3Note:"Animation pédagogique fondée sur le modèle de la goutte liquide, pas une simulation calculée : la fission réelle dure environ 10⁻²⁰ seconde, et le partage des nucléons varie d'une fission à l'autre. Les nombres de protons et de neutrons de chaque fragment sont exacts pour la voie choisie.",
+    tiTab:"Titrage acide-base", tiIntro:"À toi de jouer : verse la soude goutte à goutte dans l'acide, surveille la couleur et le pH, et trouve l'équivalence.",
+    tiAcid:"Acide à doser", tiHcl:"acide chlorhydrique (acide fort)", tiEth:"acide éthanoïque (acide faible)", tiInd:"Indicateur coloré",
+    tiI_bbt:"bleu de bromothymol", tiI_phph:"phénolphtaléine", tiI_hel:"hélianthine", tiMystery:"Concentration inconnue",
+    tiSetup:"Bécher : {va} mL de {f} à {ca} mol/L. Burette : soude NaOH à {cb} mol/L.",
+    tiPredQ:"Ta prédiction : à l'équivalence, le pH sera…", tiP_lt:"inférieur à 7", tiP_eq:"égal à 7", tiP_gt:"supérieur à 7",
+    tiSceneA:"Montage de titrage : burette, bécher, pH-mètre", tiPoured:"volume versé", tiMeter:"pH-mètre",
+    tiHold:"Maintenir pour verser", tiDrop:"+1 goutte", tiHint:"Maintiens le bouton pour verser vite, puis passe au goutte-à-goutte quand la couleur commence à changer : près de l'équivalence, une seule goutte suffit.",
+    tiCurveH:"Ta courbe de titrage", tiZone:"zone de virage de l'indicateur",
+    tiSt0:"Rien n'est encore versé : la solution est acide.", tiStBefore:"Avant l'équivalence : l'acide est en excès, la soude versée est entièrement consommée.",
+    tiStNear:"Tout près de l'équivalence : le pH saute. Verse goutte à goutte !", tiStAfter:"Après l'équivalence : la soude est en excès, la solution est basique.",
+    tiEq_eq:"À l'équivalence, pH = {p} : acide fort et base forte donnent une solution neutre.", tiEq_gt:"À l'équivalence, pH = {p} : supérieur à 7, car l'ion éthanoate formé est une base faible.", tiEq_lt:"À l'équivalence, pH = {p}.",
+    tiPredNo:"Ce n'était pas ta prédiction : regarde quelle espèce reste à l'équivalence.",
+    tiIndOk:"Ton indicateur convient : sa zone de virage contient le pH à l'équivalence.", tiIndBad:"Ton indicateur ne convient pas ici : il change de couleur trop tôt ou trop tard. Mieux adapté : {x}.",
+    tiAsk:"Tu as dépassé l'équivalence. Lis Vₑ sur ta courbe : quelle est la concentration de l'acide ?", tiCheck:"Vérifier",
+    tiRight:"Bravo : Cₐ = {c} mol/L (Vₑ = {v} mL).", tiWrong:"Pas encore. Repère le volume du saut de pH (Vₑ), puis utilise Cₐ × 20 = 0,10 × Vₑ.",
+    tiExplStrong:"Un acide fort est entièrement dissocié : ce sont les ions H₃O⁺ que la soude neutralise. Le saut de pH est très grand.",
+    tiExplWeak:"Un acide faible est peu dissocié : le pH de départ est plus élevé, le saut est plus petit, et à la demi-équivalence pH = pKa (4,8) : c'est la zone tampon.",
+    tiSafety:"Expérience virtuelle. Au laboratoire, la soude et les acides sont corrosifs : blouse, lunettes et gants.",
+    tiModel:"Simulation calculée : le pH vient de l'électroneutralité de la solution à 25 °C (Kw = 10⁻¹⁴, pKa = 4,76), sans correction d'activité.",
+    wnBtn:"Nouveautés", wnIntro:"Chemistry Quest s'améliore à chaque version, grâce aussi à vos retours :",
+    rndBtn:"Découvrir au hasard", cnTitle:"Mon carnet de découvertes", cnNew:"Nouvelle découverte ajoutée à ton carnet !", cnEmpty:"Encore vide : construis, et tes découvertes s'ajouteront ici.", cnClear:"Vider cette liste",
+    cnMolIntro:"Chaque molécule valide que tu construis s'ajoute ici, sans limite. {n} ne figurent pas dans la bibliothèque (◐) : valides dans le modèle, à vérifier dans la littérature. Touche-en une pour la rouvrir.",
+    cnNucIntro:"Chaque noyau lié que tu construis s'ajoute ici, sans limite. {n} sont radioactifs (☢). Touche-en un pour le rouvrir.",
+    cdTab:"Température et pression", cdIntro:"Change la température et la pression, et observe ce que deviennent l'eau, le pH et un gaz. Ces conditions changent beaucoup de choses en chimie.",
+    cdPresets:"Situations", cdP_cntp:"Conditions normales (0 °C, 1 atm)", cdP_amb:"Laboratoire (25 °C)", cdP_niamey:"Niamey en avril (42 °C)", cdP_everest:"Sommet de l'Everest", cdP_cooker:"Autocuiseur",
+    cdPress:"Pression", cdChal:"Défis : à toi de trouver les bons réglages",
+    cdC_boil80:"Fais bouillir l'eau à environ 80 °C.", cdC_vm:"Obtiens un volume molaire de 22,4 L/mol pour le gaz.", cdC_ph:"Trouve une eau pure, liquide et neutre, dont le pH est inférieur à 6,6.",
+    cdWaterH:"L'eau dans ces conditions", cdSt_solid:"Solide (glace) : les molécules vibrent autour de positions fixes.", cdSt_liquid:"Liquide : les molécules restent en contact mais glissent les unes sur les autres.", cdSt_gas:"Gaz (vapeur) : les molécules sont éloignées et occupent tout l'espace.",
+    cdTeb:"Sous {p} atm, l'eau bout à environ {t} °C.", cdLowP:"Quand la pression baisse, l'eau bout plus tôt : en altitude, les aliments cuisent moins vite.", cdHighP:"Quand la pression augmente, l'eau bout plus tard : dans un autocuiseur, elle dépasse 100 °C et cuit plus vite.", cdNormP:"À la pression habituelle, on retrouve environ 100 °C.",
+    cdWaterNote:"La température de fusion de la glace change très peu avec la pression : elle est gardée à 0 °C ici.",
+    cdPhH:"Le pH dépend de la température", cdSolW:"Eau pure", cdNeutral:"pH d'une solution neutre", cdNeutralS:"neutre", cdPhNo:"Le pH se mesure dans une solution liquide : ramène l'eau à l'état liquide.",
+    cdPhWater:"L'eau pure reste neutre à toute température ([H₃O⁺] = [HO⁻]), mais son pH change : 7,47 à 0 °C, 7,00 à 25 °C, environ 6,1 à 100 °C. « pH = 7 » n'est la neutralité qu'à 25 °C.",
+    cdPhAcid:"Pour un acide fort, [H₃O⁺] est fixée par l'acide : le pH ne change presque pas, mais la limite de la neutralité, elle, se déplace.",
+    cdPhBase:"Pour une base forte, [HO⁻] est fixée, et pH = pKe + log[HO⁻] : comme pKe diminue quand la température augmente, le pH de la soude baisse nettement.",
+    cdGasH:"Un gaz dans un cylindre à piston", cdN:"Quantité de gaz", cdVol:"volume", cdVm:"volume molaire",
+    cdGasTxt:"Chauffer agite les molécules et fait gonfler le gaz ; comprimer le resserre. Le volume molaire ne dépend pas du gaz, seulement de T et P : 22,4 L/mol à 0 °C et 1 atm, environ 24,5 L/mol à 25 °C.",
+    cdModel:"Modèles utilisés : gaz parfait (P·V = n·R·T) ; ébullition de l'eau par l'équation d'Antoine ; produit ionique de l'eau pKe(T) d'après des mesures (valable pour l'eau liquide). L'animation des particules est une illustration.",
+    soTab:"Acides, bases, pH", soIntro:"Choisis une espèce chimique et sa concentration : découvre si sa solution est acide, basique ou neutre, si l'acide ou la base est fort ou faible, et ce que change la dilution.",
+    soSub:"Solution étudiée", soCmp:"Comparer avec", soConc:"Concentration", soDilute:"Diluer 10 fois", soAcid:"acide", soBasic:"basique", soCmpH:"Solution de comparaison (même concentration)",
+    soN_hcl:"acide chlorhydrique", soN_hno3:"acide nitrique", soN_hcooh:"acide méthanoïque", soN_ch3cooh:"acide éthanoïque (vinaigre)", soN_nh4cl:"chlorure d'ammonium", soN_nacl:"chlorure de sodium (sel)",
+    soN_ch3coona:"éthanoate de sodium", soN_nh3:"ammoniac", soN_naoh:"hydroxyde de sodium (soude)", soN_koh:"hydroxyde de potassium (potasse)",
+    soT_sa:"Acide fort", soT_wa:"Acide faible", soT_n:"Solution neutre", soT_wb:"Base faible", soT_sb:"Base forte", soAlphaA:"molécules dissociées", soAlphaB:"molécules ayant capté H⁺",
+    soX_sa:"Un acide fort réagit totalement avec l'eau : chaque molécule donne un ion H₃O⁺, donc pH = −log C.",
+    soX_wa:"Un acide faible ne réagit que partiellement avec l'eau : un équilibre s'établit, caractérisé par son pKa. À concentration égale, son pH est plus élevé que celui d'un acide fort.",
+    soX_n:"Les ions Na⁺ et Cl⁻ ne réagissent pas avec l'eau : la solution reste neutre (pH = 7 à 25 °C), quelle que soit la concentration.",
+    soX_wb:"Une base faible ne capte H⁺ que partiellement : un équilibre s'établit. À concentration égale, son pH est moins élevé que celui d'une base forte.",
+    soX_sb:"Une base forte se dissocie totalement : chaque unité donne un ion HO⁻, donc pH = 14 + log C.",
+    soDilTxt:"Dilue 10 fois et compare : le pH d'un acide fort augmente de 1, celui d'un acide faible d'environ 0,5 seulement, car la dilution le dissocie davantage. En diluant toujours plus, toute solution se rapproche de pH 7 sans jamais le franchir.",
+    soModel:"Simulation calculée à 25 °C (Ke = 10⁻¹⁴) par l'électroneutralité, sans correction d'activité : aux fortes concentrations (près de 1 mol/L), les valeurs réelles s'écartent un peu.",
+    rdTab:"Oxydoréduction", rdIntro:"Plonge la lame de métal de ton choix dans la solution de ton choix : parfois une réaction a lieu, parfois rien ne se passe. À toi de trouver la règle, puis de monter une pile.",
+    rdBladeH:"Une lame de métal dans une solution", rdMetal:"Lame de métal", rdSol:"Solution contenant l'ion", rdAcid:"solution acide", rdPredQ:"Ta prédiction : y aura-t-il une réaction ?", rdYes:"Oui", rdNo:"Non",
+    rdPlunge:"Plonger la lame", rdDeposit:"dépôt de {m}", rdReact:"Une réaction a lieu : des électrons passent du métal à l'ion.", rdNoReact:"Rien ne se passe.", rdSame:"Rien ne se passe : le métal est déjà en équilibre avec ses propres ions.",
+    rdPredNo:"Ce n'était pas ta prédiction : regarde l'échelle des couples ci-dessous.", rdOxid:"Oxydation", rdRedu:"Réduction",
+    rdWhy:"Pourquoi ? L'oxydant {ox} (E° = {e1} V) est plus fort que l'ion du métal {red} (E° = {e2} V) : il lui arrache des électrons.",
+    rdWhyNo:"Pourquoi ? L'ion {ox} (E° = {e1} V) est un oxydant plus faible que l'ion du métal {red} (E° = {e2} V) : il ne peut pas lui arracher d'électrons. C'est la réaction inverse qui serait possible.",
+    rdScaleH:"L'échelle des couples oxydant / réducteur", rdScaleNote:"Règle : l'oxydant le plus fort (en haut à gauche) réagit avec le réducteur le plus fort (en bas à droite). Cadre bleu : ta solution ; cadre doré : ta lame.",
+    rdPileH:"Monter une pile", rdElectrode:"Électrode", rdBridge:"pont salin", rdClose:"Fermer le circuit", rdOpen:"Ouvrir le circuit", rdEmf:"tension à vide", rdAnode:"anode (−) : oxydation", rdCathode:"cathode (+) : réduction",
+    rdPileSame:"Deux électrodes identiques : aucune tension, la lampe reste éteinte.",
+    rdPileTxt:"Les électrons quittent l'électrode de {a}, qui se ronge, traversent le fil et la lampe, et arrivent sur l'électrode de {c}, où du métal se dépose. Le pont salin ferme le circuit en laissant passer les ions.",
+    rdModel:"Prévisions d'après les potentiels standard à 25 °C et 1 mol/L. Elles disent si une réaction est possible, pas à quelle vitesse : l'aluminium, par exemple, est protégé par une fine couche d'oxyde et réagit souvent très lentement.",
+    rdS_AgNO:"nitrate d'argent", rdS_FeCl:"chlorure de fer(III)", rdS_CuSO:"sulfate de cuivre(II)", rdS_HCl:"acide chlorhydrique", rdS_PbNO:"nitrate de plomb(II)", rdS_FeSO:"sulfate de fer(II)", rdS_ZnSO:"sulfate de zinc", rdS_AlSO:"sulfate d'aluminium", rdS_MgSO:"sulfate de magnésium",
+    rdIdH:"carte d'identité de l'ion", rdIdCol:"Couleur en solution", rdCol_none:"incolore", rdCol_blue:"bleu", rdCol_rust:"jaune orangé à rouille", rdCol_rustp:"rouille", rdCol_palegreen:"vert pâle", rdCol_green:"vert", rdCol_white:"blanc", rdCol_yellow:"jaune",
+    rdAdd_naoh:"Ajouter quelques gouttes de soude", rdAdd_cl:"Ajouter une solution de chlorure", rdAdd_bbt:"Ajouter du bleu de bromothymol", rdTestUndo:"Nouveau tube",
+    rdPrec:"Test de reconnaissance : un précipité {c} de {f} se forme.", rdAmph:"Il se redissout dans un excès de soude.", rdFe2Air:"À l'air, il brunit peu à peu (il s'oxyde en hydroxyde de fer III).", rdAgLight:"Il noircit à la lumière.",
+    rdTestH:"Test de reconnaissance : le bleu de bromothymol devient jaune, signe d'une solution acide (ions H⁺).",
+    rdFe3Note:"Ici aucun métal ne se dépose : l'ion fer(III) est seulement réduit en ion fer(II), et la solution passe du jaune orangé au vert pâle. Avec un métal très réducteur en excès (zinc, magnésium), la réduction peut ensuite continuer jusqu'au fer métallique.",
+    eqTab:"Équations", eqIntro:"Choisis une réaction, puis ajoute ou retire des molécules avec + et − jusqu'à avoir autant d'atomes de chaque sorte des deux côtés. Quand c'est équilibré, tu peux voir les atomes se réarranger.",
+    eqPick:"Réaction", eqT_syn:"synthèse", eqT_comb:"combustion", eqT_dec:"décomposition", eqT_sub:"substitution",
+    eqR_water:"Synthèse de l'eau", eqR_hcl:"Synthèse du chlorure d'hydrogène", eqR_nh3:"Synthèse de l'ammoniac", eqR_carbon:"Combustion du carbone", eqR_co:"Combustion du monoxyde de carbone", eqR_methane:"Combustion du méthane",
+    eqR_ethanol:"Combustion de l'éthanol", eqR_propane:"Combustion du propane", eqR_elec:"Électrolyse de l'eau", eqR_h2o2:"Décomposition de l'eau oxygénée", eqR_subst:"Chloration du méthane",
+    eqTallyH:"Compte des atomes : réactifs et produits", eqMass:"Masse (pour ces quantités en moles)",
+    eqBalanced:"Équation équilibrée : aucun atome n'est créé ni perdu.", eqSimplify:"C'est équilibré, mais on peut simplifier : divise tous les nombres par {k}.", eqNot:"Pas encore équilibré : compare les nombres d'atomes des deux côtés.",
+    eqHint:"Un indice", eqHintTxt:"On ne change jamais une formule, seulement le nombre de molécules. Commence par l'élément présent dans une seule molécule de chaque côté (souvent C, puis H) et termine par celui qui est seul dans une molécule (souvent O₂).",
+    eqS1:"Réactifs", eqS2:"Liaisons rompues", eqS3:"Nouvelles liaisons", eqS4:"Produits",
+    eqC1:"Les molécules des réactifs, avant la réaction.", eqC2:"Les liaisons se rompent : les atomes se séparent.", eqC3:"Les atomes se réarrangent et forment de nouvelles liaisons.", eqC4:"Les produits : les mêmes atomes, assemblés autrement.",
+    eqLaw:"Tu viens de retrouver la loi de Lavoisier : au cours d'une réaction chimique, les atomes se conservent, donc la masse aussi. « Rien ne se perd, rien ne se crée, tout se transforme. »",
+    eqModel:"Modèles compacts simplifiés, aux couleurs conventionnelles. L'animation montre le bilan (quels atomes vont où), pas le chemin réel de la réaction ni sa vitesse.",
+    labInv:"Enquêtes", ruTitle:"Enquête : à quoi ressemble l'intérieur d'un atome ?",
+    ruIntro:"Mène l'enquête comme Rutherford, Geiger et Marsden entre 1909 et 1913. Suis les étapes de la démarche scientifique : chaque étape se valide quand tu l'as réalisée.",
+    ruStep1:"Observer", ruStep2:"Se poser une question", ruStep3:"Formuler une hypothèse", ruStep4:"Expérimenter", ruStep5:"Recueillir les résultats", ruStep6:"Conclure", ruStep7:"Limites et nouvelle question",
+    ruObs:"On sait depuis 1897 (Thomson) que les atomes contiennent des électrons, très légers et négatifs. L'atome étant neutre, il contient aussi une charge positive. Thomson imagine cette charge positive répandue dans tout l'atome, comme une pâte, avec les électrons dedans.",
+    ruQ:"Comment la charge positive et la masse sont-elles réparties dans l'atome ?",
+    ruHypQ:"On envoie des particules alpha (rapides, lourdes, positives) sur une très fine feuille d'or. Si le modèle de Thomson est juste, que vont-elles faire ?",
+    ruH_straight:"Presque toutes traversent tout droit", ruH_few:"La plupart traversent, quelques-unes rebondissent", ruH_many:"Beaucoup rebondissent",
+    ruThom:"Atome de Thomson", ruRuth:"Atome de Rutherford", ruShoot:"Envoyer des particules alpha",
+    ruScaleT:"Charge positive répartie dans tout l'atome", ruScaleR:"Noyau et forces agrandis 200 fois pour être visibles",
+    ruFoil:"Feuille de métal", ruE:"Énergie des particules alpha", ruBeam:"Largeur du faisceau (vise le centre !)", ruThick:"Épaisseur de la feuille",
+    ruHintT:"Dans ce modèle, la charge positive est diluée : aucune force n'est assez intense pour renvoyer une particule alpha. Elles sont à peine déviées.",
+    ruHintR:"Toute la charge positive est concentrée dans un noyau minuscule : une particule qui passe très près est violemment repoussée. Une particule alpha lancée droit sur le noyau s'en approche à {d} fm (10⁻¹⁵ m) avant de rebrousser chemin.",
+    ruFire:"Envoyer {n} particules", ruRes:"Sur {n} particules envoyées, {b} ont été renvoyées vers l'arrière (déviées de plus de 90°).", ruOneIn:"Environ 1 sur {x}.",
+    ruConclR:"La plupart des particules traversent la feuille : l'atome est presque vide. Mais quelques-unes rebondissent : il existe au centre un noyau minuscule (100 000 fois plus petit que l'atome), positif et qui contient presque toute la masse. Le modèle de Thomson ne peut pas l'expliquer.",
+    ruConclT:"Avec le modèle de Thomson, aucune particule ne rebondit. Or Geiger et Marsden en ont observé : 1 sur quelques milliers. Le modèle de Thomson est réfuté. Passe à l'atome de Rutherford pour voir s'il explique l'observation.",
+    ruHypOk:"Ta prédiction correspond au résultat de ce modèle.", ruHypNo:"Le résultat ne correspond pas à ta prédiction : c'est justement ce qui fait avancer la science. Qu'est-ce qui l'explique ?",
+    ruLimits:"Le modèle de Rutherford pose un nouveau problème : selon la physique classique, un électron qui tourne autour du noyau devrait rayonner de l'énergie et tomber sur lui en une fraction de seconde. Et il n'explique pas les raies des spectres. Ce sera la question de Bohr (1913) : va voir le modèle de Bohr dans l'espace Explorer.",
+    ruSave:"Enregistrer dans mon carnet de laboratoire", ruSaved:"Enregistré dans ton carnet", ruNotes:"Mon carnet de laboratoire",
+    ruModel:"Simulation calculée : les comptages utilisent la formule de diffusion de Rutherford (une seule collision, noyau ponctuel) avec la vraie épaisseur et la vraie densité de la feuille. Les trajectoires dessinées sont agrandies et illustratives. Les déviations multiples et l'écran des électrons sont négligés.",
+    invTitle:"Enquêtes historiques sur l'atome", invRuth:"Rutherford", invBohr:"Bohr",
+    bhIntro:"Après Rutherford, une énigme reste entière : la lumière émise par les atomes. Mène l'enquête de Niels Bohr (1913) sur l'atome le plus simple, l'hydrogène.",
+    bhObs:"Quand on fait passer une décharge électrique dans de l'hydrogène gazeux et qu'on décompose sa lumière avec un prisme, on n'obtient pas un arc-en-ciel continu, mais seulement quatre raies colorées visibles, toujours aux mêmes endroits.",
+    bhObsSpec:"Spectre observé de l'hydrogène", bhQ:"Pourquoi l'hydrogène n'émet-il que certaines couleurs, toujours les mêmes ?",
+    bhHypQ:"Quelle hypothèse pourrait l'expliquer ?", bhH_any:"L'électron peut avoir n'importe quelle énergie", bhH_quant:"L'électron ne peut avoir que certaines énergies bien précises", bhH_temp:"Les couleurs dépendent de la température du gaz",
+    bhModeEmit:"L'électron redescend (émission)", bhModeAbs:"Envoyer de la lumière (absorption)", bhSceneA:"Atome d'hydrogène de Bohr et échelle des niveaux d'énergie", bhLevel:"Niveau",
+    bhLadder:"Niveaux d'énergie de l'électron", bhHintEmit:"Touche un niveau sur l'échelle : vers le haut, l'électron reçoit de l'énergie ; vers le bas, il en rend sous forme de lumière. Trouve les sauts qui donnent les quatre raies observées.",
+    bhPh:"Énergie de la lumière envoyée", bhShine:"Éclairer l'atome", bhGround:"Revenir au niveau 1",
+    bhDown:"L'électron passe du niveau {a} au niveau {b} et émet un photon de {e} eV, de longueur d'onde {l} nm.", bhVis:"C'est de la lumière visible : une raie apparaît dans ton spectre.", bhUV:"C'est de l'ultraviolet, invisible à l'œil (série de Lyman).", bhIR:"C'est de l'infrarouge, invisible à l'œil (série de Paschen ou au-delà).",
+    bhUp:"Pour monter du niveau {a} au niveau {b}, l'électron doit recevoir exactement {e} eV.", bhAbs:"Absorbé ! Ce photon avait exactement l'énergie nécessaire : l'électron monte du niveau {a} au niveau {b}.",
+    bhPass:"Rien ne se passe : l'énergie du photon ne correspond à aucun saut possible. L'atome ne prend pas « un peu » d'énergie : c'est tout ou rien.", bhIon:"Le photon a assez d'énergie pour arracher l'électron : l'atome est ionisé (H⁺). On le remet dans son état initial.",
+    bhMySpec:"Ton spectre", bhCount:"Raies visibles retrouvées : {n} sur 4.", bhInvis:"Sauts invisibles à l'œil : {x}.",
+    bhConcl:"L'électron de l'hydrogène ne peut occuper que des niveaux d'énergie précis : son énergie est quantifiée. Chaque raie correspond à un saut entre deux niveaux, et l'énergie du photon émis est exactement la différence entre ces niveaux. Les quatre raies visibles sont les sauts vers le niveau 2 (série de Balmer).",
+    bhLimits:"Le modèle de Bohr marche parfaitement pour l'hydrogène, mais pas pour les atomes à plusieurs électrons ; il n'explique ni l'intensité des raies ni leur structure fine. Sommerfeld l'améliore (orbites elliptiques), puis la mécanique quantique remplace les orbites par des orbitales : va comparer ces modèles dans l'espace Explorer.",
+    bhModel:"Valeurs calculées : énergies de l'hydrogène Eₙ = −13,6 eV/n² et longueurs d'onde λ = hc/ΔE (656, 486, 434 et 410 nm, conformes aux mesures). Le dessin des orbites n'est pas à l'échelle ; le modèle de Bohr lui-même est un modèle historique, dépassé par le modèle quantique.",
+    mjN_dalton:"Dalton", mjN_thomson:"Thomson", mjN_rutherford:"Rutherford", mjN_bohr:"Bohr", mjN_sommerfeld:"Sommerf.", mjN_quantum:"Quantique",
+    invWi:"Et si… ?",
+    invMj:"Parcours des modèles", mjIntro:"De Dalton au modèle quantique : chaque modèle a expliqué des observations, puis une nouvelle expérience a montré ses limites. Parcours les étapes, réponds à chaque question, et ouvre chaque modèle dans l'espace Explorer.",
+    mjSee:"Voir ce modèle en 3D", mjIdea:"Le modèle :", mjEx:"Ce qu'il explique :", mjLim:"Ses limites :", mjPrev:"Précédent", mjNext:"Suivant",
+    mjRight:"Exact.", mjWrong:"Pas tout à fait : la bonne réponse est encadrée en vert.",
+    mjEnd:"Un modèle scientifique n'est pas « vrai » ou « faux » : il est utile dans un domaine, et on le remplace ou le perfectionne quand de nouvelles observations l'exigent. Les modèles de Bohr et même de Dalton servent encore, chacun à sa place.",
+    mjNote:"Aucune image de l'atome n'est une photographie : ce sont des modèles. Les dates sont celles des publications principales.",
     g3Ball:"Boules et bâtons", g3Sticks:"Bâtonnets", g3Space:"Compact (van der Waals)", g3Wire:"Filaire", g3Reset:"Réinitialiser", g3Center:"Recentrer", g3Auto:"Rotation auto",
     g3ZoomIn:"Zoomer", g3ZoomOut:"Dézoomer", g3Loading:"Chargement du moteur 3D…",
     g3Hint:"Un doigt ou la souris : tourner · deux doigts ou la molette : zoomer · deux doigts ou clic droit : déplacer · touche un atome ou une liaison pour l'examiner.",
@@ -2359,6 +2492,134 @@ const I18N = {
     e3T4:"The new C–O bond joins the two parts; the acid's OH and the alcohol's H form a water molecule.",
     e3T5:"Products: the ester and water. Rotate the scene, start again or go back to a step.",
     e3Note:"Teaching animation, not a calculated simulation: it shows the bond bookkeeping. The real transformation goes through several intermediates (see the mechanism below) and only happens with the catalyst and time.",
+    f3H:"Fission in 3D, step by step",
+    f3S1:"Incoming neutron", f3S2:"Absorption", f3S3:"The nucleus stretches", f3S4:"The neck narrows", f3S5:"Scission", f3S6:"Fragments and neutrons",
+    f3T1:"A slow neutron approaches the fissile nucleus. Having no charge, it is not repelled.",
+    f3T2:"The neutron is absorbed: the compound nucleus gains energy and starts to oscillate, like a liquid drop.",
+    f3T3:"The nucleus stretches. The strong interaction, with its very short range, holds the two halves less and less, while the electric repulsion between protons still acts.",
+    f3T4:"A neck forms between two lobes: electric repulsion wins.",
+    f3T5:"The nucleus splits into two unequal fragments; a few neutrons are released.",
+    f3T6:"The two positively charged fragments repel each other violently: most of the released energy is carried by their speed. The neutrons can trigger further fissions.",
+    f3Q:"Energy released: about {q} MeV.",
+    f3Note:"Teaching animation based on the liquid-drop model, not a calculated simulation: real fission takes about 10⁻²⁰ second, and the way nucleons are shared varies from one fission to the next. The numbers of protons and neutrons in each fragment are exact for the chosen channel.",
+    tiTab:"Acid-base titration", tiIntro:"Your turn: add the sodium hydroxide drop by drop to the acid, watch the colour and the pH, and find the equivalence point.",
+    tiAcid:"Acid to titrate", tiHcl:"hydrochloric acid (strong acid)", tiEth:"ethanoic acid (weak acid)", tiInd:"Indicator",
+    tiI_bbt:"bromothymol blue", tiI_phph:"phenolphthalein", tiI_hel:"methyl orange", tiMystery:"Unknown concentration",
+    tiSetup:"Beaker: {va} mL of {f} at {ca} mol/L. Burette: NaOH at {cb} mol/L.",
+    tiPredQ:"Your prediction: at equivalence, the pH will be…", tiP_lt:"below 7", tiP_eq:"equal to 7", tiP_gt:"above 7",
+    tiSceneA:"Titration set-up: burette, beaker, pH meter", tiPoured:"volume added", tiMeter:"pH meter",
+    tiHold:"Hold to pour", tiDrop:"+1 drop", tiHint:"Hold the button to pour fast, then go drop by drop when the colour starts to change: near equivalence, a single drop is enough.",
+    tiCurveH:"Your titration curve", tiZone:"indicator's transition range",
+    tiSt0:"Nothing added yet: the solution is acidic.", tiStBefore:"Before equivalence: the acid is in excess, all the added base is consumed.",
+    tiStNear:"Very close to equivalence: the pH jumps. Go drop by drop!", tiStAfter:"After equivalence: the base is in excess, the solution is basic.",
+    tiEq_eq:"At equivalence, pH = {p}: a strong acid and a strong base give a neutral solution.", tiEq_gt:"At equivalence, pH = {p}: above 7, because the ethanoate ion formed is a weak base.", tiEq_lt:"At equivalence, pH = {p}.",
+    tiPredNo:"That was not your prediction: look at which species remains at equivalence.",
+    tiIndOk:"Your indicator is suitable: its transition range contains the pH at equivalence.", tiIndBad:"Your indicator is not suitable here: it changes colour too early or too late. Better suited: {x}.",
+    tiAsk:"You have passed equivalence. Read Vₑ on your curve: what is the acid's concentration?", tiCheck:"Check",
+    tiRight:"Well done: Cₐ = {c} mol/L (Vₑ = {v} mL).", tiWrong:"Not yet. Find the volume of the pH jump (Vₑ), then use Cₐ × 20 = 0.10 × Vₑ.",
+    tiExplStrong:"A strong acid is fully dissociated: the base neutralises H₃O⁺ ions. The pH jump is very large.",
+    tiExplWeak:"A weak acid is only slightly dissociated: the starting pH is higher, the jump is smaller, and at half-equivalence pH = pKa (4.8): this is the buffer region.",
+    tiSafety:"Virtual experiment. In the lab, sodium hydroxide and acids are corrosive: lab coat, goggles and gloves.",
+    tiModel:"Calculated simulation: the pH comes from the electroneutrality of the solution at 25 °C (Kw = 10⁻¹⁴, pKa = 4.76), with no activity correction.",
+    wnBtn:"What's new", wnIntro:"Chemistry Quest improves with every version, thanks to your feedback too:",
+    rndBtn:"Discover at random", cnTitle:"My discovery notebook", cnNew:"New discovery added to your notebook!", cnEmpty:"Still empty: build, and your discoveries will be added here.", cnClear:"Empty this list",
+    cnMolIntro:"Every valid molecule you build is added here, with no limit. {n} are not in the library (◐): valid in the model, to be checked in the literature. Tap one to reopen it.",
+    cnNucIntro:"Every bound nucleus you build is added here, with no limit. {n} are radioactive (☢). Tap one to reopen it.",
+    cdTab:"Temperature and pressure", cdIntro:"Change the temperature and the pressure, and see what happens to water, to pH and to a gas. These conditions change a lot in chemistry.",
+    cdPresets:"Situations", cdP_cntp:"Standard conditions (0 °C, 1 atm)", cdP_amb:"Laboratory (25 °C)", cdP_niamey:"Niamey in April (42 °C)", cdP_everest:"Summit of Everest", cdP_cooker:"Pressure cooker",
+    cdPress:"Pressure", cdChal:"Challenges: find the right settings yourself",
+    cdC_boil80:"Make water boil at about 80 °C.", cdC_vm:"Get a molar volume of 22.4 L/mol for the gas.", cdC_ph:"Find pure, liquid, neutral water whose pH is below 6.6.",
+    cdWaterH:"Water under these conditions", cdSt_solid:"Solid (ice): the molecules vibrate around fixed positions.", cdSt_liquid:"Liquid: the molecules stay in contact but slide past one another.", cdSt_gas:"Gas (vapour): the molecules are far apart and fill all the space.",
+    cdTeb:"Under {p} atm, water boils at about {t} °C.", cdLowP:"When pressure drops, water boils sooner: at altitude, food cooks more slowly.", cdHighP:"When pressure rises, water boils later: in a pressure cooker it goes above 100 °C and cooks faster.", cdNormP:"At usual pressure, we find about 100 °C.",
+    cdWaterNote:"The melting point of ice changes very little with pressure: it is kept at 0 °C here.",
+    cdPhH:"pH depends on temperature", cdSolW:"Pure water", cdNeutral:"pH of a neutral solution", cdNeutralS:"neutral", cdPhNo:"pH is measured in a liquid solution: bring the water back to the liquid state.",
+    cdPhWater:"Pure water stays neutral at any temperature ([H₃O⁺] = [HO⁻]), but its pH changes: 7.47 at 0 °C, 7.00 at 25 °C, about 6.1 at 100 °C. “pH = 7” means neutral only at 25 °C.",
+    cdPhAcid:"For a strong acid, [H₃O⁺] is set by the acid: the pH hardly changes, but the neutrality limit does move.",
+    cdPhBase:"For a strong base, [HO⁻] is set, and pH = pKw + log[HO⁻]: since pKw falls as temperature rises, the pH of sodium hydroxide drops clearly.",
+    cdGasH:"A gas in a cylinder with a piston", cdN:"Amount of gas", cdVol:"volume", cdVm:"molar volume",
+    cdGasTxt:"Heating stirs the molecules and makes the gas expand; compressing squeezes it. The molar volume does not depend on the gas, only on T and P: 22.4 L/mol at 0 °C and 1 atm, about 24.5 L/mol at 25 °C.",
+    cdModel:"Models used: ideal gas (P·V = n·R·T); boiling of water from the Antoine equation; ionic product of water pKw(T) from measurements (valid for liquid water). The particle animation is an illustration.",
+    soTab:"Acids, bases, pH", soIntro:"Pick a chemical species and its concentration: find out whether its solution is acidic, basic or neutral, whether the acid or base is strong or weak, and what dilution changes.",
+    soSub:"Solution studied", soCmp:"Compare with", soConc:"Concentration", soDilute:"Dilute 10 times", soAcid:"acidic", soBasic:"basic", soCmpH:"Comparison solution (same concentration)",
+    soN_hcl:"hydrochloric acid", soN_hno3:"nitric acid", soN_hcooh:"methanoic acid", soN_ch3cooh:"ethanoic acid (vinegar)", soN_nh4cl:"ammonium chloride", soN_nacl:"sodium chloride (salt)",
+    soN_ch3coona:"sodium ethanoate", soN_nh3:"ammonia", soN_naoh:"sodium hydroxide", soN_koh:"potassium hydroxide",
+    soT_sa:"Strong acid", soT_wa:"Weak acid", soT_n:"Neutral solution", soT_wb:"Weak base", soT_sb:"Strong base", soAlphaA:"molecules dissociated", soAlphaB:"molecules that took an H⁺",
+    soX_sa:"A strong acid reacts completely with water: each molecule gives one H₃O⁺ ion, so pH = −log C.",
+    soX_wa:"A weak acid reacts only partly with water: an equilibrium sets in, characterised by its pKa. At equal concentration, its pH is higher than a strong acid's.",
+    soX_n:"Na⁺ and Cl⁻ ions do not react with water: the solution stays neutral (pH = 7 at 25 °C), whatever the concentration.",
+    soX_wb:"A weak base takes up H⁺ only partly: an equilibrium sets in. At equal concentration, its pH is lower than a strong base's.",
+    soX_sb:"A strong base dissociates completely: each unit gives one HO⁻ ion, so pH = 14 + log C.",
+    soDilTxt:"Dilute 10 times and compare: a strong acid's pH rises by 1, a weak acid's by only about 0.5, because dilution makes it dissociate more. Diluting further and further, any solution approaches pH 7 without ever crossing it.",
+    soModel:"Simulation calculated at 25 °C (Kw = 10⁻¹⁴) from electroneutrality, with no activity correction: at high concentrations (near 1 mol/L), real values differ slightly.",
+    rdTab:"Redox", rdIntro:"Dip the metal strip of your choice into the solution of your choice: sometimes a reaction happens, sometimes nothing does. Find the rule yourself, then build a cell.",
+    rdBladeH:"A metal strip in a solution", rdMetal:"Metal strip", rdSol:"Solution containing the ion", rdAcid:"acid solution", rdPredQ:"Your prediction: will there be a reaction?", rdYes:"Yes", rdNo:"No",
+    rdPlunge:"Dip the strip", rdDeposit:"{m} deposit", rdReact:"A reaction takes place: electrons pass from the metal to the ion.", rdNoReact:"Nothing happens.", rdSame:"Nothing happens: the metal is already in equilibrium with its own ions.",
+    rdPredNo:"That was not your prediction: look at the scale of couples below.", rdOxid:"Oxidation", rdRedu:"Reduction",
+    rdWhy:"Why? The oxidant {ox} (E° = {e1} V) is stronger than the ion of the metal {red} (E° = {e2} V): it pulls electrons from it.",
+    rdWhyNo:"Why? The ion {ox} (E° = {e1} V) is a weaker oxidant than the ion of the metal {red} (E° = {e2} V): it cannot pull electrons from it. The reverse reaction is the one that would be possible.",
+    rdScaleH:"The scale of oxidant / reductant couples", rdScaleNote:"Rule: the strongest oxidant (top left) reacts with the strongest reductant (bottom right). Blue frame: your solution; gold frame: your strip.",
+    rdPileH:"Build a cell", rdElectrode:"Electrode", rdBridge:"salt bridge", rdClose:"Close the circuit", rdOpen:"Open the circuit", rdEmf:"open-circuit voltage", rdAnode:"anode (−): oxidation", rdCathode:"cathode (+): reduction",
+    rdPileSame:"Two identical electrodes: no voltage, the lamp stays off.",
+    rdPileTxt:"Electrons leave the {a} electrode, which is eaten away, travel through the wire and the lamp, and arrive at the {c} electrode, where metal is deposited. The salt bridge completes the circuit by letting ions through.",
+    rdModel:"Predictions from standard potentials at 25 °C and 1 mol/L. They tell whether a reaction is possible, not how fast: aluminium, for instance, is protected by a thin oxide layer and often reacts very slowly.",
+    rdS_AgNO:"silver nitrate", rdS_FeCl:"iron(III) chloride", rdS_CuSO:"copper(II) sulfate", rdS_HCl:"hydrochloric acid", rdS_PbNO:"lead(II) nitrate", rdS_FeSO:"iron(II) sulfate", rdS_ZnSO:"zinc sulfate", rdS_AlSO:"aluminium sulfate", rdS_MgSO:"magnesium sulfate",
+    rdIdH:"the ion's identity card", rdIdCol:"Colour in solution", rdCol_none:"colourless", rdCol_blue:"blue", rdCol_rust:"orange-yellow to rust", rdCol_rustp:"rust-coloured", rdCol_palegreen:"pale green", rdCol_green:"green", rdCol_white:"white", rdCol_yellow:"yellow",
+    rdAdd_naoh:"Add a few drops of sodium hydroxide", rdAdd_cl:"Add a chloride solution", rdAdd_bbt:"Add bromothymol blue", rdTestUndo:"New tube",
+    rdPrec:"Identification test: a {c} precipitate of {f} forms.", rdAmph:"It redissolves in excess sodium hydroxide.", rdFe2Air:"In air, it slowly turns brown (it oxidises to iron(III) hydroxide).", rdAgLight:"It darkens in light.",
+    rdTestH:"Identification test: bromothymol blue turns yellow, the sign of an acidic solution (H⁺ ions).",
+    rdFe3Note:"Here no metal is deposited: the iron(III) ion is only reduced to the iron(II) ion, and the solution goes from orange-yellow to pale green. With a very reducing metal in excess (zinc, magnesium), the reduction can then go on to metallic iron.",
+    eqTab:"Equations", eqIntro:"Pick a reaction, then add or remove molecules with + and − until there are as many atoms of each kind on both sides. Once it is balanced, you can watch the atoms rearrange.",
+    eqPick:"Reaction", eqT_syn:"synthesis", eqT_comb:"combustion", eqT_dec:"decomposition", eqT_sub:"substitution",
+    eqR_water:"Synthesis of water", eqR_hcl:"Synthesis of hydrogen chloride", eqR_nh3:"Synthesis of ammonia", eqR_carbon:"Combustion of carbon", eqR_co:"Combustion of carbon monoxide", eqR_methane:"Combustion of methane",
+    eqR_ethanol:"Combustion of ethanol", eqR_propane:"Combustion of propane", eqR_elec:"Electrolysis of water", eqR_h2o2:"Decomposition of hydrogen peroxide", eqR_subst:"Chlorination of methane",
+    eqTallyH:"Atom count: reactants and products", eqMass:"Mass (for these amounts in moles)",
+    eqBalanced:"Balanced equation: no atom is created or lost.", eqSimplify:"It is balanced, but it can be simplified: divide all the numbers by {k}.", eqNot:"Not balanced yet: compare the numbers of atoms on both sides.",
+    eqHint:"A hint", eqHintTxt:"Never change a formula, only the number of molecules. Start with the element found in a single molecule on each side (often C, then H) and finish with the one that stands alone in a molecule (often O₂).",
+    eqS1:"Reactants", eqS2:"Bonds broken", eqS3:"New bonds", eqS4:"Products",
+    eqC1:"The reactant molecules, before the reaction.", eqC2:"The bonds break: the atoms separate.", eqC3:"The atoms rearrange and form new bonds.", eqC4:"The products: the same atoms, put together differently.",
+    eqLaw:"You have just rediscovered Lavoisier's law: during a chemical reaction atoms are conserved, and so is mass. Nothing is lost, nothing is created, everything is transformed.",
+    eqModel:"Simplified space-filling models in conventional colours. The animation shows the bookkeeping (which atoms go where), not the real pathway of the reaction or its speed.",
+    labInv:"Investigations", ruTitle:"Investigation: what does the inside of an atom look like?",
+    ruIntro:"Investigate like Rutherford, Geiger and Marsden between 1909 and 1913. Follow the steps of the scientific method: each step is ticked once you have done it.",
+    ruStep1:"Observe", ruStep2:"Ask a question", ruStep3:"Form a hypothesis", ruStep4:"Experiment", ruStep5:"Collect the results", ruStep6:"Conclude", ruStep7:"Limits and a new question",
+    ruObs:"Since 1897 (Thomson) we have known that atoms contain electrons, very light and negative. Since the atom is neutral, it also contains positive charge. Thomson pictures this positive charge spread throughout the atom, like a dough, with the electrons in it.",
+    ruQ:"How are positive charge and mass distributed inside the atom?",
+    ruHypQ:"Alpha particles (fast, heavy, positive) are fired at a very thin gold foil. If Thomson's model is right, what will they do?",
+    ruH_straight:"Almost all go straight through", ruH_few:"Most go through, a few bounce back", ruH_many:"Many bounce back",
+    ruThom:"Thomson atom", ruRuth:"Rutherford atom", ruShoot:"Fire alpha particles",
+    ruScaleT:"Positive charge spread through the whole atom", ruScaleR:"Nucleus and forces enlarged 200 times to be visible",
+    ruFoil:"Metal foil", ruE:"Alpha particle energy", ruBeam:"Beam width (aim at the centre!)", ruThick:"Foil thickness",
+    ruHintT:"In this model the positive charge is diluted: no force is strong enough to send an alpha particle back. They are barely deflected.",
+    ruHintR:"All the positive charge is packed into a tiny nucleus: a particle passing very close is violently repelled. An alpha particle fired straight at the nucleus gets to {d} fm (10⁻¹⁵ m) from it before turning back.",
+    ruFire:"Fire {n} particles", ruRes:"Out of {n} particles fired, {b} were sent backwards (deflected by more than 90°).", ruOneIn:"About 1 in {x}.",
+    ruConclR:"Most particles pass through the foil: the atom is almost empty. But a few bounce back: at its centre there is a tiny nucleus (100,000 times smaller than the atom), positive and holding almost all the mass. Thomson's model cannot explain this.",
+    ruConclT:"With Thomson's model, no particle bounces back. Yet Geiger and Marsden observed some: 1 in a few thousand. Thomson's model is refuted. Switch to the Rutherford atom to see whether it explains the observation.",
+    ruHypOk:"Your prediction matches this model's result.", ruHypNo:"The result does not match your prediction: that is exactly what moves science forward. What explains it?",
+    ruLimits:"Rutherford's model raises a new problem: according to classical physics, an electron orbiting the nucleus should radiate energy and fall into it in a fraction of a second. And it does not explain the lines in spectra. This will be Bohr's question (1913): look at Bohr's model in the Explore space.",
+    ruSave:"Save to my lab notebook", ruSaved:"Saved to your notebook", ruNotes:"My lab notebook",
+    ruModel:"Calculated simulation: the counts use Rutherford's scattering formula (single collision, point nucleus) with the real thickness and density of the foil. The trajectories drawn are enlarged and illustrative. Multiple deflections and electron screening are neglected.",
+    invTitle:"Historical investigations of the atom", invRuth:"Rutherford", invBohr:"Bohr",
+    bhIntro:"After Rutherford, one puzzle remains: the light given off by atoms. Lead Niels Bohr's investigation (1913) on the simplest atom, hydrogen.",
+    bhObs:"When an electric discharge passes through hydrogen gas and its light is split by a prism, you do not get a continuous rainbow but only four visible coloured lines, always in the same places.",
+    bhObsSpec:"Observed spectrum of hydrogen", bhQ:"Why does hydrogen give off only certain colours, always the same ones?",
+    bhHypQ:"Which hypothesis could explain it?", bhH_any:"The electron can have any energy", bhH_quant:"The electron can only have certain precise energies", bhH_temp:"The colours depend on the gas temperature",
+    bhModeEmit:"The electron drops (emission)", bhModeAbs:"Shine light (absorption)", bhSceneA:"Bohr's hydrogen atom and its energy-level ladder", bhLevel:"Level",
+    bhLadder:"Electron energy levels", bhHintEmit:"Tap a level on the ladder: going up, the electron takes in energy; going down, it gives it back as light. Find the jumps that give the four observed lines.",
+    bhPh:"Energy of the light sent", bhShine:"Light up the atom", bhGround:"Back to level 1",
+    bhDown:"The electron goes from level {a} to level {b} and emits a photon of {e} eV, wavelength {l} nm.", bhVis:"This is visible light: a line appears in your spectrum.", bhUV:"This is ultraviolet, invisible to the eye (Lyman series).", bhIR:"This is infrared, invisible to the eye (Paschen series or beyond).",
+    bhUp:"To go up from level {a} to level {b}, the electron must receive exactly {e} eV.", bhAbs:"Absorbed! This photon had exactly the energy needed: the electron rises from level {a} to level {b}.",
+    bhPass:"Nothing happens: the photon's energy matches no possible jump. The atom does not take \u201ca bit\u201d of energy: it is all or nothing.", bhIon:"The photon has enough energy to tear the electron away: the atom is ionised (H⁺). It is reset to its starting state.",
+    bhMySpec:"Your spectrum", bhCount:"Visible lines found: {n} out of 4.", bhInvis:"Jumps invisible to the eye: {x}.",
+    bhConcl:"The hydrogen electron can only occupy precise energy levels: its energy is quantised. Each line corresponds to a jump between two levels, and the energy of the emitted photon is exactly the difference between those levels. The four visible lines are the jumps down to level 2 (Balmer series).",
+    bhLimits:"Bohr's model works perfectly for hydrogen, but not for atoms with several electrons; it explains neither the intensity of the lines nor their fine structure. Sommerfeld improves it (elliptical orbits), then quantum mechanics replaces orbits with orbitals: compare these models in the Explore space.",
+    bhModel:"Calculated values: hydrogen energies Eₙ = −13.6 eV/n² and wavelengths λ = hc/ΔE (656, 486, 434 and 410 nm, matching measurements). The orbits are not drawn to scale; Bohr's model itself is a historical model, superseded by the quantum model.",
+    mjN_dalton:"Dalton", mjN_thomson:"Thomson", mjN_rutherford:"Rutherford", mjN_bohr:"Bohr", mjN_sommerfeld:"Sommerf.", mjN_quantum:"Quantum",
+    invWi:"What if…?",
+    invMj:"Journey through models", mjIntro:"From Dalton to the quantum model: each model explained observations, then a new experiment showed its limits. Go through the steps, answer each question, and open each model in the Explore space.",
+    mjSee:"See this model in 3D", mjIdea:"The model:", mjEx:"What it explains:", mjLim:"Its limits:", mjPrev:"Previous", mjNext:"Next",
+    mjRight:"Correct.", mjWrong:"Not quite: the right answer is outlined in green.",
+    mjEnd:"A scientific model is not \u201ctrue\u201d or \u201cfalse\u201d: it is useful within a range, and it is replaced or refined when new observations demand it. Bohr's and even Dalton's models are still used, each in its place.",
+    mjNote:"No picture of the atom is a photograph: they are models. Dates are those of the main publications.",
     g3Ball:"Ball and stick", g3Sticks:"Sticks", g3Space:"Space-filling (van der Waals)", g3Wire:"Wireframe", g3Reset:"Reset", g3Center:"Recentre", g3Auto:"Auto-rotate",
     g3ZoomIn:"Zoom in", g3ZoomOut:"Zoom out", g3Loading:"Loading the 3D engine…",
     g3Hint:"One finger or the mouse: rotate · two fingers or the wheel: zoom · two fingers or right-click: move · tap an atom or a bond to examine it.",
@@ -2646,6 +2907,134 @@ const I18N = {
     e3T4:"تصل الرابطة الجديدة C–O بين الجزأين، ويكوّن OH الحمض وH الكحول جزيئة ماء.",
     e3T5:"النواتج: الإستر والماء. أدِر المشهد أو أعِد أو ارجع إلى مرحلة.",
     e3Note:"حركة تعليمية وليست محاكاة محسوبة: تُظهر حصيلة الروابط. التحوّل الحقيقي يمرّ بعدة مركّبات وسيطة (انظر الآلية أدناه) ولا يحدث إلا بالحفّاز ومع الوقت.",
+    f3H:"الانشطار بالأبعاد الثلاثة، مرحلةً بمرحلة",
+    f3S1:"نيوترون وارد", f3S2:"الامتصاص", f3S3:"تستطيل النواة", f3S4:"يضيق العنق", f3S5:"الانفصال", f3S6:"الشظايا والنيوترونات",
+    f3T1:"يقترب نيوترون بطيء من النواة الانشطارية. ولأنه بلا شحنة فلا يُدفَع.",
+    f3T2:"يُمتَص النيوترون: تكتسب النواة المركّبة طاقة وتبدأ بالاهتزاز كقطرة سائل.",
+    f3T3:"تستطيل النواة. التفاعل القوي، القصير المدى جدًّا، يضعف إمساكه بالنصفين، بينما يستمر التنافر الكهربائي بين البروتونات.",
+    f3T4:"يتكوّن عنق بين فصّين: يتغلّب التنافر الكهربائي.",
+    f3T5:"تنقسم النواة إلى شظيتين غير متساويتين، وتتحرّر بضعة نيوترونات.",
+    f3T6:"تتنافر الشظيتان الموجبتان بعنف: معظم الطاقة المحرَّرة تحملها سرعتهما. وقد تُحدث النيوترونات انشطارات أخرى.",
+    f3Q:"الطاقة المحرَّرة: نحو {q} MeV.",
+    f3Note:"حركة تعليمية مبنية على نموذج القطرة السائلة، وليست محاكاة محسوبة: الانشطار الحقيقي يدوم نحو 10⁻²⁰ ثانية، وتوزّع النوكليونات يختلف من انشطار إلى آخر. أعداد البروتونات والنيوترونات في كل شظية صحيحة للقناة المختارة.",
+    tiTab:"معايرة حمض-قاعدة", tiIntro:"دورك الآن: أضِف الصودا قطرةً قطرة إلى الحمض، وراقب اللون والـpH، واعثر على نقطة التكافؤ.",
+    tiAcid:"الحمض المراد معايرته", tiHcl:"حمض الكلوريدريك (حمض قوي)", tiEth:"حمض الإيثانويك (حمض ضعيف)", tiInd:"الكاشف الملوّن",
+    tiI_bbt:"أزرق البروموتيمول", tiI_phph:"الفينول فتالين", tiI_hel:"الهليانتين", tiMystery:"تركيز مجهول",
+    tiSetup:"الكأس: {va} mL من {f} بتركيز {ca} mol/L. السحّاحة: صودا NaOH بتركيز {cb} mol/L.",
+    tiPredQ:"توقّعك: عند التكافؤ سيكون الـpH…", tiP_lt:"أقل من 7", tiP_eq:"يساوي 7", tiP_gt:"أكبر من 7",
+    tiSceneA:"تركيب المعايرة: سحّاحة وكأس ومقياس pH", tiPoured:"الحجم المضاف", tiMeter:"مقياس pH",
+    tiHold:"اضغط مطوّلًا للسكب", tiDrop:"+ قطرة", tiHint:"اضغط مطوّلًا للسكب بسرعة، ثم انتقل إلى التقطير حين يبدأ اللون بالتغيّر: قرب التكافؤ تكفي قطرة واحدة.",
+    tiCurveH:"منحنى معايرتك", tiZone:"مجال تحوّل الكاشف",
+    tiSt0:"لم يُضَف شيء بعد: المحلول حمضي.", tiStBefore:"قبل التكافؤ: الحمض فائض، والصودا المضافة تُستهلَك كليًّا.",
+    tiStNear:"قريب جدًّا من التكافؤ: الـpH يقفز. أضِف قطرةً قطرة!", tiStAfter:"بعد التكافؤ: الصودا فائضة والمحلول قاعدي.",
+    tiEq_eq:"عند التكافؤ pH = {p}: حمض قوي وقاعدة قوية يعطيان محلولًا متعادلًا.", tiEq_gt:"عند التكافؤ pH = {p}: أكبر من 7 لأن أيون الإيثانوات الناتج قاعدة ضعيفة.", tiEq_lt:"عند التكافؤ pH = {p}.",
+    tiPredNo:"لم يكن هذا توقّعك: انظر أي نوع كيميائي يبقى عند التكافؤ.",
+    tiIndOk:"كاشفك مناسب: مجال تحوّله يضم pH التكافؤ.", tiIndBad:"كاشفك غير مناسب هنا: يتغيّر لونه مبكرًا أو متأخرًا. الأنسب: {x}.",
+    tiAsk:"تجاوزتَ التكافؤ. اقرأ Vₑ على منحناك: ما تركيز الحمض؟", tiCheck:"تحقّق",
+    tiRight:"أحسنت: Cₐ = {c} mol/L (Vₑ = {v} mL).", tiWrong:"ليس بعد. حدّد حجم قفزة الـpH (Vₑ) ثم استعمل Cₐ × 20 = 0.10 × Vₑ.",
+    tiExplStrong:"الحمض القوي متفكّك كليًّا: الصودا تعادل أيونات H₃O⁺، وقفزة الـpH كبيرة جدًّا.",
+    tiExplWeak:"الحمض الضعيف قليل التفكّك: الـpH الابتدائي أعلى والقفزة أصغر، وعند نصف التكافؤ pH = pKa (4.8): إنها المنطقة المنظِّمة.",
+    tiSafety:"تجربة افتراضية. في المختبر الصودا والأحماض أكّالة: مِئزر ونظارات وقفازات.",
+    tiModel:"محاكاة محسوبة: الـpH ناتج عن التعادل الكهربائي للمحلول عند 25 °C (Kw = 10⁻¹⁴، pKa = 4.76) دون تصحيح الفعالية.",
+    wnBtn:"المستجدّات", wnIntro:"يتحسّن Chemistry Quest مع كل إصدار، وبفضل ملاحظاتكم أيضًا:",
+    rndBtn:"اكتشف عشوائيًّا", cnTitle:"دفتر اكتشافاتي", cnNew:"أُضيف اكتشاف جديد إلى دفترك!", cnEmpty:"ما زال فارغًا: ابنِ، وستُضاف اكتشافاتك هنا.", cnClear:"إفراغ هذه القائمة",
+    cnMolIntro:"كل جزيء صالح تبنيه يُضاف هنا بلا حدّ. {n} منها ليست في المكتبة (◐): صالحة في النموذج ويُتحقَّق منها في المراجع. المس واحدًا لإعادة فتحه.",
+    cnNucIntro:"كل نواة مترابطة تبنيها تُضاف هنا بلا حدّ. {n} منها مشعّة (☢). المس واحدة لإعادة فتحها.",
+    cdTab:"الحرارة والضغط", cdIntro:"غيّر درجة الحرارة والضغط ولاحظ ما يحدث للماء وللـpH ولغاز. هذه الشروط تغيّر أشياء كثيرة في الكيمياء.",
+    cdPresets:"حالات", cdP_cntp:"الشروط النظامية (0 °C، 1 atm)", cdP_amb:"المختبر (25 °C)", cdP_niamey:"نيامي في أبريل (42 °C)", cdP_everest:"قمة إيفرست", cdP_cooker:"قِدر الضغط",
+    cdPress:"الضغط", cdChal:"تحدّيات: جِد الإعدادات المناسبة بنفسك",
+    cdC_boil80:"اجعل الماء يغلي عند نحو 80 °C.", cdC_vm:"احصل على حجم مولي يساوي 22.4 L/mol للغاز.", cdC_ph:"جِد ماءً نقيًّا سائلًا متعادلًا يكون pH-ه أقل من 6.6.",
+    cdWaterH:"الماء في هذه الشروط", cdSt_solid:"صلب (جليد): تهتز الجزيئات حول مواضع ثابتة.", cdSt_liquid:"سائل: تبقى الجزيئات متلامسة لكنها تنزلق بعضها على بعض.", cdSt_gas:"غاز (بخار): الجزيئات متباعدة وتشغل كل الحيّز.",
+    cdTeb:"تحت {p} atm يغلي الماء عند نحو {t} °C.", cdLowP:"حين ينخفض الضغط يغلي الماء أبكر: في المرتفعات يُطهى الطعام أبطأ.", cdHighP:"حين يرتفع الضغط يغلي الماء أبعد: في قِدر الضغط يتجاوز 100 °C فيطهو أسرع.", cdNormP:"عند الضغط المعتاد نجد نحو 100 °C.",
+    cdWaterNote:"درجة انصهار الجليد تتغيّر قليلًا جدًّا مع الضغط: أُبقيت هنا عند 0 °C.",
+    cdPhH:"الـpH يتعلّق بدرجة الحرارة", cdSolW:"ماء نقي", cdNeutral:"pH محلول متعادل", cdNeutralS:"متعادل", cdPhNo:"يُقاس الـpH في محلول سائل: أعِد الماء إلى الحالة السائلة.",
+    cdPhWater:"يبقى الماء النقي متعادلًا في كل درجة حرارة ([H₃O⁺] = [HO⁻])، لكن pH-ه يتغيّر: 7.47 عند 0 °C و7.00 عند 25 °C ونحو 6.1 عند 100 °C. «pH = 7» لا تعني التعادل إلا عند 25 °C.",
+    cdPhAcid:"في حمض قوي يحدّد الحمضُ [H₃O⁺]: يكاد الـpH لا يتغيّر، لكن حدّ التعادل هو الذي يتحرّك.",
+    cdPhBase:"في قاعدة قوية يكون [HO⁻] ثابتًا، وpH = pKe + log[HO⁻]: ولأن pKe ينقص بارتفاع الحرارة ينخفض pH الصودا بوضوح.",
+    cdGasH:"غاز في أسطوانة بمكبس", cdN:"كمية الغاز", cdVol:"الحجم", cdVm:"الحجم المولي",
+    cdGasTxt:"التسخين يهيّج الجزيئات فيتمدّد الغاز، والضغط يضيّقه. الحجم المولي لا يتعلّق بنوع الغاز بل بـT وP فقط: 22.4 L/mol عند 0 °C و1 atm، ونحو 24.5 L/mol عند 25 °C.",
+    cdModel:"النماذج المستعملة: الغاز المثالي (P·V = n·R·T)؛ غليان الماء بمعادلة أنطوان؛ الجداء الأيوني للماء pKe(T) من قياسات (صالح للماء السائل). حركة الجسيمات توضيحية.",
+    soTab:"أحماض، قواعد، pH", soIntro:"اختر نوعًا كيميائيًّا وتركيزه: اكتشف هل محلوله حمضي أم قاعدي أم متعادل، وهل الحمض أو القاعدة قوي أم ضعيف، وماذا يغيّر التمديد.",
+    soSub:"المحلول المدروس", soCmp:"قارِن مع", soConc:"التركيز", soDilute:"مدِّد 10 مرات", soAcid:"حمضي", soBasic:"قاعدي", soCmpH:"محلول المقارنة (التركيز نفسه)",
+    soN_hcl:"حمض الكلوريدريك", soN_hno3:"حمض النتريك", soN_hcooh:"حمض الميثانويك", soN_ch3cooh:"حمض الإيثانويك (الخل)", soN_nh4cl:"كلوريد الأمونيوم", soN_nacl:"كلوريد الصوديوم (الملح)",
+    soN_ch3coona:"إيثانوات الصوديوم", soN_nh3:"الأمونياك", soN_naoh:"هيدروكسيد الصوديوم (الصودا)", soN_koh:"هيدروكسيد البوتاسيوم",
+    soT_sa:"حمض قوي", soT_wa:"حمض ضعيف", soT_n:"محلول متعادل", soT_wb:"قاعدة ضعيفة", soT_sb:"قاعدة قوية", soAlphaA:"الجزيئات المتفكّكة", soAlphaB:"الجزيئات التي التقطت H⁺",
+    soX_sa:"الحمض القوي يتفاعل كليًّا مع الماء: كل جزيء يعطي أيون H₃O⁺، إذن pH = −log C.",
+    soX_wa:"الحمض الضعيف يتفاعل جزئيًّا فقط مع الماء: ينشأ توازن يميّزه الـpKa. عند التركيز نفسه يكون pH-ه أعلى من pH الحمض القوي.",
+    soX_n:"أيونات Na⁺ وCl⁻ لا تتفاعل مع الماء: يبقى المحلول متعادلًا (pH = 7 عند 25 °C) أيًّا كان التركيز.",
+    soX_wb:"القاعدة الضعيفة تلتقط H⁺ جزئيًّا فقط: ينشأ توازن. عند التركيز نفسه يكون pH-ها أقل من pH القاعدة القوية.",
+    soX_sb:"القاعدة القوية تتفكّك كليًّا: كل وحدة تعطي أيون HO⁻، إذن pH = 14 + log C.",
+    soDilTxt:"مدِّد 10 مرات وقارِن: يرتفع pH الحمض القوي بـ1، وpH الحمض الضعيف بنحو 0.5 فقط لأن التمديد يزيد تفكّكه. وبالتمديد المتواصل يقترب أي محلول من pH 7 دون أن يتجاوزه.",
+    soModel:"محاكاة محسوبة عند 25 °C (Ke = 10⁻¹⁴) بالتعادل الكهربائي دون تصحيح الفعالية: عند التراكيز العالية (قرب 1 mol/L) تختلف القيم الحقيقية قليلًا.",
+    rdTab:"الأكسدة والاختزال", rdIntro:"اغمس صفيحة الفلز التي تختارها في المحلول الذي تختاره: أحيانًا يحدث تفاعل وأحيانًا لا يحدث شيء. اكتشف القاعدة بنفسك، ثم ركّب عمودًا.",
+    rdBladeH:"صفيحة فلز في محلول", rdMetal:"صفيحة الفلز", rdSol:"محلول يحتوي على الأيون", rdAcid:"محلول حمضي", rdPredQ:"توقّعك: هل سيحدث تفاعل؟", rdYes:"نعم", rdNo:"لا",
+    rdPlunge:"اغمس الصفيحة", rdDeposit:"توضّع {m}", rdReact:"يحدث تفاعل: تنتقل إلكترونات من الفلز إلى الأيون.", rdNoReact:"لا يحدث شيء.", rdSame:"لا يحدث شيء: الفلز في توازن مع أيوناته.",
+    rdPredNo:"لم يكن هذا توقّعك: انظر إلى سلّم المزدوجات أدناه.", rdOxid:"أكسدة", rdRedu:"اختزال",
+    rdWhy:"لماذا؟ المؤكسِد {ox} ‏(E° = {e1} V) أقوى من أيون الفلز {red} ‏(E° = {e2} V): ينتزع منه إلكترونات.",
+    rdWhyNo:"لماذا؟ الأيون {ox} ‏(E° = {e1} V) مؤكسِد أضعف من أيون الفلز {red} ‏(E° = {e2} V): لا يستطيع انتزاع إلكترونات منه. التفاعل المعاكس هو الممكن.",
+    rdScaleH:"سلّم المزدوجات مؤكسِد / مختزِل", rdScaleNote:"القاعدة: أقوى مؤكسِد (أعلى اليسار) يتفاعل مع أقوى مختزِل (أسفل اليمين). الإطار الأزرق: محلولك؛ الإطار الذهبي: صفيحتك.",
+    rdPileH:"تركيب عمود", rdElectrode:"الإلكترود", rdBridge:"قنطرة ملحية", rdClose:"أغلِق الدارة", rdOpen:"افتح الدارة", rdEmf:"التوتر في الفراغ", rdAnode:"الأنود (−): أكسدة", rdCathode:"الكاثود (+): اختزال",
+    rdPileSame:"إلكترودان متماثلان: لا توتر، ويبقى المصباح مطفأً.",
+    rdPileTxt:"تغادر الإلكترونات إلكترود {a} الذي يتآكل، وتعبر السلك والمصباح، وتصل إلى إلكترود {c} حيث يتوضّع الفلز. وتغلق القنطرة الملحية الدارة بتمرير الأيونات.",
+    rdModel:"توقّعات وفق الكمونات القياسية عند 25 °C و1 mol/L. تبيّن هل التفاعل ممكن لا سرعته: فالألومنيوم مثلًا تحميه طبقة أكسيد رقيقة ويتفاعل غالبًا ببطء شديد.",
+    rdS_AgNO:"نترات الفضة", rdS_FeCl:"كلوريد الحديد (III)", rdS_CuSO:"كبريتات النحاس (II)", rdS_HCl:"حمض الكلوريدريك", rdS_PbNO:"نترات الرصاص (II)", rdS_FeSO:"كبريتات الحديد (II)", rdS_ZnSO:"كبريتات الزنك", rdS_AlSO:"كبريتات الألومنيوم", rdS_MgSO:"كبريتات المغنيسيوم",
+    rdIdH:"بطاقة هوية الأيون", rdIdCol:"اللون في المحلول", rdCol_none:"عديم اللون", rdCol_blue:"أزرق", rdCol_rust:"أصفر برتقالي إلى صدئي", rdCol_rustp:"صدئي", rdCol_palegreen:"أخضر فاتح", rdCol_green:"أخضر", rdCol_white:"أبيض", rdCol_yellow:"أصفر",
+    rdAdd_naoh:"أضِف بضع قطرات من الصودا", rdAdd_cl:"أضِف محلول كلوريد", rdAdd_bbt:"أضِف أزرق البروموتيمول", rdTestUndo:"أنبوب جديد",
+    rdPrec:"اختبار الكشف: يتكوّن راسب {c} من {f}.", rdAmph:"ويذوب من جديد في فائض من الصودا.", rdFe2Air:"وفي الهواء يسمرّ شيئًا فشيئًا (يتأكسد إلى هيدروكسيد الحديد III).", rdAgLight:"ويسودّ في الضوء.",
+    rdTestH:"اختبار الكشف: يصير أزرق البروموتيمول أصفر، دليلًا على محلول حمضي (أيونات H⁺).",
+    rdFe3Note:"هنا لا يتوضّع أي فلز: يُختزَل أيون الحديد (III) إلى أيون الحديد (II) فقط، وينتقل المحلول من الأصفر البرتقالي إلى الأخضر الفاتح. ومع فلز شديد الاختزال بفائض (زنك، مغنيسيوم) قد يستمر الاختزال حتى الحديد الفلزي.",
+    eqTab:"المعادلات", eqIntro:"اختر تفاعلًا، ثم أضِف جزيئات أو احذفها بـ+ و− حتى يتساوى عدد ذرّات كل نوع في الطرفين. وعند الموازنة يمكنك مشاهدة الذرّات وهي تعيد ترتيبها.",
+    eqPick:"التفاعل", eqT_syn:"تخليق", eqT_comb:"احتراق", eqT_dec:"تفكّك", eqT_sub:"استبدال",
+    eqR_water:"تخليق الماء", eqR_hcl:"تخليق كلوريد الهيدروجين", eqR_nh3:"تخليق الأمونياك", eqR_carbon:"احتراق الكربون", eqR_co:"احتراق أول أكسيد الكربون", eqR_methane:"احتراق الميثان",
+    eqR_ethanol:"احتراق الإيثانول", eqR_propane:"احتراق البروبان", eqR_elec:"التحليل الكهربائي للماء", eqR_h2o2:"تفكّك الماء الأكسجيني", eqR_subst:"كلورة الميثان",
+    eqTallyH:"عدّ الذرّات: المتفاعلات والنواتج", eqMass:"الكتلة (لهذه الكميات بالمول)",
+    eqBalanced:"المعادلة موزونة: لم تُخلَق أي ذرّة ولم تُفقَد.", eqSimplify:"موزونة، لكن يمكن تبسيطها: اقسم كل الأعداد على {k}.", eqNot:"لم تتوازن بعد: قارِن أعداد الذرّات في الطرفين.",
+    eqHint:"تلميح", eqHintTxt:"لا تغيّر الصيغة أبدًا، بل عدد الجزيئات فقط. ابدأ بالعنصر الموجود في جزيء واحد من كل طرف (غالبًا C ثم H) وانتهِ بالعنصر المنفرد في جزيء (غالبًا O₂).",
+    eqS1:"المتفاعلات", eqS2:"انكسار الروابط", eqS3:"روابط جديدة", eqS4:"النواتج",
+    eqC1:"جزيئات المتفاعلات قبل التفاعل.", eqC2:"تنكسر الروابط: تتفرّق الذرّات.", eqC3:"تعيد الذرّات ترتيبها وتكوّن روابط جديدة.", eqC4:"النواتج: الذرّات نفسها مجمّعة بشكل آخر.",
+    eqLaw:"لقد اكتشفتَ قانون لافوازييه: في التفاعل الكيميائي تُحفَظ الذرّات، فتُحفَظ الكتلة أيضًا. «لا شيء يُفقَد ولا شيء يُخلَق، بل كل شيء يتحوّل.»",
+    eqModel:"نماذج متراصّة مبسّطة بالألوان الاصطلاحية. الحركة تُظهر الحصيلة (أي ذرّة تذهب إلى أين) لا المسار الحقيقي للتفاعل ولا سرعته.",
+    labInv:"تحقيقات", ruTitle:"تحقيق: كيف يبدو داخل الذرّة؟",
+    ruIntro:"قُد التحقيق كما فعل رذرفورد وغايغر ومارسدن بين 1909 و1913. اتبع مراحل المنهج العلمي: تُحتسَب كل مرحلة حين تنجزها.",
+    ruStep1:"الملاحظة", ruStep2:"طرح سؤال", ruStep3:"صياغة فرضية", ruStep4:"التجريب", ruStep5:"جمع النتائج", ruStep6:"الاستنتاج", ruStep7:"الحدود وسؤال جديد",
+    ruObs:"نعرف منذ 1897 (طومسون) أن الذرّات تحتوي على إلكترونات خفيفة جدًّا وسالبة. ولأن الذرّة متعادلة فهي تحتوي أيضًا على شحنة موجبة. يتصوّر طومسون هذه الشحنة الموجبة منتشرة في كل الذرّة كالعجين، والإلكترونات فيها.",
+    ruQ:"كيف تتوزّع الشحنة الموجبة والكتلة داخل الذرّة؟",
+    ruHypQ:"نرسل جسيمات ألفا (سريعة وثقيلة وموجبة) على صفيحة ذهب رقيقة جدًّا. إن كان نموذج طومسون صحيحًا، ماذا ستفعل؟",
+    ruH_straight:"تعبر كلها تقريبًا بخط مستقيم", ruH_few:"يعبر معظمها ويرتدّ قليل منها", ruH_many:"يرتدّ كثير منها",
+    ruThom:"ذرّة طومسون", ruRuth:"ذرّة رذرفورد", ruShoot:"أطلِق جسيمات ألفا",
+    ruScaleT:"شحنة موجبة منتشرة في كل الذرّة", ruScaleR:"النواة والقوى مكبّرة 200 مرة لتكون مرئية",
+    ruFoil:"صفيحة الفلز", ruE:"طاقة جسيمات ألفا", ruBeam:"عرض الحزمة (صوّب نحو المركز!)", ruThick:"سُمك الصفيحة",
+    ruHintT:"في هذا النموذج الشحنة الموجبة مخفّفة: لا توجد قوة كافية لردّ جسيم ألفا، فتنحرف الجسيمات بالكاد.",
+    ruHintR:"كل الشحنة الموجبة مركّزة في نواة صغيرة جدًّا: الجسيم الذي يمرّ قريبًا جدًّا منها يُدفَع بعنف. وجسيم ألفا المطلَق مباشرة نحو النواة يقترب منها حتى {d} fm (10⁻¹⁵ m) قبل أن يرتدّ.",
+    ruFire:"أطلِق {n} جسيم", ruRes:"من أصل {n} جسيم مُطلَق، ارتدّ {b} إلى الخلف (انحراف أكبر من 90°).", ruOneIn:"أي نحو 1 من كل {x}.",
+    ruConclR:"معظم الجسيمات تعبر الصفيحة: الذرّة شبه فارغة. لكن بعضها يرتدّ: في مركزها نواة صغيرة جدًّا (أصغر من الذرّة بمئة ألف مرة)، موجبة وتحمل كل الكتلة تقريبًا. ونموذج طومسون لا يفسّر ذلك.",
+    ruConclT:"مع نموذج طومسون لا يرتدّ أي جسيم. لكن غايغر ومارسدن لاحظا ارتداد بعضها: 1 من كل بضعة آلاف. نموذج طومسون مدحوض. انتقل إلى ذرّة رذرفورد لترى هل تفسّر الملاحظة.",
+    ruHypOk:"توقّعك يطابق نتيجة هذا النموذج.", ruHypNo:"النتيجة لا تطابق توقّعك: وهذا بالضبط ما يدفع العلم إلى الأمام. ما الذي يفسّرها؟",
+    ruLimits:"يطرح نموذج رذرفورد مشكلة جديدة: وفق الفيزياء الكلاسيكية، الإلكترون الذي يدور حول النواة يجب أن يشعّ طاقة ويسقط عليها في جزء من الثانية. ولا يفسّر خطوط الأطياف. وهذا سؤال بور (1913): انظر نموذج بور في فضاء الاستكشاف.",
+    ruSave:"احفظ في دفتر مختبري", ruSaved:"حُفظ في دفترك", ruNotes:"دفتر مختبري",
+    ruModel:"محاكاة محسوبة: العدّ يستعمل معادلة تشتّت رذرفورد (تصادم واحد ونواة نقطية) بالسُّمك والكثافة الحقيقيين للصفيحة. المسارات المرسومة مكبّرة وتوضيحية. أُهملت الانحرافات المتعدّدة وحجب الإلكترونات.",
+    invTitle:"تحقيقات تاريخية حول الذرّة", invRuth:"رذرفورد", invBohr:"بور",
+    bhIntro:"بعد رذرفورد بقي لغز قائم: الضوء الذي تُصدره الذرّات. قُد تحقيق نيلز بور (1913) على أبسط ذرّة، الهيدروجين.",
+    bhObs:"حين نمرّر تفريغًا كهربائيًّا في غاز الهيدروجين ونحلّل ضوءه بموشور، لا نحصل على قوس قزح متّصل، بل على أربعة خطوط ملوّنة مرئية فقط، في المواضع نفسها دائمًا.",
+    bhObsSpec:"الطيف المرصود للهيدروجين", bhQ:"لماذا لا يُصدر الهيدروجين إلا ألوانًا معيّنة، هي نفسها دائمًا؟",
+    bhHypQ:"أي فرضية يمكن أن تفسّر ذلك؟", bhH_any:"يمكن أن تكون للإلكترون أي طاقة", bhH_quant:"لا يمكن أن تكون للإلكترون إلا طاقات محدّدة", bhH_temp:"الألوان تتعلّق بحرارة الغاز",
+    bhModeEmit:"الإلكترون ينزل (إصدار)", bhModeAbs:"أرسِل ضوءًا (امتصاص)", bhSceneA:"ذرّة الهيدروجين عند بور وسلّم مستويات الطاقة", bhLevel:"المستوى",
+    bhLadder:"مستويات طاقة الإلكترون", bhHintEmit:"المس مستوى على السلّم: صعودًا يكتسب الإلكترون طاقة، ونزولًا يردّها ضوءًا. اعثر على القفزات التي تعطي الخطوط الأربعة المرصودة.",
+    bhPh:"طاقة الضوء المُرسَل", bhShine:"أضِئ الذرّة", bhGround:"العودة إلى المستوى 1",
+    bhDown:"ينتقل الإلكترون من المستوى {a} إلى المستوى {b} ويُصدر فوتونًا طاقته {e} eV وطول موجته {l} nm.", bhVis:"إنه ضوء مرئي: يظهر خط في طيفك.", bhUV:"إنه أشعة فوق بنفسجية غير مرئية للعين (سلسلة ليمان).", bhIR:"إنه أشعة تحت حمراء غير مرئية للعين (سلسلة باشن أو ما بعدها).",
+    bhUp:"لكي يصعد من المستوى {a} إلى المستوى {b} يجب أن يتلقّى الإلكترون {e} eV بالضبط.", bhAbs:"امتُصّ! كانت لهذا الفوتون الطاقة اللازمة بالضبط: يصعد الإلكترون من المستوى {a} إلى المستوى {b}.",
+    bhPass:"لا يحدث شيء: طاقة الفوتون لا توافق أي قفزة ممكنة. الذرّة لا تأخذ «قليلًا» من الطاقة: إمّا الكل وإمّا لا شيء.", bhIon:"للفوتون طاقة كافية لانتزاع الإلكترون: تتأيّن الذرّة (H⁺). نعيدها إلى حالتها الأولى.",
+    bhMySpec:"طيفك", bhCount:"الخطوط المرئية المكتشَفة: {n} من 4.", bhInvis:"قفزات غير مرئية للعين: {x}.",
+    bhConcl:"لا يمكن لإلكترون الهيدروجين أن يشغل إلا مستويات طاقة محدّدة: طاقته مكمّاة. كل خط يوافق قفزة بين مستويين، وطاقة الفوتون المُصدَر هي بالضبط الفرق بين المستويين. الخطوط المرئية الأربعة هي القفزات نحو المستوى 2 (سلسلة بالمر).",
+    bhLimits:"نموذج بور ناجح تمامًا للهيدروجين، لكن ليس للذرّات ذات الإلكترونات المتعدّدة، ولا يفسّر شدّة الخطوط ولا بنيتها الدقيقة. يحسّنه زومرفلد (مدارات إهليلجية) ثم تستبدل ميكانيكا الكم المداراتِ بالمَدارات الاحتمالية: قارِن هذه النماذج في فضاء الاستكشاف.",
+    bhModel:"قيم محسوبة: طاقات الهيدروجين Eₙ = −13.6 eV/n² وأطوال الموجة λ = hc/ΔE ‏(656 و486 و434 و410 nm، مطابقة للقياسات). رسم المدارات ليس بمقياس حقيقي، ونموذج بور نفسه نموذج تاريخي تجاوزه النموذج الكمومي.",
+    mjN_dalton:"دالتون", mjN_thomson:"طومسون", mjN_rutherford:"رذرفورد", mjN_bohr:"بور", mjN_sommerfeld:"زومرفلد", mjN_quantum:"الكمّي",
+    invWi:"ماذا لو…؟",
+    invMj:"مسار النماذج", mjIntro:"من دالتون إلى النموذج الكمومي: فسّر كل نموذج ملاحظات، ثم بيّنت تجربة جديدة حدوده. تابع المراحل، وأجب عن كل سؤال، وافتح كل نموذج في فضاء الاستكشاف.",
+    mjSee:"شاهد هذا النموذج ثلاثي الأبعاد", mjIdea:"النموذج:", mjEx:"ما يفسّره:", mjLim:"حدوده:", mjPrev:"السابق", mjNext:"التالي",
+    mjRight:"صحيح.", mjWrong:"ليس تمامًا: الإجابة الصحيحة محاطة بالأخضر.",
+    mjEnd:"النموذج العلمي ليس «صحيحًا» أو «خاطئًا»: إنه مفيد في مجال ما، ويُستبدَل أو يُحسَّن حين تفرض ذلك ملاحظات جديدة. ونموذجا بور بل ودالتون ما زالا يُستعملان، كلٌّ في موضعه.",
+    mjNote:"لا توجد صورة للذرّة هي صورة فوتوغرافية: إنها نماذج. التواريخ هي تواريخ المنشورات الرئيسية.",
     g3Ball:"الكرات والعصيّ", g3Sticks:"العصيّ", g3Space:"متراصّ (فان دير فالس)", g3Wire:"سلكي", g3Reset:"إعادة الضبط", g3Center:"توسيط", g3Auto:"دوران تلقائي",
     g3ZoomIn:"تكبير", g3ZoomOut:"تصغير", g3Loading:"جارٍ تحميل محرّك الأبعاد الثلاثة…",
     g3Hint:"إصبع واحدة أو الفأرة: تدوير · إصبعان أو العجلة: تكبير · إصبعان أو النقر الأيمن: تحريك · المس ذرّة أو رابطة لفحصها.",
@@ -3361,7 +3750,7 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "51";
+const APP_VERSION = "62";
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -4345,6 +4734,45 @@ const CPK_NAME = {
   P: { fr: "orange", en: "orange", ar: "برتقالي" }, F: { fr: "vert clair", en: "light green", ar: "أخضر فاتح" }, Cl: { fr: "vert", en: "green", ar: "أخضر" },
   Br: { fr: "rouge brun", en: "brownish red", ar: "أحمر بنّي" }, I: { fr: "violet", en: "violet", ar: "بنفسجي" },
 };
+/* ===================== Carnet de découvertes (sans limite, gardé sur l'appareil) ===================== */
+const CARNET_KEY = "cq:carnet";
+function carnetLoad() { try { const c = JSON.parse(localStorage.getItem(CARNET_KEY)); if (c && c.mols && c.nucs) return c; } catch (e) {} return { mols: [], nucs: [] }; }
+function carnetAdd(kind, entry) {
+  const c = carnetLoad();
+  if (c[kind].some((x) => x.k === entry.k)) return false;
+  c[kind].unshift(entry); c[kind] = c[kind].slice(0, 300);
+  try { localStorage.setItem(CARNET_KEY, JSON.stringify(c)); } catch (e) {}
+  try { window.dispatchEvent(new CustomEvent("cq:carnet", { detail: entry.k })); } catch (e) {}
+  return true;
+}
+function Carnet({ L, lang, kind, onOpen }) {
+  const [c, setC] = useState(carnetLoad), [fresh, setFresh] = useState(null), [open, setOpen] = useState(false);
+  useEffect(() => {
+    const h = (e) => { setC(carnetLoad()); setFresh(e.detail); setTimeout(() => setFresh(null), 4000); };
+    window.addEventListener("cq:carnet", h); return () => window.removeEventListener("cq:carnet", h);
+  }, []);
+  const list = c[kind], nNew = kind === "mols" ? list.filter((x) => !x.lib).length : list.filter((x) => x.s !== "stable").length;
+  return (
+    <section className="cq-links cq-carnet">
+      <button type="button" className="cq-carnet-h" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
+        📓 {L.cnTitle} <b dir="ltr">{list.length}</b> <span className="cq-support-chev" aria-hidden="true">{open ? "▴" : "▾"}</span>
+      </button>
+      {fresh && list[0] && list[0].k === fresh && <p className="cq-mol-status ok" aria-live="polite">✨ {L.cnNew}</p>}
+      {open && (
+        <>
+          <p className="cq-links-intro">{kind === "mols" ? L.cnMolIntro.replace("{n}", nNew) : L.cnNucIntro.replace("{n}", nNew)}</p>
+          <div className="cq-links-row">
+            {list.length === 0 && <span className="cq-links-none">{L.cnEmpty}</span>}
+            {list.map((x) => kind === "mols"
+              ? <button key={x.k} type="button" className="cq-link-chip" onClick={() => onOpen(x)}><b dir="ltr">{x.f}</b>{x.lib && MOLLIB[x.lib] ? " " + (MOLLIB[x.lib].n[lang] || MOLLIB[x.lib].n.fr) : " ◐"}</button>
+              : <button key={x.k} type="button" dir="ltr" className="cq-link-chip" onClick={() => onOpen(x)}>{x.s === "stable" ? "" : "☢ "}{SUPN(x.z + x.n)}{ELEMENTS[x.z - 1][0]}</button>)}
+          </div>
+          {list.length > 0 && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => { { try { const k = carnetLoad(); k[kind] = []; localStorage.setItem(CARNET_KEY, JSON.stringify(k)); } catch (e) {} setC(carnetLoad()); } }}>{L.cnClear}</button></div>}
+        </>
+      )}
+    </section>
+  );
+}
 const symZ = (sy) => ELEMENTS.findIndex((e) => e[0] === sy) + 1;
 // Molécules de la bibliothèque qui contiennent un élément
 const molsWith = (sy) => Object.values(MOLLIB).filter((x) => molCounts(x.m)[sy]);
@@ -4471,6 +4899,11 @@ function NucleusBuilder({ L, lang, onLoad, init, onReact }) {
     else setMsg(zA >= 1 ? L.nbMsgN.replace("{b}", name(zA)).replace("{x}", name(zA) + "-" + t.length) : null);
   };
   const st = nbStatus(Z, N);
+  useEffect(() => {
+    if (Z < 1 || !["stable", "natRadio", "radio"].includes(st.k)) return;
+    const tm = setTimeout(() => carnetAdd("nucs", { k: Z + "-" + N, z: Z, n: N, s: st.k }), 1500);
+    return () => clearTimeout(tm);
+  }, [Z, N, st.k]);
   const B = st.B || 0, dm = B / 931.494;
   const mass = Z * M_P + N * M_N - dm;
   const fm = (x, d) => x.toFixed(d).replace(".", lang === "en" ? "." : ",");
@@ -4940,6 +5373,85 @@ function ChainLab({ L, lang }) {
   );
 }
 
+/* ===================== Fission en 3D (animation pédagogique, modèle de la goutte) ===================== */
+function fissionScene(ch) {
+  const tg = NUC[ch.target], Z = tg.z, N = tg.n + 1, A = Z + N;         // noyau composé (après absorption du neutron)
+  const jig = (p, i) => p.map((v, k) => v + Math.sin((i + 1) * (12.9898 + k * 7.31)) * 0.09);
+  const base = nbCenter(A).map(jig);
+  // le neutron absorbé : le nucléon le plus à gauche ; types répartis comme dans le constructeur
+  let nIn = 0; base.forEach((p, i) => { if (p[0] < base[nIn][0]) nIn = i; });
+  const types = new Array(A).fill("n"); let pc = 0;
+  const order = base.map((_, i) => i).filter((i) => i !== nIn);
+  order.forEach((i, k) => { if (Math.round(((k + 1) * Z) / (A - 1)) > pc) { types[i] = "p"; pc++; } });
+  // partage : par position le long de l'axe ; les neutrons libres viennent du col, au milieu
+  const [[z1, n1], [z2, n2]] = ch.out;
+  const byX = (t) => base.map((_, i) => i).filter((i) => types[i] === t).sort((a, b) => base[a][0] - base[b][0]);
+  const P = byX("p"), Nn = byX("n");
+  const f1 = [...P.slice(0, z1), ...Nn.slice(0, n1)], f2 = [...P.slice(z1), ...Nn.slice(Nn.length - n2)], free = Nn.slice(n1, Nn.length - n2);
+  const place = (ids, d) => { const slots = nbCenter(ids.length).map(jig).sort((a, b) => a[0] - b[0]); const s = [...ids].sort((a, b) => base[a][0] - base[b][0]); const o = {}; s.forEach((id, k) => { o[id] = [slots[k][0] + d, slots[k][1], slots[k][2]]; }); return o; };
+  const r1 = Math.cbrt(f1.length) * 0.62, r2 = Math.cbrt(f2.length) * 0.62;
+  const mk = (gap, spread) => { const o = { ...place(f1, -(r1 + gap)), ...place(f2, r2 + gap) }; free.forEach((id, k) => { const a = (k / free.length) * 2 * Math.PI + 0.6; o[id] = [0.3 * Math.cos(a * 2), Math.cos(a) * spread, Math.sin(a) * spread]; }); return base.map((_, i) => o[i]); };
+  const K0 = base.map((p, i) => (i === nIn ? [p[0] - 9, p[1], p[2]] : p));
+  const K1 = base;
+  const K2 = base.map((p) => [p[0] * 1.55, p[1] * 0.8, p[2] * 0.8]);                         // la goutte s'allonge
+  const K3 = mk(0.25, 0.6).map((p, i) => { const q = K2[i]; return [(p[0] * 2 + q[0]) / 3, p[1], p[2]]; });   // le col se resserre
+  const K4 = mk(1.2, 2.5), K5 = mk(4.2, 6);                                                    // scission, puis répulsion électrique
+  const keys = [[0, K0], [0.2, K1], [0.42, K2], [0.6, K3], [0.74, K4], [1, K5]];
+  const atoms = types.map((t) => ({ el: t, color: t === "p" ? "#E85A47" : "#A9B4C8", vdw: 0.5, ball: 0.5, jit: 1, x: 0, y: 0, z: 0 }));
+  const posAt = (t) => { let j = 0; while (j < keys.length - 2 && t > keys[j + 1][0]) j++; const [ta, Aa] = keys[j], [tb, B] = keys[j + 1]; let u = Math.max(0, Math.min(1, (t - ta) / (tb - ta))); u = j >= 4 ? 1 - (1 - u) * (1 - u) : u * u * (3 - 2 * u); return Aa.map((p, i) => [0, 1, 2].map((k) => p[k] + (B[i][k] - p[k]) * u)); };
+  const fitPts = [...K0, ...mk(4.2, 6)];
+  return { atoms, posAt, fitPts, A };
+}
+function Fission3D({ ch, L, lang, Q }) {
+  const box = useRef(null), vw = useRef(null);
+  const [st, setSt] = useState(() => (canWebGL() ? "loading" : "fail"));
+  const scene = useMemo(() => fissionScene(ch), [ch]);
+  const [t, setT] = useState(0), [playing, setPlaying] = useState(false), [speed, setSpeed] = useState(1), [loop, setLoop] = useState(false);
+  const sceneRef = useRef(scene); sceneRef.current = scene;
+  const modelAt = (sc, tt) => { const P = sc.posAt(tt); return { atoms: sc.atoms.map((a, i) => ({ ...a, x: P[i][0], y: P[i][1], z: P[i][2] })), bonds: [] }; };
+  useEffect(() => {
+    if (st === "fail") return;
+    let alive = true;
+    loadCQ3D().then((lib) => {
+      if (!alive || !box.current) return;
+      if (!lib.supported()) { setSt("fail"); return; }
+      try {
+        vw.current = lib.create(box.current, { lowPower: lowPowerDevice(), onLost: () => setSt("fail"), style: "spacefill", noSelect: true, margin: 0.8 });
+        vw.current.setModel(modelAt(sceneRef.current, 0), "spacefill"); vw.current.fitTo(sceneRef.current.fitPts); vw.current.setJitter(true, 0.04); setSt("ok");
+      } catch (e) { setSt("fail"); }
+    }).catch(() => { if (alive) setSt("fail"); });
+    return () => { alive = false; if (vw.current) { try { vw.current.dispose(); } catch (e) {} vw.current = null; } };
+  }, [st === "fail"]);
+  useEffect(() => { if (vw.current) { vw.current.setModel(modelAt(scene, 0), "spacefill"); vw.current.fitTo(scene.fitPts); } setT(0); setPlaying(false); }, [scene]);
+  useEffect(() => { if (vw.current) vw.current.updatePositions(modelAt(scene, t)); }, [t, scene, st]);
+  useEffect(() => {
+    if (!playing) return;
+    let raf, last = performance.now();
+    const tick = (now) => { const dt = (now - last) / 1000; last = now;
+      setT((x) => { let n = x + (dt * speed) / 10; if (n >= 1) { if (loop) n = 0; else { n = 1; setPlaying(false); } } return n; });
+      raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [playing, speed, loop]);
+  if (st === "fail") return null;
+  const marks = [{ at: 0, label: L.f3S1 }, { at: 0.2, label: L.f3S2 }, { at: 0.42, label: L.f3S3 }, { at: 0.6, label: L.f3S4 }, { at: 0.74, label: L.f3S5 }, { at: 1, label: L.f3S6 }];
+  const phase = t < 0.2 ? 1 : t < 0.42 ? 2 : t < 0.6 ? 3 : t < 0.74 ? 4 : t < 1 ? 5 : 6;
+  return (
+    <div className="cq-gl-wrap">
+      <h4 className="cq-bc-h">{L.f3H}</h4>
+      <div className="cq-gl" ref={box} role="img" aria-label={L.f3H}>{st === "loading" && <div className="cq-gl-load">{L.g3Loading}</div>}</div>
+      <div className="cq-gl-bar">
+        <button type="button" className="cq-anim-btn" onClick={() => vw.current && vw.current.zoom(0.8)} aria-label={L.g3ZoomIn}>＋</button>
+        <button type="button" className="cq-anim-btn" onClick={() => vw.current && vw.current.zoom(1.25)} aria-label={L.g3ZoomOut}>－</button>
+        <button type="button" className="cq-anim-btn" onClick={() => vw.current && vw.current.reset()}>⟲ {L.g3Reset}</button>
+      </div>
+      <p className="cq-e3-cap" aria-live="polite"><b>{phase}.</b> {L["f3T" + phase]}{phase === 6 && Q !== null ? " " + L.f3Q.replace("{q}", fmtMeV(Q, lang)) : ""}</p>
+      <AnimTimeline L={L} lang={lang} t={t} setT={setT} playing={playing} setPlaying={setPlaying} speed={speed} setSpeed={setSpeed} loop={loop} setLoop={setLoop} marks={marks} />
+      <p className="cq-nrg-src">{L.f3Note}</p>
+    </div>
+  );
+}
+
 function ReactorBench({ L, lang, onLoad, init, onBuild }) {
   const I = init || {};
   const [tab, setTab] = useState(I.tab || "build");   // build | fusion | fission | decay
@@ -5084,6 +5596,7 @@ function ReactorBench({ L, lang, onLoad, init, onBuild }) {
                     triple={picks.length === 3} pp={picks.length === 2 && picks[0] === "p" && picks[1] === "p"} />
       )}
       {tab === "fusion" && hasNeutron && outIds.length > 0 && <p className="cq-nz-txt cq-rx-note">{L.bcNeutron}</p>}
+      {tab === "fission" && <Fission3D ch={FISSION_CHANNELS[fis]} L={L} lang={lang} Q={Q} />}
       {outIds.length > 0 && <ReactionScene inIds={inIds} outIds={outIds} kind={tab} run={run} Q={Q} lang={lang} />}
       <div className="cq-rx-row">
         {!barrier && <button type="button" className="cq-lab-go" disabled={!outIds.length} onClick={() => setRun((r) => r + 1)}>
@@ -5450,7 +5963,7 @@ function Ester3D({ acid, alc, A, B, L, lang, mark }) {
   );
 }
 
-function ChemLab({ L, lang, onMol }) {
+function EsterLab({ L, lang, onMol }) {
   const [acid, setAcid] = useState("eth"), [alc, setAlc] = useState("etoh");
   const A = CE_ACIDS.find((x) => x.id === acid), B = CE_ALCS.find((x) => x.id === alc);
   const [par, setPar] = useState({ T: 80, cat: true, n1: 1, n2: 1, dry: false, hyd: false });
@@ -5620,7 +6133,1149 @@ function ChemLab({ L, lang, onMol }) {
   );
 }
 
-function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, onBuild, onMol }) {
+/* ===================== Titrage acide-base : l'élève verse lui-même ===================== */
+const TI_ACIDS = { hcl: { f: "HCl", strong: true }, eth: { f: "CH₃COOH", pKa: 4.76 } };
+const TI_IND = {
+  bbt: { lo: 6.0, hi: 7.6, c1: [232, 212, 77], c2: [59, 125, 216] },
+  phph: { lo: 8.2, hi: 10.0, c1: [214, 232, 245], c2: [232, 79, 160] },
+  hel: { lo: 3.1, hi: 4.4, c1: [232, 80, 58], c2: [242, 194, 48] },
+};
+const TI_VA = 20, TI_CB = 0.1, TI_VMAX = 40;
+function tiPH(acid, ca, vb) {
+  const V = TI_VA + vb, na = (ca * TI_VA) / V, nb = (TI_CB * vb) / V, Kw = 1e-14;
+  if (TI_ACIDS[acid].strong) { const d = na - nb, h = d / 2 + Math.sqrt((d * d) / 4 + Kw); return -Math.log10(h); }
+  const Ka = Math.pow(10, -TI_ACIDS[acid].pKa);
+  let lo = 0, hi = 14;   // électroneutralité : [H₃O⁺] + [Na⁺] = [HO⁻] + [A⁻]
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2, h = Math.pow(10, -m); if (h + nb - Kw / h - (na * Ka) / (Ka + h) > 0) lo = m; else hi = m; }
+  return (lo + hi) / 2;
+}
+const tiColor = (ind, pH) => { const I = TI_IND[ind], f = Math.max(0, Math.min(1, (pH - I.lo) / (I.hi - I.lo))); return `rgb(${I.c1.map((c, k) => Math.round(c + (I.c2[k] - c) * f)).join(",")})`; };
+
+function TitrationLab({ L, lang }) {
+  const [acid, setAcid] = useState("hcl"), [ind, setInd] = useState("bbt");
+  const [mystery, setMystery] = useState(false), [ca, setCa] = useState(0.1);
+  const [vb, setVb] = useState(0), [pts, setPts] = useState([[0, 0]]);
+  const [pred, setPred] = useState(null), [guess, setGuess] = useState(""), [checked, setChecked] = useState(false), [drop, setDrop] = useState(0);
+  const hold = useRef(null);
+  const fm = (x, d) => x.toFixed(d).replace(".", lang === "en" ? "." : ",");
+  const pH = tiPH(acid, ca, vb), ve = (ca * TI_VA) / TI_CB, pHe = tiPH(acid, ca, ve);
+  const reset = (o) => { setVb(0); setPts([[0, 0]]); setPred(null); setGuess(""); setChecked(false); if (o) o(); };
+  const newMystery = () => reset(() => { setMystery(true); setCa([0.04, 0.06, 0.075, 0.09, 0.11, 0.125, 0.14, 0.16][Math.floor(Math.random() * 8)]); });
+  const pour = (dv) => { setVb((v) => { const n = Math.min(TI_VMAX, Math.round((v + dv) * 100) / 100); setPts((p) => (p[p.length - 1][0] === n ? p : [...p, [n, 0]])); return n; }); setDrop((d) => d + 1); };
+  const stop = () => { if (hold.current) { clearInterval(hold.current); hold.current = null; } };
+  useEffect(() => stop, []);
+  const passed = vb > ve + 0.3;
+  const eqClass = pHe < 6.5 ? "lt" : pHe > 7.5 ? "gt" : "eq";
+  // meilleur indicateur : celui dont la zone de virage contient le pH à l'équivalence
+  const good = Object.keys(TI_IND).filter((k) => pHe >= TI_IND[k].lo - 0.6 && pHe <= TI_IND[k].hi + 0.6);
+  // courbe
+  const GW = 340, GH = 170, x0 = 30, x1 = 332, y0 = 150, y1 = 12;
+  const X = (v) => x0 + ((x1 - x0) * v) / TI_VMAX, Y = (p) => y0 - ((y0 - y1) * p) / 14;
+  const path = pts.map(([v], k) => `${k ? "L" : "M"}${X(v).toFixed(1)} ${Y(tiPH(acid, ca, v)).toFixed(1)}`).join(" ");
+  const col = tiColor(ind, pH), lvl = 150 * (vb / TI_VMAX);
+  const g = parseFloat(String(guess).replace(",", ".")), ok = checked && Math.abs(g - ca) / ca < 0.06;
+  return (
+    <div className="cq-ti">
+      <p className="cq-lab-intro">{L.tiIntro}</p>
+      <div className="cq-ch-params">
+        <label className="cq-bc-sl"><span>{L.tiAcid}</span>
+          <select value={acid} onChange={(ev) => reset(() => setAcid(ev.target.value))}><option value="hcl">{L.tiHcl}</option><option value="eth">{L.tiEth}</option></select></label>
+        <label className="cq-bc-sl"><span>{L.tiInd}</span>
+          <select value={ind} onChange={(ev) => setInd(ev.target.value)}>{Object.keys(TI_IND).map((k) => <option key={k} value={k}>{L["tiI_" + k]} ({fm(TI_IND[k].lo, 1)} – {fm(TI_IND[k].hi, 1)})</option>)}</select></label>
+      </div>
+      <div className="cq-rx-row">
+        {[0.05, 0.1, 0.15].map((c) => <button key={c} type="button" className={"cq-orb-btn" + (!mystery && ca === c ? " on" : "")} onClick={() => reset(() => { setMystery(false); setCa(c); })}><span dir="ltr">{fm(c, 2)} mol/L</span></button>)}
+        <button type="button" className={"cq-orb-btn" + (mystery ? " on" : "")} onClick={newMystery}>❓ {L.tiMystery}</button>
+      </div>
+      <p className="cq-nz-txt">{L.tiSetup.replace("{va}", TI_VA).replace("{f}", TI_ACIDS[acid].f).replace("{ca}", mystery ? "?" : fm(ca, 2)).replace("{cb}", fm(TI_CB, 2))}</p>
+      {vb === 0 && (
+        <div className="cq-ch-pred"><p><b>{L.tiPredQ}</b></p>
+          <div className="cq-rx-row">{["lt", "eq", "gt"].map((o) => <button key={o} type="button" className={"cq-orb-btn" + (pred === o ? " on" : "")} aria-pressed={pred === o} onClick={() => setPred(o)}>{L["tiP_" + o]}</button>)}</div></div>
+      )}
+      <svg viewBox="0 0 340 250" className="cq-bc-svg" role="img" aria-label={L.tiSceneA} dir="ltr">
+        <rect x="0" y="0" width="340" height="250" rx="12" className="cq-rx-bg" />
+        {/* burette */}
+        <rect x="160" y="10" width="20" height="150" rx="3" className="cq-ti-glass" />
+        <rect x="161.5" y={11 + lvl} width="17" height={148 - lvl} className="cq-ti-base" />
+        {[0, 10, 20, 30, 40].map((v) => <g key={v}><line x1="180" y1={10 + 150 * (v / 40)} x2="186" y2={10 + 150 * (v / 40)} className="cq-bc-ax" /><text x="189" y={13 + 150 * (v / 40)} className="cq-bc-t cq-bc-dim">{v}</text></g>)}
+        <path d="M166 160 L174 160 L171.5 174 L168.5 174 Z" className="cq-ti-glass" />
+        {drop > 0 && <circle key={drop} cx="170" cy="178" r="3" className="cq-ti-drop" />}
+        <text x="150" y="24" textAnchor="end" className="cq-bc-t">NaOH</text>
+        <text x="150" y="36" textAnchor="end" className="cq-bc-t cq-bc-dim">{L.tiPoured}</text>
+        <text x="150" y="52" textAnchor="end" className="cq-ti-big">{fm(vb, 2)} mL</text>
+        {/* bécher */}
+        <path d={`M120 ${232 - 44 - vb * 0.45} L220 ${232 - 44 - vb * 0.45} L220 232 Q220 238 214 238 L126 238 Q120 238 120 232 Z`} style={{ fill: col, transition: "fill .25s" }} opacity="0.85" />
+        <path d="M118 176 L118 232 Q118 240 126 240 L214 240 Q222 240 222 232 L222 176" className="cq-ti-beaker" />
+        {/* pH-mètre */}
+        <rect x="236" y="186" width="92" height="46" rx="8" className="cq-ti-meter" />
+        <text x="282" y="202" textAnchor="middle" className="cq-bc-t cq-bc-dim">{L.tiMeter}</text>
+        <text x="282" y="224" textAnchor="middle" className="cq-ti-big">pH {fm(pH, 2)}</text>
+        <line x1="236" y1="200" x2="212" y2="216" className="cq-bc-ax" />
+        <rect x="10" y="196" width="96" height="36" rx="8" className="cq-ti-meter" />
+        <text x="58" y="210" textAnchor="middle" className="cq-bc-t cq-bc-dim">{L["tiI_" + ind]}</text>
+        <rect x="20" y="216" width="76" height="9" rx="4" style={{ fill: col, transition: "fill .25s" }} />
+      </svg>
+      <div className="cq-rx-row cq-ch-ctl">
+        <button type="button" className="cq-lab-go cq-ti-hold" disabled={vb >= TI_VMAX}
+                onPointerDown={(e) => { e.preventDefault(); pour(0.2); stop(); hold.current = setInterval(() => pour(0.2), 110); }}
+                onPointerUp={stop} onPointerLeave={stop} onPointerCancel={stop}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pour(0.5); } }}>💧 {L.tiHold}</button>
+        <button type="button" className="cq-anim-btn" disabled={vb >= TI_VMAX} onClick={() => pour(0.05)}>{L.tiDrop}</button>
+        <button type="button" className="cq-anim-btn" disabled={vb >= TI_VMAX} onClick={() => pour(1)}>+1 mL</button>
+        <button type="button" className="cq-anim-btn" onClick={() => reset()}>{L.ceResetBtn}</button>
+      </div>
+      <p className="cq-rx-hint">{L.tiHint}</p>
+      <h4 className="cq-bc-h">{L.tiCurveH}</h4>
+      <svg viewBox={`0 0 ${GW} ${GH + 12}`} className="cq-bc-svg" role="img" aria-label={L.tiCurveH} dir="ltr">
+        <rect x="0" y="0" width={GW} height={GH + 12} rx="12" className="cq-rx-bg" />
+        <rect x={x0} y={Y(TI_IND[ind].hi)} width={x1 - x0} height={Y(TI_IND[ind].lo) - Y(TI_IND[ind].hi)} className="cq-ti-zone" />
+        <line x1={x0} y1={y0} x2={x1} y2={y0} className="cq-bc-ax" /><line x1={x0} y1={y1} x2={x0} y2={y0} className="cq-bc-ax" />
+        <line x1={x0} y1={Y(7)} x2={x1} y2={Y(7)} className="cq-ch-ref" />
+        {[0, 7, 14].map((p) => <text key={p} x={x0 - 4} y={Y(p) + 3} textAnchor="end" className="cq-bc-t cq-bc-dim">{p}</text>)}
+        {[0, 10, 20, 30, 40].map((v) => <text key={v} x={X(v)} y={GH + 6} textAnchor="middle" className="cq-bc-t cq-bc-dim">{v}</text>)}
+        <text x={x0 + 4} y={y1 + 4} className="cq-bc-t cq-bc-dim">pH</text><text x={x1} y={y0 - 4} textAnchor="end" className="cq-bc-t cq-bc-dim">V NaOH (mL)</text>
+        {passed && !mystery && <><line x1={X(ve)} y1={y1} x2={X(ve)} y2={y0} className="cq-bc-e" /><text x={X(ve) + 3} y={y1 + 14} className="cq-bc-t cq-bc-te">Vₑ = {fm(ve, 1)} mL · pH {fm(pHe, 1)}</text></>}
+        <path d={path} className="cq-ce-line" />
+        <circle cx={X(vb)} cy={Y(pH)} r="3.5" className="cq-ce-pt" />
+        <text x={x1 - 2} y={Y(TI_IND[ind].hi) - 3} textAnchor="end" className="cq-bc-t cq-bc-dim">{L.tiZone}</text>
+      </svg>
+      <p className={"cq-mol-status " + (passed ? "ok" : "hyp")} aria-live="polite">{vb === 0 ? L.tiSt0 : !passed && vb < ve - 0.3 ? L.tiStBefore : !passed ? L.tiStNear : L.tiStAfter}</p>
+      {passed && !mystery && <p className="cq-nz-txt">{L["tiEq_" + eqClass].replace("{p}", fm(pHe, 1))}{pred ? " " + (pred === eqClass ? L.chPredOk : L.tiPredNo) : ""} {good.includes(ind) ? L.tiIndOk : L.tiIndBad.replace("{x}", good.map((k) => L["tiI_" + k]).join(", "))}</p>}
+      {passed && !mystery && <p className="cq-nz-txt" dir="ltr">Cₐ·Vₐ = C(NaOH)·Vₑ → Cₐ = {fm(TI_CB, 2)} × {fm(ve, 1)} / {TI_VA} = {fm(ca, 3)} mol/L</p>}
+      {mystery && passed && (
+        <div className="cq-ch-pred"><p><b>{L.tiAsk}</b></p>
+          <div className="cq-rx-row">
+            <input className="cq-ti-in" inputMode="decimal" value={guess} onChange={(ev) => { setGuess(ev.target.value); setChecked(false); }} aria-label={L.tiAsk} placeholder="0,000" /> <span className="cq-orb-lab">mol/L</span>
+            <button type="button" className="cq-lab-go" disabled={!(g > 0)} onClick={() => setChecked(true)}>{L.tiCheck}</button>
+          </div>
+          {checked && <p className={"cq-mol-status " + (ok ? "ok" : "bad")}>{ok ? L.tiRight.replace("{c}", fm(ca, 3)).replace("{v}", fm(ve, 1)) : L.tiWrong}</p>}
+        </div>
+      )}
+      <p className="cq-nz-txt" dir="ltr"><b>{TI_ACIDS[acid].strong ? "H₃O⁺ + HO⁻ → 2 H₂O" : "CH₃COOH + HO⁻ → CH₃COO⁻ + H₂O"}</b></p>
+      <p className="cq-nz-txt">{TI_ACIDS[acid].strong ? L.tiExplStrong : L.tiExplWeak}</p>
+      <p className="cq-nz-txt cq-rx-note">⚠ {L.tiSafety}</p>
+      <p className="cq-nrg-src">{L.tiModel}</p>
+    </div>
+  );
+}
+/* ===================== Laboratoire des conditions : température et pression ===================== */
+const pKwAt = (tc) => { const T = tc + 273.15; return 4470.99 / T - 6.0875 + 0.01706 * T; };          // eau liquide (Harned et Owen)
+const waterTeb = (atm) => { const lg = Math.log10(atm * 760); return atm > 1 ? 1810.94 / (8.14019 - lg) - 244.485 : 1730.63 / (8.07131 - lg) - 233.426; };   // équation d'Antoine
+const CD_PRESETS = [["cdP_cntp", 0, 1], ["cdP_amb", 25, 1], ["cdP_niamey", 42, 0.98], ["cdP_everest", 20, 0.33], ["cdP_cooker", 110, 2]];
+function ParticleBox({ mode, speed, fill, n, label }) {
+  const ref = useRef(null), st = useRef({ ps: [], mode, speed, fill, n });
+  st.current.mode = mode; st.current.speed = speed; st.current.fill = fill; st.current.n = n;
+  useEffect(() => {
+    const W = 340, H = 150, NMAX = 48, S = st.current;
+    for (let i = 0; i < NMAX; i++) S.ps.push({ x: 10 + Math.random() * (W - 20), y: 10 + Math.random() * (H - 20), a: Math.random() * 6.28, ph: Math.random() * 6.28 });
+    const g = ref.current; g.innerHTML = S.ps.map(() => '<circle r="4.5"/>').join("");
+    let raf, last = performance.now(), vis = true, io;
+    try { io = new IntersectionObserver((e) => { vis = e[0].isIntersecting; }); io.observe(g.ownerSVGElement); } catch (e) {}
+    const tick = (now) => {
+      raf = requestAnimationFrame(tick);
+      const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!vis) return;
+      const top = S.mode === "gas" ? H * (1 - S.fill) + 6 : S.mode === "liquid" ? H * 0.52 : H * 0.5;
+      S.ps.forEach((p, i) => {
+        const el = g.children[i]; if (i >= S.n) { el.setAttribute("opacity", "0"); return; } el.setAttribute("opacity", "1");
+        if (S.mode === "solid") {
+          const c = i % 8, r = Math.floor(i / 8), tx = 100 + c * 20, ty = H - 12 - r * 14, j = 1.2 + S.speed * 2.5;
+          p.x += (tx - p.x) * Math.min(1, dt * 6); p.y += (ty - p.y) * Math.min(1, dt * 6);
+          el.setAttribute("cx", (p.x + Math.sin(now / 90 + p.ph) * j).toFixed(1)); el.setAttribute("cy", (p.y + Math.cos(now / 110 + p.ph * 2) * j).toFixed(1));
+        } else {
+          const v = S.mode === "gas" ? 60 + 190 * S.speed : 14 + 26 * S.speed;
+          if (S.mode === "liquid") p.a += (Math.random() - 0.5) * dt * 9;
+          p.x += Math.cos(p.a) * v * dt; p.y += Math.sin(p.a) * v * dt;
+          if (p.x < 6) { p.x = 6; p.a = Math.PI - p.a; } if (p.x > W - 6) { p.x = W - 6; p.a = Math.PI - p.a; }
+          if (p.y > H - 6) { p.y = H - 6; p.a = -p.a; }
+          if (p.y < top) { if (p.y < top - 4) p.y += (top - p.y) * Math.min(1, dt * 5); else p.y = top; if (Math.sin(p.a) < 0) p.a = -p.a; }
+          el.setAttribute("cx", p.x.toFixed(1)); el.setAttribute("cy", p.y.toFixed(1));
+        }
+      });
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); try { io && io.disconnect(); } catch (e) {} };
+  }, []);
+  const lidY = mode === "gas" && fill < 1 ? 150 * (1 - fill) : -10;
+  return (
+    <svg viewBox="0 0 340 150" className={"cq-bc-svg cq-pb cq-pb-" + mode} role="img" aria-label={label}>
+      <rect x="0" y="0" width="340" height="150" rx="12" className="cq-rx-bg" />
+      <rect x="0" y={lidY - 6} width="340" height="6" className="cq-pb-lid" style={{ transition: "y .3s" }} />
+      <g ref={ref} />
+    </svg>
+  );
+}
+function ConditionsLab({ L, lang }) {
+  const [tc, setTc] = useState(25), [p, setP] = useState(1), [sol, setSol] = useState("water"), [n, setN] = useState(1);
+  const [won, setWon] = useState({});
+  const fm = (x, d) => x.toFixed(d).replace(".", lang === "en" ? "." : ",");
+  const teb = waterTeb(p), state = tc < 0 ? "solid" : tc < teb ? "liquid" : "gas";
+  const pKw = pKwAt(Math.max(0, Math.min(tc, 150))), Kw = Math.pow(10, -pKw), neutral = pKw / 2;
+  const C = 0.01, x = C / 2 + Math.sqrt((C * C) / 4 + Kw);
+  const pH = sol === "water" ? neutral : sol === "hcl" ? -Math.log10(x) : pKw + Math.log10(x);
+  const V = (n * 0.082057 * (tc + 273.15)) / p, Vm = V / n;
+  useEffect(() => {
+    const w = {};
+    if (state === "gas" && tc >= 76 && tc <= 84) w.boil80 = true;
+    if (Math.abs(Vm - 22.4) < 0.15) w.vm = true;
+    if (sol === "water" && state === "liquid" && neutral < 6.6) w.ph = true;
+    if (Object.keys(w).some((k) => !won[k])) setWon((o) => ({ ...o, ...w }));
+  }, [tc, p, sol, state, Vm, neutral]);
+  return (
+    <div className="cq-ti">
+      <p className="cq-lab-intro">{L.cdIntro}</p>
+      <div className="cq-rx-row"><span className="cq-orb-lab">{L.cdPresets}</span>
+        {CD_PRESETS.map(([k, t, pp]) => <button key={k} type="button" className={"cq-orb-btn" + (tc === t && p === pp ? " on" : "")} onClick={() => { setTc(t); setP(pp); }}>{L[k]}</button>)}
+      </div>
+      <div className="cq-ch-params">
+        <label className="cq-bc-sl"><span>{L.ceTemp}{lang === "fr" ? " :" : ":"} <b dir="ltr">{tc} °C</b> <span className="cq-bc-dim" dir="ltr">({fm(tc + 273.15, 0)} K)</span></span>
+          <input type="range" min="-40" max="200" step="1" value={tc} onChange={(ev) => setTc(+ev.target.value)} aria-label={L.ceTemp} /></label>
+        <label className="cq-bc-sl"><span>{L.cdPress}{lang === "fr" ? " :" : ":"} <b dir="ltr">{fm(p, 2)} atm</b> <span className="cq-bc-dim" dir="ltr">({fm(p * 1013.25, 0)} hPa)</span></span>
+          <input type="range" min="0.1" max="5" step="0.01" value={p} onChange={(ev) => setP(+ev.target.value)} aria-label={L.cdPress} /></label>
+      </div>
+      <div className="cq-ch-pred"><p><b>{L.cdChal}</b></p>
+        {["boil80", "vm", "ph"].map((k) => <p key={k} className={won[k] ? "cq-cd-won" : ""}>{won[k] ? "✅" : "⬜"} {L["cdC_" + k]}</p>)}
+      </div>
+
+      <h4 className="cq-bc-h">{L.cdWaterH}</h4>
+      <ParticleBox mode={state} speed={Math.max(0.05, (tc + 40) / 240)} fill={1} n={48} label={L["cdSt_" + state]} />
+      <p className={"cq-mol-status " + (state === "liquid" ? "ok" : "hyp")} aria-live="polite">{L["cdSt_" + state]}</p>
+      <p className="cq-nz-txt">{L.cdTeb.replace("{p}", fm(p, 2)).replace("{t}", fm(teb, 0))} {p < 0.9 ? L.cdLowP : p > 1.1 ? L.cdHighP : L.cdNormP}</p>
+      <p className="cq-rx-hint">{L.cdWaterNote}</p>
+
+      <h4 className="cq-bc-h">{L.cdPhH}</h4>
+      <div className="cq-rx-row">
+        {[["water", L.cdSolW], ["hcl", "HCl 0,01 mol/L"], ["naoh", "NaOH 0,01 mol/L"]].map(([k, lab]) => <button key={k} type="button" className={"cq-orb-btn" + (sol === k ? " on" : "")} onClick={() => setSol(k)}>{lang === "en" ? lab.replace(",", ".") : lab}</button>)}
+      </div>
+      {state !== "liquid" ? <p className="cq-nz-txt">{L.cdPhNo}</p> : (
+        <>
+          <div className="cq-mol-tiles" dir="ltr">
+            <span><b>{fm(pH, 2)}</b><i>pH</i></span>
+            <span><b>{fm(neutral, 2)}</b><i>{L.cdNeutral}</i></span>
+            <span><b>{fm(pKw, 2)}</b><i>pKe</i></span>
+          </div>
+          <svg viewBox="0 0 340 46" className="cq-bc-svg" role="img" aria-label="pH" dir="ltr">
+            <defs><linearGradient id="cd-ph" x1="0" x2="1"><stop offset="0" stopColor="#e8503a" /><stop offset="0.5" stopColor="#5fd39b" /><stop offset="1" stopColor="#6f5fd8" /></linearGradient></defs>
+            <rect x="10" y="14" width="320" height="10" rx="5" fill="url(#cd-ph)" />
+            <line x1={10 + (320 * neutral) / 14} y1="8" x2={10 + (320 * neutral) / 14} y2="30" className="cq-bc-e" />
+            <text x={10 + (320 * neutral) / 14} y="42" textAnchor="middle" className="cq-bc-t cq-bc-te">{L.cdNeutralS}</text>
+            <circle cx={10 + (320 * Math.max(0, Math.min(14, pH))) / 14} cy="19" r="6" className="cq-ce-pt" />
+          </svg>
+          <p className="cq-nz-txt">{sol === "water" ? L.cdPhWater : sol === "hcl" ? L.cdPhAcid : L.cdPhBase}</p>
+        </>
+      )}
+
+      <h4 className="cq-bc-h">{L.cdGasH}</h4>
+      <label className="cq-bc-sl"><span>{L.cdN}{lang === "fr" ? " :" : ":"} <b dir="ltr">{fm(n, 1)} mol</b></span>
+        <input type="range" min="0.5" max="2" step="0.1" value={n} onChange={(ev) => setN(+ev.target.value)} aria-label={L.cdN} /></label>
+      <ParticleBox mode="gas" speed={Math.sqrt((tc + 273.15) / 473)} fill={Math.max(0.12, Math.min(1, V / 80))} n={Math.round(n * 24)} label={L.cdGasH} />
+      <div className="cq-mol-tiles" dir="ltr">
+        <span><b>{fm(V, 1)} L</b><i>{L.cdVol}</i></span>
+        <span><b>{fm(Vm, 1)} L/mol</b><i>{L.cdVm}</i></span>
+      </div>
+      <p className="cq-nz-txt" dir="ltr"><b>P·V = n·R·T</b> → V = {fm(n, 1)} × {fm(0.0821, 4)} × {fm(tc + 273.15, 0)} / {fm(p, 2)} = {fm(V, 1)} L</p>
+      <p className="cq-nz-txt">{L.cdGasTxt}</p>
+      <p className="cq-nrg-src">{L.cdModel}</p>
+    </div>
+  );
+}
+
+/* ===================== Nature des solutions : acide, base, neutre ; fort ou faible ===================== */
+const SO_LIST = [
+  { id: "hcl", f: "HCl", t: "sa" }, { id: "hno3", f: "HNO₃", t: "sa" }, { id: "hcooh", f: "HCOOH", t: "wa", pKa: 3.75 }, { id: "ch3cooh", f: "CH₃COOH", t: "wa", pKa: 4.76 },
+  { id: "nh4cl", f: "NH₄Cl", t: "wa", pKa: 9.25 }, { id: "nacl", f: "NaCl", t: "n" }, { id: "ch3coona", f: "CH₃COONa", t: "wb", pKa: 4.76 }, { id: "nh3", f: "NH₃", t: "wb", pKa: 9.25 },
+  { id: "naoh", f: "NaOH", t: "sb" }, { id: "koh", f: "KOH", t: "sb" },
+];
+function soPH(s, C) {
+  const Kw = 1e-14;
+  if (s.t === "n") return { pH: 7, a: null };
+  if (s.t === "sa") return { pH: -Math.log10(C / 2 + Math.sqrt((C * C) / 4 + Kw)), a: 1 };
+  if (s.t === "sb") return { pH: 14 + Math.log10(C / 2 + Math.sqrt((C * C) / 4 + Kw)), a: 1 };
+  const Ka = Math.pow(10, -s.pKa); let lo = 0, hi = 14;
+  for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2, h = Math.pow(10, -m);
+    const f = s.t === "wa" ? h - Kw / h - (C * Ka) / (Ka + h) : h + (C * h) / (Ka + h) - Kw / h;
+    if (f > 0) lo = m; else hi = m; }
+  const pH = (lo + hi) / 2, h = Math.pow(10, -pH);
+  return { pH, a: s.t === "wa" ? Ka / (Ka + h) : h / (Ka + h) };
+}
+function SolutionsLab({ L, lang }) {
+  const [id, setId] = useState("ch3cooh"), [lc, setLc] = useState(-1), [id2, setId2] = useState("hcl");
+  const fm = (x, d) => x.toFixed(d).replace(".", lang === "en" ? "." : ",");
+  const s = SO_LIST.find((x) => x.id === id), s2 = SO_LIST.find((x) => x.id === id2), C = Math.pow(10, lc);
+  const r = soPH(s, C), r2 = soPH(s2, C);
+  const cFmt = lc >= -2 ? fm(C, lc >= -1 ? 2 : 3) : `10${"⁻" + SUPN(Math.round(-lc))}`;
+  const bar = (pH, cls) => <circle cx={10 + (320 * Math.max(0, Math.min(14, pH))) / 14} cy="19" r="6" className={cls} />;
+  const row = (sub, res) => (
+    <div className="cq-so-row">
+      <p className="cq-mol-name" dir="ltr">{sub.f} <span className="cq-so-nm">{L["soN_" + sub.id]}</span></p>
+      <p className={"cq-mol-status " + (sub.t === "n" ? "ok" : sub.t[1] === "a" ? "bad" : "hyp")}>{L["soT_" + sub.t]}</p>
+      <div className="cq-mol-tiles" dir="ltr">
+        <span><b>{fm(res.pH, 2)}</b><i>pH</i></span>
+        {res.a !== null && <span><b>{res.a > 0.995 ? "100" : res.a < 0.001 ? "< 0,1".replace(",", lang === "en" ? "." : ",") : fm(res.a * 100, res.a < 0.1 ? 1 : 0)} %</b><i>{sub.t[1] === "a" || sub.t === "sb" ? L.soAlphaA : L.soAlphaB}</i></span>}
+        {sub.pKa && <span><b>{fm(sub.pKa, 2)}</b><i>pKa</i></span>}
+      </div>
+      <div className="cq-so-ind">{Object.keys(TI_IND).map((k) => <span key={k}><i style={{ background: tiColor(k, res.pH) }} />{L["tiI_" + k]}</span>)}</div>
+    </div>
+  );
+  return (
+    <div className="cq-ti">
+      <p className="cq-lab-intro">{L.soIntro}</p>
+      <div className="cq-ch-params">
+        <label className="cq-bc-sl"><span>{L.soSub}</span>
+          <select value={id} onChange={(ev) => setId(ev.target.value)}>{SO_LIST.map((x) => <option key={x.id} value={x.id}>{x.f} — {L["soN_" + x.id]}</option>)}</select></label>
+        <label className="cq-bc-sl"><span>{L.soCmp}</span>
+          <select value={id2} onChange={(ev) => setId2(ev.target.value)}>{SO_LIST.map((x) => <option key={x.id} value={x.id}>{x.f} — {L["soN_" + x.id]}</option>)}</select></label>
+      </div>
+      <label className="cq-bc-sl"><span>{L.soConc}{lang === "fr" ? " :" : ":"} <b dir="ltr">{cFmt} mol/L</b></span>
+        <input type="range" min="-5" max="0" step="0.5" value={lc} onChange={(ev) => setLc(+ev.target.value)} aria-label={L.soConc} /></label>
+      <div className="cq-rx-row">
+        <button type="button" className="cq-lab-go" disabled={lc <= -5} onClick={() => setLc((x) => Math.max(-5, x - 1))}>💧 {L.soDilute}</button>
+        <button type="button" className="cq-anim-btn" onClick={() => setLc(-1)}>{L.ceResetBtn}</button>
+      </div>
+      <svg viewBox="0 0 340 50" className="cq-bc-svg" role="img" aria-label="pH" dir="ltr">
+        <defs><linearGradient id="so-ph" x1="0" x2="1"><stop offset="0" stopColor="#e8503a" /><stop offset="0.5" stopColor="#5fd39b" /><stop offset="1" stopColor="#6f5fd8" /></linearGradient></defs>
+        <rect x="10" y="14" width="320" height="10" rx="5" fill="url(#so-ph)" />
+        {[0, 7, 14].map((p) => <text key={p} x={10 + (320 * p) / 14} y="42" textAnchor="middle" className="cq-bc-t cq-bc-dim">{p}</text>)}
+        <text x="90" y="42" textAnchor="middle" className="cq-bc-t cq-bc-dim">{L.soAcid}</text><text x="250" y="42" textAnchor="middle" className="cq-bc-t cq-bc-dim">{L.soBasic}</text>
+        {bar(r2.pH, "cq-so-pt2")}{bar(r.pH, "cq-ce-pt")}
+      </svg>
+      {row(s, r)}
+      <p className="cq-nz-txt">{L["soX_" + s.t]}</p>
+      <h4 className="cq-bc-h">{L.soCmpH}</h4>
+      {row(s2, r2)}
+      <p className="cq-nz-txt">{L.soDilTxt}</p>
+      <p className="cq-nrg-src">{L.soModel}</p>
+    </div>
+  );
+}
+
+/* ===================== Oxydoréduction : lame de métal et pile ===================== */
+const RX_COUPLES = [   // potentiels standard à 25 °C (V) ; sf : solution usuelle ; test : réactif, couleur et formule du précipité
+  { m: "Ag", ion: "Ag⁺", n: 1, E: 0.80, mc: "#d8dde6", ic: [214, 232, 245], sf: "AgNO₃", cn: "none", test: ["cl", "#f2f2f2", "AgCl", "white"] },
+  { m: "Fe²⁺", ion: "Fe³⁺", n: 1, E: 0.77, mc: null, ic: [222, 150, 50], soln: true, sf: "FeCl₃", cn: "rust", test: ["naoh", "#a8501e", "Fe(OH)₃", "rustp"] },
+  { m: "Cu", ion: "Cu²⁺", n: 2, E: 0.34, mc: "#c8743a", ic: [70, 150, 235], sf: "CuSO₄", cn: "blue", test: ["naoh", "#3f7fe0", "Cu(OH)₂", "blue"] },
+  { m: "H₂", ion: "H⁺", n: 1, E: 0, mc: "#ffffff", ic: [214, 232, 245], gas: true, sf: "HCl", cn: "none", test: ["bbt", "#e8d44d", "", "yellow"] },
+  { m: "Pb", ion: "Pb²⁺", n: 2, E: -0.13, mc: "#6a7080", ic: [214, 232, 245], sf: "Pb(NO₃)₂", cn: "none", test: ["naoh", "#f2f2f2", "Pb(OH)₂", "white", true] },
+  { m: "Fe", ion: "Fe²⁺", n: 2, E: -0.44, mc: "#7d8594", ic: [170, 215, 170], sf: "FeSO₄", cn: "palegreen", test: ["naoh", "#5f8f5a", "Fe(OH)₂", "green"] },
+  { m: "Zn", ion: "Zn²⁺", n: 2, E: -0.76, mc: "#aab4c4", ic: [214, 232, 245], sf: "ZnSO₄", cn: "none", test: ["naoh", "#f2f2f2", "Zn(OH)₂", "white", true] },
+  { m: "Al", ion: "Al³⁺", n: 3, E: -1.66, mc: "#cfd6e0", ic: [214, 232, 245], sf: "Al₂(SO₄)₃", cn: "none", test: ["naoh", "#f2f2f2", "Al(OH)₃", "white", true] },
+  { m: "Mg", ion: "Mg²⁺", n: 2, E: -2.37, mc: "#dfe4ec", ic: [214, 232, 245], sf: "MgSO₄", cn: "none", test: ["naoh", "#f2f2f2", "Mg(OH)₂", "white"] },
+];
+const rxC = (m) => RX_COUPLES.find((c) => c.m === m);
+const gcd = (a, b) => (b ? gcd(b, a % b) : a);
+function rxEquation(red, ox) {   // red : métal réducteur ; ox : couple dont l'ion est l'oxydant
+  let Lm = (red.n * ox.n) / gcd(red.n, ox.n), a = Lm / red.n, b = Lm / ox.n;
+  if (ox.gas && b % 2) { a *= 2; b *= 2; }
+  const k = (n) => (n === 1 ? "" : n + " ");
+  if (red.ion === ox.m) return `${k(a)}${red.m} + ${k(b)}${ox.ion} → ${k(a + b)}${ox.m}`;
+  return `${k(a)}${red.m} + ${k(b)}${ox.ion} → ${k(a)}${red.ion} + ${ox.gas ? k(b / 2) : k(b)}${ox.m}`;
+}
+function RedoxLab({ L, lang }) {
+  const [metal, setMetal] = useState("Zn"), [sol, setSol] = useState("Cu"), [t, setT] = useState(0), [run, setRun] = useState(false), [pred, setPred] = useState(null);
+  const [pa, setPa] = useState("Zn"), [pb, setPb] = useState("Cu"), [closed, setClosed] = useState(false);
+  const fm = (x, d) => x.toFixed(d).replace(".", lang === "en" ? "." : ",");
+  const red = rxC(metal), ox = rxC(sol), reacts = metal !== sol && ox.E > red.E;
+  const [tested, setTested] = useState(false);
+  const reset = () => { setT(0); setRun(false); setPred(null); setTested(false); };
+  useEffect(() => {
+    if (!run) return;
+    let raf, last = performance.now();
+    const tick = (now) => { const dt = (now - last) / 1000; last = now; setT((x) => { const n = Math.min(1, x + dt / 5); if (n >= 1) setRun(false); return n; }); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
+  }, [run]);
+  const k = reacts ? t : 0, plunged = t > 0 || run;
+  const endC = ox.soln ? red.ic.map((c, i) => (c + [170, 215, 170][i]) / 2) : red.ic;
+  const col = `rgb(${ox.ic.map((c, i) => Math.round(c + (endC[i] - c) * k)).join(",")})`;
+  const metals = RX_COUPLES.filter((c) => !c.gas && !c.soln);
+  // pile
+  const ca = rxC(pa), cb = rxC(pb), an = ca.E < cb.E ? ca : cb, cat = ca.E < cb.E ? cb : ca, emf = cat.E - an.E, same = pa === pb;
+  return (
+    <div className="cq-ti">
+      <p className="cq-lab-intro">{L.rdIntro}</p>
+      <h4 className="cq-bc-h">{L.rdBladeH}</h4>
+      <div className="cq-ch-params">
+        <label className="cq-bc-sl"><span>{L.rdMetal}</span>
+          <select value={metal} onChange={(ev) => { setMetal(ev.target.value); reset(); }}>{metals.map((c) => <option key={c.m} value={c.m}>{c.m} — {NM(symZ(c.m), lang)}</option>)}</select></label>
+        <label className="cq-bc-sl"><span>{L.rdSol}</span>
+          <select value={sol} onChange={(ev) => { setSol(ev.target.value); reset(); }}>{RX_COUPLES.map((c) => <option key={c.m} value={c.m}>{c.sf} — {L["rdS_" + c.sf.replace(/[^A-Za-z]/g, "")]} ({c.ion})</option>)}</select></label>
+      </div>
+      <div className="cq-so-row">
+        <p className="cq-mol-name"><span dir="ltr">{ox.ion}</span> <span className="cq-so-nm">{L.rdIdH}</span></p>
+        <div className="cq-rd-id">
+          <svg viewBox="0 0 70 110" className="cq-rd-tube" role="img" aria-label={ox.ion}>
+            <path d="M20 6 L20 86 Q20 104 35 104 Q50 104 50 86 L50 6" className="cq-ti-beaker" />
+            <path d="M22 30 L22 86 Q22 102 35 102 Q48 102 48 86 L48 30 Z" style={{ fill: tested && ox.test[0] === "bbt" ? ox.test[1] : `rgb(${ox.ic.join(",")})`, transition: "fill .4s" }} opacity="0.85" />
+            {tested && ox.test[0] !== "bbt" && <path d="M22 70 L22 86 Q22 102 35 102 Q48 102 48 86 L48 70 Z" style={{ fill: ox.test[1] }} />}
+          </svg>
+          <div>
+            <p className="cq-nz-txt"><i className="cq-cpk-dot" style={{ background: `rgb(${ox.ic.join(",")})` }} />{L.rdIdCol}{lang === "fr" ? " :" : ":"} <b>{L["rdCol_" + ox.cn]}</b></p>
+            <button type="button" className="cq-anim-btn" onClick={() => setTested((x) => !x)}>💧 {tested ? L.rdTestUndo : L["rdAdd_" + ox.test[0]]}</button>
+            {tested && <p className="cq-nz-txt" aria-live="polite">{ox.test[0] === "bbt" ? L.rdTestH : L.rdPrec.replace("{c}", L["rdCol_" + ox.test[3]]).replace("{f}", ox.test[2])}{ox.test[4] ? " " + L.rdAmph : ""}{ox.test[2] === "Fe(OH)₂" ? " " + L.rdFe2Air : ""}{ox.test[2] === "AgCl" ? " " + L.rdAgLight : ""}</p>}
+          </div>
+        </div>
+      </div>
+      {!plunged && (
+        <div className="cq-ch-pred"><p><b>{L.rdPredQ}</b></p>
+          <div className="cq-rx-row">{[["y", L.rdYes], ["n", L.rdNo]].map(([o, lab]) => <button key={o} type="button" className={"cq-orb-btn" + (pred === o ? " on" : "")} aria-pressed={pred === o} onClick={() => setPred(o)}>{lab}</button>)}</div></div>
+      )}
+      <svg viewBox="0 0 340 190" className="cq-bc-svg" role="img" aria-label={L.rdBladeH} dir="ltr">
+        <rect x="0" y="0" width="340" height="190" rx="12" className="cq-rx-bg" />
+        <rect x="158" y={plunged ? 40 : 6} width="24" height="120" rx="2" style={{ fill: red.mc, transition: "y .6s" }} />
+        <text x="170" y={plunged ? 34 : 140} textAnchor="middle" className="cq-bc-t" style={{ transition: "y .6s" }}>{plunged ? red.m : ""}</text>
+        <rect x="112" y="92" width="116" height="80" style={{ fill: col }} opacity="0.8" />
+        {plunged && reacts && !ox.gas && !ox.soln && <rect x={156 - 3 * k} y="94" width={28 + 6 * k} height="66" rx="3" style={{ fill: ox.mc }} opacity={Math.min(1, k * 1.6)} />}
+        {plunged && reacts && ox.gas && t < 1 && [0, 1, 2, 3, 4, 5].map((i) => <circle key={i} cx={150 + i * 8} cy={150 - ((t * 400 + i * 23) % 56)} r="3" className="cq-rd-bub" />)}
+        <path d="M110 76 L110 172 Q110 180 118 180 L222 180 Q230 180 230 172 L230 76" className="cq-ti-beaker" />
+        <text x="244" y="130" className="cq-bc-t">{reacts && k > 0.6 ? red.ion + (ox.soln ? " + Fe²⁺" : "") : ox.ion}</text>
+        {plunged && reacts && !ox.gas && !ox.soln && k > 0.3 && <text x="100" y="130" textAnchor="end" className="cq-bc-t cq-bc-te">{L.rdDeposit.replace("{m}", ox.m)}</text>}
+      </svg>
+      <div className="cq-rx-row">
+        <button type="button" className="cq-lab-go" disabled={run || t >= 1} onClick={() => { setT(0.001); setRun(true); }}>⬇ {L.rdPlunge}</button>
+        <button type="button" className="cq-anim-btn" onClick={reset}>{L.ceResetBtn}</button>
+      </div>
+      {plunged && (
+        <>
+          <p className={"cq-mol-status " + (reacts ? "ok" : "hyp")} aria-live="polite">{reacts ? L.rdReact : metal === sol ? L.rdSame : L.rdNoReact}{pred ? " " + ((pred === "y") === reacts ? L.chPredOk : L.rdPredNo) : ""}</p>
+          {reacts ? (
+            <>
+              <p className="cq-nz-txt" dir="ltr"><b>{rxEquation(red, ox)}</b></p>
+              <p className="cq-nz-txt" dir="ltr">{L.rdOxid}: {red.m} → {red.ion} + {red.n} e⁻<br />{L.rdRedu}: {ox.gas ? "2 H⁺ + 2 e⁻ → H₂" : `${ox.ion} + ${ox.n} e⁻ → ${ox.m}`}</p>
+              {ox.soln && <p className="cq-nz-txt">{L.rdFe3Note}</p>}
+              <p className="cq-nz-txt">{L.rdWhy.replace("{ox}", ox.ion).replace("{red}", red.m).replace("{e1}", fm(ox.E, 2)).replace("{e2}", fm(red.E, 2))}</p>
+            </>
+          ) : metal !== sol && <p className="cq-nz-txt">{L.rdWhyNo.replace("{ox}", ox.ion).replace("{red}", red.m).replace("{e1}", fm(ox.E, 2)).replace("{e2}", fm(red.E, 2))}</p>}
+        </>
+      )}
+      <h4 className="cq-bc-h">{L.rdScaleH}</h4>
+      <div className="cq-rd-scale" dir="ltr">
+        {RX_COUPLES.map((c) => <div key={c.m} className={"cq-rd-c" + (c.m === metal ? " red" : "") + (c.m === sol ? " ox" : "")}><b>{c.ion}</b><span>{c.E > 0 ? "+" : ""}{fm(c.E, 2)} V</span><b>{c.m}</b></div>)}
+      </div>
+      <p className="cq-rx-hint">{L.rdScaleNote}</p>
+
+      <h4 className="cq-bc-h">{L.rdPileH}</h4>
+      <div className="cq-ch-params">
+        {[[pa, setPa], [pb, setPb]].map(([v, set], i) => (
+          <label key={i} className="cq-bc-sl"><span>{L.rdElectrode} {i + 1}</span>
+            <select value={v} onChange={(ev) => { set(ev.target.value); setClosed(false); }}>{metals.map((c) => <option key={c.m} value={c.m}>{c.m} / {c.ion}</option>)}</select></label>
+        ))}
+      </div>
+      <svg viewBox="0 0 340 170" className="cq-bc-svg" role="img" aria-label={L.rdPileH} dir="ltr">
+        <rect x="0" y="0" width="340" height="170" rx="12" className="cq-rx-bg" />
+        <path d="M82 60 L82 28 L258 28 L258 60" className={"cq-rd-wire" + (closed && !same ? " on" : "")} />
+        <circle cx="170" cy="28" r="13" className={"cq-rd-bulb" + (closed && !same ? " on" : "")} />
+        <text x="170" y="32" textAnchor="middle" className="cq-bc-t">{closed && !same ? "💡" : "○"}</text>
+        {[[ca, 82], [cb, 258]].map(([c, x]) => (
+          <g key={x}>
+            <rect x={x - 38} y="92" width="76" height="60" style={{ fill: `rgb(${c.ic.join(",")})` }} opacity="0.75" />
+            <path d={`M${x - 40} 80 L${x - 40} 148 Q${x - 40} 156 ${x - 32} 156 L${x + 32} 156 Q${x + 40} 156 ${x + 40} 148 L${x + 40} 80`} className="cq-ti-beaker" />
+            <rect x={x - 7} y="56" width="14" height="86" rx="2" style={{ fill: c.mc }} />
+            <text x={x} y="52" textAnchor="middle" className="cq-bc-t">{c.m} {!same ? (c === an ? "(−)" : "(+)") : ""}</text>
+            <text x={x} y="167" textAnchor="middle" className="cq-bc-t cq-bc-dim">{c.ion}</text>
+          </g>
+        ))}
+        <path d="M118 100 L118 72 Q118 64 126 64 L214 64 Q222 64 222 72 L222 100" className="cq-rd-bridge" />
+        <text x="170" y="78" textAnchor="middle" className="cq-bc-t cq-bc-dim">{L.rdBridge}</text>
+        {closed && !same && <text x="170" y="12" textAnchor="middle" className="cq-bc-t cq-bc-te">e⁻ {an === ca ? "→" : "←"}</text>}
+      </svg>
+      <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => setClosed((c) => !c)}>{closed ? L.rdOpen : "🔌 " + L.rdClose}</button></div>
+      {closed && (same ? <p className="cq-mol-status hyp">{L.rdPileSame}</p> : (
+        <>
+          <div className="cq-mol-tiles" dir="ltr"><span><b>{fm(emf, 2)} V</b><i>{L.rdEmf}</i></span><span><b>{an.m}</b><i>{L.rdAnode}</i></span><span><b>{cat.m}</b><i>{L.rdCathode}</i></span></div>
+          <p className="cq-nz-txt" dir="ltr"><b>{rxEquation(an, cat)}</b></p>
+          <p className="cq-nz-txt">{L.rdPileTxt.replace("{a}", an.m).replace("{c}", cat.m)}</p>
+        </>
+      ))}
+      <p className="cq-nrg-src">{L.rdModel}</p>
+    </div>
+  );
+}
+
+/* ===================== Atelier des équations : équilibrer en manipulant les molécules ===================== */
+const EQ_SP = {
+  h2: { f: "H₂", a: [["H", -5, 0], ["H", 5, 0]] }, o2: { f: "O₂", a: [["O", -6, 0], ["O", 6, 0]] }, n2: { f: "N₂", a: [["N", -6, 0], ["N", 6, 0]] }, cl2: { f: "Cl₂", a: [["Cl", -7, 0], ["Cl", 7, 0]] },
+  h2o: { f: "H₂O", a: [["O", 0, -2], ["H", -8, 5], ["H", 8, 5]] }, co2: { f: "CO₂", a: [["O", -12, 0], ["O", 12, 0], ["C", 0, 0]] }, co: { f: "CO", a: [["C", -5, 0], ["O", 6, 0]] }, c: { f: "C", a: [["C", 0, 0]] },
+  ch4: { f: "CH₄", a: [["C", 0, 0], ["H", -8, -6], ["H", 8, -6], ["H", -8, 6], ["H", 8, 6]] }, nh3: { f: "NH₃", a: [["N", 0, -2], ["H", -9, 4], ["H", 0, 8], ["H", 9, 4]] },
+  hcl: { f: "HCl", a: [["Cl", 4, 0], ["H", -7, 0]] }, ch3cl: { f: "CH₃Cl", a: [["C", -3, 0], ["Cl", 10, 0], ["H", -11, -5], ["H", -11, 5], ["H", -3, -9]] },
+  h2o2: { f: "H₂O₂", a: [["O", -5, 0], ["O", 6, 0], ["H", -12, -5], ["H", 13, 5]] },
+  eth: { f: "C₂H₆O", a: [["C", -10, 0], ["C", 2, 0], ["O", 13, 2], ["H", -17, -5], ["H", -17, 5], ["H", -10, -9], ["H", 2, -9], ["H", 2, 9], ["H", 20, 7]] },
+  c3h8: { f: "C₃H₈", a: [["C", -12, 0], ["C", 0, 0], ["C", 12, 0], ["H", -19, -5], ["H", -19, 5], ["H", -12, -9], ["H", 0, -9], ["H", 0, 9], ["H", 12, -9], ["H", 19, -5], ["H", 19, 5]] },
+};
+const EQ_RX = [
+  { id: "water", t: "syn", l: ["h2", "o2"], r: ["h2o"] }, { id: "hcl", t: "syn", l: ["h2", "cl2"], r: ["hcl"] }, { id: "nh3", t: "syn", l: ["n2", "h2"], r: ["nh3"] },
+  { id: "carbon", t: "comb", l: ["c", "o2"], r: ["co2"] }, { id: "co", t: "comb", l: ["co", "o2"], r: ["co2"] }, { id: "methane", t: "comb", l: ["ch4", "o2"], r: ["co2", "h2o"] },
+  { id: "ethanol", t: "comb", l: ["eth", "o2"], r: ["co2", "h2o"] }, { id: "propane", t: "comb", l: ["c3h8", "o2"], r: ["co2", "h2o"] },
+  { id: "elec", t: "dec", l: ["h2o"], r: ["h2", "o2"] }, { id: "h2o2", t: "dec", l: ["h2o2"], r: ["h2o", "o2"] }, { id: "subst", t: "sub", l: ["ch4", "cl2"], r: ["ch3cl", "hcl"] },
+];
+const EQ_M = { H: 1, C: 12, N: 14, O: 16, Cl: 35.5 }, EQ_RAD = { H: 5, Cl: 8.5 };
+function eqLayout(ids, coefs, x0, w, H) {
+  const inst = []; ids.forEach((id, k) => { for (let i = 0; i < coefs[k]; i++) inst.push(id); });
+  const n = inst.length, cols = n <= 3 ? 1 : n <= 8 ? 2 : n <= 15 ? 3 : 4, rows = Math.ceil(n / cols), cw = w / cols, ch = H / rows, sc = Math.min(1.25, cw / 50, ch / 26);
+  const out = [];
+  inst.forEach((id, i) => { const cx = x0 + cw * ((i % cols) + 0.5), cy = 10 + ch * (Math.floor(i / cols) + 0.5);
+    EQ_SP[id].a.forEach(([el, x, y]) => out.push({ el, x: cx + x * sc, y: cy + y * sc, cx, cy, r: (EQ_RAD[el] || 7) * sc })); });
+  return out;
+}
+const eqTally = (ids, coefs) => { const t = {}; ids.forEach((id, k) => EQ_SP[id].a.forEach(([el]) => { t[el] = (t[el] || 0) + coefs[k]; })); return t; };
+function EquationLab({ L, lang }) {
+  const [ri, setRi] = useState(0), rx = EQ_RX[ri], nl = rx.l.length, all = [...rx.l, ...rx.r];
+  const [cf, setCf] = useState(() => all.map(() => 1)), [won, setWon] = useState({}), [hint, setHint] = useState(false);
+  const [t, setT] = useState(0), [playing, setPlaying] = useState(false), [speed, setSpeed] = useState(1), [loop, setLoop] = useState(false);
+  const pick = (i) => { setRi(i); setCf([...EQ_RX[i].l, ...EQ_RX[i].r].map(() => 1)); setT(0); setPlaying(false); setHint(false); };
+  const step = (k, d) => { setCf((c) => c.map((v, i) => (i === k ? Math.max(1, Math.min(8, v + d)) : v))); setT(0); setPlaying(false); };
+  const cl = cf.slice(0, nl), cr = cf.slice(nl), TL = eqTally(rx.l, cl), TR = eqTally(rx.r, cr), els = Object.keys(TL).sort((a, b) => symZ(a) - symZ(b));
+  const balanced = els.every((e) => TL[e] === TR[e]), g = cf.reduce((a, b) => gcd(a, b));
+  const mass = (T) => els.reduce((s, e) => s + (T[e] || 0) * EQ_M[e], 0);
+  const fm = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1).replace(".", lang === "en" ? "." : ","));
+  const AL = eqLayout(rx.l, cl, 6, 150, 180), AR = eqLayout(rx.r, cr, 184, 150, 180);
+  useEffect(() => { if (balanced && !won[rx.id]) setWon((w) => ({ ...w, [rx.id]: true })); }, [balanced, rx.id]);
+  useEffect(() => {
+    if (!playing) return;
+    let raf, last = performance.now();
+    const tick = (now) => { const dt = (now - last) / 1000; last = now;
+      setT((x) => { let n = x + (dt * speed) / 7; if (n >= 1) { if (loop) n = 0; else { n = 1; setPlaying(false); } } return n; }); raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
+  }, [playing, speed, loop]);
+  // atomes en mouvement : chaque atome des réactifs rejoint une place du même élément dans les produits
+  let moving = null;
+  if (balanced) {
+    const used = {}; const ex = (a) => [a.cx + (a.x - a.cx) * 2.1, a.cy + (a.y - a.cy) * 2.1], ez = (x) => x * x * (3 - 2 * x);
+    moving = AL.map((a) => { const list = AR.filter((b) => b.el === a.el), b = list[(used[a.el] = (used[a.el] || 0) + 1) - 1];
+      const K = [[a.x, a.y], ex(a), ex(b), [b.x, b.y]], T = [0, 0.3, 0.7, 1]; let j = t < 0.3 ? 0 : t < 0.7 ? 1 : 2; const u = ez((t - T[j]) / (T[j + 1] - T[j]));
+      return { el: a.el, x: K[j][0] + (K[j + 1][0] - K[j][0]) * u, y: K[j][1] + (K[j + 1][1] - K[j][1]) * u, r: a.r + (b.r - a.r) * t }; });
+  }
+  const ball = (a, i, op) => <circle key={i} cx={a.x.toFixed(1)} cy={a.y.toFixed(1)} r={a.r.toFixed(1)} fill={MCOL[a.el] || "#ccc"} stroke="#0b1020" strokeWidth="0.8" opacity={op || 1} />;
+  const marks = [{ at: 0, label: L.eqS1 }, { at: 0.3, label: L.eqS2 }, { at: 0.7, label: L.eqS3 }, { at: 1, label: L.eqS4 }];
+  const phase = t < 0.3 ? 1 : t < 0.7 ? 2 : t < 1 ? 3 : 4;
+  const side = (ids, off) => ids.map((id, k) => (
+    <span key={id} className="cq-eq-sp">
+      {k > 0 && <b className="cq-eq-plus">+</b>}
+      <span className="cq-eq-step">
+        <button type="button" onClick={() => step(off + k, 1)} aria-label={"+ " + EQ_SP[id].f}>+</button>
+        <b>{cf[off + k]}</b>
+        <button type="button" onClick={() => step(off + k, -1)} disabled={cf[off + k] <= 1} aria-label={"− " + EQ_SP[id].f}>−</button>
+      </span>
+      <span className="cq-eq-f">{EQ_SP[id].f}</span>
+    </span>
+  ));
+  return (
+    <div className="cq-ti">
+      <p className="cq-lab-intro">{L.eqIntro}</p>
+      <label className="cq-bc-sl cq-eq-pick"><span>{L.eqPick} <b dir="ltr">({Object.keys(won).length} / {EQ_RX.length} ✓)</b></span>
+        <select value={ri} onChange={(ev) => pick(+ev.target.value)}>{EQ_RX.map((r, i) => <option key={r.id} value={i}>{won[r.id] ? "✓ " : ""}{L["eqR_" + r.id]} — {L["eqT_" + r.t]}</option>)}</select></label>
+      <div className="cq-eq-row" dir="ltr">{side(rx.l, 0)}<b className="cq-eq-arrow">→</b>{side(rx.r, nl)}</div>
+      <svg viewBox="0 0 340 200" className="cq-bc-svg" role="img" aria-label={L["eqR_" + rx.id]} dir="ltr">
+        <rect x="0" y="0" width="340" height="200" rx="12" className="cq-rx-bg" />
+        <text x="170" y="104" textAnchor="middle" className="cq-eq-arr">→</text>
+        {moving ? <>{t < 0.02 && AR.map((a, i) => ball(a, "g" + i, 0.22))}{moving.map((a, i) => ball(a, i))}</> : <>{AL.map((a, i) => ball(a, "l" + i))}{AR.map((a, i) => ball(a, "r" + i))}</>}
+      </svg>
+      <h4 className="cq-bc-h">{L.eqTallyH}</h4>
+      <div className="cq-eq-tally" dir="ltr">
+        {els.map((e) => <div key={e} className={TL[e] === TR[e] ? "ok" : "no"}><span><i className="cq-cpk-dot" style={{ background: MCOL[e] }} />{e}</span><b>{TL[e]}</b><span>{TL[e] === TR[e] ? "=" : "≠"}</span><b>{TR[e] || 0}</b></div>)}
+        <div className={balanced ? "ok" : "no"}><span>{L.eqMass}</span><b>{fm(mass(TL))} g</b><span>{balanced ? "=" : "≠"}</span><b>{fm(mass(TR))} g</b></div>
+      </div>
+      <p className={"cq-mol-status " + (balanced ? "ok" : "hyp")} aria-live="polite">{balanced ? (g > 1 ? L.eqSimplify.replace("{k}", g) : L.eqBalanced) : L.eqNot}</p>
+      {balanced ? (
+        <>
+          <p className="cq-e3-cap"><b>{phase}.</b> {L["eqC" + phase]}</p>
+          <AnimTimeline L={L} lang={lang} t={t} setT={setT} playing={playing} setPlaying={setPlaying} speed={speed} setSpeed={setSpeed} loop={loop} setLoop={setLoop} marks={marks} />
+          <p className="cq-nz-txt">{L.eqLaw}</p>
+        </>
+      ) : (
+        <>
+          <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => setHint((h) => !h)}>💡 {L.eqHint}</button></div>
+          {hint && <p className="cq-nz-txt">{L.eqHintTxt}</p>}
+        </>
+      )}
+      <p className="cq-nrg-src">{L.eqModel}</p>
+    </div>
+  );
+}
+
+function ChemLab({ L, lang, onMol }) {
+  const [exp, setExp] = useState("eq");
+  return (
+    <div>
+      <div className="cq-rx-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected={exp === "eq"} className={"cq-orb-btn" + (exp === "eq" ? " on" : "")} onClick={() => setExp("eq")}>⚖ {L.eqTab}</button>
+        <button type="button" role="tab" aria-selected={exp === "ester"} className={"cq-orb-btn" + (exp === "ester" ? " on" : "")} onClick={() => setExp("ester")}>{L.ceEster}</button>
+        <button type="button" role="tab" aria-selected={exp === "tit"} className={"cq-orb-btn" + (exp === "tit" ? " on" : "")} onClick={() => setExp("tit")}>{L.tiTab}</button>
+        <button type="button" role="tab" aria-selected={exp === "cond"} className={"cq-orb-btn" + (exp === "cond" ? " on" : "")} onClick={() => setExp("cond")}>🌡 {L.cdTab}</button>
+        <button type="button" role="tab" aria-selected={exp === "sol"} className={"cq-orb-btn" + (exp === "sol" ? " on" : "")} onClick={() => setExp("sol")}>🧪 {L.soTab}</button>
+        <button type="button" role="tab" aria-selected={exp === "redox"} className={"cq-orb-btn" + (exp === "redox" ? " on" : "")} onClick={() => setExp("redox")}>⚡ {L.rdTab}</button>
+      </div>
+      {exp === "eq" ? <EquationLab L={L} lang={lang} /> : exp === "ester" ? <EsterLab L={L} lang={lang} onMol={onMol} /> : exp === "tit" ? <TitrationLab L={L} lang={lang} /> : exp === "cond" ? <ConditionsLab L={L} lang={lang} /> : exp === "sol" ? <SolutionsLab L={L} lang={lang} /> : <RedoxLab L={L} lang={lang} />}
+    </div>
+  );
+}
+// Journal des versions, affiché dans « Nouveautés »
+const CHANGELOG = [
+  ["62", { fr: "« Et si… ? » : trois expériences de pensée à manipuler (atome géant, eau sans liaisons hydrogène, électron classique).", en: "\u201cWhat if…?\u201d: three hands-on thought experiments (giant atom, water without hydrogen bonds, classical electron).", ar: "«ماذا لو…؟»: ثلاث تجارب فكرية للتجريب (ذرّة عملاقة، ماء دون روابط هيدروجينية، إلكترون كلاسيكي)." }],
+  ["61", { fr: "Parcours des modèles de l'atome, de Dalton au modèle quantique.", en: "Journey through atomic models, from Dalton to the quantum model.", ar: "مسار نماذج الذرّة من دالتون إلى النموذج الكمومي." }],
+  ["60", { fr: "Enquête de Bohr : niveaux d'énergie, émission et absorption, spectre de l'hydrogène.", en: "Bohr investigation: energy levels, emission and absorption, hydrogen spectrum.", ar: "تحقيق بور: مستويات الطاقة، الإصدار والامتصاص، طيف الهيدروجين." }],
+  ["59", { fr: "Enquête de Rutherford : démarche scientifique, expérience de la feuille d'or et carnet de laboratoire.", en: "Rutherford investigation: scientific method, gold-foil experiment and lab notebook.", ar: "تحقيق رذرفورد: المنهج العلمي وتجربة صفيحة الذهب ودفتر المختبر." }],
+  ["58", { fr: "Atelier des équations : équilibrer une réaction en manipulant les molécules.", en: "Equation workshop: balance a reaction by handling the molecules.", ar: "ورشة المعادلات: وازِن تفاعلًا بتحريك الجزيئات." }],
+  ["57", { fr: "Oxydoréduction : vraies solutions (sulfate de cuivre, fer II, fer III…) et carte d'identité des ions avec tests de reconnaissance.", en: "Redox: real solutions (copper sulfate, iron II, iron III…) and ion identity cards with identification tests.", ar: "الأكسدة والاختزال: محاليل حقيقية (كبريتات النحاس، الحديد II وIII…) وبطاقات هوية للأيونات مع اختبارات الكشف." }],
+  ["56", { fr: "Acides et bases (forts, faibles, dilution) et oxydoréduction (lame de métal, pile).", en: "Acids and bases (strong, weak, dilution) and redox (metal strip, cell).", ar: "الأحماض والقواعد (قوية، ضعيفة، تمديد) والأكسدة والاختزال (صفيحة فلز، عمود)." }],
+  ["55", { fr: "Température et pression : états de l'eau, pH selon la température, gaz et volume molaire.", en: "Temperature and pressure: states of water, pH versus temperature, gases and molar volume.", ar: "الحرارة والضغط: حالات الماء، الـpH بحسب الحرارة، الغازات والحجم المولي." }],
+  ["54", { fr: "Carnet de découvertes sans limite et bouton « Découvrir au hasard ».", en: "Unlimited discovery notebook and a “Discover at random” button.", ar: "دفتر اكتشافات بلا حدّ وزرّ «اكتشف عشوائيًّا»." }],
+  ["53", { fr: "Titrage acide-base à réaliser soi-même, goutte à goutte ; journal des nouveautés.", en: "Do-it-yourself acid-base titration, drop by drop; what's-new log.", ar: "معايرة حمض-قاعدة تنجزها بنفسك قطرةً قطرة؛ سجلّ المستجدّات." }],
+  ["52", { fr: "Fission en 3D, étape par étape.", en: "Fission in 3D, step by step.", ar: "الانشطار بالأبعاد الثلاثة مرحلةً بمرحلة." }],
+  ["51", { fr: "Estérification en 3D avec ligne du temps.", en: "Esterification in 3D with a timeline.", ar: "الأسترة بالأبعاد الثلاثة مع خط زمني." }],
+  ["50", { fr: "Noyau en vraie 3D, quarks confinés, vue éclatée.", en: "Nucleus in true 3D, confined quarks, exploded view.", ar: "النواة بأبعاد ثلاثية حقيقية، كواركات محصورة، منظر مفكّك." }],
+  ["49", { fr: "Molécules en mouvement : vibrations, atomes à déplacer, rotation des liaisons.", en: "Molecules in motion: vibrations, draggable atoms, bond rotation.", ar: "جزيئات متحرّكة: اهتزازات، ذرّات تُسحَب، دوران حول الروابط." }],
+  ["47", { fr: "Moteur 3D : molécules à tourner, zoomer, sélectionner.", en: "3D engine: rotate, zoom and select molecules.", ar: "محرّك ثلاثي الأبعاد: تدوير الجزيئات وتكبيرها وتحديدها." }],
+  ["46", { fr: "Laboratoire de réactions chimiques : estérification.", en: "Chemical reactions lab: esterification.", ar: "مختبر التفاعلات الكيميائية: الأسترة." }],
+  ["45", { fr: "Réaction en chaîne : facteur k, trois régimes.", en: "Chain reaction: k factor, three regimes.", ar: "التفاعل المتسلسل: المعامل k وثلاثة أنظمة." }],
+  ["44", { fr: "Quatre espaces et passerelles entre les notions.", en: "Four spaces and links between ideas.", ar: "أربعة فضاءات وجسور بين المفاهيم." }],
+  ["43", { fr: "Constructeur de noyaux, fusion avec barrière et effet tunnel.", en: "Nucleus builder, fusion with barrier and tunnelling.", ar: "مُنشئ الأنوية، واندماج بحاجز ونفق كمومي." }],
+];
+function WhatsNew({ L, lang }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="cq-fb">
+      <button type="button" className="cq-fb-btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>✨ {L.wnBtn}</button>
+      {open && (
+        <div className="cq-fb-box">
+          <p>{L.wnIntro}</p>
+          <ul className="cq-wn">{CHANGELOG.map(([v, t]) => <li key={v}><b dir="ltr">v{v}</b> {t[lang] || t.fr}</li>)}</ul>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/* ===================== Enquête historique : l'expérience de Rutherford (Geiger et Marsden, 1909-1913) ===================== */
+const RU_METALS = { Au: { Z: 79, n: 5.9e-17 }, Ag: { Z: 47, n: 5.86e-17 }, Al: { Z: 13, n: 6.03e-17 } };   // n : atomes par fm³
+const RU_EDGES = [10, 30, 60, 90];
+function ruProbs(Z, E, tUm, n) {   // probabilité de déviation au-delà de θ (diffusion de Rutherford, une seule collision)
+  const d = (1.44 * 2 * Z) / E, nt = n * tUm * 1e9;
+  return RU_EDGES.map((th) => Math.min(1, Math.PI * nt * Math.pow((d / 2) / Math.tan((th * Math.PI) / 360), 2)));
+}
+function poisson(l) {
+  if (l <= 0) return 0;
+  if (l > 40) return Math.max(0, Math.round(l + Math.sqrt(l) * gauss()));
+  let k = 0, p = Math.exp(-l), c = p; const u = Math.random(); while (u > c && k < 500) { k++; p *= l / k; c += p; } return k;
+}
+const NOTES_KEY = "cq:notes";
+const notesLoad = () => { try { const n = JSON.parse(localStorage.getItem(NOTES_KEY)); return Array.isArray(n) ? n : []; } catch (e) { return []; } };
+function RutherfordLab({ L, lang }) {
+  const [model, setModel] = useState("ruth"), [metal, setMetal] = useState("Au"), [E, setE] = useState(5), [beam, setBeam] = useState(100), [t, setT] = useState(0.4);
+  const [run, setRun] = useState(false), [hyp, setHyp] = useState(null), [counts, setCounts] = useState(null), [total, setTotal] = useState(0), [notes, setNotes] = useState(notesLoad), [saved, setSaved] = useState(false);
+  const gRef = useRef(null), st = useRef({ ps: [], last: 0, spawn: 0 });
+  const fm = (x, d) => x.toFixed(d).replace(".", lang === "en" ? "." : ",");
+  const Z = RU_METALS[metal].Z, dfm = (1.44 * 2 * Z) / E, dDisp = dfm * 0.1357;   // distance minimale d'approche ; affichage agrandi 200 fois
+  const cfg = useRef({}); cfg.current = { model, dDisp, beam };
+  useEffect(() => {
+    let raf, vis = true, io; const S = st.current, g = gRef.current;
+    try { io = new IntersectionObserver((e) => { vis = e[0].isIntersecting; }); io.observe(g.ownerSVGElement); } catch (e) {}
+    const path = (b) => {   // trajectoire calculée pas à pas (force électrique répulsive)
+      const C = cfg.current, pts = []; let x = -5, y = 130 + b, vx = 1.6, vy = 0;
+      for (let i = 0; i < 900; i++) {
+        const dx = x - 170, dy = y - 130, r = Math.hypot(dx, dy) || 1e-3; let a;
+        if (C.model === "ruth") a = (C.dDisp * 1.28) / Math.max(r * r, 0.6);
+        else a = r < 95 ? 0.000003 * r : 0;   // charge diluée : déviation inférieure à 1°
+        vx += (a * dx) / r * 0.5; vy += (a * dy) / r * 0.5; x += vx * 0.5; y += vy * 0.5;
+        if (i % 3 === 0) pts.push([x, y]);
+        if (x < -10 || x > 350 || y < -10 || y > 270) break;
+      }
+      return pts;
+    };
+    const tick = (now) => {
+      raf = requestAnimationFrame(tick); if (!vis || !g) return;
+      if (S.on && now - S.spawn > 140 && S.ps.length < 14) { S.spawn = now; const b = (Math.random() * 2 - 1) * cfg.current.beam; S.ps.push({ p: path(b), i: 0 }); }
+      let h = "";
+      S.ps.forEach((q) => { q.i += 3; const k = Math.min(q.i, q.p.length - 1), a = Math.max(0, k - 28), seg = q.p.slice(a, k + 1);
+        if (seg.length > 1) h += `<polyline points="${seg.map((p) => p[0].toFixed(1) + "," + p[1].toFixed(1)).join(" ")}" class="cq-ru-tr"/>`;
+        h += `<circle cx="${q.p[k][0].toFixed(1)}" cy="${q.p[k][1].toFixed(1)}" r="2.6" class="cq-ru-a"/>`; });
+      S.ps = S.ps.filter((q) => q.i < q.p.length + 28);
+      g.innerHTML = h;
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); try { io && io.disconnect(); } catch (e) {} };
+  }, []);
+  useEffect(() => { st.current.on = run; }, [run]);
+  useEffect(() => { setCounts(null); setTotal(0); setSaved(false); }, [model, metal, E, t]);
+  const fire = (N) => {
+    const P = model === "ruth" ? ruProbs(Z, E, t, RU_METALS[metal].n) : [0, 0, 0, 0];
+    const c = counts ? [...counts] : [0, 0, 0, 0, 0];
+    const k = [0, 1, 2, 3].map((i) => poisson(N * (P[i] - (P[i + 1] || 0))));
+    k.forEach((v, i) => { c[i + 1] += v; }); c[0] += N - k.reduce((a, b) => a + b, 0);
+    setCounts(c); setTotal((x) => x + N); setRun(true);
+  };
+  const back = counts ? counts[4] : 0, big = (x) => Math.round(x).toLocaleString(lang === "ar" ? "en" : lang).replace(/,/g, lang === "en" ? "," : " ");
+  const concluded = counts && total >= 100000;
+  const step = !hyp ? 3 : !counts ? 4 : !concluded ? 5 : 6;
+  const save = () => {
+    const n = [{ d: new Date().toISOString().slice(0, 10), q: L.ruQ, h: L["ruH_" + hyp], r: L.ruRes.replace("{n}", big(total)).replace("{b}", big(back)), c: model === "ruth" ? L.ruConclR : L.ruConclT }, ...notes].slice(0, 50);
+    try { localStorage.setItem(NOTES_KEY, JSON.stringify(n)); } catch (e) {} setNotes(n); setSaved(true);
+  };
+  const bars = counts ? counts.map((v) => (v > 0 ? Math.max(4, (Math.log10(v + 1) / Math.log10(Math.max(10, total + 1))) * 100) : 0)) : null;
+  return (
+    <div className="cq-ti">
+      <p className="cq-lab-intro">{L.ruIntro}</p>
+      <ol className="cq-ru-steps">{[1, 2, 3, 4, 5, 6, 7].map((k) => <li key={k} className={k < step ? "done" : k === step ? "on" : ""}>{L["ruStep" + k]}</li>)}</ol>
+      <div className="cq-so-row"><p className="cq-nz-txt"><b>1. {L.ruStep1}</b> — {L.ruObs}</p><p className="cq-nz-txt"><b>2. {L.ruStep2}</b> — {L.ruQ}</p></div>
+      <div className="cq-ch-pred"><p><b>3. {L.ruStep3}</b> — {L.ruHypQ}</p>
+        <div className="cq-rx-row">{["straight", "few", "many"].map((o) => <button key={o} type="button" className={"cq-orb-btn" + (hyp === o ? " on" : "")} aria-pressed={hyp === o} onClick={() => setHyp(o)}>{L["ruH_" + o]}</button>)}</div></div>
+      <h4 className="cq-bc-h">4. {L.ruStep4}</h4>
+      <div className="cq-rx-tabs" role="tablist">
+        {[["thom", L.ruThom], ["ruth", L.ruRuth]].map(([k, lab]) => <button key={k} type="button" role="tab" aria-selected={model === k} className={"cq-orb-btn" + (model === k ? " on" : "")} onClick={() => setModel(k)}>{lab}</button>)}
+      </div>
+      <svg viewBox="0 0 340 260" className="cq-bc-svg" role="img" aria-label={L.ruStep4} dir="ltr">
+        <defs><radialGradient id="ru-th"><stop offset="0" stopColor="#ff8f7a" stopOpacity=".35" /><stop offset="1" stopColor="#ff8f7a" stopOpacity=".12" /></radialGradient></defs>
+        <rect x="0" y="0" width="340" height="260" rx="12" className="cq-rx-bg" />
+        <rect x="0" y={130 - beam} width="14" height={beam * 2} className="cq-ru-beam" />
+        {model === "thom" ? <circle cx="170" cy="130" r="95" fill="url(#ru-th)" stroke="#ff8f7a55" />
+          : <><circle cx="170" cy="130" r="95" className="cq-ru-cloud" /><circle cx="170" cy="130" r={Math.max(2.5, dDisp * 0.35)} className="cq-ru-nuc" /></>}
+        {model === "thom" && [[-50, -40], [30, -60], [55, 20], [-20, 55], [-65, 15], [10, -10], [40, 65], [-40, -75]].map(([x, y], i) => <circle key={i} cx={170 + x} cy={130 + y} r="3" className="cq-ru-e" />)}
+        <g ref={gRef} />
+        <text x="6" y="252" className="cq-bc-t cq-bc-dim">{model === "ruth" ? L.ruScaleR : L.ruScaleT}</text>
+      </svg>
+      <div className="cq-rx-row cq-ch-ctl">
+        <button type="button" className="cq-lab-go" onClick={() => setRun((r) => !r)}>{run ? "❚❚ " + L.chPause : "▶ " + L.ruShoot}</button>
+      </div>
+      <div className="cq-ch-params">
+        <label className="cq-bc-sl"><span>{L.ruFoil}</span>
+          <select value={metal} onChange={(ev) => setMetal(ev.target.value)}>{Object.keys(RU_METALS).map((k) => <option key={k} value={k}>{k} — {NM(RU_METALS[k].Z, lang)} (Z = {RU_METALS[k].Z})</option>)}</select></label>
+        <label className="cq-bc-sl"><span>{L.ruE}{lang === "fr" ? " :" : ":"} <b dir="ltr">{fm(E, 1)} MeV</b></span>
+          <input type="range" min="2" max="10" step="0.5" value={E} onChange={(ev) => setE(+ev.target.value)} aria-label={L.ruE} /></label>
+        <label className="cq-bc-sl"><span>{L.ruBeam}{lang === "fr" ? " :" : ":"} <b dir="ltr">{Math.round((beam / 95) * 100)} %</b></span>
+          <input type="range" min="4" max="120" step="2" value={beam} onChange={(ev) => setBeam(+ev.target.value)} aria-label={L.ruBeam} /></label>
+        <label className="cq-bc-sl"><span>{L.ruThick}{lang === "fr" ? " :" : ":"} <b dir="ltr">{fm(t, 1)} µm</b></span>
+          <input type="range" min="0.1" max="2" step="0.1" value={t} onChange={(ev) => setT(+ev.target.value)} aria-label={L.ruThick} /></label>
+      </div>
+      <p className="cq-rx-hint">{model === "ruth" ? L.ruHintR.replace("{d}", fm(dfm, 0)) : L.ruHintT}</p>
+      <h4 className="cq-bc-h">5. {L.ruStep5}</h4>
+      <div className="cq-rx-row">
+        <button type="button" className="cq-anim-btn" onClick={() => fire(1000)}>{L.ruFire.replace("{n}", big(1000))}</button>
+        <button type="button" className="cq-lab-go" onClick={() => fire(100000)}>{L.ruFire.replace("{n}", big(100000))}</button>
+        <button type="button" className="cq-anim-btn" onClick={() => { setCounts(null); setTotal(0); setSaved(false); }}>{L.ceResetBtn}</button>
+      </div>
+      {counts && (
+        <div className="cq-ru-tab" dir="ltr">
+          {counts.map((v, i) => (
+            <div key={i}><span>{i === 0 ? "0 – 10°" : `${RU_EDGES[i - 1]} – ${RU_EDGES[i] || 180}°`}</span><i><b style={{ width: bars[i] + "%" }} className={i === 4 ? "back" : ""} /></i><em>{big(v)}</em></div>
+          ))}
+          <p className="cq-nz-txt" dir={lang === "ar" ? "rtl" : "ltr"}>{L.ruRes.replace("{n}", big(total)).replace("{b}", big(back))}{back > 0 ? " " + L.ruOneIn.replace("{x}", big(total / back)) : ""}</p>
+        </div>
+      )}
+      {concluded && (
+        <div className="cq-so-row">
+          <p className="cq-nz-txt"><b>6. {L.ruStep6}</b> — {model === "ruth" ? L.ruConclR : L.ruConclT}</p>
+          {hyp && <p className={"cq-mol-status " + ((model === "ruth" ? hyp === "few" : hyp === "straight") ? "ok" : "hyp")}>{(model === "ruth" ? hyp === "few" : hyp === "straight") ? L.ruHypOk : L.ruHypNo}</p>}
+          <p className="cq-nz-txt"><b>7. {L.ruStep7}</b> — {L.ruLimits}</p>
+          <div className="cq-rx-row"><button type="button" className="cq-anim-btn" disabled={saved} onClick={save}>📓 {saved ? L.ruSaved : L.ruSave}</button></div>
+        </div>
+      )}
+      {notes.length > 0 && (
+        <details className="cq-ce-mech">
+          <summary>📓 {L.ruNotes} ({notes.length})</summary>
+          {notes.map((n, i) => <div key={i} className="cq-ru-note"><b dir="ltr">{n.d}</b><p><i>{L.ruStep2}</i> {n.q}</p><p><i>{L.ruStep3}</i> {n.h}</p><p><i>{L.ruStep5}</i> {n.r}</p><p><i>{L.ruStep6}</i> {n.c}</p></div>)}
+          <button type="button" className="cq-anim-btn" onClick={() => { try { localStorage.removeItem(NOTES_KEY); } catch (e) {} setNotes([]); }}>{L.cnClear}</button>
+        </details>
+      )}
+      <p className="cq-nrg-src">{L.ruModel}</p>
+    </div>
+  );
+}
+
+/* ===================== Enquête : pourquoi l'hydrogène n'émet-il que certaines couleurs ? (Bohr, 1913) ===================== */
+const BH_E = (n) => -13.6057 / (n * n);                     // niveaux d'énergie de l'hydrogène (eV)
+const BH_LAM = (a, b) => 1239.84 / Math.abs(BH_E(a) - BH_E(b));   // longueur d'onde du photon (nm)
+const BALMER = [[3, 2], [4, 2], [5, 2], [6, 2]];
+function lamColor(l) {   // couleur approchée d'une lumière visible
+  let r = 0, g = 0, b = 0;
+  if (l >= 380 && l < 440) { r = (440 - l) / 60; b = 1; } else if (l < 490) { g = (l - 440) / 50; b = 1; } else if (l < 510) { g = 1; b = (510 - l) / 20; }
+  else if (l < 580) { r = (l - 510) / 70; g = 1; } else if (l < 645) { r = 1; g = (645 - l) / 65; } else if (l <= 750) { r = 1; }
+  const f = l < 420 ? 0.35 + (0.65 * (l - 380)) / 40 : l > 700 ? 0.35 + (0.65 * (750 - l)) / 50 : 1;
+  return `rgb(${[r, g, b].map((c) => Math.round(255 * Math.pow(c * f, 0.8))).join(",")})`;
+}
+const lamX = (l) => 10 + ((l - 380) / 370) * 320;
+function notesSave(entry) { const n = [entry, ...notesLoad()].slice(0, 50); try { localStorage.setItem(NOTES_KEY, JSON.stringify(n)); } catch (e) {} return n; }
+function NotesList({ L, notes, setNotes }) {
+  if (!notes.length) return null;
+  return (
+    <details className="cq-ce-mech">
+      <summary>📓 {L.ruNotes} ({notes.length})</summary>
+      {notes.map((n, i) => <div key={i} className="cq-ru-note"><b dir="ltr">{n.d}</b><p><i>{L.ruStep2}</i> {n.q}</p><p><i>{L.ruStep3}</i> {n.h}</p><p><i>{L.ruStep5}</i> {n.r}</p><p><i>{L.ruStep6}</i> {n.c}</p></div>)}
+      <button type="button" className="cq-anim-btn" onClick={() => { try { localStorage.removeItem(NOTES_KEY); } catch (e) {} setNotes([]); }}>{L.cnClear}</button>
+    </details>
+  );
+}
+function BohrLab({ L, lang }) {
+  const [hyp, setHyp] = useState(null), [lvl, setLvl] = useState(1), [lines, setLines] = useState([]), [flash, setFlash] = useState(null);
+  const [mode, setMode] = useState("emit"), [ph, setPh] = useState(10.2), [msg, setMsg] = useState(null), [notes, setNotes] = useState(notesLoad), [saved, setSaved] = useState(false);
+  const fm = (x, d) => x.toFixed(d).replace(".", lang === "en" ? "." : ",");
+  const key = (a, b) => a + "-" + b, found = new Set(lines.map((x) => key(x[0], x[1])));
+  const nBal = BALMER.filter(([a, b]) => found.has(key(a, b))).length, done = nBal === 4;
+  const step = !hyp ? 3 : lines.length === 0 ? 4 : !done ? 5 : 6;
+  const jump = (n) => {
+    if (n === lvl) return;
+    if (n > lvl) { setMsg({ k: "up", a: lvl, b: n }); setLvl(n); return; }   // monter demande d'apporter exactement ΔE
+    const l = BH_LAM(lvl, n); setFlash({ l, a: lvl, b: n, t: Date.now() }); setMsg({ k: "down", a: lvl, b: n, l });
+    if (!found.has(key(lvl, n))) setLines((x) => [...x, [lvl, n, l]]); setLvl(n);
+  };
+  const shine = () => {   // un photon d'énergie choisie arrive sur l'atome
+    for (let n = lvl + 1; n <= 6; n++) if (Math.abs(BH_E(n) - BH_E(lvl) - ph) < 0.06) { setMsg({ k: "abs", a: lvl, b: n }); setLvl(n); return; }
+    if (ph >= -BH_E(lvl)) { setMsg({ k: "ion" }); setLvl(1); return; }
+    setMsg({ k: "pass" });
+  };
+  const R = (n) => 14 + 13 * n, Y = (n) => 166 - (1 - BH_E(n) / BH_E(1)) * 148, ord = ["", "K", "L", "M", "N", "O", "P"];
+  return (
+    <div className="cq-ti">
+      <p className="cq-lab-intro">{L.bhIntro}</p>
+      <ol className="cq-ru-steps">{[1, 2, 3, 4, 5, 6, 7].map((k) => <li key={k} className={k < step ? "done" : k === step ? "on" : ""}>{L["ruStep" + k]}</li>)}</ol>
+      <div className="cq-so-row">
+        <p className="cq-nz-txt"><b>1. {L.ruStep1}</b> — {L.bhObs}</p>
+        <svg viewBox="0 0 340 40" className="cq-bc-svg" role="img" aria-label={L.bhObsSpec} dir="ltr">
+          <rect x="10" y="6" width="320" height="22" rx="3" fill="#05070f" />
+          {BALMER.map(([a, b]) => { const l = BH_LAM(a, b); return <rect key={a} x={lamX(l) - 1.5} y="6" width="3" height="22" fill={lamColor(l)} />; })}
+          {[400, 500, 600, 700].map((l) => <text key={l} x={lamX(l)} y="38" textAnchor="middle" className="cq-bc-t cq-bc-dim">{l} nm</text>)}
+        </svg>
+        <p className="cq-nz-txt"><b>2. {L.ruStep2}</b> — {L.bhQ}</p>
+      </div>
+      <div className="cq-ch-pred"><p><b>3. {L.ruStep3}</b> — {L.bhHypQ}</p>
+        <div className="cq-rx-row">{["any", "quant", "temp"].map((o) => <button key={o} type="button" className={"cq-orb-btn" + (hyp === o ? " on" : "")} aria-pressed={hyp === o} onClick={() => setHyp(o)}>{L["bhH_" + o]}</button>)}</div></div>
+      <h4 className="cq-bc-h">4. {L.ruStep4}</h4>
+      <div className="cq-rx-tabs" role="tablist">
+        {[["emit", L.bhModeEmit], ["abs", L.bhModeAbs]].map(([k, lab]) => <button key={k} type="button" role="tab" aria-selected={mode === k} className={"cq-orb-btn" + (mode === k ? " on" : "")} onClick={() => { setMode(k); setMsg(null); }}>{lab}</button>)}
+      </div>
+      <svg viewBox="0 0 340 190" className="cq-bc-svg" role="img" aria-label={L.bhSceneA} dir="ltr">
+        <rect x="0" y="0" width="340" height="190" rx="12" className="cq-rx-bg" />
+        {[1, 2, 3, 4, 5, 6].map((n) => <circle key={n} cx="80" cy="95" r={R(n) * 0.82} className={"cq-bh-orb" + (n === lvl ? " on" : "")} />)}
+        <circle cx="80" cy="95" r="4" className="cq-ru-nuc" />
+        <circle cx={80 + R(lvl) * 0.82} cy="95" r="4.5" className="cq-bh-el" style={{ transition: "cx .5s" }} />
+        {flash && Date.now() - flash.t < 2500 && <path key={flash.t} d="M90 95 q6 -8 12 0 t12 0 t12 0 t12 0 t12 0" className="cq-bh-ph" style={{ stroke: flash.l <= 750 && flash.l >= 380 ? lamColor(flash.l) : "#9aa6c2" }} />}
+        {[1, 2, 3, 4, 5, 6].map((n) => (
+          <g key={n} className={"cq-bh-lv" + (n === lvl ? " on" : "")} onClick={() => mode === "emit" && jump(n)} role="button" aria-label={L.bhLevel + " " + n}>
+            {(() => { const top = n === 6 ? Y(6) - 6 : (Y(n) + Y(n + 1)) / 2, bot = n === 1 ? Y(1) + 9 : (Y(n) + Y(n - 1)) / 2; return <rect x="180" y={top} width="110" height={Math.max(1, bot - top)} fill="transparent" />; })()}
+            <line x1="190" y1={Y(n)} x2="270" y2={Y(n)} />
+            {n <= 3 && <text x="186" y={Y(n) + 4} textAnchor="end" className="cq-bc-t">n={n}</text>}
+            {n <= 3 && <text x="274" y={Y(n) + 4} className="cq-bc-t cq-bc-dim">{fm(BH_E(n), 2)} eV</text>}
+          </g>
+        ))}
+        <circle cx="230" cy={Y(lvl)} r="5" className="cq-bh-el" style={{ transition: "cy .5s" }} />
+        <text x="186" y={Y(5) + 3} textAnchor="end" className="cq-bc-t">n=4…6</text>
+        <text x="274" y={Y(6) - 6} className="cq-bc-t cq-bc-dim">0 eV</text>
+        <text x="230" y="186" textAnchor="middle" className="cq-bc-t cq-bc-dim">{L.bhLadder}</text>
+      </svg>
+      {mode === "emit" && (
+        <div className="cq-rx-row cq-bh-btns" dir="ltr">{[1, 2, 3, 4, 5, 6].map((n) => (
+          <button key={n} type="button" className={"cq-orb-btn" + (n === lvl ? " on" : "")} onClick={() => jump(n)}>n = {n}<small>{fm(BH_E(n), 2)} eV</small></button>
+        ))}</div>
+      )}
+      {mode === "emit" ? <p className="cq-rx-hint">{L.bhHintEmit}</p> : (
+        <>
+          <label className="cq-bc-sl"><span>{L.bhPh}{lang === "fr" ? " :" : ":"} <b dir="ltr">{fm(ph, 2)} eV</b></span>
+            <input type="range" min="0.5" max="14" step="0.01" value={ph} onChange={(ev) => setPh(+ev.target.value)} aria-label={L.bhPh} /></label>
+          <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={shine}>💡 {L.bhShine}</button>
+            <button type="button" className="cq-anim-btn" onClick={() => { setLvl(1); setMsg(null); }}>{L.bhGround}</button></div>
+        </>
+      )}
+      {msg && <p className={"cq-mol-status " + (msg.k === "pass" ? "hyp" : "ok")} aria-live="polite">{
+        msg.k === "down" ? L.bhDown.replace("{a}", msg.a).replace("{b}", msg.b).replace("{e}", fm(BH_E(msg.a) - BH_E(msg.b), 2)).replace("{l}", fm(msg.l, 0)) + " " + (msg.l < 380 ? L.bhUV : msg.l > 750 ? L.bhIR : L.bhVis)
+        : msg.k === "up" ? L.bhUp.replace("{a}", msg.a).replace("{b}", msg.b).replace("{e}", fm(BH_E(msg.b) - BH_E(msg.a), 2))
+        : msg.k === "abs" ? L.bhAbs.replace("{a}", msg.a).replace("{b}", msg.b) : msg.k === "ion" ? L.bhIon : L.bhPass}</p>}
+      <h4 className="cq-bc-h">5. {L.ruStep5}</h4>
+      <svg viewBox="0 0 340 70" className="cq-bc-svg" role="img" aria-label={L.bhMySpec} dir="ltr">
+        <text x="10" y="10" className="cq-bc-t cq-bc-dim">{L.bhMySpec}</text>
+        <rect x="10" y="14" width="320" height="22" rx="3" fill="#05070f" />
+        {lines.filter((x) => x[2] >= 380 && x[2] <= 750).map((x) => <rect key={x[0] + "-" + x[1]} x={lamX(x[2]) - 1.5} y="14" width="3" height="22" fill={lamColor(x[2])} />)}
+        <text x="10" y="50" className="cq-bc-t cq-bc-dim">{L.bhObsSpec}</text>
+        <rect x="10" y="54" width="320" height="10" rx="2" fill="#05070f" />
+        {BALMER.map(([a, b]) => { const l = BH_LAM(a, b); return <rect key={a} x={lamX(l) - 1.5} y="54" width="3" height="10" fill={lamColor(l)} opacity="0.7" />; })}
+      </svg>
+      <p className="cq-nz-txt">{L.bhCount.replace("{n}", nBal)}{lines.some((x) => x[2] < 380 || x[2] > 750) ? " " + L.bhInvis.replace("{x}", lines.filter((x) => x[2] < 380 || x[2] > 750).map((x) => `${x[0]}→${x[1]} (${fm(x[2], 0)} nm)`).join(", ")) : ""}</p>
+      {lines.length > 0 && (
+        <div className="cq-ru-tab" dir="ltr">{lines.slice().sort((p, q) => q[2] - p[2]).map((x) => (
+          <div key={x[0] + "-" + x[1]}><span>{x[0]} → {x[1]}</span><i><b style={{ width: "100%", background: x[2] >= 380 && x[2] <= 750 ? lamColor(x[2]) : "#56627e" }} /></i><em>{fm(x[2], 1)} nm</em></div>
+        ))}</div>
+      )}
+      {done && (
+        <div className="cq-so-row">
+          <p className="cq-nz-txt"><b>6. {L.ruStep6}</b> — {L.bhConcl}</p>
+          {hyp && <p className={"cq-mol-status " + (hyp === "quant" ? "ok" : "hyp")}>{hyp === "quant" ? L.ruHypOk : L.ruHypNo}</p>}
+          <p className="cq-nz-txt" dir="ltr"><b>Eₙ = −13,6 eV / n²   ·   λ = h·c / ΔE</b></p>
+          <p className="cq-nz-txt"><b>7. {L.ruStep7}</b> — {L.bhLimits}</p>
+          <div className="cq-rx-row"><button type="button" className="cq-anim-btn" disabled={saved} onClick={() => { setNotes(notesSave({ d: new Date().toISOString().slice(0, 10), q: L.bhQ, h: L["bhH_" + (hyp || "quant")], r: L.bhCount.replace("{n}", nBal), c: L.bhConcl })); setSaved(true); }}>📓 {saved ? L.ruSaved : L.ruSave}</button></div>
+        </div>
+      )}
+      <NotesList L={L} notes={notes} setNotes={setNotes} />
+      <p className="cq-nrg-src">{L.bhModel}</p>
+    </div>
+  );
+}
+/* ===================== Le parcours des modèles de l'atome ===================== */
+const MJ = [
+  { k: "dalton", y: "1808", who: "John Dalton", m: null, z: null,
+    fr: { idea: "Les atomes sont de petites sphères pleines et indivisibles ; chaque élément a ses propres atomes, de masse définie.", ex: "Les lois de la chimie : les éléments se combinent toujours dans les mêmes proportions de masse (eau : 8 g d'oxygène pour 1 g d'hydrogène).", lim: "Il ne dit rien de l'intérieur de l'atome. La découverte d'une particule plus petite, l'électron, montre que l'atome n'est pas indivisible.", q: "Quelle découverte montre que l'atome de Dalton est incomplet ?", o: ["Des particules négatives sortent de toute matière (l'électron)", "Les gaz se dilatent quand on les chauffe", "Les métaux conduisent l'électricité"] },
+    en: { idea: "Atoms are tiny solid, indivisible spheres; each element has its own atoms, with a definite mass.", ex: "The laws of chemistry: elements always combine in the same mass proportions (water: 8 g of oxygen for 1 g of hydrogen).", lim: "It says nothing about the inside of the atom. The discovery of a smaller particle, the electron, shows that the atom is not indivisible.", q: "Which discovery shows that Dalton's atom is incomplete?", o: ["Negative particles come out of all matter (the electron)", "Gases expand when heated", "Metals conduct electricity"] },
+    ar: { idea: "الذرّات كرات صغيرة مصمتة لا تتجزّأ، ولكل عنصر ذرّاته ذات الكتلة المحدّدة.", ex: "قوانين الكيمياء: تتّحد العناصر دائمًا بالنسب الكتلية نفسها (الماء: 8 g أكسجين لكل 1 g هيدروجين).", lim: "لا يقول شيئًا عن داخل الذرّة. واكتشاف جسيم أصغر، الإلكترون، يبيّن أن الذرّة ليست غير قابلة للتجزئة.", q: "أي اكتشاف يبيّن أن ذرّة دالتون ناقصة؟", o: ["جسيمات سالبة تخرج من كل مادة (الإلكترون)", "تتمدّد الغازات حين تُسخَّن", "توصل الفلزات الكهرباء"] } },
+  { k: "thomson", y: "1904", who: "J. J. Thomson", m: "thomson", z: 6,
+    fr: { idea: "L'atome est une sphère de charge positive dans laquelle sont incrustés les électrons négatifs (le « pudding aux raisins »).", ex: "L'existence des électrons (découverts en 1897) et la neutralité de l'atome.", lim: "Dans l'expérience de la feuille d'or, quelques particules alpha rebondissent : impossible si la charge positive est diluée.", q: "Quelle expérience a réfuté ce modèle ?", o: ["La déviation des particules alpha par une feuille d'or", "La décomposition de la lumière par un prisme", "La pesée des gaz"] },
+    en: { idea: "The atom is a sphere of positive charge with negative electrons embedded in it (the “plum pudding”).", ex: "The existence of electrons (discovered in 1897) and the neutrality of the atom.", lim: "In the gold-foil experiment a few alpha particles bounce back: impossible if the positive charge is diluted.", q: "Which experiment refuted this model?", o: ["The scattering of alpha particles by a gold foil", "Splitting light with a prism", "Weighing gases"] },
+    ar: { idea: "الذرّة كرة من الشحنة الموجبة تنغرس فيها الإلكترونات السالبة («كعكة الزبيب»).", ex: "وجود الإلكترونات (المكتشفة سنة 1897) وتعادل الذرّة.", lim: "في تجربة صفيحة الذهب ترتدّ بعض جسيمات ألفا: وهذا مستحيل إن كانت الشحنة الموجبة مخفّفة.", q: "أي تجربة دحضت هذا النموذج؟", o: ["انحراف جسيمات ألفا بصفيحة ذهب", "تحليل الضوء بموشور", "وزن الغازات"] } },
+  { k: "rutherford", y: "1911", who: "Ernest Rutherford", m: "rutherford", z: 6,
+    fr: { idea: "Un noyau minuscule, positif et très lourd au centre ; les électrons tournent autour ; l'atome est presque vide.", ex: "Les rebonds rares mais violents des particules alpha (enquête de Rutherford).", lim: "Selon la physique classique, un électron qui tourne doit rayonner et tomber sur le noyau ; et le modèle n'explique pas les raies des spectres.", q: "Quel problème ce modèle ne résout-il pas ?", o: ["La stabilité de l'atome et les raies des spectres", "L'existence du noyau", "La neutralité de l'atome"] },
+    en: { idea: "A tiny, positive and very heavy nucleus at the centre; electrons orbit it; the atom is almost empty.", ex: "The rare but violent rebounds of alpha particles (Rutherford investigation).", lim: "According to classical physics, an orbiting electron should radiate and fall into the nucleus; and the model does not explain spectral lines.", q: "Which problem does this model not solve?", o: ["The stability of the atom and the lines in spectra", "The existence of the nucleus", "The neutrality of the atom"] },
+    ar: { idea: "نواة صغيرة جدًّا وموجبة وثقيلة في المركز، تدور حولها الإلكترونات، والذرّة شبه فارغة.", ex: "الارتدادات النادرة والعنيفة لجسيمات ألفا (تحقيق رذرفورد).", lim: "وفق الفيزياء الكلاسيكية يجب أن يشعّ الإلكترون الدائر ويسقط على النواة، ولا يفسّر النموذج خطوط الأطياف.", q: "أي مشكلة لا يحلّها هذا النموذج؟", o: ["استقرار الذرّة وخطوط الأطياف", "وجود النواة", "تعادل الذرّة"] } },
+  { k: "bohr", y: "1913", who: "Niels Bohr", m: "bohr", z: 1,
+    fr: { idea: "Les électrons ne peuvent occuper que certaines orbites, d'énergies bien précises ; ils émettent ou absorbent de la lumière en sautant d'une orbite à l'autre.", ex: "Le spectre de l'hydrogène, raie par raie (enquête de Bohr), et la stabilité de l'atome.", lim: "Il ne marche bien que pour l'hydrogène ; il n'explique pas la structure fine des raies ni les atomes à plusieurs électrons.", q: "Pour quel atome ce modèle donne-t-il des résultats exacts ?", o: ["L'hydrogène", "L'uranium", "Tous les atomes"] },
+    en: { idea: "Electrons can only occupy certain orbits with precise energies; they emit or absorb light by jumping between orbits.", ex: "The hydrogen spectrum, line by line (Bohr investigation), and the stability of the atom.", lim: "It only works well for hydrogen; it explains neither the fine structure of the lines nor atoms with several electrons.", q: "For which atom does this model give exact results?", o: ["Hydrogen", "Uranium", "All atoms"] },
+    ar: { idea: "لا يمكن للإلكترونات أن تشغل إلا مدارات ذات طاقات محدّدة، وتُصدر الضوء أو تمتصّه بالقفز من مدار إلى آخر.", ex: "طيف الهيدروجين خطًّا خطًّا (تحقيق بور) واستقرار الذرّة.", lim: "لا ينجح جيّدًا إلا مع الهيدروجين، ولا يفسّر البنية الدقيقة للخطوط ولا الذرّات ذات الإلكترونات المتعدّدة.", q: "لأي ذرّة يعطي هذا النموذج نتائج دقيقة؟", o: ["الهيدروجين", "اليورانيوم", "كل الذرّات"] } },
+  { k: "sommerfeld", y: "1916", who: "Arnold Sommerfeld", m: "sommerfeld", z: 1,
+    fr: { idea: "Bohr perfectionné : les orbites peuvent être des ellipses, d'où de nouveaux nombres pour décrire l'électron.", ex: "Une partie de la structure fine des raies : une même raie est en réalité faite de plusieurs raies très proches.", lim: "Il garde l'image d'une petite bille sur une trajectoire précise, que la mécanique quantique va abandonner.", q: "Comment la science a-t-elle avancé ici ?", o: ["En perfectionnant un modèle existant", "En revenant au modèle de Dalton", "En abandonnant toute notion d'énergie"] },
+    en: { idea: "Bohr refined: orbits can be ellipses, which brings new numbers to describe the electron.", ex: "Part of the fine structure of the lines: one line is in fact several very close lines.", lim: "It keeps the picture of a small ball on a precise path, which quantum mechanics will drop.", q: "How did science move forward here?", o: ["By refining an existing model", "By going back to Dalton's model", "By dropping any idea of energy"] },
+    ar: { idea: "تحسين لنموذج بور: يمكن أن تكون المدارات إهليلجية، ومن ثَمّ أعداد جديدة لوصف الإلكترون.", ex: "جزء من البنية الدقيقة للخطوط: الخط الواحد هو في الحقيقة عدة خطوط متقاربة جدًّا.", lim: "يحتفظ بصورة كرية صغيرة على مسار محدّد، وهي صورة ستتخلّى عنها ميكانيكا الكم.", q: "كيف تقدّم العلم هنا؟", o: ["بتحسين نموذج موجود", "بالعودة إلى نموذج دالتون", "بالتخلّي عن كل مفهوم للطاقة"] } },
+  { k: "quantum", y: "1926", who: "Schrödinger, Heisenberg, Born", m: "quantum", z: 1,
+    fr: { idea: "On ne peut pas suivre l'électron sur une trajectoire : on décrit seulement où il a des chances de se trouver. Plus le nuage est dense, plus la probabilité de présence est grande.", ex: "Tous les atomes, les liaisons chimiques, la forme des molécules, les propriétés du tableau périodique.", lim: "C'est le modèle actuel. Ses images (nuages, orbitales) restent des représentations : personne ne « voit » un électron ainsi.", q: "Que représente le nuage autour du noyau ?", o: ["La probabilité de trouver l'électron à chaque endroit", "La trajectoire exacte de l'électron", "La forme réelle et dure de l'atome"] },
+    en: { idea: "The electron cannot be followed along a path: we only describe where it is likely to be. The denser the cloud, the higher the probability of finding it there.", ex: "All atoms, chemical bonds, the shape of molecules, the properties of the periodic table.", lim: "This is today's model. Its pictures (clouds, orbitals) are still representations: nobody “sees” an electron like that.", q: "What does the cloud around the nucleus represent?", o: ["The probability of finding the electron at each place", "The exact path of the electron", "The real, hard shape of the atom"] },
+    ar: { idea: "لا يمكن تتبّع الإلكترون على مسار: نصف فقط أين يُحتمَل وجوده. وكلما كانت السحابة أكثف كان احتمال الوجود أكبر.", ex: "كل الذرّات، والروابط الكيميائية، وأشكال الجزيئات، وخصائص الجدول الدوري.", lim: "إنه النموذج الحالي. وصوره (السحب والمَدارات) تبقى تمثيلات: لا أحد «يرى» الإلكترون هكذا.", q: "ماذا تمثّل السحابة حول النواة؟", o: ["احتمال وجود الإلكترون في كل موضع", "المسار الدقيق للإلكترون", "الشكل الحقيقي الصلب للذرّة"] } },
+];
+function ModelsJourney({ L, lang, onModel }) {
+  const [i, setI] = useState(0), [ans, setAns] = useState({});
+  const s = MJ[i], T = s[lang] || s.fr, a = ans[s.k];
+  const nOk = MJ.filter((x) => ans[x.k] === 0).length;
+  return (
+    <div className="cq-ti">
+      <p className="cq-lab-intro">{L.mjIntro}</p>
+      <div className="cq-mj-line" role="tablist" dir="ltr">
+        {MJ.map((x, k) => (
+          <button key={x.k} type="button" role="tab" aria-selected={k === i} className={"cq-mj-dot" + (k === i ? " on" : "") + (ans[x.k] === 0 ? " ok" : "")} onClick={() => setI(k)}>
+            <b>{x.y}</b><span>{L["mjN_" + x.k]}</span>
+          </button>
+        ))}
+      </div>
+      <div className="cq-so-row">
+        <p className="cq-mol-name"><span dir="ltr">{s.y}</span> · {s.who}</p>
+        {s.k === "dalton" ? (
+          <svg viewBox="0 0 340 90" className="cq-bc-svg" role="img" aria-label="Dalton">
+            <defs><radialGradient id="mj-d" cx="35%" cy="30%"><stop offset="0" stopColor="#f3f6fc" /><stop offset="1" stopColor="#5a6478" /></radialGradient></defs>
+            {[[110, 45, 26], [170, 45, 18], [222, 45, 30]].map(([x, y, r], k) => <circle key={k} cx={x} cy={y} r={r} fill="url(#mj-d)" />)}
+          </svg>
+        ) : (
+          <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => onModel(s.m, s.z)}>⚛ {L.mjSee}</button></div>
+        )}
+        <p className="cq-nz-txt"><b>{L.mjIdea}</b> {T.idea}</p>
+        <p className="cq-nz-txt"><b>{L.mjEx}</b> {T.ex}</p>
+      </div>
+      <div className="cq-ch-pred"><p><b>{T.q}</b></p>
+        <div className="cq-rx-row cq-mj-opts">{[0, 1, 2].map((j) => (j + i) % 3).map((k) => [k, T.o[k]]).map(([k, o]) => (
+          <button key={k} data-k={k} type="button" className={"cq-orb-btn" + (a === k ? " on" : "") + (a !== undefined && k === 0 ? " good" : "")} aria-pressed={a === k} onClick={() => setAns((x) => ({ ...x, [s.k]: k }))}>{o}</button>
+        ))}</div>
+        {a !== undefined && <p className={"cq-mol-status " + (a === 0 ? "ok" : "hyp")}>{a === 0 ? L.mjRight : L.mjWrong}</p>}
+      </div>
+      {a !== undefined && <p className="cq-nz-txt"><b>{L.mjLim}</b> {T.lim}</p>}
+      <div className="cq-rx-row">
+        <button type="button" className="cq-anim-btn" disabled={i === 0} onClick={() => setI(i - 1)}>← {L.mjPrev}</button>
+        <button type="button" className="cq-anim-btn" disabled={i === MJ.length - 1} onClick={() => setI(i + 1)}>{L.mjNext} →</button>
+        <span className="cq-orb-lab" dir="ltr">{nOk} / {MJ.length} ✓</span>
+      </div>
+      {i === MJ.length - 1 && <p className="cq-nz-txt">{L.mjEnd}</p>}
+      <p className="cq-nrg-src">{L.mjNote}</p>
+    </div>
+  );
+}
+
+/* ===================== « Et si… ? » — expériences de pensée ===================== */
+// Données mesurées : rayon de Bohr 52,9 pm, rayon de charge du proton 0,841 fm ;
+// or : rayon atomique 144 pm, rayon de charge du noyau 5,44 fm. Températures d'ébullition sous 1 bar.
+const WI_RATIO = { H: 52.9e-12 / 0.841e-15, Au: 144e-12 / 5.44e-15 };   // ≈ 63 000 et ≈ 26 500
+const WI_SIZES = [["ball", 0.22], ["room", 10], ["stadium", 105], ["km", 1000]];
+const WI_BP = { g14: [-161.5, -111.9, -88.1, -51.8], g16: [100, -60.3, -41.3, -2.2] };
+const WI_F16 = (() => { const y = WI_BP.g16.slice(1), m = (y[0] + y[1] + y[2]) / 3, a = (y[2] - y[0]) / 2; return m - 2 * a; })();  // extrapolation à la période 2 ≈ −93 °C
+const WI_TXT = {
+  fr: {
+    tags: { obs: "Mesuré / observé", ext: "Extrapolation", hyp: "Hypothétique", cla: "Calcul classique, contredit par l'expérience" },
+    s: {
+      scale: { t: "Et si l'atome était géant ?", q: "Si un atome d'hydrogène était aussi grand qu'un stade de football, le noyau serait grand comme…", o: ["une tête d'épingle (environ 2 mm)", "un ballon de football", "la moitié du stade"],
+        pick: "Agrandis l'atome :", el: "Atome :", sz: { ball: "un ballon (22 cm)", room: "une salle de classe (10 m)", stadium: "un stade (105 m)", km: "1 km" }, nuc: "Le noyau mesurerait", rat: "L'atome est environ {r} fois plus large que son noyau.", mass: "Pourtant le noyau contient plus de 99,9 % de la masse de l'atome : tout le reste est un nuage d'électrons presque vide.",
+        go: "Et si on supprimait le vide ?", res: "Si toute la matière était tassée comme dans un noyau, une cuillère à café (5 mL) pèserait environ un milliard de tonnes. Cela existe : c'est la matière des étoiles à neutrons.", les: "La matière qui nous paraît pleine est surtout faite de vide ; c'est la répulsion entre les nuages d'électrons qui nous empêche de traverser les murs." },
+      water: { t: "Et si l'eau n'avait pas de liaisons hydrogène ?", q: "Sans liaisons hydrogène, à quelle température l'eau bouillirait-elle ?", o: ["vers −90 °C", "toujours à 100 °C", "vers 300 °C"],
+        go: "Supprimer les liaisons hydrogène", back: "Rétablir les liaisons hydrogène", g14: "CH₄, SiH₄, GeH₄, SnH₄ (pas de liaison hydrogène)", g16: "H₂O, H₂S, H₂Se, H₂Te", amb: "25 °C", per: "période", ghost: "H₂O sans liaisons H",
+        res: "En prolongeant la tendance de H₂Te, H₂Se et H₂S, l'eau devrait bouillir vers {t} °C. À 25 °C, elle serait un gaz : pas d'océans, pas de pluie, et pas la vie telle que nous la connaissons.", les: "Les liaisons hydrogène, faibles une à une, retiennent les molécules d'eau ensemble : c'est grâce à elles que l'eau est liquide sur Terre." },
+      orbit: { t: "Et si l'électron obéissait à la physique classique ?", q: "Selon la physique classique, combien de temps un atome d'hydrogène durerait-il ?", o: ["moins d'un milliardième de seconde", "pour toujours", "environ un an"],
+        cla: "Physique classique", qua: "Mécanique quantique", go: "Lâcher l'électron", again: "Recommencer",
+        resC: "L'électron qui tourne rayonne de la lumière, perd de l'énergie et tombe en spirale sur le noyau en environ 1,6 × 10⁻¹¹ seconde (16 picosecondes). La lumière émise changerait sans cesse de couleur : un spectre continu.",
+        resQ: "L'électron reste sur des niveaux d'énergie permis : l'atome est stable, et il n'émet que quelques couleurs précises, les raies du spectre.",
+        spec: "Spectre émis :", les: "Les atomes existent et durent des milliards d'années : la physique classique ne suffit pas à l'échelle de l'atome. C'est l'une des raisons de la naissance de la mécanique quantique." },
+    },
+    pred: "Prédis d'abord :", ok: "Bonne prédiction.", no: "Ta prédiction était différente : c'est comme cela qu'on apprend.", les: "Ce que ça nous apprend :",
+    intro: "Des expériences de pensée : on change une seule chose dans la nature, et on observe les conséquences. Chaque résultat indique s'il est mesuré, extrapolé ou hypothétique.",
+    note: "Expériences de pensée : les situations « et si » n'existent pas (sauf mention contraire). Les valeurs de départ sont mesurées ; les conséquences sont des ordres de grandeur.",
+  },
+  en: {
+    tags: { obs: "Measured / observed", ext: "Extrapolation", hyp: "Hypothetical", cla: "Classical calculation, contradicted by experiment" },
+    s: {
+      scale: { t: "What if the atom were giant?", q: "If a hydrogen atom were as big as a football stadium, the nucleus would be as big as…", o: ["a pinhead (about 2 mm)", "a football", "half the stadium"],
+        pick: "Enlarge the atom:", el: "Atom:", sz: { ball: "a ball (22 cm)", room: "a classroom (10 m)", stadium: "a stadium (105 m)", km: "1 km" }, nuc: "The nucleus would measure", rat: "The atom is about {r} times wider than its nucleus.", mass: "Yet the nucleus holds more than 99.9% of the atom's mass: everything else is an almost empty electron cloud.",
+        go: "What if we removed the empty space?", res: "If all matter were packed like a nucleus, a teaspoon (5 mL) would weigh about a billion tonnes. This exists: it is the matter of neutron stars.", les: "Matter that looks solid is mostly empty space; it is the repulsion between electron clouds that stops us from walking through walls." },
+      water: { t: "What if water had no hydrogen bonds?", q: "Without hydrogen bonds, at what temperature would water boil?", o: ["around −90 °C", "still at 100 °C", "around 300 °C"],
+        go: "Remove hydrogen bonds", back: "Restore hydrogen bonds", g14: "CH₄, SiH₄, GeH₄, SnH₄ (no hydrogen bonds)", g16: "H₂O, H₂S, H₂Se, H₂Te", amb: "25 °C", per: "period", ghost: "H₂O without H bonds",
+        res: "Extending the trend of H₂Te, H₂Se and H₂S, water should boil around {t} °C. At 25 °C it would be a gas: no oceans, no rain, and no life as we know it.", les: "Hydrogen bonds, weak one by one, hold water molecules together: they are why water is liquid on Earth." },
+      orbit: { t: "What if the electron obeyed classical physics?", q: "According to classical physics, how long would a hydrogen atom last?", o: ["less than a billionth of a second", "forever", "about a year"],
+        cla: "Classical physics", qua: "Quantum mechanics", go: "Release the electron", again: "Start again",
+        resC: "The orbiting electron radiates light, loses energy and spirals into the nucleus in about 1.6 × 10⁻¹¹ second (16 picoseconds). The emitted light would keep changing colour: a continuous spectrum.",
+        resQ: "The electron stays on allowed energy levels: the atom is stable, and it only emits a few precise colours, the lines of the spectrum.",
+        spec: "Emitted spectrum:", les: "Atoms exist and last for billions of years: classical physics is not enough at the scale of the atom. This is one of the reasons quantum mechanics was born." },
+    },
+    pred: "Predict first:", ok: "Good prediction.", no: "Your prediction was different: that is how we learn.", les: "What this teaches us:",
+    intro: "Thought experiments: change one thing in nature and observe the consequences. Each result says whether it is measured, extrapolated or hypothetical.",
+    note: "Thought experiments: the “what if” situations do not exist (unless stated). Starting values are measured; consequences are orders of magnitude.",
+  },
+  ar: {
+    tags: { obs: "مُقاس / مُلاحَظ", ext: "استقراء", hyp: "افتراضي", cla: "حساب كلاسيكي تنقضه التجربة" },
+    s: {
+      scale: { t: "ماذا لو كانت الذرّة عملاقة؟", q: "لو كانت ذرّة الهيدروجين بحجم ملعب كرة قدم، لكانت النواة بحجم…", o: ["رأس دبّوس (نحو 2 mm)", "كرة قدم", "نصف الملعب"],
+        pick: "كبّر الذرّة:", el: "الذرّة:", sz: { ball: "كرة (22 cm)", room: "قاعة درس (10 m)", stadium: "ملعب (105 m)", km: "1 km" }, nuc: "ستقيس النواة", rat: "الذرّة أعرض من نواتها بنحو {r} مرة.", mass: "ومع ذلك تحوي النواة أكثر من 99,9 % من كتلة الذرّة: وكل الباقي سحابة إلكترونات شبه فارغة.",
+        go: "ماذا لو أزلنا الفراغ؟", res: "لو رُصّت كل المادة كما في النواة، لوزنت ملعقة صغيرة (5 mL) نحو مليار طن. وهذا موجود: إنها مادة النجوم النيوترونية.", les: "المادة التي تبدو لنا ممتلئة معظمها فراغ، والتنافر بين سحب الإلكترونات هو ما يمنعنا من اختراق الجدران." },
+      water: { t: "ماذا لو لم تكن في الماء روابط هيدروجينية؟", q: "دون روابط هيدروجينية، عند أي درجة حرارة يغلي الماء؟", o: ["نحو ‎−90 °C", "دائمًا عند 100 °C", "نحو 300 °C"],
+        go: "أزل الروابط الهيدروجينية", back: "أعد الروابط الهيدروجينية", g14: "CH₄، SiH₄، GeH₄، SnH₄ (لا روابط هيدروجينية)", g16: "H₂O، H₂S، H₂Se، H₂Te", amb: "25 °C", per: "الدورة", ghost: "H₂O دون روابط H",
+        res: "بتمديد اتجاه H₂Te وH₂Se وH₂S، ينبغي أن يغلي الماء نحو {t} °C. وعند 25 °C سيكون غازًا: لا محيطات ولا مطر ولا حياة كما نعرفها.", les: "الروابط الهيدروجينية، الضعيفة كلٌّ على حدة، تمسك جزيئات الماء معًا: وبفضلها يكون الماء سائلًا على الأرض." },
+      orbit: { t: "ماذا لو خضع الإلكترون للفيزياء الكلاسيكية؟", q: "وفق الفيزياء الكلاسيكية، كم تدوم ذرّة الهيدروجين؟", o: ["أقل من جزء من مليار من الثانية", "إلى الأبد", "نحو سنة"],
+        cla: "الفيزياء الكلاسيكية", qua: "ميكانيكا الكم", go: "أطلق الإلكترون", again: "أعد",
+        resC: "الإلكترون الدائر يشعّ ضوءًا ويفقد طاقة ويسقط حلزونيًّا على النواة في نحو ‎1,6 × 10⁻¹¹ ثانية (16 بيكوثانية). وسيتغيّر لون الضوء المنبعث باستمرار: طيف متّصل.",
+        resQ: "يبقى الإلكترون في مستويات طاقة مسموحة: الذرّة مستقرّة، ولا تُصدر إلا ألوانًا محدّدة قليلة هي خطوط الطيف.",
+        spec: "الطيف المنبعث:", les: "الذرّات موجودة وتدوم مليارات السنين: الفيزياء الكلاسيكية لا تكفي على مستوى الذرّة. وهذا أحد أسباب نشأة ميكانيكا الكم." },
+    },
+    pred: "تنبّأ أوّلًا:", ok: "تنبّؤ صحيح.", no: "كان تنبّؤك مختلفًا: هكذا نتعلّم.", les: "ما يعلّمنا ذلك:",
+    intro: "تجارب فكرية: نغيّر شيئًا واحدًا في الطبيعة ونلاحظ النتائج. وكل نتيجة تبيّن هل هي مُقاسة أم مُستقرأة أم افتراضية.",
+    note: "تجارب فكرية: حالات «ماذا لو» غير موجودة (ما لم يُذكر خلاف ذلك). القيم المنطلَق منها مُقاسة، والنتائج رتب مقادير.",
+  },
+};
+function WiTag({ k, T }) { return <span className={"cq-wi-tag cq-wi-" + k}>{T.tags[k]}</span>; }
+function wiLen(m, lang) {
+  const loc = lang === "ar" ? "ar-u-nu-latn" : lang === "en" ? "en-US" : "fr-FR";
+  const f = (v, u) => v.toLocaleString(loc, { maximumSignificantDigits: 3 }) + " " + u;
+  return m >= 1 ? f(m, "m") : m >= 0.01 ? f(m * 100, "cm") : m >= 1e-3 ? f(m * 1000, "mm") : f(m * 1e6, "µm");
+}
+function WhatIfLab({ L, lang }) {
+  const T = WI_TXT[lang] || WI_TXT.fr;
+  const loc = lang === "ar" ? "ar-u-nu-latn" : lang === "en" ? "en-US" : "fr-FR";
+  const [ex, setEx] = useState("scale");
+  const [pred, setPred] = useState({});
+  const [size, setSize] = useState("stadium"), [el, setEl] = useState("H"), [dense, setDense] = useState(false);
+  const [noHB, setNoHB] = useState(false);
+  const [mode, setMode] = useState("cla"), [t, setT] = useState(0), [run, setRun] = useState(false);
+  const [notes, setNotes] = useState(notesLoad), [saved, setSaved] = useState({});
+  const S = T.s[ex], p = pred[ex], done = p !== undefined;
+  // animation de la spirale classique (4 s à l'écran pour 16 ps réelles)
+  useEffect(() => {
+    if (!run) return;
+    let raf, t0 = null;
+    const loop = (ts) => { if (t0 === null) t0 = ts; const v = Math.min(1, (ts - t0) / 4000); setT(v); if (v < 1) raf = requestAnimationFrame(loop); else setRun(false); };
+    raf = requestAnimationFrame(loop); return () => cancelAnimationFrame(raf);
+  }, [run]);
+  const order = { scale: [1, 0, 2], water: [1, 2, 0], orbit: [1, 0, 2] }[ex];
+  const result = ex === "scale" ? S.res : ex === "water" ? S.res.replace("{t}", "\u2212" + Math.abs(Math.round(WI_F16 / 10) * 10)) : mode === "cla" ? S.resC : S.resQ;
+  // --- vues ---
+  let view = null;
+  if (ex === "scale") {
+    const D = WI_SIZES.find((x) => x[0] === size)[1], r = WI_RATIO[el];
+    view = (<>
+      <p className="cq-nz-txt"><b>{S.pick}</b></p>
+      <div className="cq-rx-row cq-wi-btns">{WI_SIZES.map(([k]) => <button key={k} type="button" className={"cq-orb-btn" + (size === k ? " on" : "")} aria-pressed={size === k} onClick={() => setSize(k)}>{S.sz[k]}</button>)}</div>
+      <div className="cq-rx-row"><span className="cq-orb-lab">{S.el}</span>{["H", "Au"].map((k) => <button key={k} type="button" className={"cq-orb-btn" + (el === k ? " on" : "")} aria-pressed={el === k} onClick={() => setEl(k)}>{k === "H" ? "H" : "Au"}</button>)}</div>
+      <svg viewBox="0 0 340 170" className="cq-rx-svg" role="img" aria-label={S.t} dir="ltr">
+        <defs><radialGradient id="wi-cl"><stop offset="0" stopColor="#6FD3E8" stopOpacity=".35" /><stop offset="1" stopColor="#6FD3E8" stopOpacity="0" /></radialGradient></defs>
+        <circle cx="120" cy="85" r={dense ? 1.2 : 75} fill="url(#wi-cl)" stroke="#6FD3E844" style={{ transition: "r 1.2s ease" }} />
+        <circle cx="120" cy="85" r="1.2" fill="#ff6b6b" />
+        <line x1="123" y1="85" x2="210" y2="40" stroke="#ff6b6b88" strokeDasharray="3 3" />
+        <circle cx="262" cy="48" r="32" fill="none" stroke="#ff6b6b55" />
+        <circle cx="262" cy="48" r="2.5" fill="#ff6b6b" />
+        <text x="262" y="12" textAnchor="middle" fill="#c9d3ea" fontSize="11">🔍</text>
+        <text x="262" y="96" textAnchor="middle" fill="#ffb3b3" fontSize="11">⌀ {wiLen(D / r, lang)}</text>
+        <text x="120" y="166" textAnchor="middle" fill="#9fb1d1" fontSize="10.5">⌀ {wiLen(D, lang)}</text>
+      </svg>
+      <p className="cq-nz-txt"><b>{S.nuc} {wiLen(D / r, lang)}.</b> <WiTag k="obs" T={T} /></p>
+      <p className="cq-nz-txt">{S.rat.replace("{r}", (Math.round(r / 500) * 500).toLocaleString(loc))} {S.mass}</p>
+      {done && <div className="cq-rx-row"><button type="button" className="cq-lab-go" aria-pressed={dense} onClick={() => setDense(!dense)}>{dense ? "↺ " : "🌌 "}{S.go}</button></div>}
+      {dense && <p className="cq-nz-txt">{S.res} <WiTag k="hyp" T={T} /> <WiTag k="obs" T={T} /></p>}
+    </>);
+  } else if (ex === "water") {
+    const X = (i) => 60 + i * 80, Y = (v) => 15 + ((110 - v) * 160) / 290;
+    const ln = (a) => a.map((v, i) => X(i) + "," + Y(v)).join(" ");
+    const h2o = noHB ? WI_F16 : 100;
+    view = (<>
+      <svg viewBox="0 0 340 200" className="cq-rx-svg" role="img" aria-label={S.t} dir="ltr">
+        {[100, 0, -100].map((v) => <g key={v}><line x1="40" x2="330" y1={Y(v)} y2={Y(v)} stroke="#ffffff14" /><text x="36" y={Y(v) + 3} textAnchor="end" fill="#8d9bb8" fontSize="9">{v} °C</text></g>)}
+        <line x1="40" x2="330" y1={Y(25)} y2={Y(25)} stroke="#E8C77888" strokeDasharray="4 3" /><text x="328" y={Y(25) - 3} textAnchor="end" fill="#E8C778" fontSize="9">{S.amb}</text>
+        <polyline points={ln(WI_BP.g14)} fill="none" stroke="#9fb1d1" strokeWidth="1.6" />
+        {WI_BP.g14.map((v, i) => <circle key={i} cx={X(i)} cy={Y(v)} r="3.5" fill="#9fb1d1" />)}
+        <polyline points={ln([h2o, ...WI_BP.g16.slice(1)])} fill="none" stroke="#6FD3E8" strokeWidth="2" style={{ transition: "all .9s" }} />
+        {noHB && <><circle cx={X(0)} cy={Y(100)} r="4" fill="none" stroke="#6FD3E8" strokeDasharray="2 2" /><text x={X(0) - 18} y={Y(WI_F16) - 22} fill="#f3e3b5" fontSize="9.5">{S.ghost}</text></>}
+        {WI_BP.g16.map((v, i) => <circle key={i} cx={X(i)} cy={Y(i === 0 ? h2o : v)} r={i === 0 ? 5 : 3.5} fill={i === 0 && noHB ? "#E8C778" : "#6FD3E8"} style={{ transition: "all .9s" }} />)}
+        <text x={X(0) + 8} y={Y(100) + 4} fill="#6FD3E8" fontSize="10">H₂O</text>
+        {[2, 3, 4, 5].map((n, i) => <text key={n} x={X(i)} y="196" textAnchor="middle" fill="#8d9bb8" fontSize="9">{S.per} {n}</text>)}
+      </svg>
+      <p className="cq-nrg-src"><span style={{ color: "#6FD3E8" }}>●</span> {S.g16} · <span style={{ color: "#9fb1d1" }}>●</span> {S.g14} <WiTag k="obs" T={T} /></p>
+      {done && <div className="cq-rx-row"><button type="button" className="cq-lab-go" aria-pressed={noHB} onClick={() => setNoHB(!noHB)}>{noHB ? "↺ " + S.back : "✂ " + S.go}</button></div>}
+      {noHB && <p className="cq-nz-txt">{result} <WiTag k="ext" T={T} /></p>}
+    </>);
+  } else {
+    const R0 = 70, rr = mode === "cla" ? R0 * Math.cbrt(Math.max(0, 1 - t)) : R0;
+    const pts = [];
+    if (mode === "cla") for (let k = 0; k <= 400; k++) { const u = (k / 400) * t, r = R0 * Math.cbrt(Math.max(0, 1 - u)), a = 24 * Math.PI * (1 - Math.sqrt(Math.max(0, 1 - u))); pts.push([170 + r * Math.cos(a), 85 + r * Math.sin(a)]); }
+    const last = pts.length ? pts[pts.length - 1] : [170 + R0, 85];
+    view = (<>
+      <div className="cq-rx-row cq-wi-btns">{["cla", "qua"].map((k) => <button key={k} type="button" className={"cq-orb-btn" + (mode === k ? " on" : "")} aria-pressed={mode === k} onClick={() => { setMode(k); setT(0); setRun(false); }}>{S[k]}</button>)}</div>
+      <svg viewBox="0 0 340 176" className="cq-rx-svg" role="img" aria-label={S.t} dir="ltr">
+        <circle cx="170" cy="85" r="5" fill="#ff6b6b" />
+        {mode === "qua" ? <>
+          {[1, 2, 3].map((n) => <circle key={n} cx="170" cy="85" r={n * n * 8} fill="none" stroke="#6FD3E833" />)}
+          <circle cx="170" cy="85" r="18" fill="#6FD3E822" />
+          <circle cx="178" cy="85" r="3.5" fill="#6FD3E8" className="cq-wi-orb" style={{ transformOrigin: "170px 85px" }} />
+        </> : <>
+          <circle cx="170" cy="85" r={R0} fill="none" stroke="#ffffff10" />
+          {pts.length > 1 && <polyline points={pts.map((q) => q.join(",")).join(" ")} fill="none" stroke="#E8C778" strokeWidth="1.2" />}
+          <circle cx={last[0]} cy={last[1]} r="3.5" fill="#6FD3E8" />
+          {t >= 1 && <text x="170" y="172" textAnchor="middle" fill="#ff9b9b" fontSize="11">💥 1,6 × 10⁻¹¹ s</text>}
+        </>}
+      </svg>
+      <p className="cq-nz-txt"><b>{S.spec}</b></p>
+      <svg viewBox="0 0 340 26" className="cq-rx-svg" role="img" aria-label={S.spec} dir="ltr">
+        <rect x="10" y="3" width="320" height="20" fill="#000" rx="3" />
+        {mode === "qua" ? BALMER.map(([a, b]) => { const l = BH_LAM(a, b); return <rect key={a} x={lamX(l) - 1.5} y="3" width="3" height="20" fill={lamColor(l)} />; })
+          : Array.from({ length: 80 }, (_, k) => { const l = 750 - k * (370 / 80); return k / 80 <= t ? <rect key={k} x={lamX(l) - 2.2} y="3" width="4.4" height="20" fill={lamColor(l)} opacity="0.85" /> : null; })}
+      </svg>
+      {mode === "cla" && done && <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => { setT(0); setRun(true); }} disabled={run}>{t >= 1 ? "↺ " + S.again : "▶ " + S.go}</button></div>}
+      {done && (mode === "qua" || t >= 1) && <p className="cq-nz-txt">{result} <WiTag k={mode === "cla" ? "cla" : "obs"} T={T} /></p>}
+    </>);
+  }
+  const shown = done && (ex === "scale" ? dense : ex === "water" ? noHB : mode === "qua" || t >= 1);
+  return (
+    <div className="cq-ti">
+      <p className="cq-lab-intro">{T.intro}</p>
+      <div className="cq-rx-row cq-wi-pick">{Object.keys(T.s).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (ex === k ? " on" : "")} aria-pressed={ex === k} onClick={() => setEx(k)}>💭 {T.s[k].t}</button>)}</div>
+      <div className="cq-ch-pred"><p><b>{T.pred}</b> {S.q}</p>
+        <div className="cq-rx-row cq-mj-opts">{order.map((k) => (
+          <button key={k} data-k={k} type="button" disabled={done} className={"cq-orb-btn" + (p === k ? " on" : "") + (done && k === 0 ? " good" : "")} aria-pressed={p === k} onClick={() => setPred((x) => ({ ...x, [ex]: k }))}>{S.o[k]}</button>
+        ))}</div>
+        {done && <p className={"cq-mol-status " + (p === 0 ? "ok" : "hyp")}>{p === 0 ? T.ok : T.no}</p>}
+      </div>
+      <div className="cq-so-row">{view}</div>
+      {shown && <>
+        <p className="cq-nz-txt"><b>{T.les}</b> {S.les}</p>
+        <div className="cq-rx-row"><button type="button" className="cq-anim-btn" disabled={!!saved[ex]} onClick={() => { setNotes(notesSave({ d: new Date().toISOString().slice(0, 10), q: S.q, h: S.o[p], r: result.replace("{t}", ""), c: S.les })); setSaved((x) => ({ ...x, [ex]: true })); }}>📓 {saved[ex] ? L.ruSaved : L.ruSave}</button></div>
+      </>}
+      <NotesList L={L} notes={notes} setNotes={setNotes} />
+      <p className="cq-nrg-src">{T.note}</p>
+    </div>
+  );
+}
+
+function InvPanel({ L, lang, onModel }) {
+  const [k, setK] = useState("mj");
+  return (
+    <div>
+      <div className="cq-rx-tabs" role="tablist">
+        {[["mj", "🕰 " + L.invMj], ["wi", "💭 " + L.invWi], ["ruth", "1909 · " + L.invRuth], ["bohr", "1913 · " + L.invBohr]].map(([id, lab]) => <button key={id} type="button" role="tab" aria-selected={k === id} className={"cq-orb-btn" + (k === id ? " on" : "")} onClick={() => setK(id)}>{lab}</button>)}
+      </div>
+      {k === "mj" ? <ModelsJourney L={L} lang={lang} onModel={onModel} /> : k === "wi" ? <WhatIfLab L={L} lang={lang} /> : k === "ruth" ? <RutherfordLab L={L} lang={lang} /> : <BohrLab L={L} lang={lang} />}
+    </div>
+  );
+}
+
+function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, onBuild, onMol, onModel }) {
   const [which, setWhich] = useState((init && init.which) || "atom");  // atom | table | nuc
   const LABX = which === "atom" ? LAB : LAB_TABLE;
   const [cur, setCur] = useState(null);       // index de l'activité ouverte
@@ -5653,8 +7308,8 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
   return (
     <section className="cq-lab" ref={panelRef} aria-labelledby="cq-lab-h">
       <div className="cq-lab-head">
-        <h2 id="cq-lab-h" className="cq-lab-h">{which === "atom" ? L.labTitle : which === "table" ? L.labTitle2 : which === "chem" ? L.ceTitle : L.labTitle3}</h2>
-        {which !== "nuc" && which !== "chem" && <span className="cq-lab-prog" dir="ltr">{nDone} / {LABX.length} ★</span>}
+        <h2 id="cq-lab-h" className="cq-lab-h">{which === "atom" ? L.labTitle : which === "table" ? L.labTitle2 : which === "chem" ? L.ceTitle : which === "inv" ? L.invTitle : L.labTitle3}</h2>
+        {which !== "nuc" && which !== "chem" && which !== "inv" && <span className="cq-lab-prog" dir="ltr">{nDone} / {LABX.length} ★</span>}
       </div>
       <div className="cq-lab-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={which === "atom"} className={"cq-lab-tab" + (which === "atom" ? " on" : "")}
@@ -5663,14 +7318,17 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
                 onClick={() => { setWhich("table"); setCur(null); }}>▦ {L.labTable} <span dir="ltr">{nTable}/{LAB_TABLE.length}</span></button>
         <button type="button" role="tab" aria-selected={which === "nuc"} className={"cq-lab-tab" + (which === "nuc" ? " on" : "")}
                 onClick={() => { setWhich("nuc"); setCur(null); }}>☢ {L.labNuc}</button>
+        <button type="button" role="tab" aria-selected={which === "inv"} className={"cq-lab-tab" + (which === "inv" ? " on" : "")}
+                onClick={() => { setWhich("inv"); setCur(null); }}>🔍 {L.labInv}</button>
         <button type="button" role="tab" aria-selected={which === "chem"} className={"cq-lab-tab" + (which === "chem" ? " on" : "")}
                 onClick={() => { setWhich("chem"); setCur(null); }}>⚗ {L.labChem}</button>
       </div>
       {which === "chem" && <ChemLab L={L} lang={lang} onMol={onMol} />}
+      {which === "inv" && <InvPanel L={L} lang={lang} onModel={onModel} />}
       {which === "nuc" && <ReactorBench L={L} lang={lang} onLoad={onLoad} init={init} onBuild={onBuild} />}
-      {which !== "nuc" && which !== "chem" && <div className="cq-lab-bar"><i style={{ width: `${(100 * nDone) / LABX.length}%` }} /></div>}
+      {which !== "nuc" && which !== "chem" && which !== "inv" && <div className="cq-lab-bar"><i style={{ width: `${(100 * nDone) / LABX.length}%` }} /></div>}
 
-      {which !== "nuc" && which !== "chem" && !act && (
+      {which !== "nuc" && which !== "chem" && which !== "inv" && !act && (
         <>
           <p className="cq-lab-intro">{which === "atom" ? L.labIntro : L.labIntro2}</p>
           <ol className="cq-lab-list">
@@ -5687,7 +7345,7 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
         </>
       )}
 
-      {which !== "nuc" && which !== "chem" && act && (
+      {which !== "nuc" && which !== "chem" && which !== "inv" && act && (
         <div className="cq-lab-act">
           <button type="button" className="cq-lab-back" onClick={() => setCur(null)}>{lang === "ar" ? "→" : "←"} {L.labList}</button>
           <h3 className="cq-lab-t"><span dir="ltr">{cur + 1}.</span> {T.title}</h3>
@@ -6357,7 +8015,7 @@ function Feedback({ L, ctx }) {
 
 const MFAM_KEYS = ["alkane", "cycloalkane", "alkene", "alkyne", "aromatic", "alcohol", "phenol", "ether", "aldehyde", "ketone", "acid", "ester", "amine", "amide", "nitrile", "halide", "thiol", "sulfide", "inorganic"];
 function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
-  const [m, setMraw] = useState(() => molClone(MOLLIB[init && MOLLIB[init] ? init : "h2o"].m));
+  const [m, setMraw] = useState(() => (init && init.atoms ? molClone(init) : molClone(MOLLIB[init && MOLLIB[init] ? init : "h2o"].m)));
   const [hist, setHist] = useState([]);
   const [tool, setTool] = useState("add");
   const [el, setEl] = useState("C");
@@ -6383,6 +8041,11 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const shapes = m.atoms.map((a, i) => ({ i, a, g: geo[i], shp: SHAPE(geo[i].sn, geo[i].lp) })).filter((x) => x.g.deg >= 2 && x.shp);
   const nDone = MOL_CHALLENGES.filter((c) => labDone.has(c.id)).length;
   const fixable = m.atoms.length > 0;
+  useEffect(() => {   // toute molécule valide construite rejoint le carnet (après un court temps de stabilité)
+    if (over || m.atoms.length < 1 || m.bonds.length < m.atoms.length - 1) return;
+    const tm = setTimeout(() => carnetAdd("mols", { k: molKey(m), f: molFormula(m), lib: found ? found.id : null, m: { atoms: m.atoms.map((a) => ({ el: a.el, x: +a.x.toFixed(2), y: +a.y.toFixed(2) })), bonds: m.bonds } }), 1500);
+    return () => clearTimeout(tm);
+  }, [m, over, found]);
   return (
     <section className="cq-lab cq-mol" aria-labelledby="cq-mol-h">
       <div className="cq-lab-head">
@@ -6879,6 +8542,13 @@ export default function ChemistryQuest() {
         <button className={"cq-mode" + (mode === "defi" ? " on" : "")} aria-current={mode === "defi" ? "page" : undefined}
                 onClick={startDefi}>{L.spDefi}</button>
       </nav>
+      <div className="cq-rand"><button type="button" className="cq-link-chip" onClick={() => {
+        const r = Math.random(), ids = Object.keys(MOLLIB), z = 1 + Math.floor(Math.random() * 118);
+        if (r < 0.4) go({ space: "explore", z });
+        else if (r < 0.7) go({ space: "mol", mol: ids[Math.floor(Math.random() * ids.length)] });
+        else if (r < 0.9) { const zz = 1 + Math.floor(Math.random() * 83), ks = Object.keys(NATURAL_ABUND[zz] || {}); go({ space: "nuc", nuc: [zz, ks.length ? +ks[Math.floor(Math.random() * ks.length)] - zz : zz] }); }
+        else go({ space: "labo", lab: { which: Math.random() < 0.5 ? "chem" : "nuc", tab: ["fusion", "fission", "chain", "decay"][Math.floor(Math.random() * 4)] } });
+      }}>🎲 {L.rndBtn}</button></div>
       {(mode === "mol" || mode === "nuc") && (
         <div className="cq-subnav" role="tablist" aria-label={L.spBuild}>
           <button type="button" role="tab" aria-selected={mode === "nuc"} className={"cq-lab-tab" + (mode === "nuc" ? " on" : "")}
@@ -6897,17 +8567,20 @@ export default function ChemistryQuest() {
           <NucleusBuilder key={"nb" + navK} L={L} lang={lang} init={nav.nuc}
                           onLoad={(z, n) => go({ space: "explore", z, n })}
                           onReact={(id) => go({ space: "labo", lab: { which: "nuc", tab: id.tab, picks: id.picks, dec: id.dec, fis: id.fis } })} />
+          <Carnet L={L} lang={lang} kind="nucs" onOpen={(x) => go({ space: "nuc", nuc: [x.z, x.n] })} />
         </section>
       )}
 
       {/* MOLÉCULES : constructeur, bibliothèque, forme 3D, défis */}
       {mode === "mol" && <MoleculeLab key={"ml" + navK} L={L} lang={lang} labDone={labDone} setLabDone={setLabDone} init={nav.mol}
                                       onAtom={(z) => go({ space: "explore", z })} />}
+      {mode === "mol" && <Carnet L={L} lang={lang} kind="mols" onOpen={(x) => go({ space: "mol", mol: x.m })} />}
 
       {/* LABO : activités guidées (question → prédiction → expérience → explication) */}
       {mode === "labo" && (
         <LabPanel key={"lp" + navK} L={L} lang={lang} state={{ Z, N: neutrons, q: charge }} labDone={labDone} setLabDone={setLabDone}
                   init={nav.lab} onBuild={(z, n) => go({ space: "nuc", nuc: [z, n] })} onMol={(id) => go({ space: "mol", mol: id })}
+                  onModel={(m, z) => { LAST_MODEL.v = m; go({ space: "explore", z }); setTimeout(() => { try { window.dispatchEvent(new CustomEvent("cq:model", { detail: m })); } catch (e) {} }, 60); }}
                   onLoad={(z, n) => { loadAtom(z, n); scrollTo("svg.cq-atom", "center"); }}
                   startAt={(z) => { jump(z); setNeutrons(ELEMENTS[z - 1][2] - z); setIon({ z, q: 0 }); }} />
       )}
@@ -7314,6 +8987,7 @@ export default function ChemistryQuest() {
         <div className="cq-foot-brand">Kotchami Ogougbe</div>
         <div className="cq-foot-sdg">Soli Deo Gloria</div>
         <a className="cq-foot-priv" href={`confidentialite.html#${lang}`}>{L.privacy}</a>
+        <WhatsNew L={L} lang={lang} />
         <div className="cq-foot-ver" dir="ltr">v{APP_VERSION}</div>
       </footer>
 
@@ -8304,6 +9978,117 @@ const CSS = `
 .cq-tl-step b{color:#E8C778;margin-inline-end:3px;}
 .cq-tl-step.on{background:#E8C77822;border-color:#E8C778;color:#fff;}
 .cq-e3-cap{margin:8px 2px 4px;font-size:13.5px;line-height:1.5;color:#f3e3b5;min-height:40px;}
+.cq-ti-glass{fill:#ffffff10;stroke:#cfd8ea;stroke-width:1.2;}
+.cq-ti-base{fill:#9FE6F566;}
+.cq-ti-beaker{fill:none;stroke:#cfd8ea;stroke-width:2;stroke-linecap:round;}
+.cq-ti-meter{fill:#0b1635;stroke:#ffffff2a;}
+.cq-ti-big{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;fill:#f3e3b5;}
+.cq-ti-zone{fill:#ffffff12;}
+.cq-ti-drop{fill:#9FE6F5;animation:cqTiDrop .32s ease-in forwards;}
+@keyframes cqTiDrop{from{transform:translateY(0);opacity:1;}to{transform:translateY(22px);opacity:0;}}
+.cq-ti-hold{touch-action:none;user-select:none;-webkit-user-select:none;}
+.cq-ti-in{width:96px;padding:8px 9px;border-radius:9px;background:#0b1635;color:#fff;border:1px solid #ffffff33;font-family:'Space Mono',monospace;font-size:14px;}
+.cq-wn{margin:4px 0 0;padding-inline-start:18px;line-height:1.6;text-align:start;}
+.cq-wn b{color:#E8C778;margin-inline-end:4px;}
+@media (prefers-reduced-motion:reduce){.cq-ti-drop{animation:none;opacity:0;}}
+.cq-rand{margin:8px 2px 0;position:relative;z-index:1;display:flex;justify-content:flex-end;}
+.cq-carnet-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:0;cursor:pointer;color:#9FE6F5;font-family:'Cormorant Garamond',serif;font-size:19px;font-weight:600;text-align:start;}
+.cq-carnet-h b{font-family:'Space Mono',monospace;font-size:13px;color:#0b1020;background:#9FE6F5;border-radius:999px;padding:1px 9px;}
+.cq-rx-tabs{flex-wrap:wrap;}
+.cq-pb circle{fill:#6FD3E8;}
+.cq-pb-solid circle{fill:#cfe8ff;}
+.cq-pb-gas circle{fill:#9FE6F5;}
+.cq-pb-lid{fill:#8c97ad;}
+.cq-cd-won{color:#7ee0a8;}
+.cq-ch-pred p{margin:2px 0;}
+.cq-so-row{margin:8px 0;padding:8px 10px;border-radius:12px;background:#ffffff06;border:1px solid #ffffff14;}
+.cq-so-nm{font-family:'Space Grotesk',sans-serif;font-size:13px;color:#c9d3ea;font-weight:400;}
+.cq-so-ind{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#c9d3ea;margin-top:4px;}
+.cq-so-ind i{display:inline-block;width:22px;height:10px;border-radius:4px;margin-inline-end:5px;border:1px solid #ffffff33;vertical-align:-1px;}
+.cq-so-pt2{fill:#9aa6c2;stroke:#fff;stroke-width:1;}
+.cq-rd-id{display:flex;gap:12px;align-items:flex-start;}
+.cq-rd-tube{width:56px;flex:none;}
+.cq-rd-bub{fill:none;stroke:#fff;stroke-width:1.2;}
+.cq-rd-scale{display:grid;gap:3px;margin:6px 0;}
+.cq-rd-c{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:4px 10px;border-radius:8px;background:#ffffff08;font-family:'Space Grotesk',sans-serif;font-size:13px;color:#dfe6f5;}
+.cq-rd-c b:last-child{text-align:right;}
+.cq-rd-c span{color:#9aa6c2;font-size:11.5px;}
+.cq-rd-c.ox{outline:1.5px solid #6FD3E8;}
+.cq-rd-c.red{outline:1.5px solid #E8C778;}
+.cq-rd-c.ox.red{outline-color:#ff7a6b;}
+.cq-rd-wire{fill:none;stroke:#8c97ad;stroke-width:2;}
+.cq-rd-wire.on{stroke:#FFE08A;stroke-dasharray:6 5;animation:cqWire .6s linear infinite;}
+@keyframes cqWire{to{stroke-dashoffset:-11;}}
+.cq-rd-bulb{fill:#0b1635;stroke:#8c97ad;}
+.cq-rd-bulb.on{fill:#FFE08A55;stroke:#FFE08A;}
+.cq-rd-bridge{fill:none;stroke:#cfd8ea;stroke-width:7;stroke-linecap:round;opacity:.55;}
+@media (prefers-reduced-motion:reduce){.cq-rd-wire.on{animation:none;}}
+.cq-eq-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 4px;margin:10px 0;}
+.cq-eq-sp{display:inline-flex;align-items:center;gap:4px;}
+.cq-eq-step{display:inline-flex;flex-direction:column;align-items:center;}
+.cq-eq-step button{width:34px;height:26px;border-radius:8px;border:1px solid #ffffff2a;background:#ffffff12;color:#fff;font-size:16px;font-weight:700;cursor:pointer;}
+.cq-eq-step button:disabled{opacity:.3;}
+.cq-eq-step b{font-family:'Space Mono',monospace;font-size:20px;color:#E8C778;line-height:1.3;}
+.cq-eq-f{font-family:'Space Grotesk',sans-serif;font-size:16px;font-weight:600;color:#fff;}
+.cq-eq-pick select{display:block;width:100%;margin-top:5px;padding:8px 9px;border-radius:9px;background:#0b1635;color:#e6ecf8;border:1px solid #ffffff22;font-family:'Space Grotesk',sans-serif;font-size:13px;}
+.cq-eq-plus,.cq-eq-arrow{color:#9aa6c2;font-size:16px;margin:0 3px;}
+.cq-eq-arr{fill:#9aa6c2;font-size:20px;}
+.cq-eq-tally{display:grid;gap:3px;}
+.cq-eq-tally div{display:grid;grid-template-columns:1.4fr 1fr auto 1fr;gap:8px;align-items:center;padding:4px 10px;border-radius:8px;font-size:13px;color:#dfe6f5;background:#ffffff08;}
+.cq-eq-tally b{font-family:'Space Mono',monospace;text-align:center;}
+.cq-eq-tally .ok{outline:1px solid #5fd39b66;}.cq-eq-tally .ok b{color:#7ee0a8;}
+.cq-eq-tally .no{outline:1px solid #ff7a6b66;}.cq-eq-tally .no b{color:#ffb0a2;}
+.cq-ru-steps{display:flex;flex-wrap:wrap;gap:4px;margin:8px 0;padding:0;list-style:none;counter-reset:ru;}
+.cq-ru-steps li{counter-increment:ru;padding:3px 8px;border-radius:999px;font-size:11.5px;color:#9aa6c2;background:#ffffff08;border:1px solid #ffffff14;}
+.cq-ru-steps li::before{content:counter(ru) ". ";}
+.cq-ru-steps li.done{color:#7ee0a8;border-color:#5fd39b55;}
+.cq-ru-steps li.on{color:#0b1020;background:#E8C778;border-color:#E8C778;font-weight:600;}
+.cq-ru-beam{fill:#E8C77822;}
+.cq-ru-cloud{fill:#6FD3E80d;stroke:#6FD3E840;stroke-dasharray:3 4;}
+.cq-ru-nuc{fill:#E85A47;}
+.cq-ru-e{fill:#6FD3E8;}
+.cq-ru-tr{fill:none;stroke:#FFE08A;stroke-width:1.3;stroke-opacity:.7;}
+.cq-ru-a{fill:#FFE08A;}
+.cq-ru-tab{display:grid;gap:4px;margin:8px 0;}
+.cq-ru-tab > div{display:grid;grid-template-columns:72px 1fr 74px;gap:8px;align-items:center;font-family:'Space Mono',monospace;font-size:12px;color:#dfe6f5;}
+.cq-ru-tab i{display:block;height:12px;border-radius:6px;background:#ffffff10;overflow:hidden;}
+.cq-ru-tab i b{display:block;height:100%;background:#6FD3E8;}
+.cq-ru-tab i b.back{background:#ff7a6b;}
+.cq-ru-tab em{font-style:normal;text-align:right;}
+.cq-ru-note{margin:8px 0;padding:6px 8px;border-radius:8px;background:#ffffff08;font-size:12.5px;}
+.cq-ru-note p{margin:2px 0;}.cq-ru-note i{color:#E8C778;font-style:normal;margin-inline-end:4px;}
+.cq-bh-orb{fill:none;stroke:#ffffff22;stroke-dasharray:2 3;}
+.cq-bh-orb.on{stroke:#6FD3E8;stroke-dasharray:none;}
+.cq-bh-el{fill:#6FD3E8;stroke:#fff;stroke-width:1;}
+.cq-bh-lv{cursor:pointer;}
+.cq-bh-btns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));}
+.cq-bh-btns .cq-orb-btn{display:flex;flex-direction:column;align-items:center;line-height:1.2;}
+.cq-bh-btns small{font-size:10.5px;opacity:.75;}
+.cq-bh-lv line{stroke:#9aa6c2;stroke-width:2;}
+.cq-bh-lv.on line{stroke:#E8C778;}
+.cq-bh-lv:hover line{stroke:#fff;}
+.cq-bh-ph{fill:none;stroke-width:2.5;animation:cqPh 1.2s ease-out forwards;}
+@keyframes cqPh{from{transform:translateX(0);opacity:1;}to{transform:translateX(160px);opacity:0;}}
+@media (prefers-reduced-motion:reduce){.cq-bh-ph{animation:none;}}
+.cq-mj-line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:8px 0;position:relative;}
+.cq-mj-dot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;cursor:pointer;background:#ffffff08;border:1px solid #ffffff18;color:#c9d3ea;font-family:'Space Grotesk',sans-serif;min-width:0;}
+.cq-mj-dot b{font-family:'Space Mono',monospace;font-size:12px;color:#E8C778;}
+.cq-mj-dot span{font-size:10px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cq-mj-dot.on{background:#E8C77826;border-color:#E8C778;color:#fff;}
+.cq-mj-dot.ok{box-shadow:inset 0 -3px 0 #5fd39b;}
+.cq-mj-opts{flex-direction:column;align-items:stretch;}
+.cq-mj-opts .cq-orb-btn{text-align:start;font-family:'Space Grotesk',sans-serif;letter-spacing:0;font-size:13.5px;}
+.cq-orb-btn.good{outline:2px solid #5fd39b;}
+.cq-wi-tag{display:inline-block;font-size:10.5px;font-weight:600;padding:1px 7px;border-radius:999px;margin:0 2px;vertical-align:1px;white-space:nowrap;}
+.cq-wi-obs{color:#5fd39b;background:#5fd39b1c;border:1px solid #5fd39b55;}
+.cq-wi-ext{color:#E8C778;background:#E8C7781c;border:1px solid #E8C77866;}
+.cq-wi-hyp{color:#c9a7ff;background:#c9a7ff1c;border:1px solid #c9a7ff66;}
+.cq-wi-cla{color:#ff9b9b;background:#ff6b6b1c;border:1px solid #ff6b6b66;white-space:normal;}
+.cq-wi-pick{flex-direction:column;align-items:stretch;}
+.cq-wi-btns .cq-orb-btn,.cq-wi-pick .cq-orb-btn{text-align:start;font-family:'Space Grotesk',sans-serif;letter-spacing:0;}
+.cq-wi-orb{animation:cqWiOrb 2.4s linear infinite;transform-box:view-box;}
+@keyframes cqWiOrb{to{transform:rotate(360deg);}}
+@media (prefers-reduced-motion:reduce){.cq-wi-orb{animation:none;}}
 .cq-rx-svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;}
 .cq-rx-bg{fill:#081130;stroke:#ffffff14;}
 .cq-rx-lbl{fill:#e6ecf8;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;}
