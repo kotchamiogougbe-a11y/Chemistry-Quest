@@ -808,7 +808,58 @@ function orbitalCloud(n, l, mi, count) {
   }
   return (ORB_CACHE[key] = { pts, scale: 175 / r95 });
 }
-const LAST_MODEL = { v: "edu" }; // garde le modèle choisi d'un élément à l'autre
+const LAST_MODEL = { v: "edu", speed: 1 }; // garde le modèle et la vitesse d'un élément à l'autre
+
+/* Enregistrer l'atome en image PNG (pour une fiche, un cours, un exposé) : les styles calculés sont
+   recopiés dans une copie du dessin, puis le dessin est peint sur un canevas 1200 × 1200. */
+function exportAtomImage(svg, title, lang) {
+  if (!svg) return;
+  try {
+    const clone = svg.cloneNode(true);
+    const src = svg.querySelectorAll("*"), dst = clone.querySelectorAll("*");
+    const props = ["fill", "fill-opacity", "stroke", "stroke-width", "stroke-opacity", "stroke-linecap",
+                   "stroke-dasharray", "opacity", "display", "font-family", "font-size", "font-weight"];
+    for (let i = 0; i < src.length; i++) {
+      const cs = getComputedStyle(src[i]);
+      dst[i].setAttribute("style", props.map((p) => `${p}:${cs.getPropertyValue(p)}`).join(";"));
+    }
+    clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+    clone.setAttribute("width", "1200"); clone.setAttribute("height", "1200");
+    const bg = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    bg.setAttribute("x", "-250"); bg.setAttribute("y", "-250"); bg.setAttribute("width", "500"); bg.setAttribute("height", "500");
+    bg.setAttribute("style", "fill:#0b1530");
+    clone.insertBefore(bg, clone.firstChild);
+    const txt = (y, size, color, str) => {
+      const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      t.setAttribute("x", "-238"); t.setAttribute("y", String(y));
+      t.setAttribute("style", `fill:${color};font-family:'Space Grotesk',sans-serif;font-size:${size}px;font-weight:600`);
+      t.textContent = str; clone.appendChild(t);
+    };
+    txt(-226, 13, "#E8C778", title);
+    txt(240, 9, "#8d9bb8", "Chemistry Quest · chimie.kotchami.com");
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(clone)], { type: "image/svg+xml" }));
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = 1200; c.height = 1200;
+      c.getContext("2d").drawImage(img, 0, 0, 1200, 1200);
+      URL.revokeObjectURL(url);
+      c.toBlob(async (blob) => {
+        if (!blob) return;
+        const name = "chemistry-quest-" + title.split(" · ")[0].toLowerCase().replace(/[^a-z0-9\u00c0-\u024f\u0600-\u06ff]+/gi, "-") + ".png";
+        const file = typeof File !== "undefined" ? new File([blob], name, { type: "image/png" }) : null;
+        try {   // téléphone : feuille de partage (enregistrer, WhatsApp…) ; sinon téléchargement
+          if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title }); return; }
+        } catch (e) { if (e && e.name === "AbortError") return; }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob); a.download = name;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+      }, "image/png");
+    };
+    img.onerror = () => URL.revokeObjectURL(url);
+    img.src = url;
+  } catch (e) { /* appareil trop ancien : on ne fait rien plutôt que de planter */ }
+}
 
 function AtomView({ Z, neutrons, charge = 0, color, lang }) {
   const L = I18N[lang];
@@ -820,6 +871,12 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
   const [showVal, setShowVal] = useState(false);
   const valRef = useRef(false);
   valRef.current = showVal;
+  // vitesse de l'animation (0 = pause) et vraie échelle du noyau
+  const [speed, setSpeed] = useState(LAST_MODEL.speed);
+  const [realScale, setRealScale] = useState(false);
+  const animRef = useRef({ speed: 1, real: false });
+  animRef.current.speed = speed;
+  animRef.current.real = realScale;
 
   const subs = useMemo(
     () => subshellsFor(Z, charge).filter((s) => s.count > 0).sort((a, b) => a.n - b.n || a.l - b.l),
@@ -958,6 +1015,13 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
   const haloRefs = useRef([]);
   const coreRef = useRef(null);
   const nucGroupRef = useRef(null);
+  // animations nucléaires : formation du noyau (énergie libérée) et désintégration
+  const fxRef = useRef(null);
+  const depthsRef = useRef(null);
+  const flashRef = useRef(null);
+  const emitRef = useRef(null);
+  const emitE = useRef(null), emitELbl = useRef(null), emitNu = useRef(null), emitNuLbl = useRef(null);
+  const nrgRef = useRef(null);
   const sceneRef = useRef(null);
   const svgRef = useRef(null);
 
@@ -976,14 +1040,14 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
     const total = protons + neutrons;
     const sphereR = Math.min(48, 13 + Math.cbrt(total) * 7.5);
     const dotR = clamp((sphereR / Math.cbrt(total)) * 0.62, 2, 7);
-    const golden = Math.PI * (3 - Math.sqrt(5));
     const pts = [];
     let pc = 0;
     for (let k = 0; k < total; k++) {
       const rr = Math.cbrt((k + 0.5) / total);          // densité uniforme dans le volume
-      const y = 1 - 2 * ((k * 0.6180339887) % 1);       // direction décorrélée du rayon
+      // direction : suite R2 (faible écart), indépendante du rayon → boule pleine et régulière
+      const y = 1 - 2 * ((0.5 + k * 0.7548776662) % 1);
       const s = Math.sqrt(Math.max(0, 1 - y * y));
-      const phi = k * golden;
+      const phi = 2 * Math.PI * ((0.5 + k * 0.5698402910) % 1);
       const want = Math.round(((k + 1) * protons) / total);
       const isProton = want > pc;
       if (isProton) pc++;
@@ -1006,6 +1070,30 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
     return () => el.removeEventListener("wheel", onWheel);
   }, []);
 
+  // Demande d'animation nucléaire (envoyée par le panneau « Énergie du noyau »)
+  useEffect(() => {
+    const h = (e) => {
+      const d = e.detail || {};
+      if (model === "thomson" || model === "orbital") { LAST_MODEL.v = "edu"; setModel("edu"); }
+      setRealScale(false);
+      const v = view.current; v.zoom = d.kind === "form" ? 1.6 : 1; v.touched = performance.now();
+      const pts = nucleus.pts, dep = depthsRef.current;
+      const front = (want) => pts.map((p, i) => i).filter((i) => want(pts[i]))
+        .sort((a, b) => (dep ? dep[b] - dep[a] : 0));
+      let sel = [];
+      if (d.kind === "decay") {
+        if (d.mode === "bminus") sel = front((p) => !p.p).slice(0, 1);
+        else if (d.mode === "bplus") sel = front((p) => p.p).slice(0, 1);
+        else if (d.mode === "alpha") sel = [...front((p) => p.p).slice(0, 2), ...front((p) => !p.p).slice(0, 2)];
+      }
+      const { B } = bindingOf(Z, neutrons);
+      fxRef.current = { kind: d.kind, mode: d.mode, t0: performance.now(), dur: d.kind === "form" ? 3000 : 3200,
+                        sel, B, ang: -0.6 + Math.random() * 0.4, done: false };
+    };
+    window.addEventListener("cq:nuclear", h);
+    return () => window.removeEventListener("cq:nuclear", h);
+  }, [nucleus, model, Z, neutrons]);
+
   // Boucle d'animation : l'atome entier (orbites + électrons + noyau) zoome ensemble
   useEffect(() => {
     const reduce = window.matchMedia &&
@@ -1025,6 +1113,16 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
     const slotCls = new Array(QCAP * 3).fill("");  // saveur affichée par emplacement de quark
     let usedSlots = 0, lastZoomStr = "", lastShowQ = null;
     let lastJump = -1;
+    let simT = 0.6;
+    depthsRef.current = depths;
+    // positions de départ « dispersées » des nucléons pour l'animation de formation
+    const farA = new Float32Array(NP * 3);
+    for (let i = 0; i < NP; i++) {
+      const u = 2 * ((i * 0.7548776662 + 0.31) % 1) - 1, ph = 2 * Math.PI * ((i * 0.5698402910 + 0.17) % 1);
+      const q = Math.sqrt(1 - u * u), r = 3.2 + 1.6 * ((i * 0.618034) % 1);
+      farA[i * 3] = r * q * Math.cos(ph); farA[i * 3 + 1] = r * u; farA[i * 3 + 2] = r * q * Math.sin(ph);
+    }
+    const ease = (x) => 1 - Math.pow(1 - x, 3);
     const vN = (model === "thomson" || model === "rutherford") ? 0 : nMax;
     const hasNuc = model !== "thomson" && model !== "orbital";
     // n'écrit un attribut que s'il a réellement changé (cache posé sur l'élément)
@@ -1042,7 +1140,7 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
       // on n'auto-anime pas la cible qu'on manipule à l'instant
       const dragT = v.dragging ? v.target : null;
       if (!reduce) {
-        const damp = Math.min(1, 2.5 / v.zoom); // plus on zoome, plus la rotation ralentit (vue stable)
+        const damp = Math.min(1, 2.5 / v.zoom) * animRef.current.speed; // zoom : rotation ralentie ; pause : arrêt
         const ao = matMul(rotY(dt * 0.16 * damp), rotX(dt * 0.05 * damp));
         const an = matMul(rotY(dt * 0.20 * damp), rotZ(dt * 0.10 * damp));
         if (dragT !== "orbits")  v.Ro = matMul(ao, v.Ro);
@@ -1055,9 +1153,10 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
       const cull = v.zoom > 1.25;
       const lim = 250 / v.zoom + 6;
       // battement lent du noyau (auparavant une animation CSS qui forçait 60 images/s)
-      if (nucGroupRef.current && !reduce) {
-        const ps = (1 + 0.0225 * (1 - Math.cos((t * Math.PI) / 2))).toFixed(4);
-        nucGroupRef.current.setAttribute("transform", `scale(${ps})`);
+      if (nucGroupRef.current) {
+        const k = animRef.current.real ? 0.01 : 1;   // vraie échelle : noyau réduit 100 fois
+        const ps = ((reduce ? 1 : 1 + 0.0225 * (1 - Math.cos((simT * Math.PI) / 2))) * k).toFixed(5);
+        setOp(nucGroupRef.current, "transform", `scale(${ps})`);
       }
 
       const Ro = v.Ro; // matrice des orbites + électrons
@@ -1065,7 +1164,8 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
 
       // --- orbites mobiles : anneaux 3D qui précessent ET suivent le geste ---
       const focalE = 520, N = 40;
-      const tE = reduce ? 0.6 : t;
+      simT += dt * animRef.current.speed;           // temps simulé : vitesse réglable, pause possible
+      const tE = reduce ? 0.6 : simT;
       const ost = [];
       // point d'une orbite (ellipse de foyer = noyau), dans son plan incliné puis tourné par le geste
       const onOrbit = (o, s, th, out) => {
@@ -1115,8 +1215,8 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
         for (let q = 0; q < 4; q++) { const el = orbRefs.current[q]; if (el) el.setAttribute("d", ds[q]); }
       }
       // modèle quantique : chaque électron « apparaît » à une position probable, ~11 fois par seconde
-      const jump = t - lastJump > 0.09 || lastJump < 0;
-      if (jump) lastJump = t;
+      const jump = simT - lastJump > 0.09 || lastJump < 0;
+      if (jump) lastJump = simT;
       // --- électrons ---
       for (let i = 0; i < meta.length; i++) {
         const n = nodeRefs.current[i];
@@ -1162,22 +1262,40 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
 
       // --- noyau : rotation 3D libre via matrice (horizontale, verticale, oblique) ---
       if (!hasNuc) return;                 // Thomson : pas de noyau
-      const showQ = v.zoom >= 2.4;
+      const fx = fxRef.current;
+      let fxA = 0;
+      if (fx) { fxA = Math.min(1, (performance.now() - fx.t0) / fx.dur); v.touched = performance.now(); }
+      const forming = fx && fx.kind === "form", decaying = fx && fx.kind === "decay";
+      const showQ = v.zoom >= 2.4 && !fx;
       for (let i = 0; i < NP; i++) {
         const node = nucleusRefs.current[i];
         if (!node) continue;
-        const p = pts[i];
+        let p = pts[i];
+        if (forming) {      // formation : chaque nucléon arrive de loin, à son tour
+          const e = ease(clamp(fxA * 1.45 - (i % 9) * 0.05, 0, 1));
+          p = { x: p.x * e + farA[i * 3] * (1 - e), y: p.y * e + farA[i * 3 + 1] * (1 - e), z: p.z * e + farA[i * 3 + 2] * (1 - e) };
+        }
         const xr = Rn[0] * p.x + Rn[1] * p.y + Rn[2] * p.z;
         const yr = Rn[3] * p.x + Rn[4] * p.y + Rn[5] * p.z;
         const zr = Rn[6] * p.x + Rn[7] * p.y + Rn[8] * p.z;
         const persp = focal / (focal - zr * sphereR);
         const depth = (zr + 1) / 2;
         depths[i] = zr;
-        const sx = xr * sphereR * persp, sy = yr * sphereR * persp;
-        const rr = dotR * persp * (0.85 + depth * 0.2);
+        let sx = xr * sphereR * persp, sy = yr * sphereR * persp;
+        let rr = dotR * persp * (0.85 + depth * 0.2);
+        if (decaying && fx.sel.includes(i)) {      // désintégration : le(s) nucléon(s) concerné(s)
+          rr *= 1 + 0.35 * Math.abs(Math.sin(fxA * 18)) * (fxA < 0.4 ? 1 : 0);
+          if (fx.mode === "alpha" && fxA > 0.35) {   // la particule α (2 p + 2 n) s'éloigne
+            const dist = ease((fxA - 0.35) / 0.65) * 190;
+            sx += Math.cos(fx.ang) * dist; sy += Math.sin(fx.ang) * dist;
+          }
+          if (fx.mode !== "alpha" && fxA > 0.38 && !fx.swapped) {   // β : neutron ↔ proton
+            node.setAttribute("class", fx.mode === "bminus" ? "cq-proton" : "cq-neutron"); fx.swapped = true;
+          }
+        }
         sxA[i] = sx; syA[i] = sy; rrA[i] = rr; dpA[i] = depth;
         // hors champ (au zoom) : on l'écrit une dernière fois, puis on ne le touche plus
-        const off = cull && (Math.abs(sx) - rr > lim || Math.abs(sy) - rr > lim);
+        const off = !fx && cull && (Math.abs(sx) - rr > lim || Math.abs(sy) - rr > lim);
         if (off) { if (parked[i]) continue; parked[i] = 1; } else parked[i] = 0;
         node.setAttribute("cx", sx.toFixed(2));
         node.setAttribute("cy", sy.toFixed(2));
@@ -1185,6 +1303,64 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
         const op = qo(0.4 + depth * 0.6);
         setOp(node, "fill-opacity", op);
         setOp(node, "stroke-opacity", op);
+      }
+
+      // éclair, énergie libérée, particules émises
+      if (fx) {
+        const fl = flashRef.current, em = emitRef.current, tx = nrgRef.current;
+        if (forming) {
+          const f = fxA < 0.72 ? 0 : fxA < 0.8 ? (fxA - 0.72) / 0.08 : Math.max(0, 1 - (fxA - 0.8) / 0.2);
+          if (fl) { fl.style.display = ""; fl.setAttribute("opacity", f.toFixed(2)); fl.setAttribute("r", (sphereR * (1.3 + 1.6 * (fxA > 0.72 ? fxA - 0.72 : 0) * 3)).toFixed(1)); }
+          if (tx && fxA > 0.72) {
+            const k = Math.min(1, (fxA - 0.72) / 0.2);
+            tx.textContent = "+ " + fmtMeV(fx.B * k, lang) + " MeV";
+            tx.classList.add("show");
+          }
+        }
+        if (decaying && fx.mode !== "alpha" && em) {
+          const g = fxA > 0.38 ? ease((fxA - 0.38) / 0.62) : 0;
+          em.style.display = fxA > 0.38 ? "" : "none";
+          const i0 = fx.sel[0], bx = i0 !== undefined ? sxA[i0] : 0, by = i0 !== undefined ? syA[i0] : 0;
+          if (emitELbl.current && !fx.lbl) {
+            emitELbl.current.textContent = fx.mode === "bplus" ? "e⁺" : "e⁻";
+            emitNuLbl.current.textContent = fx.mode === "bplus" ? "ν" : "ν̄";
+            emitE.current.setAttribute("class", fx.mode === "bplus" ? "cq-emit-e cq-emit-pos" : "cq-emit-e");
+            fx.lbl = true;
+          }
+          const ex = bx + Math.cos(fx.ang) * g * 200, ey = by + Math.sin(fx.ang) * g * 200;
+          const nx = bx + Math.cos(fx.ang + 0.9) * g * 215, ny = by + Math.sin(fx.ang + 0.9) * g * 215;
+          if (emitE.current) { emitE.current.setAttribute("cx", ex.toFixed(1)); emitE.current.setAttribute("cy", ey.toFixed(1)); }
+          if (emitELbl.current) { emitELbl.current.setAttribute("x", (ex + 9).toFixed(1)); emitELbl.current.setAttribute("y", (ey - 8).toFixed(1)); }
+          if (emitNu.current) { emitNu.current.setAttribute("cx", nx.toFixed(1)); emitNu.current.setAttribute("cy", ny.toFixed(1)); }
+          if (emitNuLbl.current) { emitNuLbl.current.setAttribute("x", (nx + 7).toFixed(1)); emitNuLbl.current.setAttribute("y", (ny - 6).toFixed(1)); }
+        }
+        if (decaying && fx.mode === "alpha" && em) {     // étiquette « α » qui suit la particule
+          em.style.display = fxA > 0.45 ? "" : "none";
+          if (!fx.lbl && emitELbl.current) {
+            emitELbl.current.textContent = "α (⁴He)"; emitNuLbl.current.textContent = "";
+            emitE.current.setAttribute("r", "0"); emitNu.current.setAttribute("r", "0"); fx.lbl = true;
+          }
+          let mx = 0, my = 0;
+          fx.sel.forEach((k) => { mx += sxA[k] / fx.sel.length; my += syA[k] / fx.sel.length; });
+          if (emitELbl.current) { emitELbl.current.setAttribute("x", (mx + 14).toFixed(1)); emitELbl.current.setAttribute("y", (my - 12).toFixed(1)); }
+        }
+        if (decaying && fl) {
+          const f = fxA > 0.34 && fxA < 0.5 ? 1 - Math.abs(fxA - 0.42) / 0.08 : 0;
+          fl.style.display = ""; fl.setAttribute("opacity", (0.7 * f).toFixed(2)); fl.setAttribute("r", (sphereR * 1.5).toFixed(1));
+        }
+        if (fxA >= 1 && !fx.done) {
+          fx.done = true;
+          setTimeout(() => {
+            if (fxRef.current !== fx) return;
+            fxRef.current = null;
+            if (fl) fl.style.display = "none";
+            if (em) em.style.display = "none";
+            if (tx) tx.classList.remove("show");
+            if (fx.kind === "decay") {
+              try { window.dispatchEvent(new CustomEvent("cq:decayed", { detail: { mode: fx.mode } })); } catch (e) {}
+            }
+          }, fx.kind === "form" ? 2600 : 700);
+        }
       }
 
       // ordre de tracé : fond d'abord (effet de volume) — tri en profondeur
@@ -1277,7 +1453,7 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
       const v = view.current;
       const busy = v.dragging || pointers.current.size > 0 || ts - (v.touched || -1e9) < 800;
       if (!busy && frames > 2) {
-        if (reduce) return;                               // mouvement réduit : image fixe au repos
+        if (reduce || animRef.current.speed === 0) return; // mouvement réduit ou pause : image fixe au repos
         if ((heavy || v.zoom >= 2.4) && ts - last < 30) return;
       }
       last = ts; frames++;
@@ -1441,6 +1617,17 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
                 <stop offset="34%" stopColor={color} stopOpacity="0.34" />
                 <stop offset="100%" stopColor="#070d1e" stopOpacity="0.92" />
               </radialGradient>
+              {/* nucléons en relief : reflet lumineux en haut à gauche, ombre en bas à droite */}
+              <radialGradient id="cq-gp" cx="36%" cy="32%" r="72%">
+                <stop offset="0%" stopColor="#FFC2B6" />
+                <stop offset="42%" stopColor="#E85A47" />
+                <stop offset="100%" stopColor="#7A2014" />
+              </radialGradient>
+              <radialGradient id="cq-gn" cx="36%" cy="32%" r="72%">
+                <stop offset="0%" stopColor="#EEF3FB" />
+                <stop offset="42%" stopColor="#8C9AB4" />
+                <stop offset="100%" stopColor="#36425A" />
+              </radialGradient>
               {/* lueur du noyau : dégradé (équivalent visuel de l'ancien flou, sans filtre coûteux) */}
               <radialGradient id={`glow-${Z}`}>
                 <stop offset={`${Math.max(0, ((nucleus.coreR - 11) / (nucleus.coreR + 21)) * 100).toFixed(0)}%`} stopColor={color} stopOpacity="0.14" />
@@ -1472,8 +1659,24 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
               )}
             </g>
           </g>}
+          {/* éclair de formation / de désintégration et particules émises */}
+          <defs>
+            <radialGradient id="cq-flash-g">
+              <stop offset="0%" stopColor="#FFF6D8" stopOpacity="1" />
+              <stop offset="40%" stopColor="#E8C778" stopOpacity="0.6" />
+              <stop offset="100%" stopColor="#E8C778" stopOpacity="0" />
+            </radialGradient>
+          </defs>
+          <circle ref={flashRef} cx="0" cy="0" r="60" fill="url(#cq-flash-g)" opacity="0" style={{ display: "none", pointerEvents: "none" }} />
+          <g ref={emitRef} style={{ display: "none" }} className="cq-emit">
+            <circle ref={emitE} r="6.5" className="cq-emit-e" />
+            <text ref={emitELbl} className="cq-emit-lbl">e⁻</text>
+            <circle ref={emitNu} r="3.5" className="cq-emit-nu" />
+            <text ref={emitNuLbl} className="cq-emit-lbl cq-emit-nulbl">ν̄</text>
+          </g>
         </g>
       </svg>
+      <div className="cq-nrg-pop" ref={nrgRef} aria-live="polite" dir="ltr" />
 
       {model === "orbital" && (
         <div className="cq-orb-pick">
@@ -1523,6 +1726,31 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
         <b>{L[MODEL_KEYS[model][0]]}</b> — {L[MODEL_KEYS[model][1]]}
       </p>
 
+      <div className="cq-anim-row">
+        <button type="button" className="cq-anim-btn" aria-pressed={speed === 0}
+                aria-label={speed === 0 ? L.play : L.pause}
+                onClick={() => { const v2 = speed === 0 ? 1 : 0; LAST_MODEL.speed = v2; setSpeed(v2); view.current.touched = performance.now(); }}>
+          {speed === 0 ? "▶" : "❚❚"}
+        </button>
+        <label className="cq-speed">
+          <span>{L.speedLab}</span>
+          <input type="range" min="0" max="3" step="0.25" value={speed} aria-label={L.speedLab}
+                 onChange={(e) => { const v2 = parseFloat(e.target.value); LAST_MODEL.speed = v2; setSpeed(v2); view.current.touched = performance.now(); }} />
+          <b dir="ltr">{speed === 0 ? "0" : `×${speed}`}</b>
+        </label>
+        {model !== "thomson" && model !== "orbital" && (
+          <button type="button" className={"cq-anim-btn cq-real-btn" + (realScale ? " on" : "")} aria-pressed={realScale}
+                  onClick={() => { setRealScale((x) => !x); view.current.touched = performance.now(); }}>
+            {L.realScale}
+          </button>
+        )}
+        <button type="button" className="cq-anim-btn" onClick={() => exportAtomImage(svgRef.current, `${NM(Z, lang)} · ${L[MODEL_KEYS[model][0]]}`, lang)}
+                aria-label={L.saveImg}>
+          {L.saveImg}
+        </button>
+      </div>
+      {realScale && model !== "thomson" && model !== "orbital" && <p className="cq-real-note">{L.realNote}</p>}
+
       <div className="cq-atom-controls">
         {rotChoice && <div className="cq-rot-grp" role="group" aria-label={L.rotate}>
           <span className="cq-rot-lab">{L.rotate} :</span>
@@ -1564,11 +1792,11 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
         ))}
       </div>}
 
-      {model === "bohr" && <div className="cq-sub-legend">
+      {(model === "bohr" || model === "edu") && totalE > 0 && <div className="cq-sub-legend">
         <span className="cq-sub-lab">{L.shells}</span>
-        {orbits.map((o) => (
-          <span key={o.n} className="cq-sub-chip" dir="ltr">
-            <i style={{ background: "#9AD8FF" }} />{"KLMNOPQ"[o.n - 1]} : {o.count}
+        {shellList.map((n) => (
+          <span key={n} className="cq-sub-chip" dir="ltr">
+            <i style={{ background: "#9AD8FF" }} />{"KLMNOPQ"[n - 1]} (n = {n}) : {subs.filter((s) => s.n === n).reduce((t, s) => t + s.count, 0)}
           </span>
         ))}
       </div>}
@@ -1769,6 +1997,84 @@ const I18N = {
     nzGap:"Entre deux isotopes naturels, mais lui-même instable : il ne se trouve pas dans la nature.",
     nzNone:"Aucun isotope de cet élément n'existe durablement dans la nature : tous sont radioactifs.",
     modelLab:"Modèle de l'atome", shells:"Couches",
+    molRing:"Ajouter un cycle de 6 carbones",
+    molTab:"Molécules", molTitle:"Atelier des molécules", molIntro:"Construis des molécules atome par atome : l'application complète les hydrogènes, vérifie les liaisons, reconnaît la molécule et sa famille, et montre sa forme en 3D.",
+    molChallenges:"Défis", molHint:"Construis-la avec les outils ci-dessous (commence par « Effacer tout » si besoin).", molLibrary:"Bibliothèque", molPick:"Choisir une molécule…",
+    molTools:"Outils", molAdd:"Ajouter", molBond:"Lier", molSwap:"Changer", molErase:"Effacer", molClear:"Tout effacer", molElement:"Élément",
+    molHelp_add:"Touche une zone vide pour poser l'atome choisi, ou un atome pour y accrocher le nouvel atome.",
+    molHelp_bond:"Touche deux atomes pour les lier. Touche une liaison pour passer de simple à double puis triple.",
+    molHelp_swap:"Touche un atome pour le remplacer par l'élément choisi.", molHelp_erase:"Touche un atome ou une liaison pour l'effacer.",
+    molOver:"Un atome (entouré en rouge) a trop de liaisons : le carbone en accepte 4, l'azote 3, l'oxygène 2, l'hydrogène et les halogènes 1.",
+    molUnknown:"Molécule non répertoriée dans la bibliothèque", molFormula:"formule brute", molDBE:"insaturations", molFamily:"Famille", molGroups:"Groupes repérés",
+    molDrawable:"Une structure dessinable avec des valences correctes n'est pas forcément un composé connu, stable ou fabricable.",
+    fam_alkane:"alcane", fam_cycloalkane:"cycloalcane", fam_alkene:"alcène (C=C)", fam_alkyne:"alcyne (C≡C)", fam_aromatic:"composé aromatique", fam_alcohol:"alcool (–OH)", fam_phenol:"phénol",
+    fam_ether:"éther (C–O–C)", fam_aldehyde:"aldéhyde (–CHO)", fam_ketone:"cétone (C=O)", fam_acid:"acide carboxylique (–COOH)", fam_ester:"ester (–COO–)", fam_amine:"amine (–NH₂…)",
+    fam_amide:"amide (–CONH₂…)", fam_nitrile:"nitrile (–C≡N)", fam_halide:"dérivé halogéné", fam_thiol:"thiol (–SH)", fam_sulfide:"sulfure (C–S–C)", fam_inorganic:"molécule minérale (non organique)",
+    alc1:"primaire", alc2:"secondaire", alc3:"tertiaire",
+    shape_tetra:"tétraédrique", shape_pyram:"pyramidale", shape_bent4:"coudée", shape_trig:"trigonale plane", shape_bent3:"coudée", shape_linear:"linéaire",
+    mc_h2o:"Défi 1 — Construis la molécule d'eau.", mw_h2o:"Deux liaisons O–H, et l'oxygène garde deux doublets non liants : ils repoussent les liaisons, d'où la forme coudée (≈ 104,5°). Regarde-la en 3D.",
+    mc_co2:"Défi 2 — Construis le dioxyde de carbone (indice : doubles liaisons).", mw_co2:"O=C=O : le carbone fait 4 liaisons (2 doubles). Sans doublet sur le carbone, la molécule est linéaire (180°).",
+    mc_ch4:"Défi 3 — Construis le méthane.", mw_ch4:"Le carbone forme 4 liaisons, orientées vers les sommets d'un tétraèdre (109,5°) : c'est la forme de base de toute la chimie organique.",
+    mc_nh3:"Défi 4 — Construis l'ammoniac.", mw_nh3:"L'azote fait 3 liaisons et garde un doublet non liant : la molécule est pyramidale (≈ 107°).",
+    mc_ethene:"Défi 5 — Construis l'éthène (éthylène), le plus petit alcène.", mw_ethene:"La double liaison C=C rend la molécule plane et réactive : elle s'ouvre facilement (additions) et sert à fabriquer le polyéthylène.",
+    mc_ethanol:"Défi 6 — Construis l'éthanol (C₂H₆O, avec un groupe –OH).", mw_ethanol:"CH₃–CH₂–OH : un alcool primaire. Le groupe –OH forme des liaisons hydrogène, d'où son mélange facile avec l'eau.",
+    mc_isomer:"Défi 7 — Trouve une AUTRE molécule de formule C₂H₆O que l'éthanol.", mw_isomer:"Le méthoxyméthane CH₃–O–CH₃ : même formule, autre structure. Ce sont des isomères de fonction : un éther et un alcool, aux propriétés très différentes (l'éther bout à −24 °C, l'éthanol à 78 °C).",
+    mc_acetic:"Défi 8 — Construis l'acide éthanoïque (l'acide du vinaigre).", mw_acetic:"CH₃–COOH : le groupe carboxyle –COOH (C=O et –OH sur le même carbone) libère un ion H⁺ dans l'eau : c'est un acide.",
+    mc_benzene:"Défi 9 — Construis le benzène : un cycle de 6 carbones avec 3 doubles liaisons alternées.", mw_benzene:"Le benzène est aromatique : en réalité ses 6 liaisons sont identiques, car les électrons des doubles liaisons sont partagés par tout le cycle (délocalisation). Les doubles liaisons alternées ne sont qu'une écriture (Kekulé).",
+    mi_h2o:"La molécule de la vie : elle couvre 71 % de la surface de la Terre.", mi_co2:"Rejeté par la respiration et les combustions ; utilisé par les plantes pour la photosynthèse.", mi_ch4:"Principal constituant du gaz naturel ; puissant gaz à effet de serre.",
+    mi_nh3:"Matière première des engrais azotés.", mi_ethene:"Hormone végétale qui fait mûrir les fruits ; base du polyéthylène.", mi_ethanol:"L'alcool des boissons, aussi utilisé comme désinfectant et carburant.",
+    mi_acetic:"Donne au vinaigre son goût acide.", mi_benzene:"Composé aromatique de base, toxique ; à partir de lui on fabrique de nombreux plastiques et médicaments.", mi_propanone:"L'acétone, solvant des dissolvants à ongles.",
+    mi_glycine:"Le plus simple des acides aminés, briques des protéines.", mi_etoac:"Ester à l'odeur fruitée, utilisé comme solvant.", mi_methanal:"Le formaldéhyde, conservateur toxique.",
+    labNuc:"Réactions", labTitle3:"Réacteur nucléaire", rxFusion:"Fusion", rxFissionT:"Fission", rxDecayT:"Désintégration",
+    rxFusionIntro:"Choisis deux ou trois noyaux à fusionner (touche un noyau choisi pour le retirer), puis lance la réaction.",
+    rxFamous:"Célèbres", rxChosen:"Choisis", rxRemove:"Retirer", rxPickHint:"Ajoute des noyaux ci-dessous.", rxAdd:"Ajouter",
+    rxFissionIntro:"Un neutron frappe un noyau lourd, qui se casse en deux fragments et libère 2 ou 3 neutrons. Choisis la réaction.",
+    rxDecayIntro:"Choisis un noyau radioactif célèbre et observe sa désintégration.",
+    rxRunFusion:"Lancer la fusion", rxRunFission:"Lancer la fission", rxRunDecay:"Observer", rxSeeAtom:"Voir cet atome",
+    rxEmc2:"Les produits sont un peu plus légers que les réactifs : cette masse disparue Δm est devenue de l'énergie, selon E = mc² (1 u ≈ 931,5 MeV).",
+    rxEmc2Endo:"Les produits sont plus lourds que les réactifs : il faut fournir de l'énergie, cette réaction n'en libère pas.",
+    rxBarrier:"Pour fusionner, deux noyaux (tous deux positifs) doivent vaincre leur répulsion : il faut des températures de plusieurs millions de degrés, comme au cœur du Soleil.",
+    rxUnbound:"Ce noyau ne peut pas exister : il n'y a pas assez de protons, ou trop de nucléons d'un seul type, pour que la force nucléaire les retienne.",
+    rxEndo:"Réaction imaginée (calcul par le noyau composé, estimation) : elle absorbe de l'énergie au lieu d'en libérer. Au-delà du fer, la fusion ne rapporte plus d'énergie.",
+    rxHypo:"Réaction imaginée : le résultat montré est le « noyau composé » formé par tous les nucléons réunis (estimation). En réalité, il peut aussi éjecter des particules.",
+    rxFission:"Les 2 ou 3 neutrons libérés peuvent casser d'autres noyaux : c'est la réaction en chaîne, contrôlée dans les centrales nucléaires. En tout (avec la désintégration des fragments), une fission libère environ 200 MeV. Énergie estimée par la formule de Weizsäcker.",
+    rx_pp:"Première étape de la fusion dans le Soleil : deux protons forment un deutérium ; un proton se change en neutron en émettant un positon et un neutrino.",
+    rx_dp:"Deuxième étape dans le Soleil : le deutérium capte un proton et forme de l'hélium 3, en émettant un rayon gamma.",
+    rx_he3he3:"Dernière étape de la chaîne proton-proton : deux hélium 3 forment un hélium 4 et rendent deux protons. Le Soleil transforme ainsi 600 millions de tonnes d'hydrogène par seconde.",
+    rx_dt:"Fusion deutérium-tritium : la réaction visée par le réacteur expérimental ITER, car c'est la plus facile à obtenir sur Terre.",
+    rx_dd:"Fusion de deux deutériums : l'une des deux voies possibles, qui donne de l'hélium 3 et un neutron.",
+    rx_3a:"Réaction « triple alpha » : dans les étoiles géantes, trois noyaux d'hélium forment un noyau de carbone. Le carbone de ton corps a été fabriqué ainsi.",
+    rx_li7p:"Première réaction nucléaire provoquée avec un accélérateur (Cockcroft et Walton, 1932) : un proton casse le lithium 7 en deux noyaux d'hélium.",
+    rx_ca:"Dans les étoiles, le carbone capte un noyau d'hélium et devient de l'oxygène : l'origine de l'oxygène que tu respires.",
+    use_c14:"Utile pour dater les restes d'êtres vivants jusqu'à environ 50 000 ans.",
+    use_h3:"Le tritium sert de combustible pour la fusion et dans certains marquages lumineux.",
+    use_k40:"Présent naturellement dans les bananes et dans notre corps : nous sommes tous un peu radioactifs.",
+    use_co60:"Utilisé en radiothérapie et pour stériliser le matériel médical.",
+    use_i131:"Utilisé en médecine pour traiter certaines maladies de la thyroïde.",
+    use_cs137:"Produit par la fission ; on en a retrouvé après les accidents de Tchernobyl et de Fukushima.",
+    use_f18:"Émetteur de positons utilisé en imagerie médicale (TEP) pour repérer les cellules très actives.",
+    use_rn222:"Gaz radioactif naturel qui s'échappe de certains sols et peut s'accumuler dans les maisons mal aérées.",
+    use_ra226:"Étudié par Marie et Pierre Curie, qui l'ont découvert en 1898.",
+    use_u238:"L'uranium le plus abondant ; sa désintégration très lente permet de dater les roches les plus anciennes.",
+    use_pu239:"Fabriqué dans les réacteurs nucléaires ; il est lui-même fissile.",
+    labAtom:"L'atome", labTable:"Le tableau", labTitle2:"Labo du tableau périodique", labIntro2:"Huit enquêtes pour découvrir les familles d'éléments et ce qui les relie : utilise le tableau, la recherche ou le curseur pour te déplacer.", labAll2:"★ Tu as percé les secrets du tableau périodique !",
+    nrgTitle:"Énergie du noyau : formation et désintégration", nrgPerNucleon:"nucléon", nrgSingle:"Un seul proton : il n'y a rien à lier, donc pas d'énergie de liaison.",
+    nrgUnbound:"La formule indique que ce noyau ne peut pas tenir ensemble : trop de protons ou de neutrons pour la force nucléaire.",
+    nrgExplain:"C'est l'énergie de liaison : l'énergie libérée quand ces protons et ces neutrons s'assemblent pour former le noyau (et qu'il faudrait fournir pour les séparer).",
+    nrgChemA:"C'est environ", nrgChemB:"fois l'énergie d'une liaison chimique ordinaire (environ 4 eV) : voilà pourquoi l'énergie nucléaire est si puissante.",
+    nrgMeasured:"Valeur mesurée.", nrgEstim:"Estimation par la formule de Weizsäcker (précise à environ 1 %).", nrgEstimLight:"Estimation par la formule de Weizsäcker : peu précise pour les noyaux légers.",
+    nrgCurve:"Énergie de liaison par nucléon selon la masse A. Le fer et le nickel sont au sommet : ce sont les noyaux les plus liés. Fusionner des noyaux légers (dans le Soleil) ou casser des noyaux lourds (dans les centrales) rapproche du sommet et libère de l'énergie.",
+    nrgForm:"Former le noyau", nrgDecay:"Observer la désintégration",
+    nrgStable:"Ce noyau est stable : il ne se désintègre pas.", nrgRandom:"Le moment exact d'une désintégration est imprévisible : on ne connaît que la demi-vie, le temps au bout duquel la moitié des noyaux se sont transformés.",
+    dec_bminus:"Désintégration β⁻ : un neutron se transforme en proton, et le noyau éjecte un électron et un antineutrino. L'élément gagne un numéro (Z + 1).",
+    dec_bplus:"Désintégration β⁺ : un proton se transforme en neutron, et le noyau éjecte un positon (antiélectron) et un neutrino. L'élément perd un numéro (Z − 1).",
+    dec_alpha:"Désintégration α : le noyau éjecte une particule α, un noyau d'hélium 4 (2 protons et 2 neutrons). L'élément perd deux numéros (Z − 2) et sa masse diminue de 4.",
+    labTab:"Labo", labTitle:"Labo de l'atome", labIntro:"Huit petites expériences. Pour chacune : fais d'abord ta prédiction, puis manipule l'atome pour vérifier, et découvre l'explication.",
+    labList:"Toutes les activités", labQ:"Ta prédiction", labGo:"Faire l'expérience", labExp:"Expérience", labNow:"Atome affiché",
+    labObs:"Observation", labReached:"Objectif atteint !", labPredOk:"Ta prédiction était juste. Bravo !", labPredNo:"Ta prédiction ne correspondait pas — c'est ainsi qu'on apprend. La bonne réponse était",
+    labWhy:"Pourquoi ?", labNext:"Activité suivante", labRedo:"Refaire", labAll:"★ Tu as réussi toutes les activités du labo de l'atome !",
+    play:"Reprendre", pause:"Pause", speedLab:"Vitesse", realScale:"Vraie échelle", saveImg:"Image",
+    realNote:"Noyau réduit 100 fois : presque tout l'atome est du vide. Zoome au maximum pour le retrouver. Même ainsi, il reste encore 20 à 200 fois trop gros : en réalité, si l'atome avait la taille d'un stade, le noyau serait une bille au centre.",
     mOrbital:"Orbitales", orbSub:"Sous-couche", orbOne:"Orbitale", phasePlus:"signe +", phaseMinus:"signe −",
     cOrbital:"chaque orbitale est une région où l'électron a de fortes chances d'être détecté : plus les points sont serrés, plus c'est probable. Les deux couleurs donnent le signe de la fonction d'onde ; entre elles, les zones vides sont des nœuds, où la probabilité est nulle. Formes calculées pour l'atome d'hydrogène, utilisées ici comme modèle pour tous les atomes.",
     mEdu:"Vue pédagogique", mThomson:"Thomson 1904", mRutherford:"Rutherford 1911", mBohr:"Bohr 1913", mSommerfeld:"Sommerfeld 1916", mQuantum:"Quantique 1926",
@@ -1849,6 +2155,84 @@ const I18N = {
     nzGap:"Between two natural isotopes, but itself unstable: it is not found in nature.",
     nzNone:"No isotope of this element lasts in nature: all of them are radioactive.",
     modelLab:"Atomic model", shells:"Shells",
+    molRing:"Add a 6-carbon ring",
+    molTab:"Molecules", molTitle:"Molecule workshop", molIntro:"Build molecules atom by atom: the app fills in the hydrogens, checks the bonds, recognises the molecule and its family, and shows its 3D shape.",
+    molChallenges:"Challenges", molHint:"Build it with the tools below (start with \u201cClear all\u201d if needed).", molLibrary:"Library", molPick:"Choose a molecule\u2026",
+    molTools:"Tools", molAdd:"Add", molBond:"Bond", molSwap:"Change", molErase:"Erase", molClear:"Clear all", molElement:"Element",
+    molHelp_add:"Tap an empty spot to place the chosen atom, or an atom to attach the new atom to it.",
+    molHelp_bond:"Tap two atoms to bond them. Tap a bond to switch from single to double to triple.",
+    molHelp_swap:"Tap an atom to replace it with the chosen element.", molHelp_erase:"Tap an atom or a bond to erase it.",
+    molOver:"An atom (circled in red) has too many bonds: carbon takes 4, nitrogen 3, oxygen 2, hydrogen and halogens 1.",
+    molUnknown:"Molecule not in the library", molFormula:"molecular formula", molDBE:"unsaturations", molFamily:"Family", molGroups:"Groups found",
+    molDrawable:"A structure that can be drawn with correct valences is not necessarily a known, stable or makeable compound.",
+    fam_alkane:"alkane", fam_cycloalkane:"cycloalkane", fam_alkene:"alkene (C=C)", fam_alkyne:"alkyne (C\u2261C)", fam_aromatic:"aromatic compound", fam_alcohol:"alcohol (\u2013OH)", fam_phenol:"phenol",
+    fam_ether:"ether (C\u2013O\u2013C)", fam_aldehyde:"aldehyde (\u2013CHO)", fam_ketone:"ketone (C=O)", fam_acid:"carboxylic acid (\u2013COOH)", fam_ester:"ester (\u2013COO\u2013)", fam_amine:"amine (\u2013NH\u2082\u2026)",
+    fam_amide:"amide (\u2013CONH\u2082\u2026)", fam_nitrile:"nitrile (\u2013C\u2261N)", fam_halide:"organohalide", fam_thiol:"thiol (\u2013SH)", fam_sulfide:"sulfide (C\u2013S\u2013C)", fam_inorganic:"inorganic molecule",
+    alc1:"primary", alc2:"secondary", alc3:"tertiary",
+    shape_tetra:"tetrahedral", shape_pyram:"pyramidal", shape_bent4:"bent", shape_trig:"trigonal planar", shape_bent3:"bent", shape_linear:"linear",
+    mc_h2o:"Challenge 1 \u2014 Build the water molecule.", mw_h2o:"Two O\u2013H bonds, and oxygen keeps two lone pairs: they push the bonds together, hence the bent shape (\u2248 104.5\u00b0). Look at it in 3D.",
+    mc_co2:"Challenge 2 \u2014 Build carbon dioxide (hint: double bonds).", mw_co2:"O=C=O: carbon makes 4 bonds (2 double). With no lone pair on carbon, the molecule is linear (180\u00b0).",
+    mc_ch4:"Challenge 3 \u2014 Build methane.", mw_ch4:"Carbon forms 4 bonds pointing to the corners of a tetrahedron (109.5\u00b0): the basic shape of all organic chemistry.",
+    mc_nh3:"Challenge 4 \u2014 Build ammonia.", mw_nh3:"Nitrogen makes 3 bonds and keeps one lone pair: the molecule is pyramidal (\u2248 107\u00b0).",
+    mc_ethene:"Challenge 5 \u2014 Build ethene (ethylene), the smallest alkene.", mw_ethene:"The C=C double bond makes the molecule flat and reactive: it opens easily (additions) and is used to make polyethylene.",
+    mc_ethanol:"Challenge 6 \u2014 Build ethanol (C\u2082H\u2086O, with an \u2013OH group).", mw_ethanol:"CH\u2083\u2013CH\u2082\u2013OH: a primary alcohol. The \u2013OH group forms hydrogen bonds, which is why it mixes easily with water.",
+    mc_isomer:"Challenge 7 \u2014 Find ANOTHER molecule with the formula C\u2082H\u2086O besides ethanol.", mw_isomer:"Methoxymethane CH\u2083\u2013O\u2013CH\u2083: same formula, different structure. These are functional isomers: an ether and an alcohol, with very different properties (the ether boils at \u221224 \u00b0C, ethanol at 78 \u00b0C).",
+    mc_acetic:"Challenge 8 \u2014 Build ethanoic acid (the acid in vinegar).", mw_acetic:"CH\u2083\u2013COOH: the carboxyl group \u2013COOH (C=O and \u2013OH on the same carbon) releases an H\u207a ion in water: it is an acid.",
+    mc_benzene:"Challenge 9 \u2014 Build benzene: a ring of 6 carbons with 3 alternating double bonds.", mw_benzene:"Benzene is aromatic: in reality its 6 bonds are identical, because the electrons of the double bonds are shared by the whole ring (delocalisation). Alternating double bonds are just a way of writing it (Kekul\u00e9).",
+    mi_h2o:"The molecule of life: it covers 71% of the Earth's surface.", mi_co2:"Released by breathing and burning; used by plants for photosynthesis.", mi_ch4:"Main component of natural gas; a powerful greenhouse gas.",
+    mi_nh3:"Raw material for nitrogen fertilisers.", mi_ethene:"A plant hormone that ripens fruit; the basis of polyethylene.", mi_ethanol:"The alcohol in drinks, also used as a disinfectant and a fuel.",
+    mi_acetic:"Gives vinegar its sour taste.", mi_benzene:"The basic aromatic compound, toxic; many plastics and medicines are made from it.", mi_propanone:"Acetone, the solvent in nail-polish remover.",
+    mi_glycine:"The simplest amino acid, a building block of proteins.", mi_etoac:"A fruity-smelling ester used as a solvent.", mi_methanal:"Formaldehyde, a toxic preservative.",
+    labNuc:"Reactions", labTitle3:"Nuclear reactor", rxFusion:"Fusion", rxFissionT:"Fission", rxDecayT:"Decay",
+    rxFusionIntro:"Choose two or three nuclei to fuse (tap a chosen nucleus to remove it), then start the reaction.",
+    rxFamous:"Famous", rxChosen:"Chosen", rxRemove:"Remove", rxPickHint:"Add nuclei below.", rxAdd:"Add",
+    rxFissionIntro:"A neutron hits a heavy nucleus, which splits into two fragments and releases 2 or 3 neutrons. Choose the reaction.",
+    rxDecayIntro:"Choose a famous radioactive nucleus and watch it decay.",
+    rxRunFusion:"Start fusion", rxRunFission:"Start fission", rxRunDecay:"Watch", rxSeeAtom:"See this atom",
+    rxEmc2:"The products are slightly lighter than the reactants: this missing mass \u0394m has become energy, according to E = mc\u00b2 (1 u \u2248 931.5 MeV).",
+    rxEmc2Endo:"The products are heavier than the reactants: energy must be supplied; this reaction releases none.",
+    rxBarrier:"To fuse, two nuclei (both positive) must overcome their repulsion: it takes temperatures of millions of degrees, as in the core of the Sun.",
+    rxUnbound:"This nucleus cannot exist: there are not enough protons, or too many nucleons of one kind, for the nuclear force to hold them.",
+    rxEndo:"Imagined reaction (compound-nucleus estimate): it absorbs energy instead of releasing it. Beyond iron, fusion no longer yields energy.",
+    rxHypo:"Imagined reaction: the result shown is the \u201ccompound nucleus\u201d made of all the nucleons together (estimate). In reality it may also eject particles.",
+    rxFission:"The 2 or 3 neutrons released can split other nuclei: this is the chain reaction, controlled in nuclear power plants. In total (including the decay of the fragments), one fission releases about 200 MeV. Energy estimated with the Weizs\u00e4cker formula.",
+    rx_pp:"First step of fusion in the Sun: two protons form a deuterium; one proton turns into a neutron by emitting a positron and a neutrino.",
+    rx_dp:"Second step in the Sun: deuterium captures a proton and forms helium-3, emitting a gamma ray.",
+    rx_he3he3:"Last step of the proton\u2013proton chain: two helium-3 nuclei form helium-4 and give back two protons. The Sun converts about 600 million tonnes of hydrogen every second this way.",
+    rx_dt:"Deuterium\u2013tritium fusion: the reaction targeted by the ITER experimental reactor, because it is the easiest to achieve on Earth.",
+    rx_dd:"Fusion of two deuterium nuclei: one of the two possible paths, giving helium-3 and a neutron.",
+    rx_3a:"The \u201ctriple-alpha\u201d reaction: in giant stars, three helium nuclei form a carbon nucleus. The carbon in your body was made this way.",
+    rx_li7p:"The first nuclear reaction produced with a particle accelerator (Cockcroft and Walton, 1932): a proton splits lithium-7 into two helium nuclei.",
+    rx_ca:"In stars, carbon captures a helium nucleus and becomes oxygen: the origin of the oxygen you breathe.",
+    use_c14:"Used to date the remains of living things up to about 50,000 years old.",
+    use_h3:"Tritium is a fusion fuel and is used in some glowing markings.",
+    use_k40:"Naturally present in bananas and in our bodies: we are all a little radioactive.",
+    use_co60:"Used in radiotherapy and to sterilise medical equipment.",
+    use_i131:"Used in medicine to treat some thyroid diseases.",
+    use_cs137:"Produced by fission; it was found after the Chernobyl and Fukushima accidents.",
+    use_f18:"A positron emitter used in medical imaging (PET) to locate very active cells.",
+    use_rn222:"A natural radioactive gas that escapes from some soils and can build up in poorly ventilated houses.",
+    use_ra226:"Studied by Marie and Pierre Curie, who discovered it in 1898.",
+    use_u238:"The most abundant uranium; its very slow decay is used to date the oldest rocks.",
+    use_pu239:"Made in nuclear reactors; it is itself fissile.",
+    labAtom:"The atom", labTable:"The table", labTitle2:"Periodic table lab", labIntro2:"Eight investigations to discover the families of elements and what links them: use the table, the search or the slider to move around.", labAll2:"\u2605 You have uncovered the secrets of the periodic table!",
+    nrgTitle:"Nuclear energy: formation and decay", nrgPerNucleon:"nucleon", nrgSingle:"A single proton: there is nothing to bind, so no binding energy.",
+    nrgUnbound:"The formula says this nucleus cannot hold together: too many protons or neutrons for the nuclear force.",
+    nrgExplain:"This is the binding energy: the energy released when these protons and neutrons come together to form the nucleus (and the energy needed to pull them apart).",
+    nrgChemA:"That is about", nrgChemB:"times the energy of an ordinary chemical bond (about 4 eV): that is why nuclear energy is so powerful.",
+    nrgMeasured:"Measured value.", nrgEstim:"Estimate from the Weizs\u00e4cker formula (accurate to about 1%).", nrgEstimLight:"Estimate from the Weizs\u00e4cker formula: not very accurate for light nuclei.",
+    nrgCurve:"Binding energy per nucleon versus mass number A. Iron and nickel are at the top: they are the most tightly bound nuclei. Fusing light nuclei (in the Sun) or splitting heavy ones (in power plants) moves towards the top and releases energy.",
+    nrgForm:"Form the nucleus", nrgDecay:"Watch the decay",
+    nrgStable:"This nucleus is stable: it does not decay.", nrgRandom:"The exact moment of a decay is unpredictable: we only know the half-life, the time after which half of the nuclei have transformed.",
+    dec_bminus:"\u03b2\u207b decay: a neutron turns into a proton, and the nucleus emits an electron and an antineutrino. The element moves up one number (Z + 1).",
+    dec_bplus:"\u03b2\u207a decay: a proton turns into a neutron, and the nucleus emits a positron (anti-electron) and a neutrino. The element moves down one number (Z \u2212 1).",
+    dec_alpha:"\u03b1 decay: the nucleus emits an alpha particle, a helium-4 nucleus (2 protons and 2 neutrons). The element moves down two numbers (Z \u2212 2) and its mass drops by 4.",
+    labTab:"Lab", labTitle:"Atom lab", labIntro:"Eight short experiments. For each one: first make your prediction, then work on the atom to check it, and discover the explanation.",
+    labList:"All activities", labQ:"Your prediction", labGo:"Do the experiment", labExp:"Experiment", labNow:"Atom shown",
+    labObs:"Observation", labReached:"Goal reached!", labPredOk:"Your prediction was right. Well done!", labPredNo:"Your prediction did not match \u2014 that is how we learn. The right answer was",
+    labWhy:"Why?", labNext:"Next activity", labRedo:"Do it again", labAll:"\u2605 You have completed every activity in the atom lab!",
+    play:"Play", pause:"Pause", speedLab:"Speed", realScale:"True scale", saveImg:"Image",
+    realNote:"Nucleus shrunk 100 times: almost the whole atom is empty space. Zoom all the way in to find it. Even so, it is still 20 to 200 times too big: if the atom were the size of a stadium, the nucleus would be a marble in the middle.",
     mOrbital:"Orbitals", orbSub:"Subshell", orbOne:"Orbital", phasePlus:"+ sign", phaseMinus:"− sign",
     cOrbital:"each orbital is a region where the electron is likely to be detected: the denser the dots, the more likely. The two colours give the sign of the wave function; the empty zones between them are nodes, where the probability is zero. Shapes computed for the hydrogen atom, used here as a model for every atom.",
     mEdu:"Teaching view", mThomson:"Thomson 1904", mRutherford:"Rutherford 1911", mBohr:"Bohr 1913", mSommerfeld:"Sommerfeld 1916", mQuantum:"Quantum 1926",
@@ -1928,6 +2312,84 @@ const I18N = {
     nzGap:"يقع بين نظيرين طبيعيين لكنه هو نفسه غير مستقر: لا يوجد في الطبيعة.",
     nzNone:"لا يبقى أي نظير لهذا العنصر في الطبيعة: كلها مشعّة.",
     modelLab:"نموذج الذرّة", shells:"الطبقات",
+    molRing:"أضف حلقة من 6 ذرّات كربون",
+    molTab:"الجزيئات", molTitle:"ورشة الجزيئات", molIntro:"ابنِ الجزيئات ذرّةً ذرّة: يكمل التطبيق الهيدروجين، ويتحقّق من الروابط، ويتعرّف على الجزيء وعائلته، ويعرض شكله ثلاثي الأبعاد.",
+    molChallenges:"التحدّيات", molHint:"ابنِه بالأدوات أدناه (ابدأ بـ«مسح الكل» عند الحاجة).", molLibrary:"المكتبة", molPick:"اختر جزيئًا…",
+    molTools:"الأدوات", molAdd:"إضافة", molBond:"ربط", molSwap:"تغيير", molErase:"مسح", molClear:"مسح الكل", molElement:"العنصر",
+    molHelp_add:"المس مكانًا فارغًا لوضع الذرّة المختارة، أو ذرّةً لتربط بها الذرّة الجديدة.",
+    molHelp_bond:"المس ذرّتين لربطهما. المس رابطة لتحويلها من أحادية إلى ثنائية ثم ثلاثية.",
+    molHelp_swap:"المس ذرّة لاستبدالها بالعنصر المختار.", molHelp_erase:"المس ذرّة أو رابطة لمسحها.",
+    molOver:"ذرّة (محاطة بالأحمر) لها روابط أكثر من اللازم: الكربون يقبل 4، والنيتروجين 3، والأكسجين 2، والهيدروجين والهالوجينات 1.",
+    molUnknown:"جزيء غير موجود في المكتبة", molFormula:"الصيغة الجزيئية", molDBE:"درجات عدم التشبّع", molFamily:"العائلة", molGroups:"المجموعات المكتشفة",
+    molDrawable:"البنية التي يمكن رسمها بتكافؤات صحيحة ليست بالضرورة مركّبًا معروفًا أو مستقرًّا أو قابلًا للتحضير.",
+    fam_alkane:"ألكان", fam_cycloalkane:"ألكان حلقي", fam_alkene:"ألكين (C=C)", fam_alkyne:"ألكاين (C≡C)", fam_aromatic:"مركّب أروماتي", fam_alcohol:"كحول (–OH)", fam_phenol:"فينول",
+    fam_ether:"إيثر (C–O–C)", fam_aldehyde:"ألدهيد (–CHO)", fam_ketone:"كيتون (C=O)", fam_acid:"حمض كربوكسيلي (–COOH)", fam_ester:"إستر (–COO–)", fam_amine:"أمين (–NH₂…)",
+    fam_amide:"أميد (–CONH₂…)", fam_nitrile:"نتريل (–C≡N)", fam_halide:"مشتق هالوجيني", fam_thiol:"ثيول (–SH)", fam_sulfide:"كبريتيد (C–S–C)", fam_inorganic:"جزيء معدني (غير عضوي)",
+    alc1:"أولي", alc2:"ثانوي", alc3:"ثالثي",
+    shape_tetra:"رباعي السطوح", shape_pyram:"هرمي", shape_bent4:"منحنٍ", shape_trig:"مثلث مستوٍ", shape_bent3:"منحنٍ", shape_linear:"خطّي",
+    mc_h2o:"التحدّي 1 — ابنِ جزيء الماء.", mw_h2o:"رابطتان O–H، ويحتفظ الأكسجين بزوجين من الإلكترونات غير الرابطة يدفعان الرابطتين، فيكون الشكل منحنيًا (≈ 104,5°). شاهده ثلاثي الأبعاد.",
+    mc_co2:"التحدّي 2 — ابنِ ثاني أكسيد الكربون (تلميح: روابط ثنائية).", mw_co2:"O=C=O: يكوّن الكربون 4 روابط (رابطتان ثنائيتان). ولا زوج حرًّا على الكربون، فالجزيء خطّي (180°).",
+    mc_ch4:"التحدّي 3 — ابنِ الميثان.", mw_ch4:"يكوّن الكربون 4 روابط متّجهة نحو رؤوس رباعي سطوح (109,5°): الشكل الأساسي لكل الكيمياء العضوية.",
+    mc_nh3:"التحدّي 4 — ابنِ الأمونيا.", mw_nh3:"يكوّن النيتروجين 3 روابط ويحتفظ بزوج حرّ: الجزيء هرمي (≈ 107°).",
+    mc_ethene:"التحدّي 5 — ابنِ الإيثين (الإيثيلين)، أصغر الألكينات.", mw_ethene:"الرابطة الثنائية C=C تجعل الجزيء مستويًا ونشيطًا: تنفتح بسهولة (تفاعلات الإضافة) ويُصنع منه البولي إيثيلين.",
+    mc_ethanol:"التحدّي 6 — ابنِ الإيثانول (C₂H₆O، بمجموعة –OH).", mw_ethanol:"CH₃–CH₂–OH: كحول أولي. تكوّن مجموعة –OH روابط هيدروجينية، ولهذا يمتزج بسهولة بالماء.",
+    mc_isomer:"التحدّي 7 — اعثر على جزيء آخر صيغته C₂H₆O غير الإيثانول.", mw_isomer:"ميثوكسي ميثان CH₃–O–CH₃: الصيغة نفسها وبنية مختلفة. إنهما متماكبان وظيفيان: إيثر وكحول بخصائص مختلفة جدًّا (يغلي الإيثر عند −24 °C والإيثانول عند 78 °C).",
+    mc_acetic:"التحدّي 8 — ابنِ حمض الإيثانويك (حمض الخل).", mw_acetic:"CH₃–COOH: مجموعة الكربوكسيل –COOH (C=O و–OH على الكربون نفسه) تطلق أيون H⁺ في الماء: إنه حمض.",
+    mc_benzene:"التحدّي 9 — ابنِ البنزين: حلقة من 6 ذرّات كربون بثلاث روابط ثنائية متناوبة.", mw_benzene:"البنزين أروماتي: روابطه الست في الواقع متماثلة، لأن إلكترونات الروابط الثنائية مشتركة في الحلقة كلها (عدم التموضع). والروابط المتناوبة مجرّد طريقة كتابة (كيكوليه).",
+    mi_h2o:"جزيء الحياة: يغطّي 71٪ من سطح الأرض.", mi_co2:"ينطلق بالتنفّس والاحتراق، وتستعمله النباتات في التركيب الضوئي.", mi_ch4:"المكوّن الرئيسي للغاز الطبيعي، وغاز دفيئة قوي.",
+    mi_nh3:"مادة أولية للأسمدة الآزوتية.", mi_ethene:"هرمون نباتي يُنضج الثمار، وأساس البولي إيثيلين.", mi_ethanol:"كحول المشروبات، ويُستعمل أيضًا مطهّرًا ووقودًا.",
+    mi_acetic:"يعطي الخلّ طعمه الحامض.", mi_benzene:"المركّب الأروماتي الأساسي، سامّ؛ تُصنع منه بلاستيكات وأدوية كثيرة.", mi_propanone:"الأسيتون، مذيب مزيلات طلاء الأظافر.",
+    mi_glycine:"أبسط الأحماض الأمينية، لبنات البروتينات.", mi_etoac:"إستر ذو رائحة فاكهية يُستعمل مذيبًا.", mi_methanal:"الفورمالديهيد، مادة حافظة سامّة.",
+    labNuc:"التفاعلات", labTitle3:"المفاعل النووي", rxFusion:"الاندماج", rxFissionT:"الانشطار", rxDecayT:"التفكّك",
+    rxFusionIntro:"اختر نواتين أو ثلاثًا لدمجها (المس نواة مختارة لإزالتها)، ثم ابدأ التفاعل.",
+    rxFamous:"مشهورة", rxChosen:"المختارة", rxRemove:"إزالة", rxPickHint:"أضف أنوية من الأسفل.", rxAdd:"أضف",
+    rxFissionIntro:"يصطدم نيوترون بنواة ثقيلة فتنشطر إلى شظيتين وتطلق نيوترونين أو ثلاثة. اختر التفاعل.",
+    rxDecayIntro:"اختر نواة مشعّة مشهورة وشاهد تفكّكها.",
+    rxRunFusion:"ابدأ الاندماج", rxRunFission:"ابدأ الانشطار", rxRunDecay:"شاهد", rxSeeAtom:"اعرض هذه الذرّة",
+    rxEmc2:"النواتج أخفّ قليلًا من المتفاعلات: هذه الكتلة المفقودة Δm تحوّلت إلى طاقة وفق E = mc² (1 u ≈ 931,5 MeV).",
+    rxEmc2Endo:"النواتج أثقل من المتفاعلات: يلزم تزويد التفاعل بالطاقة، فهو لا يطلقها.",
+    rxBarrier:"لكي تندمج نواتان (موجبتان كلتاهما) يجب أن تتغلّبا على تنافرهما: يتطلّب ذلك درجات حرارة تبلغ ملايين الدرجات، كما في قلب الشمس.",
+    rxUnbound:"لا يمكن أن توجد هذه النواة: البروتونات غير كافية، أو النوكليونات من نوع واحد كثيرة جدًّا، فلا تستطيع القوة النووية ربطها.",
+    rxEndo:"تفاعل متخيَّل (تقدير بالنواة المركّبة): يمتصّ الطاقة بدل أن يطلقها. بعد الحديد لا يعود الاندماج يطلق طاقة.",
+    rxHypo:"تفاعل متخيَّل: النتيجة المعروضة هي «النواة المركّبة» من كل النوكليونات معًا (تقدير). وفي الواقع قد تطلق جسيمات أيضًا.",
+    rxFission:"يمكن للنيوترونات المنطلقة أن تشطر أنوية أخرى: هذا هو التفاعل المتسلسل، المضبوط في المحطات النووية. وفي المجموع (مع تفكّك الشظايا) يطلق الانشطار الواحد نحو 200 MeV. الطاقة مقدّرة بصيغة فايتسكر.",
+    rx_pp:"الخطوة الأولى للاندماج في الشمس: يكوّن بروتونان ديوتيريومًا، ويتحوّل أحدهما إلى نيوترون مع إطلاق بوزيترون ونيوترينو.",
+    rx_dp:"الخطوة الثانية في الشمس: يلتقط الديوتيريوم بروتونًا فيكوّن هيليوم 3 ويطلق أشعة غاما.",
+    rx_he3he3:"الخطوة الأخيرة من سلسلة بروتون-بروتون: تكوّن نواتا هيليوم 3 نواة هيليوم 4 وتعيدان بروتونين. وهكذا تحوّل الشمس نحو 600 مليون طن من الهيدروجين كل ثانية.",
+    rx_dt:"اندماج الديوتيريوم والتريتيوم: التفاعل الذي يستهدفه المفاعل التجريبي ITER، لأنه الأسهل تحقيقًا على الأرض.",
+    rx_dd:"اندماج نواتي ديوتيريوم: أحد المسارين الممكنين، ويعطي هيليوم 3 ونيوترونًا.",
+    rx_3a:"تفاعل «ألفا الثلاثي»: في النجوم العملاقة تكوّن ثلاث أنوية هيليوم نواة كربون. وكربون جسمك صُنع هكذا.",
+    rx_li7p:"أول تفاعل نووي أُحدث بمسرّع جسيمات (كوكروفت ووالتون، 1932): يشطر بروتون الليثيوم 7 إلى نواتي هيليوم.",
+    rx_ca:"في النجوم يلتقط الكربون نواة هيليوم فيصير أكسجينًا: ذلك أصل الأكسجين الذي تتنفّسه.",
+    use_c14:"يُستعمل لتأريخ بقايا الكائنات الحية حتى نحو 50 000 سنة.",
+    use_h3:"التريتيوم وقود للاندماج، ويُستعمل في بعض العلامات المضيئة.",
+    use_k40:"موجود طبيعيًّا في الموز وفي أجسامنا: كلنا مشعّون قليلًا.",
+    use_co60:"يُستعمل في العلاج الإشعاعي وفي تعقيم المعدّات الطبية.",
+    use_i131:"يُستعمل في الطب لعلاج بعض أمراض الغدة الدرقية.",
+    use_cs137:"ينتج عن الانشطار، ووُجد بعد حادثتي تشيرنوبيل وفوكوشيما.",
+    use_f18:"مُطلِق للبوزيترونات يُستعمل في التصوير الطبي (التصوير المقطعي بالإصدار البوزيتروني) لتحديد الخلايا النشيطة جدًّا.",
+    use_rn222:"غاز مشعّ طبيعي يتسرّب من بعض أنواع التربة وقد يتراكم في البيوت سيئة التهوية.",
+    use_ra226:"درسه ماري وبيير كوري اللذان اكتشفاه سنة 1898.",
+    use_u238:"أكثر نظائر اليورانيوم وفرة، ويُستعمل تفكّكه البطيء جدًّا لتأريخ أقدم الصخور.",
+    use_pu239:"يُصنع في المفاعلات النووية، وهو نفسه قابل للانشطار.",
+    labAtom:"الذرّة", labTable:"الجدول", labTitle2:"مختبر الجدول الدوري", labIntro2:"ثمانية تحقيقات لاكتشاف عائلات العناصر وما يربط بينها: استعمل الجدول أو البحث أو المؤشّر للتنقّل.", labAll2:"★ كشفتَ أسرار الجدول الدوري!",
+    nrgTitle:"طاقة النواة: التكوّن والتفكّك", nrgPerNucleon:"نوكليون", nrgSingle:"بروتون واحد: لا شيء يُربط، فلا توجد طاقة ربط.",
+    nrgUnbound:"تشير الصيغة إلى أن هذه النواة لا تتماسك: البروتونات أو النيوترونات كثيرة جدًّا على القوة النووية.",
+    nrgExplain:"هذه طاقة الربط: الطاقة المنطلقة عندما تتجمّع هذه البروتونات والنيوترونات لتكوين النواة (وهي الطاقة اللازمة لفصلها).",
+    nrgChemA:"أي نحو", nrgChemB:"ضعف طاقة رابطة كيميائية عادية (نحو 4 eV): لهذا السبب الطاقة النووية هائلة.",
+    nrgMeasured:"قيمة مقيسة.", nrgEstim:"تقدير بصيغة فايتسكر (دقيق بنحو 1٪).", nrgEstimLight:"تقدير بصيغة فايتسكر: قليل الدقة للأنوية الخفيفة.",
+    nrgCurve:"طاقة الربط لكل نوكليون بدلالة العدد الكتلي A. الحديد والنيكل في القمة: هما أشدّ الأنوية ترابطًا. اندماج الأنوية الخفيفة (في الشمس) أو انشطار الثقيلة (في المحطات) يقرّب من القمة ويطلق الطاقة.",
+    nrgForm:"كوِّن النواة", nrgDecay:"شاهد التفكّك",
+    nrgStable:"هذه النواة مستقرة: لا تتفكّك.", nrgRandom:"لحظة التفكّك بالضبط لا يمكن التنبؤ بها: نعرف فقط عمر النصف، أي المدة التي يتحوّل بعدها نصف الأنوية.",
+    dec_bminus:"تفكّك β⁻: يتحوّل نيوترون إلى بروتون، وتطلق النواة إلكترونًا ومضادّ نيوترينو. يزداد العدد الذري بواحد (Z + 1).",
+    dec_bplus:"تفكّك β⁺: يتحوّل بروتون إلى نيوترون، وتطلق النواة بوزيترونًا (إلكترونًا مضادًّا) ونيوترينو. ينقص العدد الذري بواحد (Z − 1).",
+    dec_alpha:"تفكّك α: تطلق النواة جسيم ألفا، أي نواة هيليوم 4 (بروتونان ونيوترونان). ينقص العدد الذري باثنين (Z − 2) وتنقص الكتلة بـ 4.",
+    labTab:"المختبر", labTitle:"مختبر الذرّة", labIntro:"ثماني تجارب قصيرة. في كل واحدة: قدّم توقّعك أولًا، ثم عدّل الذرّة لتتحقّق، واكتشف التفسير.",
+    labList:"كل الأنشطة", labQ:"توقّعك", labGo:"أجرِ التجربة", labExp:"التجربة", labNow:"الذرّة المعروضة",
+    labObs:"الملاحظة", labReached:"تحقّق الهدف!", labPredOk:"كان توقّعك صحيحًا. أحسنت!", labPredNo:"لم يكن توقّعك مطابقًا — وهكذا نتعلّم. الإجابة الصحيحة هي",
+    labWhy:"لماذا؟", labNext:"النشاط التالي", labRedo:"أعد المحاولة", labAll:"★ أنجزتَ كل أنشطة مختبر الذرّة!",
+    play:"تشغيل", pause:"إيقاف مؤقت", speedLab:"السرعة", realScale:"المقياس الحقيقي", saveImg:"صورة",
+    realNote:"صُغّرت النواة 100 مرة: الذرّة كلها تقريبًا فراغ. كبّر إلى أقصى حد لتجدها. ومع ذلك تبقى أكبر من حجمها الحقيقي بـ 20 إلى 200 مرة: لو كانت الذرّة بحجم ملعب لكانت النواة كُريّة في وسطه.",
     mOrbital:"المدارات الذرية", orbSub:"الغلاف الفرعي", orbOne:"المدار", phasePlus:"إشارة +", phaseMinus:"إشارة −",
     cOrbital:"كل مدار منطقة يُحتمل بقوة أن يُرصَد فيها الإلكترون: كلما تكاثفت النقاط زاد الاحتمال. يدل اللونان على إشارة الدالة الموجية، والمناطق الفارغة بينهما عُقَد احتمالها منعدم. الأشكال محسوبة لذرّة الهيدروجين، وتُستعمل هنا نموذجًا لكل الذرّات.",
     mEdu:"عرض تعليمي", mThomson:"طومسون 1904", mRutherford:"رذرفورد 1911", mBohr:"بور 1913", mSommerfeld:"زومرفلد 1916", mQuantum:"الكمّي 1926",
@@ -2509,7 +2971,7 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "35";
+const APP_VERSION = "40";
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -2529,6 +2991,8 @@ function readDeepLink() {
     const l = p.get("l");
     if (l === "fr" || l === "en" || l === "ar") out.lang = l;
     if (p.get("mode") === "defi") out.mode = "defi";
+    if (p.get("mode") === "labo") out.mode = "labo";
+    if (p.get("mode") === "mol") out.mode = "mol";
   } catch (e) {}
   return out;
 }
@@ -2804,6 +3268,1356 @@ function Icon({ name, size = 18 }) {
   );
 }
 
+/* ===================== Énergie du noyau et désintégrations =====================
+   Énergie de liaison B : énergie libérée quand les nucléons s'assemblent (et qu'il faudrait
+   fournir pour les séparer). Valeurs mesurées (AME) pour quelques noyaux ; sinon estimation
+   par la formule semi-empirique de Weizsäcker (précise à ~1 % au-delà de A ≈ 20). */
+const B_MEASURED = {
+  "1-2": 2.2246, "1-3": 8.4818, "2-3": 7.7180, "2-4": 28.2957, "3-6": 31.9940, "3-7": 39.2446,
+  "4-9": 58.1650, "5-10": 64.7507, "5-11": 76.2050, "6-12": 92.1618, "6-13": 97.1081, "6-14": 105.2845,
+  "7-14": 104.6587, "7-15": 115.4919, "8-16": 127.6193, "8-17": 131.7624, "8-18": 139.8071,
+  "26-56": 492.254, "28-62": 545.259, "92-235": 1783.87, "92-238": 1801.69,
+};
+function semfB(Z, N) {
+  const A = Z + N;
+  if (A < 2) return 0;
+  const pair = (Z % 2 === 0 && N % 2 === 0) ? 1 : (Z % 2 === 1 && N % 2 === 1) ? -1 : 0;
+  return 15.75 * A - 17.8 * Math.pow(A, 2 / 3) - 0.711 * Z * (Z - 1) / Math.cbrt(A)
+       - 23.7 * (A - 2 * Z) * (A - 2 * Z) / A + pair * 11.18 / Math.sqrt(A);
+}
+function bindingOf(Z, N) {
+  const k = `${Z}-${Z + N}`;
+  if (B_MEASURED[k] !== undefined) return { B: B_MEASURED[k], measured: true };
+  return { B: semfB(Z, N), measured: false };
+}
+// Z le plus stable pour un nombre de masse A (vallée de stabilité)
+const zStable = (A) => A / (1.98 + 0.0155 * Math.pow(A, 2 / 3));
+// Mode de désintégration le plus probable (simplifié) : null si le noyau est stable
+function decayModeOf(Z, N, natural, radioactive) {
+  const A = Z + N;
+  if (A < 2) return null;
+  if (natural && !radioactive) return null;
+  if (Z >= 84 && N <= 1.6 * Z) return "alpha";
+  const ns = Object.keys(NATURAL_ABUND[Z] || {}).map((a) => +a - Z);
+  if (ns.length && !(natural && radioactive)) {
+    if (N > Math.max(...ns)) return "bminus";
+    if (N < Math.min(...ns)) return "bplus";
+  }
+  return Z < zStable(A) ? "bminus" : "bplus";
+}
+const DECAY_DAUGHTER = { bminus: [1, -1], bplus: [-1, 1], alpha: [-2, -2] };
+const fmtMeV = (x, lang) => (Math.abs(x) >= 100 ? x.toFixed(0) : x.toFixed(1)).replace(".", lang === "en" ? "." : ",");
+
+function BindingCurve({ Z, N }) {
+  const W = 300, H = 190, x0 = 30, y0 = 10, w = 258, h = 150;
+  const X = (a) => x0 + (a / 240) * w, Y = (b) => y0 + h - (b / 9.5) * h;
+  let d = "";
+  for (let A = 12; A <= 240; A += 2) {
+    const z = zStable(A);   // courbe lissée : vallée de stabilité, sans le terme d'appariement
+    const bb = (15.75 * A - 17.8 * Math.pow(A, 2 / 3) - 0.711 * z * (z - 1) / Math.cbrt(A) - 23.7 * (A - 2 * z) * (A - 2 * z) / A) / A;
+    d += (d ? "L" : "M") + X(A).toFixed(1) + " " + Y(bb).toFixed(1);
+  }
+  const light = Object.keys(B_MEASURED).map((k) => { const [z, a] = k.split("-").map(Number); return [a, B_MEASURED[k] / a]; }).filter(([a]) => a < 20);
+  const A = Z + N, me = A >= 2 ? bindingOf(Z, N).B / A : 0;
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="cq-nz-svg" role="img" dir="ltr" aria-label="B/A">
+      <rect x={x0} y={y0} width={w} height={h} className="cq-nz-frame" />
+      {[2, 4, 6, 8].map((b) => <line key={b} x1={x0} x2={x0 + w} y1={Y(b)} y2={Y(b)} className="cq-nz-grid" />)}
+      <path d={d} className="cq-be-curve" />
+      {light.map(([a, b], i) => <circle key={i} cx={X(a)} cy={Y(b)} r="2.2" className="cq-be-pt" />)}
+      <circle cx={X(56)} cy={Y(492.254 / 56)} r="3" className="cq-be-fe" />
+      <text x={X(56)} y={Y(492.254 / 56) - 7} className="cq-nz-eqlbl" textAnchor="middle">Fe</text>
+      {me > 0 && <><circle cx={X(A)} cy={Y(me)} r="6" className="cq-nz-you-ring" /><circle cx={X(A)} cy={Y(me)} r="3.2" className="cq-nz-you" /></>}
+      {[0, 60, 120, 180, 240].map((a) => <text key={a} x={X(a)} y={y0 + h + 12} className="cq-nz-tick" textAnchor="middle">{a}</text>)}
+      {[0, 4, 8].map((b) => <text key={b} x={x0 - 5} y={Y(b) + 3.5} className="cq-nz-tick" textAnchor="end">{b}</text>)}
+      <text x={x0 + w} y={y0 + h + 24} className="cq-nz-ax" textAnchor="end">A →</text>
+      <text x={x0 + w - 4} y={y0 + h - 8} className="cq-nz-ax" textAnchor="end">B/A (MeV)</text>
+    </svg>
+  );
+}
+
+function NuclearPanel({ Z, N, natural, radioactive, L, lang, lastDecay }) {
+  const A = Z + N;
+  const { B, measured } = bindingOf(Z, N);
+  const mode = decayModeOf(Z, N, natural, radioactive);
+  const fire = (kind) => {
+    try { window.dispatchEvent(new CustomEvent("cq:nuclear", { detail: { kind, mode } })); } catch (e) {}
+    try { document.querySelector("svg.cq-atom").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+  };
+  // comparaison : une liaison chimique ordinaire libère environ 4 eV (1 MeV = 1 000 000 eV)
+  const chem = B > 0 ? Math.round((B * 1e6) / 4 / 1000) * 1000 : 0;
+  const loc = lang === "ar" ? "ar-u-nu-latn" : lang === "en" ? "en-US" : "fr-FR";
+  return (
+    <details className="cq-nz cq-nrg">
+      <summary>{L.nrgTitle}</summary>
+      <div className="cq-nrg-body">
+        {A < 2 && <p className="cq-nz-txt">{L.nrgSingle}</p>}
+        {A >= 2 && B <= 0 && <p className="cq-nz-txt">{L.nrgUnbound}</p>}
+        {A >= 2 && B > 0 && (
+          <>
+            <p className="cq-nrg-big" dir="ltr"><b>{measured ? "" : "≈ "}{fmtMeV(B, lang)} MeV</b> <span>· {fmtMeV(B / A, lang)} MeV / {L.nrgPerNucleon}</span></p>
+            <p className="cq-nz-txt">{L.nrgExplain}{chem >= 1 && <> {L.nrgChemA} <b dir="ltr">{chem.toLocaleString(loc)}</b> {L.nrgChemB}</>}</p>
+            <p className="cq-nrg-src">{measured ? L.nrgMeasured : (A < 20 ? L.nrgEstimLight : L.nrgEstim)}</p>
+          </>
+        )}
+        <BindingCurve Z={Z} N={N} />
+        <p className="cq-nz-txt">{L.nrgCurve}</p>
+        <div className="cq-nrg-btns">
+          {A >= 2 && B > 0 && <button type="button" className="cq-lab-go" onClick={() => fire("form")}>✦ {L.nrgForm}</button>}
+          {mode && <button type="button" className="cq-anim-btn cq-nrg-decay" onClick={() => fire("decay")}>☢ {L.nrgDecay}</button>}
+        </div>
+        {mode ? <p className="cq-nz-txt">{L["dec_" + mode]} {L.nrgRandom}</p> : (A >= 2 && <p className="cq-nz-txt">{L.nrgStable}</p>)}
+        {lastDecay && <p className="cq-nrg-last" dir="auto">☢ {lastDecay}</p>}
+      </div>
+    </details>
+  );
+}
+
+/* ===================== LABO : activités guidées =====================
+   Chaque activité suit la démarche scientifique : question → prédiction → expérience
+   (l'élève manipule l'atome avec les commandes habituelles) → observation → explication.
+   L'objectif est vérifié en direct sur l'état réel de l'atome (Z, neutrons N, charge q). */
+const LAB = [
+  { id: "identite", start: 6, goal: (s) => s.Z === 7, ans: 1,
+    fr: { title: "Qu'est-ce qui fait l'identité d'un atome ?",
+      ask: "Si tu ajoutes un proton au noyau du carbone, que devient l'atome ?",
+      opts: ["Toujours du carbone, juste plus lourd", "Un autre élément", "Un ion de carbone"],
+      task: "Ajoute un proton au carbone avec le bouton « + Proton ».",
+      done: "L'atome est devenu de l'azote : 7 protons.",
+      why: "C'est le nombre de protons (le numéro atomique Z) qui fixe l'identité d'un élément. Changer Z, c'est changer d'élément. Aucune réaction chimique ne peut le faire : il faut une réaction nucléaire." },
+    en: { title: "What gives an atom its identity?",
+      ask: "If you add a proton to a carbon nucleus, what does the atom become?",
+      opts: ["Still carbon, just heavier", "A different element", "A carbon ion"],
+      task: "Add a proton to carbon with the “+ Proton” button.",
+      done: "The atom has become nitrogen: 7 protons.",
+      why: "The number of protons (the atomic number Z) sets the identity of an element. Change Z and you change the element. No chemical reaction can do that: it takes a nuclear reaction." },
+    ar: { title: "ما الذي يحدّد هوية الذرّة؟",
+      ask: "إذا أضفتَ بروتونًا إلى نواة الكربون، ماذا تصبح الذرّة؟",
+      opts: ["تبقى كربونًا لكنها أثقل", "عنصرًا آخر", "أيونًا للكربون"],
+      task: "أضف بروتونًا إلى الكربون بالزر «+ بروتون».",
+      done: "صارت الذرّة نيتروجينًا: 7 بروتونات.",
+      why: "عدد البروتونات (العدد الذري Z) هو الذي يحدّد هوية العنصر. تغيير Z يعني تغيير العنصر. لا يستطيع أي تفاعل كيميائي ذلك: يلزم تفاعل نووي." } },
+
+  { id: "c14", start: 6, goal: (s) => s.Z === 6 && s.N === 8, ans: 1,
+    fr: { title: "Fabrique le carbone 14",
+      ask: "Par rapport au carbone 12, le carbone 14 a de plus…",
+      opts: ["des protons", "des neutrons", "des électrons"],
+      task: "Ajoute des neutrons au carbone jusqu'à obtenir le carbone 14 (6 protons + 8 neutrons).",
+      done: "Voici le carbone 14 : 6 protons et 8 neutrons. C'est toujours du carbone, mais plus lourd.",
+      why: "Les isotopes d'un élément ont le même nombre de protons, mais pas le même nombre de neutrons. Leur chimie est presque la même. Le carbone 14 est radioactif : sa lente disparition permet de dater des restes vieux de quelques dizaines de milliers d'années." },
+    en: { title: "Make carbon-14",
+      ask: "Compared with carbon-12, carbon-14 has more…",
+      opts: ["protons", "neutrons", "electrons"],
+      task: "Add neutrons to carbon until you get carbon-14 (6 protons + 8 neutrons).",
+      done: "Here is carbon-14: 6 protons and 8 neutrons. Still carbon, but heavier.",
+      why: "Isotopes of an element have the same number of protons but different numbers of neutrons. Their chemistry is almost the same. Carbon-14 is radioactive: its slow decay is used to date remains up to a few tens of thousands of years old." },
+    ar: { title: "اصنع الكربون 14",
+      ask: "مقارنةً بالكربون 12، يحتوي الكربون 14 على عدد أكبر من…",
+      opts: ["البروتونات", "النيوترونات", "الإلكترونات"],
+      task: "أضف نيوترونات إلى الكربون حتى تحصل على الكربون 14 (6 بروتونات + 8 نيوترونات).",
+      done: "هذا هو الكربون 14: 6 بروتونات و8 نيوترونات. ما زال كربونًا لكنه أثقل.",
+      why: "لنظائر العنصر الواحد العدد نفسه من البروتونات وعدد مختلف من النيوترونات، وكيمياؤها متقاربة جدًّا. الكربون 14 مشعّ: يُستعمل تناقصه البطيء لتأريخ بقايا يصل عمرها إلى بضع عشرات الآلاف من السنين." } },
+
+  { id: "deuterium", start: 1, goal: (s) => s.Z === 1 && s.N === 1, ans: 1,
+    fr: { title: "L'hydrogène lourd",
+      ask: "Le deutérium, ou « hydrogène lourd », est formé de…",
+      opts: ["2 protons", "1 proton et 1 neutron", "1 proton et 2 électrons"],
+      task: "Ajoute un neutron au noyau de l'hydrogène.",
+      done: "Voici le deutérium : 1 proton et 1 neutron. C'est toujours de l'hydrogène.",
+      why: "Le deutérium est un isotope stable de l'hydrogène ; l'eau faite avec lui s'appelle l'« eau lourde ». Dans le Soleil, la fusion des noyaux d'hydrogène passe par le deutérium et produit de l'hélium : c'est la source de la lumière solaire." },
+    en: { title: "Heavy hydrogen",
+      ask: "Deuterium, or “heavy hydrogen”, is made of…",
+      opts: ["2 protons", "1 proton and 1 neutron", "1 proton and 2 electrons"],
+      task: "Add a neutron to the hydrogen nucleus.",
+      done: "Here is deuterium: 1 proton and 1 neutron. Still hydrogen.",
+      why: "Deuterium is a stable isotope of hydrogen; water made with it is called “heavy water”. In the Sun, the fusion of hydrogen nuclei goes through deuterium and produces helium: that is the source of sunlight." },
+    ar: { title: "الهيدروجين الثقيل",
+      ask: "يتكوّن الديوتيريوم، أو «الهيدروجين الثقيل»، من…",
+      opts: ["بروتونين", "بروتون ونيوترون", "بروتون وإلكترونين"],
+      task: "أضف نيوترونًا إلى نواة الهيدروجين.",
+      done: "هذا هو الديوتيريوم: بروتون واحد ونيوترون واحد. ما زال هيدروجينًا.",
+      why: "الديوتيريوم نظير مستقر للهيدروجين، ويُسمّى الماء المكوَّن منه «الماء الثقيل». في الشمس يمرّ اندماج أنوية الهيدروجين بالديوتيريوم وينتج الهيليوم: ذلك مصدر ضوء الشمس." } },
+
+  { id: "na", start: 11, goal: (s) => s.Z === 11 && s.q === 1, ans: 1,
+    fr: { title: "Fabrique l'ion sodium Na⁺",
+      ask: "Pour transformer l'atome de sodium en ion Na⁺, il faut…",
+      opts: ["ajouter un électron", "retirer un électron", "ajouter un proton"],
+      task: "Retire un électron au sodium (bouton − des électrons).",
+      done: "Na⁺ : 11 protons et 10 électrons, donc une charge +1.",
+      why: "Un électron porte une charge négative : en perdre un rend l'atome positif. Le sodium perd facilement son unique électron externe (3s¹) et prend alors la structure électronique du néon, très stable." },
+    en: { title: "Make the sodium ion Na⁺",
+      ask: "To turn a sodium atom into the Na⁺ ion, you must…",
+      opts: ["add an electron", "remove an electron", "add a proton"],
+      task: "Remove an electron from sodium (the electrons − button).",
+      done: "Na⁺: 11 protons and 10 electrons, so a +1 charge.",
+      why: "An electron carries a negative charge: losing one makes the atom positive. Sodium easily loses its single outer electron (3s¹) and then has the electron structure of neon, which is very stable." },
+    ar: { title: "اصنع أيون الصوديوم Na⁺",
+      ask: "لتحويل ذرّة الصوديوم إلى الأيون Na⁺ يجب…",
+      opts: ["إضافة إلكترون", "نزع إلكترون", "إضافة بروتون"],
+      task: "انزع إلكترونًا من الصوديوم (زر − للإلكترونات).",
+      done: "Na⁺: 11 بروتونًا و10 إلكترونات، أي شحنة +1.",
+      why: "يحمل الإلكترون شحنة سالبة، ففقدانه يجعل الذرّة موجبة. يفقد الصوديوم بسهولة إلكترونه الخارجي الوحيد (3s¹) فيصير له التركيب الإلكتروني للنيون، وهو مستقر جدًّا." } },
+
+  { id: "cl", start: 17, goal: (s) => s.Z === 17 && s.q === -1, ans: 2,
+    fr: { title: "Fabrique l'ion chlorure Cl⁻",
+      ask: "Combien d'électrons possède l'ion chlorure Cl⁻ ?",
+      opts: ["16", "17", "18"],
+      task: "Ajoute un électron au chlore (bouton + des électrons).",
+      done: "Cl⁻ : 17 protons et 18 électrons, donc une charge −1.",
+      why: "Le chlore a 7 électrons sur sa couche externe ; en gagnant un électron, il en a 8, comme l'argon. Les ions Na⁺ et Cl⁻ s'attirent fortement : ensemble, ils forment le sel de cuisine, NaCl." },
+    en: { title: "Make the chloride ion Cl⁻",
+      ask: "How many electrons does the chloride ion Cl⁻ have?",
+      opts: ["16", "17", "18"],
+      task: "Add an electron to chlorine (the electrons + button).",
+      done: "Cl⁻: 17 protons and 18 electrons, so a −1 charge.",
+      why: "Chlorine has 7 electrons in its outer shell; by gaining one, it has 8, like argon. Na⁺ and Cl⁻ ions attract each other strongly: together they make table salt, NaCl." },
+    ar: { title: "اصنع أيون الكلوريد Cl⁻",
+      ask: "كم إلكترونًا يحتوي أيون الكلوريد Cl⁻؟",
+      opts: ["16", "17", "18"],
+      task: "أضف إلكترونًا إلى الكلور (زر + للإلكترونات).",
+      done: "Cl⁻: 17 بروتونًا و18 إلكترونًا، أي شحنة −1.",
+      why: "للكلور 7 إلكترونات في طبقته الخارجية، وباكتساب إلكترون يصير له 8 مثل الأرغون. يتجاذب الأيونان Na⁺ وCl⁻ بقوة، ويكوّنان معًا ملح الطعام NaCl." } },
+
+  { id: "ca", start: 20, goal: (s) => s.Z === 20 && s.q === 2, ans: 1,
+    fr: { title: "L'ion des os : Ca²⁺",
+      ask: "Le calcium a 2 électrons sur sa couche externe. Combien en perd-il pour devenir stable ?",
+      opts: ["1", "2", "3"],
+      task: "Transforme le calcium en ion Ca²⁺.",
+      done: "Ca²⁺ : 20 protons et 18 électrons, donc une charge +2.",
+      why: "En perdant ses 2 électrons externes, le calcium prend la structure de l'argon. L'ion Ca²⁺ se trouve dans les os, les dents, les coquillages et le calcaire." },
+    en: { title: "The bone ion: Ca²⁺",
+      ask: "Calcium has 2 electrons in its outer shell. How many does it lose to become stable?",
+      opts: ["1", "2", "3"],
+      task: "Turn calcium into the Ca²⁺ ion.",
+      done: "Ca²⁺: 20 protons and 18 electrons, so a +2 charge.",
+      why: "By losing its 2 outer electrons, calcium takes the structure of argon. The Ca²⁺ ion is found in bones, teeth, shells and limestone." },
+    ar: { title: "أيون العظام: Ca²⁺",
+      ask: "للكالسيوم إلكترونان في طبقته الخارجية. كم إلكترونًا يفقد ليصير مستقرًّا؟",
+      opts: ["1", "2", "3"],
+      task: "حوّل الكالسيوم إلى الأيون Ca²⁺.",
+      done: "Ca²⁺: 20 بروتونًا و18 إلكترونًا، أي شحنة +2.",
+      why: "بفقدان إلكترونيه الخارجيين يأخذ الكالسيوم تركيب الأرغون. يوجد الأيون Ca²⁺ في العظام والأسنان والأصداف والحجر الجيري." } },
+
+  { id: "famille", start: 11, goal: (s) => [3, 19, 37, 55, 87].includes(s.Z), ans: 1,
+    fr: { title: "La famille du sodium",
+      ask: "Qu'ont en commun les éléments d'une même colonne du tableau périodique ?",
+      opts: ["La même masse", "Le même nombre d'électrons sur la couche externe", "Le même nombre de neutrons"],
+      task: "Va sur un autre élément qui a, comme le sodium, un seul électron sur sa couche externe (le bouton « Couche externe » t'aide à vérifier).",
+      done: "Bravo : cet élément est de la même famille que le sodium, les métaux alcalins.",
+      why: "Lithium, sodium, potassium, rubidium, césium, francium : tous ont 1 électron externe et tous réagissent vivement avec l'eau. Le tableau périodique range les éléments pour que ceux d'une même colonne se ressemblent. L'hydrogène a aussi 1 électron externe, mais ce n'est pas un métal : c'est une exception." },
+    en: { title: "Sodium's family",
+      ask: "What do elements in the same column of the periodic table have in common?",
+      opts: ["The same mass", "The same number of outer-shell electrons", "The same number of neutrons"],
+      task: "Go to another element that, like sodium, has a single electron in its outer shell (the “Outer shell” button helps you check).",
+      done: "Well done: this element belongs to sodium's family, the alkali metals.",
+      why: "Lithium, sodium, potassium, rubidium, caesium, francium: all have 1 outer electron and all react strongly with water. The periodic table is arranged so that elements in the same column are alike. Hydrogen also has 1 outer electron, but it is not a metal: it is an exception." },
+    ar: { title: "عائلة الصوديوم",
+      ask: "ما الذي تشترك فيه عناصر العمود الواحد في الجدول الدوري؟",
+      opts: ["الكتلة نفسها", "العدد نفسه من إلكترونات الطبقة الخارجية", "العدد نفسه من النيوترونات"],
+      task: "انتقل إلى عنصر آخر له، مثل الصوديوم، إلكترون واحد في طبقته الخارجية (يساعدك زر «الطبقة الخارجية» على التحقق).",
+      done: "أحسنت: هذا العنصر من عائلة الصوديوم، الفلزات القلوية.",
+      why: "الليثيوم والصوديوم والبوتاسيوم والروبيديوم والسيزيوم والفرانسيوم: لكلٍّ منها إلكترون خارجي واحد، وكلها تتفاعل بشدة مع الماء. رُتّب الجدول الدوري بحيث تتشابه عناصر العمود الواحد. للهيدروجين أيضًا إلكترون خارجي واحد، لكنه ليس فلزًّا: إنه استثناء." } },
+
+  { id: "instable", start: 8, goal: (s) => s.Z === 8 && s.N >= 11, ans: 1,
+    fr: { title: "Rends un noyau instable",
+      ask: "Que se passe-t-il quand un noyau a beaucoup trop de neutrons ?",
+      opts: ["Il reste stable", "Il devient radioactif", "Il perd aussitôt ses électrons"],
+      task: "Ajoute des neutrons à l'oxygène jusqu'à sortir des isotopes naturels (ouvre la carte N–Z dans la partie Noyau pour suivre le point).",
+      done: "Tu as dépassé les isotopes naturels de l'oxygène : ce noyau est instable.",
+      why: "L'oxygène naturel a 8, 9 ou 10 neutrons. Avec trop de neutrons, le noyau se transforme : un neutron devient un proton en émettant un électron (désintégration β⁻). En moins d'une minute, la moitié des noyaux d'oxygène 19 sont devenus du fluor 19." },
+    en: { title: "Make a nucleus unstable",
+      ask: "What happens when a nucleus has far too many neutrons?",
+      opts: ["It stays stable", "It becomes radioactive", "It immediately loses its electrons"],
+      task: "Add neutrons to oxygen until you leave the natural isotopes (open the N–Z map in the Nucleus section to follow the dot).",
+      done: "You have gone past oxygen's natural isotopes: this nucleus is unstable.",
+      why: "Natural oxygen has 8, 9 or 10 neutrons. With too many neutrons, the nucleus transforms: a neutron turns into a proton by emitting an electron (β⁻ decay). In under a minute, half of the oxygen-19 nuclei have become fluorine-19." },
+    ar: { title: "اجعل النواة غير مستقرة",
+      ask: "ماذا يحدث عندما تحتوي النواة على عدد كبير جدًّا من النيوترونات؟",
+      opts: ["تبقى مستقرة", "تصبح مشعّة", "تفقد إلكتروناتها فورًا"],
+      task: "أضف نيوترونات إلى الأكسجين حتى تتجاوز النظائر الطبيعية (افتح خريطة N–Z في قسم النواة لتتابع النقطة).",
+      done: "تجاوزتَ النظائر الطبيعية للأكسجين: هذه النواة غير مستقرة.",
+      why: "للأكسجين الطبيعي 8 أو 9 أو 10 نيوترونات. وعند زيادة النيوترونات تتحوّل النواة: يتحوّل نيوترون إلى بروتون مع إطلاق إلكترون (تفكك β⁻). وفي أقل من دقيقة يتحوّل نصف أنوية الأكسجين 19 إلى فلور 19." } },
+];
+
+// Labo du tableau périodique : familles, périodes et liens entre les familles
+const LAB_TABLE = [
+  { id: "t-periode", start: 10, goal: (s) => s.Z === 11, ans: 1,
+    fr: { title: "Pourquoi une nouvelle ligne ?",
+      ask: "Au néon (Z = 10), la couche L est pleine. Si tu ajoutes un proton, où va le nouvel électron ?",
+      opts: ["Encore sur la couche L", "Sur une nouvelle couche, M", "Dans le noyau"],
+      task: "Ajoute un proton au néon.",
+      done: "Le sodium ouvre une nouvelle ligne du tableau (la période 3) : son 11e électron occupe la couche M.",
+      why: "Chaque ligne du tableau (une période) correspond au remplissage d'une nouvelle couche. Le néon termine la période 2 ; le sodium commence la période 3, et c'est pourquoi il repart tout à gauche." },
+    en: { title: "Why a new row?",
+      ask: "In neon (Z = 10), the L shell is full. If you add a proton, where does the new electron go?",
+      opts: ["Still in the L shell", "Into a new shell, M", "Into the nucleus"],
+      task: "Add a proton to neon.",
+      done: "Sodium starts a new row of the table (period 3): its 11th electron is in the M shell.",
+      why: "Each row of the table (a period) corresponds to filling a new shell. Neon ends period 2; sodium starts period 3, which is why it goes back to the far left." },
+    ar: { title: "لماذا سطر جديد؟",
+      ask: "في النيون (Z = 10) الطبقة L ممتلئة. إذا أضفتَ بروتونًا، أين يذهب الإلكترون الجديد؟",
+      opts: ["إلى الطبقة L أيضًا", "إلى طبقة جديدة هي M", "إلى النواة"],
+      task: "أضف بروتونًا إلى النيون.",
+      done: "يبدأ الصوديوم سطرًا جديدًا في الجدول (الدورة 3): إلكترونه الحادي عشر في الطبقة M.",
+      why: "كل سطر في الجدول (دورة) يوافق ملء طبقة جديدة. ينهي النيون الدورة 2، ويبدأ الصوديوم الدورة 3، ولهذا يعود إلى أقصى اليسار." } },
+
+  { id: "t-gaz-nobles", start: 9, goal: (s) => [2, 10, 18, 36, 54, 86].includes(s.Z), ans: 1,
+    fr: { title: "Les gaz nobles, les solitaires",
+      ask: "Pourquoi les gaz nobles (hélium, néon, argon…) ne réagissent-ils presque pas ?",
+      opts: ["Ils sont trop légers", "Leur couche externe est complète", "Ils n'ont pas d'électrons"],
+      task: "Trouve un gaz noble : la dernière colonne du tableau.",
+      done: "Tu es sur un gaz noble : sa couche externe est complète.",
+      why: "Une couche externe complète est très stable : ces atomes n'ont « besoin » ni de gagner ni de perdre d'électrons. On les utilise là où il ne faut aucune réaction : l'argon dans les ampoules et les soudures, l'hélium dans les ballons." },
+    en: { title: "Noble gases, the loners",
+      ask: "Why do noble gases (helium, neon, argon…) hardly react?",
+      opts: ["They are too light", "Their outer shell is full", "They have no electrons"],
+      task: "Find a noble gas: the last column of the table.",
+      done: "You are on a noble gas: its outer shell is full.",
+      why: "A full outer shell is very stable: these atoms do not “need” to gain or lose electrons. They are used wherever no reaction is wanted: argon in light bulbs and welding, helium in balloons." },
+    ar: { title: "الغازات النبيلة، المنعزلة",
+      ask: "لماذا لا تكاد الغازات النبيلة (الهيليوم، النيون، الأرغون…) تتفاعل؟",
+      opts: ["لأنها خفيفة جدًّا", "لأن طبقتها الخارجية مكتملة", "لأنها بلا إلكترونات"],
+      task: "اعثر على غاز نبيل: العمود الأخير من الجدول.",
+      done: "أنت على غاز نبيل: طبقته الخارجية مكتملة.",
+      why: "الطبقة الخارجية المكتملة مستقرة جدًّا: لا «تحتاج» هذه الذرّات إلى اكتساب إلكترونات ولا إلى فقدانها. تُستعمل حيث لا يُراد أي تفاعل: الأرغون في المصابيح واللحام، والهيليوم في البالونات." } },
+
+  { id: "t-halogenes", start: 9, goal: (s) => [17, 35, 53, 85].includes(s.Z), ans: 1,
+    fr: { title: "Les halogènes, les voleurs d'électrons",
+      ask: "Le fluor, le chlore, le brome et l'iode forment la famille des halogènes. Combien d'électrons ont-ils sur leur couche externe ?",
+      opts: ["1", "7", "8"],
+      task: "Trouve un halogène autre que le fluor : l'avant-dernière colonne.",
+      done: "Cet halogène a 7 électrons externes, comme le fluor.",
+      why: "Avec 7 électrons externes, il ne leur en manque qu'un pour ressembler à un gaz noble : ils en captent un très facilement. Ce sont des éléments très réactifs ; le chlore désinfecte l'eau, l'iode sert d'antiseptique." },
+    en: { title: "Halogens, the electron thieves",
+      ask: "Fluorine, chlorine, bromine and iodine form the halogen family. How many electrons do they have in their outer shell?",
+      opts: ["1", "7", "8"],
+      task: "Find a halogen other than fluorine: the second-to-last column.",
+      done: "This halogen has 7 outer electrons, like fluorine.",
+      why: "With 7 outer electrons, they are only one short of a noble gas: they grab one very easily. They are very reactive elements; chlorine disinfects water, iodine is used as an antiseptic." },
+    ar: { title: "الهالوجينات، سارقة الإلكترونات",
+      ask: "يكوّن الفلور والكلور والبروم واليود عائلة الهالوجينات. كم إلكترونًا في طبقتها الخارجية؟",
+      opts: ["1", "7", "8"],
+      task: "اعثر على هالوجين غير الفلور: العمود ما قبل الأخير.",
+      done: "لهذا الهالوجين 7 إلكترونات خارجية، مثل الفلور.",
+      why: "بسبعة إلكترونات خارجية لا ينقصها إلا إلكترون واحد لتشبه الغاز النبيل، فتلتقطه بسهولة كبيرة. إنها عناصر شديدة التفاعل: الكلور يطهّر الماء، واليود يُستعمل مطهّرًا للجروح." } },
+
+  { id: "t-alcalino", start: 4, goal: (s) => [12, 20, 38, 56, 88].includes(s.Z), ans: 0,
+    fr: { title: "La famille du calcium",
+      ask: "Le magnésium et le calcium perdent facilement 2 électrons. Où sont-ils dans le tableau ?",
+      opts: ["Dans la 2e colonne", "Dans la dernière colonne", "Au milieu du tableau"],
+      task: "Trouve un élément de la 2e colonne, autre que le béryllium.",
+      done: "Cet élément a 2 électrons externes : c'est un alcalino-terreux.",
+      why: "Les éléments de la 2e colonne (les alcalino-terreux) ont 2 électrons externes et forment des ions 2+. Le calcium construit les os ; le magnésium est au cœur de la chlorophylle des plantes." },
+    en: { title: "Calcium's family",
+      ask: "Magnesium and calcium easily lose 2 electrons. Where are they in the table?",
+      opts: ["In the 2nd column", "In the last column", "In the middle of the table"],
+      task: "Find an element of the 2nd column other than beryllium.",
+      done: "This element has 2 outer electrons: it is an alkaline earth metal.",
+      why: "Elements of the 2nd column (the alkaline earth metals) have 2 outer electrons and form 2+ ions. Calcium builds bones; magnesium is at the heart of the chlorophyll in plants." },
+    ar: { title: "عائلة الكالسيوم",
+      ask: "يفقد المغنيسيوم والكالسيوم إلكترونين بسهولة. أين يقعان في الجدول؟",
+      opts: ["في العمود الثاني", "في العمود الأخير", "في وسط الجدول"],
+      task: "اعثر على عنصر من العمود الثاني غير البيريليوم.",
+      done: "لهذا العنصر إلكترونان خارجيان: إنه فلز قلوي ترابي.",
+      why: "لعناصر العمود الثاني (الفلزات القلوية الترابية) إلكترونان خارجيان، وتكوّن أيونات 2+. الكالسيوم يبني العظام، والمغنيسيوم في قلب اليخضور (الكلوروفيل) في النباتات." } },
+
+  { id: "t-transition", start: 20, goal: (s) => s.Z >= 21 && s.Z <= 30, ans: 1,
+    fr: { title: "Le bloc des métaux de transition",
+      ask: "Après le calcium, une série de dix métaux (du scandium au zinc) apparaît au milieu du tableau. Quelle sous-couche se remplit ?",
+      opts: ["4s", "3d", "4p"],
+      task: "Entre dans le bloc des métaux de transition (du scandium au zinc).",
+      done: "Tu es dans le bloc d : la sous-couche 3d se remplit.",
+      why: "Les métaux de transition remplissent la sous-couche 3d (puis 4d et 5d). Ce sont des métaux solides, souvent colorés dans leurs composés : fer, cuivre, nickel, zinc… Le fer est au centre de l'hémoglobine du sang." },
+    en: { title: "The transition metal block",
+      ask: "After calcium, a series of ten metals (scandium to zinc) appears in the middle of the table. Which subshell is filling?",
+      opts: ["4s", "3d", "4p"],
+      task: "Enter the transition metal block (scandium to zinc).",
+      done: "You are in the d block: the 3d subshell is filling.",
+      why: "Transition metals fill the 3d subshell (then 4d and 5d). They are strong metals, often coloured in their compounds: iron, copper, nickel, zinc… Iron sits at the centre of haemoglobin in blood." },
+    ar: { title: "فئة الفلزات الانتقالية",
+      ask: "بعد الكالسيوم تظهر في وسط الجدول سلسلة من عشرة فلزات (من السكانديوم إلى الزنك). أيّ غلاف فرعي يمتلئ؟",
+      opts: ["4s", "3d", "4p"],
+      task: "ادخل فئة الفلزات الانتقالية (من السكانديوم إلى الزنك).",
+      done: "أنت في الفئة d: الغلاف الفرعي 3d يمتلئ.",
+      why: "تملأ الفلزات الانتقالية الغلاف الفرعي 3d (ثم 4d و5d). إنها فلزات صلبة، ومركّباتها ملوّنة غالبًا: الحديد والنحاس والنيكل والزنك… والحديد في قلب الهيموغلوبين في الدم." } },
+
+  { id: "t-silicium", start: 6, goal: (s) => s.Z === 14, ans: 1,
+    fr: { title: "Le cousin du carbone",
+      ask: "Quel élément ressemble le plus au carbone ?",
+      opts: ["L'azote, son voisin de droite", "Le silicium, juste en dessous", "Le bore, son voisin de gauche"],
+      task: "Trouve l'élément situé juste sous le carbone dans le tableau.",
+      done: "Le silicium : comme le carbone, il a 4 électrons externes.",
+      why: "Ressembler, dans le tableau, c'est être dans la même colonne. Le silicium forme lui aussi 4 liaisons. Le carbone est la base de la vie ; le silicium est la base du sable, des roches et des puces électroniques." },
+    en: { title: "Carbon's cousin",
+      ask: "Which element is most like carbon?",
+      opts: ["Nitrogen, its right-hand neighbour", "Silicon, just below it", "Boron, its left-hand neighbour"],
+      task: "Find the element just below carbon in the table.",
+      done: "Silicon: like carbon, it has 4 outer electrons.",
+      why: "In the table, being alike means being in the same column. Silicon also forms 4 bonds. Carbon is the basis of life; silicon is the basis of sand, rocks and microchips." },
+    ar: { title: "ابن عمّ الكربون",
+      ask: "أيّ عنصر يشبه الكربون أكثر من غيره؟",
+      opts: ["النيتروجين، جاره من اليمين", "السيليكون، الواقع تحته مباشرة", "البورون، جاره من اليسار"],
+      task: "اعثر على العنصر الواقع تحت الكربون مباشرة في الجدول.",
+      done: "السيليكون: له 4 إلكترونات خارجية مثل الكربون.",
+      why: "التشابه في الجدول يعني الوجود في العمود نفسه. يكوّن السيليكون أيضًا 4 روابط. الكربون أساس الحياة، والسيليكون أساس الرمل والصخور والرقائق الإلكترونية." } },
+
+  { id: "t-lanthanides", start: 57, goal: (s) => s.Z >= 58 && s.Z <= 71, ans: 1,
+    fr: { title: "Les terres rares",
+      ask: "Les lanthanides (les « terres rares ») remplissent quelle sous-couche ?",
+      opts: ["3d", "4f", "6p"],
+      task: "Avance dans la ligne des lanthanides (du cérium au lutécium).",
+      done: "Tu es chez les lanthanides : la sous-couche 4f se remplit.",
+      why: "La sous-couche 4f est enfouie sous les couches externes : les lanthanides se ressemblent donc beaucoup et sont difficiles à séparer. Le néodyme sert aux aimants les plus puissants, dans les éoliennes, les moteurs électriques et les téléphones." },
+    en: { title: "The rare earths",
+      ask: "Which subshell do the lanthanides (the “rare earths”) fill?",
+      opts: ["3d", "4f", "6p"],
+      task: "Move along the lanthanide row (cerium to lutetium).",
+      done: "You are among the lanthanides: the 4f subshell is filling.",
+      why: "The 4f subshell is buried under the outer shells, so the lanthanides are very alike and hard to separate. Neodymium makes the strongest magnets, in wind turbines, electric motors and phones." },
+    ar: { title: "العناصر الأرضية النادرة",
+      ask: "أيّ غلاف فرعي تملؤه اللانثانيدات («الأتربة النادرة»)؟",
+      opts: ["3d", "4f", "6p"],
+      task: "تقدّم في سطر اللانثانيدات (من السيريوم إلى اللوتيتيوم).",
+      done: "أنت بين اللانثانيدات: الغلاف الفرعي 4f يمتلئ.",
+      why: "الغلاف الفرعي 4f مدفون تحت الطبقات الخارجية، لذلك تتشابه اللانثانيدات كثيرًا ويصعب فصلها. يُصنع من النيوديميوم أقوى المغانط، في توربينات الرياح والمحرّكات الكهربائية والهواتف." } },
+
+  { id: "t-mendeleiev", start: 14, goal: (s) => s.Z === 32, ans: 1,
+    fr: { title: "La case vide de Mendeleïev",
+      ask: "En 1869, Mendeleïev laissa des cases vides dans son tableau. Pourquoi ?",
+      opts: ["Il manquait de place", "Pour des éléments pas encore découverts, dont il prédit les propriétés", "Pour les gaz nobles"],
+      task: "Va sur le germanium, découvert en 1886 dans l'une de ces cases : juste sous le silicium.",
+      done: "Le germanium occupe la case que Mendeleïev avait laissée vide sous le silicium.",
+      why: "Mendeleïev avait prédit l'« éka-silicium » : sa masse, sa densité, ses composés. Le germanium, découvert en 1886, correspondait presque parfaitement. C'est la force d'un bon modèle scientifique : il permet de prédire." },
+    en: { title: "Mendeleev's empty box",
+      ask: "In 1869, Mendeleev left empty boxes in his table. Why?",
+      opts: ["He ran out of space", "For elements not yet discovered, whose properties he predicted", "For the noble gases"],
+      task: "Go to germanium, discovered in 1886 in one of those boxes: just below silicon.",
+      done: "Germanium fills the box Mendeleev had left empty below silicon.",
+      why: "Mendeleev had predicted “eka-silicon”: its mass, its density, its compounds. Germanium, discovered in 1886, matched almost perfectly. That is the strength of a good scientific model: it makes predictions." },
+    ar: { title: "خانة مندلييف الفارغة",
+      ask: "سنة 1869 ترك مندلييف خانات فارغة في جدوله. لماذا؟",
+      opts: ["لضيق المكان", "لعناصر لم تُكتشف بعد، تنبّأ بخصائصها", "للغازات النبيلة"],
+      task: "انتقل إلى الجرمانيوم، المكتشف سنة 1886 في إحدى تلك الخانات: تحت السيليكون مباشرة.",
+      done: "يشغل الجرمانيوم الخانة التي تركها مندلييف فارغة تحت السيليكون.",
+      why: "تنبّأ مندلييف بـ«إيكا-سيليكون»: كتلته وكثافته ومركّباته. وجاء الجرمانيوم، المكتشف سنة 1886، مطابقًا تقريبًا. تلك قوة النموذج العلمي الجيد: إنه يتنبّأ." } },
+];
+
+/* ===================== RÉACTIONS NUCLÉAIRES : fusion, fission, désintégration =====================
+   Module évolutif : les noyaux et les réactions sont des DONNÉES. Ajouter une réaction = ajouter
+   une ligne dans un tableau, sans toucher au moteur d'animation ni au calcul d'énergie.
+   Énergie libérée Q = Σ B(produits) − Σ B(réactifs) (énergies de liaison ; B = 0 pour p et n). */
+const NUC = {   // noyaux et particules disponibles
+  p: { z: 1, n: 0 }, n: { z: 0, n: 1 }, d: { z: 1, n: 1 }, t: { z: 1, n: 2 }, he3: { z: 2, n: 1 }, he4: { z: 2, n: 2 },
+  li6: { z: 3, n: 3 }, li7: { z: 3, n: 4 }, c12: { z: 6, n: 6 }, n14: { z: 7, n: 7 }, o16: { z: 8, n: 8 }, fe56: { z: 26, n: 30 },
+  u235: { z: 92, n: 143 }, pu239: { z: 94, n: 145 },
+  "e+": { lep: "e⁺" }, "e-": { lep: "e⁻" }, nu: { lep: "ν" }, anu: { lep: "ν̄" }, g: { lep: "γ" },
+};
+const FUSION_PALETTE = ["p", "n", "d", "t", "he3", "he4", "li6", "li7", "c12", "n14", "o16", "fe56"];
+const nucB = (id) => { const k = NUC[id]; return !k || k.lep || k.z + k.n < 2 ? 0 : bindingOf(k.z, k.n).B; };
+const nucMeasured = (id) => { const k = NUC[id]; return !k || k.lep || k.z + k.n < 2 || bindingOf(k.z, k.n).measured; };
+const SUPN = (x) => String(x).split("").map((d) => SUPDIG[+d]).join("");
+function nucLabel(id) {
+  const k = NUC[id];
+  if (!k) return id;
+  if (k.lep) return k.lep;
+  if (id === "n") return "n";
+  if (id === "p") return "p";
+  return SUPN(k.z + k.n) + ELEMENTS[k.z - 1][0];
+}
+// réactions de fusion connues (valeurs de Q calculées à partir des énergies de liaison mesurées)
+const FUSION_REACTIONS = [
+  { in: ["p", "p"], out: ["d", "e+", "nu"], Q: 0.42, key: "pp" },
+  { in: ["d", "p"], out: ["he3", "g"], key: "dp" },
+  { in: ["he3", "he3"], out: ["he4", "p", "p"], key: "he3he3" },
+  { in: ["d", "t"], out: ["he4", "n"], key: "dt" },
+  { in: ["d", "d"], out: ["he3", "n"], key: "dd" },
+  { in: ["he4", "he4", "he4"], out: ["c12", "g"], key: "3a" },
+  { in: ["c12", "he4"], out: ["o16", "g"], key: "ca" },
+  { in: ["li7", "p"], out: ["he4", "he4"], key: "li7p" },
+];
+const FISSION_CHANNELS = [
+  { target: "u235", out: [[56, 85], [36, 56]], nOut: 3, key: "u235a" },
+  { target: "u235", out: [[54, 86], [38, 56]], nOut: 2, key: "u235b" },
+  { target: "pu239", out: [[54, 80], [40, 63]], nOut: 3, key: "pu239" },
+];
+const DECAYS = [   // [Z, N, mode, clé d'usage]
+  [6, 8, "bminus", "c14"], [1, 2, "bminus", "h3"], [19, 21, "bminus", "k40"], [27, 33, "bminus", "co60"],
+  [53, 78, "bminus", "i131"], [55, 82, "bminus", "cs137"], [9, 9, "bplus", "f18"],
+  [86, 136, "alpha", "rn222"], [88, 138, "alpha", "ra226"], [92, 146, "alpha", "u238"], [94, 145, "alpha", "pu239"],
+];
+const sameSet = (a, b) => a.length === b.length && [...a].sort().join() === [...b].sort().join();
+
+// Amas de nucléons dessiné à plat (protons et neutrons mêlés), centré sur (0,0)
+function Cluster({ z, n, r0 = 3.2 }) {
+  const tot = z + n, out = [];
+  const R = r0 * 1.05 * Math.sqrt(tot);
+  let pc = 0;
+  for (let k = 0; k < tot; k++) {
+    const rr = R * Math.sqrt((k + 0.5) / tot), a = k * 2.39996;
+    const want = Math.round(((k + 1) * z) / tot), isP = want > pc;
+    if (isP) pc++;
+    out.push(<circle key={k} cx={(rr * Math.cos(a)).toFixed(1)} cy={(rr * Math.sin(a)).toFixed(1)} r={r0} fill={isP ? "url(#rx-p)" : "url(#rx-n)"} />);
+  }
+  return <g>{out.reverse()}</g>;
+}
+function Particle({ id }) {
+  const k = NUC[id];
+  if (k && k.lep) {
+    const col = id === "e+" ? "#FF8FB8" : id === "e-" ? "#7FE3FF" : id === "g" ? "#FFE58A" : "#ffffff";
+    return <g><circle r={id === "g" ? 5 : id === "nu" || id === "anu" ? 3 : 4.5} fill={col} fillOpacity={id === "nu" || id === "anu" ? 0.7 : 1} /></g>;
+  }
+  return <Cluster z={k.z} n={k.n} r0={k.z + k.n > 60 ? 1.6 : k.z + k.n > 12 ? 2.4 : 3.4} />;
+}
+const clusterR = (id) => { const k = NUC[id]; if (!k || k.lep) return 5; const r0 = k.z + k.n > 60 ? 1.6 : k.z + k.n > 12 ? 2.4 : 3.4; return r0 * 1.05 * Math.sqrt(k.z + k.n) + r0; };
+
+// Scène animée : réactifs → (éclair) → produits
+function ReactionScene({ inIds, outIds, kind, run, Q, lang }) {
+  const gIn = useRef([]), gOut = useRef([]), flash = useRef(null), qtxt = useRef(null);
+  const W = 360, H = 210, cx = 180, cy = 100;
+  useEffect(() => {
+    if (!run) return;
+    let raf, t0 = performance.now();
+    const ease = (x) => 1 - Math.pow(1 - x, 3);
+    const nIn = inIds.length, nOut = outIds.length;
+    const startX = (i) => (nIn === 1 ? 0 : -130 + (260 * i) / (nIn - 1));
+    const outAng = (i) => (nOut === 1 ? 0 : -Math.PI / 2 + Math.PI * (i + 0.5) / nOut) + (i % 2 ? Math.PI : 0) * 0;
+    const tick = (now) => {
+      const t = (now - t0) / 1000;
+      const a = Math.min(1, t / 1.1), e = ease(a);
+      gIn.current.forEach((g, i) => {
+        if (!g) return;
+        let x = startX(i) * (1 - e), y = 0, sx = 1, sy = 1;
+        if (kind === "fission" && i === 0) { x = -150 * (1 - e); }                  // le neutron arrive
+        if (kind === "fission" && i === 1) { x = 0; const s = t > 1.1 ? Math.min(1, (t - 1.1) / 0.4) : 0; sx = 1 + 0.35 * s; sy = 1 - 0.2 * s; }
+        if (kind === "decay") { x = 0; const j = t < 1.1 ? Math.sin(t * 40) * 1.5 * a : 0; x += j; }
+        g.setAttribute("transform", `translate(${(cx + x).toFixed(1)} ${cy + y}) scale(${sx.toFixed(3)} ${sy.toFixed(3)})`);
+        g.style.opacity = t < 1.15 + (kind === "fission" ? 0.4 : 0) ? "1" : "0";
+      });
+      const tf = kind === "fission" ? 1.55 : 1.15;
+      const f = t < tf ? 0 : t < tf + 0.12 ? (t - tf) / 0.12 : Math.max(0, 1 - (t - tf - 0.12) / 0.5);
+      if (flash.current) flash.current.setAttribute("opacity", f.toFixed(2));
+      const b = Math.max(0, Math.min(1, (t - tf) / 1.3)), eb = ease(b);
+      gOut.current.forEach((g, i) => {
+        if (!g) return;
+        const heavy = i === 0 && kind !== "fission";
+        const ang = kind === "fission" ? (i === 0 ? Math.PI : i === 1 ? 0 : -Math.PI / 2 + (i - 2) * 0.9 + 0.4) :
+                    (nOut === 1 ? 0 : heavy ? Math.PI : -Math.PI / 3 + (i - 1) * (2 * Math.PI / 3) / Math.max(1, nOut - 2));
+        const dist = (heavy ? 45 : kind === "fission" && i < 2 ? 95 : 140) * eb;
+        g.setAttribute("transform", `translate(${(cx + Math.cos(ang) * dist).toFixed(1)} ${(cy + Math.sin(ang) * dist * 0.75).toFixed(1)})`);
+        g.style.opacity = t >= tf ? "1" : "0";
+      });
+      if (qtxt.current) {
+        const k = Math.min(1, Math.max(0, (t - tf) / 0.9));
+        qtxt.current.textContent = t >= tf && Q !== null ? (Q >= 0 ? "+ " : "− ") + fmtMeV(Math.abs(Q) * k, lang) + " MeV" : "";
+      }
+      if (t < tf + 1.6) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [run]);
+  return (
+    <svg viewBox={`0 0 ${W} ${H}`} className="cq-rx-svg" role="img" dir="ltr" aria-label={inIds.map(nucLabel).join(" + ") + " → " + outIds.map(nucLabel).join(" + ")}>
+      <defs>
+        <radialGradient id="rx-p" cx="36%" cy="32%" r="72%"><stop offset="0%" stopColor="#FFC2B6" /><stop offset="45%" stopColor="#E85A47" /><stop offset="100%" stopColor="#7A2014" /></radialGradient>
+        <radialGradient id="rx-n" cx="36%" cy="32%" r="72%"><stop offset="0%" stopColor="#EEF3FB" /><stop offset="45%" stopColor="#8C9AB4" /><stop offset="100%" stopColor="#36425A" /></radialGradient>
+        <radialGradient id="rx-f"><stop offset="0%" stopColor="#FFF6D8" /><stop offset="45%" stopColor="#E8C778" stopOpacity="0.6" /><stop offset="100%" stopColor="#E8C778" stopOpacity="0" /></radialGradient>
+      </defs>
+      <rect x="0" y="0" width={W} height={H} rx="12" className="cq-rx-bg" />
+      {inIds.map((id, i) => (
+        <g key={"i" + i + run} ref={(el) => { gIn.current[i] = el; }} transform={`translate(${cx + (inIds.length === 1 ? 0 : -130 + (260 * i) / (inIds.length - 1))} ${cy})`}>
+          <Particle id={id} />
+          <text y={clusterR(id) + 13} textAnchor="middle" className="cq-rx-lbl">{nucLabel(id)}</text>
+        </g>
+      ))}
+      <circle ref={flash} cx={cx} cy={cy} r="70" fill="url(#rx-f)" opacity="0" />
+      {outIds.map((id, i) => (
+        <g key={"o" + i + run} ref={(el) => { gOut.current[i] = el; }} transform={`translate(${cx} ${cy})`} style={{ opacity: 0 }}>
+          <Particle id={id} />
+          <text y={clusterR(id) + 13} textAnchor="middle" className="cq-rx-lbl">{nucLabel(id)}</text>
+        </g>
+      ))}
+      <text ref={qtxt} x={cx} y={H - 12} textAnchor="middle" className="cq-rx-q" />
+    </svg>
+  );
+}
+
+function ReactorBench({ L, lang, onLoad }) {
+  const [tab, setTab] = useState("fusion");   // fusion | fission | decay
+  const [picks, setPicks] = useState(["d", "t"]);
+  const [fis, setFis] = useState(0);
+  const [dec, setDec] = useState(0);
+  const [run, setRun] = useState(0);
+  const tx = (o) => (o ? o[lang] || o.fr : "");
+
+  // --- calcul de la réaction choisie ---
+  let inIds = [], outIds = [], Q = null, note = "", info = "", measured = true;
+  if (tab === "fusion") {
+    inIds = picks;
+    const known = FUSION_REACTIONS.find((r) => sameSet(r.in, picks));
+    if (known) {
+      outIds = known.out;
+      Q = known.Q !== undefined ? known.Q : outIds.reduce((s, id) => s + nucB(id), 0) - inIds.reduce((s, id) => s + nucB(id), 0);
+      measured = [...inIds, ...outIds].every(nucMeasured);
+      info = L["rx_" + known.key] || "";
+    } else if (picks.length >= 2) {
+      const z = picks.reduce((s, id) => s + (NUC[id].z || 0), 0), n = picks.reduce((s, id) => s + (NUC[id].n || 0), 0);
+      if (z < 1) { note = L.rxUnbound; } else {
+        const key = "cmp" + z + "_" + n;
+        NUC[key] = { z, n };
+        const Bc = bindingOf(z, n).B;
+        if (Bc <= 0) { note = L.rxUnbound; } else {
+          outIds = [key];
+          Q = Bc - inIds.reduce((s, id) => s + nucB(id), 0);
+          measured = false;
+          note = Q < 0 ? L.rxEndo : L.rxHypo;
+        }
+      }
+    }
+  } else if (tab === "fission") {
+    const ch = FISSION_CHANNELS[fis];
+    const f1 = "frag" + ch.out[0].join("_"), f2 = "frag" + ch.out[1].join("_");
+    NUC[f1] = { z: ch.out[0][0], n: ch.out[0][1] }; NUC[f2] = { z: ch.out[1][0], n: ch.out[1][1] };
+    inIds = ["n", ch.target];
+    outIds = [f1, f2, ...Array(ch.nOut).fill("n")];
+    Q = nucB(f1) + nucB(f2) - nucB(ch.target);
+    measured = false;
+    info = L.rxFission;
+  } else {
+    const [z, n, mode, key] = DECAYS[dec];
+    const pid = "dp" + z + "_" + n, dd = DECAY_DAUGHTER[mode];
+    const did = "dd" + (z + dd[0]) + "_" + (n + dd[1]);
+    NUC[pid] = { z, n }; NUC[did] = { z: z + dd[0], n: n + dd[1] };
+    inIds = [pid];
+    outIds = mode === "alpha" ? [did, "he4"] : mode === "bminus" ? [did, "e-", "anu"] : [did, "e+", "nu"];
+    Q = null;
+    info = L["dec_" + mode];
+    note = L["use_" + key] || "";
+  }
+  const hl = tab === "decay" ? HALF_LIFE[DECAYS[dec][0] + "-" + (DECAYS[dec][0] + DECAYS[dec][1])] : null;
+  const addPick = (id) => { if (picks.length < 3) { setPicks([...picks, id]); setRun(0); } };
+  const delPick = (i) => { setPicks(picks.filter((_, k) => k !== i)); setRun(0); };
+  // écriture compacte : « n + n + n » devient « 3 n »
+  const side = (ids) => { const out = []; ids.map(nucLabel).forEach((l) => { const last = out[out.length - 1]; if (last && last.l === l) last.k++; else out.push({ l, k: 1 }); }); return out.map((o) => (o.k > 1 ? o.k + " " : "") + o.l).join(" + "); };
+  const eq = side(inIds) + "  →  " + (outIds.length ? side(outIds) : "?");
+
+  return (
+    <div className="cq-rx">
+      <div className="cq-rx-tabs" role="tablist">
+        {[["fusion", L.rxFusion], ["fission", L.rxFissionT], ["decay", L.rxDecayT]].map(([k, lab]) => (
+          <button key={k} type="button" role="tab" aria-selected={tab === k} className={"cq-orb-btn" + (tab === k ? " on" : "")}
+                  onClick={() => { setTab(k); setRun(0); }}>{lab}</button>
+        ))}
+      </div>
+
+      {tab === "fusion" && (
+        <>
+          <p className="cq-lab-intro">{L.rxFusionIntro}</p>
+          <div className="cq-rx-row"><span className="cq-orb-lab">{L.rxFamous}</span>
+            {FUSION_REACTIONS.map((r) => (
+              <button key={r.key} type="button" dir="ltr" className={"cq-orb-btn" + (sameSet(r.in, picks) ? " on" : "")}
+                      onClick={() => { setPicks([...r.in]); setRun(0); }}>{r.in.map(nucLabel).join("+")}</button>
+            ))}
+          </div>
+          <div className="cq-rx-row"><span className="cq-orb-lab">{L.rxChosen}</span>
+            {picks.map((id, i) => (
+              <button key={i} type="button" dir="ltr" className="cq-orb-btn on" onClick={() => delPick(i)} aria-label={L.rxRemove + " " + nucLabel(id)}>{nucLabel(id)} ✕</button>
+            ))}
+            {picks.length === 0 && <span className="cq-rx-hint">{L.rxPickHint}</span>}
+          </div>
+          <div className="cq-rx-row"><span className="cq-orb-lab">{L.rxAdd}</span>
+            {FUSION_PALETTE.map((id) => (
+              <button key={id} type="button" dir="ltr" className="cq-orb-btn" disabled={picks.length >= 3} onClick={() => addPick(id)}>{nucLabel(id)}</button>
+            ))}
+          </div>
+        </>
+      )}
+      {tab === "fission" && (
+        <>
+          <p className="cq-lab-intro">{L.rxFissionIntro}</p>
+          <div className="cq-rx-row">
+            {FISSION_CHANNELS.map((c, i) => (
+              <button key={c.key} type="button" dir="ltr" className={"cq-orb-btn" + (fis === i ? " on" : "")} onClick={() => { setFis(i); setRun(0); }}>
+                n + {nucLabel(c.target)} → {SUPN(c.out[0][0] + c.out[0][1])}{ELEMENTS[c.out[0][0] - 1][0]} + {SUPN(c.out[1][0] + c.out[1][1])}{ELEMENTS[c.out[1][0] - 1][0]} + {c.nOut} n
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      {tab === "decay" && (
+        <>
+          <p className="cq-lab-intro">{L.rxDecayIntro}</p>
+          <div className="cq-rx-row">
+            {DECAYS.map(([z, n], i) => (
+              <button key={i} type="button" dir="ltr" className={"cq-orb-btn" + (dec === i ? " on" : "")} onClick={() => { setDec(i); setRun(0); }}>
+                {SUPN(z + n)}{ELEMENTS[z - 1][0]}
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+
+      <p className="cq-rx-eq" dir="ltr">{eq}</p>
+      {outIds.length > 0 && <ReactionScene inIds={inIds} outIds={outIds} kind={tab} run={run} Q={Q} lang={lang} />}
+      <div className="cq-rx-row">
+        <button type="button" className="cq-lab-go" disabled={!outIds.length} onClick={() => setRun((r) => r + 1)}>
+          ▶ {tab === "fusion" ? L.rxRunFusion : tab === "fission" ? L.rxRunFission : L.rxRunDecay}
+        </button>
+        {tab === "decay" && (
+          <button type="button" className="cq-anim-btn" onClick={() => onLoad(DECAYS[dec][0], DECAYS[dec][1])}>{L.rxSeeAtom}</button>
+        )}
+      </div>
+      {Q !== null && outIds.length > 0 && (
+        <p className="cq-nrg-big" dir="ltr"><b>{measured ? "" : "≈ "}{Q >= 0 ? "+" : "−"}{fmtMeV(Math.abs(Q), lang)} MeV</b>
+          <span> · Δm = {(Math.abs(Q) / 931.494).toFixed(4).replace(".", lang === "en" ? "." : ",")} u</span></p>
+      )}
+      {Q !== null && outIds.length > 0 && <p className="cq-nz-txt">{Q >= 0 ? L.rxEmc2 : L.rxEmc2Endo}</p>}
+      {hl && <p className="cq-nz-txt"><b>{L.halfLife || "Demi-vie"} :</b> {tx(hl)}</p>}
+      {info && <p className="cq-nz-txt">{info}</p>}
+      {note && <p className="cq-nz-txt cq-rx-note">{note}</p>}
+      {tab === "fusion" && <p className="cq-nrg-src">{L.rxBarrier}</p>}
+    </div>
+  );
+}
+
+function Confetti() {
+  const bits = [];
+  for (let i = 0; i < 18; i++) {
+    const a = (i / 18) * 2 * Math.PI, d = 60 + (i % 3) * 22;
+    bits.push(<i key={i} style={{ "--dx": `${(Math.cos(a) * d).toFixed(0)}px`, "--dy": `${(Math.sin(a) * d).toFixed(0)}px`,
+      background: ["#E8C778", "#6FD3E8", "#F2A65A", "#9AE6F5"][i % 4], animationDelay: `${(i % 4) * 30}ms` }} />);
+  }
+  return <span className="cq-confetti" aria-hidden="true">{bits}</span>;
+}
+
+function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad }) {
+  const [which, setWhich] = useState("atom");  // atom | table | nuc
+  const LABX = which === "atom" ? LAB : LAB_TABLE;
+  const [cur, setCur] = useState(null);       // index de l'activité ouverte
+  const [step, setStep] = useState("ask");    // ask | do | done
+  const [pick, setPick] = useState(null);
+  const [party, setParty] = useState(0);
+  const act = cur !== null ? LABX[cur] : null;
+  const T = act ? act[lang] || act.fr : null;
+  const panelRef = useRef(null);
+
+  // vérification en direct de l'objectif, pendant l'expérience
+  useEffect(() => {
+    if (!act || step !== "do") return;
+    if (act.goal(state)) {
+      setStep("done"); setParty((x) => x + 1);
+      setLabDone((s) => { const n = new Set(s); n.add(act.id); return n; });
+      try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {}
+      setTimeout(() => { try { panelRef.current && panelRef.current.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {} }, 900);
+    }
+  }, [state.Z, state.N, state.q, step, cur]);
+
+  const open = (i) => { setCur(i); setStep("ask"); setPick(null); };
+  const go = () => {
+    setStep("do"); startAt(act.start);
+    setTimeout(() => { try { document.querySelector(".cq-controls").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }, 120);
+  };
+  const nDone = LABX.filter((a) => labDone.has(a.id)).length;
+  const nAtom = LAB.filter((a) => labDone.has(a.id)).length, nTable = LAB_TABLE.filter((a) => labDone.has(a.id)).length;
+
+  return (
+    <section className="cq-lab" ref={panelRef} aria-labelledby="cq-lab-h">
+      <div className="cq-lab-head">
+        <h2 id="cq-lab-h" className="cq-lab-h">{which === "atom" ? L.labTitle : which === "table" ? L.labTitle2 : L.labTitle3}</h2>
+        {which !== "nuc" && <span className="cq-lab-prog" dir="ltr">{nDone} / {LABX.length} ★</span>}
+      </div>
+      <div className="cq-lab-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected={which === "atom"} className={"cq-lab-tab" + (which === "atom" ? " on" : "")}
+                onClick={() => { setWhich("atom"); setCur(null); }}>⚛ {L.labAtom} <span dir="ltr">{nAtom}/{LAB.length}</span></button>
+        <button type="button" role="tab" aria-selected={which === "table"} className={"cq-lab-tab" + (which === "table" ? " on" : "")}
+                onClick={() => { setWhich("table"); setCur(null); }}>▦ {L.labTable} <span dir="ltr">{nTable}/{LAB_TABLE.length}</span></button>
+        <button type="button" role="tab" aria-selected={which === "nuc"} className={"cq-lab-tab" + (which === "nuc" ? " on" : "")}
+                onClick={() => { setWhich("nuc"); setCur(null); }}>☢ {L.labNuc}</button>
+      </div>
+      {which === "nuc" && <ReactorBench L={L} lang={lang} onLoad={onLoad} />}
+      {which !== "nuc" && <div className="cq-lab-bar"><i style={{ width: `${(100 * nDone) / LABX.length}%` }} /></div>}
+
+      {which !== "nuc" && !act && (
+        <>
+          <p className="cq-lab-intro">{which === "atom" ? L.labIntro : L.labIntro2}</p>
+          <ol className="cq-lab-list">
+            {LABX.map((a, i) => (
+              <li key={a.id}>
+                <button type="button" className={"cq-lab-item" + (labDone.has(a.id) ? " ok" : "")} onClick={() => open(i)}>
+                  <span className="cq-lab-num" dir="ltr">{labDone.has(a.id) ? "★" : i + 1}</span>
+                  <span>{(a[lang] || a.fr).title}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          {nDone === LABX.length && <p className="cq-lab-all">{which === "atom" ? L.labAll : L.labAll2}</p>}
+        </>
+      )}
+
+      {which !== "nuc" && act && (
+        <div className="cq-lab-act">
+          <button type="button" className="cq-lab-back" onClick={() => setCur(null)}>{lang === "ar" ? "→" : "←"} {L.labList}</button>
+          <h3 className="cq-lab-t"><span dir="ltr">{cur + 1}.</span> {T.title}</h3>
+
+          <div className={"cq-lab-step" + (step === "ask" ? " on" : " past")}>
+            <div className="cq-lab-lab">① {L.labQ}</div>
+            <p className="cq-lab-ask">{T.ask}</p>
+            <div className="cq-lab-opts" role="radiogroup" aria-label={L.labQ}>
+              {T.opts.map((o, i) => (
+                <button key={i} type="button" role="radio" aria-checked={pick === i} disabled={step !== "ask"}
+                        className={"cq-lab-opt" + (pick === i ? " on" : "") +
+                          (step === "done" && i === act.ans ? " good" : "") + (step === "done" && pick === i && i !== act.ans ? " bad" : "")}
+                        onClick={() => setPick(i)}>{o}</button>
+              ))}
+            </div>
+            {step === "ask" && (
+              <button type="button" className="cq-lab-go" disabled={pick === null} onClick={go}>{L.labGo} {lang === "ar" ? "←" : "→"}</button>
+            )}
+          </div>
+
+          {step !== "ask" && (
+            <div className={"cq-lab-step" + (step === "do" ? " on" : " past")}>
+              <div className="cq-lab-lab">② {L.labExp}</div>
+              <p>{T.task}</p>
+              <p className="cq-lab-now" dir="auto">{L.labNow} : <b>{NM(state.Z, lang)} {state.Z + state.N}</b> · <span dir="ltr">{state.Z} p · {state.N} n · {state.Z - state.q} e⁻</span></p>
+            </div>
+          )}
+
+          {step === "done" && (
+            <div className="cq-lab-step on cq-lab-win">
+              {party > 0 && <Confetti key={party} />}
+              <div className="cq-lab-lab">③ {L.labObs}</div>
+              <p className="cq-lab-goal">✓ {L.labReached}</p>
+              <p>{T.done}</p>
+              <p className={"cq-lab-pred " + (pick === act.ans ? "good" : "bad")}>
+                {pick === act.ans ? `${L.labPredOk}` : `${L.labPredNo} « ${T.opts[act.ans]} ».`}
+              </p>
+              <div className="cq-lab-lab">④ {L.labWhy}</div>
+              <p>{T.why}</p>
+              <div className="cq-lab-nav">
+                {cur + 1 < LABX.length && <button type="button" className="cq-lab-go" onClick={() => open(cur + 1)}>{L.labNext} {lang === "ar" ? "←" : "→"}</button>}
+                <button type="button" className="cq-lab-back" onClick={() => open(cur)}>{L.labRedo}</button>
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {act && step === "do" && (
+        <div className="cq-lab-dock" role="status" aria-live="polite">
+          <span className="cq-lab-dock-t">{T.task}</span>
+          <span className="cq-lab-dock-now" dir="ltr">{ELEMENTS[state.Z - 1][0]} · {state.Z} p · {state.N} n · {state.Z - state.q} e⁻</span>
+        </div>
+      )}
+    </section>
+  );
+}
+
+/* ===================== MOLÉCULES : moteur + constructeur =====================
+   Moteur réutilisable (base de la future chimie organique) : une molécule est un graphe
+   { atoms:[{el,x,y}], bonds:[{a,b,o}] } où les hydrogènes peuvent rester implicites.
+   Tout le reste (formule, masse, familles, forme 3D, défis) est CALCULÉ à partir du graphe. */
+const MVAL = { H: 1, C: 4, N: 3, O: 2, S: 2, P: 3, F: 1, Cl: 1, Br: 1, I: 1 };
+const MVE = { H: 1, C: 4, N: 5, O: 6, S: 6, P: 5, F: 7, Cl: 7, Br: 7, I: 7 };     // électrons de valence
+const MMASS = { H: 1.008, C: 12.011, N: 14.007, O: 15.999, S: 32.06, P: 30.974, F: 18.998, Cl: 35.45, Br: 79.904, I: 126.904 };
+const MCOL = { H: "#F2F4F8", C: "#5B6475", N: "#4F7DF2", O: "#E8483B", S: "#E8C547", P: "#F28C38", F: "#8EE06A", Cl: "#3FCF6E", Br: "#A0462E", I: "#8E4FCF" };
+const MOL_ELEMS = ["C", "H", "O", "N", "S", "Cl", "F", "Br", "I", "P"];
+
+const molBondSum = (m, i) => m.bonds.reduce((s, b) => s + (b.a === i || b.b === i ? b.o : 0), 0);
+const molHimp = (m, i) => Math.max(0, (MVAL[m.atoms[i].el] || 0) - molBondSum(m, i));
+const molOver = (m, i) => molBondSum(m, i) > (MVAL[m.atoms[i].el] || 0);
+const molNb = (m, i) => m.bonds.filter((b) => b.a === i || b.b === i).map((b) => ({ j: b.a === i ? b.b : b.a, o: b.o }));
+
+function molCounts(m) {
+  const c = {};
+  m.atoms.forEach((a, i) => { c[a.el] = (c[a.el] || 0) + 1; const h = molHimp(m, i); if (h) c.H = (c.H || 0) + h; });
+  return c;
+}
+const SUBD = ["₀", "₁", "₂", "₃", "₄", "₅", "₆", "₇", "₈", "₉"];
+const subN = (n) => (n === 1 ? "" : String(n).split("").map((d) => SUBD[+d]).join(""));
+function molFormula(m) {   // ordre de Hill : C, H, puis alphabétique
+  const c = molCounts(m), keys = Object.keys(c);
+  const order = c.C ? ["C", "H", ...keys.filter((k) => k !== "C" && k !== "H").sort()] : keys.sort();
+  return order.filter((k) => c[k]).map((k) => k + subN(c[k])).join("");
+}
+const molMass = (m) => { const c = molCounts(m); return Object.keys(c).reduce((s, k) => s + c[k] * MMASS[k], 0); };
+function molDBE(m) {    // insaturations : C − H/2 − X/2 + N/2 + 1
+  const c = molCounts(m), X = (c.F || 0) + (c.Cl || 0) + (c.Br || 0) + (c.I || 0);
+  if (!c.C) return null;
+  return c.C - (c.H || 0) / 2 - X / 2 + ((c.N || 0) + (c.P || 0)) / 2 + 1;
+}
+// Empreinte canonique (Morgan simplifiée) : reconnaît une molécule quel que soit le dessin
+function molKey(m) {
+  const n = m.atoms.length;
+  let inv = m.atoms.map((a, i) => `${a.el}${molHimp(m, i)}`);
+  for (let it = 0; it < 5; it++) {
+    inv = inv.map((v, i) => v + "(" + molNb(m, i).map((x) => x.o + inv[x.j]).sort().join(",") + ")");
+    const uniq = [...new Set(inv)].sort();
+    inv = inv.map((v) => "#" + uniq.indexOf(v) + v.slice(0, 3));
+  }
+  return molFormula(m) + "|" + inv.sort().join("") + "|" + n;
+}
+// Cycles (petits) : recherche des cycles simples jusqu'à 8 atomes
+function molRings(m) {
+  const n = m.atoms.length, adj = m.atoms.map((_, i) => molNb(m, i).map((x) => x.j)), rings = [], seen = new Set();
+  const dfs = (start, cur, path) => {
+    if (path.length > 8) return;
+    for (const j of adj[cur]) {
+      if (j === start && path.length >= 3) {
+        const key = [...path].sort((a, b) => a - b).join(",");
+        if (!seen.has(key)) { seen.add(key); rings.push([...path]); }
+      } else if (j > start && !path.includes(j)) dfs(start, j, [...path, j]);
+    }
+  };
+  for (let s = 0; s < n; s++) dfs(s, s, [s]);
+  return rings;
+}
+const molBondO = (m, i, j) => { const b = m.bonds.find((x) => (x.a === i && x.b === j) || (x.a === j && x.b === i)); return b ? b.o : 0; };
+function molAromatic(m, rings) {   // cycle à 6 atomes C/N aux doubles liaisons alternées (Kekulé)
+  const ar = new Set();
+  rings.filter((r) => r.length === 6 && r.every((i) => m.atoms[i].el === "C" || m.atoms[i].el === "N")).forEach((r) => {
+    let dbl = 0; for (let k = 0; k < 6; k++) if (molBondO(m, r[k], r[(k + 1) % 6]) === 2) dbl++;
+    if (dbl === 3) r.forEach((i) => ar.add(i));
+  });
+  return ar;
+}
+// Groupes fonctionnels et famille principale
+function molAnalyze(m) {
+  const g = [], A = m.atoms, rings = molRings(m), arom = molAromatic(m, rings);
+  const add = (k, at) => { if (!g.some((x) => x.k === k && x.at === at)) g.push({ k, at }); };
+  const cOnly = A.every((a) => a.el === "C" || a.el === "H");
+  A.forEach((a, i) => {
+    const nb = molNb(m, i), h = molHimp(m, i);
+    if (a.el === "C") {
+      const dO = nb.find((x) => x.o === 2 && A[x.j].el === "O");
+      if (dO) {
+        const others = nb.filter((x) => x.j !== dO.j);
+        const oh = others.find((x) => A[x.j].el === "O" && molHimp(m, x.j) === 1);
+        const oc = others.find((x) => A[x.j].el === "O" && molHimp(m, x.j) === 0 && molNb(m, x.j).length === 2);
+        const nN = others.find((x) => A[x.j].el === "N");
+        if (oh) add("acid", i); else if (oc) add("ester", i); else if (nN) add("amide", i);
+        else if (h >= 1 || others.some((x) => A[x.j].el === "H")) add("aldehyde", i);
+        else if (others.filter((x) => A[x.j].el === "C").length === 2) add("ketone", i);
+      }
+      nb.forEach((x) => { if (A[x.j].el === "C" && x.j > i) { if (x.o === 2 && !(arom.has(i) && arom.has(x.j))) add("alkene", i); if (x.o === 3) add("alkyne", i); } });
+      if (nb.some((x) => x.o === 3 && A[x.j].el === "N")) add("nitrile", i);
+    }
+    if (a.el === "O" && nb.every((x) => x.o === 1)) {
+      const cs = nb.filter((x) => A[x.j].el === "C");
+      const carbonyl = (j) => molNb(m, j).some((x) => x.o === 2 && A[x.j].el === "O");
+      if (h === 1 && cs.length === 1 && !carbonyl(cs[0].j)) add(arom.has(cs[0].j) ? "phenol" : "alcohol", i);
+      if (h === 0 && cs.length === 2 && !cs.some((x) => carbonyl(x.j))) add("ether", i);
+    }
+    if (a.el === "N" && !nb.some((x) => x.o === 3)) {
+      const cs = nb.filter((x) => A[x.j].el === "C");
+      const acyl = cs.some((x) => molNb(m, x.j).some((y) => y.o === 2 && A[y.j].el === "O"));
+      if (cs.length && !acyl && nb.every((x) => x.o === 1)) add("amine", i);
+    }
+    if (a.el === "S" && nb.every((x) => x.o === 1)) {
+      const cs = nb.filter((x) => A[x.j].el === "C");
+      if (h === 1 && cs.length === 1) add("thiol", i);
+      if (h === 0 && cs.length === 2) add("sulfide", i);
+    }
+    if (["F", "Cl", "Br", "I"].includes(a.el) && nb.some((x) => A[x.j].el === "C")) add("halide", i);
+  });
+  if (arom.size) add("aromatic", [...arom][0]);
+  const PRIO = ["acid", "ester", "amide", "nitrile", "aldehyde", "ketone", "alcohol", "phenol", "amine", "ether", "thiol", "sulfide", "halide", "aromatic", "alkyne", "alkene"];
+  let fam = null;
+  for (const k of PRIO) if (g.some((x) => x.k === k)) { fam = k; break; }
+  const hasC = A.some((a) => a.el === "C");
+  const nH = (molCounts(m).H || 0);
+  if (!hasC || (nH === 0 && A.length <= 3 && A.every((a) => a.el === "C" || a.el === "O"))) fam = "inorganic";   // H₂O, NH₃, CO₂…
+  else if (!fam && cOnly) fam = rings.length ? "cycloalkane" : "alkane";
+  // classe d'un alcool : primaire / secondaire / tertiaire
+  let alcClass = null;
+  const al = g.find((x) => x.k === "alcohol");
+  if (al) { const c = molNb(m, al.at).find((x) => A[x.j].el === "C"); if (c) { const k = molNb(m, c.j).filter((x) => A[x.j].el === "C").length; alcClass = k <= 1 ? 1 : k === 2 ? 2 : 3; } }
+  return { groups: [...new Set(g.map((x) => x.k))], fam, rings: rings.length, arom: arom.size > 0, alcClass };
+}
+
+/* ---------- Géométrie 3D (VSEPR + relaxation douce) ---------- */
+function molGeometry(m) {   // pour chaque atome central : nombre stérique, doublets non liants, forme
+  return m.atoms.map((a, i) => {
+    const nb = molNb(m, i), h = molHimp(m, i), deg = nb.length + h;
+    const bonding = molBondSum(m, i) + h;
+    const lp = Math.max(0, Math.round(((MVE[a.el] || 0) - bonding) / 2));
+    return { deg, lp, sn: deg + (deg >= 2 ? lp : 0) };
+  });
+}
+const SHAPE = (sn, lp) => sn === 4 ? (lp === 0 ? "tetra" : lp === 1 ? "pyram" : "bent4") : sn === 3 ? (lp === 0 ? "trig" : "bent3") : sn === 2 ? "linear" : null;
+const ANGLE = { tetra: 109.5, pyram: 107, bent4: 104.5, trig: 120, bent3: 117, linear: 180 };
+function molEmbed3D(m) {
+  const geo = molGeometry(m), P = [], E = [], kind = [];  // P : positions ; kind : 'a' atome, 'h' hydrogène implicite, 'l' doublet
+  m.atoms.forEach((a, i) => { P.push([a.x, -a.y, (i % 3 - 1) * 0.15]); kind.push({ t: "a", el: a.el, i }); });
+  const nbs = m.atoms.map((_, i) => molNb(m, i).map((x) => ({ j: x.j, o: x.o })));
+  let rnd = 7; const rr = () => { rnd = (rnd * 16807) % 2147483647; return rnd / 2147483647 - 0.5; };
+  m.atoms.forEach((a, i) => {
+    const h = molHimp(m, i), lp = geo[i].deg >= 2 ? geo[i].lp : 0;
+    for (let k = 0; k < h + lp; k++) {
+      const id = P.length;
+      P.push([P[i][0] + rr() * 0.8, P[i][1] + rr() * 0.8, P[i][2] + rr() * 0.8]);
+      const isH = k < h;
+      kind.push({ t: isH ? "h" : "l", el: isH ? "H" : "", i: id });
+      nbs[i].push({ j: id, o: 1, lp: !isH });
+      nbs.push([{ j: i, o: 1 }]);
+    }
+  });
+  const cons = [];   // contraintes de distance [i, j, d, poids]
+  const blen = (i, j, o) => {
+    const hi = kind[i].el === "H" || kind[j].el === "H";
+    if (kind[i].t === "l" || kind[j].t === "l") return 0.55;
+    return hi ? 0.72 : o === 3 ? 0.8 : o === 2 ? 0.88 : 1.0;
+  };
+  nbs.forEach((list, i) => list.forEach((x) => { if (x.j > i) cons.push([i, x.j, blen(i, x.j, x.o), 1]); }));
+  m.atoms.forEach((a, i) => {
+    const list = nbs[i]; if (list.length < 2) return;
+    const shp = SHAPE(geo[i].sn, geo[i].lp); if (!shp) return;
+    const ang = (ANGLE[shp] * Math.PI) / 180;
+    for (let p = 0; p < list.length; p++) for (let q = p + 1; q < list.length; q++) {
+      const a1 = list[p], a2 = list[q];
+      let th = ang;
+      if (a1.lp || a2.lp) th = geo[i].sn === 4 ? 1.95 : geo[i].sn === 3 ? 2.12 : ang;   // les doublets « poussent » davantage
+      const d1 = blen(i, a1.j, a1.o), d2 = blen(i, a2.j, a2.o);
+      cons.push([a1.j, a2.j, Math.sqrt(d1 * d1 + d2 * d2 - 2 * d1 * d2 * Math.cos(th)), 0.6]);
+    }
+  });
+  // cycles à 6 atomes : atomes opposés à deux longueurs de liaison → cycle plan (benzène)
+  molRings(m).filter((r) => r.length === 6).forEach((r) => { for (let k = 0; k < 3; k++) cons.push([r[k], r[k + 3], 1.88, 0.5]); });
+  const N = P.length;
+  for (let it = 0; it < 600; it++) {
+    for (const [i, j, d, w] of cons) {
+      const dx = P[j][0] - P[i][0], dy = P[j][1] - P[i][1], dz = P[j][2] - P[i][2];
+      const L = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6, f = ((L - d) / L) * 0.5 * w;
+      P[i][0] += dx * f; P[i][1] += dy * f; P[i][2] += dz * f; P[j][0] -= dx * f; P[j][1] -= dy * f; P[j][2] -= dz * f;
+    }
+    if (it % 3 === 0) for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {   // pas de chevauchement
+      if (kind[i].t === "l" || kind[j].t === "l") continue;
+      const dx = P[j][0] - P[i][0], dy = P[j][1] - P[i][1], dz = P[j][2] - P[i][2];
+      const L = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1e-6;
+      if (L < 0.95 && !nbs[i].some((x) => x.j === j)) { const f = ((L - 0.95) / L) * 0.15; P[i][0] += dx * f; P[i][1] += dy * f; P[i][2] += dz * f; P[j][0] -= dx * f; P[j][1] -= dy * f; P[j][2] -= dz * f; }
+    }
+  }
+  const cx = P.reduce((s, p) => s + p[0], 0) / N, cy = P.reduce((s, p) => s + p[1], 0) / N, cz = P.reduce((s, p) => s + p[2], 0) / N;
+  const pts = P.map((p) => [p[0] - cx, p[1] - cy, p[2] - cz]);
+  const bonds = [];
+  m.bonds.forEach((b) => bonds.push([b.a, b.b, b.o]));
+  nbs.forEach((list, i) => list.forEach((x) => { if (x.j > i && x.j >= m.atoms.length && kind[x.j].t === "h") bonds.push([i, x.j, 1]); }));
+  return { pts, kind, bonds };
+}
+
+/* ---------- Bibliothèque : molécules simples (graphes 2D) ---------- */
+const HEX = (r = 1, rot = 30) => [0, 1, 2, 3, 4, 5].map((k) => [r * Math.cos(((rot + 60 * k) * Math.PI) / 180), r * Math.sin(((rot + 60 * k) * Math.PI) / 180)]);
+const ZIG = (n, x0 = 0) => Array.from({ length: n }, (_, k) => [x0 + k * 0.87, k % 2 ? -0.5 : 0]);
+function molMake(atoms, bonds) { return { atoms: atoms.map(([el, x, y]) => ({ el, x, y })), bonds: bonds.map(([a, b, o]) => ({ a, b, o: o || 1 })) }; }
+const ring6 = (els, dbl) => { const h = HEX(); return { at: h.map((p, k) => [els[k] || "C", p[0], p[1]]), bo: [0, 1, 2, 3, 4, 5].map((k) => [k, (k + 1) % 6, dbl && k % 2 === 0 ? 2 : 1]) }; };
+const MOLLIB = (() => {
+  const L = {};
+  const def = (id, fr, en, ar, atoms, bonds, f) => { L[id] = { id, n: { fr, en, ar }, m: molMake(atoms, bonds), f }; };
+  def("h2", "dihydrogène", "hydrogen (H₂)", "ثنائي الهيدروجين", [["H", 0, 0], ["H", 0.75, 0]], [[0, 1]]);
+  def("o2", "dioxygène", "oxygen (O₂)", "ثنائي الأكسجين", [["O", 0, 0], ["O", 0.9, 0]], [[0, 1, 2]]);
+  def("n2", "diazote", "nitrogen (N₂)", "ثنائي النيتروجين", [["N", 0, 0], ["N", 0.85, 0]], [[0, 1, 3]]);
+  def("h2o", "eau", "water", "الماء", [["O", 0, 0]], [], "H₂O");
+  def("co2", "dioxyde de carbone", "carbon dioxide", "ثاني أكسيد الكربون", [["O", -1, 0], ["C", 0, 0], ["O", 1, 0]], [[0, 1, 2], [1, 2, 2]]);
+  def("ch4", "méthane", "methane", "الميثان", [["C", 0, 0]], []);
+  def("nh3", "ammoniac", "ammonia", "الأمونيا", [["N", 0, 0]], [], "NH₃");
+  def("hcl", "chlorure d'hydrogène", "hydrogen chloride", "كلوريد الهيدروجين", [["Cl", 0, 0]], [], "HCl");
+  def("ethane", "éthane", "ethane", "الإيثان", [["C", 0, 0], ["C", 1, 0]], [[0, 1]]);
+  def("ethene", "éthène (éthylène)", "ethene (ethylene)", "الإيثين (الإيثيلين)", [["C", 0, 0], ["C", 1, 0]], [[0, 1, 2]]);
+  def("ethyne", "éthyne (acétylène)", "ethyne (acetylene)", "الإيثاين (الأسيتيلين)", [["C", 0, 0], ["C", 1, 0]], [[0, 1, 3]]);
+  def("propane", "propane", "propane", "البروبان", ZIG(3).map((p) => ["C", ...p]), [[0, 1], [1, 2]]);
+  def("butane", "butane", "butane", "البوتان", ZIG(4).map((p) => ["C", ...p]), [[0, 1], [1, 2], [2, 3]]);
+  def("isobutane", "méthylpropane", "methylpropane", "ميثيل بروبان", [["C", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["C", 0.87, -1.5]], [[0, 1], [1, 2], [1, 3]]);
+  def("cyclopropane", "cyclopropane", "cyclopropane", "البروبان الحلقي", [["C", 0, 0], ["C", 1, 0], ["C", 0.5, -0.87]], [[0, 1], [1, 2], [2, 0]]);
+  { const r = ring6("CCCCCC", false); def("cyclohexane", "cyclohexane", "cyclohexane", "الهكسان الحلقي", r.at, r.bo); }
+  { const r = ring6("CCCCCC", true); def("benzene", "benzène", "benzene", "البنزين", r.at, r.bo); }
+  { const r = ring6("CCCCCC", true); def("toluene", "toluène (méthylbenzène)", "toluene (methylbenzene)", "التولوين (ميثيل البنزين)", [...r.at, ["C", 1.73, 1]], [...r.bo, [0, 6]]); }
+  { const r = ring6("CCCCCC", true); def("phenol", "phénol", "phenol", "الفينول", [...r.at, ["O", 1.73, 1]], [...r.bo, [0, 6]]); }
+  def("methanol", "méthanol", "methanol", "الميثانول", [["C", 0, 0], ["O", 1, 0]], [[0, 1]]);
+  def("ethanol", "éthanol", "ethanol", "الإيثانول", [["C", 0, 0], ["C", 0.87, -0.5], ["O", 1.74, 0]], [[0, 1], [1, 2]]);
+  def("propan2ol", "propan-2-ol", "propan-2-ol", "البروبان-2-ول", [["C", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["O", 0.87, -1.5]], [[0, 1], [1, 2], [1, 3]]);
+  def("dme", "méthoxyméthane", "methoxymethane", "ميثوكسي ميثان", [["C", 0, 0], ["O", 0.87, -0.5], ["C", 1.74, 0]], [[0, 1], [1, 2]]);
+  def("methanal", "méthanal (formaldéhyde)", "methanal (formaldehyde)", "الميثانال (الفورمالديهيد)", [["C", 0, 0], ["O", 1, 0]], [[0, 1, 2]]);
+  def("ethanal", "éthanal", "ethanal", "الإيثانال", [["C", 0, 0], ["C", 0.87, -0.5], ["O", 1.74, 0]], [[0, 1], [1, 2, 2]]);
+  def("propanone", "propanone (acétone)", "propanone (acetone)", "البروبانون (الأسيتون)", [["C", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["O", 0.87, -1.5]], [[0, 1], [1, 2], [1, 3, 2]]);
+  def("hcooh", "acide méthanoïque", "methanoic acid", "حمض الميثانويك", [["O", 0, -0.5], ["C", 0.87, 0], ["O", 1.74, -0.5]], [[0, 1, 2], [1, 2]]);
+  def("acetic", "acide éthanoïque (acide acétique)", "ethanoic (acetic) acid", "حمض الإيثانويك (حمض الخل)", [["C", 0, 0], ["C", 0.87, -0.5], ["O", 1.74, 0], ["O", 0.87, -1.5]], [[0, 1], [1, 2], [1, 3, 2]]);
+  def("etoac", "éthanoate d'éthyle", "ethyl ethanoate", "إيثانوات الإيثيل", [["C", 0, 0], ["C", 0.87, -0.5], ["O", 0.87, -1.5], ["O", 1.74, 0], ["C", 2.61, -0.5], ["C", 3.48, 0]], [[0, 1], [1, 2, 2], [1, 3], [3, 4], [4, 5]]);
+  def("methylamine", "méthylamine (méthanamine)", "methylamine (methanamine)", "ميثيل أمين", [["C", 0, 0], ["N", 1, 0]], [[0, 1]]);
+  def("acetamide", "éthanamide", "ethanamide", "الإيثاناميد", [["C", 0, 0], ["C", 0.87, -0.5], ["N", 1.74, 0], ["O", 0.87, -1.5]], [[0, 1], [1, 2], [1, 3, 2]]);
+  def("acetonitrile", "éthanenitrile", "ethanenitrile", "الإيثان نتريل", [["C", 0, 0], ["C", 1, 0], ["N", 1.85, 0]], [[0, 1], [1, 2, 3]]);
+  def("ch3cl", "chlorométhane", "chloromethane", "كلوروميثان", [["C", 0, 0], ["Cl", 1, 0]], [[0, 1]]);
+  def("ethanethiol", "éthanethiol", "ethanethiol", "الإيثان ثيول", [["C", 0, 0], ["C", 0.87, -0.5], ["S", 1.74, 0]], [[0, 1], [1, 2]]);
+  def("glycine", "glycine (acide aminé)", "glycine (amino acid)", "الغلايسين (حمض أميني)", [["N", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["O", 1.74, 1], ["O", 2.61, -0.5]], [[0, 1], [1, 2], [2, 3, 2], [2, 4]]);
+  Object.values(L).forEach((e) => { e.key = molKey(e.m); });
+  return L;
+})();
+const molFind = (m) => { const k = molKey(m); return Object.values(MOLLIB).find((e) => e.key === k) || null; };
+const molClone = (m) => ({ atoms: m.atoms.map((a) => ({ ...a })), bonds: m.bonds.map((b) => ({ ...b })) });
+
+// Défis de construction (même démarche : construire, vérifier, comprendre)
+const MOL_CHALLENGES = [
+  { id: "m-h2o", target: "h2o" }, { id: "m-co2", target: "co2" }, { id: "m-ch4", target: "ch4" }, { id: "m-nh3", target: "nh3" },
+  { id: "m-ethene", target: "ethene" }, { id: "m-ethanol", target: "ethanol" },
+  { id: "m-isomer", formula: "C₂H₆O", not: "ethanol" }, { id: "m-acetic", target: "acetic" }, { id: "m-benzene", target: "benzene" },
+];
+const chOk = (ch, m) => {
+  if (!m.atoms.length || m.atoms.some((_, i) => molOver(m, i))) return false;
+  if (ch.target) return molKey(m) === MOLLIB[ch.target].key;
+  return molFormula(m) === ch.formula && molKey(m) !== MOLLIB[ch.not].key;
+};
+
+/* ---------- Vue 3D (boules et bâtonnets) ---------- */
+function Mol3D({ m, L }) {
+  const svgRef = useRef(null), gRef = useRef(null);
+  const emb = useMemo(() => molEmbed3D(m), [m]);
+  const rot = useRef({ R: IDENTITY.slice(), drag: null, t: 0 });
+  useEffect(() => {
+    let raf; const r = rot.current;
+    const scale = Math.min(105, 112 / Math.max(0.5, ...emb.pts.map((p) => Math.hypot(p[0], p[1], p[2]))));
+    const draw = () => {
+      if (!r.drag) r.R = matMul(rotY(0.008), r.R);
+      const R = r.R, g = gRef.current;
+      if (g) {
+        const P = emb.pts.map((p) => [R[0] * p[0] + R[1] * p[1] + R[2] * p[2], R[3] * p[0] + R[4] * p[1] + R[5] * p[2], R[6] * p[0] + R[7] * p[1] + R[8] * p[2]]);
+        const items = [];
+        emb.bonds.forEach(([a, b, o]) => {
+          const pa = P[a], pb = P[b], z = (pa[2] + pb[2]) / 2;
+          const x1 = pa[0] * scale, y1 = pa[1] * scale, x2 = pb[0] * scale, y2 = pb[1] * scale;
+          const dx = x2 - x1, dy = y2 - y1, L2 = Math.hypot(dx, dy) || 1, nx = (-dy / L2) * 3.2, ny = (dx / L2) * 3.2;
+          const offs = o === 1 ? [0] : o === 2 ? [-1, 1] : [-1.6, 0, 1.6];
+          offs.forEach((k) => items.push({ z, s: `<line x1="${(x1 + nx * k).toFixed(1)}" y1="${(y1 + ny * k).toFixed(1)}" x2="${(x2 + nx * k).toFixed(1)}" y2="${(y2 + ny * k).toFixed(1)}" class="cq-m3-bond"/>` }));
+        });
+        emb.kind.forEach((k, i) => {
+          if (k.t === "l") return;
+          const p = P[i], el = k.el, rad = (el === "H" ? 9 : 14) * (1 + p[2] * 0.08);
+          items.push({ z: p[2] + 0.01, s: `<circle cx="${(p[0] * scale).toFixed(1)}" cy="${(p[1] * scale).toFixed(1)}" r="${rad.toFixed(1)}" fill="url(#m3-${el})"/>` +
+            (el !== "H" && el !== "C" ? `<text x="${(p[0] * scale).toFixed(1)}" y="${(p[1] * scale + 4).toFixed(1)}" class="cq-m3-lbl">${el}</text>` : "") });
+        });
+        items.sort((a, b) => a.z - b.z);
+        g.innerHTML = items.map((x) => x.s).join("");
+      }
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => cancelAnimationFrame(raf);
+  }, [emb]);
+  const down = (e) => { rot.current.drag = { x: e.clientX, y: e.clientY }; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {} };
+  const move = (e) => { const r = rot.current; if (!r.drag) return; const dx = e.clientX - r.drag.x, dy = e.clientY - r.drag.y; r.R = matMul(rotX(-dy * 0.01), matMul(rotY(dx * 0.01), r.R)); r.drag = { x: e.clientX, y: e.clientY }; };
+  const up = () => { rot.current.drag = null; };
+  return (
+    <svg ref={svgRef} viewBox="-180 -130 360 260" className="cq-m3" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} role="img" aria-label="3D">
+      <defs>
+        {Object.keys(MCOL).map((el) => (
+          <radialGradient key={el} id={`m3-${el}`} cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stopColor="#ffffff" stopOpacity="0.95" />
+            <stop offset="30%" stopColor={MCOL[el]} />
+            <stop offset="100%" stopColor="#0b1020" />
+          </radialGradient>
+        ))}
+      </defs>
+      <g ref={gRef} />
+    </svg>
+  );
+}
+
+/* ---------- Constructeur 2D ---------- */
+function MolEditor({ m, setM, tool, el }) {
+  const svgRef = useRef(null);
+  const [sel, setSel] = useState(null);
+  const S = 52;
+  const xs = m.atoms.map((a) => a.x), ys = m.atoms.map((a) => a.y);
+  const minX = Math.min(0, ...xs) - 1.2, maxX = Math.max(3, ...xs) + 1.2, minY = Math.min(-1.5, ...ys) - 1.2, maxY = Math.max(1, ...ys) + 1.2;
+  const vb = [minX * S, minY * S, (maxX - minX) * S, (maxY - minY) * S];
+  const toWorld = (e) => {
+    const svg = svgRef.current, pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const p = pt.matrixTransform(svg.getScreenCTM().inverse()); return { x: p.x / S, y: p.y / S };
+  };
+  const freeDir = (i) => {   // direction libre pour une nouvelle branche
+    const nb = molNb(m, i).map((x) => Math.atan2(m.atoms[x.j].y - m.atoms[i].y, m.atoms[x.j].x - m.atoms[i].x));
+    let best = 0, bestD = -1;
+    for (let k = 0; k < 24; k++) { const a = (k * Math.PI) / 12 - Math.PI / 6; const d = nb.length ? Math.min(...nb.map((b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))))) : 10 - Math.abs(a + Math.PI / 6); if (d > bestD) { bestD = d; best = a; } }
+    return best;
+  };
+  const clickBg = (e) => {
+    if (tool !== "add") { setSel(null); return; }
+    const p = toWorld(e); const n = molClone(n0()); n.atoms.push({ el, x: p.x, y: p.y }); setM(n);
+  };
+  const n0 = () => m;
+  const clickAtom = (i, e) => {
+    e.stopPropagation();
+    const n = molClone(m);
+    if (tool === "add") {
+      const a = freeDir(i); n.atoms.push({ el, x: m.atoms[i].x + Math.cos(a) * 0.95, y: m.atoms[i].y + Math.sin(a) * 0.95 });
+      n.bonds.push({ a: i, b: n.atoms.length - 1, o: 1 }); setM(n);
+    } else if (tool === "bond") {
+      if (sel === null) { setSel(i); return; }
+      if (sel !== i) {
+        const b = n.bonds.find((x) => (x.a === sel && x.b === i) || (x.a === i && x.b === sel));
+        if (b) b.o = b.o >= 3 ? 1 : b.o + 1; else n.bonds.push({ a: sel, b: i, o: 1 });
+        setM(n);
+      }
+      setSel(null);
+    } else if (tool === "swap") {
+      n.atoms[i].el = el; setM(n);
+    } else if (tool === "erase") {
+      n.atoms.splice(i, 1);
+      n.bonds = n.bonds.filter((b) => b.a !== i && b.b !== i).map((b) => ({ a: b.a > i ? b.a - 1 : b.a, b: b.b > i ? b.b - 1 : b.b, o: b.o }));
+      setM(n);
+    }
+  };
+  const clickBond = (k, e) => {
+    e.stopPropagation();
+    const n = molClone(m);
+    if (tool === "erase") n.bonds.splice(k, 1); else n.bonds[k].o = n.bonds[k].o >= 3 ? 1 : n.bonds[k].o + 1;
+    setM(n);
+  };
+  return (
+    <svg ref={svgRef} viewBox={vb.join(" ")} className="cq-med" onClick={clickBg} role="application" aria-label="éditeur">
+      <rect x={vb[0]} y={vb[1]} width={vb[2]} height={vb[3]} className="cq-med-bg" />
+      {m.bonds.map((b, k) => {
+        const A = m.atoms[b.a], B = m.atoms[b.b]; if (!A || !B) return null;
+        const x1 = A.x * S, y1 = A.y * S, x2 = B.x * S, y2 = B.y * S, dx = x2 - x1, dy = y2 - y1, L2 = Math.hypot(dx, dy) || 1, nx = (-dy / L2) * 4, ny = (dx / L2) * 4;
+        const offs = b.o === 1 ? [0] : b.o === 2 ? [-0.8, 0.8] : [-1.4, 0, 1.4];
+        return (
+          <g key={k} onClick={(e) => clickBond(k, e)} className="cq-med-bondg">
+            <line x1={x1} y1={y1} x2={x2} y2={y2} className="cq-med-hit" />
+            {offs.map((o, q) => <line key={q} x1={x1 + nx * o} y1={y1 + ny * o} x2={x2 + nx * o} y2={y2 + ny * o} className="cq-med-bond" />)}
+          </g>
+        );
+      })}
+      {m.atoms.map((a, i) => {
+        const h = molHimp(m, i), over = molOver(m, i);
+        const lab = a.el + (h ? "H" + (h > 1 ? subN(h) : "") : "");
+        return (
+          <g key={i} transform={`translate(${a.x * S} ${a.y * S})`} onClick={(e) => clickAtom(i, e)} className={"cq-med-atom" + (sel === i ? " sel" : "") + (over ? " over" : "")}>
+            <circle r="17" fill={MCOL[a.el]} fillOpacity="0.22" stroke={over ? "#ff6b6b" : sel === i ? "#E8C778" : MCOL[a.el]} strokeWidth={sel === i || over ? 2.5 : 1.4} />
+            <text y="5" textAnchor="middle" className="cq-med-lbl" dir="ltr">{lab}</text>
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+const MFAM_KEYS = ["alkane", "cycloalkane", "alkene", "alkyne", "aromatic", "alcohol", "phenol", "ether", "aldehyde", "ketone", "acid", "ester", "amine", "amide", "nitrile", "halide", "thiol", "sulfide", "inorganic"];
+function MoleculeLab({ L, lang, labDone, setLabDone }) {
+  const [m, setMraw] = useState(() => molClone(MOLLIB.h2o.m));
+  const [hist, setHist] = useState([]);
+  const [tool, setTool] = useState("add");
+  const [el, setEl] = useState("C");
+  const [view, setView] = useState("2d");
+  const [ch, setCh] = useState(null);       // défi en cours
+  const [won, setWon] = useState(null);
+  const setM = (n) => { setHist((h) => [...h.slice(-30), m]); setMraw(n); };
+  const undo = () => { if (hist.length) { setMraw(hist[hist.length - 1]); setHist(hist.slice(0, -1)); } };
+  const found = useMemo(() => (m.atoms.length ? molFind(m) : null), [m]);
+  const ana = useMemo(() => molAnalyze(m), [m]);
+  const over = m.atoms.some((_, i) => molOver(m, i));
+  const geo = useMemo(() => molGeometry(m), [m]);
+  const dbe = molDBE(m);
+  const loc = lang === "ar" ? "ar-u-nu-latn" : lang === "en" ? "en-US" : "fr-FR";
+  useEffect(() => {
+    if (!ch || won === ch.id) return;
+    if (chOk(ch, m)) {
+      setWon(ch.id); setLabDone((s) => { const n = new Set(s); n.add(ch.id); return n; });
+      try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {}
+    }
+  }, [m, ch]);
+  const shapes = m.atoms.map((a, i) => ({ i, a, g: geo[i], shp: SHAPE(geo[i].sn, geo[i].lp) })).filter((x) => x.g.deg >= 2 && x.shp);
+  const nDone = MOL_CHALLENGES.filter((c) => labDone.has(c.id)).length;
+  const fixable = m.atoms.length > 0;
+  return (
+    <section className="cq-lab cq-mol" aria-labelledby="cq-mol-h">
+      <div className="cq-lab-head">
+        <h2 id="cq-mol-h" className="cq-lab-h">{L.molTitle}</h2>
+        <span className="cq-lab-prog" dir="ltr">{nDone} / {MOL_CHALLENGES.length} ★</span>
+      </div>
+      <p className="cq-lab-intro">{L.molIntro}</p>
+
+      {/* défis */}
+      <div className="cq-rx-row"><span className="cq-orb-lab">{L.molChallenges}</span>
+        {MOL_CHALLENGES.map((c, i) => (
+          <button key={c.id} type="button" className={"cq-orb-btn" + (ch && ch.id === c.id ? " on" : "") + (labDone.has(c.id) ? " done" : "")}
+                  onClick={() => { setCh(c); setWon(null); setM({ atoms: [], bonds: [] }); setView("2d"); }}>
+            {labDone.has(c.id) ? "★" : i + 1}
+          </button>
+        ))}
+      </div>
+      {ch && (
+        <div className={"cq-lab-step on" + (won === ch.id ? " cq-lab-win" : "")}>
+          {won === ch.id && <Confetti key={ch.id} />}
+          <p className="cq-lab-ask">{L["mc_" + ch.id.slice(2)]}</p>
+          {won === ch.id ? <p><b className="cq-lab-goal">✓ {L.labReached}</b> {L["mw_" + ch.id.slice(2)]}</p>
+                         : <p className="cq-lab-now">{L.molHint}</p>}
+        </div>
+      )}
+
+      {/* bibliothèque */}
+      <label className="cq-mol-lib">
+        <span className="cq-orb-lab">{L.molLibrary}</span>
+        <select value="" onChange={(e) => { if (e.target.value) { setCh(null); setM(molClone(MOLLIB[e.target.value].m)); } }}>
+          <option value="">{L.molPick}</option>
+          {Object.values(MOLLIB).map((e) => <option key={e.id} value={e.id}>{e.n[lang] || e.n.fr} — {e.f || molFormula(e.m)}</option>)}
+        </select>
+      </label>
+
+      {/* outils */}
+      <div className="cq-rx-row" role="toolbar" aria-label={L.molTools}>
+        {[["add", "＋ " + L.molAdd], ["bond", "⟋ " + L.molBond], ["swap", "⇄ " + L.molSwap], ["erase", "⌫ " + L.molErase]].map(([k, lab]) => (
+          <button key={k} type="button" className={"cq-orb-btn" + (tool === k ? " on" : "")} onClick={() => setTool(k)}>{lab}</button>
+        ))}
+        <button type="button" className="cq-orb-btn" aria-label={L.molRing} title={L.molRing} onClick={() => {
+          // gabarit : cycle de 6 carbones posé à droite de la molécule
+          const n = molClone(m), x0 = m.atoms.length ? Math.max(...m.atoms.map((a) => a.x)) + 2 : 1.5;
+          const base = n.atoms.length;
+          HEX().forEach(([x, y]) => n.atoms.push({ el: "C", x: x0 + x, y }));
+          for (let k = 0; k < 6; k++) n.bonds.push({ a: base + k, b: base + ((k + 1) % 6), o: 1 });
+          setM(n);
+        }}>⬡</button>
+        <button type="button" className="cq-orb-btn" onClick={undo} disabled={!hist.length}>↶</button>
+        <button type="button" className="cq-orb-btn" onClick={() => { setM({ atoms: [], bonds: [] }); }}>{L.molClear}</button>
+      </div>
+      <div className="cq-rx-row" role="radiogroup" aria-label={L.molElement}>
+        {MOL_ELEMS.map((x) => (
+          <button key={x} type="button" role="radio" aria-checked={el === x} className={"cq-mol-el" + (el === x ? " on" : "")}
+                  style={{ "--c": MCOL[x] }} onClick={() => setEl(x)} dir="ltr">{x}</button>
+        ))}
+      </div>
+      <p className="cq-rx-hint">{L["molHelp_" + tool]}</p>
+
+      <div className="cq-rx-tabs">
+        <button type="button" className={"cq-orb-btn" + (view === "2d" ? " on" : "")} onClick={() => setView("2d")}>2D</button>
+        <button type="button" className={"cq-orb-btn" + (view === "3d" ? " on" : "")} disabled={over || !fixable} onClick={() => setView("3d")}>3D</button>
+      </div>
+      {view === "2d" || over || !fixable ? <MolEditor m={m} setM={setM} tool={tool} el={el} /> : <Mol3D m={m} L={L} />}
+
+      {/* analyse */}
+      {fixable && (
+        <div className="cq-mol-info">
+          {over ? <p className="cq-mol-err">⚠ {L.molOver}</p> : (
+            <>
+              <p className="cq-mol-name">{found ? (found.n[lang] || found.n.fr) : L.molUnknown}</p>
+              <div className="cq-mol-tiles" dir="ltr">
+                <span><b>{(found && found.f) || molFormula(m)}</b><i>{L.molFormula}</i></span>
+                <span><b>{molMass(m).toLocaleString(loc, { maximumFractionDigits: 2 })}</b><i>g/mol</i></span>
+                {dbe !== null && ana.fam !== "inorganic" && <span><b>{dbe}</b><i>{L.molDBE}</i></span>}
+              </div>
+              {ana.fam && <p className="cq-nz-txt"><b>{L.molFamily} :</b> {L["fam_" + ana.fam]}{ana.alcClass ? ` (${L["alc" + ana.alcClass]})` : ""}</p>}
+              {ana.groups.length > 0 && <p className="cq-nz-txt"><b>{L.molGroups} :</b> {ana.groups.map((k) => L["fam_" + k]).join(" · ")}</p>}
+              {shapes.length > 0 && shapes.length <= 4 && (
+                <ul className="cq-mol-shapes">
+                  {shapes.map((x) => <li key={x.i}><b dir="ltr">{x.a.el}</b> : {L["shape_" + x.shp]} <span dir="ltr">(≈ {String(ANGLE[x.shp]).replace(".", lang === "en" ? "." : ",")}°)</span></li>)}
+                </ul>
+              )}
+              {found && L["mi_" + found.id] && <p className="cq-nz-txt">{L["mi_" + found.id]}</p>}
+              {!found && <p className="cq-nrg-src">{L.molDrawable}</p>}
+            </>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export default function ChemistryQuest() {
   const [Z, setZ] = useState(DEEP.z || 6); // on démarre sur le carbone, cœur du vivant (ou l'atome du lien partagé)
   const elem = ELEMENTS[Z - 1];
@@ -2831,7 +4645,11 @@ export default function ChemistryQuest() {
   });
 
   // Mode Défi
-  const [mode, setMode] = useState(DEEP.mode === "defi" ? "defi" : "explore"); // 'explore' | 'defi'
+  const [mode, setMode] = useState(DEEP.mode === "defi" ? "defi" : DEEP.mode === "labo" ? "labo" : DEEP.mode === "mol" ? "mol" : "explore"); // 'explore' | 'defi' | 'labo'
+  // Désintégration observée : message « X → Y »
+  const [lastDecay, setLastDecay] = useState("");
+  // Labo : activités réussies (gardées sur l'appareil uniquement)
+  const [labDone, setLabDone] = useState(() => new Set(Array.isArray(STORED.lab) ? STORED.lab.filter((x) => typeof x === "string").slice(0, 50) : []));
   const [partie, setPartie] = useState(null);   // catégorie choisie
   const [challenge, setChallenge] = useState(null);
   const [solved, setSolved] = useState(false);
@@ -2984,9 +4802,9 @@ export default function ChemistryQuest() {
   // Mémoire locale : langue et exploration survivent à la fermeture (silencieux si le stockage est bloqué)
   useEffect(() => {
     try {
-      window.localStorage.setItem(STORE_KEY, JSON.stringify({ lang, visited: Array.from(visited) }));
+      window.localStorage.setItem(STORE_KEY, JSON.stringify({ lang, visited: Array.from(visited), lab: Array.from(labDone) }));
     } catch (e) {}
-  }, [lang, visited]);
+  }, [lang, visited, labDone]);
 
   // Le lien partagé a été lu : on nettoie l'adresse pour qu'un simple rechargement ne rejoue pas l'ancien état
   useEffect(() => {
@@ -3098,6 +4916,21 @@ export default function ChemistryQuest() {
   }, [query]);
   const pickResult = (z) => { jump(z); setQuery(""); };
 
+  // Fin d'une désintégration animée : l'atome devient le noyau « fils »
+  useEffect(() => {
+    const h = (e) => {
+      const mode = e.detail && e.detail.mode, dd = DECAY_DAUGHTER[mode];
+      if (!dd) return;
+      const z2 = Z + dd[0], n2 = neutrons + dd[1];
+      if (z2 < 1 || z2 > 118 || n2 < 0) return;
+      setLastDecay(`${NM(Z, lang)} ${Z + neutrons} → ${NM(z2, lang)} ${z2 + n2} (${mode === "alpha" ? "α" : mode === "bminus" ? "β⁻" : "β⁺"})`);
+      deepRef.current = { z: z2, n: n2, q: 0 };
+      jump(z2);
+    };
+    window.addEventListener("cq:decayed", h);
+    return () => window.removeEventListener("cq:decayed", h);
+  }, [Z, neutrons, lang]);
+
   return (
     <div className={"cq-root" + (lang === "ar" ? " cq-rtl" : "")} dir={lang === "ar" ? "rtl" : "ltr"}>
       <style>{CSS}</style>
@@ -3149,12 +4982,29 @@ export default function ChemistryQuest() {
       <div className="cq-modes">
         <button className={"cq-mode" + (mode === "explore" ? " on" : "")}
                 onClick={() => setMode("explore")}>{L.explore}</button>
+        <button className={"cq-mode" + (mode === "labo" ? " on" : "")}
+                onClick={() => setMode("labo")}>{L.labTab}</button>
+        <button className={"cq-mode" + (mode === "mol" ? " on" : "")}
+                onClick={() => setMode("mol")}>{L.molTab}</button>
         <button className={"cq-mode" + (mode === "defi" ? " on" : "")}
                 onClick={startDefi}>{L.defi}</button>
       </div>
 
+      {/* MOLÉCULES : constructeur, bibliothèque, forme 3D, défis */}
+      {mode === "mol" && <MoleculeLab L={L} lang={lang} labDone={labDone} setLabDone={setLabDone} />}
+
+      {/* LABO : activités guidées (question → prédiction → expérience → explication) */}
+      {mode === "labo" && (
+        <LabPanel L={L} lang={lang} state={{ Z, N: neutrons, q: charge }} labDone={labDone} setLabDone={setLabDone}
+                  onLoad={(z, n) => {
+                    if (z === Z) { setNeutrons(n); setIon({ z, q: 0 }); } else { deepRef.current = { z, n, q: 0 }; jump(z); }
+                    setTimeout(() => { try { document.querySelector("svg.cq-atom").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }, 150);
+                  }}
+                  startAt={(z) => { jump(z); setNeutrons(ELEMENTS[z - 1][2] - z); setIon({ z, q: 0 }); }} />
+      )}
+
       {/* RECHERCHE (mode explorer seulement : en défi, trouver l'élément fait partie du jeu) */}
-      {mode === "explore" && (
+      {mode !== "defi" && (
         <div className="cq-search">
           <input className="cq-search-in" type="search" inputMode="search" autoComplete="off" spellCheck="false"
                  value={query} onChange={(e) => setQuery(e.target.value)}
@@ -3309,6 +5159,7 @@ export default function ChemistryQuest() {
               </span>
             </div>
             <NZChart Z={Z} N={neutrons} natural={abundV !== undefined} radioactive={!!halfV} L={L} />
+            <NuclearPanel Z={Z} N={neutrons} natural={abundV !== undefined} radioactive={!!halfV} L={L} lang={lang} lastDecay={lastDecay} />
             <div className="cq-iso-sub">
               {abundV !== undefined && (
                 <div>{L.abund} : <b>{fmtNum(abundV)}{" "}%</b></div>
@@ -3735,10 +5586,10 @@ const CSS = `
 .cq-sub-chip i{width:11px;height:11px;border-radius:50%;display:inline-block;
   box-shadow:0 0 6px currentColor;}
 .cq-quark-note{font-size:11px;color:var(--muted);font-style:italic;}
-.cq-nucleus{transform-box:view-box;transform-origin:center;}
+.cq-nucleus{} /* battement appliqué par attribut transform, centré sur l'origine (0,0) */
 .cq-nucleus-glow{pointer-events:none;}
-.cq-proton{fill:#E85A47;stroke:#3a0f08;stroke-width:.4;}
-.cq-neutron{fill:#8C9AB4;stroke:#1a2536;stroke-width:.4;}
+.cq-proton{fill:#E85A47;fill:url(#cq-gp);stroke:#3a0f08;stroke-width:.4;}
+.cq-neutron{fill:#8C9AB4;fill:url(#cq-gn);stroke:#1a2536;stroke-width:.4;}
 .cq-quark-u{fill:#F2A65A;stroke:#5a2a0a;stroke-width:.3;}
 .cq-quark-d{fill:#5A8CF2;stroke:#0a1a40;stroke-width:.3;}
 .cq-quark-lbl{fill:none;stroke:#0a0e1a;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;
@@ -4278,6 +6129,127 @@ const CSS = `
 .cq-orb-btn sub{font-size:9px;}
 .cq-orb-btn.on{color:#06202a;background:linear-gradient(135deg,#9AE6F5,#6FD3E8);border-color:#6FD3E8;}
 .cq-orb-leg{margin:0;}
+.cq-lab{position:relative;margin:12px 2px 4px;padding:14px 14px 12px;border-radius:16px;
+  background:linear-gradient(160deg,#12204a,#0b1635);border:1px solid #d8b15a44;box-shadow:0 8px 28px #00000040;}
+.cq-lab-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;}
+.cq-lab-h{margin:0;font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:#fff;}
+.cq-lab-prog{font-family:'Space Mono',monospace;font-size:13px;color:var(--gold);}
+.cq-lab-tabs{display:flex;gap:6px;margin:10px 0 0;}
+.cq-lab-tab{flex:1;padding:8px 6px;border-radius:10px;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;
+  color:#c9d3ea;background:#ffffff08;border:1px solid #ffffff1a;}
+.cq-lab-tab span{font-family:'Space Mono',monospace;font-size:11px;opacity:.8;margin-inline-start:4px;}
+.cq-lab-tab.on{color:#1a1304;background:linear-gradient(135deg,#E8C778,#d8b15a);border-color:#d8b15a;}
+.cq-lab-bar{height:5px;border-radius:5px;background:#ffffff12;margin:8px 0 10px;overflow:hidden;}
+.cq-lab-bar i{display:block;height:100%;background:linear-gradient(90deg,#d8b15a,#E8C778);border-radius:5px;transition:width .6s;}
+.cq-lab-intro{margin:0 0 10px;font-size:13.5px;line-height:1.55;color:#c9d3ea;}
+.cq-lab-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px;}
+.cq-lab-item{width:100%;display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;cursor:pointer;
+  text-align:start;font-family:'Space Grotesk',sans-serif;font-size:14px;color:#e6ecf8;background:#ffffff08;border:1px solid #ffffff14;}
+.cq-lab-item:hover{border-color:#d8b15a66;}
+.cq-lab-num{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:600;font-size:13px;
+  color:#E8C778;border:1px solid #d8b15a66;}
+.cq-lab-item.ok .cq-lab-num{color:#1a1304;background:linear-gradient(135deg,#E8C778,#d8b15a);border-color:#d8b15a;}
+.cq-lab-all{margin:10px 0 0;color:var(--gold);font-weight:600;}
+.cq-lab-back{background:none;border:none;color:#9fb6e2;font-size:13px;cursor:pointer;padding:4px 0;font-family:'Space Grotesk',sans-serif;}
+.cq-lab-t{margin:4px 0 10px;font-family:'Cormorant Garamond',serif;font-size:21px;font-weight:600;color:#fff;}
+.cq-lab-step{position:relative;padding:10px 12px;margin:0 0 9px;border-radius:12px;border:1px solid #ffffff12;background:#ffffff05;
+  font-size:13.5px;line-height:1.55;color:#dfe6f5;}
+.cq-lab-step p{margin:4px 0;}
+.cq-lab-step.on{border-color:#6fd3e855;background:#6fd3e80a;}
+.cq-lab-step.past{opacity:.82;}
+.cq-lab-lab{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:#9AE6F5;font-weight:600;}
+.cq-lab-ask{font-weight:500;color:#fff;}
+.cq-lab-opts{display:flex;flex-direction:column;gap:6px;margin:8px 0 4px;}
+.cq-lab-opt{text-align:start;padding:9px 11px;border-radius:10px;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:13.5px;
+  color:#e6ecf8;background:#ffffff0a;border:1px solid #ffffff1c;}
+.cq-lab-opt.on{border-color:#E8C778;background:#d8b15a1f;}
+.cq-lab-opt.good{border-color:#5fd39b;background:#5fd39b22;}
+.cq-lab-opt.bad{border-color:#f08a7a;background:#f08a7a1c;}
+.cq-lab-opt:disabled{cursor:default;}
+.cq-lab-go{margin-top:6px;padding:10px 16px;border-radius:11px;border:none;cursor:pointer;font-family:'Space Grotesk',sans-serif;
+  font-weight:600;font-size:14px;color:#1a1304;background:linear-gradient(135deg,#E8C778,#d8b15a);}
+.cq-lab-go:disabled{opacity:.45;cursor:default;}
+.cq-lab-now{color:#9fb6e2;font-size:12.5px;}
+.cq-lab-now b{color:#fff;font-weight:600;}
+.cq-lab-goal{color:#5fd39b !important;font-weight:600;font-size:15px;}
+.cq-lab-pred.good{color:#5fd39b;}
+.cq-lab-pred.bad{color:#f3b3a8;}
+.cq-lab-nav{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:8px;}
+.cq-lab-win{animation:cq-lab-pop .5s ease-out;}
+@keyframes cq-lab-pop{0%{transform:scale(.96);opacity:.4;}60%{transform:scale(1.01);}100%{transform:scale(1);opacity:1;}}
+.cq-confetti{position:absolute;left:50%;top:22px;width:0;height:0;pointer-events:none;}
+.cq-confetti i{position:absolute;width:7px;height:7px;border-radius:2px;animation:cq-burst .9s ease-out forwards;}
+@keyframes cq-burst{0%{transform:translate(0,0) scale(1);opacity:1;}100%{transform:translate(var(--dx),var(--dy)) scale(.4) rotate(200deg);opacity:0;}}
+.cq-lab-dock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:60;
+  display:flex;flex-direction:column;gap:3px;padding:10px 13px;border-radius:14px;
+  background:#0d1a3dee;border:1px solid #6fd3e866;box-shadow:0 10px 30px #00000066;font-size:13px;color:#e6ecf8;}
+.cq-lab-dock-now{font-family:'Space Mono',monospace;font-size:12px;color:#9AE6F5;}
+@media (prefers-reduced-motion: reduce){.cq-lab-win,.cq-confetti i{animation:none;}.cq-confetti{display:none;}}
+.cq-nrg-body{padding:0 11px 10px;}
+.cq-nrg-big{margin:8px 0 2px;font-size:13px;color:#c9d3ea;}
+.cq-nrg-big b{font-family:'Space Mono',monospace;font-size:19px;color:#E8C778;}
+.cq-nrg-src{margin:2px 0 6px;font-size:11.5px;color:#8d9bb8;font-style:italic;}
+.cq-nrg-btns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px;}
+.cq-nrg-decay{border-color:#f2a65a88;color:#ffd7ae;}
+.cq-nrg-last{margin:6px 0 0;padding:7px 10px;border-radius:9px;background:#f2a65a18;color:#ffd7ae;font-size:13px;}
+.cq-nrg .cq-nz-txt{margin:6px 0;}
+.cq-be-curve{fill:none;stroke:#E8C778;stroke-width:1.6;stroke-opacity:.85;}
+.cq-be-pt{fill:#7fb2ff;fill-opacity:.85;}
+.cq-be-fe{fill:#5fd39b;}
+.cq-nrg-pop{position:relative;top:-64px;height:0;overflow:visible;text-align:center;pointer-events:none;
+  font-family:'Space Mono',monospace;font-weight:700;font-size:22px;color:#FFE9A8;text-shadow:0 0 14px #E8C778aa;
+  opacity:0;transition:opacity .4s;}
+.cq-nrg-pop.show{opacity:1;}
+.cq-emit-e{fill:#7FE3FF;stroke:#fff;stroke-width:1;}
+.cq-emit-e.cq-emit-pos{fill:#FF8FB8;}
+.cq-emit-nu{fill:#ffffff;fill-opacity:.55;}
+.cq-emit-lbl{fill:#e6ecf8;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;}
+.cq-emit-nulbl{font-size:12px;fill-opacity:.8;}
+.cq-lab-tab{font-size:12.5px;}
+.cq-rx{margin-top:10px;}
+.cq-rx-tabs{display:flex;gap:6px;margin-bottom:8px;}
+.cq-rx-row{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:6px 0;}
+.cq-rx-hint{font-size:12px;color:var(--muted);}
+.cq-rx-eq{margin:10px 0 6px;font-family:'Space Mono',monospace;font-size:14.5px;color:#fff;text-align:center;}
+.cq-rx-svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;}
+.cq-rx-bg{fill:#081130;stroke:#ffffff14;}
+.cq-rx-lbl{fill:#e6ecf8;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;}
+.cq-rx-q{fill:#FFE9A8;font-family:'Space Mono',monospace;font-size:17px;font-weight:700;}
+.cq-rx-note{color:#f3e3b5;}
+.cq-orb-btn:disabled{opacity:.4;cursor:default;}
+.cq-mode{padding:11px 4px;}
+.cq-mol-lib{display:flex;align-items:center;gap:8px;margin:8px 0;}
+.cq-mol-lib select{flex:1;min-width:0;padding:8px 10px;border-radius:9px;background:#0b1635;color:#e6ecf8;border:1px solid #ffffff22;font-family:'Space Grotesk',sans-serif;font-size:13px;}
+.cq-mol-el{min-width:38px;padding:6px 8px;border-radius:9px;cursor:pointer;font-family:'Space Mono',monospace;font-weight:700;font-size:13px;color:#fff;
+  background:color-mix(in srgb,var(--c) 22%,transparent);background:#ffffff0d;border:1.5px solid var(--c);}
+.cq-mol-el.on{background:var(--c);color:#0b1020;box-shadow:0 0 0 2px #E8C77866;}
+.cq-orb-btn.done{border-color:#d8b15a88;color:#E8C778;}
+.cq-med{display:block;width:100%;height:auto;max-height:360px;touch-action:manipulation;border-radius:12px;margin-top:6px;}
+.cq-med-bg{fill:#081130;stroke:#ffffff14;}
+.cq-med-bond{stroke:#c9d3ea;stroke-width:2.6;stroke-linecap:round;}
+.cq-med-hit{stroke:transparent;stroke-width:16;}
+.cq-med-bondg{cursor:pointer;}
+.cq-med-atom{cursor:pointer;}
+.cq-med-lbl{fill:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:14px;pointer-events:none;}
+.cq-m3{display:block;width:100%;height:auto;max-height:340px;touch-action:none;border-radius:12px;margin-top:6px;background:#081130;cursor:grab;}
+.cq-m3-bond{stroke:#aab6cf;stroke-width:3.2;stroke-linecap:round;}
+.cq-m3-lbl{fill:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:11px;text-anchor:middle;pointer-events:none;}
+.cq-mol-info{margin-top:10px;}
+.cq-mol-name{margin:0 0 6px;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:#fff;}
+.cq-mol-tiles{display:flex;flex-wrap:wrap;gap:8px;}
+.cq-mol-tiles span{display:flex;flex-direction:column;padding:7px 11px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff14;}
+.cq-mol-tiles b{font-family:'Space Mono',monospace;font-size:16px;color:#E8C778;}
+.cq-mol-tiles i{font-style:normal;font-size:11px;color:var(--muted);}
+.cq-mol-err{color:#ff9b8f;font-size:13.5px;}
+.cq-mol-shapes{margin:6px 0;padding-inline-start:18px;font-size:13px;color:#dfe6f5;line-height:1.6;}
+.cq-anim-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 2px 8px;}
+.cq-anim-btn{padding:5px 10px;border-radius:8px;font-family:'Space Grotesk',sans-serif;font-size:12px;font-weight:600;
+  color:#e6ecf8;cursor:pointer;background:#ffffff0d;border:1px solid #ffffff22;min-height:30px;}
+.cq-anim-btn.on{color:#1a1304;background:linear-gradient(135deg,#E8C778,#d8b15a);border-color:#d8b15a;}
+.cq-speed{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--muted);}
+.cq-speed input{width:92px;accent-color:#d8b15a;}
+.cq-speed b{font-family:'Space Mono',monospace;font-size:11.5px;color:#e6ecf8;min-width:34px;}
+.cq-real-note{margin:0 2px 8px;font-size:12.5px;line-height:1.5;color:#f3e3b5;font-weight:300;}
 .cq-val-row{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin:0 2px 8px;}
 .cq-val-btn{flex:none;}
 .cq-val-note{margin:0;font-size:12.5px;line-height:1.5;color:#cfe8ff;font-weight:300;}

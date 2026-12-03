@@ -27,6 +27,77 @@ de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — auc
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
 
+## Nouveautés de la version 40 — « l'atelier des molécules » (étape C1)
+
+- **Nouvel onglet « Molécules »** : un constructeur atome par atome (C, H, O, N, S, Cl, F, Br,
+  I, P) avec quatre outils (ajouter, lier, changer, effacer), annuler, gabarit de cycle à 6.
+  Les hydrogènes sont complétés automatiquement ; un atome qui a trop de liaisons est entouré
+  en rouge avec l'explication.
+- **Analyse en direct** : nom (si la molécule est connue), formule brute, masse molaire,
+  insaturations, famille (alcane, alcène, alcyne, cycloalcane, aromatique, alcool
+  primaire/secondaire/tertiaire, phénol, éther, aldéhyde, cétone, acide, ester, amine, amide,
+  nitrile, dérivé halogéné, thiol, sulfure) et groupes fonctionnels repérés.
+- **Forme 3D** (théorie VSEPR) que l'on fait tourner au doigt, avec la forme et l'angle de
+  chaque atome central (eau coudée ≈ 104,5°, ammoniac pyramidal, méthane tétraédrique…).
+- **Bibliothèque** de 35 molécules et **9 défis** (eau, CO₂, méthane, ammoniac, éthène,
+  éthanol, isomère de l'éthanol, acide acétique, benzène).
+- Moteur réutilisable pour toute la suite de la chimie organique (étapes C2 à C8).
+
+## Nouveautés de la version 39 — « le réacteur nucléaire »
+
+- **Labo → onglet « Réactions »**, un établi interactif à trois volets :
+  - **Fusion** : l'élève choisit lui-même 2 ou 3 noyaux (p, n, ²H, ³H, ³He, ⁴He, ⁶Li, ⁷Li,
+    ¹²C, ¹⁴N, ¹⁶O, ⁵⁶Fe) ou une réaction célèbre (chaîne proton-proton du Soleil, D-T d'ITER,
+    triple alpha, Cockcroft-Walton…). Animation, énergie libérée Q, défaut de masse Δm et
+    E = mc². Une combinaison libre donne le « noyau composé » (estimation signalée) ; au-delà
+    du fer, la fusion absorbe de l'énergie.
+  - **Fission** : n + ²³⁵U ou ²³⁹Pu → deux fragments + neutrons, énergie (≈), réaction en chaîne.
+  - **Désintégration** : 11 noyaux célèbres (¹⁴C, ³H, ⁴⁰K, ⁶⁰Co, ¹³¹I, ¹³⁷Cs, ¹⁸F, ²²²Rn,
+    ²²⁶Ra, ²³⁸U, ²³⁹Pu) avec demi-vie, usage réel et bouton « Voir cet atome ».
+- Module évolutif : noyaux et réactions sont des listes de données ; ajouter une réaction =
+  ajouter une ligne.
+
+## Nouveautés de la version 38 — « l'énergie du noyau »
+
+- **Énergie du noyau** (partie Noyau) : énergie de liaison de l'isotope affiché (valeur
+  mesurée pour une vingtaine de noyaux, sinon estimation par la formule de Weizsäcker,
+  signalée par « ≈ »), comparaison avec une liaison chimique, et courbe de l'énergie de
+  liaison par nucléon (sommet au fer : fusion et fission expliquées).
+- **« Former le noyau »** : les nucléons arrivent un à un, éclair, et l'énergie libérée
+  s'affiche en MeV.
+- **« Observer la désintégration »** (isotopes instables) : β⁻ (neutron → proton, électron
+  et antineutrino éjectés), β⁺ (proton → neutron, positon et neutrino) ou α (noyau d'hélium
+  éjecté) ; l'atome devient ensuite le noyau « fils » (ex. oxygène 19 → fluor 19,
+  uranium 238 → thorium 234). Mode de désintégration simplifié, indiqué comme tel.
+- **Labo du tableau périodique** : 8 nouvelles enquêtes (périodes, gaz nobles,
+  halogènes, alcalino-terreux, métaux de transition, carbone et silicium, terres rares,
+  la case vide de Mendeleïev). La recherche est disponible aussi dans le Labo.
+
+## Nouveautés de la version 37 — « le Labo »
+
+- **Nouvel onglet « Labo »** (entre Explorer et Défi) : 8 activités guidées sur l'atome
+  (identité, isotopes, deutérium, ions Na⁺, Cl⁻, Ca²⁺, familles, noyaux instables).
+  Chaque activité suit la démarche scientifique : ① prédiction, ② expérience (l'élève
+  manipule l'atome avec les commandes habituelles, l'objectif est vérifié en direct),
+  ③ observation (avec retour sur la prédiction), ④ « Pourquoi ? ».
+- Bandeau de mission en bas de l'écran pendant l'expérience, animation de réussite,
+  progression (étoiles) gardée sur l'appareil. Lien direct : `?mode=labo`.
+- Politique de confidentialité mise à jour (3 langues) : la liste des activités réussies
+  est gardée sur l'appareil, comme la langue et les éléments explorés.
+
+## Nouveautés de la version 36 — « vue pédagogique enrichie »
+
+- **Nucléons en relief** : protons et neutrons dessinés comme de petites sphères éclairées.
+- **Vitesse et pause** : un curseur (de 0 à ×3) et un bouton pause sous l'atome, pratiques
+  pour expliquer en classe. Au repos et en pause, l'animation ne consomme plus rien.
+- **Vraie échelle** : le noyau est réduit 100 fois pour montrer que l'atome est presque vide ;
+  en zoomant au maximum, on le retrouve (avec ses quarks). Une phrase rappelle qu'il reste
+  encore trop gros par rapport à la réalité.
+- **Image** : enregistre l'atome affiché en PNG 1200 × 1200 (nom de l'élément et du modèle,
+  adresse de l'application) ; sur téléphone, ouvre le partage (galerie, WhatsApp…).
+- **Couches K, L, M… avec leur nombre d'électrons** aussi dans la vue pédagogique.
+- Correction : au zoom, le noyau restait légèrement décalé du centre pendant son battement.
+
 ## Nouveautés de la version 35 — « les orbitales »
 
 - **Nouveau modèle « Orbitales »** (7e bouton) : la forme réelle de chaque orbitale s, p, d, f,
@@ -213,7 +284,7 @@ La compilation produit `../app.js` (réglée pour les navigateurs d'environ 2018
 récents : Android 6+, iOS 12+, Windows 7+ avec un Chrome récent).
 
 Puis **incrémente le numéro de version** du cache dans `service-worker.js`
-(ex. `chemistry-quest-v35` → `v36`) et la constante `APP_VERSION` dans le fichier source
+(ex. `chemistry-quest-v40` → `v41`) et la constante `APP_VERSION` dans le fichier source
 (affichée en bas de l'app) pour forcer la mise à jour chez les utilisateurs — sinon leur
 navigateur continue d'afficher l'ancienne version en cache.
 
