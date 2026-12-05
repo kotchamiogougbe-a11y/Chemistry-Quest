@@ -3,17 +3,17 @@
    - « stale-while-revalidate » : réponse immédiate depuis le cache, rafraîchissement en arrière-plan ;
    - si une nouvelle version est détectée, la page reçoit un message et propose « Actualiser » ;
    - les polices sont intégrées (fichiers font-*.woff2), précachées : même aspect hors connexion. */
-const CACHE = "chemistry-quest-v102";
+const CACHE = "chemistry-quest-v103";
 const FONTS = "chemistry-quest-fonts";
 const ASSETS = [
   "./",
   "./index.html",
   "./app.js",
   "./manifest.json",
-  "./favicon.svg",
-  "./icon-192.png",
-  "./icon-512.png",
-  "./apple-touch-180.png",
+  "./favicon.svg?v=3",
+  "./icon-192.png?v=3",
+  "./icon-512.png?v=3",
+  "./apple-touch-180.png?v=3",
   "./fonts.css",
   "./font-cormorant-garamond-latin-400-normal.woff2",
   "./font-cormorant-garamond-latin-500-italic.woff2",

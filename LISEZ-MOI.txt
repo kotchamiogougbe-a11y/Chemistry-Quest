@@ -1,0 +1,19 @@
+Chemistry Quest — identité visuelle 3.0 (décembre 2026)
+Symbole : un atome à trois orbites dorées, une fiole de laboratoire au centre (liquide doré), des électrons or et bleus.
+Nom : « Chemistry » en blanc, « Quest » en or souligné d'un trait doré (Poppins 700 italique, converti en tracés).
+
+logos-svg/                 logos vectoriels : s'affichent partout à l'identique
+  chemistry-quest-logo-vertical(.svg, -transparent, -fond-clair)        logo principal
+  chemistry-quest-logo-horizontal(.svg, -transparent, -fond-clair, -marine, -blanc, -or)
+  chemistry-quest-logo-avec-kotchami-ruche(.svg, -transparent)          avec « Un produit de KOTCHAMI RUCHE »
+  chemistry-quest-logo-with-kotchami-ruche-en.svg                       même chose en anglais
+  chemistry-quest-embleme(.svg, -or, -blanc, -marine)                   symbole seul
+  chemistry-quest-embleme-petite-taille.svg                             en dessous de 64 px
+  chemistry-quest-icone.svg                                             l'icône (carré bleu nuit, liseré d'or)
+logos-png-transparents/    les mêmes en PNG haute définition sur fond transparent (vidéos, présentations)
+icones/                    icônes de l'application ; play-store-icone-512.png est l'icône à envoyer au Play Store
+apercus/                   image de partage (1200 × 630) et écran de lancement en FR, EN, AR
+charte-chemistry-quest.png la planche de charte
+archives/                  l'identité précédente (elle contient elle-même la toute première)
+
+Polices : Poppins, Space Grotesk et Cormorant Garamond (licence SIL Open Font License 1.1).

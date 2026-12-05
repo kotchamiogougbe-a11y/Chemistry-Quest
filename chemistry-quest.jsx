@@ -2005,7 +2005,7 @@ const I18N = {
     nzNone:"Aucun isotope de cet élément n'existe durablement dans la nature : tous sont radioactifs.",
     modelLab:"Modèle de l'atome", shells:"Couches",
     molRing:"Ajouter un cycle de 6 carbones",
-    molTab:"Molécules", molTitle:"Atelier des molécules", molIntro:"Construis des molécules atome par atome : l'application complète les hydrogènes, vérifie les liaisons, reconnaît la molécule et sa famille, et montre sa forme en 3D.",
+    molTab:"Molécules", molTitle:"Atelier des molécules", molIntro:"Construis des molécules atome par atome : pars de n'importe quel élément et lie-le à d'autres atomes par une liaison simple, double ou triple (ou laisse l'application compléter les hydrogènes). Elle vérifie les liaisons, reconnaît la molécule et sa famille, et montre sa forme en 3D.",
     molChallenges:"Défis", molHint:"Construis-la avec les outils ci-dessous (commence par « Effacer tout » si besoin).", molLibrary:"Bibliothèque", molPick:"Choisir une molécule…",
     molTools:"Outils", molAdd:"Ajouter", molBond:"Lier", molSwap:"Changer", molErase:"Effacer", molClear:"Tout effacer", molElement:"Élément",
     molHelp_add:"Choisis un élément puis touche « Ajouter » : il s'accroche à l'atome sélectionné (entouré en pointillés). Sur le dessin : touche un atome pour le sélectionner, touche-le encore pour y accrocher l'élément, ou touche une zone vide pour poser l'élément seul.",
@@ -2421,7 +2421,7 @@ const I18N = {
     nzNone:"No isotope of this element lasts in nature: all of them are radioactive.",
     modelLab:"Atomic model", shells:"Shells",
     molRing:"Add a 6-carbon ring",
-    molTab:"Molecules", molTitle:"Molecule workshop", molIntro:"Build molecules atom by atom: the app fills in the hydrogens, checks the bonds, recognises the molecule and its family, and shows its 3D shape.",
+    molTab:"Molecules", molTitle:"Molecule workshop", molIntro:"Build molecules atom by atom: start from any element and bond it to other atoms with a single, double or triple bond (or let the app fill in the hydrogens). It checks the bonds, recognises the molecule and its family, and shows its 3D shape.",
     molChallenges:"Challenges", molHint:"Build it with the tools below (start with \u201cClear all\u201d if needed).", molLibrary:"Library", molPick:"Choose a molecule\u2026",
     molTools:"Tools", molAdd:"Add", molBond:"Bond", molSwap:"Change", molErase:"Erase", molClear:"Clear all", molElement:"Element",
     molHelp_add:"Choose an element then tap “Add”: it attaches to the selected atom (dotted circle). On the drawing: tap an atom to select it, tap it again to attach the element, or tap an empty spot to place the element on its own.",
@@ -2836,7 +2836,7 @@ const I18N = {
     nzNone:"لا يبقى أي نظير لهذا العنصر في الطبيعة: كلها مشعّة.",
     modelLab:"نموذج الذرّة", shells:"الطبقات",
     molRing:"أضف حلقة من 6 ذرّات كربون",
-    molTab:"الجزيئات", molTitle:"ورشة الجزيئات", molIntro:"ابنِ الجزيئات ذرّةً ذرّة: يكمل التطبيق الهيدروجين، ويتحقّق من الروابط، ويتعرّف على الجزيء وعائلته، ويعرض شكله ثلاثي الأبعاد.",
+    molTab:"الجزيئات", molTitle:"ورشة الجزيئات", molIntro:"ابنِ الجزيئات ذرّةً ذرّة: ابدأ بأيّ عنصر واربطه بذرّات أخرى برابطة أحادية أو ثنائية أو ثلاثية (أو دع التطبيق يكمل الهيدروجين). يتحقّق التطبيق من الروابط، ويتعرّف على الجزيء وعائلته، ويعرض شكله ثلاثي الأبعاد.",
     molChallenges:"التحدّيات", molHint:"ابنِه بالأدوات أدناه (ابدأ بـ«مسح الكل» عند الحاجة).", molLibrary:"المكتبة", molPick:"اختر جزيئًا…",
     molTools:"الأدوات", molAdd:"إضافة", molBond:"ربط", molSwap:"تغيير", molErase:"مسح", molClear:"مسح الكل", molElement:"العنصر",
     molHelp_add:"اختر عنصرًا ثم المس «إضافة»: يرتبط بالذرّة المختارة (المحاطة بدائرة منقّطة). على الرسم: المس ذرّة لاختيارها، والمسها مرة أخرى لربط العنصر بها، أو المس مكانًا فارغًا لوضع العنصر وحده.",
@@ -3752,9 +3752,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "102";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "103";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.3";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.4";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -12071,6 +12071,7 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.4", { fr: "Nouveau logo, choisi par l'auteur : un atome à trois orbites dorées, avec une fiole de laboratoire au centre et des électrons or et bleus, redessiné en vectoriel (icônes, écran de lancement, en-tête). Atelier des molécules : nouveau mode « je place chaque atome ». On part de n'importe quel élément ; chaque atome arrive seul, avec ses liaisons libres en bleu. On le lie à d'autres atomes par une liaison simple, double ou triple (O=O, N≡N, H–H…), on peut compléter avec des hydrogènes, et l'atelier propose les molécules connues qui contiennent ces éléments. 17 petites molécules ajoutées à la bibliothèque (H₂O₂, N₂H₄, HCN, Cl₂, HF…).", en: "New logo, chosen by the author: an atom with three golden orbits, a laboratory flask at its centre and gold and blue electrons, redrawn as vectors (icons, launch screen, header). Molecule workshop: new “I place every atom” mode. Start from any element; each atom arrives alone, with its free bonds in blue. Bond it to other atoms with a single, double or triple bond (O=O, N≡N, H–H…), fill with hydrogens if you wish, and the workshop suggests the known molecules containing these elements. 17 small molecules added to the library (H₂O₂, N₂H₄, HCN, Cl₂, HF…).", ar: "شعار جديد اختاره المؤلّف: ذرّة بثلاثة مدارات ذهبية، في وسطها دورق مختبر، وإلكترونات ذهبية وزرقاء، أُعيد رسمها بصيغة متّجهة (الأيقونات، شاشة البدء، الترويسة). ورشة الجزيئات: وضع جديد «أضع كلّ ذرّة بنفسي». ابدأ بأيّ عنصر؛ تصل كلّ ذرّة وحدها وروابطها الحرّة بالأزرق. اربطها بذرّات أخرى برابطة أحادية أو ثنائية أو ثلاثية (O=O، N≡N، H–H…)، وأكمِل بالهيدروجين إن شئت، وتقترح الورشة الجزيئات المعروفة التي تحتوي على هذه العناصر. أُضيف 17 جزيئًا صغيرًا إلى المكتبة (H₂O₂، N₂H₄، HCN، Cl₂، HF…)." }],
   ["0.99.3", { fr: "Emblème redessiné : une fiole dont le corps est un hexagone (cycle des molécules, alvéole de la Ruche), remplie d'un liquide doré, avec un noyau lumineux et l'orbite d'un électron qui sort de la fiole. Version simplifiée pour les petites tailles, nouvelles icônes, et l'écran de lancement signe désormais « Un produit de KOTCHAMI RUCHE », avec le monogramme K au-dessus.", en: "Redesigned emblem: a flask whose body is a hexagon (a molecular ring and a cell of the Hive), filled with a golden liquid, with a glowing nucleus and the orbit of an electron leaving the flask. Simplified version for small sizes, new icons, and the launch screen is now signed “A product of KOTCHAMI RUCHE”, with the K monogram above.", ar: "شعار مُعاد تصميمه: دورق جسمه مسدّس (حلقة جزيئية وخلية من خلايا «الخليّة»)، مملوء بسائل ذهبي، مع نواة مضيئة ومدار إلكترون يخرج من الدورق. نسخة مبسّطة للأحجام الصغيرة، وأيقونات جديدة، وشاشة البدء توقّع الآن «منتَج من KOTCHAMI RUCHE» مع الحرف K في الأعلى." }],
   ["0.99.2", { fr: "Nouvelle identité visuelle : Chemistry Quest a son propre emblème (un hexagone, à la fois cycle des molécules et alvéole de la Ruche, traversé par l'orbite d'un électron qui sort du cadre, avec un noyau lumineux et une étincelle de découverte) et son logotype. L'écran de lancement met le produit au premier plan et signe « Un produit de KOTCHAMI » ; nouvelles icônes de l'application et nouvelle image de partage.", en: "New visual identity: Chemistry Quest has its own emblem (a hexagon, both a molecular ring and a cell of the Hive, crossed by the orbit of an electron breaking out of the frame, with a glowing nucleus and a spark of discovery) and its own wordmark. The launch screen puts the product first and is signed “A product of KOTCHAMI”; new app icons and new sharing image.", ar: "هوية بصرية جديدة: لـChemistry Quest شعاره الخاص (مسدّس هو في آن واحد حلقة جزيئية وخلية من خلايا «الخليّة»، يعبره مدار إلكترون يخرج عن الإطار، مع نواة مضيئة وشرارة اكتشاف) وكتابته الخاصة. شاشة البدء تُبرز المنتَج وتوقّع «منتَج من KOTCHAMI»؛ مع أيقونات جديدة للتطبيق وصورة مشاركة جديدة." }],
   ["0.99.1", { fr: "Audit complet avant la version 1.0 : application plus légère (accents et arabe enregistrés directement, 22 % de moins à analyser au démarrage), politique de confidentialité mise à jour (fichier « Mon laboratoire », réglages de son, molécule en cours, dernier atelier), texte caché pour les moteurs de recherche ignoré par les lecteurs d'écran, raccourci « Labo » et description mise à jour pour l'installation.", en: "Full audit before version 1.0: lighter app (accents and Arabic stored directly, 22 % less to parse at start-up), updated privacy policy (“My laboratory” file, sound settings, molecule in progress, last workshop), hidden search-engine text ignored by screen readers, “Lab” shortcut and updated description for installation.", ar: "تدقيق شامل قبل الإصدار 1.0: تطبيق أخفّ (حفظ الحروف المشكولة والعربية مباشرة، أي أقلّ بـ22 % ممّا يُحلَّل عند البدء)، وسياسة خصوصية محدَّثة (ملف «مختبري»، إعدادات الصوت، الجزيء قيد البناء، آخر ورشة)، ونصّ محرّكات البحث المخفي لا تقرؤه قارئات الشاشة، واختصار «المختبر» ووصف محدَّث للتثبيت." }],
@@ -13099,7 +13100,9 @@ const MCOL = { H: "#F2F4F8", C: "#5B6475", N: "#4F7DF2", O: "#E8483B", S: "#E8C5
 const MOL_ELEMS = ["C", "H", "O", "N", "S", "Cl", "F", "Br", "I", "P"];
 
 const molBondSum = (m, i) => m.bonds.reduce((s, b) => s + (b.a === i || b.b === i ? b.o : 0), 0);
-const molHimp = (m, i) => Math.max(0, (MVAL[m.atoms[i].el] || 0) - molBondSum(m, i));
+const molFreeV = (m, i) => Math.max(0, (MVAL[m.atoms[i].el] || 0) - molBondSum(m, i));   // liaisons encore libres sur l'atome i
+// hydrogènes implicites : complétés automatiquement, sauf en mode « atomes libres » (m.free) où l'on place soi-même chaque atome
+const molHimp = (m, i) => (m.free ? 0 : molFreeV(m, i));
 const molOver = (m, i) => molBondSum(m, i) > (MVAL[m.atoms[i].el] || 0);
 const molNb = (m, i) => m.bonds.filter((b) => b.a === i || b.b === i).map((b) => ({ j: b.a === i ? b.b : b.a, o: b.o }));
 
@@ -13122,15 +13125,27 @@ function molDBE(m) {    // insaturations : C − H/2 − X/2 + N/2 + 1
   return c.C - (c.H || 0) / 2 - X / 2 + ((c.N || 0) + (c.P || 0)) / 2 + 1;
 }
 // Empreinte canonique (Morgan simplifiée) : reconnaît une molécule quel que soit le dessin
+// Forme normalisée : H explicites terminaux rendus implicites (null si, en mode « atomes libres », il reste des liaisons libres)
+function molNorm(m) {
+  if (m.free && m.atoms.some((_, i) => molFreeV(m, i) > 0)) return null;
+  if (m.atoms.some((_, i) => molOver(m, i))) return m.free ? { atoms: m.atoms, bonds: m.bonds } : m;
+  const drop = m.atoms.map((a, i) => { if (a.el !== "H") return false; const nb = molNb(m, i); return nb.length === 1 && nb[0].o === 1 && m.atoms[nb[0].j].el !== "H"; });
+  if (!m.free && !drop.some(Boolean)) return m;
+  const map = [], atoms = [];
+  m.atoms.forEach((a, i) => { if (!drop[i]) { map[i] = atoms.length; atoms.push({ el: a.el, x: a.x, y: a.y }); } });
+  return { atoms, bonds: m.bonds.filter((b) => !drop[b.a] && !drop[b.b]).map((b) => ({ a: map[b.a], b: map[b.b], o: b.o })) };
+}
 function molKey(m) {
+  const z = molNorm(m);
+  if (z && z !== m) return molKey(z);
   const n = m.atoms.length;
-  let inv = m.atoms.map((a, i) => `${a.el}${molHimp(m, i)}`);
+  let inv = m.atoms.map((a, i) => `${a.el}${molHimp(m, i)}${z ? "" : "r" + molFreeV(m, i)}`);
   for (let it = 0; it < 5; it++) {
     inv = inv.map((v, i) => v + "(" + molNb(m, i).map((x) => x.o + inv[x.j]).sort().join(",") + ")");
     const uniq = [...new Set(inv)].sort();
     inv = inv.map((v) => "#" + uniq.indexOf(v) + v.slice(0, 3));
   }
-  return molFormula(m) + "|" + inv.sort().join("") + "|" + n;
+  return (z ? "" : "•") + molFormula(m) + "|" + inv.sort().join("") + "|" + n;
 }
 // Cycles (petits) : recherche des cycles simples jusqu'à 8 atomes
 function molRings(m) {
@@ -13214,9 +13229,10 @@ function molAnalyze(m) {
 function molGeometry(m) {   // pour chaque atome central : nombre stérique, doublets non liants, forme
   return m.atoms.map((a, i) => {
     const nb = molNb(m, i), h = molHimp(m, i), deg = nb.length + h;
+    const fv = m.free ? molFreeV(m, i) : 0;   // électrons célibataires (liaisons encore libres) en mode « atomes libres »
     const bonding = molBondSum(m, i) + h;
-    const lp = Math.max(0, Math.round(((MVE[a.el] || 0) - bonding) / 2));
-    return { deg, lp, sn: deg + (deg >= 2 ? lp : 0) };
+    const lp = Math.max(0, Math.round(((MVE[a.el] || 0) - bonding - fv) / 2));
+    return { deg, lp, fv, sn: deg + (deg >= 2 ? lp : 0) };
   });
 }
 const SHAPE = (sn, lp) => sn === 4 ? (lp === 0 ? "tetra" : lp === 1 ? "pyram" : "bent4") : sn === 3 ? (lp === 0 ? "trig" : "bent3") : sn === 2 ? "linear" : null;
@@ -13296,6 +13312,24 @@ const MOLLIB = (() => {
   def("ch4", "méthane", "methane", "الميثان", [["C", 0, 0]], []);
   def("nh3", "ammoniac", "ammonia", "الأمونيا", [["N", 0, 0]], [], "NH₃");
   def("hcl", "chlorure d'hydrogène", "hydrogen chloride", "كلوريد الهيدروجين", [["Cl", 0, 0]], [], "HCl");
+  // petites molécules minérales : ce que deux atomes (ou un peu plus) peuvent former
+  def("hf", "fluorure d'hydrogène", "hydrogen fluoride", "فلوريد الهيدروجين", [["F", 0, 0]], [], "HF");
+  def("hbr", "bromure d'hydrogène", "hydrogen bromide", "بروميد الهيدروجين", [["Br", 0, 0]], [], "HBr");
+  def("hi", "iodure d'hydrogène", "hydrogen iodide", "يوديد الهيدروجين", [["I", 0, 0]], [], "HI");
+  def("f2", "difluor", "fluorine (F₂)", "ثنائي الفلور", [["F", 0, 0], ["F", 0.9, 0]], [[0, 1]]);
+  def("cl2", "dichlore", "chlorine (Cl₂)", "ثنائي الكلور", [["Cl", 0, 0], ["Cl", 1, 0]], [[0, 1]]);
+  def("br2", "dibrome", "bromine (Br₂)", "ثنائي البروم", [["Br", 0, 0], ["Br", 1, 0]], [[0, 1]]);
+  def("i2", "diiode", "iodine (I₂)", "ثنائي اليود", [["I", 0, 0], ["I", 1, 0]], [[0, 1]]);
+  def("h2o2", "peroxyde d'hydrogène (eau oxygénée)", "hydrogen peroxide", "بيروكسيد الهيدروجين (الماء الأكسجيني)", [["O", 0, 0], ["O", 0.9, -0.4]], [[0, 1]], "H₂O₂");
+  def("n2h4", "hydrazine", "hydrazine", "الهيدرازين", [["N", 0, 0], ["N", 0.9, -0.4]], [[0, 1]], "N₂H₄");
+  def("h2s", "sulfure d'hydrogène", "hydrogen sulfide", "كبريتيد الهيدروجين", [["S", 0, 0]], [], "H₂S");
+  def("ph3", "phosphine", "phosphine", "الفوسفين", [["P", 0, 0]], [], "PH₃");
+  def("hcn", "cyanure d'hydrogène", "hydrogen cyanide", "سيانيد الهيدروجين", [["C", 0, 0], ["N", 1, 0]], [[0, 1, 3]], "HCN");
+  def("cs2", "disulfure de carbone", "carbon disulfide", "ثنائي كبريتيد الكربون", [["S", -1, 0], ["C", 0, 0], ["S", 1, 0]], [[0, 1, 2], [1, 2, 2]]);
+  def("of2", "difluorure d'oxygène", "oxygen difluoride", "ثنائي فلوريد الأكسجين", [["F", -0.8, 0.5], ["O", 0, 0], ["F", 0.8, 0.5]], [[0, 1], [1, 2]]);
+  def("nf3", "trifluorure d'azote", "nitrogen trifluoride", "ثلاثي فلوريد النيتروجين", [["N", 0, 0], ["F", 1, 0], ["F", -0.5, 0.87], ["F", -0.5, -0.87]], [[0, 1], [0, 2], [0, 3]]);
+  def("ncl3", "trichlorure d'azote", "nitrogen trichloride", "ثلاثي كلوريد النيتروجين", [["N", 0, 0], ["Cl", 1, 0], ["Cl", -0.5, 0.87], ["Cl", -0.5, -0.87]], [[0, 1], [0, 2], [0, 3]]);
+  def("pcl3", "trichlorure de phosphore", "phosphorus trichloride", "ثلاثي كلوريد الفوسفور", [["P", 0, 0], ["Cl", 1, 0], ["Cl", -0.5, 0.87], ["Cl", -0.5, -0.87]], [[0, 1], [0, 2], [0, 3]]);
   def("ethane", "éthane", "ethane", "الإيثان", [["C", 0, 0], ["C", 1, 0]], [[0, 1]]);
   def("ethene", "éthène (éthylène)", "ethene (ethylene)", "الإيثين (الإيثيلين)", [["C", 0, 0], ["C", 1, 0]], [[0, 1, 2]]);
   def("ethyne", "éthyne (acétylène)", "ethyne (acetylene)", "الإيثاين (الأسيتيلين)", [["C", 0, 0], ["C", 1, 0]], [[0, 1, 3]]);
@@ -13351,7 +13385,13 @@ const MOLLIB = (() => {
   return L;
 })();
 const molFind = (m) => { const k = molKey(m); return Object.values(MOLLIB).find((e) => e.key === k) || null; };
-const molClone = (m) => ({ atoms: m.atoms.map((a) => ({ ...a })), bonds: m.bonds.map((b) => ({ ...b })) });
+const molClone = (m) => { const n = { atoms: m.atoms.map((a) => ({ ...a })), bonds: m.bonds.map((b) => ({ ...b })) }; if (m.free) n.free = true; return n; };
+// rend explicites les hydrogènes (implicites, ou les liaisons libres) des atomes donnés ; renvoie les indices des H ajoutés
+function molAddH(n, idx) {
+  const out = [];
+  (idx || n.atoms.map((_, i) => i)).forEach((i) => { const k = n.free ? molFreeV(n, i) : molHimp(n, i); for (let q = 0; q < k; q++) out.push(molAttach(n, i, "H")); });
+  return out;
+}
 
 // Défis de construction (même démarche : construire, vérifier, comprendre)
 const MOL_CHALLENGES = [
@@ -13361,6 +13401,7 @@ const MOL_CHALLENGES = [
 ];
 const chOk = (ch, m) => {
   if (!m.atoms.length || m.atoms.some((_, i) => molOver(m, i))) return false;
+  if (m.free && molNorm(m) === null) return false;
   if (ch.target) return molKey(m) === MOLLIB[ch.target].key;
   return molFormula(m) === ch.formula && molKey(m) !== MOLLIB[ch.not].key;
 };
@@ -13956,10 +13997,10 @@ const RP_TXT = {
     shows: "ما تُظهره:", hides: "ما تبسّطه:", cramNote: "ترتيب ثلاثي الأبعاد يحسبه نموذج الورشة (هندسة تقريبية)." },
 };
 
-function MolEditor({ m, setM, setLive, tool, el, lewis, anchor, onPick, fresh }) {
+function MolEditor({ m, setM, setLive, tool, el, lewis, anchor, onPick, fresh, bo = 1, onAdded }) {
   const svgRef = useRef(null), drag = useRef(null);
   const [sel, setSel] = useState(null);
-  const geoL = useMemo(() => (lewis ? molGeometry(m) : null), [m, lewis]);
+  const geoL = useMemo(() => (lewis || m.free ? molGeometry(m) : null), [m, lewis]);
   const S = 52;
   const xs = m.atoms.map((a) => a.x), ys = m.atoms.map((a) => a.y);
   const minX = Math.min(0, ...xs) - 1.2, maxX = Math.max(3, ...xs) + 1.2, minY = Math.min(-1.5, ...ys) - 1.2, maxY = Math.max(1, ...ys) + 1.2;
@@ -13999,8 +14040,9 @@ function MolEditor({ m, setM, setLive, tool, el, lewis, anchor, onPick, fresh })
     if (tool === "move") return;
     const n = molClone(m);
     if (tool === "add") {
-      if (molHimp(m, i) < 1) { onPick && onPick(i, "full"); return; }
-      const k = molAttach(n, i, el); setM(n); onPick && onPick(MVAL[el] > 1 ? k : i);
+      if (molFreeV(m, i) < 1) { onPick && onPick(i, "full"); return; }
+      const o = Math.max(1, Math.min(bo, molFreeV(m, i), MVAL[el] || 1, 3));
+      const k = molAttach(n, i, el, o); setM(n); onPick && onPick(MVAL[el] > o ? k : i); onAdded && onAdded(el, m.atoms[i].el, o);
     } else if (tool === "bond") {
       if (sel === null) { setSel(i); return; }
       if (sel !== i) {
@@ -14036,10 +14078,10 @@ function MolEditor({ m, setM, setLive, tool, el, lewis, anchor, onPick, fresh })
           </g>
         );
       })}
-      {lewis && m.atoms.map((a, i) => {   // Lewis : hydrogènes explicites et doublets non liants (paires de points)
-        const h = molHimp(m, i), lp = molOver(m, i) || lewis === "dev" ? 0 : geoL[i].lp;
+      {(lewis || m.free) && m.atoms.map((a, i) => {   // Lewis : hydrogènes explicites et doublets non liants ; mode « atomes libres » : électrons célibataires
+        const h = lewis ? molHimp(m, i) : 0, lp = molOver(m, i) || lewis === "dev" || !lewis ? 0 : geoL[i].lp, fv = m.free && !molOver(m, i) ? geoL[i].fv : 0;
         const taken = molNb(m, i).map((x) => Math.atan2(m.atoms[x.j].y - a.y, m.atoms[x.j].x - a.x));
-        const dirs = freeAngles(taken, h + lp);
+        const dirs = freeAngles(taken, h + lp + fv);
         return (
           <g key={"lw" + i} pointerEvents="none">
             {dirs.slice(0, h).map((t, k) => (
@@ -14048,10 +14090,11 @@ function MolEditor({ m, setM, setLive, tool, el, lewis, anchor, onPick, fresh })
                 <text x={a.x * S + Math.cos(t) * 39} y={a.y * S + Math.sin(t) * 39 + 5} textAnchor="middle" className="cq-med-lbl cq-med-h">H</text>
               </g>
             ))}
-            {dirs.slice(h).map((t, k) => {
+            {dirs.slice(h, h + lp).map((t, k) => {
               const cx = a.x * S + Math.cos(t) * 23, cy = a.y * S + Math.sin(t) * 23, px = -Math.sin(t) * 4.5, py = Math.cos(t) * 4.5;
               return <g key={"l" + k}><circle cx={cx + px} cy={cy + py} r="2.4" className="cq-med-lp" /><circle cx={cx - px} cy={cy - py} r="2.4" className="cq-med-lp" /></g>;
             })}
+            {dirs.slice(h + lp).map((t, k) => <circle key={"r" + k} cx={a.x * S + Math.cos(t) * 28} cy={a.y * S + Math.sin(t) * 28} r="3.4" className="cq-med-rad" />)}
           </g>
         );
       })}
@@ -14117,20 +14160,43 @@ function Feedback({ L, ctx }) {
 
 const MFAM_KEYS = ["alkane", "cycloalkane", "alkene", "alkyne", "aromatic", "alcohol", "phenol", "ether", "aldehyde", "ketone", "acid", "ester", "amine", "amide", "nitrile", "halide", "thiol", "sulfide", "inorganic"];
 // emblème de Chemistry Quest (hexagone, orbite, noyau, étincelle), généré par brand/gen_brand.py
-const CQ_EMBLEM = "<defs> <linearGradient id=\"hdg\" x1=\"0\" y1=\"0\" x2=\"0.35\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7a5418\"/><stop offset=\".22\" stop-color=\"#b98a32\"/><stop offset=\".46\" stop-color=\"#f6d985\"/><stop offset=\".55\" stop-color=\"#fff6d8\"/><stop offset=\".68\" stop-color=\"#eac564\"/><stop offset=\".88\" stop-color=\"#b3862f\"/><stop offset=\"1\" stop-color=\"#7a5418\"/></linearGradient> <linearGradient id=\"hdo\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#3a8dff\"/><stop offset=\".5\" stop-color=\"#8ff0ff\"/><stop offset=\"1\" stop-color=\"#4aa3ff\"/></linearGradient> <radialGradient id=\"hdh\" cx=\".5\" cy=\".38\" r=\".66\"><stop offset=\"0\" stop-color=\"#22397c\"/><stop offset=\".7\" stop-color=\"#101d47\"/><stop offset=\"1\" stop-color=\"#0b1430\"/></radialGradient> <radialGradient id=\"hdn\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".25\" stop-color=\"#d8fbff\"/><stop offset=\".55\" stop-color=\"#6fd3e8\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#3a8dff\" stop-opacity=\"0\"/></radialGradient> <radialGradient id=\"hdc\" cx=\".38\" cy=\".34\" r=\".7\"><stop offset=\"0\" stop-color=\"#fffbe8\"/><stop offset=\".45\" stop-color=\"#f4d57e\"/><stop offset=\"1\" stop-color=\"#a87a26\"/></radialGradient> <linearGradient id=\"hdl\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffeaa6\"/><stop offset=\".3\" stop-color=\"#ebbd4e\"/><stop offset=\"1\" stop-color=\"#94641a\"/></linearGradient> <clipPath id=\"hdb\"><path d=\"M105.00 68.66 L105.00 36.00 L99.00 30.00 L141.00 30.00 L135.00 36.00 L135.00 68.66 L185.82 98.00 L185.82 174.00 L120.00 212.00 L54.18 174.00 L54.18 98.00 Z\"/></clipPath><clipPath id=\"hdf\"><rect x=\"-80\" y=\"136\" width=\"400\" height=\"220\" transform=\"rotate(-22 120 136)\"/></clipPath><clipPath id=\"hdx\"><path clip-rule=\"evenodd\" d=\"M-80 -80 H320 V320 H-80 Z M105.00 68.66 L105.00 36.00 L99.00 30.00 L141.00 30.00 L135.00 36.00 L135.00 68.66 L185.82 98.00 L185.82 174.00 L120.00 212.00 L54.18 174.00 L54.18 98.00 Z\"/></clipPath> </defs> <path class=\"cq-body\" d=\"M105.00 68.66 L105.00 36.00 L99.00 30.00 L141.00 30.00 L135.00 36.00 L135.00 68.66 L185.82 98.00 L185.82 174.00 L120.00 212.00 L54.18 174.00 L54.18 98.00 Z\" fill=\"url(#hdh)\"/> <g clip-path=\"url(#hdb)\"><g class=\"cq-liquid\"><path d=\"M34 140 C80 130 106 150 140 140 S190 132 206 140 V224 H34 Z\" fill=\"url(#hdl)\"/></g></g> <circle class=\"cq-core\" cx=\"120\" cy=\"110\" r=\"13\" fill=\"url(#hdc)\"/> <path class=\"cq-hex\" d=\"M105.00 68.66 L105.00 36.00 L99.00 30.00 L141.00 30.00 L135.00 36.00 L135.00 68.66 L185.82 98.00 L185.82 174.00 L120.00 212.00 L54.18 174.00 L54.18 98.00 Z\" pathLength=\"1\" fill=\"none\" stroke=\"url(#hdg)\" stroke-width=\"11\" stroke-linejoin=\"round\"/> <g class=\"cq-orbit-front\" clip-path=\"url(#hdf)\"><ellipse cx=\"120\" cy=\"136\" rx=\"108\" ry=\"30\" transform=\"rotate(-22 120 136)\" pathLength=\"1\" fill=\"none\" stroke=\"url(#hdo)\" stroke-width=\"9\" stroke-linecap=\"round\"/></g> <circle class=\"cq-electron\" cx=\"29.75\" cy=\"183.53\" r=\"11\" fill=\"url(#hdc)\" stroke=\"#fff6d8\" stroke-width=\"1.2\"/> <path class=\"cq-spark\" d=\"M186 25 C187.85 36.54 189.46 38.15 201 40 C189.46 41.85 187.85 43.46 186 55 C184.15 43.46 182.54 41.85 171 40 C182.54 38.15 184.15 36.54 186 25 Z\" fill=\"url(#hdg)\"/>";
+const CQ_EMBLEM = "<defs><linearGradient id=\"hdg\" x1=\"0\" y1=\"0\" x2=\"0.3\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff1b8\"/><stop offset=\".28\" stop-color=\"#ffd447\"/><stop offset=\".55\" stop-color=\"#f2b519\"/><stop offset=\".8\" stop-color=\"#c98a0c\"/><stop offset=\"1\" stop-color=\"#ffd85a\"/></linearGradient> <linearGradient id=\"hdgl\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#cdeeff\" stop-opacity=\".34\"/><stop offset=\".6\" stop-color=\"#5fb6ff\" stop-opacity=\".14\"/><stop offset=\"1\" stop-color=\"#2d7cff\" stop-opacity=\".24\"/></linearGradient> <linearGradient id=\"hdlq\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffe680\"/><stop offset=\".35\" stop-color=\"#ffc425\"/><stop offset=\"1\" stop-color=\"#d98d06\"/></linearGradient> <radialGradient id=\"hdeg\" cx=\".36\" cy=\".32\" r=\".75\"><stop offset=\"0\" stop-color=\"#fffbe2\"/><stop offset=\".45\" stop-color=\"#ffd54a\"/><stop offset=\"1\" stop-color=\"#b97800\"/></radialGradient> <radialGradient id=\"hdeb\" cx=\".36\" cy=\".32\" r=\".75\"><stop offset=\"0\" stop-color=\"#f1fdff\"/><stop offset=\".45\" stop-color=\"#4cc3ff\"/><stop offset=\"1\" stop-color=\"#0b5fd6\"/></radialGradient> <radialGradient id=\"hdgw\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#3f8dff\" stop-opacity=\".55\"/><stop offset=\".6\" stop-color=\"#1d5ad8\" stop-opacity=\".18\"/><stop offset=\"1\" stop-color=\"#1d5ad8\" stop-opacity=\"0\"/></radialGradient> <clipPath id=\"hdb\"><path d=\"M109.5 76 V100 L90 145 Q86 154 94 154 H146 Q154 154 150 145 L130.5 100 V76 Z\"/></clipPath> <filter id=\"hdf\" x=\"-50%\" y=\"-50%\" width=\"200%\" height=\"200%\"><feGaussianBlur stdDeviation=\"2.2\"/></filter></defs><ellipse cx=\"120\" cy=\"124\" rx=\"40\" ry=\"94\" transform=\"rotate(0 120 124)\" pathLength=\"1\" fill=\"none\" stroke=\"url(#hdg)\" stroke-width=\"9\"/><ellipse cx=\"120\" cy=\"124\" rx=\"108\" ry=\"34\" transform=\"rotate(20 120 124)\" pathLength=\"1\" fill=\"none\" stroke=\"url(#hdg)\" stroke-width=\"9\"/><ellipse cx=\"120\" cy=\"124\" rx=\"108\" ry=\"34\" transform=\"rotate(-24 120 124)\" pathLength=\"1\" fill=\"none\" stroke=\"url(#hdg)\" stroke-width=\"9\"/><g transform=\"translate(120 113) scale(1.13) translate(-120 -113)\"><path d=\"M109.5 76 V100 L90 145 Q86 154 94 154 H146 Q154 154 150 145 L130.5 100 V76 Z\" fill=\"#0a1c52\" opacity=\".55\"/><path d=\"M109.5 76 V100 L90 145 Q86 154 94 154 H146 Q154 154 150 145 L130.5 100 V76 Z\" fill=\"url(#hdgl)\"/><g clip-path=\"url(#hdb)\"><g><path d=\"M60 122 C84 115 100 128 118 122 S146 116 180 123 V174 H60 Z\" fill=\"url(#hdlq)\"/></g></g><path d=\"M109.5 76 V100 L90 145 Q86 154 94 154 H146 Q154 154 150 145 L130.5 100 V76 Z\" fill=\"none\" stroke=\"#a9e2ff\" stroke-width=\"3.2\" stroke-linejoin=\"round\"/><path d=\"M105 70 H135 Q136.5 70 136.5 73 Q136.5 76 133 76 H107 Q103.5 76 103.5 73 Q103.5 70 105 70 Z\" fill=\"#cfefff\" opacity=\".9\"/></g><circle cx=\"120.00\" cy=\"30.00\" r=\"12.5\" fill=\"url(#hdeg)\"/><circle cx=\"18.98\" cy=\"85.97\" r=\"12.5\" fill=\"url(#hdeb)\"/><circle cx=\"220.43\" cy=\"163.08\" r=\"12.5\" fill=\"url(#hdeb)\"/><circle cx=\"27.61\" cy=\"174.14\" r=\"12.5\" fill=\"url(#hdeg)\"/>";
+const CQ_WORDMARK = "<defs><linearGradient id=\"hwg\" x1=\"0\" y1=\"0\" x2=\"0.3\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff1b8\"/><stop offset=\".28\" stop-color=\"#ffd447\"/><stop offset=\".55\" stop-color=\"#f2b519\"/><stop offset=\".8\" stop-color=\"#c98a0c\"/><stop offset=\"1\" stop-color=\"#ffd85a\"/></linearGradient></defs><path d=\"M33 14.82Q40.25 14.82 44.74 18.65Q49.24 22.48 49.82 29.09H38.92Q38.16 26.59 36.16 25.29Q34.16 23.98 31.26 23.98Q26.68 23.98 23.31 27.14Q19.95 30.31 19.02 35.58Q18.73 37.21 18.73 38.43Q18.73 42.49 20.99 44.86Q23.26 47.24 27.2 47.24Q30.04 47.24 32.51 45.91Q34.97 44.57 36.65 42.08H47.56Q44.66 48.69 38.8 52.49Q32.94 56.29 25.69 56.29Q20.47 56.29 16.59 54.26Q12.7 52.23 10.61 48.52Q8.52 44.81 8.52 39.88Q8.52 37.67 8.93 35.58Q9.97 29.55 13.42 24.82Q16.88 20.1 21.98 17.46Q27.08 14.82 33 14.82Z M86.48 33.61Q86.48 35.24 86.13 37.09L82.76 56H72.9L76.04 38.43Q76.21 37.44 76.21 36.69Q76.21 34.25 74.85 32.92Q73.48 31.58 71.05 31.58Q68.15 31.58 66.18 33.38Q64.2 35.18 63.62 38.43V38.31L60.49 56H50.57L58.17 13.08H68.09L65.48 27.93Q67.39 25.78 70.18 24.53Q72.96 23.29 76.21 23.29Q80.97 23.29 83.72 26.01Q86.48 28.74 86.48 33.61Z M122.9 35.82Q122.9 37.73 122.61 39.24Q122.38 40.57 121.91 42.08H99.47Q99.41 42.43 99.41 43.18Q99.41 45.73 100.8 47.07Q102.19 48.4 104.51 48.4Q108.23 48.4 110.2 45.27H120.75Q118.67 50.2 113.97 53.33Q109.27 56.46 103.41 56.46Q97.15 56.46 93.41 52.98Q89.67 49.5 89.67 43.53Q89.67 41.73 90.01 39.82Q90.88 34.77 93.61 31Q96.34 27.23 100.4 25.2Q104.46 23.17 109.27 23.17Q115.53 23.17 119.22 26.56Q122.9 29.96 122.9 35.82ZM112.98 35.93Q112.98 33.61 111.53 32.36Q110.08 31.12 107.7 31.12Q105.15 31.12 103.21 32.66Q101.27 34.19 100.4 37.03H112.87Q112.98 36.22 112.98 35.93Z M182.41 33.73Q182.41 35.24 182.06 37.09L178.7 56H168.84L171.97 38.43Q172.08 37.85 172.08 36.86Q172.08 34.42 170.72 33.15Q169.36 31.87 166.92 31.87Q164.02 31.87 162.05 33.58Q160.08 35.29 159.56 38.43L156.42 56H146.56L149.7 38.43Q149.81 37.85 149.81 36.86Q149.81 34.42 148.45 33.15Q147.09 31.87 144.65 31.87Q141.75 31.87 139.78 33.58Q137.81 35.29 137.28 38.43V38.14L134.15 56H124.23L129.92 23.64H139.84L139.14 27.75Q141 25.67 143.63 24.48Q146.27 23.29 149.35 23.29Q153.06 23.29 155.64 24.85Q158.22 26.42 159.32 29.38Q161.47 26.65 164.66 24.97Q167.85 23.29 171.33 23.29Q176.55 23.29 179.48 26.04Q182.41 28.8 182.41 33.73Z M191.34 15.86Q191.34 13.25 193.37 11.4Q195.4 9.54 198.3 9.54Q200.62 9.54 201.95 10.79Q203.29 12.04 203.29 14.01Q203.29 16.56 201.26 18.42Q199.23 20.27 196.39 20.27Q194.07 20.27 192.7 19.02Q191.34 17.78 191.34 15.86ZM200.68 23.64 194.99 56H185.08L190.76 23.64Z M201.66 46.84Q201.66 46.43 201.78 45.39H211.35Q211.23 47.18 212.42 48.26Q213.61 49.33 215.82 49.33Q217.67 49.33 218.89 48.63Q220.11 47.94 220.11 46.66Q220.11 45.44 218.8 44.72Q217.5 43.99 214.48 42.95Q211.35 41.91 209.23 40.89Q207.12 39.88 205.61 37.96Q204.1 36.05 204.1 33.15Q204.1 30.31 205.78 28.02Q207.46 25.72 210.51 24.45Q213.55 23.17 217.56 23.17Q221.56 23.17 224.52 24.48Q227.47 25.78 229.1 28.1Q230.72 30.42 230.72 33.32L230.66 34.19H221.67Q221.79 32.45 220.63 31.41Q219.47 30.36 217.32 30.36Q215.64 30.36 214.57 31.06Q213.5 31.76 213.5 32.97Q213.5 34.25 214.92 35.09Q216.34 35.93 219.35 36.98Q222.49 38.02 224.54 39.03Q226.6 40.05 228.08 41.88Q229.56 43.7 229.56 46.43Q229.56 49.56 227.68 51.82Q225.79 54.09 222.51 55.27Q219.24 56.46 215.06 56.46Q211.23 56.46 208.19 55.25Q205.14 54.03 203.4 51.85Q201.66 49.68 201.66 46.84Z M246.85 44.86Q246.79 45.15 246.79 45.62Q246.79 46.66 247.4 47.13Q248.01 47.59 249.4 47.59H252.94L251.43 56H246.38Q236.64 56 236.64 47.82Q236.64 46.6 236.93 44.75L239.25 31.87H235.3L236.75 23.64H240.7L242.09 15.75H252.01L250.62 23.64H257.11L255.66 31.87H249.17Z M282.23 23.29 280.37 33.79H277.64Q273.93 33.79 271.79 35.38Q269.64 36.98 268.94 40.98L266.28 56H256.36L262.04 23.64H271.96L270.92 29.49Q273.18 26.59 276.11 24.94Q279.04 23.29 282.23 23.29Z M293.71 23.64 297.65 43.88 308.67 23.64H319.4L290.69 71.37H280.02L290.35 54.9L282.69 23.64Z\" fill=\"#f4f8ff\" stroke=\"#7cc4ff\" stroke-width=\"0.80\" stroke-opacity=\".5\"/><g><path d=\"M110.37 112.34 117.62 123.44H104.79L100.63 116.06Q98.34 116.43 95.8 116.43Q90.28 116.43 86.09 114.14Q81.91 111.85 79.62 107.69Q77.32 103.54 77.32 98.14Q77.32 90.52 80.61 84.53Q83.89 78.55 89.75 75.2Q95.61 71.86 103.05 71.86Q108.63 71.86 112.85 74.12Q117.06 76.38 119.36 80.5Q121.65 84.63 121.65 89.96Q121.65 97.21 118.68 103.07Q115.7 108.93 110.37 112.34ZM97.41 106.64Q101.5 106.64 104.6 104.53Q107.7 102.42 109.41 98.86Q111.11 95.29 111.11 91.14Q111.11 86.67 108.63 84.13Q106.15 81.59 101.69 81.59Q97.6 81.59 94.47 83.7Q91.33 85.81 89.63 89.31Q87.92 92.81 87.92 97.03Q87.92 101.49 90.4 104.06Q92.88 106.64 97.41 106.64Z M163.56 81.4 157.49 116H146.89L147.69 111.29Q145.65 113.58 142.7 114.98Q139.76 116.37 136.41 116.37Q131.2 116.37 128.22 113.43Q125.25 110.48 125.25 105.21Q125.25 103.23 125.56 101.62L129.15 81.4H139.69L136.41 100.19Q136.22 101.18 136.22 102.11Q136.22 104.72 137.68 106.11Q139.14 107.51 141.74 107.51Q144.72 107.51 146.79 105.74Q148.87 103.97 149.55 100.69L152.96 81.4Z M200.64 94.42Q200.64 96.47 200.33 98.08Q200.08 99.51 199.59 101.12H175.59Q175.53 101.49 175.53 102.3Q175.53 105.03 177.02 106.45Q178.51 107.88 180.99 107.88Q184.95 107.88 187.06 104.53H198.35Q196.11 109.8 191.09 113.15Q186.07 116.5 179.81 116.5Q173.11 116.5 169.11 112.78Q165.11 109.06 165.11 102.67Q165.11 100.75 165.49 98.7Q166.42 93.31 169.33 89.28Q172.24 85.25 176.58 83.08Q180.92 80.91 186.07 80.91Q192.77 80.91 196.7 84.53Q200.64 88.16 200.64 94.42ZM190.04 94.55Q190.04 92.07 188.49 90.73Q186.94 89.4 184.4 89.4Q181.67 89.4 179.59 91.05Q177.51 92.69 176.58 95.73H189.91Q190.04 94.86 190.04 94.55Z M202.13 106.2Q202.13 105.77 202.25 104.65H212.48Q212.36 106.58 213.63 107.72Q214.9 108.87 217.26 108.87Q219.24 108.87 220.54 108.13Q221.84 107.38 221.84 106.02Q221.84 104.72 220.45 103.94Q219.05 103.17 215.83 102.05Q212.48 100.93 210.22 99.85Q207.96 98.76 206.34 96.72Q204.73 94.67 204.73 91.57Q204.73 88.53 206.53 86.08Q208.33 83.64 211.58 82.27Q214.84 80.91 219.12 80.91Q223.39 80.91 226.56 82.3Q229.72 83.7 231.45 86.18Q233.19 88.66 233.19 91.76L233.13 92.69H223.52Q223.64 90.83 222.4 89.71Q221.16 88.6 218.87 88.6Q217.07 88.6 215.92 89.34Q214.78 90.08 214.78 91.39Q214.78 92.75 216.3 93.65Q217.81 94.55 221.04 95.66Q224.39 96.78 226.59 97.87Q228.79 98.95 230.37 100.9Q231.95 102.86 231.95 105.77Q231.95 109.12 229.94 111.54Q227.92 113.95 224.42 115.22Q220.91 116.5 216.45 116.5Q212.36 116.5 209.1 115.19Q205.85 113.89 203.99 111.57Q202.13 109.24 202.13 106.2Z M250.43 104.1Q250.36 104.41 250.36 104.9Q250.36 106.02 251.02 106.51Q251.67 107.01 253.15 107.01H256.94L255.32 116H249.93Q239.51 116 239.51 107.26Q239.51 105.96 239.82 103.97L242.3 90.21H238.09L239.64 81.4H243.85L245.34 72.97H255.94L254.46 81.4H261.4L259.85 90.21H252.91Z\" fill=\"url(#hwg)\"/><path d=\"M85.6 148.0 C152.6 126.0 241.9 122.0 312.6 124.0 C241.9 127.0 158.2 134.0 85.6 148.0 Z\" fill=\"url(#hwg)\"/></g>";   // « Chemistry Quest » vectorisé (Poppins 700 italique, SIL OFL)
+const CQ_WORDMARK_VB = "0 0 325 154";
 const MOL_CUR_KEY = "cq:mol:cur";   // molécule en cours de construction, retrouvée à la prochaine visite (et dans « Mon laboratoire »)
+const FREE_TXT = {
+  fr: { mode: "Hydrogènes :", auto: "ajoutés automatiquement", free: "je place chaque atome", fill: "＋H Compléter avec des H", bo: "Liaison :", bos: ["simple", "double", "triple"],
+    left: "{x} peut encore former {n} liaison(s).", leftNone: "{x} a toutes ses liaisons.", pair: ["Avec {y} : une liaison simple.", "Avec {y} : une liaison simple ou double.", "Avec {y} : une liaison simple, double ou triple."],
+    incompl: "Molécule incomplète : il reste {n} liaison(s) libre(s), en bleu. Lie ces atomes entre eux, ou complète avec des hydrogènes.",
+    poss: "Molécules connues qui contiennent {x} :", help: "Mode « je place chaque atome » : chaque atome arrive seul, avec ses liaisons libres en bleu (ses électrons célibataires). Lie-le à d'autres atomes, choisis une liaison simple, double ou triple, puis observe la molécule obtenue.",
+    reduced: "Liaison ramenée à « {k} » : c'est le maximum possible ici.", rxNeed: "Les réactions s'affichent quand la molécule est complète (plus aucune liaison libre).", status: "◐ Molécule en construction" },
+  en: { mode: "Hydrogens:", auto: "added automatically", free: "I place every atom", fill: "＋H Fill with H", bo: "Bond:", bos: ["single", "double", "triple"],
+    left: "{x} can still form {n} bond(s).", leftNone: "{x} has all its bonds.", pair: ["With {y}: a single bond.", "With {y}: a single or double bond.", "With {y}: a single, double or triple bond."],
+    incompl: "Incomplete molecule: {n} free bond(s) remain, in blue. Bond these atoms together, or fill with hydrogens.",
+    poss: "Known molecules containing {x}:", help: "“I place every atom” mode: each atom arrives alone, with its free bonds in blue (its unpaired electrons). Bond it to other atoms, choose a single, double or triple bond, then look at the molecule you get.",
+    reduced: "Bond reduced to “{k}”: that is the most possible here.", rxNeed: "Reactions appear once the molecule is complete (no free bond left).", status: "◐ Molecule under construction" },
+  ar: { mode: "الهيدروجين:", auto: "يُضاف تلقائيًا", free: "أضع كلّ ذرّة بنفسي", fill: "＋H أكمِل بالهيدروجين", bo: "الرابطة:", bos: ["أحادية", "ثنائية", "ثلاثية"],
+    left: "يستطيع {x} أن يكوّن {n} رابطة أخرى.", leftNone: "استوفى {x} كلّ روابطه.", pair: ["مع {y}: رابطة أحادية.", "مع {y}: رابطة أحادية أو ثنائية.", "مع {y}: رابطة أحادية أو ثنائية أو ثلاثية."],
+    incompl: "جزيء غير مكتمل: بقيت {n} رابطة حرّة، باللون الأزرق. اربط هذه الذرّات فيما بينها، أو أكمِلها بالهيدروجين.",
+    poss: "جزيئات معروفة تحتوي على {x}:", help: "وضع «أضع كلّ ذرّة بنفسي»: تصل كلّ ذرّة وحدها، وروابطها الحرّة بالأزرق (إلكتروناتها المفردة). اربطها بذرّات أخرى، واختر رابطة أحادية أو ثنائية أو ثلاثية، ثم لاحظ الجزيء الناتج.",
+    reduced: "خُفّضت الرابطة إلى «{k}»: هذا أقصى الممكن هنا.", rxNeed: "تظهر التفاعلات حين يكتمل الجزيء (لا تبقى أيّ رابطة حرّة).", status: "◐ جزيء قيد البناء" },
+};
 const MCUR_TXT = { fr: { undo: "Annuler (Ctrl+Z)", redo: "Rétablir (Ctrl+Y)" }, en: { undo: "Undo (Ctrl+Z)", redo: "Redo (Ctrl+Y)" }, ar: { undo: "تراجع (Ctrl+Z)", redo: "إعادة (Ctrl+Y)" } };
 function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const [m, setMraw] = useState(() => {
     if (init && init.atoms) return molClone(init);
     if (init && MOLLIB[init]) return molClone(MOLLIB[init].m);
-    try { const s = JSON.parse(localStorage.getItem(MOL_CUR_KEY) || "null"); if (s && Array.isArray(s.atoms) && Array.isArray(s.bonds) && s.atoms.length && s.atoms.length <= 200 && s.atoms.every((a) => MVAL[a.el] !== undefined && isFinite(a.x) && isFinite(a.y))) return molClone(s); } catch (e) {}
-    return molClone(MOLLIB.h2o.m);
+    try { const s = JSON.parse(localStorage.getItem(MOL_CUR_KEY) || "null");
+      const oldDefault = s && !s.free && s.atoms && s.atoms.length === 1 && s.atoms[0].el === "O" && !s.bonds.length;   // l'eau proposée d'office avant la 0.99.4
+      if (s && !oldDefault && Array.isArray(s.atoms) && Array.isArray(s.bonds) && s.atoms.length && s.atoms.length <= 200 && s.atoms.every((a) => MVAL[a.el] !== undefined && isFinite(a.x) && isFinite(a.y))) return molClone(s); } catch (e) {}
+    return { atoms: [], bonds: [], free: true };
   });
   const [hist, setHist] = useState([]);
   const [tool, setTool] = useState("add");
   const [el, setEl] = useState("C");
   const [view, setView] = useState("2d");
+  const [bo, setBo] = useState(1);   // ordre de la liaison utilisée par « Ajouter »
+  const FT = FREE_TXT[lang] || FREE_TXT.fr;
   const [anchor, setAnchor] = useState(null), [msg, setMsg] = useState(null), [fresh, setFresh] = useState(null), [last, setLast] = useState(null), [pend, setPend] = useState(null);
   const MT = MR_TXT[lang] || MR_TXT.fr, RT = RP_TXT[lang] || RP_TXT.fr;
   const [ch, setCh] = useState(null);       // défi en cours
@@ -14150,12 +14216,14 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   // les boutons d'outils agissent tout de suite sur l'atome sélectionné
   const doAdd = () => {
     setTool("add");
-    if (!m.atoms.length) { setM({ atoms: [{ el, x: 1, y: 0 }], bonds: [] }); setAnchor(0); say(MT.added.replace("{x}", el)); return; }
-    let t = anchor !== null && m.atoms[anchor] && molHimp(m, anchor) > 0 ? anchor : -1;
-    if (t < 0) for (let i = m.atoms.length - 1; i >= 0; i--) if (molHimp(m, i) > 0 && !molOver(m, i)) { t = i; break; }
+    if (!m.atoms.length) { const n = { atoms: [{ el, x: 1, y: 0 }], bonds: [] }; if (m.free) n.free = true; setM(n); setAnchor(0); say(MT.added.replace("{x}", el)); return; }
+    let t = anchor !== null && m.atoms[anchor] && molFreeV(m, anchor) > 0 ? anchor : -1;
+    if (t < 0) for (let i = m.atoms.length - 1; i >= 0; i--) if (molFreeV(m, i) > 0 && !molOver(m, i)) { t = i; break; }
     const n = molClone(m);
     if (t < 0) { n.atoms.push({ el, x: Math.max(...m.atoms.map((a) => a.x)) + 1.6, y: 0 }); setM(n); setAnchor(n.atoms.length - 1); say(MT.added.replace("{x}", el)); return; }
-    const k = molAttach(n, t, el); setM(n); setAnchor((MVAL[el] || 1) > 1 ? k : t); say(MT.addedTo.replace("{x}", el).replace("{y}", elLab(t)));
+    const o = Math.max(1, Math.min(bo, molFreeV(m, t), MVAL[el] || 1, 3));
+    const k = molAttach(n, t, el, o); setM(n); setAnchor((MVAL[el] || 1) > o ? k : t);
+    say(MT.addedTo.replace("{x}", el).replace("{y}", elLab(t)) + (o < bo ? " " + FT.reduced.replace("{k}", FT.bos[o - 1]) : ""));
   };
   const doSwap = () => { setTool("swap"); if (anchor === null || !m.atoms[anchor]) { say(MT.pick); return; } if (m.atoms[anchor].el === el) { say(MT.same.replace("{x}", el)); return; } const n = molClone(m); const was = n.atoms[anchor].el; n.atoms[anchor].el = el; setM(n); say(MT.swapped.replace("{x}", was).replace("{y}", el)); };
   const doErase = () => { setTool("erase"); if (anchor === null || !m.atoms[anchor]) { say(MT.pick); return; } const n = molClone(m); const was = n.atoms[anchor].el; molRemoveAtom(n, anchor); setM(n); setAnchor(null); say(MT.erased.replace("{x}", was)); };
@@ -14172,15 +14240,31 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   };
   const graft = (f) => {
     if (anchor === null || !m.atoms[anchor]) { say(MT.noSel); return; }
-    if (molHimp(m, anchor) < 1) { say(MT.full); return; }
-    const n = molClone(m), fr = f[2](n, anchor); setM(n); setFresh(fr); say(MT.grafted.replace("{x}", f[1]).replace("{y}", elLab(anchor)));
+    if (molFreeV(m, anchor) < 1) { say(MT.full); return; }
+    const n = molClone(m), fr = f[2](n, anchor); if (n.free) fr.push(...molAddH(n, fr)); setM(n); setFresh(fr); say(MT.grafted.replace("{x}", f[1]).replace("{y}", elLab(anchor)));
   };
-  const found = useMemo(() => (m.atoms.length ? molFind(m) : null), [m]);
-  const ana = useMemo(() => molAnalyze(m), [m]);
+  const mn = useMemo(() => molNorm(m), [m]);   // null : molécule en construction (liaisons libres)
+  const building = m.free && m.atoms.length > 0 && mn === null;
+  const mA = mn || m;
+  const nFree = m.free ? m.atoms.reduce((s, _, i) => s + molFreeV(m, i), 0) : 0;
+  const found = useMemo(() => (m.atoms.length && !building ? molFind(m) : null), [m, building]);
+  const ana = useMemo(() => molAnalyze(mA), [mA]);
   const over = m.atoms.some((_, i) => molOver(m, i));
   const geo = useMemo(() => molGeometry(m), [m]);
-  const dbe = molDBE(m);
-  const flags = useMemo(() => molFlags(m), [m]);
+  const dbe = molDBE(mA);
+  const flags = useMemo(() => (building ? [] : molFlags(mA)), [mA, building]);
+  const setMode = (fr) => {   // bascule entre hydrogènes automatiques et « je place chaque atome », sans changer la molécule
+    if (fr === !!m.free) return;
+    const n = molClone(m);
+    if (fr) { molAddH(n); n.free = true; } else delete n.free;
+    setM(n); setAnchor(null); say(fr ? FT.help : null);
+  };
+  const fillH = () => { const n = molClone(m), add = molAddH(n); if (!add.length) return; setM(n); setFresh(add); };
+  const loadLib = (id) => { const n = molClone(MOLLIB[id].m); if (m.free) { molAddH(n); n.free = true; } return n; };
+  // molécules connues qui contiennent les éléments déjà posés (ou l'élément choisi si la toile est vide)
+  const possEls = m.atoms.length ? [...new Set(m.atoms.map((a) => a.el))] : [el];
+  const poss = useMemo(() => Object.values(MOLLIB).filter((e) => { const c = molCounts(e.m); return possEls.every((x) => c[x]); })
+    .sort((a, b) => a.m.atoms.length - b.m.atoms.length || molFormula(a.m).localeCompare(molFormula(b.m))).slice(0, 12), [possEls.join(",")]);
   const loc = lang === "ar" ? "ar-u-nu-latn" : lang === "en" ? "en-US" : "fr-FR";
   useEffect(() => {
     if (!ch || won === ch.id) return;
@@ -14193,8 +14277,8 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const nDone = MOL_CHALLENGES.filter((c) => labDone.has(c.id)).length;
   const fixable = m.atoms.length > 0;
   useEffect(() => {   // toute molécule valide construite rejoint le carnet (après un court temps de stabilité)
-    if (over || m.atoms.length < 1 || m.bonds.length < m.atoms.length - 1) return;
-    const tm = setTimeout(() => carnetAdd("mols", { k: molKey(m), f: molFormula(m), lib: found ? found.id : null, m: { atoms: m.atoms.map((a) => ({ el: a.el, x: +a.x.toFixed(2), y: +a.y.toFixed(2) })), bonds: m.bonds } }), 1500);
+    if (over || building || m.atoms.length < 1 || m.bonds.length < m.atoms.length - 1) return;
+    const tm = setTimeout(() => carnetAdd("mols", { k: molKey(m), f: molFormula(m), lib: found ? found.id : null, m: { atoms: mA.atoms.map((a) => ({ el: a.el, x: +a.x.toFixed(2), y: +a.y.toFixed(2) })), bonds: mA.bonds } }), 1500);
     return () => clearTimeout(tm);
   }, [m, over, found]);
   return (
@@ -14209,7 +14293,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
       <div className="cq-rx-row"><span className="cq-orb-lab">{L.molChallenges}</span>
         {MOL_CHALLENGES.map((c, i) => (
           <button key={c.id} type="button" className={"cq-orb-btn" + (ch && ch.id === c.id ? " on" : "") + (labDone.has(c.id) ? " done" : "")}
-                  onClick={() => { setCh(c); setWon(null); setM({ atoms: [], bonds: [] }); setView("2d"); }}>
+                  onClick={() => { setCh(c); setWon(null); setM(m.free ? { atoms: [], bonds: [], free: true } : { atoms: [], bonds: [] }); setView("2d"); }}>
             {labDone.has(c.id) ? "★" : i + 1}
           </button>
         ))}
@@ -14226,7 +14310,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
       {/* bibliothèque */}
       <label className="cq-mol-lib">
         <span className="cq-orb-lab">{L.molLibrary}</span>
-        <select value="" onChange={(e) => { if (e.target.value) { setCh(null); setM(molClone(MOLLIB[e.target.value].m)); } }}>
+        <select value="" onChange={(e) => { if (e.target.value) { setCh(null); setM(loadLib(e.target.value)); } }}>
           <option value="">{L.molPick}</option>
           {Object.values(MOLLIB).map((e) => <option key={e.id} value={e.id}>{e.n[lang] || e.n.fr} — {e.f || molFormula(e.m)}</option>)}
         </select>
@@ -14248,7 +14332,11 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
         }}>⬡</button>
         <button type="button" className="cq-orb-btn" onClick={undo} disabled={!hist.length} aria-label={(MCUR_TXT[lang] || MCUR_TXT.fr).undo} title={(MCUR_TXT[lang] || MCUR_TXT.fr).undo}>↶</button>
         <button type="button" className="cq-orb-btn" onClick={redo} disabled={!fut.length} aria-label={(MCUR_TXT[lang] || MCUR_TXT.fr).redo} title={(MCUR_TXT[lang] || MCUR_TXT.fr).redo}>↷</button>
-        <button type="button" className="cq-orb-btn" onClick={() => { setM({ atoms: [], bonds: [] }); }}>{L.molClear}</button>
+        <button type="button" className="cq-orb-btn" onClick={() => { setM(m.free ? { atoms: [], bonds: [], free: true } : { atoms: [], bonds: [] }); setAnchor(null); }}>{L.molClear}</button>
+      </div>
+      <div className="cq-rx-row cq-mol-mode" role="radiogroup" aria-label={FT.mode}><span className="cq-orb-lab">{FT.mode}</span>
+        {[[false, FT.auto], [true, FT.free]].map(([fr, lab]) => <button key={lab} type="button" role="radio" aria-checked={!!m.free === fr} className={"cq-orb-btn" + (!!m.free === fr ? " on" : "")} onClick={() => setMode(fr)}>{lab}</button>)}
+        {m.free && nFree > 0 && <button type="button" className="cq-link-chip" onClick={fillH}>{FT.fill}</button>}
       </div>
       <div className="cq-rx-row" role="radiogroup" aria-label={L.molElement}>
         {MOL_ELEMS.map((x) => (
@@ -14256,7 +14344,16 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
                   style={{ "--c": MCOL[x] }} onClick={() => setEl(x)} dir="ltr">{x}</button>
         ))}
       </div>
+      {tool === "add" && (
+        <div className="cq-rx-row" role="radiogroup" aria-label={FT.bo}><span className="cq-orb-lab">{FT.bo}</span>
+          {["–", "=", "≡"].map((g, k) => <button key={g} type="button" role="radio" aria-checked={bo === k + 1} className={"cq-orb-btn" + (bo === k + 1 ? " on" : "")} onClick={() => setBo(k + 1)}><b dir="ltr">{g}</b> {FT.bos[k]}</button>)}
+        </div>
+      )}
       <p className="cq-rx-hint">{tool === "move" ? MT.moveHelp : L["molHelp_" + tool]}</p>
+      {m.free && anchor !== null && m.atoms[anchor] && (() => {
+        const a = m.atoms[anchor].el, f = molFreeV(m, anchor), mx = Math.min(f, MVAL[el] || 1, 3);
+        return <p className="cq-nz-txt cq-mol-free" dir="auto">{f ? FT.left.replace("{x}", a).replace("{n}", f) : FT.leftNone.replace("{x}", a)}{f && mx ? " " + FT.pair[mx - 1].replace("{y}", el) : ""}</p>;
+      })()}
       {msg && msg !== MT.moveHelp && <p className="cq-mol-msg" aria-live="polite">{msg}</p>}
       <div className="cq-rx-row cq-mr-frags"><span className="cq-orb-lab">{MT.frag}</span>
         {MOL_FRAGS.map((f) => <button key={f[0]} type="button" className="cq-link-chip" dir="ltr" onClick={() => graft(f)}>{f[1]}</button>)}
@@ -14271,12 +14368,13 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
         })}
       </div>
       {view === "2d" || view === "lewis" || view === "dev" || over || !fixable || !m.atoms.length
-        ? <MolEditor m={m} setM={setM} setLive={setMraw} tool={tool} el={el} lewis={view === "lewis" ? true : view === "dev" ? "dev" : false} anchor={anchor} onPick={onPick} fresh={fresh} />
+        ? <MolEditor m={m} setM={setM} setLive={setMraw} tool={tool} el={el} bo={bo} lewis={view === "lewis" ? true : view === "dev" ? "dev" : false} anchor={anchor} onPick={onPick} fresh={fresh}
+                     onAdded={(x, y, o) => { if (o < bo) say(FT.reduced.replace("{k}", FT.bos[o - 1])); }} />
         : view === "topo" ? <MolTopo m={m} label={RT.topo} />
         : view === "cram" ? <MolCram m={m} label={RT.cram} />
         : <Mol3DGL m={m} L={L} lang={lang} compact={view === "cpk"} onAtom={onAtom} anchor={anchor} onPick={pick3D} />}
       {(() => {
-        const vk = over || !fixable || !m.atoms.length ? "semi" : view === "2d" ? "semi" : view === "cpk" ? "3d" : view, inf = RT.info[vk], cond = m.atoms.length && !over ? molCondensed(m) : "";
+        const vk = over || !fixable || !m.atoms.length ? "semi" : view === "2d" ? "semi" : view === "cpk" ? "3d" : view, inf = RT.info[vk], cond = m.atoms.length && !over && !building ? molCondensed(mA) : "";
         return <div className="cq-rp-info">
           {cond !== "" && <p className="cq-nz-txt"><b>{RT.line}</b> {cond === null ? <i>{RT.ring}</i> : <span className="cq-mr-eq" dir="ltr">{cond}</span>}</p>}
           <p className="cq-nz-txt"><b>{RT.shows}</b> {inf[0]}</p>
@@ -14291,7 +14389,9 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
       {/* analyse */}
       {fixable && (
         <div className="cq-mol-info">
-          {over ? <><p className="cq-mol-status bad">✗ {L.molStInvalid}</p><p className="cq-mol-err">⚠ {L.molOver}</p></> : (
+          {over ? <><p className="cq-mol-status bad">✗ {L.molStInvalid}</p><p className="cq-mol-err">⚠ {L.molOver}</p></> : building ? (
+            <><p className="cq-mol-status hyp">{FT.status} · <span dir="ltr">{molFormula(m)}</span></p><p className="cq-nz-txt">{FT.incompl.replace("{n}", nFree)}</p></>
+          ) : (
             <>
               <p className="cq-mol-name">{found ? (found.n[lang] || found.n.fr) : L.molUnknown}</p>
               <p className={"cq-mol-status " + (found ? "ok" : "hyp")}>{found ? "✓ " + L.molStKnown : "◐ " + L.molStHyp}</p>
@@ -14321,7 +14421,12 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
           )}
         </div>
       )}
-      <MolReactions m={m} setM={setM} anchor={anchor} lang={lang} last={last} onDone={(x) => { setLast(x); setFresh(x.fresh); setAnchor(null); setMsg(null); }} />
+      {/* molécules possibles avec les éléments présents */}
+      <div className="cq-rx-row cq-mol-poss"><span className="cq-orb-lab">{FT.poss.replace("{x}", possEls.join(", "))}</span>
+        {poss.map((e) => <button key={e.id} type="button" className="cq-link-chip" onClick={() => { setCh(null); setM(loadLib(e.id)); setAnchor(null); }}>{e.n[lang] || e.n.fr} <span dir="ltr">{e.f || molFormula(e.m)}</span></button>)}
+      </div>
+      {building ? <p className="cq-rx-hint">{FT.rxNeed}</p> :
+      <MolReactions m={mA} setM={(n) => { if (m.free) { const z = molClone(n); molAddH(z); z.free = true; setM(z); } else setM(n); }} anchor={m.free ? null : anchor} lang={lang} last={last} onDone={(x) => { setLast(x); setFresh(x.fresh); setAnchor(null); setMsg(null); }} />}
       <Feedback L={L} ctx={`${L.molTab} · ${m.atoms.length ? molFormula(m) : "—"}${found ? " · " + (found.n[lang] || found.n.fr) : ""}`} />
     </section>
   );
@@ -14681,7 +14786,7 @@ export default function ChemistryQuest() {
         <svg className="cq-logo cq-logo-emb" viewBox="0 0 240 240" role="img" aria-label="Chemistry Quest" dangerouslySetInnerHTML={{ __html: CQ_EMBLEM }} />
         <div className="cq-head-txt">
           <div className="cq-eyebrow">{L.eyebrow}</div>
-          <h1 className="cq-title" aria-label="Chemistry Quest"><span className="cq-t1">Chemistry</span> <span className="cq-t2">Quest</span></h1>
+          <h1 className="cq-title" aria-label="Chemistry Quest"><svg className="cq-wm" viewBox={CQ_WORDMARK_VB} aria-hidden="true" dangerouslySetInnerHTML={{ __html: CQ_WORDMARK }} /></h1>
         </div>
         <div className="cq-lang" role="group" aria-label="Language">
           <button className={"cq-lang-btn" + (lang === "fr" ? " on" : "")}
@@ -16531,6 +16636,8 @@ const CSS = `
 .cq-dt-obs{margin:4px 0;padding-inline-start:18px;font-size:14px;line-height:1.5;}
 .cq-dt-sus.out{opacity:.5;text-decoration:line-through;}
 .cq-dt-why{background:#0f1a36;color:inherit;border:1px solid #ffffff22;border-radius:8px;padding:4px 6px;font:inherit;font-size:13px;max-width:100%;}
+.cq-title .cq-wm{display:block;height:60px;width:auto;max-width:100%;overflow:visible;}
+@media (max-width:380px){.cq-title .cq-wm{height:52px;}}
 .cq-title .cq-t1{font-family:'Space Grotesk',sans-serif;font-weight:600;color:#eef3ff;font-size:.82em;letter-spacing:.01em;}
 .cq-title .cq-t2{font-family:'Cormorant Garamond',serif;font-weight:700;background:linear-gradient(160deg,#b98a32,#f6d985 45%,#fff3cf 55%,#d9ad4f 75%,#a8792a);-webkit-background-clip:text;background-clip:text;color:transparent;}
 .cq-logo.cq-logo-emb{background:none;border:0;box-shadow:none;padding:0;width:46px;height:46px;overflow:visible;}
@@ -16585,6 +16692,7 @@ const CSS = `
 .cq-mol-err{color:#ff9b8f;font-size:13.5px;}
 .cq-mol-shapes{margin:6px 0;padding-inline-start:18px;font-size:13px;color:#dfe6f5;line-height:1.6;}
 .cq-med-lp{fill:#E8C778;}
+.cq-med-rad{fill:#6fe3ff;stroke:#0b1430;stroke-width:1;filter:drop-shadow(0 0 3px #6fe3ffaa);}
 .cq-med-h{font-size:12px;fill:#e6ecf8;}
 .cq-mol-status{margin:0 0 6px;padding:5px 10px;border-radius:8px;font-size:12.5px;font-weight:600;display:inline-block;}
 .cq-mol-status.ok{color:#5fd39b;background:#5fd39b18;}

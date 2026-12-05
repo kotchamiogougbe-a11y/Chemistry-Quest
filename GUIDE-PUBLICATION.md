@@ -28,6 +28,19 @@ de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — auc
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
 
+## Nouveautés de la version 0.99.4 — « nouveau logo et atomes libres »
+
+- Nouveau logo (atome à trois orbites dorées, fiole au centre) : écran de lancement, en-tête,
+  icônes et image de partage. Les adresses des icônes portent désormais `?v=3` (dans
+  `manifest.json`, `index.html`, `service-worker.js`) : c'est ce qui oblige le téléphone à aller
+  chercher les nouvelles images. Remplace bien **tous** les fichiers.
+- Sur un téléphone où l'application est déjà installée, Android met à jour l'icône de lui-même
+  (en général sous 24 heures, parfois après une demande de confirmation). Pour la voir tout de
+  suite : désinstaller l'application, ouvrir le site, puis la réinstaller.
+- Atelier des molécules : mode « je place chaque atome » (atomes libres, liaisons simple,
+  double, triple) et 17 petites molécules de plus dans la bibliothèque.
+- Cache : `chemistry-quest-v103`.
+
 ## Nouveautés de la version 0.99.3 — « fiole hexagonale »
 
 - Nouvel emblème (une fiole dont le corps est un hexagone) : écran de lancement, en-tête,

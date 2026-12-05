@@ -12,6 +12,7 @@ vérifiés par un juriste avant toute utilisation commerciale.
 | qrcode-generator | 1.4.4 | github.com/kazuhikoarase/qrcode-generator | MIT | app.js | idem ; « QR Code » est une marque de DENSO WAVE | aucune |
 | three.js (+ OrbitControls) | 0.170.0 | threejs.org | MIT | viewer3d.js | idem | aucune (seules les parties utilisées sont incluses) |
 | Polices Cormorant Garamond, Space Grotesk, Space Mono | @fontsource 5.3.0 | fonts.google.com | SIL OFL 1.1 | font-*.woff2 | fournir la licence (OFL-polices.txt) ; ne pas vendre les polices seules | aucune |
+| Police Poppins 700 italique (logo uniquement, convertie en tracés) | @fontsource/poppins 5.0.14 | fonts.google.com | SIL OFL 1.1 | aucun fichier de police livré : lettres du logo dessinées en vectoriel (index.html, app.js, icônes) | l'OFL autorise l'usage de la police dans un logo | aucune |
 
 Les trois bibliothèques MIT sont compatibles avec une diffusion gratuite ou payante de
 Chemistry Quest, à condition de conserver leurs mentions de droits.
