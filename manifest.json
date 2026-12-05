@@ -2,7 +2,7 @@
   "name": "Chemistry Quest — KOTCHAMI",
   "short_name": "Chemistry Quest",
   "id": "./index.html?source=pwa",
-  "description": "Construis les 118 éléments, manipule le noyau en 3D, relève des défis. L'empreinte des passeurs.",
+  "description": "Laboratoire virtuel de chimie : atomes, molécules en 3D, réactions, protéines, enquêtes et carte des éléments. Hors connexion, en français, anglais et arabe.",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html?source=pwa",
@@ -47,6 +47,19 @@
       "short_name": "Défis",
       "description": "Teste-toi avec les défis",
       "url": "./?mode=defi&source=shortcut",
+      "icons": [
+        {
+          "src": "icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Labo · Lab",
+      "short_name": "Labo",
+      "description": "Les ateliers de chimie",
+      "url": "./?mode=labo&source=shortcut",
       "icons": [
         {
           "src": "icon-192.png",

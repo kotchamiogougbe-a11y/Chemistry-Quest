@@ -8,6 +8,7 @@ await build({
   format: "iife",
   target: "es2018",                       // navigateurs d'environ 2018 et plus récents (Android 6+, iOS 12+, Windows 7+ avec un Chrome récent)
   loader: { ".jsx": "jsx" },
+  charset: "utf8",                        // garder les accents et l'arabe tels quels (bien plus léger que les séquences \uXXXX)
   define: { "process.env.NODE_ENV": '"production"' },
   banner: {
     js: "/*! Chemistry Quest - KOTCHAMI. Inclut React (MIT, Meta Platforms) et qrcode-generator 1.4.4 (MIT, Copyright (c) 2009 Kazuhiko Arase). Voir THIRD-PARTY-NOTICES.txt */",

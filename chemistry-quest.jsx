@@ -1,5 +1,7 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import qrcode from "qrcode-generator";
+import PROT from "./proteins.json";   // protéines réelles (Protein Data Bank, CC0), générées par scratch/pdb/gen.py
+import WORLD from "./world110.json";   // carte du monde (Natural Earth 1:110m, domaine public), projection Natural Earth, générée par scratch/geo/gen.mjs
 
 /* =========================================================================
    CHEMISTRY QUEST — Le Constructeur d'Atomes (Module 1 · Royaume de la Matière)
@@ -3750,7 +3752,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "94";
+const APP_VERSION = "101";   // numéro de construction interne (cache, fichiers)
+const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
+const APP_SEMVER = "0.99.2";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -7862,6 +7866,852 @@ function SoundPanel({ lang, onClose }) {
     </div>
   );
 }
+/* ===================== Enquête : substance inconnue (Science Detective, première mission) ===================== */
+// Propriétés réelles à 20 °C (ordres de grandeur des tables) : masse volumique (g/cm³), solubilité dans l'eau (g/L), ions en solution,
+// pH d'une solution ou suspension, effervescence au vinaigre, aimant, conduction du solide, dureté de Mohs, couleur du trait, couleur de flamme.
+const DT_SUB = {
+  nacl: { rho: 2.16, sol: 360, ion: 1, ph: 7, vin: 0, mag: 0, sc: "n", mohs: 2.5, str: "w", fl: "na", look: "wcry", col: "#eef2fa", sh: "cry", hz: 0 },
+  kcl: { rho: 1.98, sol: 340, ion: 1, ph: 7, vin: 0, mag: 0, sc: "n", mohs: 2.5, str: "w", fl: "k", look: "wcry", col: "#eef2fa", sh: "cry", hz: 0 },
+  suc: { rho: 1.59, sol: 2000, ion: 0, ph: 7, vin: 0, mag: 0, sc: "n", mohs: 2.5, str: "w", fl: "sug", look: "wcry", col: "#f4f4f0", sh: "cry", hz: 0 },
+  bic: { rho: 2.2, sol: 96, ion: 1, ph: 8.3, vin: 1, mag: 0, sc: "n", mohs: 2.5, str: "w", fl: "na", look: "wpow", col: "#f7f7f5", sh: "pow", hz: 0 },
+  cal: { rho: 2.71, sol: 0, ion: 0, ph: 9, vin: 1, mag: 0, sc: "n", mohs: 3, str: "w", fl: "ca", look: "wmat", col: "#e9e6dc", sh: "rock", hz: 0 },
+  qz: { rho: 2.65, sol: 0, ion: 0, ph: 7, vin: 0, mag: 0, sc: "n", mohs: 7, str: "none", fl: "no", look: "clear", col: "#dfe9f2", sh: "rock", hz: 1 },
+  pyr: { rho: 5.0, sol: 0, ion: 0, ph: 7, vin: 0, mag: 0, sc: "f", mohs: 6.3, str: "gk", fl: "pyr", look: "ymet", col: "#d7b84a", sh: "nug", hz: 1 },
+  au: { rho: 19.3, sol: 0, ion: 0, ph: 7, vin: 0, mag: 0, sc: "y", mohs: 2.8, str: "yg", fl: "no", look: "ymet", col: "#e2b93b", sh: "nug", hz: 0 },
+  gra: { rho: 2.2, sol: 0, ion: 0, ph: 7, vin: 0, mag: 0, sc: "y", mohs: 1.5, str: "k", fl: "no", look: "dmet", col: "#4a4f58", sh: "pow", hz: 0 },
+  pb: { rho: 11.34, sol: 0, ion: 0, ph: 7, vin: 0, mag: 0, sc: "y", mohs: 1.5, str: "g", fl: "no", look: "gmet", col: "#7d8592", sh: "pow", hz: 2 },
+  fe: { rho: 7.87, sol: 0, ion: 0, ph: 7, vin: 0, mag: 1, sc: "y", mohs: 4.5, str: "g", fl: "fe", look: "gmet", col: "#8a8f98", sh: "pow", hz: 0 },
+  mag: { rho: 5.18, sol: 0, ion: 0, ph: 7, vin: 0, mag: 1, sc: "f", mohs: 6, str: "k", fl: "no", look: "dmet", col: "#3d4048", sh: "pow", hz: 0 },
+  s: { rho: 2.07, sol: 0, ion: 0, ph: 7, vin: 0, mag: 0, sc: "n", mohs: 2, str: "yp", fl: "s", look: "ypal", col: "#f1dc5a", sh: "pow", hz: 1 },
+  cu: { rho: 2.29, sol: 320, ion: 1, ph: 4, vin: 0, mag: 0, sc: "n", mohs: 2.5, str: "w", fl: "cu", look: "blue", col: "#2f7fe0", sh: "cry", hz: 2 },
+};
+const DT_MIS = [
+  { id: "white", c: ["nacl", "kcl", "suc", "bic"] }, { id: "gold", c: ["au", "pyr"] }, { id: "gray", c: ["gra", "pb", "fe", "mag"] },
+  { id: "clear", c: ["cal", "qz", "nacl", "suc"] }, { id: "yellow", c: ["s", "pyr", "au"] }, { id: "all", c: Object.keys(DT_SUB) },
+];
+const DT_TESTS = ["look", "rho", "mag", "hard", "str", "sol", "ph", "vin", "fl", "cond"];
+// deux substances donnent-elles un résultat différent pour ce test ?
+const dtKey = (t, s) => { const d = DT_SUB[s];
+  return t === "look" ? d.look : t === "mag" ? d.mag : t === "hard" ? (d.mohs <= 2.5 ? 0 : d.mohs <= 5.5 ? 1 : 2) : t === "str" ? d.str : t === "sol" ? (d.sol >= 100 ? 2 : d.sol >= 10 ? 1 : 0)
+    : t === "ph" ? (d.sol >= 10 || d.vin ? Math.round(d.ph) : 7) : t === "vin" ? d.vin : t === "fl" ? d.fl : t === "cond" ? d.sc + (d.sol >= 10 ? d.ion : "-") : null; };
+const dtDiff = (t, a, b) => (t === "rho" ? Math.abs(DT_SUB[a].rho - DT_SUB[b].rho) > 0.2 : dtKey(t, a) !== dtKey(t, b));
+const DT_TXT = {
+  fr: { tab: "Enquête : substance inconnue", intro: "Une substance inconnue t'attend. Choisis tes tests, note tes observations, élimine des hypothèses, puis conclus. L'apparence seule ne suffit jamais.",
+    rule: "Règle d'or du laboratoire : on ne goûte jamais une substance inconnue, on ne la respire pas directement, on porte des lunettes.",
+    mis: { white: "Poudre blanche de la cuisine", gold: "Pépite dorée trouvée dans un ruisseau", gray: "Poudre grise ou noire", clear: "Roche blanche ou cristal transparent", yellow: "Échantillon jaune", all: "Grand défi : toutes les substances" },
+    cand: "Suspects possibles", tests: "Tests disponibles", done: "tests faits", obs: "1 · Observations", hyp: "2 · Hypothèses", hypT: "Touche un suspect pour l'éliminer (✗) ou le garder.", concl: "3 · Conclusion", conclT: "Quand tu es sûr, désigne la substance :",
+    newS: "↺ Nouvel échantillon", limit: "Limites des tests", why: "Pourquoi ?",
+    tn: { look: "👁 Observer", rho: "⚖ Masse volumique", mag: "🧲 Aimant", hard: "💅 Dureté", str: "▭ Trait sur porcelaine", sol: "💧 Dissoudre dans l'eau", ph: "🧪 Papier pH", vin: "🫧 Vinaigre", fl: "🔥 Test de flamme", cond: "💡 Conductivité" },
+    tl: { look: "L'aspect donne des indices, jamais une preuve : plusieurs substances se ressemblent, et une même substance change d'aspect selon sa pureté.", rho: "Fiable pour un échantillon pur et compact ; des impuretés ou des bulles d'air faussent la mesure. Incertitude d'environ 3 %.",
+      mag: "Seuls le fer, le nickel, le cobalt et quelques minéraux comme la magnétite sont attirés.", hard: "Échelle de Mohs : une comparaison approximative (ongle ≈ 2,5 ; verre ≈ 5,5).", str: "La couleur du trait (la poudre laissée sur la porcelaine) est plus fiable que la couleur de l'échantillon.",
+      sol: "On teste une pincée dans 10 mL d'eau : « insoluble » veut dire « très peu soluble ».", ph: "Utile seulement si quelque chose se dissout ou réagit avec l'eau.", vin: "Le vinaigre (un acide) révèle les carbonates : ils libèrent du dioxyde de carbone.",
+      fl: "Révèle certains ions métalliques ; le jaune du sodium est si intense qu'il peut masquer d'autres couleurs.", cond: "Une lampe qui s'allume indique des charges mobiles : des électrons (métaux, graphite) ou des ions (solution)." },
+    look: { wcry: "petits cristaux blancs et brillants", wpow: "poudre blanche très fine", wmat: "roche blanche, mate, un peu poudreuse", clear: "cristal transparent ou blanc laiteux, éclat de verre", ymet: "jaune, éclat métallique brillant", dmet: "gris très foncé à noir, éclat métallique", gmet: "gris métallique", ypal: "jaune pâle, mat, friable", blue: "cristaux bleu vif" },
+    rhoR: "Masse {m} g, volume (déplacement d'eau) {v} mL → masse volumique ≈ {r} g/cm³", magR: ["n'est pas attiré par l'aimant", "est attiré par l'aimant"], hardR: ["l'ongle le raye", "l'ongle ne le raye pas, et il ne raye pas le verre", "il raye le verre"],
+    strR: { w: "trait blanc", gk: "trait noir verdâtre", yg: "trait jaune doré", k: "trait noir", g: "trait gris", yp: "trait jaune pâle", none: "trop dur : il ne laisse pas de trait sur la porcelaine" },
+    solR: ["ne se dissout pas : les grains restent au fond", "se dissout, assez lentement", "se dissout entièrement et vite"], phR: "papier pH ≈ {p} ({k})", phK: ["acide", "neutre", "basique"], phN: "le papier reste à ≈ 7 : rien ne s'est dissous",
+    vinR: ["rien de visible", "effervescence : des bulles de gaz se forment (dioxyde de carbone)"],
+    flR: { na: "flamme jaune-orangé intense", k: "flamme violet pâle (lilas)", ca: "flamme rouge brique", cu: "flamme vert-bleu", sug: "il fond, brunit puis noircit (caramel, puis carbone) : pas de couleur de flamme", s: "⚠ il fond et brûle avec une petite flamme bleue en dégageant un gaz suffocant (dioxyde de soufre) : à faire seulement sous une hotte", fe: "petites étincelles orange : la poudre de fer brûle", pyr: "⚠ odeur piquante d'allumette brûlée (dioxyde de soufre) en chauffant", no: "aucune couleur caractéristique" },
+    condS: { y: "solide : la lampe s'allume", f: "solide : la lampe s'allume faiblement", n: "solide : la lampe reste éteinte" }, condL: ["solution : la lampe reste éteinte (pas d'ions)", "solution : la lampe s'allume (des ions circulent)"],
+    name: { nacl: "Sel de cuisine (chlorure de sodium, NaCl)", kcl: "Chlorure de potassium (KCl, « sel de régime »)", suc: "Sucre (saccharose)", bic: "Bicarbonate de sodium (NaHCO₃)", cal: "Calcaire (carbonate de calcium, CaCO₃)", qz: "Quartz (silice, SiO₂)", pyr: "Pyrite (FeS₂, « or des fous »)", au: "Or (Au)", gra: "Graphite (carbone)", pb: "Plomb (Pb)", fe: "Fer en limaille (Fe)", mag: "Magnétite (Fe₃O₄)", s: "Soufre (S)", cu: "Sulfate de cuivre (CuSO₄·5H₂O)" },
+    hz: { nacl: "Non classé dangereux.", kcl: "Non classé dangereux ; avalé en très grande quantité, il est dangereux pour le cœur.", suc: "Non classé dangereux.", bic: "Non classé dangereux.", cal: "Non classé dangereux.",
+      qz: "Le cristal n'est pas dangereux, mais respirer longtemps de la poussière fine de silice abîme les poumons (silicose).", pyr: "Non classée dangereuse ; chauffée, elle libère du dioxyde de soufre, irritant.", au: "Non dangereux : métal très peu réactif.",
+      gra: "Peu dangereux ; éviter de respirer la poussière.", pb: "Toxique : le plomb et ses poussières s'accumulent dans le corps et atteignent le système nerveux, surtout chez l'enfant. Se laver les mains après contact.",
+      fe: "Peu dangereux ; une poudre très fine peut s'enflammer.", mag: "Non classée dangereuse.", s: "Peut irriter la peau et brûle facilement ; sa combustion produit un gaz toxique.",
+      cu: "Nocif en cas d'ingestion, irrite les yeux et la peau, très toxique pour les organismes aquatiques : ne jamais le jeter à l'évier." },
+    hzT: "Dangerosité (d'après les fiches de sécurité)", hzLesson: "La couleur ne dit rien du danger : le sucre et le sel sont blancs et peu dangereux, le sulfate de cuivre est bleu et nocif, le plomb est gris et toxique. Seules les données (toxicité, quantité, durée et voie d'exposition) permettent de juger un risque.",
+    ok: "✓ Bonne conclusion : c'était bien", ko: "✗ Ce n'était pas cela. C'était", bet: "Attention : avec tes tests, ces substances restaient possibles : {x}. Ta conclusion était un pari, pas une preuve.", proof: "Preuves décisives :", vs: "contre", ideal: "Nombre minimal de tests pour être sûr dans cette mission : {n}.", stars: "Note", uncertain: "Incertitude : chaque mesure a une marge d'erreur, et un échantillon réel peut contenir des impuretés." },
+  en: { tab: "Investigation: unknown substance", intro: "An unknown substance awaits you. Choose your tests, record your observations, eliminate hypotheses, then conclude. Appearance alone is never enough.",
+    rule: "Golden rule of the lab: never taste an unknown substance, never breathe it in directly, wear goggles.",
+    mis: { white: "White powder from the kitchen", gold: "Golden nugget found in a stream", gray: "Grey or black powder", clear: "White rock or clear crystal", yellow: "Yellow sample", all: "Big challenge: all substances" },
+    cand: "Possible suspects", tests: "Available tests", done: "tests done", obs: "1 · Observations", hyp: "2 · Hypotheses", hypT: "Tap a suspect to eliminate it (✗) or keep it.", concl: "3 · Conclusion", conclT: "When you are sure, name the substance:",
+    newS: "↺ New sample", limit: "Test limits", why: "Why?",
+    tn: { look: "👁 Observe", rho: "⚖ Density", mag: "🧲 Magnet", hard: "💅 Hardness", str: "▭ Streak on porcelain", sol: "💧 Dissolve in water", ph: "🧪 pH paper", vin: "🫧 Vinegar", fl: "🔥 Flame test", cond: "💡 Conductivity" },
+    tl: { look: "Appearance gives clues, never proof: several substances look alike, and one substance changes appearance with its purity.", rho: "Reliable for a pure, compact sample; impurities or air bubbles distort the measurement. Uncertainty about 3 %.",
+      mag: "Only iron, nickel, cobalt and a few minerals such as magnetite are attracted.", hard: "Mohs scale: a rough comparison (fingernail ≈ 2.5; glass ≈ 5.5).", str: "The colour of the streak (the powder left on porcelain) is more reliable than the colour of the sample.",
+      sol: "A pinch is tested in 10 mL of water: “insoluble” means “very slightly soluble”.", ph: "Useful only if something dissolves or reacts with water.", vin: "Vinegar (an acid) reveals carbonates: they release carbon dioxide.",
+      fl: "Reveals some metal ions; sodium's yellow is so intense it can hide other colours.", cond: "A lamp that lights up shows mobile charges: electrons (metals, graphite) or ions (solution)." },
+    look: { wcry: "small white shiny crystals", wpow: "very fine white powder", wmat: "white, dull, slightly powdery rock", clear: "clear or milky-white crystal, glassy lustre", ymet: "yellow, bright metallic lustre", dmet: "very dark grey to black, metallic lustre", gmet: "metallic grey", ypal: "pale yellow, dull, crumbly", blue: "bright blue crystals" },
+    rhoR: "Mass {m} g, volume (water displacement) {v} mL → density ≈ {r} g/cm³", magR: ["is not attracted by the magnet", "is attracted by the magnet"], hardR: ["a fingernail scratches it", "a fingernail does not scratch it, and it does not scratch glass", "it scratches glass"],
+    strR: { w: "white streak", gk: "greenish-black streak", yg: "golden-yellow streak", k: "black streak", g: "grey streak", yp: "pale yellow streak", none: "too hard: it leaves no streak on porcelain" },
+    solR: ["does not dissolve: the grains stay at the bottom", "dissolves, rather slowly", "dissolves completely and fast"], phR: "pH paper ≈ {p} ({k})", phK: ["acidic", "neutral", "basic"], phN: "the paper stays at ≈ 7: nothing dissolved",
+    vinR: ["nothing visible", "fizzing: gas bubbles form (carbon dioxide)"],
+    flR: { na: "intense yellow-orange flame", k: "pale violet (lilac) flame", ca: "brick-red flame", cu: "green-blue flame", sug: "it melts, browns then blackens (caramel, then carbon): no flame colour", s: "⚠ it melts and burns with a small blue flame, giving off a choking gas (sulfur dioxide): only under a fume hood", fe: "small orange sparks: the iron powder burns", pyr: "⚠ sharp smell of a burnt match (sulfur dioxide) when heated", no: "no characteristic colour" },
+    condS: { y: "solid: the lamp lights up", f: "solid: the lamp lights up faintly", n: "solid: the lamp stays off" }, condL: ["solution: the lamp stays off (no ions)", "solution: the lamp lights up (ions move)"],
+    name: { nacl: "Table salt (sodium chloride, NaCl)", kcl: "Potassium chloride (KCl, “low-sodium salt”)", suc: "Sugar (sucrose)", bic: "Baking soda (NaHCO₃)", cal: "Limestone (calcium carbonate, CaCO₃)", qz: "Quartz (silica, SiO₂)", pyr: "Pyrite (FeS₂, “fool's gold”)", au: "Gold (Au)", gra: "Graphite (carbon)", pb: "Lead (Pb)", fe: "Iron filings (Fe)", mag: "Magnetite (Fe₃O₄)", s: "Sulfur (S)", cu: "Copper sulfate (CuSO₄·5H₂O)" },
+    hz: { nacl: "Not classified as hazardous.", kcl: "Not classified as hazardous; swallowed in very large amounts it is dangerous for the heart.", suc: "Not classified as hazardous.", bic: "Not classified as hazardous.", cal: "Not classified as hazardous.",
+      qz: "The crystal is not hazardous, but breathing fine silica dust for a long time damages the lungs (silicosis).", pyr: "Not classified as hazardous; when heated it releases irritating sulfur dioxide.", au: "Not hazardous: a very unreactive metal.",
+      gra: "Low hazard; avoid breathing the dust.", pb: "Toxic: lead and its dust build up in the body and affect the nervous system, especially in children. Wash your hands after contact.",
+      fe: "Low hazard; a very fine powder can catch fire.", mag: "Not classified as hazardous.", s: "Can irritate the skin and burns easily; its combustion produces a toxic gas.",
+      cu: "Harmful if swallowed, irritates eyes and skin, very toxic to aquatic life: never pour it down the sink." },
+    hzT: "Hazard (from safety data sheets)", hzLesson: "Colour says nothing about danger: sugar and salt are white and low-hazard, copper sulfate is blue and harmful, lead is grey and toxic. Only data (toxicity, amount, duration and route of exposure) let you judge a risk.",
+    ok: "✓ Correct conclusion: it was indeed", ko: "✗ It was not that. It was", bet: "Careful: with your tests, these were still possible: {x}. Your conclusion was a bet, not a proof.", proof: "Decisive evidence:", vs: "vs", ideal: "Minimum number of tests to be sure in this mission: {n}.", stars: "Score", uncertain: "Uncertainty: every measurement has a margin of error, and a real sample may contain impurities." },
+  ar: { tab: "تحقيق: مادّة مجهولة", intro: "مادّة مجهولة تنتظرك. اختر اختباراتك، دوّن ملاحظاتك، استبعد الفرضيات، ثم استنتج. المظهر وحده لا يكفي أبدًا.",
+    rule: "القاعدة الذهبية في المختبر: لا تتذوّق أبدًا مادّة مجهولة، ولا تستنشقها مباشرة، وارتدِ النظّارات الواقية.",
+    mis: { white: "مسحوق أبيض من المطبخ", gold: "حبّة ذهبية وُجدت في جدول ماء", gray: "مسحوق رمادي أو أسود", clear: "صخرة بيضاء أو بلّورة شفّافة", yellow: "عيّنة صفراء", all: "التحدّي الكبير: كل المواد" },
+    cand: "المشتبه بهم المحتملون", tests: "الاختبارات المتاحة", done: "اختبارات أُجريت", obs: "1 · الملاحظات", hyp: "2 · الفرضيات", hypT: "المس مشتبهًا به لاستبعاده (✗) أو الإبقاء عليه.", concl: "3 · الاستنتاج", conclT: "حين تتأكّد، سمِّ المادّة:",
+    newS: "↺ عيّنة جديدة", limit: "حدود الاختبارات", why: "لماذا؟",
+    tn: { look: "👁 لاحظ", rho: "⚖ الكتلة الحجمية", mag: "🧲 المغناطيس", hard: "💅 الصلابة", str: "▭ الأثر على الخزف", sol: "💧 الإذابة في الماء", ph: "🧪 ورق pH", vin: "🫧 الخلّ", fl: "🔥 اختبار اللهب", cond: "💡 الناقلية" },
+    tl: { look: "المظهر يعطي قرائن لا براهين: مواد كثيرة متشابهة، والمادّة الواحدة يتغيّر مظهرها بحسب نقائها.", rho: "موثوقة لعيّنة نقيّة ومتماسكة؛ الشوائب أو فقاعات الهواء تُفسد القياس. هامش خطأ نحو 3 %.",
+      mag: "لا ينجذب إلا الحديد والنيكل والكوبالت وبعض المعادن مثل المغنتيت.", hard: "سلّم موس: مقارنة تقريبية (الظفر ≈ 2,5؛ الزجاج ≈ 5,5).", str: "لون الأثر (المسحوق المتروك على الخزف) أوثق من لون العيّنة.",
+      sol: "تُختبر قرصة في 10 مل من الماء: «غير ذوّاب» تعني «قليل الذوبان جدًّا».", ph: "مفيد فقط إذا ذاب شيء أو تفاعل مع الماء.", vin: "الخلّ (حمض) يكشف الكربونات: فهي تحرّر ثنائي أكسيد الكربون.",
+      fl: "يكشف بعض أيونات الفلزّات؛ أصفر الصوديوم شديد قد يخفي الألوان الأخرى.", cond: "المصباح الذي يضيء يدلّ على شحنات متحرّكة: إلكترونات (الفلزّات، الغرافيت) أو أيونات (المحلول)." },
+    look: { wcry: "بلّورات صغيرة بيضاء لامعة", wpow: "مسحوق أبيض ناعم جدًّا", wmat: "صخرة بيضاء باهتة شبه مسحوقية", clear: "بلّورة شفّافة أو بيضاء حليبية، لمعان زجاجي", ymet: "أصفر، لمعان فلزّي ساطع", dmet: "رمادي داكن جدًّا إلى أسود، لمعان فلزّي", gmet: "رمادي فلزّي", ypal: "أصفر شاحب، باهت، هشّ", blue: "بلّورات زرقاء زاهية" },
+    rhoR: "الكتلة {m} غ، الحجم (بإزاحة الماء) {v} مل ← الكتلة الحجمية ≈ {r} غ/سم³", magR: ["لا ينجذب إلى المغناطيس", "ينجذب إلى المغناطيس"], hardR: ["يخدشه الظفر", "لا يخدشه الظفر ولا يخدش الزجاج", "يخدش الزجاج"],
+    strR: { w: "أثر أبيض", gk: "أثر أسود مخضرّ", yg: "أثر أصفر ذهبي", k: "أثر أسود", g: "أثر رمادي", yp: "أثر أصفر شاحب", none: "صلب جدًّا: لا يترك أثرًا على الخزف" },
+    solR: ["لا يذوب: تبقى الحبيبات في القاع", "يذوب ببطء نسبيًّا", "يذوب كلّيًّا وبسرعة"], phR: "ورق pH ≈ {p} ({k})", phK: ["حمضي", "متعادل", "قاعدي"], phN: "يبقى الورق عند ≈ 7: لم يذب شيء",
+    vinR: ["لا شيء ظاهر", "فوران: تتكوّن فقاعات غاز (ثنائي أكسيد الكربون)"],
+    flR: { na: "لهب أصفر برتقالي شديد", k: "لهب بنفسجي شاحب (ليلكي)", ca: "لهب أحمر آجرّي", cu: "لهب أخضر مزرقّ", sug: "ينصهر ثم يسمرّ ثم يسودّ (كراميل ثم كربون): لا لون للّهب", s: "⚠ ينصهر ويحترق بلهب أزرق صغير مطلقًا غازًا خانقًا (ثنائي أكسيد الكبريت): فقط تحت ساحبة الأبخرة", fe: "شرارات برتقالية صغيرة: مسحوق الحديد يحترق", pyr: "⚠ رائحة نفّاذة كعود ثقاب محترق (ثنائي أكسيد الكبريت) عند التسخين", no: "لا لون مميّز" },
+    condS: { y: "الصلب: يضيء المصباح", f: "الصلب: يضيء المصباح ضعيفًا", n: "الصلب: يبقى المصباح مطفأً" }, condL: ["المحلول: يبقى المصباح مطفأً (لا أيونات)", "المحلول: يضيء المصباح (أيونات تتحرّك)"],
+    name: { nacl: "ملح الطعام (كلوريد الصوديوم، NaCl)", kcl: "كلوريد البوتاسيوم (KCl، «ملح الحمية»)", suc: "السكر (السكروز)", bic: "بيكربونات الصوديوم (NaHCO₃)", cal: "الحجر الجيري (كربونات الكالسيوم، CaCO₃)", qz: "الكوارتز (السيليكا، SiO₂)", pyr: "البيريت (FeS₂، «ذهب المغفّلين»)", au: "الذهب (Au)", gra: "الغرافيت (كربون)", pb: "الرصاص (Pb)", fe: "برادة الحديد (Fe)", mag: "المغنتيت (Fe₃O₄)", s: "الكبريت (S)", cu: "كبريتات النحاس (CuSO₄·5H₂O)" },
+    hz: { nacl: "غير مصنّف خطرًا.", kcl: "غير مصنّف خطرًا؛ وابتلاع كمّيات كبيرة جدًّا منه خطر على القلب.", suc: "غير مصنّف خطرًا.", bic: "غير مصنّف خطرًا.", cal: "غير مصنّف خطرًا.",
+      qz: "البلّورة غير خطرة، لكن استنشاق غبار السيليكا الناعم طويلًا يتلف الرئتين (السُّحار السيليسي).", pyr: "غير مصنّف خطرًا؛ وعند تسخينه يطلق ثنائي أكسيد الكبريت المهيّج.", au: "غير خطر: فلزّ قليل التفاعل جدًّا.",
+      gra: "قليل الخطورة؛ تجنّب استنشاق غباره.", pb: "سامّ: يتراكم الرصاص وغباره في الجسم ويصيب الجهاز العصبي، خاصة عند الأطفال. اغسل يديك بعد لمسه.",
+      fe: "قليل الخطورة؛ المسحوق الناعم جدًّا قد يشتعل.", mag: "غير مصنّف خطرًا.", s: "قد يهيّج الجلد ويحترق بسهولة؛ واحتراقه ينتج غازًا سامًّا.",
+      cu: "ضارّ عند البلع، يهيّج العينين والجلد، شديد السمّية للكائنات المائية: لا تسكبه أبدًا في المغسلة." },
+    hzT: "الخطورة (بحسب صحائف بيانات السلامة)", hzLesson: "اللون لا يدلّ على الخطر: السكر والملح أبيضان وقليلا الخطورة، وكبريتات النحاس زرقاء وضارّة، والرصاص رمادي وسامّ. وحدها البيانات (السمّية والكمّية ومدّة التعرّض وطريقه) تسمح بالحكم على الخطر.",
+    ok: "✓ استنتاج صحيح: كانت فعلًا", ko: "✗ لم تكن هذه. كانت", bet: "انتبه: باختباراتك كانت هذه المواد ما تزال ممكنة: {x}. استنتاجك كان رهانًا لا برهانًا.", proof: "الأدلّة الحاسمة:", vs: "مقابل", ideal: "أقلّ عدد من الاختبارات لتكون متأكّدًا في هذه المهمّة: {n}.", stars: "التقييم", uncertain: "عدم اليقين: لكل قياس هامش خطأ، وقد تحتوي العيّنة الحقيقية على شوائب." },
+};
+function dtIdeal(c) {   // plus petit ensemble de tests qui distingue toutes les paires de suspects
+  for (let k = 0; k <= DT_TESTS.length; k++) {
+    const comb = (s, from) => { if (s.length === k) return c.every((a, i) => c.every((b, j) => j <= i || s.some((t) => dtDiff(t, a, b)))); for (let i = from; i < DT_TESTS.length; i++) if (comb([...s, DT_TESTS[i]], i + 1)) return true; return false; };
+    if (comb([], 0)) return k;
+  }
+  return DT_TESTS.length;
+}
+function DetectiveLab({ lang }) {
+  const X = DT_TXT[lang] || DT_TXT.fr, cl = lang === "fr" ? " :" : ":", dc = lang === "en" ? "." : ",";
+  const [mid, setMid] = useState("white"), mis = DT_MIS.find((m) => m.id === mid);
+  const draw = (c) => ({ sec: c[Math.floor(Math.random() * c.length)], noise: 1 + (Math.random() - 0.5) * 0.06 });
+  const [g, setG] = useState(() => draw(DT_MIS[0].c));
+  const [done, setDone] = useState([]), [elim, setElim] = useState([]), [ans, setAns] = useState(null), [tip, setTip] = useState(null);
+  const reset = (m) => { const M = DT_MIS.find((x) => x.id === (m || mid)); setG(draw(M.c)); setDone([]); setElim([]); setAns(null); setTip(null); };
+  const D = DT_SUB[g.sec];
+  const run = (t) => { if (ans || done.includes(t)) return; setDone([...done, t]); cqSfx(t === "vin" && D.vin ? "fizz" : "step"); };
+  const res = (t) => {
+    if (t === "look") return X.look[D.look];
+    if (t === "rho") { const v = 5, r = D.rho * g.noise; return X.rhoR.replace("{m}", (r * v).toFixed(1).replace(".", dc)).replace("{v}", v).replace("{r}", r.toFixed(2).replace(".", dc)); }
+    if (t === "mag") return X.magR[D.mag];
+    if (t === "hard") return X.hardR[dtKey("hard", g.sec)];
+    if (t === "str") return X.strR[D.str];
+    if (t === "sol") return X.solR[dtKey("sol", g.sec)];
+    if (t === "ph") { if (D.sol < 10 && !D.vin) return X.phN; const p = D.ph; return X.phR.replace("{p}", String(p).replace(".", dc)).replace("{k}", X.phK[p < 6.5 ? 0 : p > 7.5 ? 2 : 1]); }
+    if (t === "vin") return X.vinR[D.vin];
+    if (t === "fl") return X.flR[D.fl];
+    return X.condS[D.sc] + (D.sol >= 10 ? " · " + X.condL[D.ion] : "");
+  };
+  const still = mis.c.filter((s) => s === g.sec || !done.some((t) => dtDiff(t, s, g.sec)));   // suspects que les tests faits n'excluent pas
+  const ideal = useMemo(() => dtIdeal(mis.c), [mid]);
+  const conclude = (s) => { setAns(s); cqSfx(s === g.sec ? "success" : "soft"); };
+  const stars = !ans || ans !== g.sec ? 0 : still.length > 1 ? 1 : done.length <= ideal ? 3 : 2;
+  const ex = (s) => { const t = done.find((q) => dtDiff(q, s, g.sec)); return t ? X.tn[t] : null; };
+  return (
+    <div className="cq-ti">
+      <p className="cq-nz-txt">{X.intro}</p>
+      <p className="cq-nrg-src">🥽 {X.rule}</p>
+      <div className="cq-rx-row cq-wi-btns">{DT_MIS.map((m) => <button key={m.id} type="button" className={"cq-orb-btn" + (mid === m.id ? " on" : "")} aria-pressed={mid === m.id} onClick={() => { setMid(m.id); reset(m.id); }}>{X.mis[m.id]}</button>)}</div>
+      <div className="cq-dt-bench">
+        <svg viewBox="0 0 120 70" className="cq-dt-sample" role="img" aria-label="?">
+          <ellipse cx="60" cy="58" rx="46" ry="8" fill="#ffffff12" />
+          {D.sh === "pow" ? <path d="M22 58 Q60 18 98 58 Z" fill={done.includes("look") ? D.col : "#8b93a6"} /> : D.sh === "nug" ? <path d="M38 56 L30 40 L44 26 L64 24 L82 34 L88 50 L74 58 Z" fill={done.includes("look") ? D.col : "#8b93a6"} />
+            : D.sh === "rock" ? <path d="M30 58 L34 34 L52 22 L76 26 L90 44 L86 58 Z" fill={done.includes("look") ? D.col : "#8b93a6"} opacity={D.look === "clear" && done.includes("look") ? 0.7 : 1} />
+            : <g fill={done.includes("look") ? D.col : "#8b93a6"}>{[[34, 46], [48, 40], [62, 46], [76, 40], [44, 52], [58, 52], [72, 52], [86, 48]].map(([x, y], i) => <rect key={i} x={x} y={y} width="9" height="9" rx="1" transform={`rotate(${(i * 23) % 40 - 20} ${x + 4} ${y + 4})`} />)}</g>}
+          {!done.includes("look") && <text x="60" y="44" textAnchor="middle" fontSize="16" fontWeight="700" fill="#fff">?</text>}
+        </svg>
+        <div><p className="cq-orb-lab">{X.tests} · <span dir="ltr">{done.length}</span> {X.done}</p>
+          <div className="cq-rx-row cq-wi-btns">{DT_TESTS.map((t) => <button key={t} type="button" className={"cq-orb-btn" + (done.includes(t) ? " on" : "")} disabled={!!ans} aria-pressed={done.includes(t)} onClick={() => run(t)} onContextMenu={(e) => { e.preventDefault(); setTip(t); }}>{X.tn[t]}</button>)}</div>
+          <div className="cq-rx-row"><select className="cq-dt-why" value={tip || ""} onChange={(e) => setTip(e.target.value || null)} aria-label={X.limit}><option value="">{X.limit} …</option>{DT_TESTS.map((t) => <option key={t} value={t}>{X.tn[t]}</option>)}</select></div>
+          {tip && <p className="cq-nrg-src"><b>{X.tn[tip]}{cl}</b> {X.tl[tip]}</p>}
+        </div>
+      </div>
+      <div className="cq-mv-info"><p className="cq-orb-lab">{X.obs}</p>
+        {done.length ? <ul className="cq-dt-obs">{done.map((t) => <li key={t}><b>{X.tn[t]}{cl}</b> {res(t)}</li>)}</ul> : <p className="cq-nrg-src">—</p>}
+        {done.includes("rho") && <p className="cq-nrg-src">{X.uncertain}</p>}</div>
+      <div className="cq-mv-info"><p className="cq-orb-lab">{X.hyp}</p><p className="cq-nrg-src">{X.hypT}</p>
+        <div className="cq-rx-row cq-wi-btns">{mis.c.map((s) => { const out = elim.includes(s); return <button key={s} type="button" className={"cq-orb-btn cq-dt-sus" + (out ? " out" : "")} aria-pressed={out} disabled={!!ans} onClick={() => setElim(out ? elim.filter((x) => x !== s) : [...elim, s])}>{out ? "✗ " : ""}{X.name[s]}</button>; })}</div></div>
+      <div className="cq-mv-info"><p className="cq-orb-lab">{X.concl}</p>
+        {!ans ? <><p className="cq-nrg-src">{X.conclT}</p><div className="cq-rx-row cq-wi-btns">{mis.c.filter((s) => !elim.includes(s)).map((s) => <button key={s} type="button" className="cq-anim-btn" disabled={!done.length} onClick={() => conclude(s)}>{X.name[s]}</button>)}</div></>
+          : <>
+            <p className="cq-nz-txt"><b>{ans === g.sec ? X.ok : X.ko} {X.name[g.sec]}.</b> {X.stars}{cl} <span aria-label={stars + "/3"}>{"★".repeat(stars)}{"☆".repeat(3 - stars)}</span></p>
+            {still.length > 1 && <p className="cq-nz-txt">{X.bet.replace("{x}", still.filter((s) => s !== g.sec).map((s) => X.name[s]).join(lang === "ar" ? "، " : ", "))}</p>}
+            {mis.c.filter((s) => s !== g.sec && ex(s)).length > 0 && <><p className="cq-orb-lab">{X.proof}</p><ul className="cq-dt-obs">{mis.c.filter((s) => s !== g.sec && ex(s)).map((s) => <li key={s}>{X.name[s]}{cl} {ex(s)}</li>)}</ul></>}
+            <p className="cq-nrg-src">{X.ideal.replace("{n}", ideal)}</p>
+            <p className="cq-orb-lab">{X.hzT}</p><p className="cq-nz-txt">{D.hz === 2 ? "⚠ " : ""}{X.hz[g.sec]}</p>
+            <p className="cq-nrg-src">{X.hzLesson}</p>
+          </>}
+        <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => reset()}>{X.newS}</button></div></div>
+    </div>
+  );
+}
+/* ===================== Protéines réelles en 3D : les quatre niveaux de structure (données Protein Data Bank) ===================== */
+// Coordonnées : wwPDB (domaine public, CC0), entrées 1CRN et 2BEG, converties par scratch/pdb/gen.py (atomes lourds, modèle 1).
+// Résidu : [chaîne, nom, numéro, structure secondaire H/E/C, premier atome, nombre d'atomes, Cα, O].
+const PR3_AA = { ALA: ["A", "apo"], ARG: ["R", "bas"], ASN: ["N", "pol"], ASP: ["D", "aci"], CYS: ["C", "pol"], GLN: ["Q", "pol"], GLU: ["E", "aci"], GLY: ["G", "apo"], HIS: ["H", "bas"], ILE: ["I", "apo"],
+  LEU: ["L", "apo"], LYS: ["K", "bas"], MET: ["M", "apo"], PHE: ["F", "apo"], PRO: ["P", "apo"], SER: ["S", "pol"], THR: ["T", "pol"], TRP: ["W", "apo"], TYR: ["Y", "pol"], VAL: ["V", "apo"] };
+const PR3_COL = { ss: { H: "#ff5d73", E: "#ffd166", C: "#b8c4dc" }, prop: { apo: "#f2a65a", pol: "#5ed3a1", aci: "#ff5d5d", bas: "#5b8dff" }, chain: ["#6FD3E8", "#ff8fab", "#9df07a", "#ffb26b", "#c39bff"] };
+const PR3_TXT = {
+  fr: { tab: "Protéines en 3D", intro: "De vraies protéines, avec les positions de leurs atomes mesurées par les scientifiques. Explore les quatre niveaux de structure.",
+    prot: { "1CRN": "Crambine", "2BEG": "Fibre amyloïde Aβ" },
+    info: { "1CRN": "Petite protéine de 46 acides aminés, tirée des graines d'une plante (Crambe abyssinica). C'est l'une des structures de protéine les plus précises de son époque. Sa fonction biologique reste mal connue.",
+      "2BEG": "Assemblage du peptide amyloïde bêta (Aβ 1-42) humain, qui forme des dépôts dans le cerveau des personnes atteintes de la maladie d'Alzheimer. Le modèle contient 5 copies du peptide ; ses 16 premiers acides aminés, trop mobiles, n'y figurent pas." },
+    meth: { "1CRN": "Diffraction des rayons X, résolution 1,5 Å · Teeter, PNAS, 1984", "2BEG": "RMN en solution · Lührs et al., PNAS, 2005" },
+    lv: ["1 · Primaire", "2 · Secondaire", "3 · Tertiaire", "4 · Quaternaire"],
+    lvT: ["Structure primaire : l'ordre des acides aminés, de l'extrémité N-terminale à l'extrémité C-terminale, reliés par des liaisons peptidiques. Touche un acide aminé de la séquence pour le retrouver dans la protéine.",
+      "Structure secondaire : des motifs réguliers de la chaîne, tenus par des liaisons hydrogène entre les groupes C=O et N–H du squelette. Hélices α (rouge) : environ 3,6 acides aminés par tour. Brins β (jaune, flèche vers l'extrémité C-terminale) : des segments étirés côte à côte forment un feuillet. Boucles (gris) : le reste de la chaîne.",
+      "Structure tertiaire : le repliement complet de la chaîne dans l'espace. Il est stabilisé par l'effet hydrophobe (les acides aminés apolaires se regroupent loin de l'eau), les liaisons hydrogène, les attractions entre charges et, quand il y en a, les ponts disulfure (S–S, en jaune).",
+      ""],
+    q1: "La crambine n'a qu'une seule chaîne : elle n'a pas de structure quaternaire. Toutes les protéines n'en ont pas. Choisis la fibre amyloïde pour voir un assemblage de plusieurs chaînes.",
+    q5: "Structure quaternaire : l'assemblage de plusieurs chaînes. Ici, 5 copies identiques du peptide Aβ s'empilent : les brins β de chaque copie forment des liaisons hydrogène avec ceux de la copie voisine, ce qui crée des feuillets qui courent le long de la fibre. Une vraie fibre contient des milliers de copies.",
+    count: "Dans ce modèle : {h} hélice(s) α et {e} brin(s) β.", ssSrc: "Structures secondaires telles qu'annotées dans le fichier de la Protein Data Bank.",
+    seq: "Séquence", seqNote: "Les 5 chaînes ont la même séquence : seule la chaîne A est affichée.", rep: "Représentation", reps: { ribbon: "Rubans", trace: "Fil", sticks: "Bâtons", spacefill: "Compact" },
+    colT: "Couleurs", cols: { ss: "Structure secondaire", prop: "Propriété", chain: "Chaîne", rainbow: "N → C" },
+    legProp: { apo: "apolaire (hydrophobe)", pol: "polaire", aci: "acide (charge −)", bas: "basique (charge +)" }, legSs: { H: "hélice α", E: "brin β", C: "boucle" }, rainbow: "bleu : début (N-terminal) → rouge : fin (C-terminal)",
+    hyd: "Montrer les acides aminés hydrophobes", ssb: "Ponts disulfure", noSsb: "pas de pont disulfure dans ce modèle",
+    selT: "Touche la protéine ou un acide aminé de la séquence.", chainL: "chaîne", ssL: { H: "hélice α", E: "brin β", C: "boucle" }, propL: { apo: "apolaire", pol: "polaire", aci: "acide", bas: "basique" }, bridge: "pont disulfure avec",
+    repNote: { ribbon: "Rubans : une convention qui suit la chaîne principale et montre hélices et feuillets ; les atomes sont cachés.", trace: "Fil : un tube qui relie les carbones α, pour suivre le trajet de la chaîne.", sticks: "Bâtons : toutes les liaisons entre atomes (sans les hydrogènes, non mesurés).", spacefill: "Compact : chaque atome avec sa taille (rayon de van der Waals) ; on voit l'encombrement réel." },
+    colNote: "Les couleurs sont un choix d'affichage : une protéine n'a pas ces couleurs en réalité.", src: "Données : Protein Data Bank (wwPDB), entrée {id}, domaine public (CC0).", goAa: "Les acides aminés et la liaison peptidique", fail: "La 3D n'est pas disponible sur cet appareil : la séquence reste consultable." },
+  en: { tab: "Proteins in 3D", intro: "Real proteins, with the positions of their atoms measured by scientists. Explore the four levels of structure.",
+    prot: { "1CRN": "Crambin", "2BEG": "Aβ amyloid fibril" },
+    info: { "1CRN": "A small protein of 46 amino acids, from the seeds of a plant (Crambe abyssinica). One of the most precise protein structures of its time. Its biological function remains poorly understood.",
+      "2BEG": "An assembly of the human amyloid-beta peptide (Aβ 1-42), which forms deposits in the brains of people with Alzheimer's disease. The model contains 5 copies of the peptide; its first 16 amino acids, too mobile, are not included." },
+    meth: { "1CRN": "X-ray diffraction, 1.5 Å resolution · Teeter, PNAS, 1984", "2BEG": "Solution NMR · Lührs et al., PNAS, 2005" },
+    lv: ["1 · Primary", "2 · Secondary", "3 · Tertiary", "4 · Quaternary"],
+    lvT: ["Primary structure: the order of the amino acids, from the N-terminus to the C-terminus, joined by peptide bonds. Tap an amino acid in the sequence to find it in the protein.",
+      "Secondary structure: regular patterns of the chain, held by hydrogen bonds between the backbone C=O and N–H groups. α helices (red): about 3.6 amino acids per turn. β strands (yellow, arrow towards the C-terminus): stretched segments side by side form a sheet. Loops (grey): the rest of the chain.",
+      "Tertiary structure: the complete folding of the chain in space. It is stabilised by the hydrophobic effect (non-polar amino acids gather away from water), hydrogen bonds, attractions between charges and, when present, disulfide bridges (S–S, in yellow).",
+      ""],
+    q1: "Crambin has a single chain: it has no quaternary structure. Not all proteins have one. Choose the amyloid fibril to see an assembly of several chains.",
+    q5: "Quaternary structure: the assembly of several chains. Here, 5 identical copies of the Aβ peptide stack up: the β strands of each copy form hydrogen bonds with those of the next copy, creating sheets that run along the fibril. A real fibril contains thousands of copies.",
+    count: "In this model: {h} α helix(es) and {e} β strand(s).", ssSrc: "Secondary structures as annotated in the Protein Data Bank file.",
+    seq: "Sequence", seqNote: "The 5 chains have the same sequence: only chain A is shown.", rep: "Representation", reps: { ribbon: "Ribbons", trace: "Trace", sticks: "Sticks", spacefill: "Space-filling" },
+    colT: "Colours", cols: { ss: "Secondary structure", prop: "Property", chain: "Chain", rainbow: "N → C" },
+    legProp: { apo: "non-polar (hydrophobic)", pol: "polar", aci: "acidic (charge −)", bas: "basic (charge +)" }, legSs: { H: "α helix", E: "β strand", C: "loop" }, rainbow: "blue: start (N-terminus) → red: end (C-terminus)",
+    hyd: "Show hydrophobic amino acids", ssb: "Disulfide bridges", noSsb: "no disulfide bridge in this model",
+    selT: "Tap the protein or an amino acid in the sequence.", chainL: "chain", ssL: { H: "α helix", E: "β strand", C: "loop" }, propL: { apo: "non-polar", pol: "polar", aci: "acidic", bas: "basic" }, bridge: "disulfide bridge with",
+    repNote: { ribbon: "Ribbons: a convention that follows the backbone and shows helices and sheets; atoms are hidden.", trace: "Trace: a tube linking the α carbons, to follow the path of the chain.", sticks: "Sticks: all bonds between atoms (without hydrogens, which were not measured).", spacefill: "Space-filling: each atom with its size (van der Waals radius); you see the real crowding." },
+    colNote: "Colours are a display choice: a protein does not really have these colours.", src: "Data: Protein Data Bank (wwPDB), entry {id}, public domain (CC0).", goAa: "Amino acids and the peptide bond", fail: "3D is not available on this device: the sequence can still be explored." },
+  ar: { tab: "البروتينات ثلاثية الأبعاد", intro: "بروتينات حقيقية، بمواقع ذرّاتها كما قاسها العلماء. استكشف مستويات البنية الأربعة.",
+    prot: { "1CRN": "الكرامبين", "2BEG": "ليف أميلويد Aβ" },
+    info: { "1CRN": "بروتين صغير من 46 حمضًا أمينيًّا، مأخوذ من بذور نبات (Crambe abyssinica). من أدقّ بنى البروتينات في زمنه. ولا تزال وظيفته البيولوجية غير معروفة جيّدًا.",
+      "2BEG": "تجمّع لببتيد الأميلويد بيتا البشري (Aβ 1-42) الذي يكوّن ترسّبات في أدمغة المصابين بمرض ألزهايمر. يحتوي النموذج على 5 نسخ من الببتيد؛ ولا تظهر فيه أحماضه الأمينية الـ16 الأولى لكثرة حركتها." },
+    meth: { "1CRN": "حيود الأشعة السينية، دقّة 1,5 Å · Teeter، PNAS، 1984", "2BEG": "الرنين المغناطيسي النووي في محلول · Lührs وآخرون، PNAS، 2005" },
+    lv: ["1 · أوّلية", "2 · ثانوية", "3 · ثالثية", "4 · رابعية"],
+    lvT: ["البنية الأوّلية: ترتيب الأحماض الأمينية من الطرف N إلى الطرف C، مرتبطة بروابط ببتيدية. المس حمضًا أمينيًّا في التسلسل لتجده في البروتين.",
+      "البنية الثانوية: أنماط منتظمة في السلسلة، تثبّتها روابط هيدروجينية بين مجموعات C=O وN–H في الهيكل. لولب ألفا (أحمر): نحو 3,6 أحماض أمينية في كل لفّة. شريط بيتا (أصفر، بسهم نحو الطرف C): مقاطع ممدودة متجاورة تكوّن صفيحة. الحلقات (رمادي): بقية السلسلة.",
+      "البنية الثالثية: الطيّ الكامل للسلسلة في الفضاء. يثبّته التأثير الكاره للماء (تتجمّع الأحماض الأمينية غير القطبية بعيدًا عن الماء)، والروابط الهيدروجينية، والتجاذب بين الشحنات، وجسور ثنائي الكبريت (S–S، بالأصفر) حين توجد.",
+      ""],
+    q1: "للكرامبين سلسلة واحدة فقط: ليست له بنية رابعية. ليست لكل البروتينات بنية رابعية. اختر ليف الأميلويد لترى تجمّعًا من عدّة سلاسل.",
+    q5: "البنية الرابعية: تجمّع عدّة سلاسل. هنا تتراصّ 5 نسخ متطابقة من ببتيد Aβ: تكوّن أشرطة بيتا لكل نسخة روابط هيدروجينية مع أشرطة النسخة المجاورة، فتنشأ صفائح تمتدّ على طول الليف. ويحتوي الليف الحقيقي على آلاف النسخ.",
+    count: "في هذا النموذج: {h} لولب ألفا و{e} شريط بيتا.", ssSrc: "البنى الثانوية كما هي موسومة في ملف بنك بيانات البروتين.",
+    seq: "التسلسل", seqNote: "للسلاسل الخمس التسلسل نفسه: تُعرض السلسلة A فقط.", rep: "التمثيل", reps: { ribbon: "أشرطة", trace: "خيط", sticks: "عصيّ", spacefill: "مُدمَج" },
+    colT: "الألوان", cols: { ss: "البنية الثانوية", prop: "الخاصية", chain: "السلسلة", rainbow: "N → C" },
+    legProp: { apo: "غير قطبي (كاره للماء)", pol: "قطبي", aci: "حمضي (شحنة −)", bas: "قاعدي (شحنة +)" }, legSs: { H: "لولب ألفا", E: "شريط بيتا", C: "حلقة" }, rainbow: "أزرق: البداية (الطرف N) ← أحمر: النهاية (الطرف C)",
+    hyd: "أظهر الأحماض الأمينية الكارهة للماء", ssb: "جسور ثنائي الكبريت", noSsb: "لا جسر ثنائي كبريت في هذا النموذج",
+    selT: "المس البروتين أو حمضًا أمينيًّا في التسلسل.", chainL: "السلسلة", ssL: { H: "لولب ألفا", E: "شريط بيتا", C: "حلقة" }, propL: { apo: "غير قطبي", pol: "قطبي", aci: "حمضي", bas: "قاعدي" }, bridge: "جسر ثنائي كبريت مع",
+    repNote: { ribbon: "الأشرطة: اصطلاح يتبع السلسلة الرئيسية ويُظهر اللوالب والصفائح؛ والذرّات مخفيّة.", trace: "الخيط: أنبوب يصل ذرّات الكربون ألفا لتتبّع مسار السلسلة.", sticks: "العصيّ: كل الروابط بين الذرّات (دون الهيدروجين غير المقيس).", spacefill: "المُدمَج: كل ذرّة بحجمها (نصف قطر فان دير فالس)؛ ترى الازدحام الحقيقي." },
+    colNote: "الألوان اختيار للعرض: ليست للبروتين هذه الألوان في الواقع.", src: "البيانات: بنك بيانات البروتين (wwPDB)، المدخل {id}، ملك عام (CC0).", goAa: "الأحماض الأمينية والرابطة الببتيدية", fail: "العرض ثلاثي الأبعاد غير متاح على هذا الجهاز: يبقى التسلسل متاحًا." },
+};
+// préparation d'une entrée : modèle (atomes, liaisons) pour la visionneuse, résidus, ponts disulfure
+function prPrep(id) {
+  const D = PROT[id];
+  const atoms = D.atoms.map(([el, x, y, z]) => ({ el, x, y, z, color: MCOL[el] || "#cccccc", vdw: VDW[el] || 1.7, ball: BALL_R(el), src: null }));
+  const bonds = []; for (let i = 0; i < D.bonds.length; i += 2) bonds.push({ a: D.bonds[i], b: D.bonds[i + 1], o: 1 });
+  const res = D.res.map(([c, n, i, ss, a0, na, ca, o]) => ({ c, n, i, ss, a0, na, ca, o, aa: PR3_AA[n] || ["X", "pol"] }));
+  const atomRes = new Int32Array(atoms.length); res.forEach((r, k) => { for (let j = 0; j < r.na; j++) atomRes[r.a0 + j] = k; });
+  const sOf = (k) => { const r = res[k]; for (let j = 0; j < r.na; j++) if (atoms[r.a0 + j].el === "S") return r.a0 + j; return r.ca; };
+  const ssbAtoms = D.ssb.map(([a, b]) => [res[a].ca, sOf(a), sOf(b), res[b].ca]);
+  const segs = { H: 0, E: 0 }; res.forEach((r, k) => { if ((r.ss === "H" || r.ss === "E") && (k === 0 || res[k - 1].ss !== r.ss || res[k - 1].c !== r.c)) segs[r.ss]++; });
+  return { id, chains: D.chains, atoms, bonds, res, atomRes, ssb: D.ssb, ssbAtoms, segs };
+}
+function ProteinLab3D({ lang, onNav }) {
+  const X = PR3_TXT[lang] || PR3_TXT.fr, cl = lang === "fr" ? " :" : ":";
+  const [pid, setPid] = useState("1CRN"), [lv, setLv] = useState(0), [rep, setRep] = useState("ribbon"), [cm, setCm] = useState("prop"), [hyd, setHyd] = useState(false), [ssb, setSsb] = useState(true), [sel, setSel] = useState(null);
+  const box = useRef(null), vw = useRef(null), [st, setSt] = useState(() => (canWebGL() ? "loading" : "fail"));
+  const D = useMemo(() => prPrep(pid), [pid]);
+  const DRef = useRef(D); DRef.current = D;
+  const colorOf = (k) => { const r = D.res[k]; if (cm === "ss") return PR3_COL.ss[r.ss]; if (cm === "chain") return PR3_COL.chain[r.c % PR3_COL.chain.length]; if (cm === "prop") return PR3_COL.prop[r.aa[1]];
+    const ks = D.res.filter((q) => q.c === r.c), f = ks.length > 1 ? ks.indexOf(r) / (ks.length - 1) : 0; return "hsl(" + Math.round(240 - 240 * f) + ",80%,62%)"; };
+  const pick = (lvl) => { setLv(lvl); setCm(["prop", "ss", "rainbow", "chain"][lvl]); setHyd(false); setSel(null); };
+  // résidus dont on montre la chaîne latérale : le résidu choisi, et les hydrophobes si demandé
+  const hiAtoms = useMemo(() => { const out = []; D.res.forEach((r, k) => { if (k === sel || (hyd && r.aa[1] === "apo")) { out.push(r.ca); for (let j = 4; j < r.na; j++) out.push(r.a0 + j); } }); return out; }, [D, sel, hyd]);
+  const P = () => ({ res: D.res, colors: D.res.map((_, k) => colorOf(k)), ssbAtoms: ssb ? D.ssbAtoms : [], hiAtoms });
+  useEffect(() => {
+    if (st === "fail") return; let alive = true;
+    loadCQ3D().then((lib) => {
+      if (!alive || !box.current) return;
+      if (!lib.supported()) { setSt("fail"); return; }
+      try {
+        vw.current = lib.create(box.current, { lowPower: lowPowerDevice(), onLost: () => setSt("fail"), style: "ribbon", margin: 0.9,
+          onSelect: (s) => { const d = DRef.current; setSel(s ? (s.kind === "res" ? s.id : s.kind === "atom" ? d.atomRes[s.id] : null) : null); } });
+        setSt("ok");
+      } catch (e) { setSt("fail"); }
+    }).catch(() => { if (alive) setSt("fail"); });
+    return () => { alive = false; if (vw.current) { try { vw.current.dispose(); } catch (e) {} vw.current = null; } };
+  }, [st === "fail"]);
+  const first = useRef(null);
+  useEffect(() => { if (!vw.current) return; vw.current.setProtein({ atoms: D.atoms, bonds: D.bonds }, P(), rep, first.current === pid); first.current = pid; }, [st, D, rep]);
+  useEffect(() => { if (vw.current) { vw.current.protUpdate(P()); vw.current.select(sel === null ? null : { kind: "res", id: sel }); } }, [cm, ssb, hiAtoms, sel]);
+  useEffect(() => { setSel(null); setHyd(false); if (pid === "1CRN" && lv === 3) setCm("chain"); }, [pid]);
+  const R = sel !== null ? D.res[sel] : null;
+  const partner = R ? D.ssb.map(([a, b]) => (a === sel ? b : b === sel ? a : null)).find((x) => x !== null && x !== undefined) : null;
+  const nm3 = (r) => r.n.charAt(0) + r.n.slice(1).toLowerCase();
+  const legend = cm === "ss" ? Object.entries(X.legSs).map(([k, t]) => [PR3_COL.ss[k], t]) : cm === "prop" ? Object.entries(X.legProp).map(([k, t]) => [PR3_COL.prop[k], t])
+    : cm === "chain" ? D.chains.map((c, i) => [PR3_COL.chain[i % 5], X.chainL + " " + c]) : [["linear-gradient(90deg,hsl(240,80%,62%),hsl(120,80%,62%),hsl(0,80%,62%))", X.rainbow]];
+  const seqRes = D.res.map((r, k) => [r, k]).filter(([r]) => r.c === 0);
+  return (
+    <div className="cq-ti">
+      <p className="cq-nz-txt">{X.intro}</p>
+      <div className="cq-rx-row cq-wi-btns">{Object.keys(PROT).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (pid === k ? " on" : "")} aria-pressed={pid === k} onClick={() => setPid(k)}>{X.prot[k]} <span dir="ltr">({k})</span></button>)}</div>
+      <p className="cq-nrg-src">{X.info[pid]} · {X.meth[pid]}</p>
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{X.lv.map((t, i) => <button key={i} type="button" role="tab" aria-selected={lv === i} className={"cq-orb-btn" + (lv === i ? " on" : "")} onClick={() => pick(i)}>{t}</button>)}</div>
+      <p className="cq-nz-txt">{lv < 3 ? X.lvT[lv] : D.chains.length > 1 ? X.q5 : X.q1}</p>
+      {lv === 1 && <p className="cq-nz-txt">{X.count.replace("{h}", D.segs.H).replace("{e}", D.segs.E)} <span className="cq-nrg-src">{X.ssSrc}</span></p>}
+      {(lv === 0 || sel !== null) && <div className="cq-pr-seq-wrap"><p className="cq-orb-lab">{X.seq}{D.chains.length > 1 ? " · " + X.seqNote : ""}</p>
+        <div className="cq-pr-seq" dir="ltr"><span className="cq-pr-end">N</span>{seqRes.map(([r, k]) => <button key={k} type="button" className={"cq-pr-aa" + (sel === k ? " on" : "")} style={{ background: colorOf(k) }} title={nm3(r) + " " + r.i} aria-label={nm3(r) + " " + r.i} onClick={() => setSel(sel === k ? null : k)}>{r.aa[0]}{r.i % 5 === 0 && <i>{r.i}</i>}</button>)}<span className="cq-pr-end">C</span></div></div>}
+      {st !== "fail" ? <div className="cq-gl cq-pr-gl" ref={box} role="img" aria-label={X.prot[pid]}>{st === "loading" && <div className="cq-gl-load">…</div>}</div> : <p className="cq-nz-txt">{X.fail}</p>}
+      <div className="cq-gw-leg">{legend.map(([c, t]) => <span key={t}><i style={{ background: c }} />{t}</span>)}</div>
+      <div className="cq-mv-info" aria-live="polite">{R ? <p><b dir="ltr">{nm3(R)} {R.i}</b> ({R.aa[0]}) · {X.chainL} {D.chains[R.c]} · {X.ssL[R.ss]} · {X.propL[R.aa[1]]}{partner !== null && partner !== undefined ? <> · {X.bridge} <b dir="ltr">{nm3(D.res[partner])} {D.res[partner].i}</b></> : null}</p> : <p>{X.selT}</p>}</div>
+      <p className="cq-orb-lab">{X.rep}</p>
+      <div className="cq-rx-row cq-wi-btns">{Object.keys(X.reps).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (rep === k ? " on" : "")} aria-pressed={rep === k} onClick={() => setRep(k)}>{X.reps[k]}</button>)}</div>
+      <p className="cq-nrg-src">{X.repNote[rep]}</p>
+      {(rep === "ribbon" || rep === "trace") && <><p className="cq-orb-lab">{X.colT}</p>
+        <div className="cq-rx-row cq-wi-btns">{Object.keys(X.cols).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (cm === k ? " on" : "")} aria-pressed={cm === k} onClick={() => setCm(k)}>{X.cols[k]}</button>)}</div>
+        <div className="cq-rx-row cq-wi-btns">
+          <button type="button" role="switch" aria-checked={hyd} className={"cq-orb-btn" + (hyd ? " on" : "")} onClick={() => setHyd(!hyd)}>{X.hyd}</button>
+          {D.ssb.length ? <button type="button" role="switch" aria-checked={ssb} className={"cq-orb-btn" + (ssb ? " on" : "")} onClick={() => setSsb(!ssb)}>{X.ssb} ({D.ssb.length})</button> : <span className="cq-nrg-src">{X.noSsb}</span>}</div>
+        <p className="cq-nrg-src">{X.colNote}</p></>}
+      <p className="cq-nrg-src">{X.src.replace("{id}", pid)}</p>
+      {onNav && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "aa", sub: "pep" } })}>↗ {X.goAa}</button></div>}
+    </div>
+  );
+}
+/* ===================== Mon laboratoire : sauvegarde locale versionnée, export et import d'un fichier ===================== */
+// Format du fichier (version 1) : { app, kind, format, appVersion, created, data: { "cq:…": "texte" } }.
+// Toute évolution du format passe par bkMigrate, pour que les anciens fichiers restent lisibles.
+const BK_FORMAT = 1, BK_UNDO = "cq:bk:before-import", BK_MAX = 3 * 1024 * 1024;
+const bkKeys = () => { const k = []; try { for (let i = 0; i < localStorage.length; i++) { const x = localStorage.key(i); if (x && x.indexOf("cq:") === 0 && x.indexOf("cq:bk:") !== 0) k.push(x); } } catch (e) {} return k.sort(); };
+const bkSnap = () => { const d = {}; bkKeys().forEach((k) => { try { d[k] = localStorage.getItem(k); } catch (e) {} }); return d; };
+function bkMigrate(o) { return o; }   // format 1 : rien à convertir pour l'instant
+function bkCheck(txt) {
+  if (txt.length > BK_MAX) return { err: "tooBig" };
+  let o; try { o = JSON.parse(txt); } catch (e) { return { err: "bad" }; }
+  if (!o || o.app !== "chemistry-quest" || o.kind !== "mon-laboratoire" || typeof o.data !== "object" || !o.data) return { err: "bad" };
+  if (!(o.format >= 1)) return { err: "bad" };
+  if (o.format > BK_FORMAT) return { err: "newer" };
+  o = bkMigrate(o);
+  const data = {}; let n = 0;
+  for (const k of Object.keys(o.data)) {
+    const v = o.data[k];
+    if (!/^cq:[A-Za-z0-9:_.-]{1,60}$/.test(k) || k.indexOf("cq:bk:") === 0 || typeof v !== "string" || v.length > 1024 * 1024) continue;   // on ignore ce qui ne ressemble pas à nos données
+    data[k] = v; if (++n > 500) break;
+  }
+  if (!n) return { err: "bad" };
+  return { data, n, ver: o.appVersion, created: o.created };
+}
+const BK_TXT = {
+  fr: { btn: "Mon labo", title: "Mon laboratoire", intro: "Tes progrès, ton carnet, tes notes, tes parcours et tes réglages sont gardés sur cet appareil. Enregistre-les dans un fichier pour les protéger ou les retrouver sur un autre appareil.",
+    have: "éléments gardés sur cet appareil", exp: "⬇ Enregistrer mon laboratoire", share: "↗ Envoyer le fichier", imp: "⬆ Ouvrir un fichier", none: "Rien à enregistrer pour l'instant : explore d'abord un peu !",
+    done: "Fichier prêt.", bad: "Ce fichier n'est pas un fichier « Mon laboratoire » de Chemistry Quest.", tooBig: "Ce fichier est trop volumineux.", newer: "Ce fichier vient d'une version plus récente de l'application : mets d'abord l'application à jour.",
+    found: "Fichier valide : {n} éléments, enregistré le {d} (version {v}).", warn: "L'import remplace les données du même type sur cet appareil. Une copie de l'état actuel est gardée pour pouvoir revenir en arrière.", go: "Importer", cancel: "Annuler",
+    impOk: "Import terminé. L'application se recharge…", undo: "↺ Revenir à l'état d'avant l'import", undoOk: "État d'avant l'import rétabli. L'application se recharge…",
+    priv: "Le fichier reste chez toi : rien n'est envoyé sur Internet. Garde-le en lieu sûr, il contient tes notes personnelles.", close: "Fermer" },
+  en: { btn: "My lab", title: "My laboratory", intro: "Your progress, notebook, notes, paths and settings are kept on this device. Save them to a file to protect them or to get them back on another device.",
+    have: "items kept on this device", exp: "⬇ Save my laboratory", share: "↗ Send the file", imp: "⬆ Open a file", none: "Nothing to save yet: explore a little first!",
+    done: "File ready.", bad: "This file is not a Chemistry Quest “My laboratory” file.", tooBig: "This file is too large.", newer: "This file comes from a newer version of the app: update the app first.",
+    found: "Valid file: {n} items, saved on {d} (version {v}).", warn: "Importing replaces data of the same kind on this device. A copy of the current state is kept so you can go back.", go: "Import", cancel: "Cancel",
+    impOk: "Import complete. The app is reloading…", undo: "↺ Go back to the state before the import", undoOk: "State before the import restored. The app is reloading…",
+    priv: "The file stays with you: nothing is sent over the Internet. Keep it safe, it contains your personal notes.", close: "Close" },
+  ar: { btn: "مختبري", title: "مختبري", intro: "تُحفظ تقدّماتك ودفترك وملاحظاتك ومساراتك وإعداداتك على هذا الجهاز. احفظها في ملف لحمايتها أو لاستعادتها على جهاز آخر.",
+    have: "عنصرًا محفوظًا على هذا الجهاز", exp: "⬇ احفظ مختبري", share: "↗ أرسل الملف", imp: "⬆ افتح ملفًا", none: "لا شيء للحفظ بعد: استكشف قليلًا أوّلًا!",
+    done: "الملف جاهز.", bad: "هذا الملف ليس ملف «مختبري» من Chemistry Quest.", tooBig: "هذا الملف كبير جدًّا.", newer: "هذا الملف من إصدار أحدث للتطبيق: حدِّث التطبيق أوّلًا.",
+    found: "ملف صالح: {n} عنصرًا، حُفظ في {d} (الإصدار {v}).", warn: "الاستيراد يستبدل البيانات من النوع نفسه على هذا الجهاز. تُحفظ نسخة من الحالة الحالية للتمكّن من الرجوع.", go: "استيراد", cancel: "إلغاء",
+    impOk: "اكتمل الاستيراد. يُعاد تحميل التطبيق…", undo: "↺ الرجوع إلى الحالة قبل الاستيراد", undoOk: "استُعيدت الحالة قبل الاستيراد. يُعاد تحميل التطبيق…",
+    priv: "يبقى الملف عندك: لا يُرسل شيء عبر الإنترنت. احفظه في مكان آمن، ففيه ملاحظاتك الشخصية.", close: "إغلاق" },
+};
+function BackupPanel({ lang, onClose }) {
+  const T = BK_TXT[lang] || BK_TXT.fr, fileRef = useRef(null);
+  const [n] = useState(() => bkKeys().length), [msg, setMsg] = useState(null), [pend, setPend] = useState(null), [busy, setBusy] = useState(false);
+  const hasUndo = (() => { try { return !!localStorage.getItem(BK_UNDO); } catch (e) { return false; } })();
+  useEffect(() => { const k = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
+  const make = () => {
+    const o = { app: "chemistry-quest", kind: "mon-laboratoire", format: BK_FORMAT, appVersion: APP_SEMVER, created: new Date().toISOString(), data: bkSnap() };
+    const name = "chemistry-quest-mon-laboratoire-" + o.created.slice(0, 10) + ".json";
+    return { name, blob: new Blob([JSON.stringify(o, null, 1)], { type: "application/json" }) };
+  };
+  const doExport = () => {
+    const { name, blob } = make(), url = URL.createObjectURL(blob), a = document.createElement("a");
+    a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
+    setMsg(T.done); cqSfx("success");
+  };
+  const canShare = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.json", { type: "application/json" })] })); } catch (e) { return false; } })();
+  const doShare = async () => { const { name, blob } = make(); try { await navigator.share({ files: [new File([blob], name, { type: "application/json" })], title: T.title }); } catch (e) {} };
+  const onFile = (e) => {
+    const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
+    if (f.size > BK_MAX) { setMsg(T.tooBig); return; }
+    const r = new FileReader(); r.onload = () => { const c = bkCheck(String(r.result || "")); if (c.err) { setPend(null); setMsg(T[c.err]); } else { setMsg(null); setPend(c); } }; r.readAsText(f);
+  };
+  const doImport = () => {
+    if (!pend || busy) return; setBusy(true);
+    try { localStorage.setItem(BK_UNDO, JSON.stringify(bkSnap())); Object.keys(pend.data).forEach((k) => localStorage.setItem(k, pend.data[k])); setMsg(T.impOk); }
+    catch (e) { setMsg(T.bad); setBusy(false); return; }
+    setTimeout(() => window.location.reload(), 1200);
+  };
+  const doUndo = () => {
+    try { const old = JSON.parse(localStorage.getItem(BK_UNDO) || "{}"); bkKeys().forEach((k) => localStorage.removeItem(k)); Object.keys(old).forEach((k) => localStorage.setItem(k, old[k])); localStorage.removeItem(BK_UNDO); setMsg(T.undoOk); } catch (e) {}
+    setTimeout(() => window.location.reload(), 1200);
+  };
+  const dt = (s) => { try { return new Date(s).toLocaleDateString(lang === "ar" ? "ar" : lang === "en" ? "en-GB" : "fr-FR"); } catch (e) { return "?"; } };
+  return (
+    <div className="cq-modal" onClick={onClose}>
+      <div className="cq-modal-card cq-au-card" role="dialog" aria-modal="true" aria-label={T.title} onClick={(e) => e.stopPropagation()}>
+        <div className="cq-au-head"><b>💾 {T.title}</b><button type="button" className="cq-anim-btn" onClick={onClose} aria-label={T.close}>✕</button></div>
+        <p className="cq-nz-txt">{T.intro}</p>
+        <p className="cq-orb-lab"><b dir="ltr">{n}</b> {T.have}</p>
+        <div className="cq-rx-row">
+          <button type="button" className="cq-lab-go" onClick={doExport} disabled={!n}>{T.exp}</button>
+          {canShare && n > 0 && <button type="button" className="cq-anim-btn" onClick={doShare}>{T.share}</button>}
+          <button type="button" className="cq-anim-btn" onClick={() => fileRef.current && fileRef.current.click()}>{T.imp}</button>
+          <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={onFile} />
+        </div>
+        {!n && <p className="cq-nrg-src">{T.none}</p>}
+        {pend && <div className="cq-mv-info"><p>{T.found.replace("{n}", pend.n).replace("{d}", dt(pend.created)).replace("{v}", pend.ver || "?")}</p><p className="cq-nrg-src">{T.warn}</p>
+          <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={doImport} disabled={busy}>{T.go}</button><button type="button" className="cq-anim-btn" onClick={() => setPend(null)}>{T.cancel}</button></div></div>}
+        {msg && <p className="cq-nz-txt" role="status">{msg}</p>}
+        {hasUndo && !pend && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={doUndo}>{T.undo}</button></div>}
+        <p className="cq-nrg-src">{T.priv}</p>
+      </div>
+    </div>
+  );
+}
+/* ===================== Reprendre là où on s'était arrêté ===================== */
+const LAST_KEY = "cq:last";
+const cqLast = (nav, label, lang) => { try { localStorage.setItem(LAST_KEY, JSON.stringify({ nav, label, lang, t: Date.now() })); } catch (e) {} };
+const RS_TXT = { fr: { resume: "Reprendre là où tu t'étais arrêté", go: "Reprendre" }, en: { resume: "Pick up where you left off", go: "Resume" }, ar: { resume: "تابع من حيث توقّفت", go: "تابع" } };
+/* ===================== Les éléments sur Terre : carte mondiale de la production minière documentée ===================== */
+// Données : production minière par pays, telle que publiée par chaque source, avec année et source. Aucune valeur n'est estimée par Chemistry Quest.
+// « W » = la source ne publie pas le chiffre (confidentialité). Clé = numéro atomique.
+const GW_SRC = {
+  mcs26: { t: "U.S. Geological Survey, Mineral Commodity Summaries 2026", d: "2026-02", lic: "pd", url: "https://pubs.usgs.gov/publication/mcs2026" },
+  wna: { t: "World Nuclear Association, World Uranium Mining Production", d: "2026-10", lic: "cite", url: "https://world-nuclear.org/information-library/nuclear-fuel-cycle/mining-of-uranium/world-uranium-mining-production" },
+  myb19: { t: "U.S. Geological Survey, Minerals Yearbook 2019 — Niger", d: "2019", lic: "pd", url: "https://pubs.usgs.gov/myb/vol3/2019/myb3-2019-niger.pdf" },
+};
+const GW = {
+  3: { u: "t", y: 2025, e: 1, s: "mcs26", w: 290000, p: { AU: 92000, CN: 62000, CL: 56000, ZW: 28000, AR: 23000, BR: 12000, ML: 9400, CA: 5600, PT: 380, US: "W" } },
+  13: { u: "kt", y: 2025, e: 1, s: "mcs26", w: 440000, p: { GN: 150000, AU: 97000, CN: 87000, BR: 33000, IN: 25000, ID: 10000, JM: 6200, RU: 5700, SA: 5700, KZ: 4800, TR: 3800, VN: 3800, GR: 960, US: "W" } },
+  15: { u: "kt", y: 2025, e: 1, s: "mcs26", w: 250000, p: { CN: 110000, MA: 36000, US: 20000, RU: 14000, JO: 12000, SA: 10000, EG: 5500, BR: 5000, PE: 4800, TN: 3300, VN: 3000, SN: 2800, AU: 2500, IL: 2400, ZA: 2200, DZ: 2000, KZ: 1900, TG: 1600, IN: 1500, TR: 1200, FI: 980, UZ: 950, SY: 800, MX: 450 },
+    x: { NE: { st: "pend" } } },
+  25: { u: "kt", y: 2025, e: 1, s: "mcs26", w: 20000, p: { ZA: 7600, GA: 5000, GH: 2000, AU: 1600, BR: 800, IN: 790, CN: 700, CI: 350 } },
+  26: { u: "kt", y: 2025, e: 1, s: "mcs26", w: 1600000, p: { AU: 600000, BR: 260000, IN: 190000, CN: 180000, IR: 61000, RU: 50000, ZA: 42000, CA: 41000, UA: 32000, US: 24000, SE: 18000, PE: 14000, CL: 12000, KZ: 11000, TR: 11000, MR: 9300, MX: 4800 } },
+  27: { u: "t", y: 2025, e: 1, s: "mcs26", w: 310000, p: { CD: 230000, ID: 44000, RU: 7700, MG: 3900, AU: 3700, PH: 3700, CA: 3500, PG: 2800, CN: 2000, CU: 2000, TR: 1900, US: 300 } },
+  28: { u: "t", y: 2025, e: 1, s: "mcs26", w: 3900000, p: { ID: 2600000, PH: 270000, RU: 200000, CA: 140000, NC: 140000, CN: 120000, BR: 70000, AU: 45000, US: 10000 } },
+  29: { u: "kt", y: 2025, e: 1, s: "mcs26", w: 23000, p: { CL: 5300, CD: 3200, PE: 2700, CN: 1800, RU: 1300, US: 1000, ZM: 940, AU: 730, ID: 710, KZ: 710, MX: 690, CA: 500, PL: 410, IN: 23 } },
+  30: { u: "kt", y: 2025, e: 1, s: "mcs26", w: 13000, p: { CN: 4100, PE: 1500, AU: 1100, IN: 870, MX: 780, US: 670, BO: 500, RU: 430, KZ: 360, SE: 230 } },
+  47: { u: "t", y: 2025, e: 1, s: "mcs26", w: 26000, p: { MX: 6300, PE: 3600, CN: 3400, BO: 1500, CL: 1400, PL: 1300, RU: 1200, US: 1100, AU: 1000, AR: 800, IN: 800, KZ: 630, CA: 400, SE: 400 },
+    x: { NE: { st: "doc", v: 120, vu: "kg", y: 2019, e: 1, s: "myb19" } } },
+  79: { u: "t", y: 2025, e: 1, s: "mcs26", w: 3300, p: { CN: 380, RU: 310, AU: 280, CA: 200, US: 160, GH: 150, MX: 140, KZ: 130, UZ: 130, PE: 110, ID: 90, ZA: 90, BR: 80 },
+    x: { NE: { st: "doc", v: 1000, vu: "kg", y: 2019, e: 1, s: "myb19" } } },
+  92: { u: "tU", y: 2024, e: 0, s: "wna", w: 60213, p: { KZ: 23270, CA: 14309, NA: 7333, AU: 4598, UZ: 4000, RU: 2738, CN: 1600, NE: 962, IN: 500, UA: 288, US: 260, ZA: 200 } },
+};
+const GW_COL = { s4: "#ffc15a", s3: "#e08a2c", s2: "#a8662a", s1: "#6e4c2c", w: "#6e4c2c", doc: "#3fb8a8", pend: "#5d5a86", none: "#24304d", c1: "#ffc15a", c2: "#59c7e8", cb: "#9df07a" };
+const GW_TXT = {
+  fr: { tab: "Les éléments sur Terre", mapBtn: "Voir sur la carte du monde", intro: "Choisis un élément : la carte colore chaque pays selon sa production minière documentée. Touche un pays pour voir le chiffre, l'année et la source.",
+    el: "Élément", cmp: "Comparer avec", none: "aucun", views: { world: "Monde", africa: "Afrique", americas: "Amériques", europe: "Europe", asia: "Asie", oceania: "Océanie", niger: "Niger" },
+    leg: { s4: "plus de 20 % de la production mondiale", s3: "de 5 à 20 %", s2: "de 1 à 5 %", s1: "moins de 1 %, ou chiffre non publié", doc: "production documentée par une autre source", pend: "signalé, en attente de vérification", none: "pas de chiffre par pays dans nos sources" },
+    only: "seulement", both: "les deux",
+    lvlT: "Niveaux de confiance", lvl: ["A : production ou présence directement documentée.", "B : gisement ou indice identifié par des travaux fiables (couche à venir).", "C : potentiel géologique ou estimation indirecte (couche à venir).", "D : données insuffisantes ou zone non étudiée."],
+    gray: "Gris ne veut pas dire absent : presque tous les éléments existent partout dans la croûte terrestre, en faible concentration. Gris veut dire que nos sources ne donnent pas de chiffre pour ce pays.",
+    others: "Autres pays, non détaillés par la source", rank: "Classement des producteurs", share: "de la production mondiale", est: "estimation", src: "Source", lic: { pd: "domaine public", cite: "chiffres cités avec leur source" },
+    sel: "Touche un pays sur la carte ou dans le classement.", prod: "Production minière", world: "Production mondiale", wNote: "producteur, mais la source ne publie pas le chiffre", noC: "Aucun chiffre pour ce pays dans nos sources (niveau D).",
+    pendT: "Signalé, en attente de vérification : la source doit être vérifiée avant d'afficher ce pays comme gisement.", lvlL: "Niveau",
+    u: { t: "t", kt: "milliers de t", tU: "t d'uranium", kg: "kg" }, mapSrc: "Fond de carte : Natural Earth (domaine public).",
+    what: { 3: "lithium contenu dans les minerais et les saumures", 13: "bauxite, le minerai de l'aluminium", 15: "roche phosphatée, matière première des engrais", 25: "manganèse contenu", 26: "fer contenu dans le minerai", 27: "cobalt contenu", 28: "nickel contenu", 29: "cuivre contenu", 30: "zinc contenu", 47: "argent contenu", 79: "or contenu", 92: "uranium contenu" },
+    note: { 3: "On l'extrait de roches (spodumène, surtout en Australie) ou de saumures de déserts salés (Chili, Argentine).", 13: "La carte montre le minerai. L'aluminium métal est produit ensuite, souvent loin des mines, avec beaucoup d'électricité.",
+      15: "Le Maroc possède de loin les plus grandes réserves de phosphate du monde.", 25: "Indispensable à l'acier ; l'Afrique du Sud et le Gabon en produisent plus de la moitié.", 26: "Le fer est l'un des éléments les plus abondants de la croûte terrestre.",
+      27: "Le cobalt est surtout un coproduit : on le récupère en exploitant le cuivre (Congo) ou le nickel (Indonésie).", 28: "L'Indonésie produit à elle seule environ les deux tiers du nickel mondial.", 29: "Le Chili produit près d'un quart du cuivre mondial.",
+      30: "Le zinc protège l'acier de la rouille (galvanisation).", 47: "Une grande partie de l'argent est un coproduit des mines de plomb, de zinc, de cuivre ou d'or.", 79: "Les réserves d'or sont faibles par rapport à ce qui a déjà été extrait au cours de l'histoire.", 92: "Le Niger produit de l'uranium depuis 1971, dans la région d'Arlit." },
+    ne: { 15: "Un gisement de phosphate est signalé dans la région de Tahoua. Il sera affiché comme gisement quand une source vérifiée sera intégrée.", 47: "Argent récupéré comme coproduit de la mine d'or de Samira Hill (estimation 2019).",
+      79: "Or de la mine de Samira Hill (ouest de Niamey) et de l'orpaillage artisanal, dont la production est mal connue (estimation 2019).", 92: "Mines d'Arlit (SOMAÏR) et d'Akouta (COMINAK) en production en 2019 ; mine d'Azelik à l'arrêt (USGS, 2019)." } },
+  en: { tab: "Elements on Earth", mapBtn: "See on the world map", intro: "Choose an element: the map colours each country by its documented mine production. Tap a country to see the figure, the year and the source.",
+    el: "Element", cmp: "Compare with", none: "none", views: { world: "World", africa: "Africa", americas: "Americas", europe: "Europe", asia: "Asia", oceania: "Oceania", niger: "Niger" },
+    leg: { s4: "over 20 % of world production", s3: "5 to 20 %", s2: "1 to 5 %", s1: "under 1 %, or figure not published", doc: "production documented by another source", pend: "reported, awaiting verification", none: "no country figure in our sources" },
+    only: "only", both: "both",
+    lvlT: "Confidence levels", lvl: ["A: production or presence directly documented.", "B: deposit or occurrence identified by reliable work (layer to come).", "C: geological potential or indirect estimate (layer to come).", "D: insufficient data or unstudied area."],
+    gray: "Grey does not mean absent: almost every element exists everywhere in the Earth's crust, at low concentration. Grey means our sources give no figure for that country.",
+    others: "Other countries, not detailed by the source", rank: "Producer ranking", share: "of world production", est: "estimate", src: "Source", lic: { pd: "public domain", cite: "figures cited with their source" },
+    sel: "Tap a country on the map or in the ranking.", prod: "Mine production", world: "World production", wNote: "producer, but the source does not publish the figure", noC: "No figure for this country in our sources (level D).",
+    pendT: "Reported, awaiting verification: the source must be checked before showing this country as a deposit.", lvlL: "Level",
+    u: { t: "t", kt: "thousand t", tU: "t of uranium", kg: "kg" }, mapSrc: "Base map: Natural Earth (public domain).",
+    what: { 3: "lithium contained in ores and brines", 13: "bauxite, the ore of aluminium", 15: "phosphate rock, raw material for fertilisers", 25: "manganese content", 26: "iron content of the ore", 27: "cobalt content", 28: "nickel content", 29: "copper content", 30: "zinc content", 47: "silver content", 79: "gold content", 92: "uranium content" },
+    note: { 3: "It is extracted from rocks (spodumene, mainly in Australia) or from salt-desert brines (Chile, Argentina).", 13: "The map shows the ore. Aluminium metal is made afterwards, often far from the mines, using a lot of electricity.",
+      15: "Morocco has by far the largest phosphate reserves in the world.", 25: "Essential for steel; South Africa and Gabon produce more than half of it.", 26: "Iron is one of the most abundant elements in the Earth's crust.",
+      27: "Cobalt is mostly a by-product: it is recovered when mining copper (Congo) or nickel (Indonesia).", 28: "Indonesia alone produces about two thirds of the world's nickel.", 29: "Chile produces nearly a quarter of the world's copper.",
+      30: "Zinc protects steel from rust (galvanising).", 47: "Much of the world's silver is a by-product of lead, zinc, copper or gold mines.", 79: "Gold reserves are small compared with what has already been mined through history.", 92: "Niger has produced uranium since 1971, in the Arlit region." },
+    ne: { 15: "A phosphate deposit is reported in the Tahoua region. It will be shown as a deposit once a verified source is added.", 47: "Silver recovered as a by-product of the Samira Hill gold mine (2019 estimate).",
+      79: "Gold from the Samira Hill mine (west of Niamey) and from artisanal mining, whose output is poorly known (2019 estimate).", 92: "Arlit (SOMAÏR) and Akouta (COMINAK) mines producing in 2019; Azelik mine on care and maintenance (USGS, 2019)." } },
+  ar: { tab: "العناصر على الأرض", mapBtn: "شاهد على خريطة العالم", intro: "اختر عنصرًا: تلوّن الخريطة كل بلد بحسب إنتاجه المنجمي الموثّق. المس بلدًا لترى الرقم والسنة والمصدر.",
+    el: "العنصر", cmp: "قارن مع", none: "لا شيء", views: { world: "العالم", africa: "أفريقيا", americas: "الأمريكتان", europe: "أوروبا", asia: "آسيا", oceania: "أوقيانوسيا", niger: "النيجر" },
+    leg: { s4: "أكثر من 20 % من الإنتاج العالمي", s3: "من 5 إلى 20 %", s2: "من 1 إلى 5 %", s1: "أقل من 1 %، أو رقم غير منشور", doc: "إنتاج موثّق في مصدر آخر", pend: "مُبلَّغ عنه، بانتظار التحقّق", none: "لا رقم لهذا البلد في مصادرنا" },
+    only: "فقط", both: "كلاهما",
+    lvlT: "مستويات الثقة", lvl: ["A: إنتاج أو وجود موثّق مباشرة.", "B: مكمن أو مؤشّر حدّدته أعمال موثوقة (طبقة قادمة).", "C: إمكانات جيولوجية أو تقدير غير مباشر (طبقة قادمة).", "D: بيانات غير كافية أو منطقة غير مدروسة."],
+    gray: "الرمادي لا يعني الغياب: توجد كل العناصر تقريبًا في كل مكان من القشرة الأرضية بتركيز ضعيف. الرمادي يعني أن مصادرنا لا تعطي رقمًا لهذا البلد.",
+    others: "بلدان أخرى لا يفصّلها المصدر", rank: "ترتيب المنتجين", share: "من الإنتاج العالمي", est: "تقدير", src: "المصدر", lic: { pd: "ملك عام", cite: "أرقام مذكورة مع مصدرها" },
+    sel: "المس بلدًا على الخريطة أو في الترتيب.", prod: "الإنتاج المنجمي", world: "الإنتاج العالمي", wNote: "منتِج، لكن المصدر لا ينشر الرقم", noC: "لا رقم لهذا البلد في مصادرنا (المستوى D).",
+    pendT: "مُبلَّغ عنه، بانتظار التحقّق: يجب التحقّق من المصدر قبل عرض هذا البلد كمكمن.", lvlL: "المستوى",
+    u: { t: "طن", kt: "ألف طن", tU: "طن يورانيوم", kg: "كغ" }, mapSrc: "الخريطة الأساسية: Natural Earth (ملك عام).",
+    what: { 3: "الليثيوم في الخامات والمحاليل الملحية", 13: "البوكسيت، خام الألومنيوم", 15: "صخر الفوسفات، المادة الأولية للأسمدة", 25: "محتوى المنغنيز", 26: "محتوى الحديد في الخام", 27: "محتوى الكوبالت", 28: "محتوى النيكل", 29: "محتوى النحاس", 30: "محتوى الزنك", 47: "محتوى الفضة", 79: "محتوى الذهب", 92: "محتوى اليورانيوم" },
+    note: { 3: "يُستخرج من الصخور (السبودومين، خاصة في أستراليا) أو من محاليل الصحارى الملحية (تشيلي، الأرجنتين).", 13: "تُظهر الخريطة الخام. أمّا معدن الألومنيوم فيُنتَج لاحقًا، غالبًا بعيدًا عن المناجم، بكثير من الكهرباء.",
+      15: "يملك المغرب أكبر احتياطيات الفوسفات في العالم بفارق كبير.", 25: "لا غنى عنه للفولاذ؛ تنتج جنوب أفريقيا والغابون أكثر من نصفه.", 26: "الحديد من أوفر العناصر في القشرة الأرضية.",
+      27: "الكوبالت في الغالب منتَج ثانوي: يُستخلص عند استغلال النحاس (الكونغو) أو النيكل (إندونيسيا).", 28: "تنتج إندونيسيا وحدها نحو ثلثي نيكل العالم.", 29: "تنتج تشيلي قرابة ربع نحاس العالم.",
+      30: "يحمي الزنك الفولاذ من الصدأ (الجلفنة).", 47: "جزء كبير من فضة العالم منتَج ثانوي لمناجم الرصاص والزنك والنحاس أو الذهب.", 79: "احتياطيات الذهب قليلة مقارنة بما استُخرج عبر التاريخ.", 92: "ينتج النيجر اليورانيوم منذ 1971 في منطقة أرليت." },
+    ne: { 15: "يُبلَّغ عن مكمن فوسفات في منطقة تاهوا. سيُعرض كمكمن حين يُضاف مصدر موثّق.", 47: "فضة مستخلصة كمنتَج ثانوي من منجم ذهب سميرة هيل (تقدير 2019).",
+      79: "ذهب منجم سميرة هيل (غرب نيامي) والتنقيب الحِرَفي الذي لا يُعرف إنتاجه جيّدًا (تقدير 2019).", 92: "منجما أرليت (سومايير) وأكوتا (كوميناك) في الإنتاج عام 2019؛ ومنجم أزليك متوقّف (هيئة المسح الجيولوجي الأمريكية، 2019)." } },
+};
+const gwCls = (z, a2) => { const G = GW[z]; if (!G) return "none"; const v = G.p[a2];
+  if (v !== undefined) { if (v === "W") return "w"; const s = v / G.w; return s >= 0.2 ? "s4" : s >= 0.05 ? "s3" : s >= 0.01 ? "s2" : "s1"; }
+  return G.x && G.x[a2] ? G.x[a2].st : "none"; };
+const GW_Z = Object.keys(GW).map(Number);
+function GeoLab({ lang, init }) {
+  const X = GW_TXT[lang] || GW_TXT.fr, cl = lang === "fr" ? " :" : ":", nf = (v) => (typeof v === "number" ? v.toLocaleString(lang === "fr" ? "fr-FR" : "en-US") : v);
+  const [z, setZ] = useState(GW[+init] ? +init : 92), [z2, setZ2] = useState(0), [view, setView] = useState(GW[+init] ? "world" : "world"), [sel, setSel] = useState(null);
+  const G = GW[z], S = GW_SRC[G.s], vb = WORLD.v[view];
+  const name = (a2) => { const c = WORLD.c.find((x) => x[0] === a2); return c ? c[lang === "en" ? 2 : lang === "ar" ? 3 : 1] : a2; };
+  const cls = (a2) => { if (!z2) return gwCls(z, a2); const a = gwCls(z, a2), b = gwCls(z2, a2), ha = /^(s|w|doc)/.test(a), hb = /^(s|w|doc)/.test(b); return ha && hb ? "cb" : ha ? "c1" : hb ? "c2" : "none"; };
+  const ranked = Object.entries(G.p).filter(([, v]) => typeof v === "number").sort((a, b) => b[1] - a[1]), sum = ranked.reduce((s, [, v]) => s + v, 0);
+  const pctOf = (v, w) => { const p = (100 * v) / w; return (p >= 10 ? Math.round(p) : p >= 1 ? p.toFixed(1) : p.toFixed(2)).toString().replace(".", lang === "fr" ? "," : ".") + " %"; }, pct = (v) => pctOf(v, G.w);
+  const elN = (zz) => ELEMENTS[zz - 1][0] + " · " + NM(zz, lang);
+  const info = (zz, a2) => {
+    const H = GW[zz], v = H.p[a2], xx = H.x && H.x[a2], src = GW_SRC[H.s];
+    if (v !== undefined) {
+      const rk = Object.entries(H.p).filter(([, q]) => typeof q === "number").sort((a, b) => b[1] - a[1]).findIndex(([k]) => k === a2) + 1;
+      return <div key={zz}><p><b>{elN(zz)}{cl}</b> {v === "W" ? X.wNote : <><b dir="ltr">{nf(v)} {X.u[H.u]}</b> ({X.what[zz]}) · <span dir="ltr">{pctOf(v, H.w)}</span> {X.share}{rk ? " · #" + rk : ""}</>}</p>
+        <p className="cq-nrg-src">{X.lvlL} A · {H.y}{H.e ? " (" + X.est + ")" : ""} · {X.src}{cl} {src.t}</p>{a2 === "NE" && X.ne[zz] && <p className="cq-nrg-src">{X.ne[zz]}</p>}</div>;
+    }
+    if (xx && xx.st === "doc") { const s2 = GW_SRC[xx.s]; return <div key={zz}><p><b>{elN(zz)}{cl}</b> <b dir="ltr">≈ {nf(xx.v)} {X.u[xx.vu]}</b> ({X.what[zz]})</p><p className="cq-nrg-src">{X.lvlL} A · {xx.y}{xx.e ? " (" + X.est + ")" : ""} · {X.src}{cl} {s2.t}</p>{a2 === "NE" && X.ne[zz] && <p className="cq-nrg-src">{X.ne[zz]}</p>}</div>; }
+    if (xx && xx.st === "pend") return <div key={zz}><p><b>{elN(zz)}{cl}</b> {X.pendT}</p>{a2 === "NE" && X.ne[zz] && <p className="cq-nrg-src">{X.ne[zz]}</p>}</div>;
+    return <div key={zz}><p><b>{elN(zz)}{cl}</b> {X.noC}</p></div>;
+  };
+  const legend = z2 ? [["c1", X.only + " " + ELEMENTS[z - 1][0]], ["c2", X.only + " " + ELEMENTS[z2 - 1][0]], ["cb", X.both], ["none", X.leg.none]]
+    : [["s4", X.leg.s4], ["s3", X.leg.s3], ["s2", X.leg.s2], ["s1", X.leg.s1], ...(G.x ? Object.values(G.x).map((q) => [q.st, X.leg[q.st]]).filter((q, i, a) => a.findIndex((r) => r[0] === q[0]) === i) : []), ["none", X.leg.none]];
+  return (
+    <div className="cq-ti">
+      <p className="cq-nz-txt">{X.intro}</p>
+      <p className="cq-orb-lab">{X.el}</p>
+      <div className="cq-rx-row cq-wi-btns">{GW_Z.map((k) => <button key={k} type="button" className={"cq-orb-btn" + (z === k ? " on" : "")} aria-pressed={z === k} onClick={() => { setZ(k); if (z2 === k) setZ2(0); }}><b dir="ltr">{ELEMENTS[k - 1][0]}</b> {NM(k, lang)}</button>)}</div>
+      <label className="cq-po-rot"><span>{X.cmp}</span><select value={z2} onChange={(e) => setZ2(+e.target.value)} aria-label={X.cmp}><option value={0}>{X.none}</option>{GW_Z.filter((k) => k !== z).map((k) => <option key={k} value={k}>{ELEMENTS[k - 1][0]} · {NM(k, lang)}</option>)}</select></label>
+      <div className="cq-rx-row cq-wi-btns">{Object.keys(WORLD.v).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (view === k ? " on" : "")} aria-pressed={view === k} onClick={() => setView(k)}>{X.views[k]}</button>)}</div>
+      <svg viewBox={vb.join(" ")} className="cq-gw-svg" role="img" aria-label={X.tab + " · " + elN(z)} dir="ltr">
+        <rect x={vb[0] - 50} y={vb[1] - 50} width={vb[2] + 100} height={vb[3] + 100} fill="#0a1734" />
+        {WORLD.c.map(([a2, , , , d], i) => { const c = a2 ? cls(a2) : "none";
+          return <path key={a2 || "x" + i} d={d} fill={GW_COL[c]} className={"cq-gw-c" + (c === "pend" ? " pend" : "") + (sel === a2 ? " sel" : "") + (a2 === "NE" ? " ne" : "")} onClick={a2 ? () => setSel(a2) : undefined}>
+            <title>{a2 ? name(a2) : ""}</title></path>; })}
+        {sel && (() => { const c = WORLD.c.find((x) => x[0] === sel); return c ? <path d={c[4]} className="cq-gw-hl" /> : null; })()}
+        {view === "niger" && WORLD.t.map(([n, x, y]) => <g key={n} className="cq-gw-town"><circle cx={x} cy={y} r="0.45" /><text x={x + 0.8} y={y + 0.5} fontSize="1.6">{n}</text></g>)}
+      </svg>
+      <div className="cq-gw-leg">{legend.map(([k, t]) => <span key={k}><i style={{ background: GW_COL[k] }} className={k === "pend" ? "pend" : ""} />{t}</span>)}</div>
+      <div className="cq-mv-info" aria-live="polite">{sel ? <><p><b>{name(sel)}</b></p>{info(z, sel)}{z2 ? info(z2, sel) : null}</> : <p>{X.sel}</p>}</div>
+      <p className="cq-nz-txt"><b>{elN(z)}{cl}</b> {X.what[z]}. {X.note[z]}</p>
+      <p className="cq-orb-lab">{X.rank} · {X.world}{cl} <b dir="ltr">{nf(G.w)} {X.u[G.u]}</b> ({G.y}{G.e ? ", " + X.est : ""})</p>
+      <div className="cq-gw-rank">{ranked.map(([a2, v], i) => <button key={a2} type="button" className={"cq-gw-row" + (sel === a2 ? " on" : "")} onClick={() => setSel(a2)}>
+          <span className="cq-gw-n" dir="ltr">{i + 1}</span><span className="cq-gw-name">{name(a2)}</span><span className="cq-gw-bar"><i style={{ width: Math.max(1.5, (100 * v) / ranked[0][1]) + "%", background: GW_COL[gwCls(z, a2)] }} /></span><span className="cq-gw-v" dir="ltr">{pct(v)}</span></button>)}
+        {G.w - sum > 0 && <div className="cq-gw-row cq-gw-oth"><span className="cq-gw-n" /><span className="cq-gw-name">{X.others}</span><span className="cq-gw-bar" /><span className="cq-gw-v" dir="ltr">{pct(G.w - sum)}</span></div>}</div>
+      <p className="cq-nrg-src">{X.gray}</p>
+      <p className="cq-orb-lab">{X.lvlT}</p>
+      <ul className="cq-gw-lvl">{X.lvl.map((t, i) => <li key={i}>{t}</li>)}</ul>
+      <p className="cq-nrg-src">{X.src}{cl} {S.t} ({S.d}, {X.lic[S.lic]}){G.x && Object.values(G.x).some((q) => q.s) ? " · " + GW_SRC.myb19.t + " (" + X.lic.pd + ")" : ""}. {X.mapSrc}</p>
+    </div>
+  );
+}
+/* ===================== Plein écran : n'importe quel atelier en plein écran (API Fullscreen, avec repli CSS) ===================== */
+const FS_TXT = {
+  fr: { on: "⛶ Plein écran", off: "✕ Quitter le plein écran", bare: "Masquer les textes", txt: "Afficher les textes" },
+  en: { on: "⛶ Full screen", off: "✕ Exit full screen", bare: "Hide texts", txt: "Show texts" },
+  ar: { on: "⛶ ملء الشاشة", off: "✕ الخروج من ملء الشاشة", bare: "إخفاء النصوص", txt: "إظهار النصوص" },
+};
+function FsBox({ lang, children }) {
+  const T = FS_TXT[lang] || FS_TXT.fr, ref = useRef(null), nat = useRef(false);
+  const [on, setOn] = useState(false), [bare, setBare] = useState(false);
+  const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+  const enter = () => {
+    setOn(true); const el = ref.current;
+    try { const f = el.requestFullscreen || el.webkitRequestFullscreen; if (f) { nat.current = true; const r = f.call(el); if (r && r.catch) r.catch(() => { nat.current = false; }); } } catch (e) { nat.current = false; }
+  };
+  const exit = () => {
+    setOn(false); setBare(false);
+    if (nat.current) { nat.current = false; try { if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {} }
+  };
+  useEffect(() => {
+    if (!on) return;
+    const fc = () => { if (nat.current && !fsEl()) { nat.current = false; setOn(false); setBare(false); } };
+    const k = (e) => { if (e.key === "Escape" && !nat.current) { setOn(false); setBare(false); } };
+    document.addEventListener("fullscreenchange", fc); document.addEventListener("webkitfullscreenchange", fc); window.addEventListener("keydown", k);
+    const ov = document.body.style.overflow; document.body.style.overflow = "hidden";
+    return () => { document.removeEventListener("fullscreenchange", fc); document.removeEventListener("webkitfullscreenchange", fc); window.removeEventListener("keydown", k); document.body.style.overflow = ov; };
+  }, [on]);
+  return (
+    <div ref={ref} className={"cq-fsbox" + (on ? " cq-fs-on" : "") + (on && bare ? " cq-fs-bare" : "")}>
+      <div className="cq-fs-bar">
+        {on && <button type="button" className="cq-anim-btn" aria-pressed={bare} onClick={() => setBare(!bare)}>{bare ? T.txt : T.bare}</button>}
+        <button type="button" className="cq-anim-btn cq-fs-btn" aria-pressed={on} onClick={on ? exit : enter}>{on ? T.off : T.on}</button>
+      </div>
+      {children}
+    </div>
+  );
+}
+/* ===================== Électrons en action : les électrons de valence pendant les réactions (modèle de Lewis animé) ===================== */
+// Chaque scénario : atomes (identifiant → élément), étapes. A : positions (x, y, charge) ; E : emplacement de chaque électron.
+// Emplacements : "X@θ" = autour de l'atome X, direction θ (degrés) ; "X-Y" = doublet de liaison (":k" deuxième liaison, "~f" décalé vers Y).
+// Un électron est nommé « atome d'origine.n » : sa couleur suit son atome d'origine. ar : flèches [électrons, cible, "f" doublet | "h" un électron].
+const ELR_COL = { H: ["#e8eef8", "#1b1f2e"], C: ["#5b6478", "#fff"], N: ["#3b6fd8", "#fff"], O: ["#e05050", "#fff"], Cl: ["#3fbf5a", "#0b1a10"], Na: ["#8a6ad8", "#fff"], Mg: ["#3fae8f", "#fff"], B: ["#e0a070", "#1b1f2e"], F: ["#a6e06f", "#13200a"] };
+const ELR_PAL = ["#ffd166", "#6FD3E8", "#ff8fab", "#9df07a", "#c39bff", "#ffb26b", "#7ae0c3", "#f5f5f5"];
+const elLp = (a, n0, angs) => { const o = {}; angs.forEach((t, i) => { o[a + "." + (n0 + 2 * i)] = a + "@" + t; o[a + "." + (n0 + 2 * i + 1)] = a + "@" + t; }); return o; };
+const ELR = [
+  { id: "hh", cat: "aa", eq: "H· + ·H → H–H", nav: ["lw"], atoms: { Ha: "H", Hb: "H" }, steps: [
+    { A: { Ha: [100, 110], Hb: [260, 110] }, E: { "Ha.1": "Ha@0", "Hb.1": "Hb@180" }, ar: [[["Ha.1"], "Ha-Hb", "h"], [["Hb.1"], "Ha-Hb", "h"]] },
+    { A: { Ha: [158, 110], Hb: [202, 110] }, E: { "Ha.1": "Ha-Hb", "Hb.1": "Ha-Hb" }, fx: "bond" } ] },
+  { id: "nacl", cat: "aa", eq: "Na· + ·Cl → Na⁺ + Cl⁻", nav: ["cb", "ion"], atoms: { Na: "Na", Cl: "Cl" }, steps: [
+    { A: { Na: [90, 110], Cl: [250, 110] }, E: { "Na.1": "Na@0", ...elLp("Cl", 1, [90, 270, 0]), "Cl.7": "Cl@180" }, ar: [[["Na.1"], "Cl@180", "h"]] },
+    { A: { Na: [90, 110, "+"], Cl: [250, 110, "−"] }, E: { "Na.1": "Cl@180" }, fx: "react" },
+    { A: { Na: [168, 110, "+"], Cl: [228, 110, "−"] }, fx: "bond" } ] },
+  { id: "hcl", cat: "aa", eq: "H· + ·Cl → H–Cl", nav: ["po", "mol"], atoms: { H: "H", Cl: "Cl" }, steps: [
+    { A: { H: [90, 110], Cl: [250, 110] }, E: { "H.1": "H@0", ...elLp("Cl", 1, [90, 270, 0]), "Cl.7": "Cl@180" }, ar: [[["H.1"], "H-Cl", "h"], [["Cl.7"], "H-Cl", "h"]] },
+    { A: { H: [172, 110], Cl: [216, 110] }, E: { "H.1": "H-Cl", "Cl.7": "H-Cl" }, fx: "bond" },
+    { A: { H: [172, 110, "δ+"], Cl: [216, 110, "δ−"] }, E: { "H.1": "H-Cl~0.7", "Cl.7": "H-Cl~0.7" } } ] },
+  { id: "mgo", cat: "aa", eq: "Mg + O → Mg²⁺ + O²⁻", nav: ["sr"], atoms: { Mg: "Mg", O: "O" }, steps: [
+    { A: { Mg: [90, 110], O: [250, 110] }, E: { "Mg.1": "Mg@40", "Mg.2": "Mg@320", ...elLp("O", 1, [45, 315]), "O.5": "O@135", "O.6": "O@225" }, ar: [[["Mg.1"], "O@135", "h"], [["Mg.2"], "O@225", "h"]] },
+    { A: { Mg: [90, 110, "2+"], O: [250, 110, "2−"] }, E: { "Mg.1": "O@135", "Mg.2": "O@225" }, fx: "react" },
+    { A: { Mg: [165, 110, "2+"], O: [225, 110, "2−"] }, fx: "bond" } ] },
+  { id: "nh4", cat: "ma", eq: "NH₃ + H⁺ → NH₄⁺", nav: ["apl", "farm"], atoms: { N: "N", Ha: "H", Hb: "H", Hc: "H", Hp: "H" }, steps: [
+    { A: { N: [140, 110], Ha: [140, 72], Hb: [102, 110], Hc: [140, 148], Hp: [290, 110, "+"] },
+      E: { "N.1": "N-Ha", "Ha.1": "N-Ha", "N.2": "N-Hb", "Hb.1": "N-Hb", "N.3": "N-Hc", "Hc.1": "N-Hc", "N.4": "N@0", "N.5": "N@0" }, V: ["Hp@180"], ar: [[["N.4", "N.5"], "Hp", "f"]] },
+    { A: { N: [140, 110, "+"], Hp: [178, 110] }, E: { "N.4": "N-Hp", "N.5": "N-Hp" }, fx: "bond" } ] },
+  { id: "rad", cat: "ma", eq: "CH₄ + Cl₂ —(lumière)→ CH₃Cl + HCl", nav: ["sr"], atoms: { C: "C", H1: "H", H2: "H", H3: "H", H4: "H", Ca: "Cl", Cb: "Cl" }, steps: [
+    { A: { H4: [40, 110], C: [78, 110], H2: [78, 72], H3: [78, 148], H1: [116, 110], Ca: [240, 110], Cb: [280, 110] },
+      E: { "C.1": "C-H1", "H1.1": "C-H1", "C.2": "C-H2", "H2.1": "C-H2", "C.3": "C-H3", "H3.1": "C-H3", "C.4": "C-H4", "H4.1": "C-H4",
+        ...elLp("Ca", 1, [90, 270, 180]), "Ca.7": "Ca-Cb", ...elLp("Cb", 1, [90, 270, 0]), "Cb.7": "Ca-Cb" }, ar: [[["Ca.7"], "Ca@45", "h"], [["Cb.7"], "Cb@135", "h"]] },
+    { A: { Ca: [225, 85], Cb: [300, 150] }, E: { "Ca.7": "Ca@45", "Cb.7": "Cb@135" }, fx: "react" },
+    { A: { Ca: [172, 110] }, E: { "Ca.7": "Ca@180", "Ca.5": "Ca@0", "Ca.6": "Ca@0" }, ar: [[["Ca.7"], "H1-Ca", "h"], [["H1.1"], "H1-Ca", "h"], [["C.1"], "C@0", "h"]] },
+    { A: { H1: [152, 110], Ca: [194, 110] }, E: { "Ca.7": "H1-Ca", "H1.1": "H1-Ca", "C.1": "C@0" }, fx: "bond" },
+    { A: { H1: [210, 55], Ca: [252, 55], Cb: [170, 150] }, E: { "Cb.7": "Cb@180" }, ar: [[["C.1"], "C-Cb", "h"], [["Cb.7"], "C-Cb", "h"]] },
+    { A: { Cb: [119, 110] }, E: { "C.1": "C-Cb", "Cb.7": "C-Cb" }, fx: "bond" } ] },
+  { id: "acid", cat: "mm", eq: "HCl + H₂O → H₃O⁺ + Cl⁻", nav: ["sol"], atoms: { O: "O", Ha: "H", Hb: "H", H: "H", Cl: "Cl" }, steps: [
+    { A: { O: [100, 110], Ha: [73, 83], Hb: [73, 137], H: [200, 110, "δ+"], Cl: [242, 110, "δ−"] },
+      E: { "O.1": "O-Ha", "Ha.1": "O-Ha", "O.2": "O-Hb", "Hb.1": "O-Hb", "O.3": "O@35", "O.4": "O@35", "O.5": "O@325", "O.6": "O@325", "H.1": "H-Cl~0.7", "Cl.7": "H-Cl~0.7", ...elLp("Cl", 1, [90, 270, 0]) },
+      ar: [[["O.3", "O.4"], "H", "f"], [["H.1", "Cl.7"], "Cl@180", "f"]] },
+    { A: { O: [100, 110, "+"], H: [139, 110], Cl: [290, 110, "−"] }, E: { "O.3": "O-H", "O.4": "O-H", "H.1": "Cl@180", "Cl.7": "Cl@180" }, fx: "react" } ] },
+  { id: "lewis", cat: "mm", eq: "NH₃ + BF₃ → H₃N–BF₃", nav: ["lw"], atoms: { N: "N", Ha: "H", Hb: "H", Hc: "H", B: "B", Fa: "F", Fb: "F", Fc: "F" }, steps: [
+    { A: { N: [100, 110], Ha: [100, 72], Hb: [62, 110], Hc: [100, 148], B: [232, 110], Fa: [232, 70], Fb: [272, 110], Fc: [232, 150] },
+      E: { "N.1": "N-Ha", "Ha.1": "N-Ha", "N.2": "N-Hb", "Hb.1": "N-Hb", "N.3": "N-Hc", "Hc.1": "N-Hc", "N.4": "N@0", "N.5": "N@0",
+        "B.1": "B-Fa", "Fa.7": "B-Fa", "B.2": "B-Fb", "Fb.7": "B-Fb", "B.3": "B-Fc", "Fc.7": "B-Fc", ...elLp("Fa", 1, [90, 0, 180]), ...elLp("Fb", 1, [90, 270, 0]), ...elLp("Fc", 1, [270, 0, 180]) },
+      V: ["B@180"], ar: [[["N.4", "N.5"], "B@180", "f"]] },
+    { A: { N: [138, 110, "+"], Ha: [138, 72], Hb: [100, 110], Hc: [138, 148], B: [196, 110, "−"], Fa: [214, 74], Fb: [236, 110], Fc: [214, 146] },
+      E: { "N.4": "N-B", "N.5": "N-B" }, V: [], fx: "bond" } ] },
+];
+const ELR_TXT = {
+  fr: { tab: "Électrons en action", intro: "Observe comment les électrons de valence se déplacent pendant une réaction : qui donne, qui partage, qui reçoit. Fais d'abord ta prédiction, puis avance étape par étape.",
+    cats: { aa: "Atome + atome", ma: "Molécule + atome ou ion", mm: "Molécule + molécule" }, pred: "Ta prédiction", ok: "Exact ! Vérifie en avançant.", no: "Pas tout à fait : observe bien l'animation.",
+    step: "Étape", prev: "◀ Retour", next: "Étape suivante ▶", again: "↺ Recommencer", play: "▶ Lecture", pause: "⏸ Pause",
+    optCol: "Couleur = atome d'origine", optArr: "Flèches", optCnt: "Compter les électrons", optAct: "Électrons actifs seulement",
+    legend: "Flèche pleine : un doublet (2 électrons) se déplace. Flèche à demi-pointe : un seul électron. Cercle en pointillé : place vide.",
+    count: "Électrons autour de chaque atome", core: "couche intérieure complète",
+    model: "Modèle de Lewis : les électrons de valence sont dessinés comme des points. En réalité, ils forment des nuages (orbitales) ; ce dessin montre qui donne, qui partage et qui reçoit, pas la forme réelle ni la vitesse du mouvement.",
+    goPre: "↗ Pour aller plus loin :", go: { cb: "les ions et les cristaux", po: "la polarité des molécules", apl: "le jeu du champ (engrais)", sol: "acides, bases et pH", lw: "les structures de Lewis", sr: "l'énergie des réactions" },
+    sc: {
+      hh: { t: "Deux atomes d'hydrogène", s: ["Chaque atome d'hydrogène possède un seul électron de valence : un électron célibataire. Seul, l'atome est instable : il « cherche » un partenaire.", "Les deux électrons célibataires s'apparient en un doublet partagé entre les deux noyaux : c'est une liaison covalente. Chaque hydrogène est maintenant entouré de 2 électrons, comme l'hélium. La formation de la liaison libère 436 kJ par mole."],
+        q: "Que vont faire les deux électrons célibataires ?", o: ["Se repousser et s'éloigner", "S'associer en un doublet partagé", "Passer tous les deux sur le même atome"], a: 1 },
+      nacl: { t: "Sodium + chlore", s: ["Le sodium a 1 électron de valence, loin de son noyau et peu retenu. Le chlore en a 7 : 3 doublets et 1 électron célibataire. Il lui en manque un pour en avoir 8 (l'octet).", "L'électron du sodium passe entièrement sur le chlore : ce n'est pas un partage, c'est un transfert. Le sodium devient l'ion Na⁺ (sa couche intérieure, complète, ressemble à celle du néon) ; le chlore devient l'ion Cl⁻, entouré de 8 électrons comme l'argon. La couleur montre qu'un des électrons du chlore vient du sodium.", "Les deux ions de charges opposées s'attirent : c'est la liaison ionique. Dans un grain de sel, chaque ion est entouré de 6 ions de signe contraire."],
+        q: "Où va aller l'électron du sodium ?", o: ["Il reste sur le sodium", "Il est partagé entre Na et Cl", "Il passe entièrement sur le chlore"], a: 2 },
+      hcl: { t: "Hydrogène + chlore", s: ["L'hydrogène a 1 électron célibataire ; le chlore aussi, avec ses 3 doublets. Cette fois, aucun des deux ne cède facilement son électron.", "Les deux électrons célibataires s'apparient en un doublet partagé : liaison covalente H–Cl. L'hydrogène est entouré de 2 électrons, le chlore de 8.", "Le chlore est plus électronégatif : il attire le doublet vers lui. La liaison est polarisée : δ− sur le chlore, δ+ sur l'hydrogène. C'est un cas intermédiaire entre le partage égal (H₂) et le transfert complet (NaCl)."],
+        q: "Cette fois, que va-t-il se passer ?", o: ["Transfert complet de l'électron de H vers Cl", "Un doublet partagé, plus proche du chlore", "Un doublet partagé, exactement au milieu"], a: 1 },
+      mgo: { t: "Magnésium + oxygène", s: ["Le magnésium a 2 électrons de valence. L'oxygène en a 6 : 2 doublets et 2 électrons célibataires. Il lui en manque 2 pour l'octet.", "Les deux électrons du magnésium passent sur l'oxygène : on obtient Mg²⁺ et O²⁻, chacun avec une couche complète. C'est ce qui se passe quand un ruban de magnésium brûle avec une flamme blanche éblouissante.", "Les ions Mg²⁺ et O²⁻ portent des charges doubles : ils s'attirent très fort. L'oxyde de magnésium fond à 2 852 °C, contre 801 °C pour le sel (Na⁺ Cl⁻)."],
+        q: "Combien d'électrons vont passer du magnésium à l'oxygène ?", o: ["1", "2", "4"], a: 1 },
+      nh4: { t: "Ammoniac + ion H⁺", s: ["Dans l'ammoniac NH₃, l'azote partage 3 de ses 5 électrons de valence avec 3 hydrogènes. Il lui reste un doublet non liant. L'ion H⁺ n'a plus aucun électron : il offre une place vide.", "Le doublet non liant de l'azote vient se placer entre N et H⁺ : les 2 électrons de la nouvelle liaison viennent du même atome. C'est une liaison de coordination (ou dative). On obtient l'ion ammonium NH₄⁺, présent dans beaucoup d'engrais. Une fois formées, les 4 liaisons N–H sont identiques : impossible de savoir laquelle était la nouvelle."],
+        q: "D'où viendront les deux électrons de la nouvelle liaison ?", o: ["Un de l'azote, un de H⁺", "Les deux de l'azote", "Les deux de H⁺"], a: 1 },
+      rad: { t: "Méthane + chlore, à la lumière", s: ["Le dichlore Cl₂ est stable dans le noir. La lumière (ultraviolette) apporte assez d'énergie pour casser la liaison Cl–Cl de façon symétrique : chaque atome reprend un électron du doublet. Les flèches à demi-pointe signalent qu'un seul électron se déplace.", "On obtient deux atomes de chlore avec chacun un électron célibataire : ce sont des radicaux, notés Cl·. Ils sont très réactifs.", "Un radical Cl· s'approche d'un hydrogène du méthane. Trois électrons vont bouger, chacun seul : celui du chlore, et les deux de la liaison C–H, qui se séparent.", "Le chlore emporte l'hydrogène avec un électron de la liaison C–H : HCl est formé. L'autre électron reste sur le carbone : CH₃· est un nouveau radical. Il va réagir à son tour, et ainsi de suite : c'est une réaction en chaîne.", "Quand deux radicaux se rencontrent, leurs électrons célibataires s'apparient et la chaîne s'arrête. Ici, CH₃· + Cl· → CH₃Cl. (Le plus souvent, CH₃· réagit plutôt avec Cl₂ et libère un nouveau Cl·, ce qui relance la chaîne.)", "Le chlorométhane CH₃Cl est formé. Bilan : CH₄ + Cl₂ → CH₃Cl + HCl, sous la lumière."],
+        q: "Que fait la lumière à la liaison Cl–Cl ?", o: ["Elle donne les 2 électrons à un seul chlore", "Elle sépare le doublet : un électron pour chaque chlore", "Elle ajoute un électron"], a: 1 },
+      acid: { t: "Chlorure d'hydrogène + eau", s: ["Dans HCl, le doublet de liaison est attiré par le chlore (δ−). En face, une molécule d'eau avec 2 doublets non liants sur l'oxygène. Les flèches pleines signalent qu'un doublet entier (2 électrons) se déplace.", "Un doublet de l'oxygène se lie à l'hydrogène, et le doublet H–Cl part entièrement avec le chlore. On obtient l'ion oxonium H₃O⁺ et l'ion chlorure Cl⁻ : c'est pourquoi une solution de HCl est acide. Regarde les couleurs : Cl⁻ emporte l'électron qui venait de l'hydrogène."],
+        q: "Que va emporter le chlore en partant ?", o: ["Rien", "Un seul électron", "Les deux électrons de la liaison H–Cl"], a: 2 },
+      lewis: { t: "Ammoniac + trifluorure de bore", s: ["Dans BF₃, le bore n'a que 3 électrons de valence. Avec ses 3 liaisons, il n'est entouré que de 6 électrons : une place reste vide (cercle en pointillé). L'ammoniac, lui, possède un doublet non liant.", "Le doublet de l'azote vient occuper la place vide du bore : une liaison de coordination se forme entre deux molécules, et le bore atteint l'octet. C'est une réaction acide-base au sens de Lewis : NH₃ donne un doublet (base), BF₃ l'accepte (acide)."],
+        q: "Qu'est-ce qui attire le doublet de l'azote ?", o: ["Un électron célibataire du bore", "Une place vide autour du bore", "Les atomes de fluor"], a: 1 },
+    } },
+  en: { tab: "Electrons in action", intro: "Watch how valence electrons move during a reaction: who gives, who shares, who receives. Make your prediction first, then go step by step.",
+    cats: { aa: "Atom + atom", ma: "Molecule + atom or ion", mm: "Molecule + molecule" }, pred: "Your prediction", ok: "Right! Check it as you go on.", no: "Not quite: watch the animation closely.",
+    step: "Step", prev: "◀ Back", next: "Next step ▶", again: "↺ Restart", play: "▶ Play", pause: "⏸ Pause",
+    optCol: "Colour = atom of origin", optArr: "Arrows", optCnt: "Count electrons", optAct: "Active electrons only",
+    legend: "Full arrow: a pair (2 electrons) moves. Half-headed arrow: a single electron. Dashed circle: empty place.",
+    count: "Electrons around each atom", core: "full inner shell",
+    model: "Lewis model: valence electrons are drawn as dots. In reality they form clouds (orbitals); this drawing shows who gives, who shares and who receives, not the real shape or the speed of the motion.",
+    goPre: "↗ To go further:", go: { cb: "ions and crystals", po: "polarity of molecules", apl: "the field game (fertilisers)", sol: "acids, bases and pH", lw: "Lewis structures", sr: "reaction energy" },
+    sc: {
+      hh: { t: "Two hydrogen atoms", s: ["Each hydrogen atom has a single valence electron: an unpaired electron. On its own, the atom is unstable: it “looks for” a partner.", "The two unpaired electrons pair up into a pair shared between both nuclei: a covalent bond. Each hydrogen is now surrounded by 2 electrons, like helium. Forming the bond releases 436 kJ per mole."],
+        q: "What will the two unpaired electrons do?", o: ["Repel each other and move apart", "Join into a shared pair", "Both move onto the same atom"], a: 1 },
+      nacl: { t: "Sodium + chlorine", s: ["Sodium has 1 valence electron, far from its nucleus and weakly held. Chlorine has 7: 3 pairs and 1 unpaired electron. It is one short of 8 (the octet).", "The sodium electron moves entirely onto chlorine: not sharing but transfer. Sodium becomes the Na⁺ ion (its full inner shell resembles neon's); chlorine becomes Cl⁻, surrounded by 8 electrons like argon. The colour shows that one of chlorine's electrons came from sodium.", "The two oppositely charged ions attract each other: this is the ionic bond. In a grain of salt, each ion is surrounded by 6 ions of the opposite sign."],
+        q: "Where will the sodium electron go?", o: ["It stays on sodium", "It is shared between Na and Cl", "It moves entirely onto chlorine"], a: 2 },
+      hcl: { t: "Hydrogen + chlorine", s: ["Hydrogen has 1 unpaired electron; so does chlorine, with its 3 pairs. This time, neither gives up its electron easily.", "The two unpaired electrons pair up into a shared pair: the covalent H–Cl bond. Hydrogen is surrounded by 2 electrons, chlorine by 8.", "Chlorine is more electronegative: it pulls the pair towards itself. The bond is polarised: δ− on chlorine, δ+ on hydrogen. It lies between equal sharing (H₂) and complete transfer (NaCl)."],
+        q: "What will happen this time?", o: ["Complete transfer of H's electron to Cl", "A shared pair, closer to chlorine", "A shared pair, exactly in the middle"], a: 1 },
+      mgo: { t: "Magnesium + oxygen", s: ["Magnesium has 2 valence electrons. Oxygen has 6: 2 pairs and 2 unpaired electrons. It is 2 short of the octet.", "Both magnesium electrons move onto oxygen: we get Mg²⁺ and O²⁻, each with a full shell. This is what happens when a magnesium ribbon burns with a dazzling white flame.", "Mg²⁺ and O²⁻ carry double charges: they attract each other very strongly. Magnesium oxide melts at 2,852 °C, versus 801 °C for salt (Na⁺ Cl⁻)."],
+        q: "How many electrons will move from magnesium to oxygen?", o: ["1", "2", "4"], a: 1 },
+      nh4: { t: "Ammonia + H⁺ ion", s: ["In ammonia NH₃, nitrogen shares 3 of its 5 valence electrons with 3 hydrogens. It keeps one lone pair. The H⁺ ion has no electron left: it offers an empty place.", "Nitrogen's lone pair moves between N and H⁺: both electrons of the new bond come from the same atom. This is a coordinate (dative) bond. We get the ammonium ion NH₄⁺, found in many fertilisers. Once formed, the 4 N–H bonds are identical: there is no telling which one was new."],
+        q: "Where will the two electrons of the new bond come from?", o: ["One from nitrogen, one from H⁺", "Both from nitrogen", "Both from H⁺"], a: 1 },
+      rad: { t: "Methane + chlorine, in light", s: ["Chlorine Cl₂ is stable in the dark. (Ultraviolet) light brings enough energy to break the Cl–Cl bond symmetrically: each atom takes back one electron of the pair. Half-headed arrows show that a single electron moves.", "We get two chlorine atoms, each with one unpaired electron: these are radicals, written Cl·. They are very reactive.", "A Cl· radical approaches a hydrogen of methane. Three electrons will move, each on its own: the chlorine's, and the two of the C–H bond, which split up.", "Chlorine takes the hydrogen with one electron of the C–H bond: HCl is formed. The other electron stays on carbon: CH₃· is a new radical. It will react in turn, and so on: this is a chain reaction.", "When two radicals meet, their unpaired electrons pair up and the chain stops. Here, CH₃· + Cl· → CH₃Cl. (Most often, CH₃· reacts with Cl₂ instead and releases a new Cl·, which keeps the chain going.)", "Chloromethane CH₃Cl is formed. Overall: CH₄ + Cl₂ → CH₃Cl + HCl, in light."],
+        q: "What does light do to the Cl–Cl bond?", o: ["It gives both electrons to one chlorine", "It splits the pair: one electron for each chlorine", "It adds an electron"], a: 1 },
+      acid: { t: "Hydrogen chloride + water", s: ["In HCl, the bonding pair is pulled towards chlorine (δ−). Facing it, a water molecule with 2 lone pairs on oxygen. Full arrows show that a whole pair (2 electrons) moves.", "An oxygen pair bonds to the hydrogen, and the H–Cl pair leaves entirely with chlorine. We get the oxonium ion H₃O⁺ and the chloride ion Cl⁻: this is why a solution of HCl is acidic. Look at the colours: Cl⁻ takes away the electron that came from hydrogen."],
+        q: "What will chlorine take with it when it leaves?", o: ["Nothing", "A single electron", "Both electrons of the H–Cl bond"], a: 2 },
+      lewis: { t: "Ammonia + boron trifluoride", s: ["In BF₃, boron has only 3 valence electrons. With its 3 bonds, it is surrounded by just 6 electrons: one place stays empty (dashed circle). Ammonia, for its part, has a lone pair.", "Nitrogen's pair fills boron's empty place: a coordinate bond forms between two molecules, and boron reaches the octet. This is a Lewis acid-base reaction: NH₃ donates a pair (base), BF₃ accepts it (acid)."],
+        q: "What attracts nitrogen's pair?", o: ["An unpaired electron on boron", "An empty place around boron", "The fluorine atoms"], a: 1 },
+    } },
+  ar: { tab: "الإلكترونات في حركة", intro: "لاحظ كيف تتحرّك إلكترونات التكافؤ أثناء التفاعل: من يعطي، ومن يتقاسم، ومن يستقبل. توقّع أوّلًا، ثم تقدّم خطوة خطوة.",
+    cats: { aa: "ذرّة + ذرّة", ma: "جزيء + ذرّة أو أيون", mm: "جزيء + جزيء" }, pred: "توقّعك", ok: "صحيح! تحقّق منه وأنت تتقدّم.", no: "ليس تمامًا: راقب الحركة جيّدًا.",
+    step: "المرحلة", prev: "◀ رجوع", next: "المرحلة التالية ▶", again: "↺ أعد", play: "▶ تشغيل", pause: "⏸ إيقاف مؤقّت",
+    optCol: "اللون = الذرّة الأصلية", optArr: "الأسهم", optCnt: "عدّ الإلكترونات", optAct: "الإلكترونات النشطة فقط",
+    legend: "سهم كامل: ينتقل زوج (إلكترونان). سهم بنصف رأس: إلكترون واحد. دائرة منقّطة: مكان فارغ.",
+    count: "الإلكترونات حول كل ذرّة", core: "طبقة داخلية مكتملة",
+    model: "نموذج لويس: تُرسم إلكترونات التكافؤ نقاطًا. وهي في الواقع سُحب (مدارات)؛ يبيّن هذا الرسم من يعطي ومن يتقاسم ومن يستقبل، لا الشكل الحقيقي ولا سرعة الحركة.",
+    goPre: "↗ للتعمّق:", go: { cb: "الأيونات والبلّورات", po: "قطبية الجزيئات", apl: "لعبة الحقل (الأسمدة)", sol: "الأحماض والقواعد والـpH", lw: "بنى لويس", sr: "طاقة التفاعلات" },
+    sc: {
+      hh: { t: "ذرّتا هيدروجين", s: ["لكل ذرّة هيدروجين إلكترون تكافؤ واحد فقط: إلكترون منفرد. وحدها تكون الذرّة غير مستقرّة: «تبحث» عن شريك.", "يتزاوج الإلكترونان المنفردان في زوج مشترك بين النواتين: هذه رابطة تساهمية. كل هيدروجين محاط الآن بإلكترونين، مثل الهيليوم. تكوين الرابطة يحرّر 436 كيلوجول لكل مول."],
+        q: "ماذا سيفعل الإلكترونان المنفردان؟", o: ["يتنافران ويبتعدان", "يتّحدان في زوج مشترك", "ينتقلان معًا إلى الذرّة نفسها"], a: 1 },
+      nacl: { t: "الصوديوم + الكلور", s: ["للصوديوم إلكترون تكافؤ واحد، بعيد عن نواته وضعيف الارتباط بها. وللكلور 7: ثلاثة أزواج وإلكترون منفرد. ينقصه إلكترون واحد ليبلغ 8 (الثُّمانية).", "ينتقل إلكترون الصوديوم كلّه إلى الكلور: ليس مشاركة بل انتقال. يصبح الصوديوم أيون Na⁺ (طبقته الداخلية المكتملة تشبه طبقة النيون)، ويصبح الكلور أيون Cl⁻ محاطًا بـ8 إلكترونات مثل الأرغون. يُظهر اللون أن أحد إلكترونات الكلور جاء من الصوديوم.", "يتجاذب الأيونان المختلفا الشحنة: هذه هي الرابطة الأيونية. في حبّة الملح، كل أيون محاط بـ6 أيونات ذات شحنة معاكسة."],
+        q: "إلى أين سيذهب إلكترون الصوديوم؟", o: ["يبقى على الصوديوم", "يُتقاسم بين Na وCl", "ينتقل كلّه إلى الكلور"], a: 2 },
+      hcl: { t: "الهيدروجين + الكلور", s: ["للهيدروجين إلكترون منفرد واحد، وكذلك للكلور مع أزواجه الثلاثة. هذه المرّة لا يتخلّى أيٌّ منهما بسهولة عن إلكترونه.", "يتزاوج الإلكترونان المنفردان في زوج مشترك: الرابطة التساهمية H–Cl. يحيط بالهيدروجين إلكترونان، وبالكلور 8.", "الكلور أعلى سالبية كهربائية: يجذب الزوج نحوه. الرابطة مستقطبة: δ− على الكلور وδ+ على الهيدروجين. إنها حالة وسطى بين المشاركة المتساوية (H₂) والانتقال الكامل (NaCl)."],
+        q: "ماذا سيحدث هذه المرّة؟", o: ["انتقال كامل لإلكترون H إلى Cl", "زوج مشترك أقرب إلى الكلور", "زوج مشترك في المنتصف تمامًا"], a: 1 },
+      mgo: { t: "المغنيسيوم + الأكسجين", s: ["للمغنيسيوم إلكترونا تكافؤ. وللأكسجين 6: زوجان وإلكترونان منفردان. ينقصه إلكترونان ليبلغ الثُّمانية.", "ينتقل إلكترونا المغنيسيوم إلى الأكسجين: نحصل على Mg²⁺ وO²⁻، ولكلٍّ منهما طبقة مكتملة. هذا ما يحدث حين يحترق شريط المغنيسيوم بلهب أبيض ساطع.", "يحمل الأيونان Mg²⁺ وO²⁻ شحنتين مضاعفتين: يتجاذبان بقوّة كبيرة. ينصهر أكسيد المغنيسيوم عند 2852 °C، مقابل 801 °C للملح (Na⁺ Cl⁻)."],
+        q: "كم إلكترونًا سينتقل من المغنيسيوم إلى الأكسجين؟", o: ["1", "2", "4"], a: 1 },
+      nh4: { t: "الأمونيا + أيون H⁺", s: ["في الأمونيا NH₃ يتقاسم النيتروجين 3 من إلكترونات تكافؤه الخمسة مع 3 ذرّات هيدروجين، ويبقى له زوج حرّ. أمّا أيون H⁺ فلم يعد له أي إلكترون: إنه يقدّم مكانًا فارغًا.", "يأتي الزوج الحرّ للنيتروجين ليتموضع بين N وH⁺: إلكترونا الرابطة الجديدة يأتيان من الذرّة نفسها. هذه رابطة تناسقية. نحصل على أيون الأمونيوم NH₄⁺ الموجود في كثير من الأسمدة. وبعد تكوّنها تصبح روابط N–H الأربع متطابقة: لا يمكن معرفة الجديدة منها."],
+        q: "من أين سيأتي إلكترونا الرابطة الجديدة؟", o: ["واحد من النيتروجين وواحد من H⁺", "كلاهما من النيتروجين", "كلاهما من H⁺"], a: 1 },
+      rad: { t: "الميثان + الكلور تحت الضوء", s: ["ثنائي الكلور Cl₂ مستقرّ في الظلام. يقدّم الضوء (فوق البنفسجي) طاقة كافية لكسر الرابطة Cl–Cl بشكل متماثل: تستعيد كل ذرّة إلكترونًا من الزوج. تدلّ الأسهم ذات نصف الرأس على انتقال إلكترون واحد.", "نحصل على ذرّتي كلور لكلٍّ منهما إلكترون منفرد: هذه جذور حرّة تُكتب Cl·، وهي شديدة التفاعل.", "يقترب جذر Cl· من هيدروجين في الميثان. ستتحرّك ثلاثة إلكترونات كلٌّ على حدة: إلكترون الكلور، وإلكترونا الرابطة C–H اللذان ينفصلان.", "يأخذ الكلور الهيدروجين مع إلكترون من الرابطة C–H: يتكوّن HCl. ويبقى الإلكترون الآخر على الكربون: CH₃· جذر حرّ جديد سيتفاعل بدوره، وهكذا: إنه تفاعل متسلسل.", "حين يلتقي جذران حرّان يتزاوج إلكتروناهما المنفردان وتتوقّف السلسلة. هنا CH₃· + Cl· → CH₃Cl. (وفي أغلب الأحيان يتفاعل CH₃· مع Cl₂ ويحرّر Cl· جديدًا فتستمرّ السلسلة.)", "يتكوّن الكلوروميثان CH₃Cl. الحصيلة: CH₄ + Cl₂ → CH₃Cl + HCl تحت الضوء."],
+        q: "ماذا يفعل الضوء بالرابطة Cl–Cl؟", o: ["يعطي الإلكترونين لكلور واحد", "يقسم الزوج: إلكترون لكل كلور", "يضيف إلكترونًا"], a: 1 },
+      acid: { t: "كلوريد الهيدروجين + الماء", s: ["في HCl ينجذب زوج الرابطة نحو الكلور (δ−). وفي المقابل جزيء ماء على أكسجينه زوجان حرّان. تدلّ الأسهم الكاملة على انتقال زوج كامل (إلكترونين).", "يرتبط زوج من الأكسجين بالهيدروجين، ويذهب زوج الرابطة H–Cl كلّه مع الكلور. نحصل على أيون الأكسونيوم H₃O⁺ وأيون الكلوريد Cl⁻: لهذا يكون محلول HCl حمضيًّا. لاحظ الألوان: يأخذ Cl⁻ الإلكترون الذي جاء من الهيدروجين."],
+        q: "ماذا سيأخذ الكلور معه عند مغادرته؟", o: ["لا شيء", "إلكترونًا واحدًا", "إلكتروني الرابطة H–Cl"], a: 2 },
+      lewis: { t: "الأمونيا + ثلاثي فلوريد البورون", s: ["في BF₃ ليس للبورون سوى 3 إلكترونات تكافؤ. وبروابطه الثلاث لا يحيط به إلا 6 إلكترونات: يبقى مكان فارغ (الدائرة المنقّطة). أمّا الأمونيا فلها زوج حرّ.", "يأتي زوج النيتروجين ليشغل المكان الفارغ عند البورون: تتكوّن رابطة تناسقية بين جزيئين ويبلغ البورون الثُّمانية. هذا تفاعل حمض-قاعدة بمفهوم لويس: NH₃ يعطي زوجًا (قاعدة) وBF₃ يستقبله (حمض)."],
+        q: "ما الذي يجذب زوج النيتروجين؟", o: ["إلكترون منفرد على البورون", "مكان فارغ حول البورون", "ذرّات الفلور"], a: 1 },
+    } },
+};
+// étapes complètes (chaque étape hérite de la précédente)
+function elrFrames(sc) {
+  let A = {}, E = {};
+  return sc.steps.map((s) => {
+    A = { ...A }; Object.entries(s.A || {}).forEach(([k, v]) => { A[k] = [v[0], v[1], v[2] || ""]; });
+    E = { ...E, ...(s.E || {}) };
+    return { A, E, V: s.V || [], ar: s.ar || [], fx: s.fx };
+  });
+}
+const elrPt = (c, th, off) => { const t = (th * Math.PI) / 180, x = c[0] + 25 * Math.cos(t), y = c[1] - 25 * Math.sin(t); return [x - Math.sin(t) * off, y - Math.cos(t) * off]; };
+const elrOff = (i, n) => (n > 1 ? (i - (n - 1) / 2) * 7.5 : 0);
+function elrSpec(sp, A, i, n) {
+  const off = elrOff(i, n);
+  if (sp.includes("-")) {
+    const [ab, fs] = sp.split("~"), f = fs ? +fs : 0.5, [pair, ks] = ab.split(":"), k = +(ks || 0), [a, b] = pair.split("-"), pa = A[a], pb = A[b];
+    const dx = pb[0] - pa[0], dy = pb[1] - pa[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, so = k * 11;
+    return [pa[0] + dx * f + nx * (so + off), pa[1] + dy * f + ny * (so + off)];
+  }
+  const [a, t] = sp.split("@"), pa = A[a];
+  return t === undefined ? [pa[0], pa[1]] : elrPt(pa, +t, off);
+}
+function elrLayout(fr) {
+  const groups = {}, P = {}, g = {};
+  Object.keys(fr.E).sort().forEach((e) => { (groups[fr.E[e]] = groups[fr.E[e]] || []).push(e); });
+  Object.entries(groups).forEach(([sp, es]) => es.forEach((e, i) => { P[e] = elrSpec(sp, fr.A, i, es.length); g[e] = [i, es.length]; }));
+  return { P, g };
+}
+function elrBonds(fr) {   // liaisons dessinées : un trait par doublet partagé
+  const c = {}; Object.values(fr.E).forEach((sp) => { if (sp.includes("-")) { const b = sp.split("~")[0]; c[b] = (c[b] || 0) + 1; } });
+  return Object.keys(c).filter((b) => c[b] >= 2);
+}
+function elrArrow(a, b, half, key) {
+  const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1; let nx = -dy / L, ny = dx / L; if (ny > 0) { nx = -nx; ny = -ny; }
+  const bend = L < 30 ? 16 : Math.min(36, 0.35 * L + 8), c = [(a[0] + b[0]) / 2 + nx * bend, (a[1] + b[1]) / 2 + ny * bend];
+  const sx = c[0] - a[0], sy = c[1] - a[1], sl = Math.hypot(sx, sy) || 1, S = [a[0] + (sx / sl) * 5, a[1] + (sy / sl) * 5];
+  const ex = b[0] - c[0], ey = b[1] - c[1], el = Math.hypot(ex, ey) || 1, ux = ex / el, uy = ey / el, E = [b[0] - ux * 3, b[1] - uy * 3];
+  const h1 = [E[0] - ux * 7 - uy * 4.5, E[1] - uy * 7 + ux * 4.5], h2 = [E[0] - ux * 7 + uy * 4.5, E[1] - uy * 7 - ux * 4.5], f = (p) => p[0].toFixed(1) + " " + p[1].toFixed(1);
+  return <g key={key} className="cq-el-arr"><path d={`M${f(S)} Q${f(c)} ${f(E)}`} /><path d={half ? `M${f(h1)} L${f(E)}` : `M${f(h1)} L${f(E)} L${f(h2)}`} /></g>;
+}
+const elrQ = (q) => ({ "+": "⁺", "−": "⁻", "2+": "²⁺", "2−": "²⁻" }[q] || "");
+function ElectronLab({ lang, init, onNav }) {
+  const X = ELR_TXT[lang] || ELR_TXT.fr, cl = lang === "fr" ? " :" : ":";
+  const first = ELR.find((s) => s.id === init) || ELR[0];
+  const [cat, setCat] = useState(first.cat), [sid, setSid] = useState(first.id);
+  const sc = ELR.find((s) => s.id === sid), S = X.sc[sid], ids = Object.keys(sc.atoms);
+  const frames = useMemo(() => elrFrames(sc), [sid]), lay = useMemo(() => frames.map(elrLayout), [frames]);
+  const active = useMemo(() => { const a = new Set(); frames.forEach((f, k) => { if (k) Object.keys(f.E).forEach((e) => { if (f.E[e] !== frames[k - 1].E[e]) a.add(e); }); }); return a; }, [frames]);
+  const [k, setK] = useState(0), [from, setFrom] = useState(0), [p, setP] = useState(1), [play, setPlay] = useState(false), [ans, setAns] = useState(null);
+  const [opt, setOpt] = useState({ col: true, arr: true, cnt: true, act: false });
+  const pick = (id) => { setSid(id); setK(0); setFrom(0); setP(1); setPlay(false); setAns(null); };
+  const goTo = (n) => { if (n < 0 || n >= frames.length || n === k) return; setFrom(k); setK(n); setP(0); if (n > k) cqSfx(frames[n].fx || "step"); };
+  useEffect(() => {
+    if (p >= 1) return;
+    let red = false; try { red = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+    if (red) { setP(1); return; }
+    let raf, t0 = null; const tick = (t) => { if (t0 === null) t0 = t; const q = Math.min(1, (t - t0) / 1100); setP(q); if (q < 1) raf = requestAnimationFrame(tick); };
+    raf = requestAnimationFrame(tick); return () => cancelAnimationFrame(raf);
+  }, [k, from]);
+  useEffect(() => { if (!play || p < 1) return; if (k >= frames.length - 1) { setPlay(false); return; } const tm = setTimeout(() => goTo(k + 1), 2400); return () => clearTimeout(tm); }, [play, p, k]);
+  const e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2, lerp = (a, b) => a + (b - a) * e;
+  const F0 = frames[from], F1 = frames[k], Ai = {};
+  ids.forEach((a) => { Ai[a] = [lerp(F0.A[a][0], F1.A[a][0]), lerp(F0.A[a][1], F1.A[a][1]), p < 0.5 ? F0.A[a][2] : F1.A[a][2]]; });
+  const pos = {};
+  Object.keys(F1.E).forEach((id) => {
+    const s0 = F0.E[id], s1 = F1.E[id], g0 = lay[from].g[id], g1 = lay[k].g[id];
+    if (s0 === s1) { const a = elrSpec(s1, Ai, g0[0], g0[1]), b = elrSpec(s1, Ai, g1[0], g1[1]); pos[id] = [lerp(a[0], b[0]), lerp(a[1], b[1])]; return; }
+    const a0 = !s0.includes("-") && s0.split("@"), a1 = !s1.includes("-") && s1.split("@");
+    if (a0 && a1 && a0[0] === a1[0] && a0[1] !== undefined && a1[1] !== undefined) {   // l'électron tourne autour du même atome
+      let d = (((+a1[1] - +a0[1]) % 360) + 540) % 360 - 180; if (d === -180) d = 180;
+      pos[id] = elrPt(Ai[a0[0]], +a0[1] + d * e, lerp(elrOff(g0[0], g0[1]), elrOff(g1[0], g1[1]))); return;
+    }
+    const a = lay[from].P[id], b = lay[k].P[id], dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy) || 1, bump = Math.sin(Math.PI * e) * Math.min(28, 0.25 * L);
+    pos[id] = [lerp(a[0], b[0]) + (-dy / L) * bump, lerp(a[1], b[1]) + (dx / L) * bump];
+  });
+  const b0 = elrBonds(F0), b1 = elrBonds(F1), bonds = [...new Set([...b0, ...b1])];
+  const Fc = p < 0.5 ? F0 : F1, cnt = {}; ids.forEach((a) => { cnt[a] = 0; });
+  Object.values(Fc.E).forEach((sp) => { if (sp.includes("-")) { const [a, b] = sp.split("~")[0].split(":")[0].split("-"); cnt[a]++; cnt[b]++; } else cnt[sp.split("@")[0]]++; });
+  const chips = {}; ids.forEach((a) => { const el = sc.atoms[a], q = Fc.A[a][2], n = cnt[a], key = el + "|" + q + "|" + n; chips[key] = chips[key] || { el, q, n, m: 0 }; chips[key].m++; });
+  const ecol = (id) => (opt.col ? ELR_PAL[ids.indexOf(id.split(".")[0]) % ELR_PAL.length] : "#E8C778");
+  const tgt = (t, from) => { if (!t.includes("-") && !t.includes("@")) { const c = F1.A[t], dx = from[0] - c[0], dy = from[1] - c[1], L = Math.hypot(dx, dy) || 1; return [c[0] + (dx / L) * 19, c[1] + (dy / L) * 19]; } return elrSpec(t, F1.A, 0, 1); };
+  const Tg = ({ on, f, lab }) => <button type="button" role="switch" aria-checked={on} className={"cq-orb-btn" + (on ? " on" : "")} onClick={f}>{lab}</button>;
+  const nav = sc.nav;
+  return (
+    <div className="cq-ti">
+      <p className="cq-nz-txt">{X.intro}</p>
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["aa", "ma", "mm"].map((c) => <button key={c} type="button" role="tab" aria-selected={cat === c} className={"cq-orb-btn" + (cat === c ? " on" : "")} onClick={() => { setCat(c); pick(ELR.find((s) => s.cat === c).id); }}>{X.cats[c]}</button>)}</div>
+      <div className="cq-rx-row cq-wi-btns">{ELR.filter((s) => s.cat === cat).map((s) => <button key={s.id} type="button" className={"cq-orb-btn" + (sid === s.id ? " on" : "")} aria-pressed={sid === s.id} onClick={() => pick(s.id)}>{X.sc[s.id].t}</button>)}</div>
+      <p className="cq-el-eq" dir="ltr">{sc.eq}</p>
+      {k === 0 && <div className="cq-mv-info cq-fs-keep"><p className="cq-fs-keep"><b>🔮 {X.pred}{cl}</b> {S.q}</p>
+        <div className="cq-rx-row cq-wi-btns">{S.o.map((o, i) => <button key={i} type="button" className={"cq-orb-btn" + (ans === i ? " on" : "")} disabled={ans !== null} onClick={() => { setAns(i); cqSfx(i === S.a ? "success" : "soft"); }}>{o}</button>)}</div>
+        {ans !== null && <p className="cq-fs-keep">{ans === S.a ? "✓ " + X.ok : "✗ " + X.no}</p>}</div>}
+      <svg viewBox="0 15 340 180" className="cq-el-svg" role="img" aria-label={S.t + ". " + S.s[k]} dir="ltr">
+        <rect x="0" y="15" width="340" height="180" rx="12" className="cq-med-bg" />
+        {bonds.map((b) => { const [pair, ks] = b.split(":"), [a, c] = pair.split("-"), A1 = Ai[a], A2 = Ai[c], dx = A2[0] - A1[0], dy = A2[1] - A1[1], L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L, so = (+(ks || 0)) * 11;
+          const op = b0.includes(b) && b1.includes(b) ? 1 : b1.includes(b) ? e : 1 - e;
+          return L > 36 ? <line key={b} x1={A1[0] + ux * 17 - uy * so} y1={A1[1] + uy * 17 + ux * so} x2={A2[0] - ux * 17 - uy * so} y2={A2[1] - uy * 17 + ux * so} className="cq-el-bond" opacity={op} /> : null; })}
+        {[...new Set([...F0.V, ...F1.V])].map((v) => { const op = F0.V.includes(v) && F1.V.includes(v) ? 1 : F1.V.includes(v) ? e : 1 - e, c = elrSpec(v, Ai, 0, 1); return <circle key={v} cx={c[0]} cy={c[1]} r="7" className="cq-el-void" opacity={op} />; })}
+        {ids.map((a) => { const el = sc.atoms[a], c = ELR_COL[el] || ["#888", "#fff"], A = Ai[a], q = A[2];
+          return <g key={a}><circle cx={A[0]} cy={A[1]} r="16" fill={c[0]} stroke="#00000066" /><text x={A[0]} y={A[1] + 4.5} textAnchor="middle" fontSize={el.length > 1 ? 12 : 13} fontWeight="700" fill={c[1]}>{el}</text>
+            {q && <text x={A[0] + 20} y={A[1] - 18} fontSize="11" fontWeight="700" className="cq-el-q">{q}</text>}</g>; })}
+        {Object.keys(pos).map((id) => <circle key={id} cx={pos[id][0]} cy={pos[id][1]} r="3.6" fill={ecol(id)} stroke="#0b1020" strokeWidth="1" opacity={opt.act && !active.has(id) ? 0.22 : 1} />)}
+        {opt.arr && p >= 1 && F1.ar.map(([es, t, kd], i) => { const ps = es.map((x) => lay[k].P[x]), a = [ps.reduce((s, q) => s + q[0], 0) / ps.length, ps.reduce((s, q) => s + q[1], 0) / ps.length]; return elrArrow(a, tgt(t, a), kd === "h", i); })}
+      </svg>
+      <div className="cq-rx-row">
+        <button type="button" className="cq-anim-btn" onClick={() => goTo(k - 1)} disabled={k === 0}>{X.prev}</button>
+        <span className="cq-orb-lab" dir="ltr">{X.step} {k + 1} / {frames.length}</span>
+        {k < frames.length - 1 ? <button type="button" className="cq-lab-go" onClick={() => { setPlay(false); goTo(k + 1); }}>{X.next}</button>
+          : <button type="button" className="cq-lab-go" onClick={() => { setPlay(false); setFrom(k); setK(0); setP(0); setAns(null); }}>{X.again}</button>}
+        <button type="button" className="cq-anim-btn" aria-pressed={play} onClick={() => { if (play) setPlay(false); else { if (k >= frames.length - 1) { setFrom(k); setK(0); setP(0); } setPlay(true); } }}>{play ? X.pause : X.play}</button>
+      </div>
+      <p className="cq-nz-txt" aria-live="polite">{S.s[k]}</p>
+      {opt.cnt && <div className="cq-rx-row cq-el-cnt"><span className="cq-orb-lab">{X.count}{cl}</span>
+        {Object.values(chips).map((c) => { const full = c.el === "H" ? c.n === 2 : c.n === 8, core = c.n === 0 && c.q.includes("+") && c.el !== "H";
+          return <span key={c.el + c.q + c.n} className={"cq-link-chip" + (full || core ? " ok" : "")} dir="ltr">{c.el}{elrQ(c.q)}{c.m > 1 ? " ×" + c.m : ""}{cl} {core ? X.core : c.n}{full || core ? " ✓" : ""}</span>; })}</div>}
+      <div className="cq-rx-row cq-wi-btns">
+        <Tg on={opt.col} f={() => setOpt({ ...opt, col: !opt.col })} lab={X.optCol} />
+        <Tg on={opt.arr} f={() => setOpt({ ...opt, arr: !opt.arr })} lab={X.optArr} />
+        <Tg on={opt.cnt} f={() => setOpt({ ...opt, cnt: !opt.cnt })} lab={X.optCnt} />
+        <Tg on={opt.act} f={() => setOpt({ ...opt, act: !opt.act })} lab={X.optAct} />
+      </div>
+      <p className="cq-nrg-src">{X.legend}</p>
+      <p className="cq-nrg-src">{X.model}</p>
+      {onNav && nav && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: nav[0], sub: nav[1] } })}>{X.goPre} {X.go[nav[0]]}</button></div>}
+    </div>
+  );
+}
 /* ===================== Énergie des réactions : réactions spectaculaires et comparaisons ===================== */
 // ΔH par mole d'équation (kJ), masse de réactifs correspondante (g), seuil d'allumage (0-100), vitesse du front, couleurs, type d'effet
 const SR_RX = {
@@ -11193,34 +12043,41 @@ function ActiveLab({ L, lang, onMol }) {
 
 const CHEM_GROUPS = [
   ["struct", { fr: "Structure", en: "Structure", ar: "البنية" }, ["mv", "lw", "vs", "po", "fm", "cb", "iso"]],
-  ["rx", { fr: "Transformations", en: "Transformations", ar: "التحوّلات" }, ["eq", "sr", "th", "kin", "eqb", "ester", "redox"]],
+  ["rx", { fr: "Transformations", en: "Transformations", ar: "التحوّلات" }, ["eq", "el", "sr", "th", "kin", "eqb", "ester", "redox"]],
   ["sol", { fr: "Solutions et conditions", en: "Solutions and conditions", ar: "المحاليل والظروف" }, ["sol", "tit", "cond"]],
-  ["bio", { fr: "Vivant", en: "Life", ar: "الحياة" }, ["aa", "enz", "met", "na", "lp", "gl", "ma"]],
-  ["nat", { fr: "Nature et cycles", en: "Nature and cycles", ar: "الطبيعة والدورات" }, ["cy"]],
-  ["app", { fr: "Chimie appliquée", en: "Applied chemistry", ar: "الكيمياء التطبيقية" }, ["apl"]],
+  ["bio", { fr: "Vivant", en: "Life", ar: "الحياة" }, ["aa", "pr3", "enz", "met", "na", "lp", "gl", "ma"]],
+  ["nat", { fr: "Nature et cycles", en: "Nature and cycles", ar: "الطبيعة والدورات" }, ["cy", "geo"]],
+  ["app", { fr: "Chimie appliquée", en: "Applied chemistry", ar: "الكيمياء التطبيقية" }, ["apl", "det"]],
 ];
 function ChemLab({ L, lang, onMol, init, onNav }) {
   const [exp, setExp] = useState((init && init.chem) || "eq"), [vsInit, setVsInit] = useState((init && init.vs) || null);
   const expFirst = useRef(true); useEffect(() => { if (expFirst.current) { expFirst.current = false; return; } cqSfx("transition"); }, [exp]);
-  useEffect(() => { const g = CHEM_GROUPS.find((x) => x[2].includes(exp)); if (g) cqCtx(g[0]); }, [exp]);
+  useEffect(() => { const g = CHEM_GROUPS.find((x) => x[2].includes(exp)); if (g) cqCtx(g[0]); cqLast({ space: "labo", lab: { which: "chem", chem: exp } }, lab[exp], lang); }, [exp]);
   const sub = init && init.sub;
-  const lab = { sr: "💥 " + (SR_TXT[lang] || SR_TXT.fr).tab, apl: "🏠 " + (AP_TXT[lang] || AP_TXT.fr).tab, th: "🌡 " + (TH_TXT[lang] || TH_TXT.fr).tab, met: "🔥 " + (MB_TXT[lang] || MB_TXT.fr).tab, eqb: "⇌ " + (EB_TXT[lang] || EB_TXT.fr).tab, enz: "🔑 " + (EZ_TXT[lang] || EZ_TXT.fr).tab, kin: "⏱ " + (KN_TXT[lang] || KN_TXT.fr).tab, cy: "♻ " + (CY_TXT[lang] || CY_TXT.fr).tab, mv: "🔭 " + (MV_TXT[lang] || MV_TXT.fr).tab, eq: "⚖ " + L.eqTab, lw: "e⁻ " + (LW_TXT[lang] || LW_TXT.fr).tab, vs: "📐 " + (VS_TXT[lang] || VS_TXT.fr).tab, po: "δ± " + (PO_TXT[lang] || PO_TXT.fr).tab, fm: "🧲 " + (FM_TXT[lang] || FM_TXT.fr).tab,
+  const lab = { det: "🔎 " + (DT_TXT[lang] || DT_TXT.fr).tab, pr3: "🧬 " + (PR3_TXT[lang] || PR3_TXT.fr).tab, geo: "🌍 " + (GW_TXT[lang] || GW_TXT.fr).tab, el: "e⁻→ " + (ELR_TXT[lang] || ELR_TXT.fr).tab, sr: "💥 " + (SR_TXT[lang] || SR_TXT.fr).tab, apl: "🏠 " + (AP_TXT[lang] || AP_TXT.fr).tab, th: "🌡 " + (TH_TXT[lang] || TH_TXT.fr).tab, met: "🔥 " + (MB_TXT[lang] || MB_TXT.fr).tab, eqb: "⇌ " + (EB_TXT[lang] || EB_TXT.fr).tab, enz: "🔑 " + (EZ_TXT[lang] || EZ_TXT.fr).tab, kin: "⏱ " + (KN_TXT[lang] || KN_TXT.fr).tab, cy: "♻ " + (CY_TXT[lang] || CY_TXT.fr).tab, mv: "🔭 " + (MV_TXT[lang] || MV_TXT.fr).tab, eq: "⚖ " + L.eqTab, lw: "e⁻ " + (LW_TXT[lang] || LW_TXT.fr).tab, vs: "📐 " + (VS_TXT[lang] || VS_TXT.fr).tab, po: "δ± " + (PO_TXT[lang] || PO_TXT.fr).tab, fm: "🧲 " + (FM_TXT[lang] || FM_TXT.fr).tab,
     ester: "⚗ " + L.ceEster, tit: "💧 " + L.tiTab, cond: "🌡 " + L.cdTab, sol: "🧪 " + L.soTab, redox: "⚡ " + L.rdTab, aa: "🧬 " + (AA_TXT[lang] || AA_TXT.fr).tab, na: "🧬 " + (NA_TXT[lang] || NA_TXT.fr).tab, cb: "± " + (CB_TXT[lang] || CB_TXT.fr).tab, iso: "⇄ " + (IS_TXT[lang] || IS_TXT.fr).tab, lp: "🫧 " + (LP_TXT[lang] || LP_TXT.fr).tab, gl: "🍬 " + (GL_TXT[lang] || GL_TXT.fr).tab, ma: "💊 " + (MA_TXT[lang] || MA_TXT.fr).tab };
   const grp = CHEM_GROUPS.find((g) => g[2].includes(exp)) || CHEM_GROUPS[1];
   return (
-    <div>
+    <FsBox lang={lang}>
       <div className="cq-chem-grp" role="tablist" aria-label={L.labChem}>
         {CHEM_GROUPS.map((g) => <button key={g[0]} type="button" role="tab" aria-selected={grp === g} className={"cq-chem-g" + (grp === g ? " on" : "")} onClick={() => { if (grp !== g) { setVsInit(null); setExp(g[2][0]); } }}>{g[1][lang] || g[1].fr}</button>)}
       </div>
       <div className="cq-rx-tabs" role="tablist">
         {grp[2].map((k) => <button key={k} type="button" role="tab" aria-selected={exp === k} className={"cq-orb-btn" + (exp === k ? " on" : "")} onClick={() => { if (k === "vs") setVsInit(null); setExp(k); }}>{lab[k]}</button>)}
       </div>
-      {exp === "sr" ? <SpectacleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "apl" ? <AppliedLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "th" ? <ThermoLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "met" ? <MetabolismLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "eqb" ? <EquilibriumLab L={L} lang={lang} init={sub} /> : exp === "enz" ? <EnzymeLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "kin" ? <KineticsLab L={L} lang={lang} init={sub} /> : exp === "cy" ? <CycleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "mv" ? <MolViewerLab L={L} lang={lang} onMol={onMol} onNav={onNav} /> : exp === "eq" ? <EquationLab L={L} lang={lang} /> : exp === "aa" ? <AminoLab L={L} lang={lang} onMol={onMol} init={sub} /> : exp === "na" ? <NucleicLab L={L} lang={lang} init={sub} /> : exp === "cb" ? <ChargesLab L={L} lang={lang} init={sub} /> : exp === "iso" ? <IsomerLab L={L} lang={lang} init={sub} /> : exp === "lp" ? <LipidLab L={L} lang={lang} init={sub} /> : exp === "gl" ? <CarbLab L={L} lang={lang} init={sub} /> : exp === "ma" ? <ActiveLab L={L} lang={lang} onMol={onMol} /> : exp === "lw" ? <LewisLab L={L} lang={lang} onMol={onMol} init={init && init.lw} onShape={(n, m, f) => { setVsInit({ n, m, f }); setExp("vs"); }} /> : exp === "po" ? <PolarityLab L={L} lang={lang} init={sub} /> : exp === "fm" ? <ForcesLab L={L} lang={lang} init={sub} /> : exp === "vs" ? <ShapeLab key={vsInit ? vsInit.f : "free"} L={L} lang={lang} init={vsInit} /> : exp === "ester" ? <EsterLab L={L} lang={lang} onMol={onMol} /> : exp === "tit" ? <TitrationLab L={L} lang={lang} /> : exp === "cond" ? <ConditionsLab L={L} lang={lang} /> : exp === "sol" ? <SolutionsLab L={L} lang={lang} /> : <RedoxLab L={L} lang={lang} />}
-    </div>
+      {exp === "det" ? <DetectiveLab lang={lang} /> : exp === "pr3" ? <ProteinLab3D lang={lang} onNav={onNav} /> : exp === "geo" ? <GeoLab lang={lang} init={sub} /> : exp === "el" ? <ElectronLab lang={lang} init={sub} onNav={onNav} /> : exp === "sr" ? <SpectacleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "apl" ? <AppliedLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "th" ? <ThermoLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "met" ? <MetabolismLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "eqb" ? <EquilibriumLab L={L} lang={lang} init={sub} /> : exp === "enz" ? <EnzymeLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "kin" ? <KineticsLab L={L} lang={lang} init={sub} /> : exp === "cy" ? <CycleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "mv" ? <MolViewerLab L={L} lang={lang} onMol={onMol} onNav={onNav} /> : exp === "eq" ? <EquationLab L={L} lang={lang} /> : exp === "aa" ? <AminoLab L={L} lang={lang} onMol={onMol} init={sub} /> : exp === "na" ? <NucleicLab L={L} lang={lang} init={sub} /> : exp === "cb" ? <ChargesLab L={L} lang={lang} init={sub} /> : exp === "iso" ? <IsomerLab L={L} lang={lang} init={sub} /> : exp === "lp" ? <LipidLab L={L} lang={lang} init={sub} /> : exp === "gl" ? <CarbLab L={L} lang={lang} init={sub} /> : exp === "ma" ? <ActiveLab L={L} lang={lang} onMol={onMol} /> : exp === "lw" ? <LewisLab L={L} lang={lang} onMol={onMol} init={init && init.lw} onShape={(n, m, f) => { setVsInit({ n, m, f }); setExp("vs"); }} /> : exp === "po" ? <PolarityLab L={L} lang={lang} init={sub} /> : exp === "fm" ? <ForcesLab L={L} lang={lang} init={sub} /> : exp === "vs" ? <ShapeLab key={vsInit ? vsInit.f : "free"} L={L} lang={lang} init={vsInit} /> : exp === "ester" ? <EsterLab L={L} lang={lang} onMol={onMol} /> : exp === "tit" ? <TitrationLab L={L} lang={lang} /> : exp === "cond" ? <ConditionsLab L={L} lang={lang} /> : exp === "sol" ? <SolutionsLab L={L} lang={lang} /> : <RedoxLab L={L} lang={lang} />}
+    </FsBox>
   );
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.2", { fr: "Nouvelle identité visuelle : Chemistry Quest a son propre emblème (un hexagone, à la fois cycle des molécules et alvéole de la Ruche, traversé par l'orbite d'un électron qui sort du cadre, avec un noyau lumineux et une étincelle de découverte) et son logotype. L'écran de lancement met le produit au premier plan et signe « Un produit de KOTCHAMI » ; nouvelles icônes de l'application et nouvelle image de partage.", en: "New visual identity: Chemistry Quest has its own emblem (a hexagon, both a molecular ring and a cell of the Hive, crossed by the orbit of an electron breaking out of the frame, with a glowing nucleus and a spark of discovery) and its own wordmark. The launch screen puts the product first and is signed “A product of KOTCHAMI”; new app icons and new sharing image.", ar: "هوية بصرية جديدة: لـChemistry Quest شعاره الخاص (مسدّس هو في آن واحد حلقة جزيئية وخلية من خلايا «الخليّة»، يعبره مدار إلكترون يخرج عن الإطار، مع نواة مضيئة وشرارة اكتشاف) وكتابته الخاصة. شاشة البدء تُبرز المنتَج وتوقّع «منتَج من KOTCHAMI»؛ مع أيقونات جديدة للتطبيق وصورة مشاركة جديدة." }],
+  ["0.99.1", { fr: "Audit complet avant la version 1.0 : application plus légère (accents et arabe enregistrés directement, 22 % de moins à analyser au démarrage), politique de confidentialité mise à jour (fichier « Mon laboratoire », réglages de son, molécule en cours, dernier atelier), texte caché pour les moteurs de recherche ignoré par les lecteurs d'écran, raccourci « Labo » et description mise à jour pour l'installation.", en: "Full audit before version 1.0: lighter app (accents and Arabic stored directly, 22 % less to parse at start-up), updated privacy policy (“My laboratory” file, sound settings, molecule in progress, last workshop), hidden search-engine text ignored by screen readers, “Lab” shortcut and updated description for installation.", ar: "تدقيق شامل قبل الإصدار 1.0: تطبيق أخفّ (حفظ الحروف المشكولة والعربية مباشرة، أي أقلّ بـ22 % ممّا يُحلَّل عند البدء)، وسياسة خصوصية محدَّثة (ملف «مختبري»، إعدادات الصوت، الجزيء قيد البناء، آخر ورشة)، ونصّ محرّكات البحث المخفي لا تقرؤه قارئات الشاشة، واختصار «المختبر» ووصف محدَّث للتثبيت." }],
+  ["0.99.0", { fr: "Nouvel atelier « Enquête : substance inconnue » (Labo → Chimie → Chimie appliquée) : 14 substances réelles qui se ressemblent (sel, chlorure de potassium, sucre, bicarbonate, calcaire, quartz, pyrite, or, graphite, plomb, fer, magnétite, soufre, sulfate de cuivre), 10 tests (aspect, masse volumique, aimant, dureté, trait, dissolution, pH, vinaigre, flamme, conductivité) avec leurs limites, 6 missions, un journal qui sépare observations, hypothèses et conclusion, les preuves décisives, le signal quand une conclusion est un pari, et la dangerosité réelle de chaque substance (la couleur ne dit rien du danger).", en: "New workshop “Investigation: unknown substance” (Lab → Chemistry → Applied chemistry): 14 real look-alike substances (salt, potassium chloride, sugar, baking soda, limestone, quartz, pyrite, gold, graphite, lead, iron, magnetite, sulfur, copper sulfate), 10 tests (appearance, density, magnet, hardness, streak, dissolving, pH, vinegar, flame, conductivity) with their limits, 6 missions, a journal separating observations, hypotheses and conclusion, the decisive evidence, a warning when a conclusion is a bet, and the real hazard of each substance (colour says nothing about danger).", ar: "ورشة جديدة «تحقيق: مادّة مجهولة» (المختبر ← الكيمياء ← الكيمياء التطبيقية): 14 مادّة حقيقية متشابهة (الملح، كلوريد البوتاسيوم، السكر، البيكربونات، الحجر الجيري، الكوارتز، البيريت، الذهب، الغرافيت، الرصاص، الحديد، المغنتيت، الكبريت، كبريتات النحاس)، و10 اختبارات (المظهر، الكتلة الحجمية، المغناطيس، الصلابة، الأثر، الإذابة، pH، الخلّ، اللهب، الناقلية) مع حدودها، و6 مهمّات، ودفتر يفصل الملاحظات والفرضيات والاستنتاج، والأدلّة الحاسمة، والتنبيه حين يكون الاستنتاج رهانًا، والخطورة الحقيقية لكل مادّة (اللون لا يدلّ على الخطر)." }],
+  ["0.98.0", { fr: "Nouvel atelier « Protéines en 3D » (Labo → Chimie → Vivant) : deux vraies protéines de la Protein Data Bank, la crambine (une chaîne, 3 ponts disulfure) et la fibre amyloïde Aβ de la maladie d'Alzheimer (5 chaînes empilées). Les quatre niveaux de structure : séquence à toucher (primaire), hélices et feuillets (secondaire), repliement avec acides aminés hydrophobes et ponts disulfure (tertiaire), assemblage de chaînes (quaternaire, seulement quand il existe). Représentations en rubans, fil, bâtons ou compact ; couleurs par structure, propriété, chaîne ou du début à la fin ; toucher un acide aminé pour l'identifier.", en: "New workshop “Proteins in 3D” (Lab → Chemistry → Life): two real proteins from the Protein Data Bank, crambin (one chain, 3 disulfide bridges) and the Aβ amyloid fibril of Alzheimer's disease (5 stacked chains). The four levels of structure: tappable sequence (primary), helices and sheets (secondary), folding with hydrophobic amino acids and disulfide bridges (tertiary), assembly of chains (quaternary, only when it exists). Ribbon, trace, stick or space-filling representations; colours by structure, property, chain or from start to end; tap an amino acid to identify it.", ar: "ورشة جديدة «البروتينات ثلاثية الأبعاد» (المختبر ← الكيمياء ← الحياة): بروتينان حقيقيان من بنك بيانات البروتين، الكرامبين (سلسلة واحدة، 3 جسور ثنائي الكبريت) وليف الأميلويد Aβ لمرض ألزهايمر (5 سلاسل متراصّة). مستويات البنية الأربعة: تسلسل يُلمس (أوّلية)، لوالب وصفائح (ثانوية)، طيّ مع الأحماض الأمينية الكارهة للماء وجسور ثنائي الكبريت (ثالثية)، تجمّع السلاسل (رابعية، فقط حين يوجد). تمثيلات بالأشرطة أو الخيط أو العصيّ أو المُدمَج؛ وألوان بحسب البنية أو الخاصية أو السلسلة أو من البداية إلى النهاية؛ والمس حمضًا أمينيًّا للتعرّف عليه." }],
+  ["0.97.0", { fr: "Vue 3D des molécules : double toucher (ou double clic) pour centrer la vue sur un atome, ou dans le vide pour tout recentrer ; mode « 📏 Mesurer » pour lire la distance entre 2 atomes et l'angle entre 3 atomes, avec des repères dans la vue ; aide « 🖐 Gestes » (toucher, souris, clavier) ; la vue 3D se pilote aussi au clavier (flèches, + et −, 0). Atelier des molécules : bouton ↷ pour rétablir ce qu'on vient d'annuler, raccourcis Ctrl+Z et Ctrl+Y, et la molécule en cours est retrouvée à la visite suivante (et sauvegardée dans « Mon laboratoire »).", en: "3D molecule view: double tap (or double click) to centre the view on an atom, or on empty space to recentre everything; “📏 Measure” mode to read the distance between 2 atoms and the angle between 3 atoms, with markers in the view; “🖐 Gestures” help (touch, mouse, keyboard); the 3D view can also be driven with the keyboard (arrows, + and −, 0). Molecule workshop: ↷ button to redo what you just undid, Ctrl+Z and Ctrl+Y shortcuts, and the molecule in progress is restored on your next visit (and saved in “My laboratory”).", ar: "العرض ثلاثي الأبعاد للجزيئات: لمسة مزدوجة (أو نقرة مزدوجة) لتوسيط العرض على ذرّة، أو في الفراغ لإعادة توسيط الكل؛ ووضع «📏 قِس» لقراءة المسافة بين ذرّتين والزاوية بين 3 ذرّات مع علامات في العرض؛ ومساعدة «🖐 الإيماءات» (اللمس، الفأرة، لوحة المفاتيح)؛ ويمكن أيضًا التحكّم في العرض بلوحة المفاتيح (الأسهم، + و −، 0). ورشة الجزيئات: زرّ ↷ لإعادة ما تراجعت عنه، واختصارا Ctrl+Z وCtrl+Y، والجزيء قيد البناء يُستعاد في الزيارة التالية (ويُحفظ في «مختبري»)." }],
+  ["0.96.0", { fr: "Mon laboratoire (bouton 💾) : enregistrer dans un fichier ses progrès, son carnet, ses notes, ses parcours et ses réglages, puis les ouvrir sur un autre appareil, sans compte et sans rien envoyer sur Internet, avec retour possible à l'état d'avant. L'application propose de reprendre le dernier atelier ouvert. Nouvel atelier « Les éléments sur Terre » (Labo → Chimie → Nature et cycles) : carte du monde hors connexion qui colore les pays selon leur production minière de 12 éléments (Li, Al, P, Mn, Fe, Co, Ni, Cu, Zn, Ag, Au, U), avec chiffres, années, sources (USGS 2026, World Nuclear Association), niveaux de confiance, comparaison de deux éléments, classement et zoom par continent et sur le Niger. Depuis la fiche d'un élément : « Voir sur la carte du monde ».", en: "My laboratory (💾 button): save your progress, notebook, notes, paths and settings to a file, then open them on another device, with no account and nothing sent over the Internet, and with the option to go back to the previous state. The app offers to resume the last workshop you opened. New workshop “Elements on Earth” (Lab → Chemistry → Nature and cycles): an offline world map colouring countries by their mine production of 12 elements (Li, Al, P, Mn, Fe, Co, Ni, Cu, Zn, Ag, Au, U), with figures, years, sources (USGS 2026, World Nuclear Association), confidence levels, two-element comparison, ranking and zoom by continent and on Niger. From an element's card: “See on the world map”.", ar: "مختبري (زرّ 💾): احفظ تقدّمك ودفترك وملاحظاتك ومساراتك وإعداداتك في ملف، ثم افتحها على جهاز آخر، دون حساب ودون إرسال أي شيء عبر الإنترنت، مع إمكانية الرجوع إلى الحالة السابقة. ويقترح التطبيق متابعة آخر ورشة فُتحت. ورشة جديدة «العناصر على الأرض» (المختبر ← الكيمياء ← الطبيعة والدورات): خريطة للعالم دون اتصال تلوّن البلدان بحسب إنتاجها المنجمي من 12 عنصرًا (Li وAl وP وMn وFe وCo وNi وCu وZn وAg وAu وU)، مع الأرقام والسنوات والمصادر (هيئة المسح الجيولوجي الأمريكية 2026، الرابطة النووية العالمية)، ومستويات الثقة، ومقارنة عنصرين، وترتيب، وتكبير حسب القارّة وعلى النيجر. ومن بطاقة العنصر: «شاهد على خريطة العالم»." }],
+  ["0.95.0", { fr: "Numérotation des versions : 0.95.0 (majeur.mineur.correctif), en route vers la version 1.0.0. Plein écran pour tous les ateliers de chimie et pour l'atelier des molécules (2D, Lewis, 3D…), sur téléphone comme sur ordinateur, avec la possibilité de masquer les textes. Nouvel atelier « Électrons en action » : 8 réactions animées montrant où vont les électrons de valence (atome + atome : H₂, NaCl, HCl, MgO ; molécule + atome ou ion : NH₄⁺, chloration du méthane par radicaux ; molécule + molécule : HCl dans l'eau, NH₃ + BF₃), avec prédiction, flèches, couleur selon l'atome d'origine et comptage de l'octet. Formule semi-développée correcte quand plusieurs molécules séparées sont dessinées (ex. « H₂O + 6 CH₄ »).", en: "Version numbering: 0.95.0 (major.minor.patch), on the way to version 1.0.0. Full screen for every chemistry workshop and for the molecule workshop (2D, Lewis, 3D…), on phones and computers, with an option to hide texts. New workshop “Electrons in action”: 8 animated reactions showing where valence electrons go (atom + atom: H₂, NaCl, HCl, MgO; molecule + atom or ion: NH₄⁺, radical chlorination of methane; molecule + molecule: HCl in water, NH₃ + BF₃), with prediction, arrows, colour by atom of origin and octet counting. Correct condensed formula when several separate molecules are drawn (e.g. “H₂O + 6 CH₄”).", ar: "ترقيم الإصدارات: 0.95.0 (رئيسي.ثانوي.تصحيحي) في الطريق إلى الإصدار 1.0.0. ملء الشاشة لكل ورشات الكيمياء ولورشة الجزيئات (ثنائي الأبعاد، لويس، ثلاثي الأبعاد…) على الهاتف والحاسوب، مع إمكانية إخفاء النصوص. ورشة جديدة «الإلكترونات في حركة»: 8 تفاعلات متحرّكة تبيّن أين تذهب إلكترونات التكافؤ (ذرّة + ذرّة: H₂ وNaCl وHCl وMgO؛ جزيء + ذرّة أو أيون: NH₄⁺ وكلورة الميثان بالجذور الحرّة؛ جزيء + جزيء: HCl في الماء وNH₃ + BF₃)، مع التوقّع والأسهم واللون بحسب الذرّة الأصلية وعدّ الثُّمانية. صيغة نصف مفصّلة صحيحة عند رسم عدّة جزيئات منفصلة (مثل «H₂O + 6 CH₄»)." }],
   ["94", { fr: "Identité sonore : un thème musical propre à Chemistry Quest (cinq notes) qui ouvre la musique, revient dans toutes les ambiances et signe chaque grande étape ; la musique suit l'atelier ouvert (molécules, vivant, réactions, noyau, défis…) avec un passage doux d'un univers à l'autre, sans coupure ; bouton pour écouter le thème et tester le haut-parleur ; arrêt automatique de la musique après 15, 30 ou 60 minutes ; registre de l'origine et des licences des sons (AUDIO-CREDITS.md).", en: "Sound identity: a musical theme of Chemistry Quest's own (five notes) that opens the music, returns in every ambience and marks each milestone; the music follows the open workshop (molecules, life, reactions, nucleus, challenges…) with a gentle passage from one universe to another, without a break; a button to hear the theme and test the speaker; automatic music stop after 15, 30 or 60 minutes; record of the origin and licences of the sounds (AUDIO-CREDITS.md).", ar: "الهوية الصوتية: لحن خاص بـChemistry Quest (خمس نغمات) يفتتح الموسيقى ويعود في كل الأجواء ويُعلن كل مرحلة كبرى؛ وتتبع الموسيقى الورشة المفتوحة (الجزيئات، الحياة، التفاعلات، النواة، التحدّيات…) مع انتقال لطيف من عالم إلى آخر دون انقطاع؛ وزرّ للاستماع إلى اللحن واختبار مكبّر الصوت؛ وإيقاف تلقائي للموسيقى بعد 15 أو 30 أو 60 دقيقة؛ وسجلّ لمصدر الأصوات وتراخيصها (AUDIO-CREDITS.md)." }],
   ["93", { fr: "Énergie des réactions : cinq réactions spectaculaires animées (dihydrogène + dioxygène, gaz, sodium dans l'eau, thermite, poche de froid), étincelle à doser pour franchir l'énergie d'activation, jauge d'énergie libérée ou absorbée, litres d'eau chauffés, température atteinte, sons d'explosion et de pétillement ; comparaison de l'énergie par kilogramme, de la batterie à la fusion nucléaire.", en: "Reaction energy: five animated spectacular reactions (hydrogen + oxygen, gas, sodium in water, thermite, cold pack), a spark to set to overcome the activation energy, gauge of energy released or absorbed, litres of water heated, temperature reached, explosion and fizzing sounds; comparison of energy per kilogram, from batteries to nuclear fusion.", ar: "طاقة التفاعلات: خمسة تفاعلات مذهلة متحرّكة (الهيدروجين + الأكسجين، الغاز، الصوديوم في الماء، الثرميت، كيس التبريد)، وشرارة تُضبط لتجاوز طاقة التنشيط، ومقياس للطاقة المحرَّرة أو الممتصّة، ولترات الماء المسخَّنة، ودرجة الحرارة المبلوغة، وأصوات الانفجار والفوران؛ ومقارنة الطاقة لكل كيلوغرام من البطارية إلى الاندماج النووي." }],
   ["92", { fr: "Jeu « Fertilise ton champ de mil » : 3 saisons au Sahel, 9 apports (fumier, compost, urée, NPK, DAP, microdose, phosphate naturel de Tahoua, niébé, paillage), pluies aléatoires, croissance animée, tonneau de Liebig (loi du minimum), pertes d'azote, santé du sol, score et meilleur score.", en: "Game “Fertilise your millet field”: 3 seasons in the Sahel, 9 inputs (manure, compost, urea, NPK, DAP, microdose, Tahoua rock phosphate, cowpea, mulch), random rains, animated growth, Liebig's barrel (law of the minimum), nitrogen losses, soil health, score and best score.", ar: "لعبة «سمّد حقل الدخن»: 3 مواسم في الساحل، 9 إضافات (سماد بلدي، كومبوست، يوريا، NPK، DAP، جرعة صغيرة، فوسفات تاهوا الطبيعي، لوبيا، تغطية التربة)، أمطار عشوائية، نموّ متحرّك، برميل ليبيغ (قانون الحدّ الأدنى)، ضياع النيتروجين، صحّة التربة، النتيجة وأفضل نتيجة." }],
@@ -11281,7 +12138,7 @@ function WhatsNew({ L, lang }) {
       {open && (
         <div className="cq-fb-box">
           <p>{L.wnIntro}</p>
-          <ul className="cq-wn">{CHANGELOG.map(([v, t]) => <li key={v}><b dir="ltr">v{v}</b> {t[lang] || t.fr}</li>)}</ul>
+          <ul className="cq-wn">{CHANGELOG.map(([v, t]) => <li key={v}><b dir="ltr">v{semver(v)}</b> {t[lang] || t.fr}</li>)}</ul>
         </div>
       )}
     </div>
@@ -12099,7 +12956,7 @@ function PathLab({ lang, onNav, init }) {
 
 function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, onBuild, onMol, onModel, onNav }) {
   const [which, setWhich] = useState((init && init.which) || "atom");  // atom | table | nuc
-  useEffect(() => { if (which !== "chem") cqCtx(which); }, [which]);
+  useEffect(() => { if (which !== "chem") { cqCtx(which); cqLast({ space: "labo", lab: { which } }, { path: "🧭 " + (PATH_TXT[lang] || PATH_TXT.fr).tab, atom: "⚛ " + L.labAtom, table: "▦ " + L.labTable, nuc: "☢ " + L.labNuc, inv: "🔍 " + L.labInv }[which], lang); } }, [which]);
   const LABX = which === "atom" ? LAB : LAB_TABLE;
   const [cur, setCur] = useState(null);       // index de l'activité ouverte
   const [step, setStep] = useState("ask");    // ask | do | done
@@ -12530,6 +13387,30 @@ const BOND_REF = { "C1C": 1.54, "C2C": 1.34, "C3C": 1.20, "C1H": 1.09, "C1O": 1.
 const bondRef = (a, b, o) => { const [x, y] = [a, b].sort(); return BOND_REF[x + o + y]; };
 const BALL_R = (el) => (el === "H" ? 0.26 : ["Cl", "Br", "I", "S", "P"].includes(el) ? 0.48 : 0.38);
 
+// Vue 3D : mesures, aide aux gestes
+const G3X = {
+  fr: { meas: "📏 Mesurer", measOn: "Touche 2 atomes pour une distance, 3 pour un angle (l'atome du milieu est le sommet).", dist: "Distance", ang: "Angle", clear: "Effacer la mesure",
+    model: "Entre deux atomes liés : longueur de liaison de référence (valeur moyenne des tables). Entre atomes non liés (≈) et pour les angles : valeurs du modèle 3D construit par l'application (angles du modèle VSEPR), approchées. Ce ne sont pas des mesures sur une molécule réelle : les angles mesurés se trouvent dans l'atelier « Formes ».",
+    help: "🖐 Gestes", helpT: "Comment manipuler la vue 3D", col: ["Action", "Toucher", "Souris", "Clavier"],
+    rows: [["Tourner", "1 doigt, glisser", "clic gauche, glisser", "flèches"], ["Zoomer", "pincer à 2 doigts", "molette", "+ et −"], ["Déplacer la vue", "2 doigts, glisser", "clic droit, glisser", "—"],
+      ["Examiner un atome ou une liaison", "toucher bref", "clic", "—"], ["Centrer sur un atome", "double toucher", "double clic", "—"], ["Tout recentrer", "double toucher dans le vide", "double clic dans le vide", "0"],
+      ["Mesurer", "📏 puis toucher 2 ou 3 atomes", "📏 puis cliquer", "—"], ["Déplacer un atome", "✋ puis glisser l'atome", "✋ puis glisser", "—"]],
+    kb: "Au clavier, sélectionne d'abord la vue avec la touche Tab." },
+  en: { meas: "📏 Measure", measOn: "Tap 2 atoms for a distance, 3 for an angle (the middle atom is the vertex).", dist: "Distance", ang: "Angle", clear: "Clear the measurement",
+    model: "Between two bonded atoms: reference bond length (average table value). Between non-bonded atoms (≈) and for angles: values from the 3D model built by the app (VSEPR model angles), approximate. These are not measurements on a real molecule: measured angles are in the “Shapes” workshop.",
+    help: "🖐 Gestures", helpT: "How to handle the 3D view", col: ["Action", "Touch", "Mouse", "Keyboard"],
+    rows: [["Rotate", "1 finger, drag", "left click, drag", "arrows"], ["Zoom", "pinch with 2 fingers", "wheel", "+ and −"], ["Move the view", "2 fingers, drag", "right click, drag", "—"],
+      ["Examine an atom or a bond", "short tap", "click", "—"], ["Centre on an atom", "double tap", "double click", "—"], ["Recentre everything", "double tap on empty space", "double click on empty space", "0"],
+      ["Measure", "📏 then tap 2 or 3 atoms", "📏 then click", "—"], ["Move an atom", "✋ then drag the atom", "✋ then drag", "—"]],
+    kb: "With the keyboard, first select the view with the Tab key." },
+  ar: { meas: "📏 قِس", measOn: "المس ذرّتين لقياس مسافة، و3 ذرّات لقياس زاوية (الذرّة الوسطى هي الرأس).", dist: "المسافة", ang: "الزاوية", clear: "امحُ القياس",
+    model: "بين ذرّتين مترابطتين: طول الرابطة المرجعي (قيمة متوسّطة من الجداول). بين ذرّات غير مترابطة (≈) وللزوايا: قيم النموذج ثلاثي الأبعاد الذي يبنيه التطبيق (زوايا نموذج VSEPR)، تقريبية. ليست قياسات على جزيء حقيقي: الزوايا المقيسة موجودة في ورشة «الأشكال».",
+    help: "🖐 الإيماءات", helpT: "كيف تتحكّم في العرض ثلاثي الأبعاد", col: ["الفعل", "اللمس", "الفأرة", "لوحة المفاتيح"],
+    rows: [["التدوير", "إصبع واحدة، اسحب", "نقر أيسر، اسحب", "الأسهم"], ["التكبير", "قرص بإصبعين", "العجلة", "+ و −"], ["تحريك العرض", "إصبعان، اسحب", "نقر أيمن، اسحب", "—"],
+      ["فحص ذرّة أو رابطة", "لمسة قصيرة", "نقرة", "—"], ["التمركز على ذرّة", "لمسة مزدوجة", "نقرة مزدوجة", "—"], ["إعادة توسيط الكل", "لمسة مزدوجة في الفراغ", "نقرة مزدوجة في الفراغ", "0"],
+      ["القياس", "📏 ثم المس ذرّتين أو 3", "📏 ثم انقر", "—"], ["تحريك ذرّة", "✋ ثم اسحب الذرّة", "✋ ثم اسحب", "—"]],
+    kb: "بلوحة المفاتيح، اختر العرض أوّلًا بمفتاح Tab." },
+};
 function Mol3DGL({ m, L, lang, compact, onAtom, anchor, onPick }) {
   const box = useRef(null), vw = useRef(null);
   const [st, setSt] = useState(() => (canWebGL() ? "loading" : "fail"));
@@ -12538,6 +13419,9 @@ function Mol3DGL({ m, L, lang, compact, onAtom, anchor, onPick }) {
   const [sel, setSel] = useState(null);
   const [hiEl, setHiEl] = useState(null);
   const [vibOn, setVibOn] = useState(false), [temp, setTemp] = useState(300), [manip, setManip] = useState(false), [tw, setTw] = useState(0);
+  const [meas, setMeas] = useState(false), [mp, setMp] = useState([]), [help, setHelp] = useState(false);
+  const measRef = useRef(false); measRef.current = meas;
+  const GX = G3X[lang] || G3X.fr;
   const geo = useMemo(() => molGeometry(m), [m]);
   const model = useMemo(() => molModel3D(m), [m]);
   const modelRef = useRef(model); modelRef.current = model;
@@ -12551,7 +13435,9 @@ function Mol3DGL({ m, L, lang, compact, onAtom, anchor, onPick }) {
       if (!alive || !box.current) return;
       if (!lib.supported()) { setSt("fail"); return; }
       try {
-        vw.current = lib.create(box.current, { onSelect: (s) => { setSel(s); const a = s && s.kind === "atom" ? modelRef.current.atoms[s.id] : null; if (a && pickRef.current) pickRef.current(a.src !== null ? a.src : a.pi, a.src === null); }, lowPower: lowPowerDevice(), onLost: () => setSt("fail"), style: styleRef.current });
+        vw.current = lib.create(box.current, { onSelect: (s) => {
+          if (measRef.current) { if (s && s.kind === "atom") setMp((p) => (p.length >= 3 ? [s.id] : p.includes(s.id) ? p : [...p, s.id])); setSel(null); if (vw.current) vw.current.select(null); return; }
+          setSel(s); const a = s && s.kind === "atom" ? modelRef.current.atoms[s.id] : null; if (a && pickRef.current) pickRef.current(a.src !== null ? a.src : a.pi, a.src === null); }, lowPower: lowPowerDevice(), onLost: () => setSt("fail"), style: styleRef.current });
         vw.current.setModel(modelRef.current, styleRef.current);
         setSt("ok");
       } catch (e) { setSt("fail"); }
@@ -12571,6 +13457,12 @@ function Mol3DGL({ m, L, lang, compact, onAtom, anchor, onPick }) {
   useEffect(() => { setTw(0); }, [sel && sel.kind, sel && sel.id]);
   useEffect(() => { if (vw.current) { vw.current.setStyle(style); setSel(null); } }, [style]);
   useEffect(() => { if (vw.current) vw.current.setAutoRotate(auto); }, [auto, st]);
+  useEffect(() => { setMp([]); }, [model, meas]);
+  useEffect(() => {   // repères de mesure : traits entre les atomes choisis et numéros 1, 2, 3
+    if (!vw.current) return;
+    vw.current.setGuides(mp.length > 1 ? { lines: mp.slice(1).map((b, i) => [mp[i], b]) } : null);
+    vw.current.setLabels(mp.length ? model.atoms.map((_, i) => (mp.includes(i) ? String(mp.indexOf(i) + 1) : null)) : null);
+  }, [mp, st]);
   if (st === "fail") return (<><Mol3D m={m} L={L} compact={compact} /><p className="cq-rx-hint">{L.g3Fallback}</p></>);
 
   // fiche de l'objet sélectionné
@@ -12620,8 +13512,29 @@ function Mol3DGL({ m, L, lang, compact, onAtom, anchor, onPick }) {
         <button type="button" className="cq-anim-btn" onClick={() => vw.current && vw.current.recenter()}>◎ {L.g3Center}</button>
         <button type="button" className="cq-anim-btn" onClick={() => { setAuto(false); vw.current && vw.current.reset(); }}>⟲ {L.g3Reset}</button>
         <button type="button" className={"cq-orb-btn" + (auto ? " on" : "")} aria-pressed={auto} onClick={() => setAuto((x) => !x)}>↻ {L.g3Auto}</button>
+        <button type="button" className={"cq-orb-btn" + (meas ? " on" : "")} aria-pressed={meas} onClick={() => { setMeas((x) => !x); setSel(null); if (vw.current) vw.current.select(null); }}>{GX.meas}</button>
+        <button type="button" className={"cq-orb-btn" + (help ? " on" : "")} aria-pressed={help} aria-expanded={help} onClick={() => setHelp((x) => !x)}>{GX.help}</button>
       </div>
-      <p className="cq-rx-hint">{manip ? L.mvManipNote : L.g3Hint}</p>
+      {meas && (() => {
+        const P = vw.current ? vw.current.positions() : [], nm = (i) => model.atoms[i] ? model.atoms[i].el + "(" + (mp.indexOf(i) + 1) + ")" : "?", dc = lang === "en" ? "." : ",";
+        // atomes liés : longueur de liaison de référence (tables) ; sinon : distance dans le modèle, approchée
+        const d = (a, b) => { const bd = model.bonds.find((q) => (q.a === a && q.b === b) || (q.a === b && q.b === a)), r = bd ? bondRef(model.atoms[a].el, model.atoms[b].el, bd.o) : null;
+          return r ? String(r).replace(".", dc) + " Å" : "≈ " + Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1], P[a][2] - P[b][2]).toFixed(1).replace(".", dc) + " Å"; };
+        const ang = (a, b, c) => { const u = [0, 1, 2].map((k) => P[a][k] - P[b][k]), v = [0, 1, 2].map((k) => P[c][k] - P[b][k]); const cs = (u[0] * v[0] + u[1] * v[1] + u[2] * v[2]) / (Math.hypot(...u) * Math.hypot(...v)); return (Math.acos(Math.max(-1, Math.min(1, cs))) * 180) / Math.PI; };
+        const ok = P.length && mp.every((i) => P[i]);
+        return (<div className="cq-gl-info cq-gl-meas" aria-live="polite">
+          <p className="cq-nz-txt">{GX.measOn}</p>
+          {ok && mp.length >= 2 && <p className="cq-nz-txt"><b>{GX.dist}</b>{lang === "fr" ? " :" : ":"} <span dir="ltr">{nm(mp[0])}–{nm(mp[1])} = <b>{d(mp[0], mp[1])}</b>{mp.length === 3 ? <> · {nm(mp[1])}–{nm(mp[2])} = <b>{d(mp[1], mp[2])}</b></> : null}</span></p>}
+          {ok && mp.length === 3 && <p className="cq-nz-txt"><b>{GX.ang}</b>{lang === "fr" ? " :" : ":"} <span dir="ltr">{nm(mp[0])}–{nm(mp[1])}–{nm(mp[2])} = <b>{ang(mp[0], mp[1], mp[2]).toFixed(1).replace(".", dc)}°</b></span></p>}
+          {mp.length > 0 && <button type="button" className="cq-anim-btn" onClick={() => setMp([])}>{GX.clear}</button>}
+          <p className="cq-nrg-src">{GX.model}</p>
+        </div>);
+      })()}
+      {help && <div className="cq-gl-info cq-gl-help"><p className="cq-nz-txt"><b>{GX.helpT}</b></p>
+        <div className="cq-g3-hwrap"><table className="cq-g3-help"><thead><tr>{GX.col.map((c) => <th key={c} scope="col">{c}</th>)}</tr></thead>
+          <tbody>{GX.rows.map((r) => <tr key={r[0]}>{r.map((c, i) => (i ? <td key={i}>{c}</td> : <th key={i} scope="row">{c}</th>))}</tr>)}</tbody></table></div>
+        <p className="cq-nrg-src">{GX.kb}</p></div>}
+      <p className="cq-rx-hint">{manip ? L.mvManipNote : meas ? GX.measOn : L.g3Hint}</p>
       <div className="cq-mv">
         <span className="cq-orb-lab">{L.mvTitle}</span>
         <div className="cq-gl-bar">
@@ -12903,7 +13816,22 @@ function MolReactions({ m, setM, anchor, lang, onDone, last }) {
 const subNum = (n) => String(n).replace(/\d/g, (d) => "₀₁₂₃₄₅₆₇₈₉"[d]);
 function molGroupLabel(m, i) { const h = molHimp(m, i), el = m.atoms[i].el; return el + (h ? "H" + (h > 1 ? subNum(h) : "") : ""); }
 // Formule semi-développée en une ligne (molécules sans cycle) : chaîne la plus longue, ramifications entre parenthèses
+// formule semi-développée : une molécule, ou plusieurs fragments séparés (« H₂O + 6 CH₄ »)
 function molCondensed(m) {
+  const n = m.atoms.length; if (!n) return "";
+  const comp = Array(n).fill(-1); let c = 0;
+  for (let s = 0; s < n; s++) { if (comp[s] >= 0) continue; const q = [s]; comp[s] = c; while (q.length) { const x = q.shift(); molNb(m, x).forEach(({ j }) => { if (comp[j] < 0) { comp[j] = c; q.push(j); } }); } c++; }
+  if (c === 1) return n === 1 ? molFormula(m) : molCondensed1(m);
+  const parts = [];
+  for (let k = 0; k < c; k++) {
+    const idx = [], map = {}; m.atoms.forEach((_, i) => { if (comp[i] === k) { map[i] = idx.length; idx.push(i); } });
+    const sub = { atoms: idx.map((i) => m.atoms[i]), bonds: m.bonds.filter((b) => comp[b.a] === k).map((b) => ({ ...b, a: map[b.a], b: map[b.b] })) };
+    const s = idx.length === 1 ? molFormula(sub) : molCondensed1(sub); parts.push(s === null ? molFormula(sub) : s);
+  }
+  const cnt = {}, order = []; parts.forEach((x) => { if (!(x in cnt)) { cnt[x] = 0; order.push(x); } cnt[x]++; });
+  return order.map((x) => (cnt[x] > 1 ? cnt[x] + " " : "") + x).join(" + ");
+}
+function molCondensed1(m) {
   const n = m.atoms.length; if (!n) return "";
   if (molRings(m).length) return null;
   // groupes regroupés : –COOH et –CHO (les O terminaux sont absorbés dans l'étiquette du carbone)
@@ -13169,7 +14097,7 @@ function freeAngles(taken, n) {
 // Signaler une erreur / suggérer : message préparé, envoyé par la messagerie de l'utilisateur (rien n'est collecté)
 function Feedback({ L, ctx }) {
   const [open, setOpen] = useState(false);
-  const text = `${L.fbIntro}\n\n[Chemistry Quest v${APP_VERSION} · ${ctx}]\n`;
+  const text = `${L.fbIntro}\n\n[Chemistry Quest v${APP_SEMVER} · ${ctx}]\n`;
   return (
     <div className="cq-fb">
       <button type="button" className="cq-fb-btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>💬 {L.fbBtn}</button>
@@ -13187,8 +14115,17 @@ function Feedback({ L, ctx }) {
 }
 
 const MFAM_KEYS = ["alkane", "cycloalkane", "alkene", "alkyne", "aromatic", "alcohol", "phenol", "ether", "aldehyde", "ketone", "acid", "ester", "amine", "amide", "nitrile", "halide", "thiol", "sulfide", "inorganic"];
+// emblème de Chemistry Quest (hexagone, orbite, noyau, étincelle), généré par brand/gen_brand.py
+const CQ_EMBLEM = "<defs>   <linearGradient id=\"hdg\" x1=\"0\" y1=\"0\" x2=\"0.35\" y2=\"1\"><stop offset=\"0\" stop-color=\"#7a5418\"/><stop offset=\".22\" stop-color=\"#b98a32\"/><stop offset=\".46\" stop-color=\"#f6d985\"/><stop offset=\".55\" stop-color=\"#fff6d8\"/><stop offset=\".68\" stop-color=\"#eac564\"/><stop offset=\".88\" stop-color=\"#b3862f\"/><stop offset=\"1\" stop-color=\"#7a5418\"/></linearGradient>   <linearGradient id=\"hdo\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#3a8dff\"/><stop offset=\".5\" stop-color=\"#8ff0ff\"/><stop offset=\"1\" stop-color=\"#4aa3ff\"/></linearGradient>   <radialGradient id=\"hdh\" cx=\".5\" cy=\".42\" r=\".62\"><stop offset=\"0\" stop-color=\"#20387a\"/><stop offset=\".7\" stop-color=\"#101d47\"/><stop offset=\"1\" stop-color=\"#0b1430\"/></radialGradient>   <radialGradient id=\"hdn\" cx=\".5\" cy=\".5\" r=\".5\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\".25\" stop-color=\"#d8fbff\"/><stop offset=\".55\" stop-color=\"#6fd3e8\" stop-opacity=\".55\"/><stop offset=\"1\" stop-color=\"#3a8dff\" stop-opacity=\"0\"/></radialGradient>   <radialGradient id=\"hdc\" cx=\".38\" cy=\".34\" r=\".7\"><stop offset=\"0\" stop-color=\"#fffbe8\"/><stop offset=\".45\" stop-color=\"#f4d57e\"/><stop offset=\"1\" stop-color=\"#a87a26\"/></radialGradient>   <clipPath id=\"hdf\"><rect x=\"-40\" y=\"120\" width=\"320\" height=\"220\" transform=\"rotate(-30 120 120)\"/></clipPath>   <clipPath id=\"hdx\"><path clip-rule=\"evenodd\" d=\"M-60 -60 H300 V300 H-60 Z M120.00 42.00 L187.55 81.00 L187.55 159.00 L120.00 198.00 L52.45 159.00 L52.45 81.00 Z\"/></clipPath> </defs> <g class=\"cq-orbit-back\" clip-path=\"url(#hdx)\"><ellipse cx=\"120\" cy=\"120\" rx=\"104\" ry=\"34\" transform=\"rotate(-30 120 120)\" fill=\"none\" stroke=\"url(#hdo)\" stroke-width=\"5\" opacity=\".5\"/></g> <path class=\"cq-hex\" d=\"M120.00 42.00 L187.55 81.00 L187.55 159.00 L120.00 198.00 L52.45 159.00 L52.45 81.00 Z\" fill=\"url(#hdh)\" stroke=\"url(#hdg)\" stroke-width=\"8\" stroke-linejoin=\"round\"/> <circle class=\"cq-ring\" cx=\"120\" cy=\"120\" r=\"44\" fill=\"none\" stroke=\"#6fd3e8\" stroke-width=\"1.6\" opacity=\".32\"/> <circle class=\"cq-glow\" cx=\"120\" cy=\"120\" r=\"30\" fill=\"url(#hdn)\"/> <circle class=\"cq-core\" cx=\"120\" cy=\"120\" r=\"10.5\" fill=\"url(#hdc)\"/> <g class=\"cq-orbit-front\" clip-path=\"url(#hdf)\"><ellipse cx=\"120\" cy=\"120\" rx=\"104\" ry=\"34\" transform=\"rotate(-30 120 120)\" fill=\"none\" stroke=\"url(#hdo)\" stroke-width=\"6\" stroke-linecap=\"round\"/></g> <circle class=\"cq-electron\" cx=\"50.50\" cy=\"179.76\" r=\"8.5\" fill=\"url(#hdc)\" stroke=\"#fff6d8\" stroke-width=\"1.2\"/> <path class=\"cq-spark\" d=\"M190 33 C191.6 43 193 44.4 203 46 C193 47.6 191.6 49 190 59 C188.4 49 187 47.6 177 46 C187 44.4 188.4 43 190 33 Z\" fill=\"url(#hdg)\"/>";
+const MOL_CUR_KEY = "cq:mol:cur";   // molécule en cours de construction, retrouvée à la prochaine visite (et dans « Mon laboratoire »)
+const MCUR_TXT = { fr: { undo: "Annuler (Ctrl+Z)", redo: "Rétablir (Ctrl+Y)" }, en: { undo: "Undo (Ctrl+Z)", redo: "Redo (Ctrl+Y)" }, ar: { undo: "تراجع (Ctrl+Z)", redo: "إعادة (Ctrl+Y)" } };
 function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
-  const [m, setMraw] = useState(() => (init && init.atoms ? molClone(init) : molClone(MOLLIB[init && MOLLIB[init] ? init : "h2o"].m)));
+  const [m, setMraw] = useState(() => {
+    if (init && init.atoms) return molClone(init);
+    if (init && MOLLIB[init]) return molClone(MOLLIB[init].m);
+    try { const s = JSON.parse(localStorage.getItem(MOL_CUR_KEY) || "null"); if (s && Array.isArray(s.atoms) && Array.isArray(s.bonds) && s.atoms.length && s.atoms.length <= 200 && s.atoms.every((a) => MVAL[a.el] !== undefined && isFinite(a.x) && isFinite(a.y))) return molClone(s); } catch (e) {}
+    return molClone(MOLLIB.h2o.m);
+  });
   const [hist, setHist] = useState([]);
   const [tool, setTool] = useState("add");
   const [el, setEl] = useState("C");
@@ -13197,8 +14134,16 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const MT = MR_TXT[lang] || MR_TXT.fr, RT = RP_TXT[lang] || RP_TXT.fr;
   const [ch, setCh] = useState(null);       // défi en cours
   const [won, setWon] = useState(null);
-  const setM = (n) => { setHist((h) => [...h.slice(-30), m]); setMraw(n); setFresh(null); setLast(null); if (anchor !== null && anchor >= n.atoms.length) setAnchor(null); };
-  const undo = () => { if (hist.length) { setMraw(hist[hist.length - 1]); setHist(hist.slice(0, -1)); setFresh(null); setLast(null); setAnchor(null); setMsg(null); } };
+  const [fut, setFut] = useState([]);   // pas annulés, que l'on peut rétablir
+  const setM = (n) => { setHist((h) => [...h.slice(-30), m]); setFut([]); setMraw(n); setFresh(null); setLast(null); if (anchor !== null && anchor >= n.atoms.length) setAnchor(null); };
+  const undo = () => { if (hist.length) { setFut((f) => [...f.slice(-30), m]); setMraw(hist[hist.length - 1]); setHist(hist.slice(0, -1)); setFresh(null); setLast(null); setAnchor(null); setMsg(null); } };
+  const redo = () => { if (fut.length) { setHist((h) => [...h.slice(-30), m]); setMraw(fut[fut.length - 1]); setFut(fut.slice(0, -1)); setFresh(null); setLast(null); setAnchor(null); setMsg(null); } };
+  const keyRef = useRef(null); keyRef.current = { undo, redo };
+  useEffect(() => {   // Ctrl+Z / Ctrl+Y (ou Ctrl+Maj+Z), sauf pendant la saisie d'un texte
+    const k = (e) => { if (!(e.ctrlKey || e.metaKey) || /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || "")) return;
+      const z = e.key.toLowerCase(); if (z === "z" && !e.shiftKey) { e.preventDefault(); keyRef.current.undo(); } else if (z === "y" || (z === "z" && e.shiftKey)) { e.preventDefault(); keyRef.current.redo(); } };
+    window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
+  useEffect(() => { const t = setTimeout(() => { try { localStorage.setItem(MOL_CUR_KEY, JSON.stringify(m)); } catch (e) {} }, 400); return () => clearTimeout(t); }, [m]);   // la molécule en cours est gardée
   const say = (t) => { setMsg(t); if (typeof t === "string" && t.indexOf("✓") === 0) cqSfx("bond"); };
   const elLab = (i, mm) => (mm || m).atoms[i] ? (mm || m).atoms[i].el : "";
   // les boutons d'outils agissent tout de suite sur l'atome sélectionné
@@ -13286,6 +14231,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
         </select>
       </label>
 
+      <FsBox lang={lang}>
       {/* outils */}
       <div className="cq-rx-row" role="toolbar" aria-label={L.molTools}>
         {[["move", "☝ " + MT.move, () => { setTool("move"); say(MT.moveHelp); }], ["add", "＋ " + L.molAdd, doAdd], ["bond", "⟋ " + L.molBond, () => { setTool("bond"); setPend(null); say(MT.bond0); }], ["swap", "⇄ " + L.molSwap, doSwap], ["erase", "⌫ " + L.molErase, doErase]].map(([k, lab, fn]) => (
@@ -13299,7 +14245,8 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
           for (let k = 0; k < 6; k++) n.bonds.push({ a: base + k, b: base + ((k + 1) % 6), o: 1 });
           setM(n);
         }}>⬡</button>
-        <button type="button" className="cq-orb-btn" onClick={undo} disabled={!hist.length}>↶</button>
+        <button type="button" className="cq-orb-btn" onClick={undo} disabled={!hist.length} aria-label={(MCUR_TXT[lang] || MCUR_TXT.fr).undo} title={(MCUR_TXT[lang] || MCUR_TXT.fr).undo}>↶</button>
+        <button type="button" className="cq-orb-btn" onClick={redo} disabled={!fut.length} aria-label={(MCUR_TXT[lang] || MCUR_TXT.fr).redo} title={(MCUR_TXT[lang] || MCUR_TXT.fr).redo}>↷</button>
         <button type="button" className="cq-orb-btn" onClick={() => { setM({ atoms: [], bonds: [] }); }}>{L.molClear}</button>
       </div>
       <div className="cq-rx-row" role="radiogroup" aria-label={L.molElement}>
@@ -13339,6 +14286,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
         </div>;
       })()}
 
+      </FsBox>
       {/* analyse */}
       {fixable && (
         <div className="cq-mol-info">
@@ -13483,7 +14431,13 @@ export default function ChemistryQuest() {
     const g = () => { AU.resumeIfWanted(); window.removeEventListener("pointerdown", g); }; window.addEventListener("pointerdown", g);
     return () => { window.removeEventListener("cq:audio", h); window.removeEventListener("pointerdown", g); };
   }, []);
-  useEffect(() => { if (mode !== "labo") cqCtx(mode); }, [mode]);   // la musique suit l'espace ouvert
+  useEffect(() => { if (mode !== "labo") cqCtx(mode); if (mode === "mol" || mode === "nuc") cqLast({ space: mode }, L.spBuild, lang); if (mode !== "explore" && resume) setResume(null); }, [mode]);
+  const [bkOpen, setBkOpen] = useState(false);
+  // le texte caché pour les moteurs de recherche ne doit pas être relu par les lecteurs d'écran une fois l'application affichée
+  useEffect(() => { try { const s = document.querySelector(".seo"); if (s) s.setAttribute("aria-hidden", "true"); } catch (e) {} }, []);
+  // proposer de reprendre le dernier atelier, sauf si l'app a été ouverte par un lien précis
+  const [resume, setResume] = useState(() => { try { if (DEEP.z || DEEP.mode) return null; const o = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+    return o && o.nav && o.nav.space && Date.now() - o.t < 60 * 86400000 ? o : null; } catch (e) { return null; } });   // la musique suit l'espace ouvert
   const [shareKind, setShareKind] = useState("app");       // "app" | "defi" | "atom"
   const [posterState, setPosterState] = useState("");      // "" | "busy" | "saved" | "shared"
   const closePanel = () => setPanel(null);
@@ -13723,10 +14677,10 @@ export default function ChemistryQuest() {
       <div className="cq-stars" aria-hidden="true" />
 
       <header className="cq-header">
-        <div className="cq-logo">K</div>
+        <svg className="cq-logo cq-logo-emb" viewBox="0 0 240 240" role="img" aria-label="Chemistry Quest" dangerouslySetInnerHTML={{ __html: CQ_EMBLEM }} />
         <div className="cq-head-txt">
           <div className="cq-eyebrow">{L.eyebrow}</div>
-          <h1 className="cq-title">{L.title}</h1>
+          <h1 className="cq-title" aria-label="Chemistry Quest"><span className="cq-t1">Chemistry</span> <span className="cq-t2">Quest</span></h1>
         </div>
         <div className="cq-lang" role="group" aria-label="Language">
           <button className={"cq-lang-btn" + (lang === "fr" ? " on" : "")}
@@ -13750,11 +14704,19 @@ export default function ChemistryQuest() {
         <button className="cq-act" onClick={() => openPanel("share")}>
           <Icon name="qr" size={16} /><span>{L.share}</span>
         </button>
+        <button className="cq-act" onClick={() => setBkOpen(true)} aria-haspopup="dialog">
+          <span aria-hidden="true">💾</span><span>{(BK_TXT[lang] || BK_TXT.fr).btn}</span>
+        </button>
         <button className={"cq-act" + (auOn ? " cq-act-on" : "")} onClick={() => setSoundOpen(true)} aria-haspopup="dialog">
           <span aria-hidden="true">{auOn ? "🎵" : "🔇"}</span><span>{(AU_TXT[lang] || AU_TXT.fr).btn}</span>
         </button>
       </div>
       {soundOpen && <SoundPanel lang={lang} onClose={() => setSoundOpen(false)} />}
+      {bkOpen && <BackupPanel lang={lang} onClose={() => setBkOpen(false)} />}
+      {resume && <div className="cq-resume" role="region" aria-label={(RS_TXT[lang] || RS_TXT.fr).resume}>
+        <span>↩ {(RS_TXT[lang] || RS_TXT.fr).resume}{resume.lang === lang && resume.label ? <>{lang === "fr" ? " : " : ": "}<b>{resume.label}</b></> : null}</span>
+        <button type="button" className="cq-lab-go" onClick={() => { const r = resume; setResume(null); go(r.nav); }}>{(RS_TXT[lang] || RS_TXT.fr).go}</button>
+        <button type="button" className="cq-anim-btn" aria-label="✕" onClick={() => setResume(null)}>✕</button></div>}
 
       {/* BANDEAU : nouvelle version / prête hors connexion */}
       {toast && (
@@ -14039,7 +15001,7 @@ export default function ChemistryQuest() {
         </div>
         {USAGE[Z] && <div className="cq-fact"><b>{L.realLife}</b> {m3(USAGE[Z], USAGE_EN[Z], USAGE_AR[Z])}.</div>}
         {CPK_NAME[sym] && <div className="cq-fact"><b><i className="cq-cpk-dot" style={{ background: MCOL[sym] }} />{L.cpkFiche}</b> {CPK_NAME[sym][lang] || CPK_NAME[sym].fr}. {L.cpkWhy}</div>}
-        {GEO[Z] && <div className="cq-fact"><b>🌍 {L.where}</b> {m3(GEO[Z].fr, GEO[Z].en, GEO[Z].ar)}.</div>}
+        {GEO[Z] && <div className="cq-fact"><b>🌍 {L.where}</b> {m3(GEO[Z].fr, GEO[Z].en, GEO[Z].ar)}.{GW[Z] && <> <button type="button" className="cq-link-chip" onClick={() => go({ space: "labo", lab: { which: "chem", chem: "geo", sub: Z } })}>🗺 {(GW_TXT[lang] || GW_TXT.fr).mapBtn}</button></>}</div>}
         {TECH[Z] && <div className="cq-fact"><b>⚙ {L.techInterest}</b> {m3(TECH[Z].fr, TECH[Z].en, TECH[Z].ar)}.</div>}
         {NOTABLE_ISOTOPES[Z] && <div className="cq-fact"><b>⚛ {L.isotopesLabel}</b> {m3(NOTABLE_ISOTOPES[Z].fr, NOTABLE_ISOTOPES[Z].en, NOTABLE_ISOTOPES[Z].ar)}.</div>}
         {isRadio(Z) && <div className="cq-radio">☢ {L.radioactive}</div>}
@@ -14235,7 +15197,7 @@ export default function ChemistryQuest() {
         <div className="cq-foot-sdg">Soli Deo Gloria</div>
         <a className="cq-foot-priv" href={`confidentialite.html#${lang}`}>{L.privacy}</a>
         <WhatsNew L={L} lang={lang} />
-        <div className="cq-foot-ver" dir="ltr">v{APP_VERSION}</div>
+        <div className="cq-foot-ver" dir="ltr">v{APP_SEMVER}</div>
       </footer>
 
       {/* FENÊTRE : PARTAGER · INSTALLER */}
@@ -15524,6 +16486,72 @@ const CSS = `
 .cq-ma-syn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;}
 .cq-ma-syn .cq-topo{max-height:120px;width:100%;}
 .cq-ma-syn b{font-size:22px;color:#E8C778;}
+.cq-gw-svg{display:block;width:100%;height:auto;max-height:66vh;max-height:66dvh;margin:8px 0;border-radius:12px;background:#0a1734;}
+.cq-fs-on .cq-gw-svg{max-height:78vh;max-height:78dvh;}
+.cq-gw-c{stroke:#0a1734;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;}
+.cq-gw-c.pend{stroke:#b9b4ff;stroke-dasharray:3 2;stroke-width:1.2;}
+.cq-gw-c.ne{stroke:#E8C778;stroke-width:1;stroke-dasharray:2 2;}
+.cq-gw-hl{fill:none;stroke:#fff;stroke-width:2.2;vector-effect:non-scaling-stroke;pointer-events:none;}
+.cq-gw-leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--muted,#aab4cc);margin:4px 0 8px;}
+.cq-gw-leg span{display:inline-flex;align-items:center;gap:6px;}
+.cq-gw-leg i{width:14px;height:14px;border-radius:3px;display:inline-block;border:1px solid #ffffff22;}
+.cq-gw-leg i.pend{border:1.5px dashed #b9b4ff;}
+.cq-gw-rank{display:flex;flex-direction:column;gap:3px;margin:6px 0 10px;}
+.cq-gw-row{display:grid;grid-template-columns:22px minmax(90px,1.2fr) 2fr 58px;align-items:center;gap:8px;padding:4px 6px;border-radius:8px;background:transparent;border:1px solid transparent;color:inherit;font:inherit;font-size:13px;text-align:start;cursor:pointer;}
+.cq-gw-row.on,.cq-gw-row:hover{background:#ffffff0d;border-color:#E8C77855;}
+.cq-gw-oth{cursor:default;opacity:.75;}
+.cq-gw-oth .cq-gw-name{white-space:normal;}
+.cq-gw-town{pointer-events:none;}.cq-gw-town circle{fill:#fff;}.cq-gw-town text{fill:#fff;font-family:'Space Grotesk',sans-serif;paint-order:stroke;stroke:#0a1734;stroke-width:.35px;}
+.cq-gw-n{color:var(--muted,#aab4cc);font-size:11.5px;}
+.cq-gw-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cq-gw-bar{height:10px;background:#ffffff0a;border-radius:5px;overflow:hidden;}
+.cq-gw-bar i{display:block;height:100%;border-radius:5px;}
+.cq-gw-v{text-align:end;font-family:'Space Mono',monospace;font-size:12px;}
+.cq-gw-lvl{margin:4px 0 8px;padding-inline-start:18px;font-size:13px;line-height:1.5;color:var(--muted,#aab4cc);}
+.cq-resume{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0;padding:10px 12px;border:1px solid #E8C77855;border-radius:12px;background:#E8C77812;font-size:14px;}
+.cq-resume span{flex:1 1 200px;}
+.cq-g3-hwrap{overflow-x:auto;max-width:100%;}
+.cq-g3-help{width:100%;border-collapse:collapse;font-size:12.5px;margin:4px 0;}
+.cq-g3-help th,.cq-g3-help td{padding:5px 6px;border-bottom:1px solid #ffffff14;text-align:start;vertical-align:top;}
+.cq-g3-help thead th{color:var(--gold);font-weight:600;}
+.cq-g3-help tbody th{font-weight:600;}
+.cq-gl canvas:focus-visible{outline:2px solid #E8C778;outline-offset:-2px;}
+.cq-gl-meas,.cq-gl-help{position:static;margin:6px 0;}
+.cq-pr-gl{height:380px;}
+.cq-fs-on .cq-pr-gl{height:68vh;height:68dvh;}
+.cq-pr-seq{display:flex;flex-wrap:wrap;gap:3px;align-items:flex-end;margin:4px 0 8px;}
+.cq-pr-aa{position:relative;width:22px;height:24px;border:0;border-radius:5px;color:#0b1020;font:700 12px 'Space Mono',monospace;cursor:pointer;padding:0;margin-top:12px;}
+.cq-pr-aa.on{outline:2px solid #fff;outline-offset:1px;}
+.cq-pr-aa i{position:absolute;top:-13px;left:0;right:0;text-align:center;font:400 9px 'Space Mono',monospace;color:var(--muted,#aab4cc);font-style:normal;}
+.cq-pr-end{font:700 11px 'Space Mono',monospace;color:var(--gold);padding:0 3px 5px;}
+.cq-dt-bench{display:grid;grid-template-columns:minmax(90px,140px) 1fr;gap:10px;align-items:start;margin:8px 0;}
+@media (max-width:420px){.cq-dt-bench{grid-template-columns:1fr;}.cq-dt-sample{max-width:150px;margin:0 auto;}}
+.cq-dt-sample{width:100%;height:auto;display:block;background:#ffffff08;border-radius:12px;}
+.cq-dt-obs{margin:4px 0;padding-inline-start:18px;font-size:14px;line-height:1.5;}
+.cq-dt-sus.out{opacity:.5;text-decoration:line-through;}
+.cq-dt-why{background:#0f1a36;color:inherit;border:1px solid #ffffff22;border-radius:8px;padding:4px 6px;font:inherit;font-size:13px;max-width:100%;}
+.cq-title .cq-t1{font-family:'Space Grotesk',sans-serif;font-weight:600;color:#eef3ff;font-size:.82em;letter-spacing:.01em;}
+.cq-title .cq-t2{font-family:'Cormorant Garamond',serif;font-weight:700;background:linear-gradient(160deg,#b98a32,#f6d985 45%,#fff3cf 55%,#d9ad4f 75%,#a8792a);-webkit-background-clip:text;background-clip:text;color:transparent;}
+.cq-logo.cq-logo-emb{background:none;border:0;box-shadow:none;padding:0;width:46px;height:46px;overflow:visible;}
+.cq-fs-bar{display:flex;justify-content:flex-end;gap:6px;flex-wrap:wrap;margin:2px 0 4px;}
+.cq-fs-on{position:fixed;top:0;right:0;bottom:0;left:0;z-index:65;background:#060c22;overflow:auto;-webkit-overflow-scrolling:touch;
+  padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));}
+.cq-fs-on .cq-fs-bar{position:sticky;top:0;z-index:5;background:#060c22e8;padding:4px 0;margin:0 0 4px;}
+.cq-fs-on .cq-med{height:auto;max-height:78vh;max-height:78dvh;}
+.cq-fs-bare .cq-med{max-height:88vh;max-height:88dvh;}
+.cq-fs-on .cq-gl,.cq-fs-on .cq-mv-gl{height:66vh;height:66dvh;}
+.cq-fs-on .cq-mv-views.two .cq-mv-gl{height:46vh;height:46dvh;}
+.cq-fs-on .cq-rx-svg{max-width:none;max-height:74vh;max-height:74dvh;}
+.cq-fs-on .cq-el-svg{max-width:none;height:auto;max-height:70vh;max-height:70dvh;}
+.cq-fs-bare .cq-el-svg{max-height:84vh;max-height:84dvh;}
+.cq-fs-bare p:not(.cq-fs-keep),.cq-fs-bare .cq-rp-info,.cq-fs-bare .cq-mv-info:not(.cq-fs-keep){display:none;}
+.cq-el-svg{display:block;width:100%;max-width:560px;height:auto;margin:6px auto;}
+.cq-el-eq{text-align:center;font-family:'Space Mono',monospace;font-size:14px;color:#E8C778;margin:6px 0 2px;}
+.cq-el-bond{stroke:#c9d3ea;stroke-opacity:.35;stroke-width:2;}
+.cq-el-void{fill:none;stroke:#E8C778;stroke-width:1.4;stroke-dasharray:3 2.5;}
+.cq-el-q{fill:#E8C778;font-family:'Space Grotesk',sans-serif;paint-order:stroke;stroke:#081130;stroke-width:3px;}
+.cq-el-arr path{fill:none;stroke:#E8C778;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
+.cq-el-cnt .cq-link-chip.ok{border-color:#9df0c5aa;color:#d9fbe9;}
 .cq-rx-svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;}
 .cq-rx-bg{fill:#081130;stroke:#ffffff14;}
 .cq-rx-lbl{fill:#e6ecf8;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;}

@@ -28,6 +28,63 @@ de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — auc
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
 
+## Nouveautés de la version 0.99.2 — « identité visuelle »
+
+- Écran de lancement refait dans `index.html` : emblème et nom Chemistry Quest au premier plan,
+  « Un produit de KOTCHAMI » en bas. Le logo est inséré entre les repères `LOGO-CQ:DEBUT/FIN`
+  (régénérable avec `brand/splash_gen.py`).
+- Nouvelles icônes (`icon-*.png`, `apple-touch-180.png`, `favicon.*`, `icon-1024-playstore.png`)
+  et nouvelle image de partage `social-preview.png`. À publier avec le reste.
+- Cache : `chemistry-quest-v101`.
+
+## Nouveautés de la version 0.99.1 — « audit avant la 1.0 »
+
+- `app.js` compilé en UTF-8 (`charset: "utf8"` dans `_source/build.mjs`) : 1,97 Mo au lieu de 2,53 Mo.
+- `confidentialite.html` mise à jour (fichier « Mon laboratoire », nouvelles informations locales).
+- `manifest.json` : nouvelle description, raccourci « Labo ». `index.html` : bloc SEO marqué `lang="fr"`.
+- Cache : `chemistry-quest-v100` (le numéro interne passe à 100 ; la version affichée est 0.99.1).
+
+## Nouveautés de la version 0.99.0 — « enquête : substance inconnue »
+
+- Labo → Chimie → Chimie appliquée → Enquête : 14 substances, 10 tests, 6 missions, journal
+  observation / hypothèse / conclusion, dangerosité. Cache : `chemistry-quest-v99`.
+
+## Nouveautés de la version 0.98.0 — « protéines en 3D »
+
+- Labo → Chimie → Vivant → Protéines en 3D : crambine (1CRN) et fibre amyloïde Aβ (2BEG),
+  données de la Protein Data Bank (CC0), intégrées à `app.js` (`_source/proteins.json`,
+  régénérable avec `python3 scratch/pdb/gen.py`). Rubans calculés par `viewer3d.js`.
+- Mentions ajoutées dans `THIRD-PARTY-NOTICES.txt`. Cache : `chemistry-quest-v98`.
+
+## Nouveautés de la version 0.97.0 — « manipuler en 3D »
+
+- Vue 3D des molécules : double toucher pour centrer sur un atome, mode 📏 Mesurer (distances et
+  angles), aide 🖐 Gestes, pilotage au clavier (flèches, + et −, 0).
+- Atelier des molécules : bouton ↷ Rétablir, Ctrl+Z / Ctrl+Y, molécule en cours gardée (clé `cq:mol:cur`).
+- Correction : une étiquette vide dans la vue 3D pouvait faire planter la vue au changement d'étiquettes.
+- Cache : `chemistry-quest-v97` (`viewer3d.js` a changé : il est bien dans le zip).
+
+## Nouveautés de la version 0.96.0 — « mon laboratoire et les éléments sur Terre »
+
+- **Bouton 💾 Mon labo** : export et import d'un fichier `chemistry-quest-mon-laboratoire-AAAA-MM-JJ.json`
+  (format 1, versionné), sans compte ni serveur, avec retour à l'état d'avant l'import.
+- **Reprise** : un bandeau propose de rouvrir le dernier atelier (sauf si l'app est ouverte par un lien précis).
+- **Labo → Chimie → Nature et cycles → Les éléments sur Terre** : carte du monde hors connexion,
+  12 éléments, sources USGS 2026 et World Nuclear Association. La carte est intégrée à `app.js`
+  (aucun nouveau fichier à publier). Pour la régénérer : `node scratch/geo/gen.mjs`.
+- Mentions ajoutées dans `THIRD-PARTY-NOTICES.txt` (Natural Earth, world-atlas, i18n-iso-countries).
+- Cache : `chemistry-quest-v96`.
+
+## Nouveautés de la version 0.95.0 — « plein écran et électrons en action »
+
+- **Numérotation** : la version affichée devient `0.95.0` (majeur.mineur.correctif). Le cache
+  garde un numéro entier interne : `chemistry-quest-v95`.
+- **Plein écran** (bouton ⛶) : tous les ateliers de chimie et l'atelier des molécules
+  (2D, Lewis, 3D…), téléphone et ordinateur ; option « Masquer les textes ».
+- **Labo → Chimie → Transformations → Électrons en action** : 8 réactions animées
+  (H₂, NaCl, HCl, MgO, NH₄⁺, chloration du méthane, HCl dans l'eau, NH₃ + BF₃).
+- Formule semi-développée de plusieurs molécules séparées (« H₂O + 6 CH₄ »).
+
 ## Nouveautés de la version 94 — « identité sonore »
 
 - **Bouton 🎵** : thème de Chemistry Quest (cinq notes) qui ouvre la musique, revient dans les
@@ -901,9 +958,14 @@ La compilation produit `../app.js` (réglée pour les navigateurs d'environ 2018
 récents : Android 6+, iOS 12+, Windows 7+ avec un Chrome récent).
 
 Puis **incrémente le numéro de version** du cache dans `service-worker.js`
-(ex. `chemistry-quest-v94` → `v95`) et la constante `APP_VERSION` dans le fichier source
-(affichée en bas de l'app) pour forcer la mise à jour chez les utilisateurs — sinon leur
-navigateur continue d'afficher l'ancienne version en cache.
+(ex. `chemistry-quest-v95` → `v96`) et la constante `APP_VERSION` (numéro de construction
+interne, toujours un entier qui augmente) dans le fichier source, pour forcer la mise à jour
+chez les utilisateurs — sinon leur navigateur continue d'afficher l'ancienne version en cache.
+
+Mets aussi à jour `APP_SEMVER`, la version affichée en bas de l'app, au format
+MAJEUR.MINEUR.CORRECTIF : nouvelle fonctionnalité → 0.96.0 ; simple correction → 0.95.1 ;
+première version stable → 1.0.0. Les anciennes entrées du journal (« 94 ») s'affichent
+automatiquement « 0.94.0 ».
 
 ### Pour changer un numéro de soutien (Wave / NITA / AMANA)
 

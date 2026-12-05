@@ -1,18 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
-  <defs>
-    <radialGradient id="nuc" cx="35%" cy="35%" r="70%">
-      <stop offset="0%" stop-color="#fff7df"/>
-      <stop offset="100%" stop-color="#e8c46a"/>
-    </radialGradient>
-  </defs>
-  <rect width="100" height="100" rx="22" fill="#0b1430"/>
-  <g fill="none" stroke="#e8c46a" stroke-width="2.4">
-    <ellipse cx="50" cy="50" rx="34" ry="14" transform="rotate(-28 50 50)"/>
-    <ellipse cx="50" cy="50" rx="34" ry="14" transform="rotate(28 50 50)"/>
-    <ellipse cx="50" cy="50" rx="34" ry="14" transform="rotate(90 50 50)"/>
-  </g>
-  <circle cx="50" cy="50" r="10" fill="url(#nuc)"/>
-  <circle cx="27" cy="34" r="3.2" fill="#fff7df"/>
-  <circle cx="76" cy="42" r="3.2" fill="#fff7df"/>
-  <circle cx="63" cy="72" r="3.2" fill="#fff7df"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><radialGradient id="ibg" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#1c2f6a"/><stop offset=".65" stop-color="#0e1a40"/><stop offset="1" stop-color="#0b1430"/></radialGradient></defs><rect width="100" height="100" rx="22" fill="url(#ibg)"/><g transform="translate(5.0 6.0) scale(0.3750)"><defs>
+  <linearGradient id="fvg" x1="0" y1="0" x2="0.35" y2="1"><stop offset="0" stop-color="#7a5418"/><stop offset=".22" stop-color="#b98a32"/><stop offset=".46" stop-color="#f6d985"/><stop offset=".55" stop-color="#fff6d8"/><stop offset=".68" stop-color="#eac564"/><stop offset=".88" stop-color="#b3862f"/><stop offset="1" stop-color="#7a5418"/></linearGradient>
+  <linearGradient id="fvo" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a8dff"/><stop offset=".5" stop-color="#8ff0ff"/><stop offset="1" stop-color="#4aa3ff"/></linearGradient>
+  <radialGradient id="fvh" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#20387a"/><stop offset=".7" stop-color="#101d47"/><stop offset="1" stop-color="#0b1430"/></radialGradient>
+  <radialGradient id="fvn" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffffff"/><stop offset=".25" stop-color="#d8fbff"/><stop offset=".55" stop-color="#6fd3e8" stop-opacity=".55"/><stop offset="1" stop-color="#3a8dff" stop-opacity="0"/></radialGradient>
+  <radialGradient id="fvc" cx=".38" cy=".34" r=".7"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#f4d57e"/><stop offset="1" stop-color="#a87a26"/></radialGradient>
+  <clipPath id="fvf"><rect x="-40" y="120" width="320" height="220" transform="rotate(-30 120 120)"/></clipPath>
+  <clipPath id="fvx"><path clip-rule="evenodd" d="M-60 -60 H300 V300 H-60 Z M120.00 42.00 L187.55 81.00 L187.55 159.00 L120.00 198.00 L52.45 159.00 L52.45 81.00 Z"/></clipPath>
+</defs>
+<g class="cq-orbit-back" clip-path="url(#fvx)"><ellipse cx="120" cy="120" rx="104" ry="34" transform="rotate(-30 120 120)" fill="none" stroke="url(#fvo)" stroke-width="5" opacity=".5"/></g>
+<path class="cq-hex" d="M120.00 42.00 L187.55 81.00 L187.55 159.00 L120.00 198.00 L52.45 159.00 L52.45 81.00 Z" fill="url(#fvh)" stroke="url(#fvg)" stroke-width="8" stroke-linejoin="round"/>
+<circle class="cq-ring" cx="120" cy="120" r="44" fill="none" stroke="#6fd3e8" stroke-width="1.6" opacity=".32"/>
+<circle class="cq-glow" cx="120" cy="120" r="30" fill="url(#fvn)"/>
+<circle class="cq-core" cx="120" cy="120" r="10.5" fill="url(#fvc)"/>
+<g class="cq-orbit-front" clip-path="url(#fvf)"><ellipse cx="120" cy="120" rx="104" ry="34" transform="rotate(-30 120 120)" fill="none" stroke="url(#fvo)" stroke-width="6" stroke-linecap="round"/></g>
+<circle class="cq-electron" cx="50.50" cy="179.76" r="8.5" fill="url(#fvc)" stroke="#fff6d8" stroke-width="1.2"/>
+<path class="cq-spark" d="M190 33 C191.6 43 193 44.4 203 46 C193 47.6 191.6 49 190 59 C188.4 49 187 47.6 177 46 C187 44.4 188.4 43 190 33 Z" fill="url(#fvg)"/></g></svg>

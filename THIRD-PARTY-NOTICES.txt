@@ -48,3 +48,25 @@ recoupées avant intégration.
 Polices : Cormorant Garamond, Space Grotesk et Space Mono (licence SIL Open Font License 1.1),
 intégrées à l'application (fichiers font-*.woff2, issus des paquets @fontsource 5.3.0).
 Textes de licence et droits d'auteur : voir OFL-polices.txt.
+
+------------------------------------------------------------------------
+Carte du monde (atelier « Les éléments sur Terre »), intégrée dans app.js
+------------------------------------------------------------------------
+- Contours des pays : Natural Earth, échelle 1:110 000 000 — domaine public
+  (https://www.naturalearthdata.com). Données lues via world-atlas 2.0.2
+  (licence ISC, Copyright 2013-2019 Michael Bostock), puis projetées et simplifiées
+  par Chemistry Quest. Les tracés de frontières ne prennent pas position sur les
+  territoires contestés.
+- Noms des pays en français, anglais et arabe : i18n-iso-countries 7.14.0
+  (licence MIT, Copyright (c) 2016 Michael Wittig), avec quelques noms raccourcis.
+- Chiffres de production : U.S. Geological Survey, Mineral Commodity Summaries 2026
+  et Minerals Yearbook 2019 (domaine public, gouvernement fédéral des États-Unis) ;
+  World Nuclear Association (chiffres cités avec leur source).
+
+------------------------------------------------------------------------
+Protéines (atelier « Protéines en 3D »), intégrées dans app.js
+------------------------------------------------------------------------
+- Coordonnées atomiques : Protein Data Bank (wwPDB), entrées 1CRN (Teeter, PNAS 1984)
+  et 2BEG (Lührs et al., PNAS 2005). Les données de la PDB sont dans le domaine public
+  (CC0 1.0). Fichiers lus depuis les données d'essai des projets NGL (licence MIT)
+  et Biopython, puis réduits aux atomes lourds du premier modèle par Chemistry Quest.
