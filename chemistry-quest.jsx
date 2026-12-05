@@ -3750,7 +3750,7 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "88";
+const APP_VERSION = "89";
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -7182,6 +7182,171 @@ function MetabolismLab({ L, lang, init, onNav }) {
     </div>
   );
 }
+/* ===================== Thermodynamique chimique : enthalpie, entropie, énergie libre ===================== */
+// Énergies moyennes de liaison (kJ/mol) et réactions : [liaisons rompues], [liaisons formées], ΔH tabulé
+const TH_BE = { "C–H": 413, "O=O": 498, "C=O": 799, "O–H": 463, "H–H": 436, "Cl–Cl": 243, "H–Cl": 431, "N≡N": 945, "N–H": 391 };
+const TH_RX = {
+  ch4: { eq: "CH₄ + 2 O₂ → CO₂ + 2 H₂O (gaz)", br: [["C–H", 4], ["O=O", 2]], fo: [["C=O", 2], ["O–H", 4]], exp: -802 },
+  hcl: { eq: "H₂ + Cl₂ → 2 HCl", br: [["H–H", 1], ["Cl–Cl", 1]], fo: [["H–Cl", 2]], exp: -185 },
+  nh3: { eq: "N₂ + 3 H₂ → 2 NH₃", br: [["N≡N", 1], ["H–H", 3]], fo: [["N–H", 6]], exp: -92 },
+  h2o: { eq: "2 H₂ + O₂ → 2 H₂O (gaz)", br: [["H–H", 2], ["O=O", 1]], fo: [["O–H", 4]], exp: -484 },
+};
+// ΔH (kJ/mol) et ΔS (J/(mol·K)) standard
+const TH_G = { melt: [6.01, 22.0], boil: [40.7, 109.0], nh3: [-92.2, -198.7], caco3: [178.3, 160.6], diam: [-1.9, 3.3], glu: [-2803, 259] };
+const TH_TXT = {
+  fr: { tab: "Thermodynamique", sub: { dh: "Enthalpie", ds: "Entropie", dg: "Énergie libre" },
+    hIntro: "Une réaction casse des liaisons (cela coûte de l'énergie) et en forme de nouvelles (cela en libère). La différence est l'enthalpie de réaction ΔH : négative, la réaction dégage de la chaleur (exothermique) ; positive, elle en absorbe (endothermique).",
+    rx: { ch4: "Combustion du méthane", hcl: "Synthèse de HCl", nh3: "Synthèse de l'ammoniac", h2o: "Formation de l'eau" },
+    broken: "Liaisons rompues (énergie absorbée)", formed: "Liaisons formées (énergie libérée)", est: "ΔH estimé avec les énergies de liaison", tab2: "ΔH mesuré (tables)",
+    exo: "exothermique : le système cède de la chaleur", endo: "endothermique : le système absorbe de la chaleur",
+    hNote: "Énergies de liaison moyennes : elles varient un peu d'une molécule à l'autre, d'où un petit écart avec les valeurs mesurées. Valeurs en kJ par mole de réaction.",
+    sIntro: "L'entropie ne mesure pas « le désordre » au sens courant : elle compte le nombre de façons de répartir les particules et leur énergie. Un état réalisable de très nombreuses façons est très probable : c'est vers lui que le système évolue spontanément.",
+    N: "Nombre de particules", left: "Toutes à gauche", ways: "Façons d'avoir moitié-moitié", prob: "Probabilité de les trouver toutes à gauche", one: "1 chance sur",
+    sT: "Avec 2 particules, les trouver toutes à gauche arrive souvent. Avec une mole (6 × 10²³), cela n'arrive jamais en pratique : un gaz remplit spontanément tout l'espace disponible.",
+    ex: "Exemples de variation d'entropie (J/(mol·K))", exs: [["Glace qui fond", "+22"], ["Eau qui s'évapore", "+109"], ["Sel qui se dissout", "+43"], ["N₂ + 3 H₂ → 2 NH₃", "−199"]],
+    exT: "L'entropie augmente quand on passe de solide à liquide à gaz, ou quand le nombre de molécules de gaz augmente ; elle diminue dans la synthèse de l'ammoniac (4 molécules de gaz → 2).",
+    gIntro: "Une réaction est spontanée (thermodynamiquement favorable) si l'énergie libre diminue : ΔG = ΔH − T·ΔS < 0. La température arbitre entre l'enthalpie et l'entropie.",
+    g: { melt: "Fusion de la glace", boil: "Ébullition de l'eau", nh3: "Synthèse de l'ammoniac", caco3: "Calcaire → chaux + CO₂", diam: "Diamant → graphite", glu: "Combustion du glucose" },
+    T: "Température", spont: "spontanée (ΔG < 0)", nons: "non spontanée (ΔG > 0)", cross: "Basculement vers", K: "Constante d'équilibre K = e^(−ΔG/RT)",
+    gT: { melt: "Au-dessus de 0 °C, le terme d'entropie l'emporte : la glace fond. En dessous, c'est l'enthalpie : l'eau gèle.", boil: "Le basculement tombe à 100 °C : la température d'ébullition est celle où ΔG = 0.", nh3: "Spontanée à basse température, plus du tout vers 200 °C et au-delà : c'est pourquoi on travaille sous haute pression, qui compense en déplaçant l'équilibre.",
+      caco3: "Il faut chauffer vers 850 °C pour décomposer le calcaire : c'est ainsi qu'on fabrique la chaux dans les fours.",
+      diam: "ΔG < 0 : le diamant devrait se transformer en graphite… mais la barrière d'énergie est si haute que cela prendrait des milliards d'années. Spontané ne veut pas dire rapide.",
+      glu: "Très spontanée, et pourtant le sucre ne brûle pas tout seul dans l'air : il faut franchir l'énergie d'activation (une flamme), ou une série d'enzymes dans nos cellules." },
+    slow: "Spontané ne veut pas dire rapide : la thermodynamique dit si une réaction peut se faire ; la cinétique dit à quelle vitesse.",
+    gNote: "Calcul : ΔH et ΔS supposés constants avec la température (approximation), valeurs standard des tables. ΔG en kJ/mol.", goKin: "Voir la cinétique", goEq: "Voir les équilibres" },
+  en: { tab: "Thermodynamics", sub: { dh: "Enthalpy", ds: "Entropy", dg: "Free energy" },
+    hIntro: "A reaction breaks bonds (this costs energy) and forms new ones (this releases energy). The difference is the reaction enthalpy ΔH: negative, the reaction gives out heat (exothermic); positive, it takes heat in (endothermic).",
+    rx: { ch4: "Burning methane", hcl: "Making HCl", nh3: "Making ammonia", h2o: "Forming water" },
+    broken: "Bonds broken (energy absorbed)", formed: "Bonds formed (energy released)", est: "ΔH estimated from bond energies", tab2: "Measured ΔH (tables)",
+    exo: "exothermic: the system gives out heat", endo: "endothermic: the system takes in heat",
+    hNote: "Average bond energies: they vary a little from one molecule to another, hence a small gap with measured values. Values in kJ per mole of reaction.",
+    sIntro: "Entropy does not measure “disorder” in the everyday sense: it counts the number of ways to share out the particles and their energy. A state that can be achieved in a huge number of ways is very likely: the system moves towards it spontaneously.",
+    N: "Number of particles", left: "All on the left", ways: "Ways to get half and half", prob: "Probability of finding them all on the left", one: "1 chance in",
+    sT: "With 2 particles, finding them all on the left happens often. With a mole (6 × 10²³), it never happens in practice: a gas spontaneously fills all the space available.",
+    ex: "Examples of entropy change (J/(mol·K))", exs: [["Ice melting", "+22"], ["Water evaporating", "+109"], ["Salt dissolving", "+43"], ["N₂ + 3 H₂ → 2 NH₃", "−199"]],
+    exT: "Entropy increases from solid to liquid to gas, or when the number of gas molecules increases; it decreases in ammonia synthesis (4 gas molecules → 2).",
+    gIntro: "A reaction is spontaneous (thermodynamically favourable) if the free energy decreases: ΔG = ΔH − T·ΔS < 0. Temperature arbitrates between enthalpy and entropy.",
+    g: { melt: "Melting ice", boil: "Boiling water", nh3: "Making ammonia", caco3: "Limestone → lime + CO₂", diam: "Diamond → graphite", glu: "Burning glucose" },
+    T: "Temperature", spont: "spontaneous (ΔG < 0)", nons: "not spontaneous (ΔG > 0)", cross: "Switch-over at", K: "Equilibrium constant K = e^(−ΔG/RT)",
+    gT: { melt: "Above 0 °C the entropy term wins: ice melts. Below, enthalpy wins: water freezes.", boil: "The switch-over falls at 100 °C: the boiling point is where ΔG = 0.", nh3: "Spontaneous at low temperature, no longer around 200 °C and above: that is why high pressure is used, which compensates by shifting the equilibrium.",
+      caco3: "Limestone must be heated to about 850 °C to break down: this is how lime is made in kilns.",
+      diam: "ΔG < 0: diamond should turn into graphite… but the energy barrier is so high it would take billions of years. Spontaneous does not mean fast.",
+      glu: "Very spontaneous, yet sugar does not burn on its own in air: the activation energy must be overcome (a flame), or a series of enzymes in our cells." },
+    slow: "Spontaneous does not mean fast: thermodynamics says whether a reaction can happen; kinetics says how fast.",
+    gNote: "Calculation: ΔH and ΔS assumed constant with temperature (approximation), standard table values. ΔG in kJ/mol.", goKin: "See kinetics", goEq: "See equilibria" },
+  ar: { tab: "الديناميكا الحرارية", sub: { dh: "الإنثالبي", ds: "الإنتروبي", dg: "الطاقة الحرّة" },
+    hIntro: "يكسر التفاعل روابط (وهذا يكلّف طاقة) ويكوّن روابط جديدة (وهذا يحرّر طاقة). والفرق هو إنثالبي التفاعل ΔH: إذا كان سالبًا ينشر التفاعل حرارة (ناشر للحرارة)، وإذا كان موجبًا يمتصّها (ماصّ للحرارة).",
+    rx: { ch4: "احتراق الميثان", hcl: "تخليق HCl", nh3: "تخليق الأمونيا", h2o: "تكوّن الماء" },
+    broken: "الروابط المكسورة (طاقة ممتصّة)", formed: "الروابط المتكوّنة (طاقة محرَّرة)", est: "ΔH المقدَّر بطاقات الروابط", tab2: "ΔH المقيس (الجداول)",
+    exo: "ناشر للحرارة: تعطي الجملة حرارة", endo: "ماصّ للحرارة: تمتصّ الجملة حرارة",
+    hNote: "طاقات روابط متوسّطة: تختلف قليلًا من جزيء لآخر، ومن هنا فرق صغير عن القيم المقيسة. القيم بالكيلوجول لكل مول من التفاعل.",
+    sIntro: "لا يقيس الإنتروبي «الفوضى» بالمعنى الشائع: إنه يعدّ طرق توزيع الجسيمات وطاقتها. الحالة التي يمكن بلوغها بعدد هائل من الطرق محتملة جدًّا: وإليها تتطوّر الجملة تلقائيًّا.",
+    N: "عدد الجسيمات", left: "كلّها في اليسار", ways: "طرق الحصول على النصف والنصف", prob: "احتمال وجودها كلّها في اليسار", one: "فرصة واحدة من",
+    sT: "مع جسيمين، يحدث كثيرًا أن نجدهما في اليسار. ومع مول (6 × 10²³) لا يحدث ذلك عمليًّا أبدًا: يملأ الغاز تلقائيًّا كل الحيّز المتاح.",
+    ex: "أمثلة على تغيّر الإنتروبي (J/(mol·K))", exs: [["انصهار الجليد", "+22"], ["تبخّر الماء", "+109"], ["ذوبان الملح", "+43"], ["N₂ + 3 H₂ → 2 NH₃", "−199"]],
+    exT: "يزداد الإنتروبي من الصلب إلى السائل إلى الغاز، أو حين يزداد عدد جزيئات الغاز؛ وينقص في تخليق الأمونيا (4 جزيئات غاز → 2).",
+    gIntro: "يكون التفاعل تلقائيًّا (ملائمًا من الناحية الحرارية) إذا نقصت الطاقة الحرّة: ΔG = ΔH − T·ΔS < 0. وتحكم درجة الحرارة بين الإنثالبي والإنتروبي.",
+    g: { melt: "انصهار الجليد", boil: "غليان الماء", nh3: "تخليق الأمونيا", caco3: "الكلس → الجير + CO₂", diam: "الماس → الغرافيت", glu: "احتراق الغلوكوز" },
+    T: "درجة الحرارة", spont: "تلقائي (ΔG < 0)", nons: "غير تلقائي (ΔG > 0)", cross: "الانقلاب عند", K: "ثابت التوازن K = e^(−ΔG/RT)",
+    gT: { melt: "فوق 0 °C يغلب حدّ الإنتروبي: ينصهر الجليد. وتحتها يغلب الإنثالبي: يتجمّد الماء.", boil: "يقع الانقلاب عند 100 °C: فدرجة الغليان هي التي يكون فيها ΔG = 0.", nh3: "تلقائي عند الحرارة المنخفضة، ولم يعد كذلك نحو 200 °C وما فوق: لذلك يُعمل تحت ضغط مرتفع يعوّض بإزاحة التوازن.",
+      caco3: "يجب تسخين الكلس نحو 850 °C ليتفكّك: هكذا يُصنع الجير في الأفران.",
+      diam: "ΔG < 0: يُفترض أن يتحوّل الماس إلى غرافيت… لكن حاجز الطاقة مرتفع جدًّا بحيث يستغرق ذلك مليارات السنين. التلقائي لا يعني السريع.",
+      glu: "تلقائي جدًّا، ومع ذلك لا يحترق السكّر وحده في الهواء: يجب تجاوز طاقة التنشيط (لهب)، أو سلسلة إنزيمات في خلايانا." },
+    slow: "التلقائي لا يعني السريع: الديناميكا الحرارية تقول هل يمكن أن يحدث التفاعل، والحركية تقول بأي سرعة.",
+    gNote: "الحساب: ΔH وΔS مفترضان ثابتين مع الحرارة (تقريب)، وقيم قياسية من الجداول. ΔG بـ kJ/mol.", goKin: "شاهد الحركية", goEq: "شاهد التوازنات" },
+};
+const thNum = (v, d, lang) => v.toFixed(d).replace(".", lang === "en" ? "." : ",").replace("-", "−");
+function ThEnthalpy({ X, lang }) {
+  const [r, setR] = useState("ch4"); const R = TH_RX[r];
+  const sum = (l) => l.reduce((a, [b, n]) => a + TH_BE[b] * n, 0), B = sum(R.br), F = sum(R.fo), dH = B - F, cl = lang === "fr" ? " :" : ":";
+  const sc = 150 / Math.max(B, F), y0 = 170;
+  return (<>
+    <p className="cq-lab-intro">{X.hIntro}</p>
+    <div className="cq-rx-row cq-wi-btns">{Object.keys(TH_RX).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (r === k ? " on" : "")} aria-pressed={r === k} onClick={() => setR(k)}>{X.rx[k]}</button>)}</div>
+    <p className="cq-mr-eq" dir="ltr" style={{ textAlign: "center" }}>{R.eq}</p>
+    <svg viewBox="0 0 340 190" className="cq-rx-svg" role="img" aria-label={X.est} dir="ltr">
+      <line x1="20" x2="320" y1={y0} y2={y0} stroke="#ffffff40" />
+      <rect x="50" y={y0 - B * sc} width="70" height={B * sc} rx="4" fill="#ff5a5a99" /><text x="85" y={y0 - B * sc - 5} textAnchor="middle" fontSize="10" fill="#ff9b9b">+{B}</text>
+      <rect x="140" y={y0 - F * sc} width="70" height={F * sc} rx="4" fill="#3fcf6a99" /><text x="175" y={y0 - F * sc - 5} textAnchor="middle" fontSize="10" fill="#9df0c5">−{F}</text>
+      <text x="85" y="183" textAnchor="middle" fontSize="8.5" fill="#c9d3ea">⚡ +</text><text x="175" y="183" textAnchor="middle" fontSize="8.5" fill="#c9d3ea">⚡ −</text>
+      <rect x="235" y={y0 - Math.abs(dH) * sc} width="70" height={Math.abs(dH) * sc} rx="4" fill={dH < 0 ? "#6FD3E8aa" : "#ff9b4aaa"} /><text x="270" y={y0 - Math.abs(dH) * sc - 5} textAnchor="middle" fontSize="10" fill="#E8C778">ΔH = {thNum(dH, 0, lang)}</text><text x="270" y="183" textAnchor="middle" fontSize="8.5" fill="#c9d3ea">ΔH</text>
+    </svg>
+    <div className="cq-mb-cnt">
+      <div className="cq-mb-c" style={{ borderColor: "#ff5a5a" }}><span>{X.broken}</span><b dir="ltr" style={{ fontSize: 12 }}>{R.br.map(([b, n]) => `${n} × ${b} (${TH_BE[b]})`).join(" + ")}</b></div>
+      <div className="cq-mb-c" style={{ borderColor: "#3fcf6a" }}><span>{X.formed}</span><b dir="ltr" style={{ fontSize: 12 }}>{R.fo.map(([b, n]) => `${n} × ${b} (${TH_BE[b]})`).join(" + ")}</b></div>
+    </div>
+    <p className="cq-mol-status ok" aria-live="polite">{X.est}{cl} <b dir="ltr">{thNum(dH, 0, lang)} kJ/mol</b> · {X.tab2}{cl} <b dir="ltr">{thNum(R.exp, 0, lang)} kJ/mol</b></p>
+    <p className="cq-nz-txt">{dH < 0 ? X.exo : X.endo}</p>
+    <p className="cq-nrg-src">{X.hNote}</p>
+  </>);
+}
+function thBinom(n, k) { let r = 1; for (let i = 1; i <= k; i++) r = (r * (n - k + i)) / i; return r; }
+function ThEntropy({ X, lang }) {
+  const [N, setN] = useState(4), [tick, setTick] = useState(0); const pos = useRef([]); const box = useRef(null);
+  useEffect(() => { pos.current = Array.from({ length: N }, () => ({ x: 10 + Math.random() * 140, y: 10 + Math.random() * 100, vx: (Math.random() - 0.5) * 3, vy: (Math.random() - 0.5) * 3 })); }, [N]);
+  useEffect(() => { let raf, vis = true, io; try { io = new IntersectionObserver((e) => { vis = e[0].isIntersecting; }); box.current && io.observe(box.current); } catch (e) {}
+    const f = () => { if (vis) { for (const p of pos.current) { p.x += p.vx; p.y += p.vy; if (p.x < 6 || p.x > 314) p.vx *= -1; if (p.y < 6 || p.y > 114) p.vy *= -1; p.x = Math.max(6, Math.min(314, p.x)); p.y = Math.max(6, Math.min(114, p.y)); } setTick((t) => t + 1); } raf = requestAnimationFrame(f); };
+    raf = requestAnimationFrame(f); return () => { cancelAnimationFrame(raf); if (io) io.disconnect(); }; }, []);
+  const nl = pos.current.filter((p) => p.x < 160).length, W = thBinom(N, Math.floor(N / 2)), P = Math.pow(2, N);
+  const big = (v) => (v >= 1e6 ? (() => { const [m, e] = v.toExponential(1).split("e+"); return m.replace(".", lang === "en" ? "." : ",") + " × 10" + e.split("").map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join(""); })() : Math.round(v).toLocaleString(lang === "en" ? "en-US" : lang === "ar" ? "ar-u-nu-latn" : "fr-FR"));
+  const cl = lang === "fr" ? " :" : ":";
+  return (<>
+    <p className="cq-lab-intro">{X.sIntro}</p>
+    <svg ref={box} viewBox="0 0 320 120" className="cq-rx-svg" role="img" aria-label={X.N + " " + N} dir="ltr">
+      <rect x="1" y="1" width="318" height="118" rx="8" fill="#0d1426" stroke="#ffffff30" /><line x1="160" y1="1" x2="160" y2="119" stroke="#ffffff22" strokeDasharray="4 4" />
+      {pos.current.map((p, i) => <circle key={i} cx={p.x} cy={p.y} r="5" fill={p.x < 160 ? "#4f8cff" : "#E8C778"} />)}
+      <text x="80" y="114" textAnchor="middle" fontSize="10" fill="#4f8cff">{nl}</text><text x="240" y="114" textAnchor="middle" fontSize="10" fill="#E8C778">{N - nl}</text>
+    </svg>
+    <label className="cq-po-rot"><span>{X.N}</span><input type="range" min="2" max="60" step="1" value={N} onChange={(e) => setN(+e.target.value)} aria-label={X.N} /><b dir="ltr">{N}</b></label>
+    <div className="cq-kn-fr" dir="ltr"><div><span>{X.left}</span><b>1</b></div><div><span>{X.ways}</span><b>{big(W)}</b></div></div>
+    <p className="cq-mol-status ok" aria-live="polite">{X.prob}{cl} <b dir="ltr">{X.one} {big(P)}</b></p>
+    <p className="cq-nz-txt">{X.sT}</p>
+    <p className="cq-mol-name">{X.ex}</p>
+    <div className="cq-mb-cnt">{X.exs.map(([l, v]) => <div key={l} className="cq-mb-c" style={{ borderColor: v[0] === "+" ? "#ff9b4a" : "#6FD3E8" }}><span>{l}</span><b dir="ltr" style={{ color: v[0] === "+" ? "#ff9b4a" : "#6FD3E8" }}>{v}</b></div>)}</div>
+    <p className="cq-nz-txt">{X.exT}</p>
+  </>);
+}
+function ThFree({ X, lang, onNav }) {
+  const [g, setG] = useState("melt"), [tc, setTc] = useState(25);
+  const [dH, dS] = TH_G[g], T = tc + 273.15, dG = dH - (T * dS) / 1000, Tx = dS !== 0 ? (dH * 1000) / dS : null, cl = lang === "fr" ? " :" : ":";
+  const xs = (t) => 34 + ((t + 50) / 1250) * 290;
+  const gl = (t) => dH - ((t + 273.15) * dS) / 1000;
+  const vals = [gl(-50), gl(1200)], lo = Math.min(0, ...vals), hi = Math.max(0, ...vals), ys = (v) => 120 - ((v - lo) / (hi - lo || 1)) * 100;
+  const K = Math.exp((-dG * 1000) / (8.314 * T));
+  const kTxt = !isFinite(K) ? "> 10³⁰⁸" : K === 0 ? "< 10⁻³⁰⁸" : K > 1e6 || K < 1e-6 ? (() => { const [m, e] = K.toExponential(1).split("e"); return m.replace(".", lang === "en" ? "." : ",") + " × 10" + e.replace("+", "").replace("-", "⁻").split("").map((d) => (d === "⁻" ? d : "⁰¹²³⁴⁵⁶⁷⁸⁹"[d])).join(""); })() : thNum(K, K < 10 ? 3 : 0, lang);
+  return (<>
+    <p className="cq-lab-intro">{X.gIntro}</p>
+    <div className="cq-rx-row cq-wi-btns">{Object.keys(TH_G).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (g === k ? " on" : "")} aria-pressed={g === k} onClick={() => setG(k)}>{X.g[k]}</button>)}</div>
+    <p className="cq-mr-eq" dir="ltr" style={{ textAlign: "center" }}>ΔH = {thNum(dH, dH > 100 || dH < -100 ? 0 : 1, lang)} kJ/mol · ΔS = {thNum(dS, 1, lang)} J/(mol·K)</p>
+    <svg viewBox="0 0 340 140" className="cq-rx-svg" role="img" aria-label="ΔG" dir="ltr">
+      <rect x="34" y={ys(0)} width="290" height={120 - ys(0)} fill="#3fcf6a14" /><rect x="34" y="20" width="290" height={Math.max(0, ys(0) - 20)} fill="#ff5a5a10" />
+      <line x1="34" x2="324" y1={ys(0)} y2={ys(0)} stroke="#ffffff60" /><text x="30" y={ys(0) + 3} textAnchor="end" fontSize="8" fill="#8d9bb8">0</text>
+      <line x1={xs(-50)} y1={ys(vals[0])} x2={xs(1200)} y2={ys(vals[1])} stroke="#E8C778" strokeWidth="2.2" />
+      {Tx !== null && Tx - 273.15 > -50 && Tx - 273.15 < 1200 && <circle cx={xs(Tx - 273.15)} cy={ys(0)} r="4" fill="#ff9b4a" />}
+      <circle cx={xs(tc)} cy={ys(dG)} r="5" fill="#fff" />
+      {[0, 250, 500, 750, 1000].map((t) => <text key={t} x={xs(t)} y="134" textAnchor="middle" fontSize="8" fill="#8d9bb8">{t}</text>)}
+      <text x="324" y="14" textAnchor="end" fontSize="8.5" fill="#8d9bb8">°C →</text><text x="38" y="14" fontSize="8.5" fill="#8d9bb8">ΔG</text>
+      <text x="320" y="116" textAnchor="end" fontSize="8" fill="#3fcf6a">ΔG &lt; 0</text><text x="320" y="30" textAnchor="end" fontSize="8" fill="#ff9b9b">ΔG &gt; 0</text>
+    </svg>
+    <label className="cq-po-rot"><span>{X.T}</span><input type="range" min="-50" max="1200" step="5" value={tc} onChange={(e) => setTc(+e.target.value)} aria-label={X.T} /><b dir="ltr">{tc} °C</b></label>
+    <p className={"cq-mol-status " + (dG < 0 ? "ok" : "")} aria-live="polite"><span dir="ltr">ΔG = {thNum(dG, Math.abs(dG) < 10 ? 2 : 0, lang)} kJ/mol</span>{cl} {dG < 0 ? X.spont : X.nons}{Tx !== null && Tx > 0 ? <> · {X.cross} <span dir="ltr">{Math.round(Tx - 273.15)} °C</span></> : null}</p>
+    {!["melt", "boil"].includes(g) && <p className="cq-nz-txt">{X.K}{cl} <b dir="ltr">{kTxt}</b></p>}
+    <p className="cq-nz-txt">{X.gT[g]}</p>
+    <p className="cq-nz-txt"><b>{X.slow}</b></p>
+    {onNav && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "kin", sub: "ea" } })}>↗ {X.goKin}</button><button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "eqb", sub: "lc" } })}>↗ {X.goEq}</button></div>}
+    <p className="cq-nrg-src">{X.gNote}</p>
+  </>);
+}
+function ThermoLab({ L, lang, init, onNav }) {
+  const X = TH_TXT[lang] || TH_TXT.fr;
+  const [k, setK] = useState(["dh", "ds", "dg"].includes(init) ? init : "dh");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["dh", "ds", "dg"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{X.sub[x]}</button>)}</div>
+      {k === "dh" ? <ThEnthalpy X={X} lang={lang} /> : k === "ds" ? <ThEntropy X={X} lang={lang} /> : <ThFree X={X} lang={lang} onNav={onNav} />}
+    </div>
+  );
+}
 function RedoxLab({ L, lang }) {
   const [metal, setMetal] = useState("Zn"), [sol, setSol] = useState("Cu"), [t, setT] = useState(0), [run, setRun] = useState(false), [pred, setPred] = useState(null);
   const [pa, setPa] = useState("Zn"), [pb, setPb] = useState("Cu"), [closed, setClosed] = useState(false);
@@ -10384,7 +10549,7 @@ function ActiveLab({ L, lang, onMol }) {
 
 const CHEM_GROUPS = [
   ["struct", { fr: "Structure", en: "Structure", ar: "البنية" }, ["mv", "lw", "vs", "po", "fm", "cb", "iso"]],
-  ["rx", { fr: "Transformations", en: "Transformations", ar: "التحوّلات" }, ["eq", "kin", "eqb", "ester", "redox"]],
+  ["rx", { fr: "Transformations", en: "Transformations", ar: "التحوّلات" }, ["eq", "th", "kin", "eqb", "ester", "redox"]],
   ["sol", { fr: "Solutions et conditions", en: "Solutions and conditions", ar: "المحاليل والظروف" }, ["sol", "tit", "cond"]],
   ["bio", { fr: "Vivant", en: "Life", ar: "الحياة" }, ["aa", "enz", "met", "na", "lp", "gl", "ma"]],
   ["nat", { fr: "Nature et cycles", en: "Nature and cycles", ar: "الطبيعة والدورات" }, ["cy"]],
@@ -10392,7 +10557,7 @@ const CHEM_GROUPS = [
 function ChemLab({ L, lang, onMol, init, onNav }) {
   const [exp, setExp] = useState((init && init.chem) || "eq"), [vsInit, setVsInit] = useState((init && init.vs) || null);
   const sub = init && init.sub;
-  const lab = { met: "🔥 " + (MB_TXT[lang] || MB_TXT.fr).tab, eqb: "⇌ " + (EB_TXT[lang] || EB_TXT.fr).tab, enz: "🔑 " + (EZ_TXT[lang] || EZ_TXT.fr).tab, kin: "⏱ " + (KN_TXT[lang] || KN_TXT.fr).tab, cy: "♻ " + (CY_TXT[lang] || CY_TXT.fr).tab, mv: "🔭 " + (MV_TXT[lang] || MV_TXT.fr).tab, eq: "⚖ " + L.eqTab, lw: "e⁻ " + (LW_TXT[lang] || LW_TXT.fr).tab, vs: "📐 " + (VS_TXT[lang] || VS_TXT.fr).tab, po: "δ± " + (PO_TXT[lang] || PO_TXT.fr).tab, fm: "🧲 " + (FM_TXT[lang] || FM_TXT.fr).tab,
+  const lab = { th: "🌡 " + (TH_TXT[lang] || TH_TXT.fr).tab, met: "🔥 " + (MB_TXT[lang] || MB_TXT.fr).tab, eqb: "⇌ " + (EB_TXT[lang] || EB_TXT.fr).tab, enz: "🔑 " + (EZ_TXT[lang] || EZ_TXT.fr).tab, kin: "⏱ " + (KN_TXT[lang] || KN_TXT.fr).tab, cy: "♻ " + (CY_TXT[lang] || CY_TXT.fr).tab, mv: "🔭 " + (MV_TXT[lang] || MV_TXT.fr).tab, eq: "⚖ " + L.eqTab, lw: "e⁻ " + (LW_TXT[lang] || LW_TXT.fr).tab, vs: "📐 " + (VS_TXT[lang] || VS_TXT.fr).tab, po: "δ± " + (PO_TXT[lang] || PO_TXT.fr).tab, fm: "🧲 " + (FM_TXT[lang] || FM_TXT.fr).tab,
     ester: "⚗ " + L.ceEster, tit: "💧 " + L.tiTab, cond: "🌡 " + L.cdTab, sol: "🧪 " + L.soTab, redox: "⚡ " + L.rdTab, aa: "🧬 " + (AA_TXT[lang] || AA_TXT.fr).tab, na: "🧬 " + (NA_TXT[lang] || NA_TXT.fr).tab, cb: "± " + (CB_TXT[lang] || CB_TXT.fr).tab, iso: "⇄ " + (IS_TXT[lang] || IS_TXT.fr).tab, lp: "🫧 " + (LP_TXT[lang] || LP_TXT.fr).tab, gl: "🍬 " + (GL_TXT[lang] || GL_TXT.fr).tab, ma: "💊 " + (MA_TXT[lang] || MA_TXT.fr).tab };
   const grp = CHEM_GROUPS.find((g) => g[2].includes(exp)) || CHEM_GROUPS[1];
   return (
@@ -10403,12 +10568,13 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
       <div className="cq-rx-tabs" role="tablist">
         {grp[2].map((k) => <button key={k} type="button" role="tab" aria-selected={exp === k} className={"cq-orb-btn" + (exp === k ? " on" : "")} onClick={() => { if (k === "vs") setVsInit(null); setExp(k); }}>{lab[k]}</button>)}
       </div>
-      {exp === "met" ? <MetabolismLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "eqb" ? <EquilibriumLab L={L} lang={lang} init={sub} /> : exp === "enz" ? <EnzymeLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "kin" ? <KineticsLab L={L} lang={lang} init={sub} /> : exp === "cy" ? <CycleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "mv" ? <MolViewerLab L={L} lang={lang} onMol={onMol} onNav={onNav} /> : exp === "eq" ? <EquationLab L={L} lang={lang} /> : exp === "aa" ? <AminoLab L={L} lang={lang} onMol={onMol} init={sub} /> : exp === "na" ? <NucleicLab L={L} lang={lang} init={sub} /> : exp === "cb" ? <ChargesLab L={L} lang={lang} init={sub} /> : exp === "iso" ? <IsomerLab L={L} lang={lang} init={sub} /> : exp === "lp" ? <LipidLab L={L} lang={lang} init={sub} /> : exp === "gl" ? <CarbLab L={L} lang={lang} init={sub} /> : exp === "ma" ? <ActiveLab L={L} lang={lang} onMol={onMol} /> : exp === "lw" ? <LewisLab L={L} lang={lang} onMol={onMol} init={init && init.lw} onShape={(n, m, f) => { setVsInit({ n, m, f }); setExp("vs"); }} /> : exp === "po" ? <PolarityLab L={L} lang={lang} init={sub} /> : exp === "fm" ? <ForcesLab L={L} lang={lang} init={sub} /> : exp === "vs" ? <ShapeLab key={vsInit ? vsInit.f : "free"} L={L} lang={lang} init={vsInit} /> : exp === "ester" ? <EsterLab L={L} lang={lang} onMol={onMol} /> : exp === "tit" ? <TitrationLab L={L} lang={lang} /> : exp === "cond" ? <ConditionsLab L={L} lang={lang} /> : exp === "sol" ? <SolutionsLab L={L} lang={lang} /> : <RedoxLab L={L} lang={lang} />}
+      {exp === "th" ? <ThermoLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "met" ? <MetabolismLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "eqb" ? <EquilibriumLab L={L} lang={lang} init={sub} /> : exp === "enz" ? <EnzymeLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "kin" ? <KineticsLab L={L} lang={lang} init={sub} /> : exp === "cy" ? <CycleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "mv" ? <MolViewerLab L={L} lang={lang} onMol={onMol} onNav={onNav} /> : exp === "eq" ? <EquationLab L={L} lang={lang} /> : exp === "aa" ? <AminoLab L={L} lang={lang} onMol={onMol} init={sub} /> : exp === "na" ? <NucleicLab L={L} lang={lang} init={sub} /> : exp === "cb" ? <ChargesLab L={L} lang={lang} init={sub} /> : exp === "iso" ? <IsomerLab L={L} lang={lang} init={sub} /> : exp === "lp" ? <LipidLab L={L} lang={lang} init={sub} /> : exp === "gl" ? <CarbLab L={L} lang={lang} init={sub} /> : exp === "ma" ? <ActiveLab L={L} lang={lang} onMol={onMol} /> : exp === "lw" ? <LewisLab L={L} lang={lang} onMol={onMol} init={init && init.lw} onShape={(n, m, f) => { setVsInit({ n, m, f }); setExp("vs"); }} /> : exp === "po" ? <PolarityLab L={L} lang={lang} init={sub} /> : exp === "fm" ? <ForcesLab L={L} lang={lang} init={sub} /> : exp === "vs" ? <ShapeLab key={vsInit ? vsInit.f : "free"} L={L} lang={lang} init={vsInit} /> : exp === "ester" ? <EsterLab L={L} lang={lang} onMol={onMol} /> : exp === "tit" ? <TitrationLab L={L} lang={lang} /> : exp === "cond" ? <ConditionsLab L={L} lang={lang} /> : exp === "sol" ? <SolutionsLab L={L} lang={lang} /> : <RedoxLab L={L} lang={lang} />}
     </div>
   );
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["89", { fr: "Thermodynamique chimique : enthalpie de réaction calculée avec les énergies de liaison et comparée aux tables, entropie comme nombre de façons (particules qui se répartissent, probabilités), énergie libre ΔG = ΔH − TΔS selon la température (fusion, ébullition, ammoniac, calcaire, diamant, glucose) et lien avec K ; spontané n'est pas rapide.", en: "Chemical thermodynamics: reaction enthalpy computed from bond energies and compared with tables, entropy as a number of ways (particles spreading out, probabilities), free energy ΔG = ΔH − TΔS versus temperature (melting, boiling, ammonia, limestone, diamond, glucose) and link with K; spontaneous is not fast.", ar: "الديناميكا الحرارية الكيميائية: إنثالبي التفاعل محسوبًا بطاقات الروابط ومقارنًا بالجداول، والإنتروبي كعدد طرق (توزّع الجسيمات والاحتمالات)، والطاقة الحرّة ΔG = ΔH − TΔS بدلالة الحرارة (الانصهار والغليان والأمونيا والكلس والماس والغلوكوز) والعلاقة بـK؛ التلقائي ليس سريعًا." }],
   ["88", { fr: "Métabolisme : respiration cellulaire étape par étape (glycolyse, oxydation du pyruvate, cycle de Krebs, chaîne respiratoire) avec compteurs d'ATP, NADH, FADH₂, CO₂ et carbones suivis ; fermentations lactique et alcoolique ; photosynthèse (phase lumineuse, cycle de Calvin) et facteurs limitants, plantes C3 et C4 (mil, sorgho).", en: "Metabolism: cellular respiration step by step (glycolysis, pyruvate oxidation, Krebs cycle, respiratory chain) with counters for ATP, NADH, FADH₂, CO₂ and tracked carbons; lactic and alcoholic fermentation; photosynthesis (light phase, Calvin cycle) and limiting factors, C3 and C4 plants (millet, sorghum).", ar: "الأيض: التنفّس الخلوي مرحلةً مرحلة (تحلّل السكّر، أكسدة البيروفات، دورة كريبس، السلسلة التنفّسية) مع عدّادات ATP وNADH وFADH₂ وCO₂ وذرّات الكربون المتتبَّعة؛ التخمّر اللبني والكحولي؛ التركيب الضوئي (المرحلة الضوئية ودورة كالفن) والعوامل المحدِّدة، ونباتات C3 وC4 (الدخن والذرة الرفيعة)." }],
   ["87", { fr: "Équilibres chimiques : équilibre dynamique (vitesses aller et retour, K = k₁/k₂), quotient de réaction Q comparé à K avec H₂ + I₂ ⇌ 2 HI (couleur du diiode, calcul exact de l'équilibre), principe de Le Chatelier avec la synthèse de l'ammoniac (température, pression, catalyseur, compromis industriel).", en: "Chemical equilibria: dynamic equilibrium (forward and reverse rates, K = k₁/k₂), reaction quotient Q against K with H₂ + I₂ ⇌ 2 HI (iodine colour, exact equilibrium calculation), Le Chatelier's principle with ammonia synthesis (temperature, pressure, catalyst, industrial compromise).", ar: "التوازنات الكيميائية: التوازن الديناميكي (السرعتان المباشرة والعكسية، K = k₁/k₂)، وخارج التفاعل Q مقارنةً بـK مع H₂ + I₂ ⇌ 2 HI (لون اليود وحساب دقيق للتوازن)، ومبدأ لوشاتلييه مع تخليق الأمونيا (الحرارة والضغط والمحفّز والحلّ الوسط الصناعي)." }],
   ["86", { fr: "Enzymes : site actif et spécificité (la saccharase coupe le saccharose mais pas le lactose), saturation de Michaelis-Menten et inhibiteurs compétitifs ou non, effet de la température (dénaturation, Taq polymérase des sources chaudes) et du pH (pepsine, amylase, trypsine).", en: "Enzymes: active site and specificity (sucrase cuts sucrose but not lactose), Michaelis-Menten saturation and competitive or non-competitive inhibitors, effect of temperature (denaturation, hot-spring Taq polymerase) and pH (pepsin, amylase, trypsin).", ar: "الإنزيمات: الموقع النشط والنوعية (يقطع السكّراز السكّروز لا اللاكتوز)، وتشبّع ميكايليس-منتن والمثبّطات التنافسية وغير التنافسية، وأثر الحرارة (التمسّخ وبوليميراز Taq للينابيع الحارّة) والـpH (البيبسين والأميلاز والتربسين)." }],

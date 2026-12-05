@@ -27,6 +27,17 @@ de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — auc
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
 
+## Nouveautés de la version 89 — « thermodynamique »
+
+- **Labo → Chimie → Transformations → 🌡 Thermodynamique**, trois onglets :
+  - **Enthalpie** : ΔH calculé avec les énergies de liaison (méthane, HCl, ammoniac, eau) et comparé
+    aux valeurs mesurées (−802 / −802, −183 / −185, −93 / −92, −482 / −484 kJ/mol).
+  - **Entropie** : particules qui se répartissent, nombre de façons et probabilités (sans
+    l'explication simpliste du « désordre ») ; exemples de ΔS.
+  - **Énergie libre** : ΔG = ΔH − TΔS selon la température, température de basculement (0 °C,
+    100 °C, 191 °C, 837 °C), lien avec K ; diamant et glucose : spontané n'est pas rapide.
+- Cache : `chemistry-quest-v89`.
+
 ## Nouveautés de la version 88 — « métabolisme »
 
 - **Labo → Chimie → Vivant → 🔥 Métabolisme**, deux onglets :
@@ -841,7 +852,7 @@ La compilation produit `../app.js` (réglée pour les navigateurs d'environ 2018
 récents : Android 6+, iOS 12+, Windows 7+ avec un Chrome récent).
 
 Puis **incrémente le numéro de version** du cache dans `service-worker.js`
-(ex. `chemistry-quest-v88` → `v89`) et la constante `APP_VERSION` dans le fichier source
+(ex. `chemistry-quest-v89` → `v90`) et la constante `APP_VERSION` dans le fichier source
 (affichée en bas de l'app) pour forcer la mise à jour chez les utilisateurs — sinon leur
 navigateur continue d'afficher l'ancienne version en cache.
 
