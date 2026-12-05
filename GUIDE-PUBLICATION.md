@@ -28,6 +28,15 @@ de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — auc
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
 
+## Nouveautés de la version 0.99.3 — « fiole hexagonale »
+
+- Nouvel emblème (une fiole dont le corps est un hexagone) : écran de lancement, en-tête,
+  toutes les icônes et l'image de partage sont remplacés. Remplace bien **tous** les fichiers
+  `icon-*.png`, `apple-touch-180.png`, `favicon.*`, `social-preview.png` et `index.html`.
+- L'écran de lancement signe « Un produit de KOTCHAMI RUCHE », avec le monogramme K au-dessus.
+- L'ancienne identité est conservée dans le dossier `archives/` du paquet d'identité.
+- Cache : `chemistry-quest-v102`.
+
 ## Nouveautés de la version 0.99.2 — « identité visuelle »
 
 - Écran de lancement refait dans `index.html` : emblème et nom Chemistry Quest au premier plan,
