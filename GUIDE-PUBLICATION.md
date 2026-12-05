@@ -27,6 +27,286 @@ de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — auc
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
 
+## Nouveautés de la version 88 — « métabolisme »
+
+- **Labo → Chimie → Vivant → 🔥 Métabolisme**, deux onglets :
+  - **Respiration** : 5 étapes (glucose, glycolyse, oxydation du pyruvate, cycle de Krebs, chaîne
+    respiratoire) avec le lieu dans la cellule, l'équation et les compteurs ATP, NADH, FADH₂, CO₂,
+    carbones restants (≈ 32 ATP) ; sans oxygène : fermentations lactique et alcoolique (2 ATP).
+  - **Photosynthèse** : phase lumineuse et cycle de Calvin ; facteurs limitants (lumière, CO₂,
+    température) pour une plante C3 (blé, riz) et une plante C4 (mil, sorgho, maïs).
+- Cache : `chemistry-quest-v88`.
+
+## Nouveautés de la version 87 — « équilibres chimiques »
+
+- **Labo → Chimie → Transformations → ⇌ Équilibres**, trois onglets :
+  - **Équilibre dynamique** : A ⇌ B, vitesses aller et retour qui deviennent égales, K = k₁/k₂.
+  - **Q et K** : H₂ + I₂ ⇌ 2 HI (K = 54 vers 430 °C), sens d'évolution prévu par Q, calcul exact
+    de l'équilibre, couleur violette du diiode.
+  - **Le Chatelier** : synthèse de l'ammoniac (température, pression, catalyseur, retrait de NH₃) ;
+    % de NH₃ calculé (Gillespie-Beattie) et compromis industriel.
+- Cache : `chemistry-quest-v87`.
+
+## Nouveautés de la version 86 — « enzymes »
+
+- **Labo → Chimie → Vivant → 🔑 Enzymes**, trois onglets :
+  - **Site actif** : la saccharase coupe le saccharose (forme complémentaire) mais pas le lactose
+    ni le maltose (spécificité) ; complexe enzyme-substrat, ajustement induit, enzyme régénérée.
+  - **Saturation et inhibition** : courbe de Michaelis-Menten (Vmax, Km), inhibiteurs compétitif
+    et non compétitif, exemples (malonate, métaux lourds, aspirine).
+  - **Température et pH** : enzyme humaine et Taq polymérase, dénaturation ; pepsine, amylase,
+    trypsine et leur pH optimal.
+- Cache : `chemistry-quest-v86`.
+
+## Nouveautés de la version 85 — « cinétique chimique »
+
+- **Labo → Chimie → Transformations → ⏱ Cinétique**, trois onglets :
+  - **Collisions** : simulation de particules A + B → C + D ; température, nombre de particules,
+    barrière d'énergie et catalyseur ; compteur de collisions efficaces et courbe de A restant.
+  - **Température et Ea** : loi d'Arrhenius (1 collision sur combien est assez énergétique,
+    combien de fois plus vite), répartition des énergies, préréglages réfrigérateur / corps / cuisson,
+    profil énergétique avec catalyseur.
+  - **Concentration et temps** : ordres 0, 1 et 2, temps de demi-réaction, tangente à l'origine.
+- Cache : `chemistry-quest-v85`.
+
+## Nouveautés de la version 84 — « du CO₂ à notre assiette »
+
+- **Quatrième parcours guidé** (Labo → 🧭 Parcours → 🌾), 10 étapes qui relient les cycles,
+  les glucides et les protéines : carbone de l'air, photosynthèse, glucose, amidon du mil, ATP,
+  azote de l'air, niébé, acides aminés, protéines, retour du CO₂ à l'air.
+- Cache : `chemistry-quest-v84`.
+
+## Nouveautés de la version 83 — « eau, phosphore, soufre »
+
+- **Labo → Chimie → Nature et cycles → ♻ Cycles** : trois nouveaux onglets.
+- **Eau** : suivre une molécule d'eau (évaporation, condensation, pluie, infiltration,
+  transpiration, puits…) avec le temps de séjour dans chaque réservoir ; répartition de l'eau
+  de la Terre (Shiklomanov / USGS) ; nappes fossiles du Sahel.
+- **Phosphore** : suivre un atome de phosphore (roche, engrais, sol, plante, os, mer, sédiment) ;
+  toujours au nombre d'oxydation +5 : le cycle le plus lent.
+- **Soufre** : suivre un atome de soufre de −2 à +6 (sulfate, plancton, H₂S, pyrite, combustion,
+  pluies acides), avec l'équation de chaque étape.
+- Cache : `chemistry-quest-v83`.
+
+## Nouveautés de la version 82 — « nature et cycles »
+
+- **Labo → Chimie → Nature et cycles → ♻ Cycles** (nouveau groupe d'ateliers).
+- **Carbone** : 7 réservoirs (GIEC) et 11 échanges, chacun avec son équation chimique ;
+  flux humains (moyennes 2014-2023 du Global Carbon Budget 2024) distingués des flux naturels.
+- **Bilan du CO₂** : où vont nos 10,8 GtC par an ; scénarios jusqu'en 2100 avec un modèle
+  simplifié (réponse impulsionnelle du modèle de Berne, valeurs du GIEC), clairement signalé
+  comme hypothétique et non officiel.
+- **Azote** : suivre un atome d'azote (fixation par le niébé ou par Haber-Bosch, nitrification,
+  assimilation, dénitrification, lessivage…) et son nombre d'oxydation ; qui fixe l'azote
+  (Fowler et al., 2013).
+- Cache : `chemistry-quest-v82`.
+
+## Nouveautés de la version 81 — « une molécule, plusieurs représentations »
+
+- **Labo → Chimie → Structure → 🔭 Visionneuse** : la même molécule en boules et bâtons,
+  bâtonnets, filaire, compact ou **surface de potentiel électrostatique** (charges partielles de
+  Gasteiger-Marsili, calculées par l'application ; méthode et limites affichées).
+- Changer de représentation garde l'orientation ; **comparaison côte à côte** de deux
+  représentations, synchronisées (même orientation, même échelle).
+- Hydrogènes masquables, symboles, charges partielles δ, flèche du dipôle (moment mesuré et
+  moment estimé), **mesure des distances et des angles** en touchant les atomes.
+- **Géométries expérimentales** (eau, ammoniac, méthane, CO₂, HCl, méthanal, éthène, benzène :
+  valeurs de référence NIST CCCBDB) distinguées des **géométries idéalisées** (modèle VSEPR).
+- **Visite guidée de la molécule d'eau** en 8 étapes (formule, Lewis, géométrie, bâtonnets,
+  compact, charges et dipôle, potentiel, interactions).
+- La visionneuse 3D garde le zoom quand la forme du cadre change (écran tourné, vue partagée).
+- Cache : `chemistry-quest-v81`.
+
+## Nouveautés de la version 80 — « le sel et les ions »
+
+- **Troisième parcours guidé** (Labo → 🧭 Parcours → 🧂) : 9 étapes, de l'atome de sodium
+  et de chlore à l'influx nerveux (transfert d'électron, loi de Coulomb, cristal, dissolution,
+  conductivité, potentiel de repos, potentiel d'action).
+- **Charges et cristaux → Ions dans l'eau** : ampoule et conductivité pour l'eau pure, l'eau
+  sucrée, l'eau salée (curseur en g/L, loi de Kohlrausch), le vinaigre, le sel solide et fondu.
+- **Lipides → Ions et nerfs** : concentrations Na⁺ / K⁺ / Cl⁻, potentiels de Nernst, tension
+  de repos (Goldman-Hodgkin-Katz), influx nerveux, canaux Na⁺ bloqués, pompe Na⁺/K⁺ arrêtée.
+- Cache : `chemistry-quest-v80`.
+
+## Nouveautés de la version 79 — « molécules actives »
+
+- Chimie → Vivant → **💊 Molécules actives** : vitamine C, vitamine B3 (niacine), dopamine,
+  adrénaline, caféine, acide salicylique, aspirine, paracétamol, ibuprofène. Pour chacune :
+  formule topologique, formule brute et masse molaire calculées, groupes fonctionnels, rôle,
+  lien avec la solubilité et la chiralité ; bouton vers la 3D. Vitamines hydrosolubles et
+  liposolubles ; de l'écorce de saule à l'aspirine (estérification). Mention : informations
+  éducatives, aucune dose, ne remplace pas un médecin ou un pharmacien.
+- Bibliothèque de l'atelier des molécules : 9 molécules ajoutées.
+
+## Nouveautés de la version 78 — « plus léger à l'affichage »
+
+- Mesures (processeur ralenti ×6) : le temps de démarrage se partage entre le calcul de la
+  mise en page (≈ 0,5 s) et le JavaScript (≈ 0,6 s). Découper app.js en morceaux ne ferait
+  gagner que quelques pour cent, au prix d'un vrai risque (chargement en modules, cache hors
+  connexion) : ce découpage n'est donc pas fait pour l'instant.
+- Fait à la place, sans risque : les parties de page hors de l'écran (colonne de droite sur
+  téléphone, tableau périodique) ne sont plus calculées avant d'être atteintes
+  (content-visibility), ce qui allège le démarrage.
+- Sur téléphone, toucher un élément du tableau périodique remonte vers son atome.
+
+## Nouveautés de la version 77 — « du carbone à la vie »
+
+- Expérimenter → 🧭 Parcours : choix entre deux parcours (💧 Le fil de l'eau, 🌱 Du carbone à
+  la vie), progression de chacun enregistrée à part.
+- Nouveau parcours en 9 étapes : atome de carbone → CH₄ (atelier des liaisons, déjà chargé) →
+  tétraèdre (VSEPR) → isomères de C₅H₁₂ → chiralité → acides aminés → protéines et dénaturation
+  → ADN (G≡C) → ATP. Chaque étape ouvre le bon atelier sur le bon volet ; bouton de retour.
+
+## Nouveautés de la version 76 — « glucides et ATP »
+
+- Chimie → Vivant → **🍬 Glucides et ATP**, en quatre volets : glucose (chaîne ouverte de
+  Fischer, cycles α et β de Haworth, 36 % / 64 %, mutarotation) ; liaison glycosidique
+  (maltose, lactose, saccharose, condensation et hydrolyse par l'enzyme) ; polysaccharides
+  (amidon en hélice, glycogène ramifié, cellulose en fibres liées par liaisons hydrogène) ;
+  ATP (structure, dépense ATP → ADP + Pi ≈ 30,5 kJ/mol, recharge par la respiration, NAD⁺ /
+  NADH).
+
+## Nouveautés de la version 75 — « lipides et membrane »
+
+- Chimie → Vivant → **🫧 Lipides**, en trois volets :
+  - Molécules : acides palmitique, stéarique, oléique, linoléique (chaîne en zigzag, coude cis,
+    fusion mesurée), pourquoi les huiles sont liquides ; triglycéride, phospholipide, cholestérol.
+  - Auto-assemblage : savon → micelles, phospholipides → bicouche, savon + huile → l'huile
+    au cœur des micelles (lavage) ; effet hydrophobe expliqué (pas une liaison).
+  - Membrane : bicouche (≈ 5 nm) avec cholestérol et protéine ; O₂, CO₂, éthanol traversent,
+    l'eau lentement (aquaporines), glucose et ions ont besoin d'une protéine.
+
+## Nouveautés de la version 74 — « protéines en 3D »
+
+- Chimie → Vivant → Acides aminés → **Protéines** : hélice α (3,6 résidus par tour, liaisons
+  hydrogène i → i+4) et feuillet β (trois brins antiparallèles) en 3D, une sphère par acide
+  aminé colorée par classe ; curseur de température (dénaturation vers 60 °C), pH extrême,
+  solvant ; compteur de liaisons hydrogène intactes ; ponts disulfure de l'insuline
+  (A6–A11, A7–B7, A20–B19) ; blanc d'œuf et repliement.
+
+## Nouveautés de la version 73 — « isomères »
+
+- Labo → Chimie → Structure → **⇄ Isomères**, en trois volets :
+  - Constitution : C₄H₁₀, C₅H₁₂, C₂H₆O, C₃H₈O, C₄H₈ ; prédiction du nombre d'isomères, formule
+    topologique, formule semi-développée, type (chaîne, position, fonction, cycle),
+    température d'ébullition mesurée.
+  - Cis / trans : but-2-ène Z / E ; on essaie de tourner une extrémité : courbe d'énergie
+    (≈ 265 kJ/mol pour casser la liaison π, ≈ 12 kJ/mol autour d'une liaison simple) ;
+    propriétés des deux isomères ; vision (rétinal).
+  - Chiralité : CHBrClF et son image miroir en 3D, superposition impossible, règle R / S,
+    exemples (acides aminés L, carvone, médicaments).
+
+## Nouveautés de la version 72 — « représentations d'une même molécule »
+
+- Construire → Molécule : six représentations de la même molécule, sans la perdre :
+  semi-développée (où l'on construit), développée (tous les H et toutes les liaisons), Lewis,
+  topologique (zigzag, carbones et H implicites, hétéroatomes notés), Cram (coins pleins et
+  hachurés calculés à partir de la géométrie 3D) et 3D (boules et bâtons, compact…).
+- Formule semi-développée écrite en ligne (ex. CH₃–CH(OH)–CH₃) pour les molécules sans cycle.
+- Pour chaque représentation : « ce qu'elle montre » et « ce qu'elle simplifie » ; rappel que
+  les bâtonnets ne sont pas des objets et que les sphères ne sont pas des frontières rigides.
+
+## Nouveautés de la version 71 — « charges et cristaux »
+
+- Labo → Chimie → Structure → **± Charges et cristaux**, en trois volets :
+  - Loi de Coulomb : deux charges (−5 à +5 µC), la seconde se fait glisser au doigt ; force
+    calculée, flèches d'attraction ou de répulsion, courbe F(r), milieu vide ou eau (εr ≈ 80),
+    ordre de grandeur entre Na⁺ et Cl⁻, limite du modèle (la liaison covalente n'est pas
+    une simple attraction de charges).
+  - Liaison ionique : bilan d'énergie (496, 349, 787 kJ/mol), cristal de NaCl en 3D (compact ou
+    ions séparés), pas de « molécule NaCl », propriétés ; couche décalée (le cristal se fend)
+    et dissolution (ions entourés de molécules d'eau orientées).
+  - Liaison métallique : mer d'électrons animée, tension (courant), choc (malléabilité),
+    alliage (plus dur), tableau de 4 métaux.
+
+## Nouveautés de la version 70 — « ADN et ARN »
+
+- Labo → Chimie → Vivant → **🧬 ADN / ARN**, en quatre volets :
+  - Nucléotide : base (A, G, C, T, U), sucre (ribose / désoxyribose), 0 à 3 phosphates ;
+    nom (nucléoside, AMP, dATP…), masse molaire, purine / pyrimidine, combinaisons
+    inhabituelles signalées sans être interdites, rôle des triphosphates (énergie).
+  - Double brin : écrire une séquence ; brin complémentaire antiparallèle, liaisons hydrogène
+    (A=T 2, G≡C 3), taux de GC, température de fusion estimée ; brin du bas figé pour voir
+    une mutation (mésappariement en rouge) ; liaisons covalentes et liaisons H distinguées.
+  - Double hélice : animation schématique de l'ADN-B (10,5 paires par tour, 3,4 nm, 2 nm).
+  - ARN et code : ARN messager, lecture par codons, acides aminés (code génétique standard),
+    codon stop, ADN / ARN polymérases, hélicase, ribosome.
+
+## Nouveautés de la version 69 — « vivant : acides aminés et peptides »
+
+- Labo → Chimie → **Vivant → 🧬 Acides aminés** (nouveau groupe), en trois volets :
+  - Acides aminés : les 20 acides aminés protéinogènes (codes à 1 et 3 lettres, classe
+    apolaire / polaire / acide / basique, essentiels, masse molaire, chaîne R, rôle) ;
+    curseur de pH qui change les groupes (H₃N⁺ / H₂N, COOH / COO⁻, chaîne latérale), courbe de
+    charge nette, point isoélectrique calculé (Henderson-Hasselbalch), charges locales.
+  - Peptides : construire une chaîne en touchant les acides aminés ; liaisons peptidiques,
+    H₂O libérées, extrémités N et C, masse molaire, cystéines, charge et pI selon le pH ;
+    exemples : chaînes A et B de l'insuline humaine.
+  - Protéines : structures primaire à quaternaire, dénaturation, covalent ou faible.
+- Bibliothèque : alanine ajoutée.
+
+## Nouveautés de la version 68 — « audit général et parcours guidé »
+
+- Audit automatique de 55 écrans × 3 langues à 320 px : aucune erreur JavaScript ni console,
+  aucun texte « undefined / NaN », aucun débordement, aucun bouton sans nom ; dictionnaires
+  FR / EN / AR complets (982 clés chacun). Mesures de performance (processeur ralenti ×6).
+- Expérimenter → **🧭 Parcours** « Le fil de l'eau » : 8 étapes (atome d'oxygène, liaisons,
+  forme, polarité, forces, glace, dissolution, réaction). Chaque étape ouvre le bon atelier
+  déjà réglé (H₂O, forme AX₂E₂, polarité de H₂O, éthène…), puis pose une question expliquée.
+  Un bouton flottant « revenir au parcours » ; progression enregistrée sur l'appareil.
+- Chimie : les 10 ateliers sont regroupés en Structure / Transformations / Solutions et
+  conditions.
+- Atelier des molécules : dessin vide qui indique l'élément à poser ; en mode Sélectionner, le
+  glisser au doigt ne fait plus défiler la page.
+
+## Nouveautés de la version 67 — « atelier des molécules : manipuler et faire réagir »
+
+- Corrections : « Ajouter » ajoute vraiment l'élément choisi (à l'atome sélectionné, ou au
+  dernier atome libre) ; « Changer » et « Effacer » agissent sur l'atome sélectionné ; nouvel
+  outil « Sélectionner » (toucher = sélectionner, glisser = déplacer l'atome sur le dessin) ;
+  en 3D, toucher un atome le sélectionne et les outils fonctionnent aussi ; atomes plus faciles
+  à attraper du doigt (petites sphères, H, mode filaire), y compris pour « Déplacer les atomes à
+  la main » ; vues ramenées à Plan 2D / Lewis / 3D (le style 3D se choisit sous la vue, sans
+  contradiction avec l'onglet).
+- Groupes à greffer : –CH₃, –OH, –NH₂, –Cl, –CHO, –COOH, –C₆H₅.
+- Réactions : addition sur C=C / C≡C (H₂, Br₂, Cl₂, HBr, HCl, H₂O, règle de Markovnikov),
+  substitution (alcanes à la lumière, cycle aromatique avec catalyseur, alcool + HBr),
+  élimination (déshydratation d'un alcool), oxydation (alcool → aldéhyde / cétone, aldéhyde →
+  acide), combustion (équation équilibrée). Équation, conditions, explication, produit reconnu,
+  nouveaux atomes mis en évidence ; « ↶ » annule. 13 molécules ajoutées à la bibliothèque.
+
+## Nouveautés de la version 66 — « forces entre molécules »
+
+- Labo → Chimie → **🧲 Forces**, en trois volets :
+  - Liquide animé : simulation de particules (attraction de type Lennard-Jones, thermostat)
+    pour CH₄, H₂S, éthanol et eau ; curseur de température de −200 à 150 °C ; l'état (solide,
+    liquide, gaz) suit les températures de fusion et d'ébullition mesurées ; forces présentes.
+  - Ébullition : propane, méthoxyméthane, éthanol (masses presque égales) avec prédiction ;
+    série des alcanes CH₄ → C₈H₁₈ (forces de London), pentane / néopentane.
+  - La glace flotte : réseau hexagonal ouvert de la glace et eau liquide, masses volumiques,
+    92 % immergé, et « et si la glace coulait ? ».
+
+## Nouveautés de la version 65 — « polarité »
+
+- Labo → Chimie → **δ± Polarité**, en trois volets :
+  - Liaison : deux atomes au choix (électronégativités de Pauling), Δχ, nuage d'électrons
+    déplacé, δ+ / δ−, liaison apolaire, polaire ou ionique (seuils indicatifs).
+  - Molécule : 12 molécules (HCl, HF, CO₂, H₂O, BF₃, SO₂, NH₃, CH₄, CCl₄, CH₃Cl, CHCl₃, XeF₄),
+    prédiction, flèches de liaison qu'on additionne bout à bout (animation), résultante ou
+    Σ = 0, rotation, moment dipolaire mesuré.
+  - Expériences : filet d'eau dévié par une règle chargée (et pas le cyclohexane) ; « qui se
+    dissout dans quoi » (sel, sucre, huile, diiode × eau, cyclohexane) avec prédiction.
+
+## Nouveautés de la version 64 — « forme des molécules »
+
+- Labo → Chimie → **📐 Formes** (VSEPR) : on règle le nombre d'atomes liés (2 à 6) et de
+  doublets non liants ; la molécule apparaît en 3D (rotation, nuages translucides pour les
+  doublets non liants, affichables ou non). Les 13 formes AXₙEₘ usuelles, l'angle idéal, un
+  exemple réel avec son angle mesuré (CO₂, BF₃, SO₂, CH₄, NH₃, H₂O, PCl₅, SF₄, ClF₃, XeF₂,
+  SF₆, BrF₅, XeF₄), pourquoi les doublets non liants resserrent les angles, et un mode défi.
+- Depuis l'atelier des liaisons, une molécule terminée propose « Prévoir sa forme », qui
+  ouvre directement sa forme VSEPR.
+
 ## Nouveautés de la version 63 — « atelier des liaisons »
 
 - Labo → Chimie → **e⁻ Liaisons** : 12 molécules (H₂, Cl₂, HCl, H₂O, NH₃, CH₄, O₂, N₂, CO₂,
@@ -561,7 +841,7 @@ La compilation produit `../app.js` (réglée pour les navigateurs d'environ 2018
 récents : Android 6+, iOS 12+, Windows 7+ avec un Chrome récent).
 
 Puis **incrémente le numéro de version** du cache dans `service-worker.js`
-(ex. `chemistry-quest-v63` → `v64`) et la constante `APP_VERSION` dans le fichier source
+(ex. `chemistry-quest-v88` → `v89`) et la constante `APP_VERSION` dans le fichier source
 (affichée en bas de l'app) pour forcer la mise à jour chez les utilisateurs — sinon leur
 navigateur continue d'afficher l'ancienne version en cache.
 

@@ -2006,9 +2006,9 @@ const I18N = {
     molTab:"Molécules", molTitle:"Atelier des molécules", molIntro:"Construis des molécules atome par atome : l'application complète les hydrogènes, vérifie les liaisons, reconnaît la molécule et sa famille, et montre sa forme en 3D.",
     molChallenges:"Défis", molHint:"Construis-la avec les outils ci-dessous (commence par « Effacer tout » si besoin).", molLibrary:"Bibliothèque", molPick:"Choisir une molécule…",
     molTools:"Outils", molAdd:"Ajouter", molBond:"Lier", molSwap:"Changer", molErase:"Effacer", molClear:"Tout effacer", molElement:"Élément",
-    molHelp_add:"Touche une zone vide pour poser l'atome choisi, ou un atome pour y accrocher le nouvel atome.",
+    molHelp_add:"Choisis un élément puis touche « Ajouter » : il s'accroche à l'atome sélectionné (entouré en pointillés). Sur le dessin : touche un atome pour le sélectionner, touche-le encore pour y accrocher l'élément, ou touche une zone vide pour poser l'élément seul.",
     molHelp_bond:"Touche deux atomes pour les lier. Touche une liaison pour passer de simple à double puis triple.",
-    molHelp_swap:"Touche un atome pour le remplacer par l'élément choisi.", molHelp_erase:"Touche un atome ou une liaison pour l'effacer.",
+    molHelp_swap:"« Changer » remplace l'atome sélectionné par l'élément choisi. Tu peux aussi toucher un atome du dessin.", molHelp_erase:"« Effacer » supprime l'atome sélectionné. Tu peux aussi toucher un atome ou une liaison du dessin.",
     molOver:"Un atome (entouré en rouge) a trop de liaisons : le carbone en accepte 4, l'azote 3, l'oxygène 2, l'hydrogène et les halogènes 1.",
     molUnknown:"Molécule non répertoriée dans la bibliothèque", molFormula:"formule brute", molDBE:"insaturations", molFamily:"Famille", molGroups:"Groupes repérés",
     molViews:"Représentations", molV2d:"Plan 2D", molV3d:"Boules et bâtons", molVcpk:"Compact",
@@ -2043,7 +2043,7 @@ const I18N = {
     mi_nh3:"Matière première des engrais azotés.", mi_ethene:"Hormone végétale qui fait mûrir les fruits ; base du polyéthylène.", mi_ethanol:"L'alcool des boissons, aussi utilisé comme désinfectant et carburant.",
     mi_acetic:"Donne au vinaigre son goût acide.", mi_benzene:"Composé aromatique de base, toxique ; à partir de lui on fabrique de nombreux plastiques et médicaments.", mi_propanone:"L'acétone, solvant des dissolvants à ongles.",
     mi_glycine:"Le plus simple des acides aminés, briques des protéines.", mi_etoac:"Ester à l'odeur fruitée, utilisé comme solvant.", mi_methanal:"Le formaldéhyde, conservateur toxique.",
-    labNuc:"Réactions", labTitle3:"Réacteur nucléaire", rxFusion:"Fusion", rxFissionT:"Fission", rxDecayT:"Désintégration",
+    labNuc:"Noyau", labTitle3:"Réacteur nucléaire", rxFusion:"Fusion", rxFissionT:"Fission", rxDecayT:"Désintégration",
     rxFusionIntro:"Choisis deux ou trois noyaux à fusionner (touche un noyau choisi pour le retirer), puis lance la réaction.",
     rxFamous:"Célèbres", rxChosen:"Choisis", rxRemove:"Retirer", rxPickHint:"Ajoute des noyaux ci-dessous.", rxAdd:"Ajouter",
     rxFissionIntro:"Un neutron frappe un noyau lourd, qui se casse en deux fragments et libère 2 ou 3 neutrons. Choisis la réaction.",
@@ -2211,7 +2211,7 @@ const I18N = {
     g3Bonds:"{n} liaison(s) dont {h} avec l'hydrogène", g3Lp:"{n} doublet(s) non liant(s)", g3Shape:"géométrie autour de cet atome", g3Sheet:"Voir la fiche de l'élément",
     g3HOn:"Atome d'hydrogène, lié à un atome de {x}.", g3BondO1:"liaison simple", g3BondO2:"liaison double", g3BondO3:"liaison triple", g3Len:"longueur de référence ≈ {d} Å",
     g3Close:"Désélectionner", g3Model:"Positions calculées par un modèle simplifié (VSEPR) : les angles et les longueurs affichés sont approchés ; les longueurs de référence sont des valeurs moyennes usuelles.",
-    labChem:"Réactions", ceTitle:"Laboratoire de réactions chimiques",
+    labChem:"Chimie", ceTitle:"Laboratoire de chimie",
     ceIntro:"Première expérience : l'estérification. Choisis un acide et un alcool, observe quelles liaisons se rompent et se forment, puis règle les conditions et suis la réaction dans le temps.",
     ceEster:"Estérification", ceHydro:"Hydrolyse de l'ester", ceAcid:"Acide carboxylique", ceAlc:"Alcool", ceCls1:"primaire", ceCls2:"secondaire", ceCls3:"tertiaire",
     ceProduct:"Ester obtenu",
@@ -2422,9 +2422,9 @@ const I18N = {
     molTab:"Molecules", molTitle:"Molecule workshop", molIntro:"Build molecules atom by atom: the app fills in the hydrogens, checks the bonds, recognises the molecule and its family, and shows its 3D shape.",
     molChallenges:"Challenges", molHint:"Build it with the tools below (start with \u201cClear all\u201d if needed).", molLibrary:"Library", molPick:"Choose a molecule\u2026",
     molTools:"Tools", molAdd:"Add", molBond:"Bond", molSwap:"Change", molErase:"Erase", molClear:"Clear all", molElement:"Element",
-    molHelp_add:"Tap an empty spot to place the chosen atom, or an atom to attach the new atom to it.",
+    molHelp_add:"Choose an element then tap “Add”: it attaches to the selected atom (dotted circle). On the drawing: tap an atom to select it, tap it again to attach the element, or tap an empty spot to place the element on its own.",
     molHelp_bond:"Tap two atoms to bond them. Tap a bond to switch from single to double to triple.",
-    molHelp_swap:"Tap an atom to replace it with the chosen element.", molHelp_erase:"Tap an atom or a bond to erase it.",
+    molHelp_swap:"“Change” replaces the selected atom with the chosen element. You can also tap an atom on the drawing.", molHelp_erase:"“Erase” removes the selected atom. You can also tap an atom or a bond on the drawing.",
     molOver:"An atom (circled in red) has too many bonds: carbon takes 4, nitrogen 3, oxygen 2, hydrogen and halogens 1.",
     molUnknown:"Molecule not in the library", molFormula:"molecular formula", molDBE:"unsaturations", molFamily:"Family", molGroups:"Groups found",
     molViews:"Representations", molV2d:"2D sketch", molV3d:"Ball-and-stick", molVcpk:"Space-filling",
@@ -2459,7 +2459,7 @@ const I18N = {
     mi_nh3:"Raw material for nitrogen fertilisers.", mi_ethene:"A plant hormone that ripens fruit; the basis of polyethylene.", mi_ethanol:"The alcohol in drinks, also used as a disinfectant and a fuel.",
     mi_acetic:"Gives vinegar its sour taste.", mi_benzene:"The basic aromatic compound, toxic; many plastics and medicines are made from it.", mi_propanone:"Acetone, the solvent in nail-polish remover.",
     mi_glycine:"The simplest amino acid, a building block of proteins.", mi_etoac:"A fruity-smelling ester used as a solvent.", mi_methanal:"Formaldehyde, a toxic preservative.",
-    labNuc:"Reactions", labTitle3:"Nuclear reactor", rxFusion:"Fusion", rxFissionT:"Fission", rxDecayT:"Decay",
+    labNuc:"Nucleus", labTitle3:"Nuclear reactor", rxFusion:"Fusion", rxFissionT:"Fission", rxDecayT:"Decay",
     rxFusionIntro:"Choose two or three nuclei to fuse (tap a chosen nucleus to remove it), then start the reaction.",
     rxFamous:"Famous", rxChosen:"Chosen", rxRemove:"Remove", rxPickHint:"Add nuclei below.", rxAdd:"Add",
     rxFissionIntro:"A neutron hits a heavy nucleus, which splits into two fragments and releases 2 or 3 neutrons. Choose the reaction.",
@@ -2627,7 +2627,7 @@ const I18N = {
     g3Bonds:"{n} bond(s), {h} of them to hydrogen", g3Lp:"{n} lone pair(s)", g3Shape:"geometry around this atom", g3Sheet:"Open the element's fact sheet",
     g3HOn:"Hydrogen atom, bonded to a {x} atom.", g3BondO1:"single bond", g3BondO2:"double bond", g3BondO3:"triple bond", g3Len:"reference length ≈ {d} Å",
     g3Close:"Deselect", g3Model:"Positions computed by a simplified model (VSEPR): the angles and lengths shown are approximate; reference lengths are usual average values.",
-    labChem:"Reactions", ceTitle:"Chemical reactions lab",
+    labChem:"Chemistry", ceTitle:"Chemistry lab",
     ceIntro:"First experiment: esterification. Pick an acid and an alcohol, see which bonds break and form, then set the conditions and follow the reaction over time.",
     ceEster:"Esterification", ceHydro:"Ester hydrolysis", ceAcid:"Carboxylic acid", ceAlc:"Alcohol", ceCls1:"primary", ceCls2:"secondary", ceCls3:"tertiary",
     ceProduct:"Ester formed",
@@ -2837,9 +2837,9 @@ const I18N = {
     molTab:"الجزيئات", molTitle:"ورشة الجزيئات", molIntro:"ابنِ الجزيئات ذرّةً ذرّة: يكمل التطبيق الهيدروجين، ويتحقّق من الروابط، ويتعرّف على الجزيء وعائلته، ويعرض شكله ثلاثي الأبعاد.",
     molChallenges:"التحدّيات", molHint:"ابنِه بالأدوات أدناه (ابدأ بـ«مسح الكل» عند الحاجة).", molLibrary:"المكتبة", molPick:"اختر جزيئًا…",
     molTools:"الأدوات", molAdd:"إضافة", molBond:"ربط", molSwap:"تغيير", molErase:"مسح", molClear:"مسح الكل", molElement:"العنصر",
-    molHelp_add:"المس مكانًا فارغًا لوضع الذرّة المختارة، أو ذرّةً لتربط بها الذرّة الجديدة.",
+    molHelp_add:"اختر عنصرًا ثم المس «إضافة»: يرتبط بالذرّة المختارة (المحاطة بدائرة منقّطة). على الرسم: المس ذرّة لاختيارها، والمسها مرة أخرى لربط العنصر بها، أو المس مكانًا فارغًا لوضع العنصر وحده.",
     molHelp_bond:"المس ذرّتين لربطهما. المس رابطة لتحويلها من أحادية إلى ثنائية ثم ثلاثية.",
-    molHelp_swap:"المس ذرّة لاستبدالها بالعنصر المختار.", molHelp_erase:"المس ذرّة أو رابطة لمسحها.",
+    molHelp_swap:"«تغيير» يستبدل الذرّة المختارة بالعنصر المختار. ويمكنك أيضًا لمس ذرّة على الرسم.", molHelp_erase:"«مسح» يحذف الذرّة المختارة. ويمكنك أيضًا لمس ذرّة أو رابطة على الرسم.",
     molOver:"ذرّة (محاطة بالأحمر) لها روابط أكثر من اللازم: الكربون يقبل 4، والنيتروجين 3، والأكسجين 2، والهيدروجين والهالوجينات 1.",
     molUnknown:"جزيء غير موجود في المكتبة", molFormula:"الصيغة الجزيئية", molDBE:"درجات عدم التشبّع", molFamily:"العائلة", molGroups:"المجموعات المكتشفة",
     molViews:"التمثيلات", molV2d:"ثنائي الأبعاد", molV3d:"كرات وعصيّ", molVcpk:"متراصّ",
@@ -2874,7 +2874,7 @@ const I18N = {
     mi_nh3:"مادة أولية للأسمدة الآزوتية.", mi_ethene:"هرمون نباتي يُنضج الثمار، وأساس البولي إيثيلين.", mi_ethanol:"كحول المشروبات، ويُستعمل أيضًا مطهّرًا ووقودًا.",
     mi_acetic:"يعطي الخلّ طعمه الحامض.", mi_benzene:"المركّب الأروماتي الأساسي، سامّ؛ تُصنع منه بلاستيكات وأدوية كثيرة.", mi_propanone:"الأسيتون، مذيب مزيلات طلاء الأظافر.",
     mi_glycine:"أبسط الأحماض الأمينية، لبنات البروتينات.", mi_etoac:"إستر ذو رائحة فاكهية يُستعمل مذيبًا.", mi_methanal:"الفورمالديهيد، مادة حافظة سامّة.",
-    labNuc:"التفاعلات", labTitle3:"المفاعل النووي", rxFusion:"الاندماج", rxFissionT:"الانشطار", rxDecayT:"التفكّك",
+    labNuc:"النواة", labTitle3:"المفاعل النووي", rxFusion:"الاندماج", rxFissionT:"الانشطار", rxDecayT:"التفكّك",
     rxFusionIntro:"اختر نواتين أو ثلاثًا لدمجها (المس نواة مختارة لإزالتها)، ثم ابدأ التفاعل.",
     rxFamous:"مشهورة", rxChosen:"المختارة", rxRemove:"إزالة", rxPickHint:"أضف أنوية من الأسفل.", rxAdd:"أضف",
     rxFissionIntro:"يصطدم نيوترون بنواة ثقيلة فتنشطر إلى شظيتين وتطلق نيوترونين أو ثلاثة. اختر التفاعل.",
@@ -3042,7 +3042,7 @@ const I18N = {
     g3Bonds:"{n} رابطة، منها {h} مع الهيدروجين", g3Lp:"{n} زوج غير رابط", g3Shape:"الهندسة حول هذه الذرّة", g3Sheet:"افتح بطاقة العنصر",
     g3HOn:"ذرّة هيدروجين مرتبطة بذرّة {x}.", g3BondO1:"رابطة أحادية", g3BondO2:"رابطة ثنائية", g3BondO3:"رابطة ثلاثية", g3Len:"الطول المرجعي ≈ {d} Å",
     g3Close:"إلغاء التحديد", g3Model:"المواقع محسوبة بنموذج مبسّط (VSEPR): الزوايا والأطوال المعروضة تقريبية، والأطوال المرجعية قيم متوسطة معتادة.",
-    labChem:"التفاعلات", ceTitle:"مختبر التفاعلات الكيميائية",
+    labChem:"الكيمياء", ceTitle:"مختبر الكيمياء",
     ceIntro:"التجربة الأولى: الأسترة. اختر حمضًا وكحولًا، ولاحظ الروابط التي تنكسر وتتكوّن، ثم اضبط الشروط وتابع التفاعل عبر الزمن.",
     ceEster:"الأسترة", ceHydro:"حلمأة الإستر", ceAcid:"حمض كربوكسيلي", ceAlc:"كحول", ceCls1:"أولي", ceCls2:"ثانوي", ceCls3:"ثالثي",
     ceProduct:"الإستر الناتج",
@@ -3750,7 +3750,7 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "63";
+const APP_VERSION = "88";
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -6469,6 +6469,719 @@ function rxEquation(red, ox) {   // red : métal réducteur ; ox : couple dont l
   if (red.ion === ox.m) return `${k(a)}${red.m} + ${k(b)}${ox.ion} → ${k(a + b)}${ox.m}`;
   return `${k(a)}${red.m} + ${k(b)}${ox.ion} → ${k(a)}${red.ion} + ${ox.gas ? k(b / 2) : k(b)}${ox.m}`;
 }
+/* ===================== Cinétique chimique : collisions, température et énergie d'activation, concentration ===================== */
+const KN_TXT = {
+  fr: { tab: "Cinétique", sub: { col: "Collisions", ea: "Température et Ea", ord: "Concentration et temps" },
+    cIntro: "Pour réagir, deux particules doivent se rencontrer, et assez fort : seule une collision dont l'énergie dépasse l'énergie d'activation Ea casse les liaisons. Ici, A (bleu) + B (rouge) → C + D (vert).",
+    T: "Température", n: "Particules de chaque réactif", bar: "Barrière d'énergie", bars: { low: "faible", mid: "moyenne", high: "élevée" }, cat: "Catalyseur", catOn: "avec catalyseur", reset: "Recommencer", pause: "Pause", play: "Reprendre",
+    hits: "collisions A–B", eff: "efficaces", left: "A restants", time: "temps",
+    cNote: "Modèle de collisions illustratif : particules en 2D, vitesses tirées selon la loi de Maxwell-Boltzmann, énergie en unités du modèle. Il montre les tendances (plus chaud, plus concentré, barrière plus basse → plus rapide), pas des vitesses réelles.",
+    eIntro: "Les molécules n'ont pas toutes la même énergie. Seules celles qui dépassent Ea réagissent ; leur proportion suit le facteur de Boltzmann e^(−Ea/RT). Un peu plus chaud, et cette petite proportion grandit beaucoup.",
+    Ea: "Énergie d'activation Ea", T2: "Température comparée", ref: "Référence : 25 °C",
+    frac: "Collisions assez énergétiques", one: "1 sur", faster: "La réaction va", times: "fois plus vite qu'à 25 °C", slower: "fois plus lentement qu'à 25 °C",
+    pre: { fridge: "Réfrigérateur (4 °C)", body: "Corps humain (37 °C)", cook: "Cuisson (100 °C)" },
+    rule: "Règle pratique : pour Ea ≈ 50 kJ/mol, +10 °C double à peu près la vitesse. C'est pourquoi le froid conserve les aliments et la cuisson les transforme vite.",
+    prof: "Profil énergétique", reac: "réactifs", prod: "produits", noCat: "sans catalyseur", withCat: "avec catalyseur", catT: "Le catalyseur ouvre un autre chemin, avec une barrière plus basse. Il n'est pas consommé et ne change ni les réactifs ni les produits. Les enzymes sont les catalyseurs du vivant.",
+    eNote: "Calcul : loi d'Arrhenius k = A·e^(−Ea/RT), avec le même facteur A aux deux températures ; R = 8,314 J/(mol·K). La courbe montre la répartition des énergies (loi de Maxwell-Boltzmann).",
+    curve: "répartition des énergies",
+    oIntro: "Au cours de la réaction, les réactifs s'épuisent et la vitesse diminue. La forme de la courbe dépend de l'ordre de la réaction.",
+    order: "Ordre", ord: { 0: "ordre 0", 1: "ordre 1", 2: "ordre 2" }, c0: "Concentration initiale [A]₀", k: "Constante de vitesse k",
+    half: "Temps de demi-réaction", law: "Loi de vitesse",
+    oT: { 0: "Ordre 0 : la vitesse ne dépend pas de [A] (par exemple quand une enzyme ou une surface est saturée). [A] baisse en ligne droite ; le temps de demi-réaction double si [A]₀ double.",
+      1: "Ordre 1 : la vitesse est proportionnelle à [A]. Le temps de demi-réaction est le même quel que soit [A]₀ : c'est aussi la loi de la radioactivité et de l'élimination de beaucoup de médicaments.",
+      2: "Ordre 2 : la vitesse est proportionnelle à [A]². Elle chute vite au début puis traîne ; le temps de demi-réaction double si [A]₀ est divisée par 2." },
+    tryC: "Change [A]₀ et observe le temps de demi-réaction.", slope: "Vitesse initiale (pente de la tangente)", unitT: "min", oNote: "Modèle mathématique : lois de vitesse intégrées pour une réaction A → produits." },
+  en: { tab: "Kinetics", sub: { col: "Collisions", ea: "Temperature and Ea", ord: "Concentration and time" },
+    cIntro: "To react, two particles must meet, and hard enough: only a collision whose energy exceeds the activation energy Ea breaks the bonds. Here, A (blue) + B (red) → C + D (green).",
+    T: "Temperature", n: "Particles of each reactant", bar: "Energy barrier", bars: { low: "low", mid: "medium", high: "high" }, cat: "Catalyst", catOn: "with catalyst", reset: "Start again", pause: "Pause", play: "Resume",
+    hits: "A–B collisions", eff: "effective", left: "A remaining", time: "time",
+    cNote: "Illustrative collision model: 2D particles, speeds drawn from the Maxwell-Boltzmann law, energy in model units. It shows the trends (hotter, more concentrated, lower barrier → faster), not real rates.",
+    eIntro: "Molecules do not all have the same energy. Only those above Ea react; their share follows the Boltzmann factor e^(−Ea/RT). A little hotter, and this small share grows a lot.",
+    Ea: "Activation energy Ea", T2: "Compared temperature", ref: "Reference: 25 °C",
+    frac: "Collisions with enough energy", one: "1 in", faster: "The reaction goes", times: "times faster than at 25 °C", slower: "times slower than at 25 °C",
+    pre: { fridge: "Fridge (4 °C)", body: "Human body (37 °C)", cook: "Cooking (100 °C)" },
+    rule: "Rule of thumb: for Ea ≈ 50 kJ/mol, +10 °C roughly doubles the rate. That is why cold preserves food and cooking transforms it quickly.",
+    prof: "Energy profile", reac: "reactants", prod: "products", noCat: "without catalyst", withCat: "with catalyst", catT: "The catalyst opens another path with a lower barrier. It is not used up and changes neither reactants nor products. Enzymes are the catalysts of life.",
+    eNote: "Calculation: Arrhenius law k = A·e^(−Ea/RT), with the same factor A at both temperatures; R = 8.314 J/(mol·K). The curve shows how energies are spread (Maxwell-Boltzmann law).",
+    curve: "spread of energies",
+    oIntro: "As the reaction goes on, reactants run out and the rate falls. The shape of the curve depends on the reaction order.",
+    order: "Order", ord: { 0: "order 0", 1: "order 1", 2: "order 2" }, c0: "Initial concentration [A]₀", k: "Rate constant k",
+    half: "Half-life", law: "Rate law",
+    oT: { 0: "Order 0: the rate does not depend on [A] (for example when an enzyme or a surface is saturated). [A] falls in a straight line; the half-life doubles if [A]₀ doubles.",
+      1: "Order 1: the rate is proportional to [A]. The half-life is the same whatever [A]₀: it is also the law of radioactivity and of the elimination of many medicines.",
+      2: "Order 2: the rate is proportional to [A]². It drops fast at first then lingers; the half-life doubles if [A]₀ is halved." },
+    tryC: "Change [A]₀ and watch the half-life.", slope: "Initial rate (slope of the tangent)", unitT: "min", oNote: "Mathematical model: integrated rate laws for a reaction A → products." },
+  ar: { tab: "الحركية", sub: { col: "التصادمات", ea: "الحرارة وEa", ord: "التركيز والزمن" },
+    cIntro: "لكي يتفاعل جسيمان يجب أن يلتقيا بقوّة كافية: لا يكسر الروابط إلا تصادم تتجاوز طاقته طاقة التنشيط Ea. هنا A (أزرق) + B (أحمر) → C + D (أخضر).",
+    T: "درجة الحرارة", n: "جسيمات كل متفاعل", bar: "حاجز الطاقة", bars: { low: "منخفض", mid: "متوسّط", high: "مرتفع" }, cat: "محفّز", catOn: "مع محفّز", reset: "ابدأ من جديد", pause: "إيقاف مؤقّت", play: "استئناف",
+    hits: "تصادمات A–B", eff: "فعّالة", left: "A المتبقّي", time: "الزمن",
+    cNote: "نموذج تصادمات توضيحي: جسيمات في بعدين، سرعات مسحوبة وفق قانون ماكسويل-بولتزمان، والطاقة بوحدات النموذج. يُظهر الاتجاهات (أسخن، أكثر تركيزًا، حاجز أدنى ← أسرع) لا السرعات الحقيقية.",
+    eIntro: "ليست لكل الجزيئات الطاقة نفسها. لا يتفاعل إلا ما يتجاوز Ea، ونسبتها تتبع عامل بولتزمان e^(−Ea/RT). وبقليل من التسخين تكبر هذه النسبة الصغيرة كثيرًا.",
+    Ea: "طاقة التنشيط Ea", T2: "درجة الحرارة المقارَنة", ref: "المرجع: 25 °C",
+    frac: "التصادمات ذات الطاقة الكافية", one: "1 من", faster: "يجري التفاعل", times: "مرّة أسرع منه عند 25 °C", slower: "مرّة أبطأ منه عند 25 °C",
+    pre: { fridge: "الثلّاجة (4 °C)", body: "جسم الإنسان (37 °C)", cook: "الطهي (100 °C)" },
+    rule: "قاعدة عملية: عندما Ea ≈ 50 kJ/mol تُضاعف زيادةُ 10 °C السرعةَ تقريبًا. لهذا يحفظ البرد الأطعمة ويحوّلها الطهي بسرعة.",
+    prof: "المخطّط الطاقي", reac: "المتفاعلات", prod: "النواتج", noCat: "دون محفّز", withCat: "مع محفّز", catT: "يفتح المحفّز طريقًا آخر بحاجز أدنى. لا يُستهلَك ولا يغيّر المتفاعلات ولا النواتج. والإنزيمات هي محفّزات الكائنات الحيّة.",
+    eNote: "الحساب: قانون أرينيوس k = A·e^(−Ea/RT) بالعامل A نفسه في الدرجتين؛ R = 8,314 J/(mol·K). يُظهر المنحنى توزّع الطاقات (قانون ماكسويل-بولتزمان).",
+    curve: "توزّع الطاقات",
+    oIntro: "مع تقدّم التفاعل تنفد المتفاعلات وتنخفض السرعة. ويتوقّف شكل المنحنى على رتبة التفاعل.",
+    order: "الرتبة", ord: { 0: "الرتبة 0", 1: "الرتبة 1", 2: "الرتبة 2" }, c0: "التركيز الابتدائي [A]₀", k: "ثابت السرعة k",
+    half: "زمن نصف التفاعل", law: "قانون السرعة",
+    oT: { 0: "الرتبة 0: لا تتوقّف السرعة على [A] (مثلًا حين يتشبّع إنزيم أو سطح). ينخفض [A] خطّيًّا؛ ويتضاعف زمن نصف التفاعل إذا تضاعف [A]₀.",
+      1: "الرتبة 1: السرعة متناسبة مع [A]. وزمن نصف التفاعل نفسه مهما كان [A]₀: وهو أيضًا قانون النشاط الإشعاعي وطرح كثير من الأدوية.",
+      2: "الرتبة 2: السرعة متناسبة مع [A]². تنخفض بسرعة في البداية ثم تتباطأ؛ ويتضاعف زمن نصف التفاعل إذا قُسم [A]₀ على 2." },
+    tryC: "غيّر [A]₀ ولاحظ زمن نصف التفاعل.", slope: "السرعة الابتدائية (ميل المماس)", unitT: "min", oNote: "نموذج رياضي: قوانين السرعة المتكاملة لتفاعل A → نواتج." },
+};
+const knNum = (v, d, lang) => v.toFixed(d).replace(".", lang === "en" ? "." : ",");
+const KN_SUP = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+const knBig = (v, lang) => (v >= 1e6 ? (() => { const [m, e] = v.toExponential(1).split("e+"); return m.replace(".", lang === "en" ? "." : ",") + " × 10" + e.split("").map((d) => KN_SUP[d]).join(""); })() : Math.round(v).toLocaleString(lang === "en" ? "en-US" : lang === "ar" ? "ar-u-nu-latn" : "fr-FR"));
+// Simulation de collisions : σ² ∝ T ; fraction efficace des collisions ≈ e^(−Ea/σ²) (collisions pondérées par le flux, 2D)
+const KN_EA = { low: 1.73, mid: 4.31, high: 7.63 };
+function knInit(n, T) {
+  const P = [], s = 1.2 * Math.sqrt(T / 300);
+  for (let i = 0; i < 2 * n; i++) { const a = Math.random() * 2 * Math.PI, v = s * Math.sqrt(-2 * Math.log(1 - Math.random() * 0.999));
+    P.push({ x: 8 + Math.random() * 304, y: 8 + Math.random() * 184, vx: v * Math.cos(a), vy: v * Math.sin(a), t: i < n ? "A" : "B" }); }
+  return P;
+}
+function KnCollide({ T: X, lang }) {
+  const [T, setT] = useState(300), [n, setN] = useState(20), [bar, setBar] = useState("mid"), [cat, setCat] = useState(false), [run, setRun] = useState(true), [gen, setGen] = useState(0);
+  const cv = useRef(null), st = useRef(null), [tick, setTick] = useState(0);
+  const par = useRef({}); par.current = { T, bar, cat, run };
+  useEffect(() => { st.current = { P: knInit(n, T), hits: 0, eff: 0, f: 0, hist: [n], T }; setTick((x) => x + 1); }, [n, gen]);
+  useEffect(() => {   // changer la température rééchelonne les vitesses (énergie cinétique ∝ T)
+    const S = st.current; if (!S || S.T === T) return; const r = Math.sqrt(T / S.T); S.P.forEach((p) => { p.vx *= r; p.vy *= r; }); S.T = T;
+  }, [T]);
+  useEffect(() => {
+    let raf, last = null, vis = true, io;
+    try { io = new IntersectionObserver((e) => { vis = e[0].isIntersecting; }); cv.current && io.observe(cv.current); } catch (e) {}
+    const col = { A: "#4f8cff", B: "#ff5a5a", C: "#3fcf6a", D: "#9df0c5" };
+    const step = (ts) => {
+      raf = requestAnimationFrame(step); const S = st.current, c = cv.current; if (!S || !c || !vis) { last = ts; return; }
+      const dt = last === null ? 1 : Math.min(3, (ts - last) / 16.7); last = ts;
+      const Pp = par.current, Ea = KN_EA[Pp.bar] * (Pp.cat ? 0.5 : 1);
+      if (Pp.run) {
+        const P = S.P;
+        for (const p of P) { p.x += p.vx * dt; p.y += p.vy * dt; if (p.x < 5) { p.x = 5; p.vx = Math.abs(p.vx); } if (p.x > 315) { p.x = 315; p.vx = -Math.abs(p.vx); } if (p.y < 5) { p.y = 5; p.vy = Math.abs(p.vy); } if (p.y > 195) { p.y = 195; p.vy = -Math.abs(p.vy); } }
+        for (let i = 0; i < P.length; i++) for (let j = i + 1; j < P.length; j++) {
+          const a = P[i], b = P[j], dx = b.x - a.x, dy = b.y - a.y, d2 = dx * dx + dy * dy; if (d2 > 100 || d2 < 1e-6) continue;
+          const d = Math.sqrt(d2), nx = dx / d, ny = dy / d, vn = (a.vx - b.vx) * nx + (a.vy - b.vy) * ny; if (vn <= 0) continue;
+          if ((a.t === "A" && b.t === "B") || (a.t === "B" && b.t === "A")) { S.hits++; if ((vn * vn) / 4 > Ea) { S.eff++; a.t = a.t === "A" ? "C" : "D"; b.t = b.t === "A" ? "C" : "D"; } }
+          a.vx -= vn * nx; a.vy -= vn * ny; b.vx += vn * nx; b.vy += vn * ny;   // choc élastique, masses égales
+        }
+        S.f += dt; if (S.f >= 20) { S.f = 0; S.hist.push(P.filter((p) => p.t === "A").length); if (S.hist.length > 160) S.hist.shift(); setTick((x) => x + 1); }
+      }
+      const g = c.getContext("2d"), k = c.width / 320; g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, 320, 200);
+      for (const p of S.P) { g.beginPath(); g.arc(p.x, p.y, 5, 0, 6.283); g.fillStyle = col[p.t]; g.fill(); }
+    };
+    raf = requestAnimationFrame(step);
+    return () => { cancelAnimationFrame(raf); if (io) io.disconnect(); };
+  }, []);
+  useEffect(() => { const c = cv.current; if (!c) return; const r = Math.min(2, window.devicePixelRatio || 1); c.width = 320 * r; c.height = 200 * r; }, []);
+  const cl = lang === "fr" ? " :" : ":";
+  const S = st.current || { hits: 0, eff: 0, hist: [n], P: [] }, nA = S.P.filter((p) => p.t === "A").length;
+  const H = S.hist, pts = H.map((v, i) => `${10 + i * 2},${70 - (v / n) * 60}`).join(" ");
+  return (<>
+    <p className="cq-lab-intro">{X.cIntro}</p>
+    <canvas ref={cv} className="cq-kn-cv" role="img" aria-label={X.cIntro} />
+    <p className="cq-mol-status" aria-live="off" dir="auto">{X.hits}{cl} <b dir="ltr">{S.hits}</b> · {X.eff}{cl} <b dir="ltr">{S.eff}</b>{S.hits ? <span dir="ltr"> ({knNum((100 * S.eff) / S.hits, 1, lang)} %)</span> : null} · {X.left}{cl} <b dir="ltr">{nA}/{n}</b></p>
+    <svg viewBox="0 0 340 80" className="cq-rx-svg" role="img" aria-label={X.left} dir="ltr">
+      <line x1="10" y1="70" x2="330" y2="70" stroke="#ffffff40" /><line x1="10" y1="8" x2="10" y2="70" stroke="#ffffff40" />
+      <text x="14" y="14" fontSize="8.5" fill="#8d9bb8">{X.left}</text><text x="328" y="78" textAnchor="end" fontSize="8.5" fill="#8d9bb8">{X.time} →</text>
+      {H.length > 1 && <polyline points={pts} fill="none" stroke="#4f8cff" strokeWidth="2" />}
+    </svg>
+    <label className="cq-po-rot"><span>{X.T}</span><input type="range" min="150" max="900" step="10" value={T} onChange={(e) => setT(+e.target.value)} aria-label={X.T} /><b dir="ltr">{T} K</b></label>
+    <label className="cq-po-rot"><span>{X.n}</span><input type="range" min="5" max="40" step="1" value={n} onChange={(e) => setN(+e.target.value)} aria-label={X.n} /><b dir="ltr">{n}</b></label>
+    <div className="cq-rx-row cq-wi-btns"><span className="cq-orb-lab">{X.bar}{cl}</span>{Object.keys(X.bars).map((b) => <button key={b} type="button" className={"cq-orb-btn" + (bar === b ? " on" : "")} aria-pressed={bar === b} onClick={() => setBar(b)}>{X.bars[b]}</button>)}
+      <button type="button" className={"cq-orb-btn" + (cat ? " on" : "")} aria-pressed={cat} onClick={() => setCat(!cat)}>⚗ {X.cat}</button></div>
+    <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => setGen((g) => g + 1)}>↺ {X.reset}</button><button type="button" className="cq-anim-btn" onClick={() => setRun(!run)}>{run ? "⏸ " + X.pause : "▶ " + X.play}</button></div>
+    <p className="cq-nrg-src">{X.cNote}</p>
+  </>);
+}
+function KnArrhenius({ T: X, lang }) {
+  const [Ea, setEa] = useState(50), [tc, setTc] = useState(35), [cat, setCat] = useState(false);
+  const R = 8.314e-3, Eeff = cat ? Math.max(5, Ea - 30) : Ea, T1 = 298.15, T2 = tc + 273.15;
+  const f1 = Math.exp(-Eeff / (R * T1)), f2 = Math.exp(-Eeff / (R * T2)), ratio = f2 / f1;
+  // répartition des énergies (3D) : f(E) = 2/√π (RT)^(−3/2) √E e^(−E/RT)
+  const fE = (E, T) => (2 / Math.sqrt(Math.PI)) * Math.pow(R * T, -1.5) * Math.sqrt(E) * Math.exp(-E / (R * T));
+  const Emax = 20, X0 = 30, W = 300, Hh = 90, xs = (E) => X0 + (E / Emax) * W, ys = (v) => 100 - v * 380;
+  const path = (T) => Array.from({ length: 81 }, (_, i) => { const E = (i / 80) * Emax; return `${xs(E)},${ys(fE(E, T))}`; }).join(" ");
+  const nf = (v) => (ratio >= 1 ? knNum(v, v < 10 ? 2 : 1, lang) : knNum(1 / v, 1 / v < 10 ? 2 : 1, lang));
+  return (<>
+    <p className="cq-lab-intro">{X.eIntro}</p>
+    <label className="cq-po-rot"><span>{X.Ea}</span><input type="range" min="10" max="150" step="1" value={Ea} onChange={(e) => setEa(+e.target.value)} aria-label={X.Ea} /><b dir="ltr">{Ea} kJ/mol</b></label>
+    <label className="cq-po-rot"><span>{X.T2}</span><input type="range" min="-20" max="120" step="1" value={tc} onChange={(e) => setTc(+e.target.value)} aria-label={X.T2} /><b dir="ltr">{tc} °C</b></label>
+    <div className="cq-rx-row cq-wi-btns">{[["fridge", 4], ["body", 37], ["cook", 100]].map(([k, v]) => <button key={k} type="button" className={"cq-orb-btn" + (tc === v ? " on" : "")} onClick={() => setTc(v)}>{X.pre[k]}</button>)}
+      <button type="button" className={"cq-orb-btn" + (cat ? " on" : "")} aria-pressed={cat} onClick={() => setCat(!cat)}>⚗ {X.cat}</button></div>
+    <svg viewBox="0 0 340 118" className="cq-rx-svg" role="img" aria-label={X.curve} dir="ltr">
+      <line x1={X0} y1="100" x2={X0 + W} y2="100" stroke="#ffffff40" /><text x={X0 + W} y="113" textAnchor="end" fontSize="8.5" fill="#8d9bb8">E (kJ/mol)</text>
+      {[0, 5, 10, 15, 20].map((E) => <text key={E} x={xs(E)} y="112" textAnchor="middle" fontSize="8" fill="#8d9bb8">{E}</text>)}
+      <polyline points={path(T1)} fill="none" stroke="#6FD3E8" strokeWidth="2" /><polyline points={path(T2)} fill="none" stroke="#ff9b4a" strokeWidth="2" strokeDasharray={tc === 25 ? "4 3" : ""} />
+      <text x={X0 + 4} y="12" fontSize="8.5" fill="#6FD3E8">25 °C</text><text x={X0 + 44} y="12" fontSize="8.5" fill="#ff9b4a">{tc} °C</text>
+      {Eeff <= Emax ? <><polygon points={`${xs(Eeff)},100 ` + Array.from({ length: 21 }, (_, i) => { const E = Eeff + ((Emax - Eeff) * i) / 20; return `${xs(E)},${ys(fE(E, T2))}`; }).join(" ") + ` ${xs(Emax)},100`} fill="#ff9b4a44" />
+        <line x1={xs(Eeff)} x2={xs(Eeff)} y1="18" y2="100" stroke="#E8C778" strokeDasharray="3 3" /><text x={xs(Eeff) + 3} y="26" fontSize="8.5" fill="#E8C778">Ea</text></>
+        : <text x={X0 + W} y="12" textAnchor="end" fontSize="8.5" fill="#E8C778">Ea = {Eeff} kJ/mol →</text>}
+    </svg>
+    <p className="cq-orb-lab">{X.frac}</p>
+    <div className="cq-kn-fr" dir="ltr">
+      <div><span>25 °C</span><b>{X.one} {knBig(1 / f1, lang)}</b></div>
+      <div><span>{tc} °C</span><b>{X.one} {knBig(1 / f2, lang)}</b></div>
+    </div>
+    <p className="cq-mol-status ok" aria-live="polite">{X.faster} <b dir="ltr">{nf(ratio)}</b> {ratio >= 1 ? X.times : X.slower}</p>
+    <p className="cq-nz-txt">{X.rule}</p>
+    <p className="cq-mol-name">{X.prof}</p>
+    <svg viewBox="0 0 340 140" className="cq-rx-svg" role="img" aria-label={X.prof} dir="ltr">
+      {(() => { const sc = 84 / Math.max(60, Ea), y0 = 100, y1 = 116, top = y0 - Ea * sc, topC = y0 - Eeff * sc, topCat = y0 - Math.max(5, Ea - 30) * sc;
+        return <>
+          <path d={`M20,${y0} L80,${y0} C130,${y0} 140,${top} 170,${top} C200,${top} 210,${y1} 260,${y1} L320,${y1}`} fill="none" stroke="#6FD3E8" strokeWidth="2.2" opacity={cat ? 0.5 : 1} />
+          {cat && <path d={`M80,${y0} C130,${y0} 140,${topCat} 170,${topCat} C200,${topCat} 210,${y1} 260,${y1}`} fill="none" stroke="#3fcf6a" strokeWidth="2.2" />}
+          <line x1="170" y1={y0} x2="170" y2={topC} stroke="#E8C778" strokeDasharray="3 3" /><text x="176" y={(y0 + topC) / 2} fontSize="9" fill="#E8C778">Ea</text>
+          <line x1="80" x2="175" y1={y0} y2={y0} stroke="#ffffff22" />
+          <text x="20" y={y0 - 5} fontSize="8.5" fill="#c9d3ea">{X.reac}</text><text x="320" y={y1 - 5} textAnchor="end" fontSize="8.5" fill="#c9d3ea">{X.prod}</text>
+          <text x="20" y="134" fontSize="8.5" fill="#6FD3E8">— {X.noCat}</text>{cat && <text x="180" y="134" fontSize="8.5" fill="#3fcf6a">— {X.withCat}</text>}
+        </>; })()}
+    </svg>
+    {cat && <p className="cq-nz-txt">{X.catT}</p>}
+    <p className="cq-nrg-src">{X.eNote}</p>
+  </>);
+}
+function KnOrder({ T: X, lang }) {
+  const [o, setO] = useState(1), [c0, setC0] = useState(1), [k, setK] = useState(0.1);
+  const conc = (t) => (o === 0 ? Math.max(0, c0 - k * t) : o === 1 ? c0 * Math.exp(-k * t) : c0 / (1 + k * c0 * t));
+  const half = o === 0 ? c0 / (2 * k) : o === 1 ? Math.LN2 / k : 1 / (k * c0);
+  const tMax = 60, xs = (t) => 34 + (t / tMax) * 290, ys = (c) => 130 - (c / 2) * 115;
+  const pts = Array.from({ length: 121 }, (_, i) => { const t = (i / 120) * tMax; return `${xs(t)},${ys(conc(t))}`; }).join(" ");
+  const cl = lang === "fr" ? " :" : ":";
+  const v0 = o === 0 ? k : o === 1 ? k * c0 : k * c0 * c0;
+  const law = o === 0 ? "v = k" : o === 1 ? "v = k·[A]" : "v = k·[A]²";
+  const halves = []; if (o === 1) for (let i = 1; i <= 4; i++) if (half * i <= tMax) halves.push(half * i);
+  return (<>
+    <p className="cq-lab-intro">{X.oIntro}</p>
+    <div className="cq-rx-row cq-wi-btns"><span className="cq-orb-lab">{X.order}{cl}</span>{[0, 1, 2].map((x) => <button key={x} type="button" className={"cq-orb-btn" + (o === x ? " on" : "")} aria-pressed={o === x} onClick={() => setO(x)}>{X.ord[x]}</button>)}</div>
+    <label className="cq-po-rot"><span>{X.c0}</span><input type="range" min="0.2" max="2" step="0.1" value={c0} onChange={(e) => setC0(+e.target.value)} aria-label={X.c0} /><b dir="ltr">{knNum(c0, 1, lang)} mol/L</b></label>
+    <label className="cq-po-rot"><span>{X.k}</span><input type="range" min="0.02" max="0.3" step="0.01" value={k} onChange={(e) => setK(+e.target.value)} aria-label={X.k} /><b dir="ltr">{knNum(k, 2, lang)}</b></label>
+    <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={X.half} dir="ltr">
+      <line x1="34" y1="130" x2="326" y2="130" stroke="#ffffff40" /><line x1="34" y1="10" x2="34" y2="130" stroke="#ffffff40" />
+      {[0, 0.5, 1, 1.5, 2].map((c) => <text key={c} x="30" y={ys(c) + 3} textAnchor="end" fontSize="8" fill="#8d9bb8">{knNum(c, 1, lang)}</text>)}
+      {[0, 20, 40, 60].map((t) => <text key={t} x={xs(t)} y="142" textAnchor="middle" fontSize="8" fill="#8d9bb8">{t}</text>)}
+      <text x="326" y="14" textAnchor="end" fontSize="8" fill="#8d9bb8">t ({X.unitT}) →</text><text x="38" y="14" fontSize="8" fill="#8d9bb8">[A] (mol/L)</text>
+      <line x1={xs(0)} y1={ys(c0)} x2={xs(Math.min(tMax, (c0 * 0.9) / v0))} y2={ys(c0 - v0 * Math.min(tMax, (c0 * 0.9) / v0))} stroke="#E8C77899" strokeDasharray="4 3" />
+      <polyline points={pts} fill="none" stroke="#6FD3E8" strokeWidth="2.2" />
+      {half <= tMax && <><line x1={xs(half)} x2={xs(half)} y1="130" y2={ys(c0 / 2)} stroke="#ff9b4a" strokeDasharray="3 3" /><line x1="34" x2={xs(half)} y1={ys(c0 / 2)} y2={ys(c0 / 2)} stroke="#ff9b4a" strokeDasharray="3 3" /><text x={xs(half) + 3} y="126" fontSize="8.5" fill="#ff9b4a">t½</text></>}
+      {halves.slice(1).map((t, i) => <circle key={i} cx={xs(t)} cy={ys(conc(t))} r="3" fill="#ff9b4a" />)}
+    </svg>
+    <p className="cq-mol-status ok" aria-live="polite">{X.law}{cl} <b dir="ltr">{law}</b> · {X.half}{cl} <b dir="ltr">{half > 999 ? "> 999" : knNum(half, 1, lang)} {X.unitT}</b> · {X.slope}{cl} <b dir="ltr">{knNum(v0, 3, lang)} mol/(L·{X.unitT})</b></p>
+    <p className="cq-nz-txt">{X.oT[o]}</p>
+    <p className="cq-nz-txt"><i>{X.tryC}</i></p>
+    <p className="cq-nrg-src">{X.oNote}</p>
+  </>);
+}
+function KineticsLab({ L, lang, init }) {
+  const X = KN_TXT[lang] || KN_TXT.fr;
+  const [k, setK] = useState(["col", "ea", "ord"].includes(init) ? init : "col");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["col", "ea", "ord"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{X.sub[x]}</button>)}</div>
+      {k === "col" ? <KnCollide T={X} lang={lang} /> : k === "ea" ? <KnArrhenius T={X} lang={lang} /> : <KnOrder T={X} lang={lang} />}
+    </div>
+  );
+}
+/* ===================== Enzymes : site actif, saturation et inhibition, température et pH ===================== */
+const EZ_TXT = {
+  fr: { enzName: "saccharase", tab: "Enzymes", sub: { site: "Site actif", mm: "Saturation et inhibition", tph: "Température et pH" },
+    sIntro: "Une enzyme est une protéine catalyseur : elle accélère une réaction sans être consommée. La catalase de notre foie décompose environ 40 millions de molécules d'eau oxygénée par seconde. Ici, la saccharase coupe le saccharose (le sucre de table) en glucose et fructose.",
+    subs: { sac: "Saccharose", lac: "Lactose", mal: "Maltose" }, step: ["1. L'enzyme et son substrat", "2. Complexe enzyme-substrat", "3. Produits libérés, enzyme intacte"], next: "Étape suivante", again: "Recommencer",
+    fit: "Le saccharose entre dans le site actif : forme complémentaire et liaisons hydrogène bien placées. La liaison entre le glucose et le fructose est tendue puis coupée par hydrolyse.",
+    nofit: "Ce sucre ne s'ajuste pas au site actif de la saccharase : rien ne se passe. Il faut une autre enzyme (la lactase pour le lactose, la maltase pour le maltose). C'est la spécificité.",
+    eq: { sac: "saccharose + H₂O → glucose + fructose", lac: "lactose : pas de réaction avec la saccharase", mal: "maltose : pas de réaction avec la saccharase" },
+    induced: "Le site actif n'est pas rigide : il se resserre un peu autour du substrat (ajustement induit). L'enzyme ressort inchangée et recommence.",
+    sym: "Formes symboliques : le site actif réel est un creux de la protéine, tapissé d'acides aminés dont les groupes attirent le substrat.",
+    mIntro: "Plus il y a de substrat, plus l'enzyme travaille vite… jusqu'à ce que tous ses sites actifs soient occupés : elle sature. C'est la loi de Michaelis-Menten.",
+    S: "Substrat [S]", Km: "Km (affinité)", inh: "Inhibiteur", none: "aucun", comp: "compétitif", nonc: "non compétitif", I: "Inhibiteur [I]",
+    v: "vitesse", vmax: "Vmax", half: "Vmax/2", low: "Peu de substrat : la vitesse est presque proportionnelle à [S] (comme un ordre 1).", high: "Beaucoup de substrat : l'enzyme est saturée, la vitesse plafonne à Vmax (ordre 0).",
+    kmT: "Km est la concentration qui donne la moitié de Vmax : plus Km est petit, plus l'enzyme « accroche » facilement son substrat.",
+    compT: "Inhibiteur compétitif : il ressemble au substrat et occupe le site actif. Beaucoup de substrat le chasse : Vmax est inchangée, mais Km augmente. Exemple classique : le malonate bloque la succinate déshydrogénase du cycle de Krebs.",
+    noncT: "Inhibiteur non compétitif : il se fixe ailleurs et déforme l'enzyme. Ajouter du substrat n'y change rien : Vmax diminue. Les métaux lourds (plomb, mercure) agissent ainsi en se fixant sur les groupes –SH des protéines.",
+    irrev: "L'aspirine, elle, bloque l'enzyme COX de façon irréversible : elle lui greffe un groupe acétyle (voir l'atelier Molécules actives).",
+    now: "Vitesse", mNote: "Modèle mathématique : v = Vmax·[S] / (Km + [S]), inhibitions selon les formules classiques (Ki = 1 unité). Unités arbitraires.",
+    tIntro: "Une enzyme a une température et un pH où elle travaille le mieux. Trop chaud, elle se dénature : sa forme se défait et le site actif disparaît.",
+    enz: { hum: "Enzyme humaine", taq: "Taq polymérase (bactérie des sources chaudes)" }, temp: "Température", act: "Activité",
+    tT: { hum: "Jusqu'à 37-40 °C, la chaleur accélère la réaction (plus de collisions efficaces) ; au-delà, l'enzyme se dénature vite. C'est une raison pour laquelle une forte fièvre est dangereuse.",
+      taq: "Thermus aquaticus vit dans des sources à plus de 70 °C : son ADN polymérase résiste presque à l'ébullition. C'est elle qui sert dans la PCR, la technique qui copie l'ADN (tests, médecine légale)." },
+    pH: "pH", pe: { pep: "Pepsine (estomac)", amy: "Amylase (salive)", try: "Trypsine (intestin)" },
+    pT: "Chaque enzyme est adaptée à son milieu : la pepsine travaille dans l'acide de l'estomac (pH ≈ 2), l'amylase de la salive vers pH 7, la trypsine de l'intestin vers pH 8. Le pH modifie les charges des acides aminés du site actif.",
+    goProt: "Voir la dénaturation d'une protéine", goKin: "Voir l'énergie d'activation",
+    tNote: "Modèle simplifié : activité = facteur d'Arrhenius × fraction d'enzyme non dénaturée ; courbes de pH en cloche autour des optimums connus. Les formes exactes varient d'une enzyme à l'autre." },
+  en: { enzName: "sucrase", tab: "Enzymes", sub: { site: "Active site", mm: "Saturation and inhibition", tph: "Temperature and pH" },
+    sIntro: "An enzyme is a protein catalyst: it speeds up a reaction without being used up. Catalase in our liver breaks down about 40 million hydrogen peroxide molecules per second. Here, sucrase splits sucrose (table sugar) into glucose and fructose.",
+    subs: { sac: "Sucrose", lac: "Lactose", mal: "Maltose" }, step: ["1. The enzyme and its substrate", "2. Enzyme-substrate complex", "3. Products released, enzyme unchanged"], next: "Next step", again: "Start again",
+    fit: "Sucrose fits the active site: complementary shape and well-placed hydrogen bonds. The bond between glucose and fructose is strained then cut by hydrolysis.",
+    nofit: "This sugar does not fit sucrase's active site: nothing happens. Another enzyme is needed (lactase for lactose, maltase for maltose). This is specificity.",
+    eq: { sac: "sucrose + H₂O → glucose + fructose", lac: "lactose: no reaction with sucrase", mal: "maltose: no reaction with sucrase" },
+    induced: "The active site is not rigid: it tightens slightly around the substrate (induced fit). The enzyme comes out unchanged and starts again.",
+    sym: "Symbolic shapes: the real active site is a pocket in the protein, lined with amino acids whose groups attract the substrate.",
+    mIntro: "The more substrate, the faster the enzyme works… until all its active sites are busy: it saturates. This is the Michaelis-Menten law.",
+    S: "Substrate [S]", Km: "Km (affinity)", inh: "Inhibitor", none: "none", comp: "competitive", nonc: "non-competitive", I: "Inhibitor [I]",
+    v: "rate", vmax: "Vmax", half: "Vmax/2", low: "Little substrate: the rate is almost proportional to [S] (like order 1).", high: "Lots of substrate: the enzyme is saturated, the rate levels off at Vmax (order 0).",
+    kmT: "Km is the concentration giving half of Vmax: the smaller Km, the more easily the enzyme “grabs” its substrate.",
+    compT: "Competitive inhibitor: it looks like the substrate and occupies the active site. Lots of substrate pushes it out: Vmax is unchanged, but Km increases. Classic example: malonate blocks succinate dehydrogenase in the Krebs cycle.",
+    noncT: "Non-competitive inhibitor: it binds elsewhere and distorts the enzyme. Adding substrate does not help: Vmax decreases. Heavy metals (lead, mercury) act this way by binding to the –SH groups of proteins.",
+    irrev: "Aspirin, for its part, blocks the COX enzyme irreversibly: it attaches an acetyl group to it (see the Active molecules workshop).",
+    now: "Rate", mNote: "Mathematical model: v = Vmax·[S] / (Km + [S]), inhibition by the classic formulas (Ki = 1 unit). Arbitrary units.",
+    tIntro: "An enzyme has a temperature and a pH at which it works best. Too hot, and it denatures: its shape falls apart and the active site disappears.",
+    enz: { hum: "Human enzyme", taq: "Taq polymerase (hot-spring bacterium)" }, temp: "Temperature", act: "Activity",
+    tT: { hum: "Up to 37-40 °C, heat speeds up the reaction (more effective collisions); beyond that, the enzyme denatures quickly. This is one reason a high fever is dangerous.",
+      taq: "Thermus aquaticus lives in springs above 70 °C: its DNA polymerase almost withstands boiling. It is used in PCR, the technique that copies DNA (tests, forensics)." },
+    pH: "pH", pe: { pep: "Pepsin (stomach)", amy: "Amylase (saliva)", try: "Trypsin (intestine)" },
+    pT: "Each enzyme suits its surroundings: pepsin works in stomach acid (pH ≈ 2), salivary amylase near pH 7, intestinal trypsin near pH 8. pH changes the charges of the amino acids in the active site.",
+    goProt: "See a protein denature", goKin: "See activation energy",
+    tNote: "Simplified model: activity = Arrhenius factor × fraction of enzyme not denatured; bell-shaped pH curves around the known optima. The exact shapes vary from one enzyme to another." },
+  ar: { enzName: "سكّراز", tab: "الإنزيمات", sub: { site: "الموقع النشط", mm: "التشبّع والتثبيط", tph: "الحرارة وpH" },
+    sIntro: "الإنزيم بروتين محفّز: يسرّع التفاعل دون أن يُستهلَك. يفكّك إنزيم الكاتالاز في كبدنا نحو 40 مليون جزيء من الماء الأكسجيني في الثانية. هنا يقطع إنزيم السكّراز السكّروز (سكّر المائدة) إلى غلوكوز وفركتوز.",
+    subs: { sac: "السكّروز", lac: "اللاكتوز", mal: "المالتوز" }, step: ["1. الإنزيم وركيزته", "2. معقّد الإنزيم والركيزة", "3. تحرّر النواتج، والإنزيم سليم"], next: "المرحلة التالية", again: "ابدأ من جديد",
+    fit: "يدخل السكّروز في الموقع النشط: شكل متكامل وروابط هيدروجينية في مواضعها. تُشَدّ الرابطة بين الغلوكوز والفركتوز ثم تُقطَع بالحلمهة.",
+    nofit: "هذا السكّر لا يلائم الموقع النشط للسكّراز: لا يحدث شيء. يلزم إنزيم آخر (اللاكتاز للاكتوز والمالتاز للمالتوز). هذه هي النوعية.",
+    eq: { sac: "سكّروز + H₂O → غلوكوز + فركتوز", lac: "لاكتوز: لا تفاعل مع السكّراز", mal: "مالتوز: لا تفاعل مع السكّراز" },
+    induced: "الموقع النشط ليس صلبًا: ينقبض قليلًا حول الركيزة (التلاؤم المستحثّ). ويخرج الإنزيم دون تغيّر ويعيد الكرّة.",
+    sym: "أشكال رمزية: الموقع النشط الحقيقي تجويف في البروتين تبطّنه أحماض أمينية تجذب مجموعاتُها الركيزة.",
+    mIntro: "كلّما زادت الركيزة عمل الإنزيم أسرع… حتى تنشغل كل مواقعه النشطة: فيتشبّع. هذا قانون ميكايليس-منتن.",
+    S: "الركيزة [S]", Km: "Km (الألفة)", inh: "المثبّط", none: "لا شيء", comp: "تنافسي", nonc: "غير تنافسي", I: "المثبّط [I]",
+    v: "السرعة", vmax: "Vmax", half: "Vmax/2", low: "ركيزة قليلة: السرعة متناسبة تقريبًا مع [S] (كالرتبة 1).", high: "ركيزة كثيرة: الإنزيم متشبّع والسرعة تستقرّ عند Vmax (الرتبة 0).",
+    kmT: "Km هو التركيز الذي يعطي نصف Vmax: كلّما صغر Km «أمسك» الإنزيم ركيزته بسهولة أكبر.",
+    compT: "مثبّط تنافسي: يشبه الركيزة ويشغل الموقع النشط. الركيزة الكثيرة تطرده: لا تتغيّر Vmax لكن Km يزداد. مثال كلاسيكي: المالونات تثبّط سكسينات ديهيدروجيناز في دورة كريبس.",
+    noncT: "مثبّط غير تنافسي: يرتبط في موضع آخر ويشوّه الإنزيم. إضافة الركيزة لا تنفع: تنخفض Vmax. وتعمل المعادن الثقيلة (الرصاص والزئبق) هكذا بارتباطها بمجموعات ‎–SH في البروتينات.",
+    irrev: "أما الأسبرين فيثبّط إنزيم COX بشكل لا عكوس: يُلصق به مجموعة أسيتيل (انظر ورشة الجزيئات الفعّالة).",
+    now: "السرعة", mNote: "نموذج رياضي: v = Vmax·[S] / (Km + [S])، والتثبيط وفق الصيغ الكلاسيكية (Ki = وحدة واحدة). وحدات اعتباطية.",
+    tIntro: "للإنزيم درجة حرارة وpH يعمل عندهما على أفضل وجه. وإذا اشتدّت الحرارة يتمسّخ: ينحلّ شكله ويختفي الموقع النشط.",
+    enz: { hum: "إنزيم بشري", taq: "بوليميراز Taq (بكتيريا الينابيع الحارّة)" }, temp: "درجة الحرارة", act: "النشاط",
+    tT: { hum: "حتى 37-40 °C تسرّع الحرارة التفاعل (تصادمات فعّالة أكثر)؛ وبعدها يتمسّخ الإنزيم بسرعة. وهذا من أسباب خطورة الحمّى الشديدة.",
+      taq: "تعيش Thermus aquaticus في ينابيع تفوق 70 °C: ويكاد بوليميراز الـADN لديها يقاوم الغليان. وهو المستعمل في الـPCR، التقنية التي تنسخ الـADN (الفحوص والطب الشرعي)." },
+    pH: "pH", pe: { pep: "البيبسين (المعدة)", amy: "الأميلاز (اللعاب)", try: "التربسين (الأمعاء)" },
+    pT: "كل إنزيم ملائم لوسطه: يعمل البيبسين في حمض المعدة (pH ≈ 2)، وأميلاز اللعاب قرب pH 7، وتربسين الأمعاء قرب pH 8. ويغيّر الـpH شحنات الأحماض الأمينية في الموقع النشط.",
+    goProt: "شاهد تمسّخ بروتين", goKin: "شاهد طاقة التنشيط",
+    tNote: "نموذج مبسّط: النشاط = عامل أرينيوس × جزء الإنزيم غير المتمسّخ؛ ومنحنيات pH جرسية حول القيم المثلى المعروفة. وتختلف الأشكال الدقيقة من إنزيم لآخر." },
+};
+function EzSite({ X }) {
+  const [s, setS] = useState("sac"), [st, setSt] = useState(0);
+  const fits = s === "sac", stage = fits ? st : Math.min(st, 0);
+  // substrats symboliques : deux unités dont la forme doit épouser le site
+  const shape = { sac: ["hex", "pent"], lac: ["hex", "sq"], mal: ["hex", "hex"] }[s];
+  const unit = (k, x, y, col) => k === "hex" ? <polygon points={[0, 1, 2, 3, 4, 5].map((q) => `${x + 15 * Math.cos((q * Math.PI) / 3 + Math.PI / 6)},${y + 15 * Math.sin((q * Math.PI) / 3 + Math.PI / 6)}`).join(" ")} fill={col} stroke="#fff8" />
+    : k === "pent" ? <polygon points={[0, 1, 2, 3, 4].map((q) => `${x + 15 * Math.cos((q * 2 * Math.PI) / 5 - Math.PI / 2)},${y + 15 * Math.sin((q * 2 * Math.PI) / 5 - Math.PI / 2)}`).join(" ")} fill={col} stroke="#fff8" />
+    : <rect x={x - 13} y={y - 13} width="26" height="26" fill={col} stroke="#fff8" />;
+  const subY = stage === 0 ? 40 : 90, gap = 30, cx = 170, subX = stage === 0 ? 250 : cx;
+  return (<>
+    <p className="cq-lab-intro">{X.sIntro}</p>
+    <div className="cq-rx-row cq-wi-btns">{Object.keys(X.subs).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (s === k ? " on" : "")} aria-pressed={s === k} onClick={() => { setS(k); setSt(0); }}>{X.subs[k]}</button>)}</div>
+    <svg viewBox="0 0 340 190" className="cq-rx-svg" role="img" aria-label={X.step[stage]} dir="ltr">
+      {/* enzyme avec un site actif en creux, de forme complémentaire du saccharose (hexagone + pentagone) */}
+      <defs><clipPath id="ez-clip"><rect x="0" y="90" width="340" height="100" /></clipPath></defs>
+      <rect x="40" y="90" width="260" height="90" rx="22" fill="#ab5cf255" stroke="#ab5cf2" strokeWidth="2" />
+      <g clipPath="url(#ez-clip)">{unit("hex", cx - 15, 90, "#0d1426")}{unit("pent", cx + 15, 90, "#0d1426")}</g>
+      <text x="170" y="160" textAnchor="middle" fontSize="11" fill="#e8eef8">{X.enzName}</text>
+      <g>
+        {stage < 2 ? <>{unit(shape[0], subX - gap / 2, subY, "#E8C778cc")}{unit(shape[1], subX + gap / 2, subY, "#6FD3E8cc")}<line x1={subX - gap / 2 + 13} y1={subY} x2={subX + gap / 2 - 13} y2={subY} stroke="#fff" strokeWidth="2" strokeDasharray={stage === 1 ? "3 2" : ""} /></>
+          : <>{unit(shape[0], 110, 40, "#E8C778cc")}{unit(shape[1], 230, 40, "#6FD3E8cc")}<text x="110" y="70" textAnchor="middle" fontSize="9" fill="#E8C778">glucose</text><text x="230" y="70" textAnchor="middle" fontSize="9" fill="#6FD3E8">fructose</text></>}
+      </g>
+      {stage === 1 && <text x="170" y="20" textAnchor="middle" fontSize="10" fill="#9df0c5">+ H₂O</text>}
+    </svg>
+    <p className="cq-mol-status ok" aria-live="polite">{X.step[stage]}</p>
+    <p className="cq-mr-eq" dir="ltr">{X.eq[s]}</p>
+    {st > 0 && <p className="cq-nz-txt">{fits ? X.fit : X.nofit}</p>}
+    {fits && st === 2 && <p className="cq-nz-txt">{X.induced}</p>}
+    <div className="cq-rx-row">{st < 2 && (fits || st === 0) ? <button type="button" className="cq-lab-go" onClick={() => setSt(st + 1)}>▶ {X.next}</button> : <button type="button" className="cq-anim-btn" onClick={() => setSt(0)}>↺ {X.again}</button>}</div>
+    <p className="cq-nrg-src">{X.sym}</p>
+  </>);
+}
+function EzKinetics({ X, lang }) {
+  const [S, setS] = useState(2), [Km, setKm] = useState(2), [mode, setMode] = useState("none"), [I, setI] = useState(2);
+  const Vmax = 10, Ki = 1, a = 1 + I / Ki;
+  const v = (s, m) => (m === "comp" ? (Vmax * s) / (Km * a + s) : m === "nonc" ? (Vmax / a) * s / (Km + s) : (Vmax * s) / (Km + s));
+  const sMax = 20, xs = (s) => 34 + (s / sMax) * 290, ys = (y) => 130 - (y / Vmax) * 110;
+  const curve = (m) => Array.from({ length: 101 }, (_, i) => { const s = (i / 100) * sMax; return `${xs(s)},${ys(v(s, m))}`; }).join(" ");
+  const nf = (x, d) => x.toFixed(d).replace(".", lang === "en" ? "." : ",");
+  const now = v(S, mode), cl = lang === "fr" ? " :" : ":";
+  return (<>
+    <p className="cq-lab-intro">{X.mIntro}</p>
+    <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={X.v} dir="ltr">
+      <line x1="34" y1="130" x2="328" y2="130" stroke="#ffffff40" /><line x1="34" y1="12" x2="34" y2="130" stroke="#ffffff40" />
+      <line x1="34" x2="328" y1={ys(Vmax)} y2={ys(Vmax)} stroke="#E8C77888" strokeDasharray="4 3" /><text x="326" y={ys(Vmax) - 3} textAnchor="end" fontSize="8.5" fill="#E8C778">{X.vmax}</text>
+      <line x1="34" x2={xs(Km)} y1={ys(Vmax / 2)} y2={ys(Vmax / 2)} stroke="#ff9b4a88" strokeDasharray="3 3" /><line x1={xs(Km)} x2={xs(Km)} y1={ys(Vmax / 2)} y2="130" stroke="#ff9b4a88" strokeDasharray="3 3" />
+      <text x={xs(Km)} y="141" textAnchor="middle" fontSize="8.5" fill="#ff9b4a">Km</text><text x="30" y={ys(Vmax / 2) + 3} textAnchor="end" fontSize="8" fill="#ff9b4a">{X.half}</text>
+      {mode !== "none" && <polyline points={curve("none")} fill="none" stroke="#6FD3E866" strokeWidth="1.5" strokeDasharray="4 3" />}
+      <polyline points={curve(mode)} fill="none" stroke={mode === "none" ? "#6FD3E8" : "#ff5a5a"} strokeWidth="2.2" />
+      <circle cx={xs(S)} cy={ys(now)} r="4.5" fill="#fff" />
+      <text x="326" y="126" textAnchor="end" fontSize="8.5" fill="#8d9bb8">[S] →</text><text x="38" y="12" fontSize="8.5" fill="#8d9bb8">{X.v}</text>
+    </svg>
+    <p className="cq-mol-status ok" aria-live="polite">{X.now}{cl} <b dir="ltr">{nf(now, 2)}</b> / <span dir="ltr">{Vmax}</span> ({nf((100 * now) / Vmax, 0)} % {X.vmax})</p>
+    <label className="cq-po-rot"><span>{X.S}</span><input type="range" min="0" max="20" step="0.1" value={S} onChange={(e) => setS(+e.target.value)} aria-label={X.S} /><b dir="ltr">{nf(S, 1)}</b></label>
+    <label className="cq-po-rot"><span>{X.Km}</span><input type="range" min="0.5" max="8" step="0.1" value={Km} onChange={(e) => setKm(+e.target.value)} aria-label={X.Km} /><b dir="ltr">{nf(Km, 1)}</b></label>
+    <p className="cq-nz-txt">{S < Km * 0.5 ? X.low : S > Km * 5 ? X.high : X.kmT}</p>
+    <div className="cq-rx-row cq-wi-btns"><span className="cq-orb-lab">{X.inh}{cl}</span>{["none", "comp", "nonc"].map((k) => <button key={k} type="button" className={"cq-orb-btn" + (mode === k ? " on" : "")} aria-pressed={mode === k} onClick={() => setMode(k)}>{X[k]}</button>)}</div>
+    {mode !== "none" && <><label className="cq-po-rot"><span>{X.I}</span><input type="range" min="0" max="8" step="0.5" value={I} onChange={(e) => setI(+e.target.value)} aria-label={X.I} /><b dir="ltr">{nf(I, 1)}</b></label>
+      <p className="cq-nz-txt">{mode === "comp" ? X.compT : X.noncT}</p><p className="cq-nz-txt">{X.irrev}</p></>}
+    <p className="cq-nrg-src">{X.mNote}</p>
+  </>);
+}
+// activité selon la température : Arrhenius (Ea = 50 kJ/mol) × fraction non dénaturée 1/(1 + e^((T−Tm)/w))
+const EZ_TM = { hum: [45, 3], taq: [85, 4] };   // optimums du modèle ≈ 41 °C et ≈ 79 °C (Taq : 75-80 °C)
+const ezAct = (tc, k) => { const T = tc + 273.15, [Tm, w] = EZ_TM[k]; return Math.exp((-50 / 8.314e-3) * (1 / T - 1 / 310.15)) / (1 + Math.exp((tc - Tm) / w)); };
+const EZ_MAX = { hum: Math.max(...Array.from({ length: 121 }, (_, i) => ezAct(i, "hum"))), taq: Math.max(...Array.from({ length: 121 }, (_, i) => ezAct(i, "taq"))) };
+const EZ_PH = { pep: 2, amy: 6.8, try: 8 };
+const ezPh = (ph, k) => Math.exp(-Math.pow((ph - EZ_PH[k]) / 1.3, 2));
+function EzTempPh({ X, lang, onNav }) {
+  const [e, setE] = useState("hum"), [tc, setTc] = useState(37), [pe, setPe] = useState("pep"), [ph, setPh] = useState(2);
+  const xs = (t) => 30 + (t / 120) * 296, ys = (a) => 110 - a * 95, xp = (p) => 30 + (p / 14) * 296;
+  const aT = ezAct(tc, e) / EZ_MAX[e], aP = ezPh(ph, pe), cl = lang === "fr" ? " :" : ":";
+  const ct = (k) => Array.from({ length: 121 }, (_, i) => `${xs(i)},${ys(ezAct(i, k) / EZ_MAX[k])}`).join(" ");
+  const cp = (k) => Array.from({ length: 141 }, (_, i) => `${xp(i / 10)},${ys(ezPh(i / 10, k))}`).join(" ");
+  const colP = { pep: "#ff9b4a", amy: "#6FD3E8", try: "#3fcf6a" };
+  return (<>
+    <p className="cq-lab-intro">{X.tIntro}</p>
+    <div className="cq-rx-row cq-wi-btns">{Object.keys(X.enz).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (e === k ? " on" : "")} aria-pressed={e === k} onClick={() => setE(k)}>{X.enz[k]}</button>)}</div>
+    <svg viewBox="0 0 340 130" className="cq-rx-svg" role="img" aria-label={X.temp} dir="ltr">
+      <line x1="30" y1="110" x2="328" y2="110" stroke="#ffffff40" />{[0, 20, 40, 60, 80, 100, 120].map((t) => <text key={t} x={xs(t)} y="122" textAnchor="middle" fontSize="8" fill="#8d9bb8">{t}</text>)}
+      <text x="326" y="104" textAnchor="end" fontSize="8" fill="#8d9bb8">°C</text><text x="34" y="10" fontSize="8.5" fill="#8d9bb8">{X.act}</text>
+      <polyline points={ct(e === "hum" ? "taq" : "hum")} fill="none" stroke="#ffffff25" strokeWidth="1.5" />
+      <polyline points={ct(e)} fill="none" stroke="#ff5a5a" strokeWidth="2.2" />
+      <line x1={xs(tc)} x2={xs(tc)} y1="12" y2="110" stroke="#E8C77866" /><circle cx={xs(tc)} cy={ys(aT)} r="4.5" fill="#fff" />
+    </svg>
+    <label className="cq-po-rot"><span>{X.temp}</span><input type="range" min="0" max="120" step="1" value={tc} onChange={(ev) => setTc(+ev.target.value)} aria-label={X.temp} /><b dir="ltr">{tc} °C</b></label>
+    <p className="cq-mol-status ok" aria-live="polite">{X.act}{cl} <b dir="ltr">{Math.round(100 * aT)} %</b></p>
+    <p className="cq-nz-txt">{X.tT[e]}</p>
+    <div className="cq-rx-row cq-wi-btns">{Object.keys(X.pe).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (pe === k ? " on" : "")} aria-pressed={pe === k} onClick={() => { setPe(k); setPh(EZ_PH[k] === 6.8 ? 7 : EZ_PH[k]); }}>{X.pe[k]}</button>)}</div>
+    <svg viewBox="0 0 340 130" className="cq-rx-svg" role="img" aria-label={X.pH} dir="ltr">
+      <line x1="30" y1="110" x2="328" y2="110" stroke="#ffffff40" />{[0, 2, 4, 6, 8, 10, 12, 14].map((p) => <text key={p} x={xp(p)} y="122" textAnchor="middle" fontSize="8" fill="#8d9bb8">{p}</text>)}
+      <text x="326" y="104" textAnchor="end" fontSize="8" fill="#8d9bb8">pH</text><text x="34" y="10" fontSize="8.5" fill="#8d9bb8">{X.act}</text>
+      {Object.keys(EZ_PH).map((k) => <polyline key={k} points={cp(k)} fill="none" stroke={colP[k]} strokeWidth={k === pe ? 2.4 : 1.2} opacity={k === pe ? 1 : 0.35} />)}
+      <line x1={xp(ph)} x2={xp(ph)} y1="12" y2="110" stroke="#E8C77866" /><circle cx={xp(ph)} cy={ys(aP)} r="4.5" fill="#fff" />
+    </svg>
+    <label className="cq-po-rot"><span>{X.pH}</span><input type="range" min="0" max="14" step="0.1" value={ph} onChange={(ev) => setPh(+ev.target.value)} aria-label={X.pH} /><b dir="ltr">{ph.toFixed(1).replace(".", lang === "en" ? "." : ",")}</b></label>
+    <p className="cq-mol-status ok" aria-live="polite">{X.pe[pe]}{cl} <b dir="ltr">{Math.round(100 * aP)} %</b></p>
+    <p className="cq-nz-txt">{X.pT}</p>
+    {onNav && <div className="cq-rx-row">
+      <button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "aa", sub: "lev" } })}>↗ {X.goProt}</button>
+      <button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "kin", sub: "ea" } })}>↗ {X.goKin}</button></div>}
+    <p className="cq-nrg-src">{X.tNote}</p>
+  </>);
+}
+function EnzymeLab({ L, lang, init, onNav }) {
+  const X = EZ_TXT[lang] || EZ_TXT.fr;
+  const [k, setK] = useState(["site", "mm", "tph"].includes(init) ? init : "site");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["site", "mm", "tph"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{X.sub[x]}</button>)}</div>
+      {k === "site" ? <EzSite X={X} /> : k === "mm" ? <EzKinetics X={X} lang={lang} /> : <EzTempPh X={X} lang={lang} onNav={onNav} />}
+    </div>
+  );
+}
+/* ===================== Équilibres chimiques : équilibre dynamique, Q et K, principe de Le Chatelier ===================== */
+const EB_TXT = {
+  fr: { tab: "Équilibres", sub: { dyn: "Équilibre dynamique", q: "Q et K", lc: "Le Chatelier" },
+    dIntro: "Une réaction réversible A ⇌ B avance dans les deux sens à la fois. À l'équilibre, rien ne semble bouger, mais les deux réactions continuent : elles vont simplement à la même vitesse.",
+    kf: "Vitesse aller (k₁)", kb: "Vitesse retour (k₂)", from: "Départ", fromA: "que du A", fromB: "que du B", time: "temps", vf: "vitesse aller", vb: "vitesse retour",
+    eqT: "À l'équilibre", K: "constante d'équilibre", dT: "Quel que soit le point de départ, on arrive au même équilibre, fixé par K = k₁/k₂ = [B]/[A].",
+    dNote: "Modèle mathématique : vitesses v₁ = k₁[A] et v₂ = k₂[B], concentrations en unités arbitraires.",
+    qIntro: "H₂ + I₂ ⇌ 2 HI, à 430 °C, K ≈ 54. Choisis les quantités de départ : le quotient de réaction Q dit dans quel sens le mélange va évoluer. Le diiode I₂ est violet : la couleur du mélange montre où l'on en est.",
+    a: "H₂ au départ", b: "I₂ au départ", c: "HI au départ", go: "Laisser évoluer", reset: "Revenir au départ",
+    q: "Quotient de réaction", lt: "Q < K : la réaction avance dans le sens direct (→), vers plus de HI.", gt: "Q > K : la réaction recule (←) : HI se décompose en H₂ et I₂.", eq: "Q = K : le mélange est déjà à l'équilibre.", inf: "Pas de H₂ ou pas de I₂ : Q est infini, seule la décomposition de HI est possible (←).",
+    reached: "Équilibre atteint", col: "couleur du mélange", qNote: "Calcul exact de l'équilibre (équation du second degré) avec K = 54, valeur expérimentale vers 430 °C. Concentrations en mol/L.",
+    lIntro: "N₂ + 3 H₂ ⇌ 2 NH₃, ΔH = −92 kJ/mol : la synthèse de l'ammoniac des engrais (procédé Haber-Bosch). Si l'on perturbe un équilibre, il se déplace dans le sens qui s'oppose à la perturbation.",
+    T: "Température", P: "Pression", cat: "Catalyseur au fer", rem: "Retirer NH₃ en le liquéfiant",
+    y: "NH₃ à l'équilibre", hot: "Chauffer favorise le sens qui absorbe la chaleur (←, endothermique) : moins d'ammoniac.", cold: "Refroidir favorise le sens qui dégage de la chaleur (→, exothermique) : plus d'ammoniac… mais la réaction devient très lente.",
+    hiP: "Augmenter la pression favorise le sens qui diminue le nombre de molécules de gaz (4 → 2) : plus d'ammoniac.", catT: "Le catalyseur ne déplace pas l'équilibre : il permet seulement de l'atteindre beaucoup plus vite.",
+    remT: "Retirer l'ammoniac au fur et à mesure empêche l'équilibre de s'installer : la réaction continue dans le sens direct, et les gaz non transformés sont recyclés.",
+    comp: "Le compromis industriel : vers 400-450 °C (assez rapide), 150 à 300 bar, catalyseur au fer ; environ 15 % de conversion à chaque passage, NH₃ liquéfié et le reste recyclé.",
+    preset: "Conditions industrielles", lNote: "Calcul : constante d'équilibre de Gillespie et Beattie en fonction de T, gaz supposés parfaits (au-delà de 300 bar l'écart devient notable), mélange de départ N₂ : H₂ = 1 : 3. Valeurs proches des mesures historiques (par exemple 36 % à 400 °C et 200 bar)." },
+  en: { tab: "Equilibria", sub: { dyn: "Dynamic equilibrium", q: "Q and K", lc: "Le Chatelier" },
+    dIntro: "A reversible reaction A ⇌ B goes both ways at once. At equilibrium nothing seems to move, but both reactions continue: they simply go at the same rate.",
+    kf: "Forward rate (k₁)", kb: "Reverse rate (k₂)", from: "Start", fromA: "only A", fromB: "only B", time: "time", vf: "forward rate", vb: "reverse rate",
+    eqT: "At equilibrium", K: "equilibrium constant", dT: "Whatever the starting point, the same equilibrium is reached, set by K = k₁/k₂ = [B]/[A].",
+    dNote: "Mathematical model: rates v₁ = k₁[A] and v₂ = k₂[B], concentrations in arbitrary units.",
+    qIntro: "H₂ + I₂ ⇌ 2 HI at 430 °C, K ≈ 54. Choose the starting amounts: the reaction quotient Q tells which way the mixture will go. Iodine I₂ is violet: the colour of the mixture shows where things stand.",
+    a: "H₂ at start", b: "I₂ at start", c: "HI at start", go: "Let it evolve", reset: "Back to start",
+    q: "Reaction quotient", lt: "Q < K: the reaction goes forward (→), towards more HI.", gt: "Q > K: the reaction goes back (←): HI breaks down into H₂ and I₂.", eq: "Q = K: the mixture is already at equilibrium.", inf: "No H₂ or no I₂: Q is infinite, only the breakdown of HI is possible (←).",
+    reached: "Equilibrium reached", col: "colour of the mixture", qNote: "Exact equilibrium calculation (quadratic equation) with K = 54, the experimental value near 430 °C. Concentrations in mol/L.",
+    lIntro: "N₂ + 3 H₂ ⇌ 2 NH₃, ΔH = −92 kJ/mol: making ammonia for fertilisers (Haber-Bosch process). If an equilibrium is disturbed, it shifts in the direction that counteracts the disturbance.",
+    T: "Temperature", P: "Pressure", cat: "Iron catalyst", rem: "Remove NH₃ by liquefying it",
+    y: "NH₃ at equilibrium", hot: "Heating favours the direction that absorbs heat (←, endothermic): less ammonia.", cold: "Cooling favours the direction that releases heat (→, exothermic): more ammonia… but the reaction becomes very slow.",
+    hiP: "Raising the pressure favours the direction that reduces the number of gas molecules (4 → 2): more ammonia.", catT: "The catalyst does not shift the equilibrium: it only lets it be reached much faster.",
+    remT: "Removing ammonia as it forms stops equilibrium from settling: the reaction keeps going forward, and unreacted gases are recycled.",
+    comp: "The industrial compromise: about 400-450 °C (fast enough), 150 to 300 bar, iron catalyst; about 15% conversion per pass, NH₃ liquefied and the rest recycled.",
+    preset: "Industrial conditions", lNote: "Calculation: Gillespie and Beattie equilibrium constant as a function of T, gases assumed ideal (above 300 bar the gap becomes noticeable), starting mixture N₂ : H₂ = 1 : 3. Values close to historical measurements (for example 36% at 400 °C and 200 bar)." },
+  ar: { tab: "التوازنات", sub: { dyn: "التوازن الديناميكي", q: "Q وK", lc: "لوشاتلييه" },
+    dIntro: "يسير التفاعل العكوس A ⇌ B في الاتجاهين معًا. وعند التوازن لا يبدو أن شيئًا يتحرّك، لكن التفاعلين مستمرّان: إنهما فقط يسيران بالسرعة نفسها.",
+    kf: "السرعة المباشرة (k₁)", kb: "السرعة العكسية (k₂)", from: "الانطلاق", fromA: "A فقط", fromB: "B فقط", time: "الزمن", vf: "السرعة المباشرة", vb: "السرعة العكسية",
+    eqT: "عند التوازن", K: "ثابت التوازن", dT: "مهما كانت نقطة الانطلاق نبلغ التوازن نفسه الذي يحدّده K = k₁/k₂ = [B]/[A].",
+    dNote: "نموذج رياضي: السرعتان v₁ = k₁[A] وv₂ = k₂[B]، والتراكيز بوحدات اعتباطية.",
+    qIntro: "H₂ + I₂ ⇌ 2 HI عند 430 °C، K ≈ 54. اختر الكمّيات الابتدائية: يدلّ خارج التفاعل Q على اتجاه تطوّر الخليط. ثنائي اليود I₂ بنفسجي: فلون الخليط يُظهر أين وصلنا.",
+    a: "H₂ في البداية", b: "I₂ في البداية", c: "HI في البداية", go: "دعه يتطوّر", reset: "العودة إلى البداية",
+    q: "خارج التفاعل", lt: "Q < K: يتقدّم التفاعل في الاتجاه المباشر (→) نحو مزيد من HI.", gt: "Q > K: يتراجع التفاعل (←): يتفكّك HI إلى H₂ وI₂.", eq: "Q = K: الخليط في حالة توازن أصلًا.", inf: "لا H₂ أو لا I₂: Q لانهائي، ولا يمكن إلا تفكّك HI (←).",
+    reached: "بلغ التوازن", col: "لون الخليط", qNote: "حساب دقيق للتوازن (معادلة من الدرجة الثانية) مع K = 54، القيمة التجريبية قرب 430 °C. التراكيز بـ mol/L.",
+    lIntro: "N₂ + 3 H₂ ⇌ 2 NH₃، ΔH = −92 kJ/mol: تخليق أمونيا الأسمدة (طريقة هابر-بوش). إذا اضطرب توازن ما، انزاح في الاتجاه الذي يعاكس الاضطراب.",
+    T: "درجة الحرارة", P: "الضغط", cat: "محفّز من الحديد", rem: "سحب NH₃ بتسييله",
+    y: "NH₃ عند التوازن", hot: "التسخين يرجّح الاتجاه الماصّ للحرارة (←): أمونيا أقلّ.", cold: "التبريد يرجّح الاتجاه الناشر للحرارة (→): أمونيا أكثر… لكن التفاعل يصير بطيئًا جدًّا.",
+    hiP: "رفع الضغط يرجّح الاتجاه الذي يقلّل عدد جزيئات الغاز (4 → 2): أمونيا أكثر.", catT: "المحفّز لا يزيح التوازن: إنه يسمح فقط ببلوغه أسرع بكثير.",
+    remT: "سحب الأمونيا كلّما تكوّنت يمنع استقرار التوازن: فيستمرّ التفاعل في الاتجاه المباشر، وتُعاد الغازات غير المتحوّلة.",
+    comp: "الحلّ الوسط الصناعي: نحو 400-450 °C (سريع بما يكفي)، و150 إلى 300 bar، ومحفّز من الحديد؛ نحو 15 % تحويل في كل دورة، وتُسيَّل NH₃ ويُعاد الباقي.",
+    preset: "الظروف الصناعية", lNote: "الحساب: ثابت توازن غيليسبي وبيتي بدلالة T، والغازات مفترضة مثالية (فوق 300 bar يصير الفرق ملحوظًا)، والخليط الابتدائي N₂ : H₂ = 1 : 3. القيم قريبة من القياسات التاريخية (مثلًا 36 % عند 400 °C و200 bar)." },
+};
+const ebNum = (v, d, lang) => v.toFixed(d).replace(".", lang === "en" ? "." : ",");
+function EbDynamic({ X, lang }) {
+  const [k1, setK1] = useState(0.3), [k2, setK2] = useState(0.1), [fromA, setFromA] = useState(true);
+  const K = k1 / k2, Aeq = 1 / (1 + K), A0 = fromA ? 1 : 0, cl = lang === "fr" ? " :" : ":";
+  const A = (t) => Aeq + (A0 - Aeq) * Math.exp(-(k1 + k2) * t);
+  const tM = 30, xs = (t) => 34 + (t / tM) * 290, ys = (c) => 120 - c * 100;
+  const pA = Array.from({ length: 121 }, (_, i) => { const t = (i / 120) * tM; return `${xs(t)},${ys(A(t))}`; }).join(" ");
+  const pB = Array.from({ length: 121 }, (_, i) => { const t = (i / 120) * tM; return `${xs(t)},${ys(1 - A(t))}`; }).join(" ");
+  const yr = (v) => 120 - (v / 0.5) * 100;
+  const vF = Array.from({ length: 121 }, (_, i) => { const t = (i / 120) * tM; return `${xs(t)},${yr(k1 * A(t))}`; }).join(" ");
+  const vB = Array.from({ length: 121 }, (_, i) => { const t = (i / 120) * tM; return `${xs(t)},${yr(k2 * (1 - A(t)))}`; }).join(" ");
+  const ax = (lab) => <><line x1="34" y1="120" x2="326" y2="120" stroke="#ffffff40" /><line x1="34" y1="16" x2="34" y2="120" stroke="#ffffff40" /><text x="326" y="132" textAnchor="end" fontSize="8.5" fill="#8d9bb8">{X.time} →</text><text x="38" y="14" fontSize="8.5" fill="#8d9bb8">{lab}</text></>;
+  return (<>
+    <p className="cq-lab-intro">{X.dIntro}</p>
+    <div className="cq-rx-row cq-wi-btns"><span className="cq-orb-lab">{X.from}{cl}</span>{[[true, X.fromA], [false, X.fromB]].map(([v, l]) => <button key={l} type="button" className={"cq-orb-btn" + (fromA === v ? " on" : "")} aria-pressed={fromA === v} onClick={() => setFromA(v)}>{l}</button>)}</div>
+    <label className="cq-po-rot"><span>{X.kf}</span><input type="range" min="0.05" max="0.5" step="0.01" value={k1} onChange={(e) => setK1(+e.target.value)} aria-label={X.kf} /><b dir="ltr">{ebNum(k1, 2, lang)}</b></label>
+    <label className="cq-po-rot"><span>{X.kb}</span><input type="range" min="0.05" max="0.5" step="0.01" value={k2} onChange={(e) => setK2(+e.target.value)} aria-label={X.kb} /><b dir="ltr">{ebNum(k2, 2, lang)}</b></label>
+    <svg viewBox="0 0 340 136" className="cq-rx-svg" role="img" aria-label="[A], [B]" dir="ltr">{ax("[A] [B]")}
+      <polyline points={pA} fill="none" stroke="#4f8cff" strokeWidth="2.2" /><polyline points={pB} fill="none" stroke="#3fcf6a" strokeWidth="2.2" />
+      <text x="326" y={ys(Aeq) - 4} textAnchor="end" fontSize="9" fill="#4f8cff">[A]</text><text x="326" y={ys(1 - Aeq) - 4} textAnchor="end" fontSize="9" fill="#3fcf6a">[B]</text></svg>
+    <svg viewBox="0 0 340 136" className="cq-rx-svg" role="img" aria-label={X.vf + " / " + X.vb} dir="ltr">{ax(X.vf + " / " + X.vb)}
+      <polyline points={vF} fill="none" stroke="#E8C778" strokeWidth="2.2" /><polyline points={vB} fill="none" stroke="#ff9b4a" strokeWidth="2.2" strokeDasharray="5 3" />
+      <text x="40" y="28" fontSize="8.5" fill="#E8C778">— {X.vf}</text><text x="40" y="40" fontSize="8.5" fill="#ff9b4a">- - {X.vb}</text></svg>
+    <p className="cq-mol-status ok" aria-live="polite">{X.eqT}{cl} <span dir="ltr">[B]/[A] = {ebNum(K, 2, lang)}</span> = {X.K} K</p>
+    <p className="cq-nz-txt">{X.dT}</p>
+    <p className="cq-nrg-src">{X.dNote}</p>
+  </>);
+}
+const EB_K = 54;
+function ebSolve(a, b, c) {   // (c+2x)² = K(a−x)(b−x), x entre −c/2 et min(a,b)
+  const g = (x) => (c + 2 * x) * (c + 2 * x) - EB_K * (a - x) * (b - x);
+  let lo = -c / 2, hi = Math.min(a, b); for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (g(m) > 0) hi = m; else lo = m; }
+  return (lo + hi) / 2;
+}
+function EbQK({ X, lang }) {
+  const [a, setA] = useState(1), [b, setB] = useState(1), [c, setC] = useState(0), [f, setF] = useState(0), [anim, setAnim] = useState(0);
+  const x = useMemo(() => ebSolve(a, b, c), [a, b, c]);
+  useEffect(() => { setF(0); }, [a, b, c]);
+  useEffect(() => { if (!anim) return; let raf, t0 = null; const st = (ts) => { if (t0 === null) t0 = ts; const v = Math.min(1, (ts - t0) / 1500); setF(1 - Math.pow(1 - v, 3)); if (v < 1) raf = requestAnimationFrame(st); }; raf = requestAnimationFrame(st); return () => cancelAnimationFrame(raf); }, [anim]);
+  const xa = x * f, cur = [a - xa, b - xa, c + 2 * xa], Q0 = a * b === 0 ? Infinity : (c * c) / (a * b), cl = lang === "fr" ? " :" : ":";
+  const msg = !isFinite(Q0) ? X.inf : Math.abs(Q0 - EB_K) / EB_K < 0.02 ? X.eq : Q0 < EB_K ? X.lt : X.gt;
+  const cols = ["#e8eef8", "#a64ad6", "#9aa6bf"], labs = ["H₂", "I₂", "HI"];
+  const sl = (lab, v, set) => <label className="cq-po-rot"><span>{lab}</span><input type="range" min="0" max="2" step="0.05" value={v} onChange={(e) => set(+e.target.value)} aria-label={lab} /><b dir="ltr">{ebNum(v, 2, lang)} mol/L</b></label>;
+  return (<>
+    <p className="cq-lab-intro">{X.qIntro}</p>
+    {sl(X.a, a, setA)}{sl(X.b, b, setB)}{sl(X.c, c, setC)}
+    <p className="cq-mol-status" aria-live="polite">{X.q}{cl} <b dir="ltr">Q = {isFinite(Q0) ? ebNum(Q0, Q0 < 10 ? 2 : 0, lang) : "∞"}</b> · <span dir="ltr">K = {EB_K}</span></p>
+    <p className="cq-nz-txt">{msg}</p>
+    <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={X.col} dir="ltr">
+      {cur.map((v, i) => <g key={i}><rect x={40 + i * 70} y={120 - v * 50} width="46" height={v * 50} rx="4" fill={cols[i]} opacity="0.85" /><text x={63 + i * 70} y="135" textAnchor="middle" fontSize="10" fill="#e8eef8">{labs[i]}</text><text x={63 + i * 70} y={114 - v * 50} textAnchor="middle" fontSize="8.5" fill="#E8C778">{ebNum(v, 2, lang)}</text></g>)}
+      <rect x="262" y="30" width="56" height="90" rx="10" fill={`rgba(150,60,200,${Math.min(0.9, 0.05 + cur[1] * 0.45)})`} stroke="#ffffff44" /><text x="290" y="135" textAnchor="middle" fontSize="8.5" fill="#c9d3ea">{X.col}</text>
+    </svg>
+    <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => setAnim((n) => n + 1)} disabled={f >= 1}>▶ {X.go}</button><button type="button" className="cq-anim-btn" onClick={() => setF(0)}>↺ {X.reset}</button></div>
+    {f >= 1 && <p className="cq-mol-status ok">{X.reached}{cl} <span dir="ltr">Q = [HI]²/([H₂][I₂]) = {cur[0] * cur[1] > 1e-9 ? ebNum((cur[2] * cur[2]) / (cur[0] * cur[1]), 1, lang) : "—"} ≈ K</span></p>}
+    <p className="cq-nrg-src">{X.qNote}</p>
+  </>);
+}
+// Haber : log10 Kp (½N₂ + 3/2 H₂ ⇌ NH₃, atm⁻¹) selon Gillespie et Beattie ; fraction molaire de NH₃ pour un mélange 1 : 3
+const ebLogKp = (T) => 2250.322 / T - 0.8534 - 1.51049 * Math.log10(T) - 25.8987e-5 * T + 14.8961e-8 * T * T;
+function ebNH3(tc, P) {
+  const K2 = Math.pow(10, 2 * ebLogKp(tc + 273.15));
+  const f = (x) => { const n = 4 - 2 * x, yn = (2 * x) / n, yN = (1 - x) / n, yH = (3 - 3 * x) / n; return (yn * yn) / (yN * yH * yH * yH * P * P) - K2; };
+  let lo = 0, hi = 0.999999; for (let i = 0; i < 90; i++) { const m = (lo + hi) / 2; if (f(m) > 0) hi = m; else lo = m; }
+  const x = (lo + hi) / 2; return (100 * 2 * x) / (4 - 2 * x);
+}
+function EbChatelier({ X, lang }) {
+  const [tc, setTc] = useState(450), [P, setP] = useState(200), [cat, setCat] = useState(true), [rem, setRem] = useState(false);
+  const [prev, setPrev] = useState({ tc: 450, P: 200 });
+  const y = ebNH3(tc, P), cl = lang === "fr" ? " :" : ":";
+  const xs = (t) => 34 + ((t - 200) / 500) * 290, ys = (v) => 120 - v;
+  const curves = [50, 200, 300].map((p) => Array.from({ length: 101 }, (_, i) => { const t = 200 + i * 5; return `${xs(t)},${ys(ebNH3(t, p))}`; }).join(" "));
+  const hint = tc > prev.tc ? X.hot : tc < prev.tc ? X.cold : P > prev.P ? X.hiP : null;
+  const setT2 = (v) => { setPrev({ tc, P }); setTc(v); }, setP2 = (v) => { setPrev({ tc, P }); setP(v); };
+  return (<>
+    <p className="cq-lab-intro">{X.lIntro}</p>
+    <svg viewBox="0 0 340 140" className="cq-rx-svg" role="img" aria-label={X.y} dir="ltr">
+      <line x1="34" y1="120" x2="326" y2="120" stroke="#ffffff40" /><line x1="34" y1="16" x2="34" y2="120" stroke="#ffffff40" />
+      {[0, 25, 50, 75, 100].map((v) => <text key={v} x="30" y={ys(v) + 3} textAnchor="end" fontSize="8" fill="#8d9bb8">{v}</text>)}
+      {[200, 300, 400, 500, 600, 700].map((t) => <text key={t} x={xs(t)} y="132" textAnchor="middle" fontSize="8" fill="#8d9bb8">{t}</text>)}
+      <text x="326" y="114" textAnchor="end" fontSize="8" fill="#8d9bb8">°C</text><text x="38" y="14" fontSize="8.5" fill="#8d9bb8">% NH₃</text>
+      {curves.map((d, i) => <g key={i}><polyline points={d} fill="none" stroke={["#6FD3E866", "#6FD3E8aa", "#6FD3E8"][i]} strokeWidth="1.5" /><line x1="250" x2="266" y1={22 + i * 11} y2={22 + i * 11} stroke={["#6FD3E866", "#6FD3E8aa", "#6FD3E8"][i]} strokeWidth="2" /><text x="270" y={25 + i * 11} fontSize="8" fill="#6FD3E8">{[50, 200, 300][i]} bar</text></g>)}
+      <rect x={xs(400)} y="16" width={xs(450) - xs(400)} height="104" fill="#E8C77814" />
+      <circle cx={xs(tc)} cy={ys(y)} r="5" fill="#E8C778" />
+    </svg>
+    <p className="cq-mol-status ok" aria-live="polite">{X.y}{cl} <b dir="ltr">{ebNum(y, 1, lang)} %</b></p>
+    <label className="cq-po-rot"><span>{X.T}</span><input type="range" min="200" max="700" step="10" value={tc} onChange={(e) => setT2(+e.target.value)} aria-label={X.T} /><b dir="ltr">{tc} °C</b></label>
+    <label className="cq-po-rot"><span>{X.P}</span><input type="range" min="1" max="300" step="1" value={P} onChange={(e) => setP2(+e.target.value)} aria-label={X.P} /><b dir="ltr">{P} bar</b></label>
+    <div className="cq-rx-row cq-wi-btns">
+      <button type="button" className={"cq-orb-btn" + (cat ? " on" : "")} aria-pressed={cat} onClick={() => setCat(!cat)}>⚗ {X.cat}</button>
+      <button type="button" className={"cq-orb-btn" + (rem ? " on" : "")} aria-pressed={rem} onClick={() => setRem(!rem)}>❄ {X.rem}</button>
+      <button type="button" className="cq-orb-btn" onClick={() => { setPrev({ tc, P }); setTc(450); setP(200); setCat(true); }}>🏭 {X.preset}</button>
+    </div>
+    {hint && <p className="cq-nz-txt">{hint}</p>}
+    <p className="cq-nz-txt">{X.catT}</p>
+    {rem && <p className="cq-nz-txt">{X.remT}</p>}
+    <p className="cq-nz-txt"><b>{X.comp}</b></p>
+    <p className="cq-nrg-src">{X.lNote}</p>
+  </>);
+}
+function EquilibriumLab({ L, lang, init }) {
+  const X = EB_TXT[lang] || EB_TXT.fr;
+  const [k, setK] = useState(["dyn", "q", "lc"].includes(init) ? init : "dyn");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["dyn", "q", "lc"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{X.sub[x]}</button>)}</div>
+      {k === "dyn" ? <EbDynamic X={X} lang={lang} /> : k === "q" ? <EbQK X={X} lang={lang} /> : <EbChatelier X={X} lang={lang} />}
+    </div>
+  );
+}
+/* ===================== Métabolisme : respiration cellulaire, fermentation, photosynthèse ===================== */
+// Étapes pour 1 glucose : [id, lieu, ATP, NADH, FADH2, CO2, carbones encore dans les molécules]
+const MB_STEPS = [["glu", "cyto", 0, 0, 0, 0, 6], ["gly", "cyto", 2, 2, 0, 0, 6], ["pyr", "mito", 0, 2, 0, 2, 4], ["krebs", "mito", 2, 6, 2, 4, 0], ["chain", "memb", 28, -10, -2, 0, 0]];
+const MB_TXT = {
+  fr: { lw: "lumière", tab: "Métabolisme", sub: { resp: "Respiration", photo: "Photosynthèse" },
+    rIntro: "Comment une cellule tire-t-elle l'énergie d'une molécule de glucose ? Pas d'un seul coup : par une chaîne de petites réactions, chacune catalysée par une enzyme. Avance étape par étape et suis le carbone, les électrons et l'ATP.",
+    st: { glu: "Le glucose entre dans la cellule", gly: "Glycolyse", pyr: "Oxydation du pyruvate", krebs: "Cycle de Krebs", chain: "Chaîne respiratoire et ATP synthase" },
+    where: { cyto: "cytoplasme", mito: "matrice de la mitochondrie", memb: "membrane interne de la mitochondrie" },
+    eq: { glu: "C₆H₁₂O₆ (6 carbones)", gly: "glucose → 2 pyruvate (2 × 3 C) : 2 ATP et 2 NADH", pyr: "2 pyruvate → 2 acétyl-CoA + 2 CO₂ : 2 NADH", krebs: "2 acétyl-CoA → 4 CO₂ : 2 ATP, 6 NADH, 2 FADH₂", chain: "10 NADH + 2 FADH₂ + 6 O₂ → 6 H₂O : ≈ 28 ATP" },
+    tx: { glu: "Le glucose vient de la digestion de l'amidon (mil, riz, igname…). Il porte beaucoup d'énergie dans ses liaisons C–H et C–C.",
+      gly: "Dix réactions coupent le glucose en deux pyruvates. Elles coûtent 2 ATP et en rapportent 4 : bilan +2 ATP. Des électrons sont confiés au transporteur NAD⁺, qui devient NADH. Pas besoin d'oxygène.",
+      pyr: "Dans la mitochondrie, chaque pyruvate perd un carbone sous forme de CO₂ : c'est le premier CO₂ que nous expirons.",
+      krebs: "Le cycle de Krebs arrache les derniers carbones : 4 CO₂ de plus. Il n'y a plus de carbone du glucose : il est entièrement reparti en CO₂. L'énergie est maintenant stockée dans les électrons de NADH et FADH₂.",
+      chain: "Les électrons de NADH et FADH₂ passent d'une protéine à l'autre jusqu'à l'oxygène, qui devient de l'eau : voilà pourquoi nous respirons. Leur énergie pompe des protons H⁺ ; en revenant, ces protons font tourner l'ATP synthase, une vraie turbine moléculaire." },
+    atp: "ATP", nadh: "NADH", fadh: "FADH₂", co2p: "CO₂ produits", carb: "carbones du glucose restants", total: "Total pour 1 glucose", totalV: "≈ 32 ATP (les estimations actuelles vont de 30 à 32)",
+    next: "Étape suivante", restart: "Recommencer", noO2: "Et sans oxygène ?",
+    fIntro: "Sans oxygène, la chaîne respiratoire s'arrête : le NADH ne peut plus rendre ses électrons. La cellule les redonne au pyruvate pour régénérer le NAD⁺ et continuer la glycolyse. Elle n'obtient que 2 ATP par glucose, 16 fois moins.",
+    fl: "Fermentation lactique", fa: "Fermentation alcoolique",
+    flT: ["pyruvate + NADH → lactate + NAD⁺", "Dans nos muscles lors d'un effort intense, et chez les bactéries du lait caillé et du yaourt. Le lactate n'est pas un déchet toxique : le foie et le cœur le réutilisent."],
+    faT: ["pyruvate → éthanol + CO₂ (avec NADH → NAD⁺)", "Chez les levures : le CO₂ fait lever la pâte à pain, l'éthanol se forme dans les boissons fermentées."],
+    rNote: "Bilans par molécule de glucose, valeurs de manuel ; le rendement réel de la chaîne respiratoire (≈ 2,5 ATP par NADH, 1,5 par FADH₂) varie selon les cellules.",
+    pIntro: "La photosynthèse fait le chemin inverse : avec l'énergie de la lumière, elle reconstruit du glucose à partir de CO₂ et d'eau. Elle se déroule en deux phases dans le chloroplaste.",
+    ph1: "Phase lumineuse (thylakoïdes)", ph1T: "La chlorophylle capte la lumière. L'eau est cassée : 2 H₂O → O₂ + 4 H⁺ + 4 e⁻. C'est d'elle que vient tout l'oxygène de l'air. Les électrons servent à fabriquer de l'ATP et du NADPH.",
+    ph2: "Cycle de Calvin (stroma)", ph2T: "L'enzyme Rubisco fixe le CO₂. Avec l'ATP et le NADPH de la phase lumineuse, 6 CO₂ deviennent 1 glucose, au prix de 18 ATP et 12 NADPH. La Rubisco est probablement la protéine la plus abondante sur Terre.",
+    plant: "Plante", c3: "Blé, riz (plantes C3)", c4: "Mil, sorgho, maïs (plantes C4)", light: "Lumière", co2: "CO₂ de l'air", temp: "Température",
+    rate: "Vitesse de photosynthèse", lim: "Facteur limitant", lims: { light: "la lumière", co2: "le CO₂", temp: "la température" },
+    limT: "La vitesse est fixée par le facteur le plus limitant : augmenter les autres ne sert à rien.",
+    c4T: "Les plantes C4 concentrent d'abord le CO₂ autour de la Rubisco : elles restent efficaces quand il fait chaud et sec, en fermant à moitié leurs stomates pour économiser l'eau. C'est un avantage au Sahel.",
+    pNote: "Modèle qualitatif : vitesse = minimum des limitations par la lumière et le CO₂, multiplié par un facteur de température (optimum ≈ 25 °C pour les C3, ≈ 35 °C pour les C4). Les valeurs servent à comparer, pas à mesurer.",
+    goEnz: "Voir les enzymes", goCy: "Voir le cycle du carbone" },
+  en: { lw: "light", tab: "Metabolism", sub: { resp: "Respiration", photo: "Photosynthesis" },
+    rIntro: "How does a cell get energy from a glucose molecule? Not all at once: through a chain of small reactions, each catalysed by an enzyme. Go step by step and follow the carbon, the electrons and the ATP.",
+    st: { glu: "Glucose enters the cell", gly: "Glycolysis", pyr: "Pyruvate oxidation", krebs: "Krebs cycle", chain: "Respiratory chain and ATP synthase" },
+    where: { cyto: "cytoplasm", mito: "mitochondrial matrix", memb: "inner mitochondrial membrane" },
+    eq: { glu: "C₆H₁₂O₆ (6 carbons)", gly: "glucose → 2 pyruvate (2 × 3 C): 2 ATP and 2 NADH", pyr: "2 pyruvate → 2 acetyl-CoA + 2 CO₂: 2 NADH", krebs: "2 acetyl-CoA → 4 CO₂: 2 ATP, 6 NADH, 2 FADH₂", chain: "10 NADH + 2 FADH₂ + 6 O₂ → 6 H₂O: ≈ 28 ATP" },
+    tx: { glu: "Glucose comes from digesting starch (millet, rice, yam…). It carries a lot of energy in its C–H and C–C bonds.",
+      gly: "Ten reactions split glucose into two pyruvates. They cost 2 ATP and return 4: net +2 ATP. Electrons are handed to the carrier NAD⁺, which becomes NADH. No oxygen needed.",
+      pyr: "In the mitochondrion, each pyruvate loses one carbon as CO₂: this is the first CO₂ we breathe out.",
+      krebs: "The Krebs cycle strips off the last carbons: 4 more CO₂. No glucose carbon is left: it has all gone back to CO₂. The energy is now stored in the electrons of NADH and FADH₂.",
+      chain: "The electrons of NADH and FADH₂ pass from protein to protein down to oxygen, which becomes water: this is why we breathe. Their energy pumps H⁺ protons; flowing back, these protons spin ATP synthase, a true molecular turbine." },
+    atp: "ATP", nadh: "NADH", fadh: "FADH₂", co2p: "CO₂ produced", carb: "glucose carbons left", total: "Total for 1 glucose", totalV: "≈ 32 ATP (current estimates range from 30 to 32)",
+    next: "Next step", restart: "Start again", noO2: "And without oxygen?",
+    fIntro: "Without oxygen, the respiratory chain stops: NADH can no longer hand over its electrons. The cell gives them to pyruvate to regenerate NAD⁺ and keep glycolysis going. It gets only 2 ATP per glucose, 16 times less.",
+    fl: "Lactic fermentation", fa: "Alcoholic fermentation",
+    flT: ["pyruvate + NADH → lactate + NAD⁺", "In our muscles during intense effort, and in the bacteria of curdled milk and yoghurt. Lactate is not toxic waste: the liver and heart reuse it."],
+    faT: ["pyruvate → ethanol + CO₂ (with NADH → NAD⁺)", "In yeasts: CO₂ makes bread dough rise, ethanol forms in fermented drinks."],
+    rNote: "Balances per glucose molecule, textbook values; the real yield of the respiratory chain (≈ 2.5 ATP per NADH, 1.5 per FADH₂) varies between cells.",
+    pIntro: "Photosynthesis goes the opposite way: using light energy, it rebuilds glucose from CO₂ and water. It happens in two phases in the chloroplast.",
+    ph1: "Light phase (thylakoids)", ph1T: "Chlorophyll captures light. Water is split: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻. All the oxygen in the air comes from it. The electrons are used to make ATP and NADPH.",
+    ph2: "Calvin cycle (stroma)", ph2T: "The enzyme Rubisco fixes CO₂. With the ATP and NADPH from the light phase, 6 CO₂ become 1 glucose, at a cost of 18 ATP and 12 NADPH. Rubisco is probably the most abundant protein on Earth.",
+    plant: "Plant", c3: "Wheat, rice (C3 plants)", c4: "Millet, sorghum, maize (C4 plants)", light: "Light", co2: "CO₂ in the air", temp: "Temperature",
+    rate: "Photosynthesis rate", lim: "Limiting factor", lims: { light: "light", co2: "CO₂", temp: "temperature" },
+    limT: "The rate is set by the most limiting factor: increasing the others does nothing.",
+    c4T: "C4 plants first concentrate CO₂ around Rubisco: they stay efficient when it is hot and dry, half-closing their stomata to save water. That is an advantage in the Sahel.",
+    pNote: "Qualitative model: rate = minimum of the light and CO₂ limitations, times a temperature factor (optimum ≈ 25 °C for C3, ≈ 35 °C for C4). The values are for comparing, not measuring.",
+    goEnz: "See enzymes", goCy: "See the carbon cycle" },
+  ar: { lw: "ضوء", tab: "الأيض", sub: { resp: "التنفّس", photo: "التركيب الضوئي" },
+    rIntro: "كيف تستخرج الخلية الطاقة من جزيء غلوكوز؟ ليس دفعة واحدة: بل عبر سلسلة من التفاعلات الصغيرة، يحفّز كلًّا منها إنزيم. تقدّم مرحلةً مرحلة وتتبّع الكربون والإلكترونات والـATP.",
+    st: { glu: "يدخل الغلوكوز إلى الخلية", gly: "تحلّل السكّر", pyr: "أكسدة البيروفات", krebs: "دورة كريبس", chain: "السلسلة التنفّسية وإنزيم ATP سنثاز" },
+    where: { cyto: "الهيولى", mito: "حشوة الميتوكوندريا", memb: "الغشاء الداخلي للميتوكوندريا" },
+    eq: { glu: "C₆H₁₂O₆ (6 ذرّات كربون)", gly: "غلوكوز → 2 بيروفات (2 × 3 C): 2 ATP و2 NADH", pyr: "2 بيروفات → 2 أسيتيل-CoA + 2 CO₂: 2 NADH", krebs: "2 أسيتيل-CoA → 4 CO₂: 2 ATP و6 NADH و2 FADH₂", chain: "10 NADH + 2 FADH₂ + 6 O₂ → 6 H₂O: ≈ 28 ATP" },
+    tx: { glu: "يأتي الغلوكوز من هضم النشا (الدخن والأرز واليام…). ويحمل طاقة كبيرة في روابطه C–H وC–C.",
+      gly: "عشرة تفاعلات تقطع الغلوكوز إلى بيروفاتين. تكلّف 2 ATP وتُرجع 4: الحصيلة +2 ATP. وتُسلَّم إلكترونات إلى الناقل NAD⁺ فيصير NADH. لا حاجة إلى الأكسجين.",
+      pyr: "في الميتوكوندريا يفقد كل بيروفات ذرّة كربون على شكل CO₂: إنه أوّل CO₂ نزفره.",
+      krebs: "تنتزع دورة كريبس آخر ذرّات الكربون: 4 CO₂ إضافية. لم يبقَ أي كربون من الغلوكوز: لقد عاد كله CO₂. والطاقة الآن مخزّنة في إلكترونات NADH وFADH₂.",
+      chain: "تنتقل إلكترونات NADH وFADH₂ من بروتين إلى آخر حتى الأكسجين الذي يصير ماءً: لهذا نتنفّس. وتضخّ طاقتها بروتونات H⁺؛ وحين تعود هذه البروتونات تُدير إنزيم ATP سنثاز، وهو توربين جزيئي حقيقي." },
+    atp: "ATP", nadh: "NADH", fadh: "FADH₂", co2p: "CO₂ المنتَج", carb: "ذرّات كربون الغلوكوز المتبقّية", total: "المجموع لغلوكوز واحد", totalV: "≈ 32 ATP (التقديرات الحالية بين 30 و32)",
+    next: "المرحلة التالية", restart: "ابدأ من جديد", noO2: "ومن دون أكسجين؟",
+    fIntro: "من دون أكسجين تتوقّف السلسلة التنفّسية: لا يستطيع NADH تسليم إلكتروناته. فتعطيها الخلية للبيروفات لتجدّد NAD⁺ وتواصل تحلّل السكّر. ولا تحصل إلا على 2 ATP لكل غلوكوز، أي أقلّ بـ16 مرّة.",
+    fl: "التخمّر اللبني", fa: "التخمّر الكحولي",
+    flT: ["بيروفات + NADH → لاكتات + NAD⁺", "في عضلاتنا أثناء الجهد الشديد، وفي بكتيريا اللبن الرائب والزبادي. واللاكتات ليست فضلات سامّة: يعيد الكبد والقلب استعمالها."],
+    faT: ["بيروفات → إيثانول + CO₂ (مع NADH → NAD⁺)", "عند الخمائر: يجعل CO₂ عجين الخبز ينتفخ، ويتكوّن الإيثانول في المشروبات المخمّرة."],
+    rNote: "حصائل لكل جزيء غلوكوز، قيم الكتب المدرسية؛ ويختلف المردود الحقيقي للسلسلة التنفّسية (≈ 2,5 ATP لكل NADH و1,5 لكل FADH₂) من خلية لأخرى.",
+    pIntro: "يسلك التركيب الضوئي الطريق المعاكس: بطاقة الضوء يعيد بناء الغلوكوز من CO₂ والماء. ويجري على مرحلتين في الصانعة الخضراء.",
+    ph1: "المرحلة الضوئية (التيلاكويدات)", ph1T: "يلتقط اليخضور الضوء. ويُكسَر الماء: 2 H₂O → O₂ + 4 H⁺ + 4 e⁻. ومنه يأتي كل أكسجين الهواء. وتُستعمل الإلكترونات لصنع ATP وNADPH.",
+    ph2: "دورة كالفن (الحشوة)", ph2T: "يثبّت إنزيم روبيسكو CO₂. وبالـATP والـNADPH من المرحلة الضوئية تصير 6 CO₂ غلوكوزًا واحدًا، بكلفة 18 ATP و12 NADPH. وروبيسكو على الأرجح أوفر بروتين على الأرض.",
+    plant: "النبتة", c3: "القمح والأرز (نباتات C3)", c4: "الدخن والذرة الرفيعة والذرة (نباتات C4)", light: "الضوء", co2: "CO₂ الهواء", temp: "درجة الحرارة",
+    rate: "سرعة التركيب الضوئي", lim: "العامل المحدِّد", lims: { light: "الضوء", co2: "CO₂", temp: "درجة الحرارة" },
+    limT: "تحدّد السرعةَ العاملُ الأكثر تقييدًا: ولا فائدة من زيادة العوامل الأخرى.",
+    c4T: "تركّز نباتات C4 أوّلًا CO₂ حول روبيسكو: فتبقى فعّالة في الحرّ والجفاف وهي تغلق ثغورها جزئيًّا لتوفير الماء. وهذه ميزة في الساحل.",
+    pNote: "نموذج نوعي: السرعة = أدنى قيدَي الضوء وCO₂ مضروبًا في عامل حرارة (الأمثل ≈ 25 °C لنباتات C3 و≈ 35 °C لنباتات C4). القيم للمقارنة لا للقياس.",
+    goEnz: "شاهد الإنزيمات", goCy: "شاهد دورة الكربون" },
+};
+function MbResp({ X, lang, onNav }) {
+  const [i, setI] = useState(0), [ferm, setFerm] = useState(null);
+  const cum = MB_STEPS.slice(0, i + 1).reduce((a, s) => [a[0] + s[2], a[1] + s[3], a[2] + s[4], a[3] + s[5]], [0, 0, 0, 0]);
+  const S = MB_STEPS[i], cl = lang === "fr" ? " :" : ":";
+  const box = (lab, v, col) => <div className="cq-mb-c" style={{ borderColor: col }}><span>{lab}</span><b dir="ltr" style={{ color: col }}>{v}</b></div>;
+  return (<>
+    <p className="cq-lab-intro">{X.rIntro}</p>
+    <div className="cq-mb-steps" dir="ltr">{MB_STEPS.map((s, k) => <button key={s[0]} type="button" className={"cq-orb-btn" + (k === i ? " on" : "") + (k < i ? " done" : "")} aria-pressed={k === i} onClick={() => { setI(k); setFerm(null); }} aria-label={X.st[s[0]]}>{k + 1}</button>)}</div>
+    <p className="cq-mol-name">{i + 1}. {X.st[S[0]]}</p>
+    <p className="cq-orb-lab">📍 {X.where[S[1]]}</p>
+    <p className="cq-mr-eq" dir="ltr">{X.eq[S[0]]}</p>
+    <p className="cq-nz-txt">{X.tx[S[0]]}</p>
+    <div className="cq-mb-cnt">{box(X.atp, cum[0], "#E8C778")}{box(X.nadh, Math.max(0, cum[1]), "#6FD3E8")}{box(X.fadh, Math.max(0, cum[2]), "#ab5cf2")}{box(X.co2p, cum[3], "#8d9bb8")}{box(X.carb, S[6], "#3fcf6a")}</div>
+    <svg viewBox="0 0 340 30" className="cq-rx-svg" role="img" aria-label={X.atp + " " + cum[0]} dir="ltr">
+      {Array.from({ length: 32 }, (_, k) => <rect key={k} x={4 + k * 10.4} y="6" width="8.4" height="18" rx="2" fill={k < cum[0] ? "#E8C778" : "#ffffff12"} />)}
+    </svg>
+    {i === MB_STEPS.length - 1 && <p className="cq-mol-status ok">{X.total}{cl} <b>{X.totalV}</b></p>}
+    <div className="cq-rx-row">{i < MB_STEPS.length - 1 ? <button type="button" className="cq-lab-go" onClick={() => setI(i + 1)}>▶ {X.next}</button> : <button type="button" className="cq-anim-btn" onClick={() => setI(0)}>↺ {X.restart}</button>}
+      {i >= 1 && <button type="button" className={"cq-anim-btn" + (ferm ? " on" : "")} onClick={() => setFerm(ferm ? null : "l")}>🚫 O₂ · {X.noO2}</button>}</div>
+    {ferm && <div className="cq-mv-info">
+      <p>{X.fIntro}</p>
+      <div className="cq-rx-row cq-wi-btns">{[["l", X.fl], ["a", X.fa]].map(([k, l]) => <button key={k} type="button" className={"cq-orb-btn" + (ferm === k ? " on" : "")} aria-pressed={ferm === k} onClick={() => setFerm(k)}>{l}</button>)}</div>
+      <p className="cq-mr-eq" dir="ltr">{(ferm === "l" ? X.flT : X.faT)[0]}</p><p>{(ferm === "l" ? X.flT : X.faT)[1]}</p>
+      <svg viewBox="0 0 340 44" className="cq-rx-svg" role="img" aria-label="2 / 32 ATP" dir="ltr">
+        <text x="4" y="14" fontSize="9" fill="#c9d3ea">O₂ : ≈ 32 ATP</text>{Array.from({ length: 32 }, (_, k) => <rect key={"a" + k} x={4 + k * 10.4} y="17" width="8.4" height="8" rx="2" fill="#E8C778" />)}
+        <text x="4" y="38" fontSize="9" fill="#c9d3ea">🚫 O₂ : 2 ATP</text>{[0, 1].map((k) => <rect key={"b" + k} x={90 + k * 10.4} y="30" width="8.4" height="8" rx="2" fill="#ff9b4a" />)}
+      </svg></div>}
+    {onNav && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "enz", sub: "site" } })}>↗ {X.goEnz}</button></div>}
+    <p className="cq-nrg-src">{X.rNote}</p>
+  </>);
+}
+function MbPhoto({ X, lang, onNav }) {
+  const [pl, setPl] = useState("c4"), [L, setL] = useState(800), [C, setC] = useState(420), [T, setT] = useState(30);
+  const fL = (100 * L) / (L + 350), fC = pl === "c4" ? (100 * C) / (C + 80) : (100 * C) / (C + 450);
+  const opt = pl === "c4" ? 35 : 25, fT = Math.exp(-Math.pow((T - opt) / 14, 2));
+  const rate = Math.min(fL, fC) * fT, lim = 100 * fT < Math.min(fL, fC) ? "temp" : fL <= fC ? "light" : "co2";
+  const cl = lang === "fr" ? " :" : ":";
+  const bar = (lab, v, k) => <div className={"cq-mb-bar" + (lim === k ? " lim" : "")}><span>{lab}</span><i><em style={{ width: Math.round(v) + "%" }} /></i><b dir="ltr">{Math.round(v)} %</b></div>;
+  return (<>
+    <p className="cq-lab-intro">{X.pIntro}</p>
+    <div className="cq-mv-info"><p><b>☀ {X.ph1}</b></p><p>{X.ph1T}</p><p className="cq-mr-eq" dir="ltr">12 H₂O + {X.lw} → 6 O₂ + ATP + NADPH</p></div>
+    <div className="cq-mv-info"><p><b>🍃 {X.ph2}</b></p><p>{X.ph2T}</p><p className="cq-mr-eq" dir="ltr">6 CO₂ + 18 ATP + 12 NADPH → C₆H₁₂O₆</p></div>
+    <p className="cq-mr-eq" dir="ltr" style={{ textAlign: "center" }}><b>6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂</b></p>
+    <div className="cq-rx-row cq-wi-btns"><span className="cq-orb-lab">{X.plant}{cl}</span>{["c3", "c4"].map((k) => <button key={k} type="button" className={"cq-orb-btn" + (pl === k ? " on" : "")} aria-pressed={pl === k} onClick={() => setPl(k)}>{X[k]}</button>)}</div>
+    <label className="cq-po-rot"><span>{X.light}</span><input type="range" min="0" max="2000" step="20" value={L} onChange={(e) => setL(+e.target.value)} aria-label={X.light} /><b dir="ltr">{L} µmol/m²/s</b></label>
+    <label className="cq-po-rot"><span>{X.co2}</span><input type="range" min="0" max="1000" step="10" value={C} onChange={(e) => setC(+e.target.value)} aria-label={X.co2} /><b dir="ltr">{C} ppm</b></label>
+    <label className="cq-po-rot"><span>{X.temp}</span><input type="range" min="0" max="50" step="1" value={T} onChange={(e) => setT(+e.target.value)} aria-label={X.temp} /><b dir="ltr">{T} °C</b></label>
+    <div className="cq-mb-bars">{bar(X.light, fL, "light")}{bar(X.co2, fC, "co2")}{bar(X.temp, 100 * fT, "temp")}</div>
+    <p className="cq-mol-status ok" aria-live="polite">{X.rate}{cl} <b dir="ltr">{Math.round(rate)} %</b> · {X.lim}{cl} <b>{X.lims[lim]}</b></p>
+    <p className="cq-nz-txt">{X.limT}</p>
+    {pl === "c4" && <p className="cq-nz-txt">{X.c4T}</p>}
+    {onNav && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "cy", sub: "c" } })}>↗ {X.goCy}</button></div>}
+    <p className="cq-nrg-src">{X.pNote}</p>
+  </>);
+}
+function MetabolismLab({ L, lang, init, onNav }) {
+  const X = MB_TXT[lang] || MB_TXT.fr;
+  const [k, setK] = useState(["resp", "photo"].includes(init) ? init : "resp");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["resp", "photo"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{X.sub[x]}</button>)}</div>
+      {k === "resp" ? <MbResp X={X} lang={lang} onNav={onNav} /> : <MbPhoto X={X} lang={lang} onNav={onNav} />}
+    </div>
+  );
+}
 function RedoxLab({ L, lang }) {
   const [metal, setMetal] = useState("Zn"), [sol, setSol] = useState("Cu"), [t, setT] = useState(0), [run, setRun] = useState(false), [pred, setPred] = useState(null);
   const [pa, setPa] = useState("Zn"), [pb, setPb] = useState("Cu"), [closed, setClosed] = useState(false);
@@ -6715,7 +7428,7 @@ const LW_TXT = {
     dead: "Impasse : il reste des électrons célibataires qui ne peuvent plus s'associer. Retire une liaison en la touchant.",
     done: "Molécule terminée : chaque atome a ses couches complètes et il ne reste aucun électron célibataire.",
     rule: "Règle de l'octet : en mettant des électrons en commun, chaque atome s'entoure de 8 électrons (2 pour l'hydrogène, la règle du duet), comme le gaz noble le plus proche.",
-    check: "Vérification : {v} électrons de valence = 2 × ({b} + {l}) doublets.", see: "Voir cette molécule en 3D",
+    check: "Vérification : {v} électrons de valence = 2 × ({b} + {l}) doublets.", see: "Voir cette molécule en 3D", shape: "Prévoir sa forme",
     note: "Modèle de Lewis : une représentation simple, très utile pour prévoir les liaisons. Il ne montre ni la forme réelle dans l'espace (voir la 3D), ni les cas particuliers (molécules qui ne respectent pas l'octet)." },
   en: { tab: "Bonds", intro: "Each atom arrives with its valence electrons. Gold dots are unpaired electrons: tap one atom, then another, so that each shares one electron. This makes a bonding pair. Tap a bond to remove it.",
     pick: "Molecule to build:", pred: "Predict first: how many bonds will the {x} atom form?", ok: "Good prediction.", no: "Not quite: build the molecule to check.",
@@ -6725,7 +7438,7 @@ const LW_TXT = {
     dead: "Dead end: some unpaired electrons can no longer pair up. Remove a bond by tapping it.",
     done: "Molecule complete: every atom has full shells and no unpaired electron is left.",
     rule: "Octet rule: by sharing electrons, each atom surrounds itself with 8 electrons (2 for hydrogen, the duet rule), like the nearest noble gas.",
-    check: "Check: {v} valence electrons = 2 × ({b} + {l}) pairs.", see: "See this molecule in 3D",
+    check: "Check: {v} valence electrons = 2 × ({b} + {l}) pairs.", see: "See this molecule in 3D", shape: "Predict its shape",
     note: "Lewis model: a simple picture, very useful to predict bonds. It shows neither the real shape in space (see 3D) nor special cases (molecules that break the octet rule)." },
   ar: { tab: "الروابط", intro: "تأتي كل ذرّة بإلكترونات تكافئها. النقاط الذهبية إلكترونات منفردة: المس ذرّة ثم أخرى لتضع كلٌّ منهما إلكترونًا مشتركًا، فيتكوّن زوج رابط. المس رابطة لإزالتها.",
     pick: "الجزيء المراد بناؤه:", pred: "تنبّأ أوّلًا: كم رابطة ستكوّن ذرّة {x}؟", ok: "تنبّؤ صحيح.", no: "ليس تمامًا: ابنِ الجزيء للتحقّق.",
@@ -6735,7 +7448,7 @@ const LW_TXT = {
     dead: "طريق مسدود: بقيت إلكترونات منفردة لا يمكنها أن تتزاوج. أزل رابطة بلمسها.",
     done: "اكتمل الجزيء: لكل ذرّة طبقات مكتملة ولم يبقَ أي إلكترون منفرد.",
     rule: "قاعدة الثمانية: بمشاركة الإلكترونات تحيط كل ذرّة نفسها بـ8 إلكترونات (2 للهيدروجين، قاعدة الثنائية) مثل أقرب غاز نبيل.",
-    check: "تحقّق: {v} إلكترون تكافؤ = 2 × ({b} + {l}) زوجًا.", see: "شاهد هذا الجزيء ثلاثي الأبعاد",
+    check: "تحقّق: {v} إلكترون تكافؤ = 2 × ({b} + {l}) زوجًا.", see: "شاهد هذا الجزيء ثلاثي الأبعاد", shape: "توقّع شكله",
     note: "نموذج لويس: تمثيل بسيط ومفيد جدًّا لتوقّع الروابط. لا يُظهر الشكل الحقيقي في الفضاء (انظر العرض ثلاثي الأبعاد) ولا الحالات الخاصة (جزيئات لا تحترم قاعدة الثمانية)." },
 };
 const LW_V = { H: 1, C: 4, N: 5, O: 6, Cl: 7, F: 7 };
@@ -6746,9 +7459,9 @@ function lwState(mol, bonds) {
     return { el, v, nb, s, lp, around: v + nb, full };
   });
 }
-function LewisLab({ L, lang, onMol }) {
+function LewisLab({ L, lang, onMol, onShape, init }) {
   const T = LW_TXT[lang] || LW_TXT.fr;
-  const [mi, setMi] = useState(3), [bonds, setBonds] = useState([]), [sel, setSel] = useState(null), [msg, setMsg] = useState(null);
+  const [mi, setMi] = useState(() => { const k = init ? LW_MOLS.findIndex((x) => x.id === init) : -1; return k >= 0 ? k : 3; }), [bonds, setBonds] = useState([]), [sel, setSel] = useState(null), [msg, setMsg] = useState(null);
   const [lines, setLines] = useState(false), [pred, setPred] = useState({}), [flash, setFlash] = useState(null);
   const mol = LW_MOLS[mi], st = lwState(mol, bonds);
   const centre = st.reduce((best, a, i) => (a.full - a.v > st[best].full - st[best].v ? i : best), 0);
@@ -6840,7 +7553,10 @@ function LewisLab({ L, lang, onMol }) {
           <p className="cq-mol-status ok" aria-live="polite">✓ {T.done}</p>
           <p className="cq-nz-txt">{T.rule}</p>
           <p className="cq-nz-txt" dir="ltr" style={{ textAlign: "center" }}><b>{T.check.replace("{v}", nV).replace("{b}", nB).replace("{l}", nL)}</b></p>
-          {mol.lib && onMol && <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => onMol(mol.lib)}>⚛ {T.see}</button></div>}
+          <div className="cq-rx-row">
+            {(() => { const nn = bonds.filter((b) => b.a === centre || b.b === centre).length; return nn >= 2 && onShape && <button type="button" className="cq-lab-go" onClick={() => onShape(nn, st[centre].lp, mol.f)}>📐 {T.shape}</button>; })()}
+            {mol.lib && onMol && <button type="button" className="cq-anim-btn" onClick={() => onMol(mol.lib)}>⚛ {T.see}</button>}
+          </div>
         </>}
       </div>
       <p className="cq-nrg-src">{T.note}</p>
@@ -6848,25 +7564,2876 @@ function LewisLab({ L, lang, onMol }) {
   );
 }
 
-function ChemLab({ L, lang, onMol }) {
-  const [exp, setExp] = useState("eq");
+/* ===================== Forme des molécules (VSEPR) ===================== */
+// Directions idéales des domaines électroniques (y vertical)
+const VS_DIRS = (() => {
+  const n = (v) => { const l = Math.hypot(...v); return v.map((c) => c / l); };
+  const eq = (k) => [0, 1, 2].slice(0, k).map((i) => [Math.cos((i * 2 * Math.PI) / 3 + Math.PI / 2), 0, Math.sin((i * 2 * Math.PI) / 3 + Math.PI / 2)]);
+  return {
+    2: [[1, 0, 0], [-1, 0, 0]],
+    3: [0, 1, 2].map((i) => [Math.cos(Math.PI / 2 + (i * 2 * Math.PI) / 3), Math.sin(Math.PI / 2 + (i * 2 * Math.PI) / 3), 0]),
+    4: [[0, 1, 0], ...[0, 1, 2].map((i) => n([Math.cos((i * 2 * Math.PI) / 3) * 0.9428, -0.3333, Math.sin((i * 2 * Math.PI) / 3) * 0.9428]))],
+    5: [...eq(3), [0, 1, 0], [0, -1, 0]],            // équatoriales d'abord : les doublets non liants s'y placent
+    6: [[0, 1, 0], [0, -1, 0], [1, 0, 0], [-1, 0, 0], [0, 0, 1], [0, 0, -1]],   // 2 doublets : positions opposées
+  };
+})();
+// [liés, non liants] → forme, angle idéal, exemple [formule, atome central, atome lié, angle mesuré]
+const VS_TABLE = {
+  "2,0": ["lin", "180°", ["CO₂", "C", "O", "180°"]], "3,0": ["trig", "120°", ["BF₃", "B", "F", "120°"]], "2,1": ["bent", "< 120°", ["SO₂", "S", "O", "119°"]],
+  "4,0": ["tet", "109,5°", ["CH₄", "C", "H", "109,5°"]], "3,1": ["pyr", "< 109,5°", ["NH₃", "N", "H", "107°"]], "2,2": ["bent", "< 109,5°", ["H₂O", "O", "H", "104,5°"]],
+  "5,0": ["tbp", "90° · 120°", ["PCl₅", "P", "Cl", "90° · 120°"]], "4,1": ["seesaw", "< 90° · < 120°", ["SF₄", "S", "F", "≈ 102° · 173°"]], "3,2": ["tshape", "< 90°", ["ClF₃", "Cl", "F", "≈ 87,5°"]], "2,3": ["lin", "180°", ["XeF₂", "Xe", "F", "180°"]],
+  "6,0": ["oct", "90°", ["SF₆", "S", "F", "90°"]], "5,1": ["sqpyr", "< 90°", ["BrF₅", "Br", "F", "≈ 85°"]], "4,2": ["sqpl", "90°", ["XeF₄", "Xe", "F", "90°"]],
+};
+const VS_COL = { H: "#e8eef8", B: "#ffb5b5", C: "#59627a", N: "#4a7bff", O: "#ff5a5a", F: "#9be37a", P: "#ff8000", S: "#f2d14a", Cl: "#3fcf6a", Br: "#b5463a", Xe: "#66c0d0", A: "#E8C778", X: "#9fb1d1" };
+const VS_TXT = {
+  fr: { tab: "Formes", intro: "Autour de l'atome central, les doublets d'électrons se repoussent et s'écartent le plus possible les uns des autres : c'est ce qui donne sa forme à la molécule (méthode VSEPR). Change le nombre d'atomes liés et de doublets non liants, puis fais tourner la molécule.",
+    nb: "Atomes liés à l'atome central", nl: "Doublets non liants", shape: "Forme de la molécule :", dom: "{d} domaines électroniques → disposés en {g}", ang: "Angle idéal :", ex: "Exemple réel :", meas: "angle mesuré", lp: "Montrer les doublets non liants",
+    geo: { 2: "ligne droite", 3: "triangle", 4: "tétraèdre", 5: "bipyramide trigonale", 6: "octaèdre" },
+    sh: { lin: "linéaire", trig: "triangulaire plane", bent: "coudée", tet: "tétraédrique", pyr: "pyramidale à base triangulaire", tbp: "bipyramide trigonale", seesaw: "en bascule", tshape: "en T", oct: "octaédrique", sqpyr: "pyramide à base carrée", sqpl: "plane carrée" },
+    why: "Pourquoi l'angle est plus petit qu'idéal ? Un doublet non liant n'est retenu que par un seul noyau : il est plus large et repousse davantage les doublets liants.",
+    dbl: "Une double ou une triple liaison compte comme un seul domaine : CO₂ (O=C=O) a donc 2 domaines et il est linéaire.",
+    note: "Forme dessinée avec les angles idéaux. Les doublets non liants sont représentés par des nuages translucides : ce sont des zones où les électrons ont de fortes chances de se trouver, pas des objets solides.",
+    chal: "Défi : retrouve la forme de", chalOn: "Mode défi", chalOk: "Bravo : c'est bien la forme de {f}.", chalHint: "Indice : construis d'abord sa formule de Lewis (onglet Liaisons) et compte, autour de l'atome central, les atomes liés et les doublets non liants.",
+    from: "Molécule venue de l'atelier des liaisons :", none: "Cette combinaison ne correspond à aucune forme courante." },
+  en: { tab: "Shapes", intro: "Around the central atom, electron pairs repel each other and move as far apart as possible: that is what gives the molecule its shape (VSEPR theory). Change the number of bonded atoms and lone pairs, then rotate the molecule.",
+    nb: "Atoms bonded to the central atom", nl: "Lone pairs", shape: "Molecular shape:", dom: "{d} electron domains → arranged as a {g}", ang: "Ideal angle:", ex: "Real example:", meas: "measured angle", lp: "Show lone pairs",
+    geo: { 2: "straight line", 3: "triangle", 4: "tetrahedron", 5: "trigonal bipyramid", 6: "octahedron" },
+    sh: { lin: "linear", trig: "trigonal planar", bent: "bent", tet: "tetrahedral", pyr: "trigonal pyramidal", tbp: "trigonal bipyramidal", seesaw: "seesaw", tshape: "T-shaped", oct: "octahedral", sqpyr: "square pyramidal", sqpl: "square planar" },
+    why: "Why is the angle smaller than ideal? A lone pair is held by only one nucleus: it is wider and pushes the bonding pairs harder.",
+    dbl: "A double or triple bond counts as a single domain: CO₂ (O=C=O) has 2 domains, so it is linear.",
+    note: "Shape drawn with ideal angles. Lone pairs are shown as translucent clouds: regions where the electrons are likely to be, not solid objects.",
+    chal: "Challenge: find the shape of", chalOn: "Challenge mode", chalOk: "Well done: this is the shape of {f}.", chalHint: "Hint: first build its Lewis structure (Bonds tab) and count, around the central atom, the bonded atoms and the lone pairs.",
+    from: "Molecule from the bond workshop:", none: "This combination does not match any common shape." },
+  ar: { tab: "الأشكال", intro: "حول الذرّة المركزية تتنافر أزواج الإلكترونات وتتباعد أقصى ما يمكن: وهذا ما يمنح الجزيء شكله (نظرية VSEPR). غيّر عدد الذرّات المرتبطة والأزواج غير الرابطة، ثم أدِر الجزيء.",
+    nb: "الذرّات المرتبطة بالذرّة المركزية", nl: "الأزواج غير الرابطة", shape: "شكل الجزيء:", dom: "{d} مناطق إلكترونية ← مرتّبة على شكل {g}", ang: "الزاوية المثالية:", ex: "مثال حقيقي:", meas: "الزاوية المُقاسة", lp: "أظهر الأزواج غير الرابطة",
+    geo: { 2: "خط مستقيم", 3: "مثلّث", 4: "رباعي أوجه", 5: "ثنائي هرم مثلّثي", 6: "ثماني أوجه" },
+    sh: { lin: "خطّي", trig: "مثلّثي مستوٍ", bent: "منحنٍ (زاوي)", tet: "رباعي الأوجه", pyr: "هرمي ثلاثي", tbp: "ثنائي الهرم المثلّثي", seesaw: "أرجوحي", tshape: "على شكل T", oct: "ثماني الأوجه", sqpyr: "هرمي مربّع القاعدة", sqpl: "مربّع مستوٍ" },
+    why: "لماذا الزاوية أصغر من المثالية؟ الزوج غير الرابط لا تمسكه إلا نواة واحدة: فهو أعرض ويدفع الأزواج الرابطة بقوّة أكبر.",
+    dbl: "الرابطة الثنائية أو الثلاثية تُعدّ منطقة واحدة: لذلك لـCO₂ (O=C=O) منطقتان فهو خطّي.",
+    note: "الشكل مرسوم بالزوايا المثالية. والأزواج غير الرابطة ممثَّلة بسحب شفّافة: مناطق يُرجَّح وجود الإلكترونات فيها، لا أجسامًا صلبة.",
+    chal: "تحدٍّ: جِد شكل", chalOn: "وضع التحدّي", chalOk: "أحسنت: هذا هو شكل {f}.", chalHint: "تلميح: ابنِ أوّلًا صيغة لويس (تبويب الروابط) ثم عُدّ حول الذرّة المركزية الذرّات المرتبطة والأزواج غير الرابطة.",
+    from: "جزيء قادم من ورشة الروابط:", none: "هذا التركيب لا يوافق أي شكل شائع." },
+};
+function vsModel(nb, nl, ex, showLP) {
+  const D = VS_DIRS[nb + nl]; if (!D) return null;
+  // positions des doublets non liants : 5 domaines → équatoriales ; 6 → opposées (haut/bas) ; sinon les premières
+  const lpIdx = nb + nl === 5 ? [0, 1, 2].slice(0, nl) : nb + nl === 6 ? [0, 1].slice(0, nl) : [...Array(nl).keys()];
+  const ligIdx = D.map((_, i) => i).filter((i) => !lpIdx.includes(i));
+  const cA = ex ? ex[1] : "A", cX = ex ? ex[2] : "X", R = cX === "H" ? 1.25 : 1.6;
+  const atoms = [{ x: 0, y: 0, z: 0, el: cA, color: VS_COL[cA] || VS_COL.A, vdw: 0.6, ball: 0.42 }], bonds = [];
+  ligIdx.forEach((i) => { const d = D[i]; atoms.push({ x: d[0] * R, y: d[1] * R, z: d[2] * R, el: cX, color: VS_COL[cX] || VS_COL.X, vdw: 0.5, ball: cX === "H" ? 0.24 : 0.32 }); bonds.push({ a: 0, b: atoms.length - 1, o: 1 }); });
+  if (showLP) lpIdx.forEach((i) => {
+    const d = D[i], p = Math.abs(d[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0];
+    const u = [d[1] * p[2] - d[2] * p[1], d[2] * p[0] - d[0] * p[2], d[0] * p[1] - d[1] * p[0]], ul = Math.hypot(...u); u.forEach((c, k) => (u[k] = c / ul));
+    [[0.62, 0.42], [0.95, 0.36]].forEach(([s, r]) => atoms.push({ x: d[0] * s, y: d[1] * s, z: d[2] * s, el: "E", color: "#6FD3E8", vdw: r, ball: r, op: 0.22 }));
+    [-1, 1].forEach((sg) => atoms.push({ x: d[0] * 0.9 + u[0] * 0.13 * sg, y: d[1] * 0.9 + u[1] * 0.13 * sg, z: d[2] * 0.9 + u[2] * 0.13 * sg, el: "e", color: "#6FD3E8", vdw: 0.07, ball: 0.07 }));
+  });
+  return { atoms, bonds };
+}
+function VsSvg({ model, label }) {   // repli sans WebGL : projection fixe
+  const a = 0.55, b = -0.35, P = (p) => { const x1 = p.x * Math.cos(a) + p.z * Math.sin(a), z1 = -p.x * Math.sin(a) + p.z * Math.cos(a), y1 = p.y * Math.cos(b) - z1 * Math.sin(b), z2 = p.y * Math.sin(b) + z1 * Math.cos(b); return [170 + x1 * 55, 110 - y1 * 55, z2]; };
+  const pts = model.atoms.map(P), order = pts.map((p, i) => i).sort((i, j) => pts[i][2] - pts[j][2]);
+  return (
+    <svg viewBox="0 0 340 220" className="cq-rx-svg" role="img" aria-label={label}>
+      {model.bonds.map((bd, k) => <line key={k} x1={pts[bd.a][0]} y1={pts[bd.a][1]} x2={pts[bd.b][0]} y2={pts[bd.b][1]} stroke="#cfd8ea" strokeWidth="5" strokeLinecap="round" />)}
+      {order.map((i) => { const at = model.atoms[i]; return <circle key={i} cx={pts[i][0]} cy={pts[i][1]} r={at.ball * 55} fill={at.color} opacity={at.op || 1} />; })}
+    </svg>
+  );
+}
+function ShapeLab({ L, lang, init }) {
+  const T = VS_TXT[lang] || VS_TXT.fr;
+  const [nb, setNb] = useState(init ? init.n : 4), [nl, setNl] = useState(init ? init.m : 0), [showLP, setShowLP] = useState(true);
+  const exOn = true; const [chal, setChal] = useState(null), [solved, setSolved] = useState({});
+  const key = nb + "," + nl, row = VS_TABLE[key];
+  const ex = row && exOn && !chal ? row[2] : null;
+  const model = useMemo(() => vsModel(nb, nl, ex, showLP), [nb, nl, ex && ex[0], showLP]);
+  const box = useRef(null), vw = useRef(null), first = useRef(true);
+  const [st, setSt] = useState(() => (canWebGL() ? "loading" : "fail")), [auto, setAuto] = useState(true);
+  const modelRef = useRef(model); modelRef.current = model;
+  useEffect(() => {
+    if (st === "fail") return;
+    let alive = true;
+    loadCQ3D().then((lib) => {
+      if (!alive || !box.current) return;
+      if (!lib.supported()) { setSt("fail"); return; }
+      try { vw.current = lib.create(box.current, { lowPower: lowPowerDevice(), onLost: () => setSt("fail"), style: "ballstick", noSelect: true, margin: 1.05 }); if (modelRef.current) vw.current.setModel(modelRef.current, "ballstick"); setSt("ok"); } catch (e) { setSt("fail"); }
+    }).catch(() => { if (alive) setSt("fail"); });
+    return () => { alive = false; if (vw.current) { try { vw.current.dispose(); } catch (e) {} vw.current = null; } };
+  }, [st === "fail"]);
+  useEffect(() => { if (vw.current && model) { vw.current.setModel(model, "ballstick", !first.current); first.current = false; } }, [model, st]);
+  useEffect(() => { if (vw.current) vw.current.setAutoRotate(auto); }, [auto, st]);
+  const setN = (n) => { let m = nl; while (m > 0 && !VS_TABLE[n + "," + m]) m--; setNb(n); setNl(m); };
+  const okN = (n, m) => !!VS_TABLE[n + "," + m];
+  const solvedNow = chal && row && row[2][0] === chal;
+  useEffect(() => { if (solvedNow) setSolved((x) => ({ ...x, [chal]: true })); }, [solvedNow]);
+  const stepper = (lab, v, can, set) => (
+    <div className="cq-vs-step"><span>{lab}</span>
+      <div><button type="button" className="cq-anim-btn" aria-label={lab + " −"} disabled={!can(v - 1)} onClick={() => set(v - 1)}>−</button><b dir="ltr">{v}</b><button type="button" className="cq-anim-btn" aria-label={lab + " +"} disabled={!can(v + 1)} onClick={() => set(v + 1)}>+</button></div>
+    </div>
+  );
+  const exs = Object.values(VS_TABLE).map((r) => r[2]);
+  return (
+    <div className="cq-ti">
+      <p className="cq-lab-intro">{T.intro}</p>
+      {init && init.f && <p className="cq-nz-txt"><b>{T.from}</b> <span dir="ltr">{init.f}</span></p>}
+      <div className="cq-vs-steps">
+        {stepper(T.nb, nb, (n) => n >= 2 && n <= 6 && okN(n, Math.min(nl, [0, 0, 3, 2, 2, 1, 0][n] || 0)), setN)}
+        {stepper(T.nl, nl, (m) => m >= 0 && okN(nb, m), setNl)}
+      </div>
+      {st === "fail" ? (model && <VsSvg model={model} label={row ? T.sh[row[0]] : ""} />) : (
+        <div className="cq-gl-wrap">
+          <div className="cq-gl cq-vs-gl" ref={box} role="img" aria-label={row ? T.sh[row[0]] : ""}>{st === "loading" && <div className="cq-gl-load">{L.g3Loading}</div>}</div>
+          <div className="cq-gl-bar">
+            <button type="button" className="cq-anim-btn" onClick={() => vw.current && vw.current.reset()}>⟲ {L.g3Reset}</button>
+            <button type="button" className={"cq-orb-btn" + (auto ? " on" : "")} aria-pressed={auto} onClick={() => setAuto((x) => !x)}>↻ {L.g3Auto}</button>
+            <button type="button" className={"cq-orb-btn" + (showLP ? " on" : "")} aria-pressed={showLP} onClick={() => setShowLP((x) => !x)}>☁ {T.lp}</button>
+          </div>
+        </div>
+      )}
+      {row ? (
+        <div className="cq-so-row">
+          <p className="cq-mol-name"><span dir="ltr">AX{nb > 1 ? subN(nb) : ""}{nl ? "E" + (nl > 1 ? subN(nl) : "") : ""}</span> · {T.sh[row[0]]}</p>
+          <p className="cq-nz-txt">{T.dom.replace("{d}", nb + nl).replace("{g}", T.geo[nb + nl])}</p>
+          <p className="cq-nz-txt"><b>{T.ang}</b> <span dir="ltr">{row[1]}</span></p>
+          {!chal && <p className="cq-nz-txt"><b>{T.ex}</b> <span dir="ltr">{row[2][0]}</span> — {T.meas} <span dir="ltr">{row[2][3]}</span> <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>}
+          {nl > 0 && nb + nl <= 4 && <p className="cq-nz-txt">{T.why}</p>}
+          {key === "2,0" && <p className="cq-nz-txt">{T.dbl}</p>}
+        </div>
+      ) : <p className="cq-mol-status hyp">{T.none}</p>}
+      <div className="cq-ch-pred">
+        <div className="cq-rx-row"><button type="button" className={"cq-orb-btn" + (chal ? " on" : "")} aria-pressed={!!chal} onClick={() => setChal(chal ? null : exs.find((e) => !solved[e[0]] && e[0] !== (row && row[2][0]))[0] || "H₂O")}>🎯 {T.chalOn}</button></div>
+        {chal && <>
+          <p><b>{T.chal} <span dir="ltr">{chal}</span></b></p>
+          <div className="cq-rx-row cq-lw-mols" dir="ltr">{exs.map((e) => <button key={e[0]} type="button" className={"cq-orb-btn" + (chal === e[0] ? " on" : "") + (solved[e[0]] ? " good" : "")} onClick={() => setChal(e[0])}>{e[0]}</button>)}</div>
+          {solvedNow ? <p className="cq-mol-status ok" aria-live="polite">✓ {T.chalOk.replace("{f}", chal)}</p> : <p className="cq-nz-txt">{T.chalHint}</p>}
+        </>}
+      </div>
+      <p className="cq-nrg-src">{T.note}</p>
+    </div>
+  );
+}
+
+/* ===================== Polarité : liaisons, molécules, expériences ===================== */
+const PO_X = { H: 2.2, Li: 0.98, B: 2.04, C: 2.55, N: 3.04, O: 3.44, F: 3.98, Na: 0.93, Mg: 1.31, P: 2.19, S: 2.58, Cl: 3.16, K: 0.82, Br: 2.96, I: 2.66, Xe: 2.6 };   // échelle de Pauling
+const PO_BOND_EL = ["H", "C", "N", "O", "F", "Cl", "Na", "K", "Mg"];
+// molécules : atome central, atomes liés (dans l'ordre des directions VSEPR), doublets non liants, moment dipolaire mesuré (D)
+const PO_MOLS = [
+  { f: "HCl", c: "H", l: ["Cl"], e: 0, mu: 1.08 }, { f: "HF", c: "H", l: ["F"], e: 0, mu: 1.83 },
+  { f: "CO₂", c: "C", l: ["O", "O"], e: 0, mu: 0, dbl: 1 }, { f: "H₂O", c: "O", l: ["H", "H"], e: 2, mu: 1.85 },
+  { f: "BF₃", c: "B", l: ["F", "F", "F"], e: 0, mu: 0 }, { f: "SO₂", c: "S", l: ["O", "O"], e: 1, mu: 1.63, dbl: 1 },
+  { f: "NH₃", c: "N", l: ["H", "H", "H"], e: 1, mu: 1.47 }, { f: "CH₄", c: "C", l: ["H", "H", "H", "H"], e: 0, mu: 0 },
+  { f: "CCl₄", c: "C", l: ["Cl", "Cl", "Cl", "Cl"], e: 0, mu: 0 }, { f: "CH₃Cl", c: "C", l: ["Cl", "H", "H", "H"], e: 0, mu: 1.87 },
+  { f: "CHCl₃", c: "C", l: ["H", "Cl", "Cl", "Cl"], e: 0, mu: 1.04 }, { f: "XeF₄", c: "Xe", l: ["F", "F", "F", "F"], e: 2, mu: 0 },
+];
+const PO_SOLUTES = [
+  { k: "salt", water: 1, oil: 0, col: "#ffffff" }, { k: "sugar", water: 1, oil: 0, col: "#ffffff" },
+  { k: "oil", water: 0, oil: 1, col: "#e8c34a" }, { k: "iodine", water: 0, oil: 1, col: "#b04fd0", wcol: "#c99a52" },
+];
+const PO_TXT = {
+  fr: { tab: "Polarité", sub: { bond: "Liaison", mol: "Molécule", exp: "Expériences" },
+    bIntro: "L'électronégativité mesure la force avec laquelle un atome attire vers lui les électrons d'une liaison. Choisis deux atomes : le doublet liant se déplace vers le plus électronégatif.",
+    a: "Atome 1", b: "Atome 2", dx: "Différence d'électronégativité Δχ =", kinds: { apo: "liaison covalente apolaire : les électrons sont partagés presque également", pol: "liaison covalente polaire : les électrons sont attirés vers {x}, qui porte une charge partielle δ−", ion: "liaison ionique : {x} arrache l'électron ; on obtient des ions" },
+    thr: "Seuils indicatifs (Δχ < 0,4 ; 0,4 à 1,7 ; > 1,7) : en réalité on passe progressivement d'un type à l'autre.", same: "Deux atomes identiques : partage parfaitement égal.",
+    mIntro: "Une molécule est polaire si ses liaisons polaires ne se compensent pas. Chaque flèche va de δ+ vers δ− ; additionne-les pour voir si une résultante subsiste. Fais tourner la molécule avec le curseur.",
+    pred: "Prédis d'abord : cette molécule est-elle polaire ?", yes: "Polaire", no: "Apolaire", ok: "Bonne prédiction.", ko: "Pas tout à fait : regarde l'addition des flèches.",
+    add: "Additionner les flèches", sep: "Remettre sur les liaisons", rot: "Rotation", resP: "Les flèches ne se compensent pas : la molécule est POLAIRE.", resA: "Les flèches se compensent exactement : la molécule est APOLAIRE, même si ses liaisons sont polaires.",
+    resN: "Liaisons presque apolaires et compensées : la molécule est APOLAIRE.", meas: "Moment dipolaire mesuré :", lpNote: "Les doublets non liants renforcent aussi la polarité de NH₃ et H₂O.", dblNote: "Liaisons doubles comptées comme une seule direction.",
+    eIntro: "Deux expériences réelles qui révèlent la polarité.", jet: "Le filet de liquide", jetTxt: "On approche une règle frottée (chargée) d'un mince filet de liquide.", water: "Eau", cyclo: "Cyclohexane", approach: "Approcher la règle chargée", away: "Éloigner la règle",
+    jetW: "Le filet d'eau est dévié vers la règle : les molécules d'eau, polaires, s'orientent et sont attirées.", jetC: "Le filet de cyclohexane n'est presque pas dévié : ses molécules sont apolaires.",
+    dis: "Qui se dissout dans quoi ?", disTxt: "Choisis un solide ou un liquide, et un solvant. Prédis, puis verse.", sol: { salt: "Sel (NaCl)", sugar: "Sucre", oil: "Huile", iodine: "Diiode (I₂)" }, solv: { water: "Eau (polaire)", oil: "Cyclohexane (apolaire)" },
+    pYes: "Ça se dissout", pNo: "Ça ne se dissout pas", pour: "Verser et agiter",
+    rYes: "Ça se dissout : on obtient un mélange homogène.", rNo: "Ça ne se dissout pas : deux phases restent visibles.",
+    why: { salt: { water: "Les ions Na⁺ et Cl⁻ sont entourés de molécules d'eau polaires qui les séparent.", oil: "Le cyclohexane, apolaire, ne peut pas entourer ni séparer les ions : le sel reste au fond." }, sugar: { water: "Le sucre forme des liaisons hydrogène avec l'eau.", oil: "Le sucre, très polaire, ne se mélange pas au cyclohexane." }, oil: { water: "L'huile, apolaire, est repoussée par l'eau qui préfère ses propres liaisons hydrogène : l'huile flotte.", oil: "Apolaire avec apolaire : l'huile se mélange au cyclohexane." }, iodine: { water: "Le diiode, apolaire, se dissout très peu dans l'eau (couleur jaune-brun pâle).", oil: "Le diiode se dissout bien dans le cyclohexane : la solution devient violette." } },
+    rule: "Règle : « qui se ressemble s'assemble ». Les solvants polaires dissolvent les espèces polaires et ioniques ; les solvants apolaires dissolvent les espèces apolaires.",
+    note: "Électronégativités de Pauling ; moments dipolaires mesurés en phase gazeuse (D = debye). Les flèches sont un modèle : leur longueur est proportionnelle à Δχ." },
+  en: { tab: "Polarity", sub: { bond: "Bond", mol: "Molecule", exp: "Experiments" },
+    bIntro: "Electronegativity measures how strongly an atom pulls the electrons of a bond towards itself. Choose two atoms: the bonding pair shifts towards the more electronegative one.",
+    a: "Atom 1", b: "Atom 2", dx: "Electronegativity difference Δχ =", kinds: { apo: "non-polar covalent bond: electrons are shared almost equally", pol: "polar covalent bond: electrons are pulled towards {x}, which carries a partial charge δ−", ion: "ionic bond: {x} takes the electron; ions are formed" },
+    thr: "Indicative thresholds (Δχ < 0.4; 0.4 to 1.7; > 1.7): in reality one type gradually turns into the other.", same: "Two identical atoms: perfectly equal sharing.",
+    mIntro: "A molecule is polar if its polar bonds do not cancel out. Each arrow goes from δ+ to δ−; add them up to see whether a resultant remains. Rotate the molecule with the slider.",
+    pred: "Predict first: is this molecule polar?", yes: "Polar", no: "Non-polar", ok: "Good prediction.", ko: "Not quite: look at the sum of the arrows.",
+    add: "Add the arrows", sep: "Put them back on the bonds", rot: "Rotation", resP: "The arrows do not cancel out: the molecule is POLAR.", resA: "The arrows cancel exactly: the molecule is NON-POLAR, even though its bonds are polar.",
+    resN: "Almost non-polar bonds that cancel out: the molecule is NON-POLAR.", meas: "Measured dipole moment:", lpNote: "Lone pairs also add to the polarity of NH₃ and H₂O.", dblNote: "Double bonds counted as a single direction.",
+    eIntro: "Two real experiments that reveal polarity.", jet: "The liquid stream", jetTxt: "A rubbed (charged) ruler is brought near a thin stream of liquid.", water: "Water", cyclo: "Cyclohexane", approach: "Bring the charged ruler closer", away: "Move the ruler away",
+    jetW: "The water stream bends towards the ruler: polar water molecules turn and are attracted.", jetC: "The cyclohexane stream hardly bends: its molecules are non-polar.",
+    dis: "What dissolves in what?", disTxt: "Choose a solid or liquid, and a solvent. Predict, then pour.", sol: { salt: "Salt (NaCl)", sugar: "Sugar", oil: "Oil", iodine: "Iodine (I₂)" }, solv: { water: "Water (polar)", oil: "Cyclohexane (non-polar)" },
+    pYes: "It dissolves", pNo: "It does not dissolve", pour: "Pour and stir",
+    rYes: "It dissolves: the mixture is homogeneous.", rNo: "It does not dissolve: two phases remain visible.",
+    why: { salt: { water: "Na⁺ and Cl⁻ ions are surrounded by polar water molecules that pull them apart.", oil: "Non-polar cyclohexane cannot surround or separate the ions: the salt stays at the bottom." }, sugar: { water: "Sugar forms hydrogen bonds with water.", oil: "Very polar sugar does not mix with cyclohexane." }, oil: { water: "Non-polar oil is pushed aside by water, which prefers its own hydrogen bonds: the oil floats.", oil: "Non-polar with non-polar: the oil mixes with cyclohexane." }, iodine: { water: "Non-polar iodine dissolves very little in water (pale yellow-brown).", oil: "Iodine dissolves well in cyclohexane: the solution turns violet." } },
+    rule: "Rule: “like dissolves like”. Polar solvents dissolve polar and ionic substances; non-polar solvents dissolve non-polar substances.",
+    note: "Pauling electronegativities; dipole moments measured in the gas phase (D = debye). Arrows are a model: their length is proportional to Δχ." },
+  ar: { tab: "القطبية", sub: { bond: "الرابطة", mol: "الجزيء", exp: "تجارب" },
+    bIntro: "الكهرسلبية تقيس قوّة جذب الذرّة لإلكترونات الرابطة نحوها. اختر ذرّتين: ينزاح الزوج الرابط نحو الأكثر كهرسلبية.",
+    a: "الذرّة 1", b: "الذرّة 2", dx: "فرق الكهرسلبية Δχ =", kinds: { apo: "رابطة تساهمية غير قطبية: تُتقاسم الإلكترونات بالتساوي تقريبًا", pol: "رابطة تساهمية قطبية: تنجذب الإلكترونات نحو {x} التي تحمل شحنة جزئية δ−", ion: "رابطة أيونية: تنتزع {x} الإلكترون فتتكوّن أيونات" },
+    thr: "عتبات تقريبية (Δχ < 0,4 ؛ من 0,4 إلى 1,7 ؛ > 1,7): في الواقع ننتقل تدريجيًّا من نوع إلى آخر.", same: "ذرّتان متماثلتان: تقاسم متساوٍ تمامًا.",
+    mIntro: "يكون الجزيء قطبيًّا إذا لم تتعادل روابطه القطبية. كل سهم يتّجه من δ+ إلى δ−؛ اجمعها لترى هل تبقى محصّلة. أدِر الجزيء بالمؤشّر.",
+    pred: "تنبّأ أوّلًا: هل هذا الجزيء قطبي؟", yes: "قطبي", no: "غير قطبي", ok: "تنبّؤ صحيح.", ko: "ليس تمامًا: انظر إلى جمع الأسهم.",
+    add: "اجمع الأسهم", sep: "أعدها إلى الروابط", rot: "الدوران", resP: "الأسهم لا تتعادل: الجزيء قطبي.", resA: "الأسهم تتعادل تمامًا: الجزيء غير قطبي رغم أن روابطه قطبية.",
+    resN: "روابط شبه غير قطبية ومتعادلة: الجزيء غير قطبي.", meas: "عزم ثنائي القطب المُقاس:", lpNote: "الأزواج غير الرابطة تزيد أيضًا قطبية NH₃ وH₂O.", dblNote: "الروابط الثنائية محسوبة اتجاهًا واحدًا.",
+    eIntro: "تجربتان حقيقيتان تكشفان القطبية.", jet: "خيط السائل", jetTxt: "نقرّب مسطرة مدلوكة (مشحونة) من خيط رفيع من سائل.", water: "ماء", cyclo: "هكسان حلقي", approach: "قرّب المسطرة المشحونة", away: "أبعد المسطرة",
+    jetW: "ينحرف خيط الماء نحو المسطرة: جزيئات الماء القطبية تتوجّه وتنجذب.", jetC: "خيط الهكسان الحلقي لا ينحرف تقريبًا: جزيئاته غير قطبية.",
+    dis: "ما الذي يذوب في ماذا؟", disTxt: "اختر مادة صلبة أو سائلة ومذيبًا. تنبّأ ثم اسكب.", sol: { salt: "ملح (NaCl)", sugar: "سكّر", oil: "زيت", iodine: "ثنائي اليود (I₂)" }, solv: { water: "ماء (قطبي)", oil: "هكسان حلقي (غير قطبي)" },
+    pYes: "يذوب", pNo: "لا يذوب", pour: "اسكب وحرّك",
+    rYes: "يذوب: نحصل على خليط متجانس.", rNo: "لا يذوب: تبقى طوران مرئيّتان.",
+    why: { salt: { water: "تحيط جزيئات الماء القطبية بأيونات Na⁺ وCl⁻ وتفصلها.", oil: "الهكسان الحلقي غير القطبي لا يستطيع إحاطة الأيونات ولا فصلها: يبقى الملح في القاع." }, sugar: { water: "يكوّن السكّر روابط هيدروجينية مع الماء.", oil: "السكّر شديد القطبية لا يمتزج بالهكسان الحلقي." }, oil: { water: "الزيت غير القطبي يدفعه الماء الذي يفضّل روابطه الهيدروجينية: فيطفو الزيت.", oil: "غير قطبي مع غير قطبي: يمتزج الزيت بالهكسان الحلقي." }, iodine: { water: "ثنائي اليود غير القطبي يذوب قليلًا جدًّا في الماء (لون أصفر بنّي باهت).", oil: "يذوب ثنائي اليود جيّدًا في الهكسان الحلقي: يصبح المحلول بنفسجيًّا." } },
+    rule: "القاعدة: «الشبيه يذيب الشبيه». المذيبات القطبية تذيب المواد القطبية والأيونية، والمذيبات غير القطبية تذيب المواد غير القطبية.",
+    note: "كهرسلبيات باولنغ؛ عزوم ثنائي القطب مُقاسة في الطور الغازي (D = ديباي). الأسهم نموذج: طولها متناسب مع Δχ." },
+};
+const poFmt = (v, lang) => v.toFixed(2).replace(".", lang === "en" ? "." : ",");
+function PoBond({ T, lang }) {
+  const [a, setA] = useState("H"), [b, setB] = useState("Cl");
+  const xa = PO_X[a], xb = PO_X[b], d = Math.abs(xa - xb), neg = xa >= xb ? a : b, kind = d < 0.4 ? "apo" : d < 1.7 ? "pol" : "ion";
+  const sh = Math.max(-1, Math.min(1, (xb - xa) / 1.8)), ion = kind === "ion";
+  const col = (el) => (LW_COL[el] || VS_COL[el] ? (LW_COL[el] ? LW_COL[el][0] : VS_COL[el]) : el === "Na" ? "#ab5cf2" : el === "K" ? "#8f40d4" : el === "Mg" ? "#8aff00" : "#9fb1d1");
+  const pick = (v, set) => <div className="cq-rx-row cq-lw-mols" dir="ltr">{PO_BOND_EL.map((e) => <button key={e} type="button" className={"cq-orb-btn" + (v === e ? " on" : "")} aria-pressed={v === e} onClick={() => set(e)}>{e} <small>{poFmt(PO_X[e], lang)}</small></button>)}</div>;
+  const xA = ion ? 95 : 125, xB = ion ? 245 : 215, cx = 170 + sh * 40;
+  return (<>
+    <p className="cq-lab-intro">{T.bIntro}</p>
+    <p className="cq-nz-txt"><b>{T.a}</b></p>{pick(a, setA)}
+    <p className="cq-nz-txt"><b>{T.b}</b></p>{pick(b, setB)}
+    <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={a + "–" + b} dir="ltr">
+      <defs><radialGradient id="po-cl"><stop offset="0" stopColor="#6FD3E8" stopOpacity=".55" /><stop offset="1" stopColor="#6FD3E8" stopOpacity="0" /></radialGradient></defs>
+      {ion ? <><circle cx={xb >= xa ? xB : xA} cy="75" r="50" fill="url(#po-cl)" /></> : <ellipse cx={cx} cy="75" rx={95 - Math.abs(sh) * 15} ry="46" fill="url(#po-cl)" style={{ transition: "all .6s" }} />}
+      {[[a, xA, xa], [b, xB, xb]].map(([e, x, xe], k) => {
+        const other = k === 0 ? xb : xa, q = xe > other + 0.05 ? "−" : xe < other - 0.05 ? "+" : "";
+        return <g key={k}><circle cx={x} cy="75" r={e === "H" ? 16 : 21} fill={col(e)} /><text x={x} y="80" textAnchor="middle" fontSize="14" fontWeight="700" fill={e === "H" ? "#1b2436" : "#fff"}>{e}</text>
+          {q && <text x={x} y="38" textAnchor="middle" fontSize="15" fontWeight="700" fill={q === "−" ? "#ff8b8b" : "#8bb6ff"}>{ion ? (q === "+" ? "+" : "−") : "δ" + q}</text>}</g>;
+      })}
+      {!ion && <><circle cx={cx - 5} cy="75" r="3.5" fill="#6FD3E8" /><circle cx={cx + 5} cy="75" r="3.5" fill="#6FD3E8" /></>}
+      {ion && <text x="170" y="80" textAnchor="middle" fontSize="18" fill="#E8C778">→ e⁻</text>}
+    </svg>
+    <p className="cq-mol-name"><span dir="ltr">{T.dx} {poFmt(d, lang)}</span></p>
+    <p className="cq-nz-txt">{a === b ? T.same : T.kinds[kind].replace("{x}", neg) + "."}</p>
+    <p className="cq-nrg-src">{T.thr}</p>
+  </>);
+}
+function poVecs(m) {
+  const n = m.l.length, D = n === 1 ? [[1, 0, 0]] : VS_DIRS[n + m.e];
+  const lpIdx = n + m.e === 5 ? [0, 1, 2].slice(0, m.e) : n + m.e === 6 ? [0, 1].slice(0, m.e) : [...Array(m.e).keys()];
+  const dirs = n === 1 ? D : D.filter((_, i) => !lpIdx.includes(i));
+  const lps = n === 1 ? [] : D.filter((_, i) => lpIdx.includes(i));
+  const vec = dirs.map((d, i) => d.map((c) => c * (PO_X[m.l[i]] - PO_X[m.c])));
+  const sum = vec.reduce((s, v) => s.map((c, k) => c + v[k]), [0, 0, 0]);
+  return { dirs, lps, vec, sum };
+}
+function PoMol({ T, lang }) {
+  const [mi, setMi] = useState(3), [yaw, setYaw] = useState(-60), [t, setT] = useState(0), [goal, setGoal] = useState(0), [pred, setPred] = useState({});
+  const m = PO_MOLS[mi], { dirs, lps, vec, sum } = useMemo(() => poVecs(m), [mi]);
+  useEffect(() => { if (t === goal) return; const id = requestAnimationFrame(() => setT((v) => (goal > v ? Math.min(goal, v + 0.04) : Math.max(goal, v - 0.04)))); return () => cancelAnimationFrame(id); }, [t, goal]);
+  const choose = (k) => { setMi(k); setT(0); setGoal(0); };
+  const ay = (yaw * Math.PI) / 180, ax = -0.3, R = m.l.length === 1 ? 100 : 76, S = 56, O = m.l.length === 1 ? [115, 105] : [170, 108];
+  const P = (p) => { const x1 = p[0] * Math.cos(ay) + p[2] * Math.sin(ay), z1 = -p[0] * Math.sin(ay) + p[2] * Math.cos(ay), y1 = p[1] * Math.cos(ax) - z1 * Math.sin(ax), z2 = p[1] * Math.sin(ax) + z1 * Math.cos(ax); return [x1, -y1, z2]; };
+  const mag = Math.hypot(...sum), polar = mag > 0.08, p = pred[m.f], realPolar = m.mu > 0;
+  const atoms = [{ el: m.c, p: [0, 0, 0], q: -vec.reduce((s, v, i) => s + (PO_X[m.l[i]] - PO_X[m.c]), 0) }, ...dirs.map((d, i) => ({ el: m.l[i], p: d.map((c) => c * (R / S)), q: PO_X[m.l[i]] - PO_X[m.c] }))];
+  const pr = atoms.map((a) => P(a.p)), order = atoms.map((_, i) => i).sort((i, j) => pr[i][2] - pr[j][2]);
+  const col = (el) => (LW_COL[el] ? LW_COL[el][0] : VS_COL[el] || "#9fb1d1");
+  let acc = [0, 0, 0];
+  const arrows = vec.map((v, i) => {
+    const d = dirs[i], sgn = PO_X[m.l[i]] >= PO_X[m.c] ? 1 : -1, L0 = Math.abs(PO_X[m.l[i]] - PO_X[m.c]);
+    const w = v.map((c) => c * 0.9);   // flèche de liaison (longueur ∝ Δχ)
+    const start0 = d.map((c) => c * (R / S) * (sgn > 0 ? 0.22 : 0.82)), start1 = acc.slice();   // départ sur la liaison, côté δ+
+    acc = acc.map((c, k) => c + w[k]);
+    const st = start0.map((c, k) => c + (start1[k] - c) * t), en = st.map((c, k) => c + w[k]);
+    return { a: P(st), b: P(en), L0 };
+  });
+  const arrow = (a, b, color, w, key, cross) => {
+    const x1 = O[0] + a[0] * S, y1 = O[1] + a[1] * S, x2 = O[0] + b[0] * S, y2 = O[1] + b[1] * S, dx = x2 - x1, dy = y2 - y1, l = Math.hypot(dx, dy);
+    if (l < 3) return null; const ux = dx / l, uy = dy / l, h = 7 + w;
+    return <g key={key}><line x1={x1} y1={y1} x2={x2 - ux * h * 0.8} y2={y2 - uy * h * 0.8} stroke={color} strokeWidth={w} strokeLinecap="round" />
+      <polygon points={`${x2},${y2} ${x2 - ux * h - uy * h * 0.55},${y2 - uy * h + ux * h * 0.55} ${x2 - ux * h + uy * h * 0.55},${y2 - uy * h - ux * h * 0.55}`} fill={color} />
+      {cross && <line x1={x1 + ux * 6 - uy * 5} y1={y1 + uy * 6 + ux * 5} x2={x1 + ux * 6 + uy * 5} y2={y1 + uy * 6 - ux * 5} stroke={color} strokeWidth={w} />}</g>;
+  };
+  const sp = P(sum.map((c) => c * 0.9));
+  return (<>
+    <p className="cq-lab-intro">{T.mIntro}</p>
+    <div className="cq-rx-row cq-lw-mols" dir="ltr">{PO_MOLS.map((x, k) => <button key={x.f} type="button" className={"cq-orb-btn" + (k === mi ? " on" : "")} aria-pressed={k === mi} onClick={() => choose(k)}>{x.f}</button>)}</div>
+    <div className="cq-ch-pred"><p><b>{T.pred}</b></p>
+      <div className="cq-rx-row cq-wi-btns">{[["y", T.yes], ["n", T.no]].map(([k, lab]) => <button key={k} type="button" data-k={k} disabled={p !== undefined} className={"cq-orb-btn" + (p === k ? " on" : "") + (p !== undefined && (k === "y") === realPolar ? " good" : "")} onClick={() => setPred((x) => ({ ...x, [m.f]: k }))}>{lab}</button>)}</div>
+      {p !== undefined && <p className={"cq-mol-status " + ((p === "y") === realPolar ? "ok" : "hyp")}>{(p === "y") === realPolar ? T.ok : T.ko}</p>}
+    </div>
+    <svg viewBox="0 0 340 215" className="cq-rx-svg cq-po-svg" role="img" aria-label={m.f} dir="ltr">
+      {lps.map((d, k) => { const q = P(d.map((c) => c * 0.9)); return <ellipse key={"lp" + k} cx={O[0] + q[0] * S} cy={O[1] + q[1] * S} rx="15" ry="15" fill="#6FD3E822" stroke="#6FD3E855" strokeDasharray="3 3" />; })}
+      {pr.slice(1).map((q, i) => <line key={"b" + i} x1={O[0]} y1={O[1]} x2={O[0] + q[0] * S} y2={O[1] + q[1] * S} stroke="#cfd8ea55" strokeWidth={m.dbl ? 9 : 5} strokeLinecap="round" />)}
+      {order.map((i) => { const a = atoms[i], q = pr[i], r = a.el === "H" ? 12 : i === 0 ? 16 : 14, cx = O[0] + q[0] * S, cy = O[1] + q[1] * S, qq = a.q;
+        return <g key={i}>
+          {Math.abs(qq) > 0.08 && <circle cx={cx} cy={cy} r={r + 6} fill={qq > 0 ? "#ff5a5a" : "#4a8bff"} opacity={Math.min(0.55, Math.abs(qq) * 0.35 + 0.12)} />}
+          <circle cx={cx} cy={cy} r={r} fill={col(a.el)} /><text x={cx} y={cy + 4.5} textAnchor="middle" fontSize="12.5" fontWeight="700" fill={a.el === "H" || a.el === "F" ? "#1b2436" : "#fff"}>{a.el}</text>
+          {Math.abs(qq) > 0.08 && <text x={cx + r + 2} y={cy - r + 2} fontSize="11" fontWeight="700" fill={qq > 0 ? "#ff8b8b" : "#8bb6ff"}>{qq > 0 ? "δ−" : "δ+"}</text>}
+        </g>; })}
+      {arrows.map((ar, i) => arrow(ar.a, ar.b, "#E8C778", 2.4, "a" + i, true))}
+      {t >= 0.99 && (polar ? arrow([0, 0, 0], sp, "#ff9b6b", 4, "res", false) : <text x={O[0]} y={O[1] + 36} textAnchor="middle" fontSize="13" fontWeight="700" fill="#5fd39b">Σ = 0</text>)}
+    </svg>
+    <div className="cq-rx-row">
+      <button type="button" className="cq-lab-go" onClick={() => setGoal(goal ? 0 : 1)}>{goal ? "↺ " + T.sep : "➕ " + T.add}</button>
+    </div>
+    <label className="cq-po-rot"><span>{T.rot}</span><input type="range" min="-180" max="180" value={yaw} onChange={(e) => setYaw(+e.target.value)} aria-label={T.rot} /></label>
+    {t >= 0.99 && <>
+      <p className={"cq-mol-status " + (polar ? "hyp" : "ok")} aria-live="polite">{polar ? T.resP : vec.some((v) => Math.hypot(...v) > 0.4) ? T.resA : T.resN}</p>
+      <p className="cq-nz-txt"><b>{T.meas}</b> <span dir="ltr">μ = {String(m.mu).replace(".", lang === "en" ? "." : ",")} D</span> <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+      {m.e > 0 && m.c !== "Xe" && <p className="cq-nz-txt">{T.lpNote}</p>}
+      {m.dbl && <p className="cq-nrg-src">{T.dblNote}</p>}
+    </>}
+  </>);
+}
+function PoExp({ T, lang }) {
+  const [liq, setLiq] = useState("water"), [near, setNear] = useState(false);
+  const [so, setSo] = useState("salt"), [sv, setSv] = useState("water"), [pred, setPred] = useState({}), [poured, setPoured] = useState({});
+  const S = PO_SOLUTES.find((x) => x.k === so), ok = S[sv] === 1, key = so + "-" + sv, p = pred[key], done = !!poured[key];
+  const bend = near && liq === "water" ? 38 : near ? 3 : 0;
+  const lc = liq === "water" ? "#6FD3E8" : "#e7e2c8";
+  const top = sv === "water" ? "#6FD3E833" : "#f3ecc833";
+  let content = null;
+  if (done) {
+    if (ok) content = <rect x="122" y="96" width="96" height="74" fill={so === "iodine" ? "#a24fd099" : so === "oil" ? "#f1dc8a55" : top} />;
+    else if (so === "oil") content = <><rect x="122" y="96" width="96" height="16" fill="#e8c34acc" /><rect x="122" y="112" width="96" height="58" fill={top} /></>;
+    else if (so === "iodine") content = <><rect x="122" y="96" width="96" height="74" fill="#c99a5233" />{[0, 1, 2, 3, 4].map((k) => <rect key={k} x={140 + k * 13} y={164} width="6" height="5" fill="#4a3a55" />)}</>;
+    else content = <><rect x="122" y="96" width="96" height="74" fill={top} />{Array.from({ length: 14 }, (_, k) => <rect key={k} x={128 + (k * 37) % 84} y={163 - (k % 3) * 4} width="5" height="5" fill="#fff" opacity=".9" />)}</>;
+  } else content = <rect x="122" y="96" width="96" height="74" fill={top} />;
+  return (<>
+    <p className="cq-lab-intro">{T.eIntro}</p>
+    <div className="cq-so-row">
+      <p className="cq-mol-name">💧 {T.jet}</p>
+      <p className="cq-nz-txt">{T.jetTxt}</p>
+      <div className="cq-rx-row cq-wi-btns">{["water", "cyclo"].map((k) => <button key={k} type="button" className={"cq-orb-btn" + (liq === k ? " on" : "")} aria-pressed={liq === k} onClick={() => setLiq(k)}>{T[k]}</button>)}</div>
+      <svg viewBox="0 0 340 170" className="cq-rx-svg" role="img" aria-label={T.jet} dir="ltr">
+        <rect x="140" y="4" width="40" height="14" rx="3" fill="#8d9bb8" /><rect x="156" y="18" width="8" height="10" fill="#8d9bb8" />
+        <path d={`M160 28 C 160 70, ${160 + bend * 0.6} 105, ${160 + bend} 165`} stroke={lc} strokeWidth="4" fill="none" style={{ transition: "d .8s" }} />
+        <g style={{ transform: `translateX(${near ? 0 : 90}px)`, transition: "transform .8s" }}>
+          <rect x="222" y="70" width="90" height="12" rx="3" fill="#c79a5a" />
+          {near && [0, 1, 2, 3].map((k) => <text key={k} x={226 + k * 10} y="96" fontSize="11" fill="#ff8b8b">+</text>)}
+        </g>
+      </svg>
+      <div className="cq-rx-row"><button type="button" className="cq-lab-go" aria-pressed={near} onClick={() => setNear(!near)}>{near ? "↺ " + T.away : "⚡ " + T.approach}</button></div>
+      {near && <p className="cq-nz-txt">{liq === "water" ? T.jetW : T.jetC} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>}
+    </div>
+    <div className="cq-so-row">
+      <p className="cq-mol-name">🧪 {T.dis}</p>
+      <p className="cq-nz-txt">{T.disTxt}</p>
+      <div className="cq-rx-row cq-wi-btns">{PO_SOLUTES.map((x) => <button key={x.k} type="button" className={"cq-orb-btn" + (so === x.k ? " on" : "")} aria-pressed={so === x.k} onClick={() => setSo(x.k)}>{T.sol[x.k]}</button>)}</div>
+      <div className="cq-rx-row cq-wi-btns">{["water", "oil"].map((k) => <button key={k} type="button" className={"cq-orb-btn" + (sv === k ? " on" : "")} aria-pressed={sv === k} onClick={() => setSv(k)}>{T.solv[k]}</button>)}</div>
+      <div className="cq-rx-row cq-wi-btns">{[["y", T.pYes], ["n", T.pNo]].map(([k, lab]) => <button key={k} type="button" data-k={k} disabled={p !== undefined} className={"cq-orb-btn" + (p === k ? " on" : "") + (done && (k === "y") === ok ? " good" : "")} onClick={() => setPred((x) => ({ ...x, [key]: k }))}>{lab}</button>)}</div>
+      <svg viewBox="0 0 340 180" className="cq-rx-svg" role="img" aria-label={T.dis} dir="ltr">
+        {content}
+        <path d="M118 80 V172 H222 V80" fill="none" stroke="#cfd8ea" strokeWidth="3" />
+        <text x="170" y="60" textAnchor="middle" fontSize="11" fill="#c9d3ea">{T.sol[so]} → {T.solv[sv]}</text>
+      </svg>
+      <div className="cq-rx-row"><button type="button" className="cq-lab-go" disabled={p === undefined} onClick={() => setPoured((x) => ({ ...x, [key]: true }))}>🥄 {T.pour}</button></div>
+      {done && <>
+        <p className={"cq-mol-status " + ((p === "y") === ok ? "ok" : "hyp")}>{ok ? T.rYes : T.rNo}</p>
+        <p className="cq-nz-txt">{T.why[so][sv]} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+        <p className="cq-nz-txt"><b>{T.rule}</b></p>
+      </>}
+    </div>
+  </>);
+}
+function PolarityLab({ L, lang, init }) {
+  const T = PO_TXT[lang] || PO_TXT.fr;
+  const [k, setK] = useState(init || "bond");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["bond", "mol", "exp"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{T.sub[x]}</button>)}</div>
+      {k === "bond" ? <PoBond T={T} lang={lang} /> : k === "mol" ? <PoMol T={T} lang={lang} /> : <PoExp T={T} lang={lang} />}
+      <p className="cq-nrg-src">{T.note}</p>
+    </div>
+  );
+}
+
+/* ===================== Forces entre molécules ===================== */
+const FM_SUB = [
+  { k: "ch4", f: "CH₄", mp: -182.5, bp: -161.5, F: ["lon"], col: "#9fb1d1" },
+  { k: "h2s", f: "H₂S", mp: -85.5, bp: -60.3, F: ["lon", "dip"], col: "#f2d14a" },
+  { k: "etoh", f: "C₂H₅OH", mp: -114.1, bp: 78.4, F: ["lon", "dip", "hb"], col: "#c9a7ff" },
+  { k: "h2o", f: "H₂O", mp: 0, bp: 100, F: ["lon", "dip", "hb"], col: "#6FD3E8" },
+];
+const FM_TRIO = [["C₃H₈", "propane", 44, -42.1, ["lon"]], ["CH₃OCH₃", "méthoxyméthane", 46, -24, ["lon", "dip"]], ["C₂H₅OH", "éthanol", 46, 78.4, ["lon", "dip", "hb"]]];
+const FM_ALK = [["CH₄", -161.5], ["C₂H₆", -88.6], ["C₃H₈", -42.1], ["C₄H₁₀", -0.5], ["C₅H₁₂", 36.1], ["C₆H₁₄", 68.7], ["C₇H₁₆", 98.4], ["C₈H₁₈", 125.6]];
+const FM_TXT = {
+  fr: { tab: "Forces", sub: { sim: "Liquide animé", cmp: "Ébullition", ice: "La glace flotte" },
+    F: { lon: "London (dispersion)", dip: "dipôle–dipôle", hb: "liaison hydrogène" },
+    simIntro: "Les molécules s'attirent un peu les unes les autres. Quand l'agitation thermique l'emporte, elles se séparent (gaz) ; quand les attractions l'emportent, elles se regroupent (liquide, puis solide). Choisis une substance et change la température.",
+    temp: "Température", state: { s: "solide", l: "liquide", g: "gaz" }, at: "À {t} °C, {f} est", forces: "Forces entre ses molécules :", mpbp: "fusion {m} °C · ébullition {b} °C",
+    simNote: "Simulation simplifiée : les traits relient les molécules qui s'attirent. Les températures de changement d'état sont mesurées ; le mouvement est un modèle (particules en 2D).",
+    cmpIntro: "Trois molécules de masses presque égales, mais des forces différentes.", pred: "Prédis : laquelle bout à la plus haute température ?", ok: "Bonne prédiction.", ko: "Pas tout à fait.",
+    cmpRes: "Même masse, mais l'éthanol forme des liaisons hydrogène : il faut beaucoup plus d'énergie pour séparer ses molécules. Ordre des forces : London < dipôle–dipôle < liaison hydrogène.",
+    alk: "Plus la molécule est grande, plus les forces de London sont fortes", alkTxt: "Chez les alcanes (seulement des forces de London), la température d'ébullition augmente avec la longueur de la chaîne : plus de surface de contact, plus d'électrons déformables. Le pentane (36 °C) bout plus haut que son isomère sphérique, le néopentane (9,5 °C).",
+    bpL: "ébullition",
+    iceIntro: "Presque toutes les substances sont plus denses à l'état solide. L'eau fait exception : la glace flotte.",
+    liq: "Eau liquide", sol: "Glace", iceTxtL: "Dans l'eau liquide, les liaisons hydrogène se font et se défont sans cesse : les molécules sont serrées en désordre.", iceTxtS: "Dans la glace, chaque molécule fait 4 liaisons hydrogène dans un réseau hexagonal ouvert : il y a plus de vide, la glace est moins dense.",
+    rho: "Masse volumique : glace 0,917 g/cm³ ; eau liquide 1,000 g/cm³ (vers 4 °C).", sub9: "Environ 92 % d'un glaçon reste sous l'eau ; c'est aussi vrai pour un iceberg.",
+    whatif: "Et si la glace coulait ?", wiTxt: "Les lacs et les mers gèleraient par le fond, couche après couche, et pourraient geler entièrement en hiver ; la glace qui se forme en surface protège au contraire l'eau liquide en dessous, et la vie aquatique.",
+    note: "Températures sous 1 bar ; données mesurées." },
+  en: { tab: "Forces", sub: { sim: "Animated liquid", cmp: "Boiling", ice: "Ice floats" },
+    F: { lon: "London (dispersion)", dip: "dipole–dipole", hb: "hydrogen bond" },
+    simIntro: "Molecules attract each other slightly. When thermal agitation wins, they separate (gas); when attractions win, they cluster (liquid, then solid). Choose a substance and change the temperature.",
+    temp: "Temperature", state: { s: "solid", l: "liquid", g: "gas" }, at: "At {t} °C, {f} is", forces: "Forces between its molecules:", mpbp: "melts {m} °C · boils {b} °C",
+    simNote: "Simplified simulation: lines join molecules that attract each other. Phase-change temperatures are measured; the motion is a model (2D particles).",
+    cmpIntro: "Three molecules of almost equal mass, but different forces.", pred: "Predict: which one boils at the highest temperature?", ok: "Good prediction.", ko: "Not quite.",
+    cmpRes: "Same mass, but ethanol forms hydrogen bonds: much more energy is needed to separate its molecules. Order of forces: London < dipole–dipole < hydrogen bond.",
+    alk: "The bigger the molecule, the stronger the London forces", alkTxt: "In alkanes (London forces only), the boiling point rises with chain length: more contact surface, more deformable electrons. Pentane (36 °C) boils higher than its spherical isomer, neopentane (9.5 °C).",
+    bpL: "boiling",
+    iceIntro: "Almost every substance is denser as a solid. Water is the exception: ice floats.",
+    liq: "Liquid water", sol: "Ice", iceTxtL: "In liquid water, hydrogen bonds keep forming and breaking: molecules are packed closely in disorder.", iceTxtS: "In ice, each molecule makes 4 hydrogen bonds in an open hexagonal network: there is more empty space, so ice is less dense.",
+    rho: "Density: ice 0.917 g/cm³; liquid water 1.000 g/cm³ (around 4 °C).", sub9: "About 92% of an ice cube stays under water; the same is true of an iceberg.",
+    whatif: "What if ice sank?", wiTxt: "Lakes and seas would freeze from the bottom up, layer after layer, and could freeze completely in winter; instead, the ice that forms on top protects the liquid water underneath, and aquatic life.",
+    note: "Temperatures at 1 bar; measured data." },
+  ar: { tab: "القوى", sub: { sim: "سائل متحرّك", cmp: "الغليان", ice: "الجليد يطفو" },
+    F: { lon: "لندن (التشتّت)", dip: "ثنائي القطب–ثنائي القطب", hb: "رابطة هيدروجينية" },
+    simIntro: "تتجاذب الجزيئات قليلًا فيما بينها. حين يغلب الاهتياج الحراري تتباعد (غاز)، وحين يغلب التجاذب تتجمّع (سائل ثم صلب). اختر مادة وغيّر درجة الحرارة.",
+    temp: "درجة الحرارة", state: { s: "صلب", l: "سائل", g: "غاز" }, at: "عند {t} °C يكون {f}", forces: "القوى بين جزيئاته:", mpbp: "انصهار {m} °C · غليان {b} °C",
+    simNote: "محاكاة مبسّطة: الخطوط تصل الجزيئات المتجاذبة. درجات حرارة تغيّر الحالة مُقاسة، والحركة نموذج (جسيمات ثنائية الأبعاد).",
+    cmpIntro: "ثلاثة جزيئات كتلها متقاربة جدًّا، لكن قواها مختلفة.", pred: "تنبّأ: أيّها يغلي عند أعلى درجة حرارة؟", ok: "تنبّؤ صحيح.", ko: "ليس تمامًا.",
+    cmpRes: "الكتلة نفسها، لكن الإيثانول يكوّن روابط هيدروجينية: يلزم قدر أكبر بكثير من الطاقة لفصل جزيئاته. ترتيب القوى: لندن < ثنائي القطب < الرابطة الهيدروجينية.",
+    alk: "كلما كبر الجزيء قويت قوى لندن", alkTxt: "في الألكانات (قوى لندن فقط) ترتفع درجة الغليان بطول السلسلة: سطح تماس أكبر وإلكترونات أكثر قابلية للتشوّه. يغلي البنتان (36 °C) أعلى من متماكبه الكروي، النيوبنتان (9,5 °C).",
+    bpL: "غليان",
+    iceIntro: "تكون كل المواد تقريبًا أكثف في الحالة الصلبة. والماء استثناء: الجليد يطفو.",
+    liq: "ماء سائل", sol: "جليد", iceTxtL: "في الماء السائل تتكوّن الروابط الهيدروجينية وتنفكّ باستمرار: الجزيئات متراصّة في فوضى.", iceTxtS: "في الجليد تكوّن كل جزيئة 4 روابط هيدروجينية في شبكة سداسية مفتوحة: فراغ أكثر، فالجليد أقلّ كثافة.",
+    rho: "الكتلة الحجمية: الجليد 0,917 g/cm³ ؛ الماء السائل 1,000 g/cm³ (نحو 4 °C).", sub9: "يبقى نحو 92 % من مكعّب الجليد تحت الماء، وكذلك الجبل الجليدي.",
+    whatif: "ماذا لو غرق الجليد؟", wiTxt: "لتجمّدت البحيرات والبحار من القاع طبقة بعد طبقة، وقد تتجمّد كليًّا في الشتاء؛ أمّا الجليد المتكوّن على السطح فيحمي الماء السائل تحته والحياة المائية.",
+    note: "درجات حرارة تحت 1 bar ؛ بيانات مُقاسة." },
+};
+// simulation Lennard-Jones 2D (unités réduites) avec thermostat et légère pesanteur
+function FmSim({ Tstar, col, hb, label }) {
+  const ref = useRef(null), lines = useRef(null), st = useRef({ T: Tstar });
+  st.current.T = Tstar;
+  useEffect(() => {
+    const N = 42, SC = 12, W = 340 / SC, H = 170 / SC, S = st.current;
+    const p = []; for (let i = 0; i < N; i++) p.push({ x: 1 + (i % 7) * 1.3 + Math.random() * 0.2, y: H - 1 - Math.floor(i / 7) * 1.2, vx: (Math.random() - 0.5), vy: (Math.random() - 0.5), ax: 0, ay: 0 });
+    const g = ref.current; g.innerHTML = p.map(() => `<circle r="${(SC * 0.48).toFixed(1)}"/>`).join("");
+    let raf, vis = true, io;
+    try { io = new IntersectionObserver((e) => { vis = e[0].isIntersecting; }); io.observe(g.ownerSVGElement); } catch (e) {}
+    const forces = () => {
+      p.forEach((a) => { a.ax = 0; a.ay = -0.04 * -1; });
+      for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) {
+        const dx = p[j].x - p[i].x, dy = p[j].y - p[i].y, r2 = dx * dx + dy * dy; if (r2 > 6.25) continue;
+        const ir2 = 1 / Math.max(r2, 0.64), ir6 = ir2 * ir2 * ir2, f = 24 * ir2 * ir6 * (2 * ir6 - 1);
+        p[i].ax -= f * dx; p[i].ay -= f * dy; p[j].ax += f * dx; p[j].ay += f * dy;
+      }
+    };
+    forces();
+    const dt = 0.004;
+    const tick = () => {
+      raf = requestAnimationFrame(tick); if (!vis) return;
+      for (let s = 0; s < 8; s++) {
+        p.forEach((a) => { a.vx += 0.5 * dt * a.ax; a.vy += 0.5 * dt * a.ay; a.x += dt * a.vx; a.y += dt * a.vy;
+          if (a.x < 0.5) { a.x = 0.5; a.vx = Math.abs(a.vx); } if (a.x > W - 0.5) { a.x = W - 0.5; a.vx = -Math.abs(a.vx); }
+          if (a.y < 0.5) { a.y = 0.5; a.vy = Math.abs(a.vy); } if (a.y > H - 0.5) { a.y = H - 0.5; a.vy = -Math.abs(a.vy); } });
+        forces();
+        let ke = 0; p.forEach((a) => { a.vx += 0.5 * dt * a.ax; a.vy += 0.5 * dt * a.ay; ke += a.vx * a.vx + a.vy * a.vy; });
+        const T = ke / (2 * N), lam = Math.sqrt(Math.max(0.8, Math.min(1.25, 1 + 0.05 * (S.T / Math.max(T, 1e-4) - 1))));
+        p.forEach((a) => { a.vx *= lam; a.vy *= lam; });
+      }
+      for (let i = 0; i < N; i++) { const c = g.children[i]; c.setAttribute("cx", (p[i].x * SC).toFixed(1)); c.setAttribute("cy", (p[i].y * SC).toFixed(1)); }
+      let d = ""; for (let i = 0; i < N; i++) for (let j = i + 1; j < N; j++) { const dx = p[j].x - p[i].x, dy = p[j].y - p[i].y; if (dx * dx + dy * dy < 1.6) d += `M${(p[i].x * SC).toFixed(0)} ${(p[i].y * SC).toFixed(0)}L${(p[j].x * SC).toFixed(0)} ${(p[j].y * SC).toFixed(0)}`; }
+      lines.current.setAttribute("d", d);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => { cancelAnimationFrame(raf); if (io) io.disconnect(); };
+  }, []);
+  return (
+    <svg viewBox="0 0 340 170" className="cq-rx-svg cq-fm-sim" role="img" aria-label={label}>
+      <rect x="0" y="0" width="340" height="170" fill="#0b1430" rx="8" />
+      <path ref={lines} stroke={col} strokeOpacity={hb ? 0.75 : 0.4} strokeWidth={hb ? 2 : 1.2} strokeDasharray={hb ? "3 2" : ""} fill="none" />
+      <g ref={ref} fill={col} />
+    </svg>
+  );
+}
+function ForcesLab({ L, lang, init }) {
+  const T = FM_TXT[lang] || FM_TXT.fr, loc = (v) => String(v).replace(".", lang === "en" ? "." : ",").replace("-", "−");
+  const [k, setK] = useState(init || "sim"), [si, setSi] = useState(3), [temp, setTemp] = useState(20), [pred, setPred] = useState(null), [ice, setIce] = useState(false), [wi, setWi] = useState(false);
+  const s = FM_SUB[si], TK = temp + 273.15, state = temp < s.mp ? "s" : temp < s.bp ? "l" : "g";
+  // température réduite de la simulation : ébullition ↔ T* ≈ 0,45 ; fusion ↔ T* ≈ 0,3
+  const Tstar = state === "g" ? 1.1 + 0.9 * Math.min(1, (temp - s.bp) / 100) : state === "l" ? 0.33 + 0.12 * ((temp - s.mp) / (s.bp - s.mp)) : 0.08 + 0.17 * Math.max(0, 1 - (s.mp - temp) / 120);
+  const chips = (F) => F.map((f) => <span key={f} className={"cq-wi-tag cq-fm-" + f}>{T.F[f]}</span>);
+  const Y = (v) => 100 - v * 0.75;
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["sim", "cmp", "ice"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{T.sub[x]}</button>)}</div>
+      {k === "sim" && <>
+        <p className="cq-lab-intro">{T.simIntro}</p>
+        <div className="cq-rx-row cq-lw-mols" dir="ltr">{FM_SUB.map((x, i) => <button key={x.k} type="button" className={"cq-orb-btn" + (i === si ? " on" : "")} aria-pressed={i === si} onClick={() => setSi(i)}>{x.f}</button>)}</div>
+        <FmSim key={s.k} Tstar={Tstar} col={s.col} hb={s.F.includes("hb")} label={s.f} />
+        <label className="cq-po-rot"><span>{T.temp}</span><input type="range" min="-200" max="150" value={temp} onChange={(e) => setTemp(+e.target.value)} aria-label={T.temp} /><b dir="ltr">{loc(temp)} °C</b></label>
+        <p className="cq-mol-name">{T.at.replace("{t}", loc(temp)).replace("{f}", s.f)} <span className={"cq-fm-st cq-fm-st-" + state}>{T.state[state]}</span></p>
+        <p className="cq-nz-txt" dir="auto">{T.mpbp.replace("{m}", loc(s.mp)).replace("{b}", loc(s.bp))} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+        <p className="cq-nz-txt"><b>{T.forces}</b> {chips(s.F)}</p>
+        <p className="cq-nrg-src">{T.simNote}</p>
+      </>}
+      {k === "cmp" && <>
+        <p className="cq-lab-intro">{T.cmpIntro}</p>
+        <div className="cq-ch-pred"><p><b>{T.pred}</b></p>
+          <div className="cq-rx-row cq-wi-btns" dir="ltr">{FM_TRIO.map((x, i) => <button key={i} type="button" data-k={i} disabled={pred !== null} className={"cq-orb-btn" + (pred === i ? " on" : "") + (pred !== null && i === 2 ? " good" : "")} onClick={() => setPred(i)}>{x[0]}</button>)}</div>
+          {pred !== null && <p className={"cq-mol-status " + (pred === 2 ? "ok" : "hyp")}>{pred === 2 ? T.ok : T.ko}</p>}
+        </div>
+        <svg viewBox="0 0 340 178" className="cq-rx-svg" role="img" aria-label={T.pred} dir="ltr">
+          <line x1="20" x2="330" y1={Y(0)} y2={Y(0)} stroke="#ffffff30" /><text x="22" y={Y(0) - 3} fontSize="9" fill="#8d9bb8">0 °C</text>
+          {FM_TRIO.map((x, i) => { const h = pred === null ? 0 : x[3]; const X = 60 + i * 100; return <g key={i}>
+            <rect x={X - 26} y={Math.min(Y(0), Y(h))} width="52" height={Math.abs(Y(h) - Y(0))} fill={["#9fb1d1", "#f2d14a", "#c9a7ff"][i]} style={{ transition: "all .8s" }} rx="3" />
+            {pred !== null && <text x={X} y={h >= 0 ? Y(h) - 5 : Y(h) + 13} textAnchor="middle" fontSize="11" fill="#fff" fontWeight="700">{loc(x[3])} °C</text>}
+            <text x={X} y="161" textAnchor="middle" fontSize="11" fill="#c9d3ea" fontWeight="700">{x[0]}</text><text x={X} y="174" textAnchor="middle" fontSize="9.5" fill="#8d9bb8">{x[2]} g/mol</text></g>; })}
+        </svg>
+        {pred !== null && <>
+          <div className="cq-fm-trio">{FM_TRIO.map((x, i) => <p key={i} className="cq-nz-txt"><b dir="ltr">{x[0]}</b> {chips(x[4])}</p>)}</div>
+          <p className="cq-nz-txt">{T.cmpRes} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+        </>}
+        <div className="cq-so-row">
+          <p className="cq-mol-name">{T.alk}</p>
+          <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={T.alk} dir="ltr">
+            {[-150, -100, -50, 0, 50, 100].map((v) => <g key={v}><line x1="34" x2="335" y1={10 + (130 - v) * 0.42} y2={10 + (130 - v) * 0.42} stroke="#ffffff10" /><text x="30" y={13 + (130 - v) * 0.42} textAnchor="end" fontSize="8.5" fill="#8d9bb8">{v}</text></g>)}
+            <polyline points={FM_ALK.map((a, i) => `${48 + i * 40},${10 + (130 - a[1]) * 0.42}`).join(" ")} fill="none" stroke="#9fb1d1" strokeWidth="2" />
+            {FM_ALK.map((a, i) => <g key={i}><circle cx={48 + i * 40} cy={10 + (130 - a[1]) * 0.42} r="4" fill="#E8C778" /><text x={48 + i * 40} y="146" textAnchor="middle" fontSize="8.5" fill="#c9d3ea">{a[0]}</text></g>)}
+          </svg>
+          <p className="cq-nz-txt">{T.alkTxt} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+        </div>
+      </>}
+      {k === "ice" && <>
+        <p className="cq-lab-intro">{T.iceIntro}</p>
+        <div className="cq-rx-row cq-wi-btns">{[[false, T.liq], [true, T.sol]].map(([v, lab]) => <button key={lab} type="button" className={"cq-orb-btn" + (ice === v ? " on" : "")} aria-pressed={ice === v} onClick={() => setIce(v)}>{lab}</button>)}</div>
+        <svg viewBox="0 0 340 170" className="cq-rx-svg" role="img" aria-label={ice ? T.sol : T.liq} dir="ltr">
+          {(ice ? (() => { const out = []; for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { const x = 40 + c * 44 + (r % 2) * 22, y = 22 + r * 32; out.push([x, y + ((c + r) % 2 ? 8 : -8)]); } return out; })()
+            : Array.from({ length: 46 }, (_, i) => [24 + ((i * 53) % 292) + ((i * 7) % 11), 16 + ((i * 31) % 140) + ((i * 13) % 9)])).map(([x, y], i, arr) => <g key={i}>
+              {ice && arr.map(([x2, y2], j) => j > i && Math.hypot(x2 - x, y2 - y) < 40 ? <line key={j} x1={x} y1={y} x2={x2} y2={y2} stroke="#6FD3E8" strokeDasharray="3 2" strokeOpacity=".7" /> : null)}
+              <circle cx={x} cy={y} r="6" fill="#ff5a5a" /><circle cx={x - 6} cy={y + 5} r="3.2" fill="#e8eef8" /><circle cx={x + 6} cy={y + 5} r="3.2" fill="#e8eef8" /></g>)}
+        </svg>
+        <p className="cq-nz-txt">{ice ? T.iceTxtS : T.iceTxtL}</p>
+        <div className="cq-so-row">
+          <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={T.sub9} dir="ltr">
+            <rect x="60" y="40" width="220" height="104" fill="#6FD3E822" /><path d="M58 20 V146 H282 V20" fill="none" stroke="#cfd8ea" strokeWidth="3" />
+            <line x1="60" x2="280" y1="40" y2="40" stroke="#6FD3E8" />
+            {wi ? <rect x="130" y="104" width="80" height="38" fill="#e8f6ff" opacity=".9" rx="4" /> : <rect x="140" y={40 - 60 * 0.083} width="60" height="60" fill="#e8f6ff" opacity=".85" rx="4" />}
+            {!wi && <text x="290" y="72" fontSize="10" fill="#c9d3ea">≈ 92 %</text>}
+          </svg>
+          <p className="cq-nz-txt">{T.rho} {T.sub9} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+          <div className="cq-rx-row"><button type="button" className="cq-lab-go" aria-pressed={wi} onClick={() => setWi(!wi)}>{wi ? "↺ " : "💭 "}{T.whatif}</button></div>
+          {wi && <p className="cq-nz-txt">{T.wiTxt} <WiTag k="hyp" T={WI_TXT[lang] || WI_TXT.fr} /></p>}
+        </div>
+      </>}
+      <p className="cq-nrg-src">{T.note}</p>
+    </div>
+  );
+}
+
+/* ===================== Biochimie : acides aminés, pH et peptides ===================== */
+// [code1, code3, classe, masse molaire (g/mol), pKa α-COOH, pKa α-NH3+, pKa chaîne latérale (ou null), type du groupe latéral ("a" acide | "b" basique), essentiel, chaîne R (neutre, chargée)]
+// pKa : valeurs usuelles des acides aminés libres à 25 °C (tables de biochimie de référence) ; elles varient de quelques dixièmes selon les sources.
+const AA = [
+  ["G", "Gly", "np", 75.07, 2.34, 9.6, null, null, 0, "–H"],
+  ["A", "Ala", "np", 89.09, 2.34, 9.69, null, null, 0, "–CH₃"],
+  ["V", "Val", "np", 117.15, 2.32, 9.62, null, null, 1, "–CH(CH₃)₂"],
+  ["L", "Leu", "np", 131.17, 2.36, 9.6, null, null, 1, "–CH₂–CH(CH₃)₂"],
+  ["I", "Ile", "np", 131.17, 2.36, 9.68, null, null, 1, "–CH(CH₃)–CH₂–CH₃"],
+  ["P", "Pro", "np", 115.13, 1.99, 10.96, null, null, 0, "–CH₂–CH₂–CH₂– (cycle fermé sur N)"],
+  ["F", "Phe", "np", 165.19, 1.83, 9.13, null, null, 1, "–CH₂–C₆H₅"],
+  ["W", "Trp", "np", 204.23, 2.38, 9.39, null, null, 1, "–CH₂–(indole)"],
+  ["M", "Met", "np", 149.21, 2.28, 9.21, null, null, 1, "–CH₂–CH₂–S–CH₃"],
+  ["S", "Ser", "pol", 105.09, 2.21, 9.15, null, null, 0, "–CH₂–OH"],
+  ["T", "Thr", "pol", 119.12, 2.11, 9.62, null, null, 1, "–CH(OH)–CH₃"],
+  ["C", "Cys", "pol", 121.16, 1.96, 10.28, 8.18, "a", 0, ["–CH₂–SH", "–CH₂–S⁻"]],
+  ["N", "Asn", "pol", 132.12, 2.02, 8.8, null, null, 0, "–CH₂–CO–NH₂"],
+  ["Q", "Gln", "pol", 146.15, 2.17, 9.13, null, null, 0, "–CH₂–CH₂–CO–NH₂"],
+  ["Y", "Tyr", "pol", 181.19, 2.2, 9.11, 10.07, "a", 0, ["–CH₂–C₆H₄–OH", "–CH₂–C₆H₄–O⁻"]],
+  ["D", "Asp", "acid", 133.1, 1.88, 9.6, 3.65, "a", 0, ["–CH₂–COOH", "–CH₂–COO⁻"]],
+  ["E", "Glu", "acid", 147.13, 2.19, 9.67, 4.25, "a", 0, ["–CH₂–CH₂–COOH", "–CH₂–CH₂–COO⁻"]],
+  ["K", "Lys", "base", 146.19, 2.18, 8.95, 10.53, "b", 1, ["–(CH₂)₄–NH₃⁺", "–(CH₂)₄–NH₂"]],
+  ["R", "Arg", "base", 174.2, 2.17, 9.04, 12.48, "b", 0, ["–(CH₂)₃–NH–C(=NH₂⁺)–NH₂", "–(CH₂)₃–NH–C(=NH)–NH₂"]],
+  ["H", "His", "base", 155.16, 1.82, 9.17, 6.0, "b", 1, ["–CH₂–(imidazolium⁺)", "–CH₂–(imidazole)"]],
+];
+const AA_N = {
+  fr: { G: "glycine", A: "alanine", V: "valine", L: "leucine", I: "isoleucine", P: "proline", F: "phénylalanine", W: "tryptophane", M: "méthionine", S: "sérine", T: "thréonine", C: "cystéine", N: "asparagine", Q: "glutamine", Y: "tyrosine", D: "acide aspartique", E: "acide glutamique", K: "lysine", R: "arginine", H: "histidine" },
+  en: { G: "glycine", A: "alanine", V: "valine", L: "leucine", I: "isoleucine", P: "proline", F: "phenylalanine", W: "tryptophan", M: "methionine", S: "serine", T: "threonine", C: "cysteine", N: "asparagine", Q: "glutamine", Y: "tyrosine", D: "aspartic acid", E: "glutamic acid", K: "lysine", R: "arginine", H: "histidine" },
+  ar: { G: "غليسين", A: "ألانين", V: "فالين", L: "ليوسين", I: "إيزوليوسين", P: "برولين", F: "فينيل ألانين", W: "تريبتوفان", M: "ميثيونين", S: "سيرين", T: "ثريونين", C: "سيستئين", N: "أسباراجين", Q: "غلوتامين", Y: "تيروزين", D: "حمض الأسبارتيك", E: "حمض الغلوتاميك", K: "ليسين", R: "أرجينين", H: "هيستيدين" },
+};
+const AA_ROLE = {
+  fr: { G: "la plus petite ; un résidu sur trois dans le collagène", A: "petite et très courante dans les hélices α", V: "chaîne ramifiée, au cœur hydrophobe des protéines", L: "chaîne ramifiée, très fréquente dans les protéines", I: "chaîne ramifiée ; possède deux carbones asymétriques", P: "son cycle rigide coude la chaîne ; abondante dans le collagène", F: "cycle aromatique ; précurseur de la tyrosine", W: "noyau indole ; précurseur de la sérotonine et de la mélatonine", M: "contient du soufre ; premier acide aminé lu lors de la traduction", S: "groupe –OH, site fréquent de phosphorylation", T: "groupe –OH, site de phosphorylation", C: "groupe –SH : forme des ponts disulfure (–S–S–)", N: "amide ; site d'accrochage de sucres sur les protéines", Q: "amide ; transporteur d'azote dans l'organisme", Y: "cycle avec –OH ; précurseur de la dopamine et des hormones thyroïdiennes", D: "chargé négativement au pH du corps ; souvent dans les sites actifs", E: "chargé négativement ; le glutamate est un neurotransmetteur", K: "chargé positivement ; se lie à l'ADN dans les histones", R: "très basique, chargé positivement ; précurseur du monoxyde d'azote", H: "pKa proche de 6 : peut gagner ou perdre un proton au pH du corps ; clé de nombreuses enzymes et de l'hémoglobine" },
+  en: { G: "the smallest; one residue in three in collagen", A: "small and very common in α-helices", V: "branched chain, in the hydrophobic core of proteins", L: "branched chain, very frequent in proteins", I: "branched chain; has two asymmetric carbons", P: "its rigid ring kinks the chain; abundant in collagen", F: "aromatic ring; precursor of tyrosine", W: "indole ring; precursor of serotonin and melatonin", M: "contains sulfur; first amino acid read in translation", S: "–OH group, frequent phosphorylation site", T: "–OH group, phosphorylation site", C: "–SH group: forms disulfide bridges (–S–S–)", N: "amide; attachment site for sugars on proteins", Q: "amide; nitrogen carrier in the body", Y: "ring with –OH; precursor of dopamine and thyroid hormones", D: "negatively charged at body pH; often in active sites", E: "negatively charged; glutamate is a neurotransmitter", K: "positively charged; binds DNA in histones", R: "strongly basic, positively charged; precursor of nitric oxide", H: "pKa near 6: can gain or lose a proton at body pH; key to many enzymes and to haemoglobin" },
+  ar: { G: "الأصغر؛ بقية من كل ثلاث في الكولاجين", A: "صغير وشائع جدًّا في الحلزونات α", V: "سلسلة متفرّعة في اللبّ الكاره للماء في البروتينات", L: "سلسلة متفرّعة، شائع جدًّا في البروتينات", I: "سلسلة متفرّعة؛ له ذرّتا كربون غير متناظرتين", P: "حلقته الصلبة تثني السلسلة؛ وفير في الكولاجين", F: "حلقة عطرية؛ سلف التيروزين", W: "نواة إندول؛ سلف السيروتونين والميلاتونين", M: "يحوي الكبريت؛ أوّل حمض أميني يُقرأ في الترجمة", S: "مجموعة –OH، موضع فسفرة شائع", T: "مجموعة –OH، موضع فسفرة", C: "مجموعة –SH: يكوّن جسورًا ثنائية الكبريت (–S–S–)", N: "أميد؛ موضع ارتباط السكّريات بالبروتينات", Q: "أميد؛ ناقل للنيتروجين في الجسم", Y: "حلقة مع –OH؛ سلف الدوبامين وهرمونات الغدّة الدرقية", D: "مشحون سالبًا في pH الجسم؛ كثيرًا ما يوجد في المواقع الفعّالة", E: "مشحون سالبًا؛ الغلوتامات ناقل عصبي", K: "مشحون موجبًا؛ يرتبط بالـADN في الهستونات", R: "قاعدي جدًّا مشحون موجبًا؛ سلف أحادي أكسيد النيتروجين", H: "pKa قريب من 6: قد يكسب بروتونًا أو يفقده في pH الجسم؛ مفتاح لإنزيمات كثيرة وللهيموغلوبين" },
+};
+const AA_COL = { np: "#E8C778", pol: "#5fd39b", acid: "#ff7b7b", base: "#6fa8ff" };
+// charge d'un groupe ionisable : acide (0 → −1) ou base (+1 → 0), loi de Henderson-Hasselbalch
+const aaQ = (pKa, kind, pH) => (kind === "a" ? -1 / (1 + Math.pow(10, pKa - pH)) : 1 / (1 + Math.pow(10, pH - pKa)));
+function aaGroups(seq, free) {   // groupes ionisables d'un acide aminé (free) ou d'un peptide
+  const first = AA.find((a) => a[0] === seq[0]), last = AA.find((a) => a[0] === seq[seq.length - 1]);
+  const g = [["N", free ? first[5] : 8.0, "b"], ["C", free ? last[4] : 3.1, "a"]];   // extrémités d'un peptide : pKa ≈ 8,0 et 3,1 (valeurs moyennes)
+  seq.split("").forEach((c, i) => { const a = AA.find((x) => x[0] === c); if (a[6] !== null) g.push(["R" + i, a[6], a[7], c]); });
+  return g;
+}
+const aaNet = (groups, pH) => groups.reduce((s, g) => s + aaQ(g[1], g[2], pH), 0);
+function aaPI(groups) { let lo = 0, hi = 14; for (let k = 0; k < 60; k++) { const m = (lo + hi) / 2; if (aaNet(groups, m) > 0) lo = m; else hi = m; } return (lo + hi) / 2; }
+const AA_TXT = {
+  fr: { tab: "Acides aminés", grp: "Vivant", sub: { aa: "Acides aminés", pep: "Peptides", lev: "Protéines" },
+    intro: "Tous les acides aminés des protéines ont la même charpente : un carbone central (le carbone α) qui porte un groupe amine, un groupe carboxyle, un hydrogène et une chaîne latérale R. C'est R qui les rend différents.",
+    cls: { np: "apolaire, hydrophobe", pol: "polaire non chargé", acid: "acide", base: "basique" }, ess: "essentiel (l'organisme humain ne le fabrique pas)",
+    ph: "pH du milieu", net: "Charge nette", pi: "Point isoélectrique pI", form: { cat: "forme cationique (charge +)", zw: "zwitterion (charges + et − dans la même molécule, charge nette ≈ 0)", an: "forme anionique (charge −)" },
+    loc: "Charges locales", groupsN: { N: "groupe amine (α-NH₃⁺ / NH₂)", C: "groupe carboxyle (α-COOH / COO⁻)", R: "chaîne latérale" }, body: "pH du sang ≈ 7,4",
+    mass: "Masse molaire", side: "Chaîne latérale R :", role: "Rôle :", see3d: "Voir en 3D",
+    pIntro: "Touche des acides aminés pour les ajouter à la chaîne : chaque nouvelle liaison peptidique (–CO–NH–) se forme en libérant une molécule d'eau. C'est une condensation.",
+    seq: "Séquence (de N-terminal à C-terminal)", clear: "Effacer", undo: "Retirer le dernier", water: "molécules d'eau libérées", eq: "Bilan :", pres: "Exemples :", insA: "Insuline, chaîne A", insB: "Insuline, chaîne B",
+    cys: "cystéines : elles peuvent former des ponts disulfure", hyd: "résidus apolaires", pepNote: "Charge d'un peptide estimée avec des pKa moyens (extrémités 8,0 et 3,1, chaînes latérales des acides aminés libres) : dans une protéine repliée, l'environnement peut décaler les pKa de plusieurs unités.",
+    nterm: "N-terminal", cterm: "C-terminal", bond: "liaison peptidique",
+    lev: [["Structure primaire", "La séquence des acides aminés, reliés par des liaisons covalentes (liaisons peptidiques). Elle est écrite dans l'ADN."], ["Structure secondaire", "Des repliements locaux tenus par des liaisons hydrogène entre les groupes C=O et N–H du squelette : hélices α (3,6 résidus par tour) et feuillets β."], ["Structure tertiaire", "La forme 3D d'une chaîne entière : les chaînes latérales apolaires se regroupent à l'abri de l'eau, les chaînes chargées et polaires restent en surface ; ponts disulfure, liaisons hydrogène et interactions électrostatiques la stabilisent."], ["Structure quaternaire", "L'association de plusieurs chaînes : l'hémoglobine en compte 4 ; l'insuline active est faite de 2 chaînes reliées par 2 ponts disulfure."], ["Dénaturation", "La chaleur, un pH extrême ou certains solvants cassent les interactions faibles : la protéine se déplie et perd sa fonction, sans que la séquence change (le blanc d'œuf qui cuit)."]],
+    levNote: "Les liaisons peptidiques et les ponts disulfure sont covalents ; les liaisons hydrogène, les interactions électrostatiques et hydrophobes sont des interactions faibles, bien plus nombreuses.",
+    note: "Valeurs de pKa usuelles des acides aminés libres à 25 °C ; elles varient de quelques dixièmes selon les sources. Charges calculées avec la loi de Henderson-Hasselbalch." },
+  en: { tab: "Amino acids", grp: "Life", sub: { aa: "Amino acids", pep: "Peptides", lev: "Proteins" },
+    intro: "All protein amino acids share the same frame: a central carbon (the α carbon) carrying an amine group, a carboxyl group, a hydrogen and a side chain R. R is what makes them different.",
+    cls: { np: "non-polar, hydrophobic", pol: "polar uncharged", acid: "acidic", base: "basic" }, ess: "essential (the human body cannot make it)",
+    ph: "pH of the medium", net: "Net charge", pi: "Isoelectric point pI", form: { cat: "cationic form (charge +)", zw: "zwitterion (+ and − charges in the same molecule, net charge ≈ 0)", an: "anionic form (charge −)" },
+    loc: "Local charges", groupsN: { N: "amine group (α-NH₃⁺ / NH₂)", C: "carboxyl group (α-COOH / COO⁻)", R: "side chain" }, body: "blood pH ≈ 7.4",
+    mass: "Molar mass", side: "Side chain R:", role: "Role:", see3d: "See in 3D",
+    pIntro: "Tap amino acids to add them to the chain: each new peptide bond (–CO–NH–) forms by releasing a water molecule. This is a condensation.",
+    seq: "Sequence (from N-terminus to C-terminus)", clear: "Clear", undo: "Remove the last one", water: "water molecules released", eq: "Balance:", pres: "Examples:", insA: "Insulin, chain A", insB: "Insulin, chain B",
+    cys: "cysteines: they can form disulfide bridges", hyd: "non-polar residues", pepNote: "Peptide charge estimated with average pKa values (termini 8.0 and 3.1, side chains of free amino acids): in a folded protein, the environment can shift pKa values by several units.",
+    nterm: "N-terminus", cterm: "C-terminus", bond: "peptide bond",
+    lev: [["Primary structure", "The sequence of amino acids, joined by covalent bonds (peptide bonds). It is written in DNA."], ["Secondary structure", "Local folds held by hydrogen bonds between the C=O and N–H groups of the backbone: α-helices (3.6 residues per turn) and β-sheets."], ["Tertiary structure", "The 3D shape of a whole chain: non-polar side chains cluster away from water, charged and polar ones stay on the surface; disulfide bridges, hydrogen bonds and electrostatic interactions hold it together."], ["Quaternary structure", "Several chains assembled: haemoglobin has 4; active insulin is 2 chains joined by 2 disulfide bridges."], ["Denaturation", "Heat, extreme pH or some solvents break the weak interactions: the protein unfolds and loses its function while its sequence stays the same (egg white cooking)."]],
+    levNote: "Peptide bonds and disulfide bridges are covalent; hydrogen bonds, electrostatic and hydrophobic interactions are weak interactions, but far more numerous.",
+    note: "Usual pKa values of free amino acids at 25 °C; they vary by a few tenths between sources. Charges computed with the Henderson-Hasselbalch equation." },
+  ar: { tab: "الأحماض الأمينية", grp: "الحياة", sub: { aa: "الأحماض الأمينية", pep: "الببتيدات", lev: "البروتينات" },
+    intro: "لكل الأحماض الأمينية في البروتينات الهيكل نفسه: كربون مركزي (الكربون α) يحمل مجموعة أمين ومجموعة كربوكسيل وهيدروجينًا وسلسلة جانبية R. وR هي ما يميّزها بعضها من بعض.",
+    cls: { np: "غير قطبي، كاره للماء", pol: "قطبي غير مشحون", acid: "حمضي", base: "قاعدي" }, ess: "أساسي (لا يصنعه جسم الإنسان)",
+    ph: "pH الوسط", net: "الشحنة الصافية", pi: "النقطة المتعادلة كهربائيًّا pI", form: { cat: "شكل كاتيوني (شحنة +)", zw: "أيون مزدوج (شحنتان + و− في الجزيء نفسه، الشحنة الصافية ≈ 0)", an: "شكل أنيوني (شحنة −)" },
+    loc: "الشحنات الموضعية", groupsN: { N: "مجموعة الأمين (α-NH₃⁺ / NH₂)", C: "مجموعة الكربوكسيل (α-COOH / COO⁻)", R: "السلسلة الجانبية" }, body: "pH الدم ≈ 7,4",
+    mass: "الكتلة المولية", side: "السلسلة الجانبية R:", role: "الدور:", see3d: "شاهد ثلاثي الأبعاد",
+    pIntro: "المس أحماضًا أمينية لإضافتها إلى السلسلة: كل رابطة ببتيدية جديدة (–CO–NH–) تتكوّن بتحرير جزيئة ماء. إنه تكاثف.",
+    seq: "التسلسل (من الطرف N إلى الطرف C)", clear: "مسح", undo: "إزالة الأخير", water: "جزيئات ماء محرّرة", eq: "الحصيلة:", pres: "أمثلة:", insA: "الإنسولين، السلسلة A", insB: "الإنسولين، السلسلة B",
+    cys: "سيستئينات: يمكنها تكوين جسور ثنائية الكبريت", hyd: "بقايا غير قطبية", pepNote: "شحنة الببتيد مقدَّرة بقيم pKa متوسّطة (الطرفان 8,0 و3,1، والسلاسل الجانبية للأحماض الأمينية الحرّة): في بروتين مطويّ قد يزيح الوسط قيم pKa بعدّة وحدات.",
+    nterm: "الطرف N", cterm: "الطرف C", bond: "رابطة ببتيدية",
+    lev: [["البنية الأولية", "تسلسل الأحماض الأمينية المرتبطة بروابط تساهمية (روابط ببتيدية). وهو مكتوب في الـADN."], ["البنية الثانوية", "طيّات موضعية تمسكها روابط هيدروجينية بين مجموعات C=O وN–H في الهيكل: حلزونات α (3,6 بقايا في كل لفّة) وصفائح β."], ["البنية الثالثية", "الشكل ثلاثي الأبعاد لسلسلة كاملة: تتجمّع السلاسل الجانبية غير القطبية بعيدًا عن الماء، وتبقى المشحونة والقطبية على السطح؛ وتثبّتها الجسور ثنائية الكبريت والروابط الهيدروجينية والتفاعلات الكهربائية."], ["البنية الرابعية", "اجتماع عدّة سلاسل: للهيموغلوبين 4؛ والإنسولين الفعّال سلسلتان يربطهما جسران ثنائيا الكبريت."], ["فقدان الطبيعة (المسخ)", "الحرارة أو pH متطرّف أو بعض المذيبات تكسر التفاعلات الضعيفة: ينفرد البروتين ويفقد وظيفته دون أن يتغيّر تسلسله (بياض البيض حين يُطهى)."]],
+    levNote: "الروابط الببتيدية والجسور ثنائية الكبريت تساهمية؛ أمّا الروابط الهيدروجينية والتفاعلات الكهربائية والكارهة للماء فتفاعلات ضعيفة لكنها أكثر عددًا بكثير.",
+    note: "قيم pKa المعتادة للأحماض الأمينية الحرّة عند 25 °C، وتختلف ببضعة أعشار بين المصادر. الشحنات محسوبة بمعادلة هندرسون-هاسلبالخ." },
+};
+const fmt2 = (v, lang, d = 2) => (Math.abs(v) < 0.005 ? 0 : v).toFixed(d).replace(".", lang === "en" ? "." : ",").replace(/^-/, "−");
+function AaCurve({ groups, pH, pI, label }) {
+  const X = (p) => 30 + (p / 14) * 300, ext = Math.max(1, ...[0, 14].map((p) => Math.abs(aaNet(groups, p)))), Y = (q) => 90 - (q / ext) * 70;
+  const pts = Array.from({ length: 141 }, (_, k) => k / 10).map((p) => `${X(p).toFixed(1)},${Y(aaNet(groups, p)).toFixed(1)}`).join(" ");
+  return (
+    <svg viewBox="0 0 340 180" className="cq-rx-svg" role="img" aria-label={label} dir="ltr">
+      <line x1="30" x2="330" y1={Y(0)} y2={Y(0)} stroke="#ffffff40" />
+      {[0, 2, 4, 6, 8, 10, 12, 14].map((p) => <text key={p} x={X(p)} y="174" textAnchor="middle" fontSize="9" fill="#8d9bb8">{p}</text>)}
+      <text x="26" y={Y(ext) + 3} textAnchor="end" fontSize="9" fill="#8d9bb8">+{Math.round(ext)}</text><text x="26" y={Y(-ext) + 3} textAnchor="end" fontSize="9" fill="#8d9bb8">−{Math.round(ext)}</text>
+      <rect x={X(7.35)} y="14" width={X(7.45) - X(7.35)} height="150" fill="#ff7b7b55" />
+      <line x1={X(pI)} x2={X(pI)} y1="16" y2="164" stroke="#5fd39b" strokeDasharray="3 3" /><text x={X(pI) + 3} y="24" fontSize="9.5" fill="#5fd39b">pI</text>
+      <polyline points={pts} fill="none" stroke="#E8C778" strokeWidth="2.2" />
+      <line x1={X(pH)} x2={X(pH)} y1="14" y2="164" stroke="#fff" strokeWidth="1.2" />
+      <circle cx={X(pH)} cy={Y(aaNet(groups, pH))} r="5" fill="#fff" />
+      <text x="330" y="174" textAnchor="end" fontSize="9" fill="#8d9bb8">pH</text>
+    </svg>
+  );
+}
+function AaFree({ T, lang, onMol }) {
+  const [c, setC] = useState("H"), [pH, setPH] = useState(7.4);
+  const a = AA.find((x) => x[0] === c), groups = aaGroups(c, true), pI = aaPI(groups), net = aaNet(groups, pH);
+  const qN = aaQ(a[5], "b", pH), qC = aaQ(a[4], "a", pH), qR = a[6] !== null ? aaQ(a[6], a[7], pH) : null;
+  const Nt = qN > 0.5 ? "H₃N⁺" : "H₂N", Ct = qC < -0.5 ? "COO⁻" : "COOH";
+  const R = Array.isArray(a[9]) ? a[9][(a[7] === "a" ? qR < -0.5 : qR < 0.5) ? 1 : 0] : a[9];
+  const form = net > 0.5 ? "cat" : net < -0.5 ? "an" : "zw";
+  const lib = { G: "glycine", A: "alanine" }[c];
+  return (<>
+    <p className="cq-lab-intro">{T.intro}</p>
+    <div className="cq-aa-grid" dir="ltr">{AA.map((x) => <button key={x[0]} type="button" className={"cq-aa-chip" + (x[0] === c ? " on" : "")} style={{ "--c": AA_COL[x[2]] }} aria-pressed={x[0] === c} title={AA_N[lang][x[0]]} onClick={() => setC(x[0])}><b>{x[0]}</b><small>{x[1]}</small></button>)}</div>
+    <div className="cq-aa-leg">{Object.keys(AA_COL).map((k) => <span key={k}><i style={{ background: AA_COL[k] }} />{T.cls[k]}</span>)}</div>
+    <div className="cq-so-row">
+      <p className="cq-mol-name"><span style={{ color: AA_COL[a[2]] }}>●</span> {AA_N[lang][c]} · <span dir="ltr">{a[1]} · {a[0]}</span></p>
+      <p className="cq-nz-txt">{T.cls[a[2]]}{a[8] ? " · " + T.ess : ""} · {T.mass} <span dir="ltr">{fmt2(a[3], lang)} g/mol</span></p>
+      <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={AA_N[lang][c]} dir="ltr">
+        <text x="170" y="82" textAnchor="middle" fontSize="18" fontWeight="700" fill="#fff">C<tspan fontSize="11" dy="-8">α</tspan></text>
+        <line x1="150" y1="76" x2="104" y2="76" stroke="#cfd8ea" strokeWidth="2" /><line x1="186" y1="76" x2="232" y2="76" stroke="#cfd8ea" strokeWidth="2" />
+        <line x1="170" y1="62" x2="170" y2="34" stroke="#cfd8ea" strokeWidth="2" /><line x1="170" y1="88" x2="170" y2="110" stroke="#cfd8ea" strokeWidth="2" />
+        <text x="98" y="82" textAnchor="end" fontSize="16" fontWeight="700" fill={qN > 0.5 ? "#6fa8ff" : "#c9d3ea"}>{Nt}</text>
+        <text x="238" y="82" fontSize="16" fontWeight="700" fill={qC < -0.5 ? "#ff7b7b" : "#c9d3ea"}>{Ct}</text>
+        <text x="170" y="28" textAnchor="middle" fontSize="15" fill="#c9d3ea">H</text>
+        <text x="170" y="128" textAnchor="middle" fontSize="13" fontWeight="700" fill={AA_COL[a[2]]}>R {R}</text>
+        <text x="40" y="104" fontSize="9" fill="#8d9bb8">amine</text><text x="300" y="104" textAnchor="end" fontSize="9" fill="#8d9bb8">carboxyle</text>
+      </svg>
+      <p className="cq-nz-txt"><b>{T.role}</b> {AA_ROLE[lang][c]}</p>
+      {lib && MOLLIB[lib] && onMol && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => onMol(lib)}>⚛ {T.see3d}</button></div>}
+    </div>
+    <label className="cq-po-rot"><span>{T.ph}</span><input type="range" min="0" max="14" step="0.1" value={pH} onChange={(e) => setPH(+e.target.value)} aria-label={T.ph} /><b dir="ltr">{fmt2(pH, lang, 1)}</b></label>
+    <div className="cq-rx-row cq-wi-btns">{[1, 7.4, 12].map((v) => <button key={v} type="button" className={"cq-orb-btn" + (pH === v ? " on" : "")} onClick={() => setPH(v)}>pH {fmt2(v, lang, 1)}</button>)}</div>
+    <AaCurve groups={groups} pH={pH} pI={pI} label={T.net} />
+    <p className="cq-mol-name"><span dir="ltr">{T.net} = {net > 0.005 ? "+" : ""}{fmt2(net, lang)}</span> · <span dir="ltr">{T.pi} = {fmt2(pI, lang)}</span></p>
+    <p className="cq-nz-txt">{T.form[form]}</p>
+    <p className="cq-nz-txt"><b>{T.loc}</b></p>
+    <ul className="cq-aa-loc">
+      <li><span>{T.groupsN.N}</span><b dir="ltr">pKa {fmt2(a[5], lang)} → {qN > 0.005 ? "+" : ""}{fmt2(qN, lang)}</b></li>
+      <li><span>{T.groupsN.C}</span><b dir="ltr">pKa {fmt2(a[4], lang)} → {fmt2(qC, lang)}</b></li>
+      {qR !== null && <li><span>{T.groupsN.R}</span><b dir="ltr">pKa {fmt2(a[6], lang)} → {qR > 0.005 ? "+" : ""}{fmt2(qR, lang)}</b></li>}
+    </ul>
+    <p className="cq-nrg-src">{T.body} · {T.note}</p>
+  </>);
+}
+function AaPeptide({ T, lang }) {
+  const [seq, setSeq] = useState("GA"), [pH, setPH] = useState(7.4), [pop, setPop] = useState(0);
+  const add = (c) => { if (seq.length >= 40) return; setSeq(seq + c); if (seq.length) setPop((k) => k + 1); };
+  const n = seq.length, groups = n ? aaGroups(seq, n === 1) : [], net = n ? aaNet(groups, pH) : 0, pI = n ? aaPI(groups) : 0;
+  const M = seq.split("").reduce((s, c) => s + AA.find((x) => x[0] === c)[3], 0) - Math.max(0, n - 1) * 18.02;
+  const nCys = (seq.match(/C/g) || []).length, nNp = seq.split("").filter((c) => AA.find((x) => x[0] === c)[2] === "np").length;
+  const per = 8, rows = Math.ceil(n / per);
+  return (<>
+    <p className="cq-lab-intro">{T.pIntro}</p>
+    <div className="cq-aa-grid" dir="ltr">{AA.map((x) => <button key={x[0]} type="button" className="cq-aa-chip" style={{ "--c": AA_COL[x[2]] }} title={AA_N[lang][x[0]]} onClick={() => add(x[0])}><b>{x[0]}</b><small>{x[1]}</small></button>)}</div>
+    <div className="cq-rx-row"><span className="cq-orb-lab">{T.pres}</span>
+      {[["GA", "Gly-Ala"], ["GIVEQCCTSICSLYQLENYCN", T.insA], ["FVNQHLCGSHLVEALYLVCGERGFFYTPKT", T.insB]].map(([s, l]) => <button key={s} type="button" className="cq-link-chip" onClick={() => setSeq(s)}>{l}</button>)}
+    </div>
+    <div className="cq-so-row">
+      <p className="cq-nz-txt"><b>{T.seq}</b></p>
+      <svg viewBox={`0 0 340 ${Math.max(1, rows) * 62 + 16}`} className="cq-rx-svg" role="img" aria-label={seq} dir="ltr">
+        {seq.split("").map((c, i) => {
+          const r = Math.floor(i / per), k = i % per, x = 26 + (r % 2 ? per - 1 - k : k) * 41, y = 30 + r * 62, a = AA.find((z) => z[0] === c);
+          const nx = i + 1 < n ? (() => { const r2 = Math.floor((i + 1) / per), k2 = (i + 1) % per; return [26 + (r2 % 2 ? per - 1 - k2 : k2) * 41, 30 + r2 * 62]; })() : null;
+          return <g key={i}>
+            {nx && <><line x1={x} y1={y} x2={nx[0]} y2={nx[1]} stroke="#cfd8ea" strokeWidth="2.5" />{nx[1] === y && <text x={(x + nx[0]) / 2} y={y - 18} textAnchor="middle" fontSize="7" fill="#8d9bb8">CO–NH</text>}</>}
+            <circle cx={x} cy={y} r="15" fill={a[2] === "np" ? "#3a3420" : a[2] === "pol" ? "#173a2a" : a[2] === "acid" ? "#3d1c22" : "#1a2c4a"} stroke={AA_COL[a[2]]} strokeWidth="2" className={i === n - 1 && pop ? "cq-aa-new" : ""} />
+            <text x={x} y={y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">{a[1]}</text>
+            {i === 0 && <text x={x} y={y + 27} textAnchor="middle" fontSize="8" fill="#6fa8ff">{T.nterm}</text>}
+            {i === n - 1 && n > 1 && <text x={x} y={y + 27} textAnchor="middle" fontSize="8" fill="#ff7b7b">{T.cterm}</text>}
+          </g>;
+        })}
+        {pop > 0 && n > 1 && <text key={pop} x="300" y="20" fontSize="11" fill="#6FD3E8" className="cq-aa-h2o">+ H₂O</text>}
+      </svg>
+      <p className="cq-mr-eq" dir="ltr">{seq.match(/.{1,10}/g) ? seq.match(/.{1,10}/g).join(" ") : "—"}</p>
+      <div className="cq-rx-row"><button type="button" className="cq-anim-btn" disabled={!n} onClick={() => setSeq(seq.slice(0, -1))}>⌫ {T.undo}</button><button type="button" className="cq-anim-btn" disabled={!n} onClick={() => setSeq("")}>↺ {T.clear}</button></div>
+      {n > 0 && <>
+        <p className="cq-nz-txt"><b>{T.eq}</b> <span dir="ltr">{n} {lang === "ar" ? "" : "×"} AA → (AA)<sub>{n}</sub> + {n - 1} H₂O</span> · {n - 1} {T.water} · {n - 1} × {T.bond}</p>
+        <p className="cq-nz-txt">{T.mass} <span dir="ltr">≈ {fmt2(M, lang, 1)} g/mol</span> · {nNp} {T.hyd} · {nCys} {T.cys}</p>
+        <label className="cq-po-rot"><span>{T.ph}</span><input type="range" min="0" max="14" step="0.1" value={pH} onChange={(e) => setPH(+e.target.value)} aria-label={T.ph} /><b dir="ltr">{fmt2(pH, lang, 1)}</b></label>
+        <AaCurve groups={groups} pH={pH} pI={pI} label={T.net} />
+        <p className="cq-mol-name"><span dir="ltr">{T.net} ≈ {net > 0.005 ? "+" : ""}{fmt2(net, lang, 1)}</span> · <span dir="ltr">pI ≈ {fmt2(pI, lang, 1)}</span></p>
+      </>}
+      <p className="cq-nrg-src">{T.pepNote}</p>
+    </div>
+  </>);
+}
+/* ===================== Protéines en 3D : hélice α, feuillet β, dénaturation, ponts disulfure ===================== */
+const PR_HELIX = "EAAAKEAAAKEAAAKE", PR_SHEET = ["VTVTVTV", "TVTVTVT", "VTVTVTV"];
+function prCoords(kind) {   // positions des carbones α (Å) pour la forme repliée, et liaisons hydrogène [i, j]
+  const P = [], H = [];
+  if (kind === "helix") {
+    for (let i = 0; i < PR_HELIX.length; i++) { const a = (i * 100 * Math.PI) / 180; P.push([2.3 * Math.cos(a), 1.5 * i - 11, 2.3 * Math.sin(a)]); }
+    for (let i = 0; i + 4 < PR_HELIX.length; i++) H.push([i, i + 4]);
+  } else {
+    PR_SHEET.forEach((s, k) => { for (let i = 0; i < s.length; i++) { const ii = k % 2 ? s.length - 1 - i : i; P.push([3.3 * ii - 10, 4.8 * k - 4.8, i % 2 ? 0.9 : -0.9]); } });
+    const L = PR_SHEET[0].length;
+    for (let k = 0; k < PR_SHEET.length - 1; k++) for (let i = 0; i < L; i += 2) { const a = k * L + i, b = (k + 1) * L + (L - 1 - i); H.push([a, b]); }
+  }
+  return { P, H };
+}
+function prCoil(n, seed) {   // pelote statistique : marche aléatoire (pas de 3,8 Å), reproductible
+  let r = seed; const rnd = () => { r = (r * 16807) % 2147483647; return r / 2147483647; };
+  const P = [[0, -8, 0]];
+  for (let i = 1; i < n; i++) { const th = Math.acos(2 * rnd() - 1), ph = 2 * Math.PI * rnd(), p = P[i - 1]; P.push([p[0] + 3.8 * Math.sin(th) * Math.cos(ph) * 0.9, p[1] + 3.8 * Math.abs(Math.cos(th)) * 0.6 + 0.8, p[2] + 3.8 * Math.sin(th) * Math.sin(ph) * 0.9]); }
+  const c = [0, 1, 2].map((k) => P.reduce((s, p) => s + p[k], 0) / n); return P.map((p) => p.map((x, k) => x - c[k]));
+}
+const PR_TXT = {
+  fr: { title: "Les structures secondaires en 3D", helix: "Hélice α", sheet: "Feuillet β", temp: "Température", ph: "pH extrême", urea: "Solvant (urée)", reset: "Conditions normales",
+    hT: "Hélice α : la chaîne s'enroule en spirale droite, 3,6 acides aminés par tour (0,54 nm). Chaque C=O forme une liaison hydrogène avec le N–H situé 4 acides aminés plus loin.",
+    sT: "Feuillet β : des segments de chaîne étirés se placent côte à côte ; des liaisons hydrogène relient les brins voisins (ici antiparallèles).",
+    fold: "repliée", half: "en train de se déplier", unf: "dépliée (dénaturée)", hb: "liaisons hydrogène intactes",
+    dT: "La chaleur agite la chaîne : les liaisons hydrogène, faibles, se rompent une à une et la structure se défait. La séquence (liaisons peptidiques covalentes) reste intacte.",
+    model: "Modèle simplifié : une sphère par acide aminé (son carbone α), pointillés = liaisons hydrogène du squelette. Température de dénaturation choisie vers 60 °C, typique mais variable selon la protéine ; forme dépliée = illustration.",
+    ss: "Les ponts disulfure de l'insuline", ssT: "Deux cystéines peuvent se lier par leurs atomes de soufre (–S–S–) : c'est une liaison covalente, bien plus solide qu'une liaison hydrogène. L'insuline humaine en a trois : A6–A11 dans la chaîne A, et A7–B7, A20–B19 qui relient les deux chaînes.",
+    egg: "Le blanc d'œuf qui cuit ne redevient pas liquide : les protéines dépliées s'agglomèrent entre elles. Certaines petites protéines, elles, peuvent se replier à nouveau quand on revient aux conditions normales." },
+  en: { title: "Secondary structures in 3D", helix: "α-helix", sheet: "β-sheet", temp: "Temperature", ph: "Extreme pH", urea: "Solvent (urea)", reset: "Normal conditions",
+    hT: "α-helix: the chain coils into a right-handed spiral, 3.6 amino acids per turn (0.54 nm). Each C=O forms a hydrogen bond with the N–H 4 amino acids further along.",
+    sT: "β-sheet: stretched segments of chain lie side by side; hydrogen bonds join neighbouring strands (antiparallel here).",
+    fold: "folded", half: "unfolding", unf: "unfolded (denatured)", hb: "hydrogen bonds intact",
+    dT: "Heat shakes the chain: the weak hydrogen bonds break one by one and the structure falls apart. The sequence (covalent peptide bonds) stays intact.",
+    model: "Simplified model: one sphere per amino acid (its α carbon), dots = backbone hydrogen bonds. Denaturation temperature set around 60 °C, typical but variable between proteins; unfolded shape = illustration.",
+    ss: "Insulin's disulfide bridges", ssT: "Two cysteines can link through their sulfur atoms (–S–S–): a covalent bond, much stronger than a hydrogen bond. Human insulin has three: A6–A11 within chain A, and A7–B7, A20–B19 joining the two chains.",
+    egg: "Cooked egg white never turns liquid again: unfolded proteins clump together. Some small proteins, however, can fold back when normal conditions return." },
+  ar: { title: "البنى الثانوية ثلاثية الأبعاد", helix: "حلزون α", sheet: "صفيحة β", temp: "درجة الحرارة", ph: "pH متطرّف", urea: "مذيب (يوريا)", reset: "ظروف عادية",
+    hT: "حلزون α: تلتفّ السلسلة لولبًا يمينيًّا، 3,6 أحماض أمينية في كل لفّة (0,54 nm). تكوّن كل C=O رابطة هيدروجينية مع N–H الواقعة بعد 4 أحماض أمينية.",
+    sT: "صفيحة β: تصطفّ قطع ممدودة من السلسلة جنبًا إلى جنب، وتربط روابط هيدروجينية الشرائط المتجاورة (هنا متعاكسة).",
+    fold: "مطويّة", half: "في طور الانفراد", unf: "منفردة (فاقدة الطبيعة)", hb: "روابط هيدروجينية سليمة",
+    dT: "تهزّ الحرارة السلسلة: تنكسر الروابط الهيدروجينية الضعيفة واحدة بعد أخرى فتنحلّ البنية. ويبقى التسلسل (روابط ببتيدية تساهمية) سليمًا.",
+    model: "نموذج مبسّط: كرة لكل حمض أميني (كربونه α)، والنقاط = روابط هيدروجينية في الهيكل. درجة فقدان الطبيعة مختارة نحو 60 °C، وهي نموذجية لكنها تختلف بين البروتينات؛ والشكل المنفرد توضيحي.",
+    ss: "الجسور ثنائية الكبريت في الإنسولين", ssT: "يمكن لسيستئينين أن يرتبطا عبر ذرّتي الكبريت (–S–S–): إنها رابطة تساهمية أمتن بكثير من الرابطة الهيدروجينية. وللإنسولين البشري ثلاثة: A6–A11 داخل السلسلة A، وA7–B7 وA20–B19 اللذان يربطان السلسلتين.",
+    egg: "بياض البيض المطهو لا يعود سائلًا: البروتينات المنفردة تتكتّل فيما بينها. أمّا بعض البروتينات الصغيرة فيمكنها أن تنطوي من جديد حين تعود الظروف العادية." },
+};
+function ProteinFold({ L, lang }) {
+  const T = PR_TXT[lang] || PR_TXT.fr;
+  const [kind, setKind] = useState("helix"), [temp, setTemp] = useState(25), [ext, setExt] = useState(null);
+  const seq = kind === "helix" ? PR_HELIX : PR_SHEET.join("");
+  const base = useMemo(() => prCoords(kind), [kind]), coil = useMemo(() => prCoil(seq.length, kind === "helix" ? 11 : 23), [kind]);
+  const f = ext ? 1 : 1 / (1 + Math.exp(-(temp - 60) / 4));
+  const model = useMemo(() => {
+    const P = base.P.map((p, i) => p.map((x, k) => x + (coil[i][k] - x) * f));
+    const atoms = P.map((p, i) => { const a = AA.find((x) => x[0] === seq[i]); return { x: p[0], y: p[1], z: p[2], el: a[1], color: AA_COL[a[2]], vdw: 1.2, ball: 1.0 }; });
+    const bonds = [];
+    for (let i = 0; i + 1 < P.length; i++) { if (kind === "sheet" && (i + 1) % PR_SHEET[0].length === 0) continue; bonds.push({ a: i, b: i + 1, o: 1 }); }
+    if (kind === "sheet") for (let k = 0; k + 1 < PR_SHEET.length; k++) bonds.push({ a: (k + 1) * PR_SHEET[0].length - 1, b: (k + 1) * PR_SHEET[0].length, o: 1 });   // boucles (coudes β)
+    let ok = 0;
+    base.H.forEach(([i, j], k) => {
+      const d0 = Math.hypot(...base.P[i].map((x, q) => x - base.P[j][q])), d = Math.hypot(...P[i].map((x, q) => x - P[j][q]));
+      const on = d < d0 * 1.25 && f < 0.5 + 0.4 * (((k * 37) % 10) / 10 - 0.5);
+      if (on) ok++;
+      for (let t = 1; t <= 4; t++) { const u = t / 5, q = on ? P[i].map((x, w) => x + (P[j][w] - x) * u) : P[i]; atoms.push({ x: q[0], y: q[1], z: q[2], el: "hb", color: "#6FD3E8", vdw: 0.2, ball: on ? 0.17 : 0.01 }); }
+    });
+    return { m: { atoms, bonds }, ok };
+  }, [base, coil, f, kind]);
+  const box = useRef(null), vw = useRef(null), [st, setSt] = useState(() => (canWebGL() ? "loading" : "fail")), mref = useRef(model.m); mref.current = model.m;
+  useEffect(() => {
+    if (st === "fail") return; let alive = true;
+    loadCQ3D().then((lib) => { if (!alive || !box.current) return; if (!lib.supported()) { setSt("fail"); return; }
+      try { vw.current = lib.create(box.current, { lowPower: lowPowerDevice(), onLost: () => setSt("fail"), style: "ballstick", noSelect: true, margin: 1.1 }); vw.current.setModel(mref.current, "ballstick"); setSt("ok"); } catch (e) { setSt("fail"); } }).catch(() => { if (alive) setSt("fail"); });
+    return () => { alive = false; if (vw.current) { try { vw.current.dispose(); } catch (e) {} vw.current = null; } };
+  }, [st === "fail"]);
+  const lastKind = useRef(kind);
+  useEffect(() => { if (!vw.current) return; if (lastKind.current !== kind) { vw.current.setModel(model.m, "ballstick"); lastKind.current = kind; } else vw.current.setModel(model.m, "ballstick", true); }, [model, st]);
+  const state = f < 0.15 ? T.fold : f < 0.85 ? T.half : T.unf;
+  return (<div className="cq-so-row">
+    <p className="cq-mol-name">{T.title}</p>
+    <div className="cq-rx-row cq-wi-btns">{[["helix", T.helix], ["sheet", T.sheet]].map(([k, l]) => <button key={k} type="button" className={"cq-orb-btn" + (kind === k ? " on" : "")} aria-pressed={kind === k} onClick={() => setKind(k)}>{l}</button>)}</div>
+    {st === "fail" ? <VsSvg model={model.m} label={kind} /> : <div className="cq-gl-wrap"><div className="cq-gl cq-vs-gl" ref={box} role="img" aria-label={kind === "helix" ? T.helix : T.sheet}>{st === "loading" && <div className="cq-gl-load">{L.g3Loading}</div>}</div></div>}
+    <p className="cq-nz-txt">{kind === "helix" ? T.hT : T.sT}</p>
+    <label className="cq-po-rot"><span>{T.temp}</span><input type="range" min="20" max="100" value={temp} onChange={(e) => { setTemp(+e.target.value); setExt(null); }} aria-label={T.temp} /><b dir="ltr">{temp} °C</b></label>
+    <div className="cq-rx-row">
+      <button type="button" className={"cq-orb-btn" + (ext === "ph" ? " on" : "")} onClick={() => setExt(ext === "ph" ? null : "ph")}>pH 1 · {T.ph}</button>
+      <button type="button" className={"cq-orb-btn" + (ext === "urea" ? " on" : "")} onClick={() => setExt(ext === "urea" ? null : "urea")}>{T.urea}</button>
+      <button type="button" className="cq-anim-btn" onClick={() => { setTemp(25); setExt(null); }}>↺ {T.reset}</button>
+    </div>
+    <p className={"cq-mol-status " + (f < 0.15 ? "ok" : "hyp")} aria-live="polite">{state} · <span dir="ltr">{model.ok}/{base.H.length}</span> {T.hb}</p>
+    {f >= 0.15 && <p className="cq-nz-txt">{T.dT}</p>}
+    <p className="cq-nrg-src">{T.model}</p>
+  </div>);
+}
+function InsulinSS({ lang }) {
+  const T = PR_TXT[lang] || PR_TXT.fr, A = "GIVEQCCTSICSLYQLENYCN", B = "FVNQHLCGSHLVEALYLVCGERGFFYTPKT";
+  const X = (i) => 16 + i * 10.6, yA = 50, yB = 120;
+  const ss = [[["A", 6], ["A", 11]], [["A", 7], ["B", 7]], [["A", 20], ["B", 19]]];
+  const pos = ([c, n]) => [X(n - 1), c === "A" ? yA : yB];
+  return (<div className="cq-so-row">
+    <p className="cq-mol-name">{T.ss}</p>
+    <svg viewBox="0 0 340 160" className="cq-rx-svg" role="img" aria-label={T.ss} dir="ltr">
+      <text x="4" y={yA - 14} fontSize="10" fill="#8d9bb8">A</text><text x="4" y={yB + 22} fontSize="10" fill="#8d9bb8">B</text>
+      {ss.map(([p, q], k) => { const [x1, y1] = pos(p), [x2, y2] = pos(q); return p[0] === q[0]
+        ? <path key={k} d={`M${x1} ${y1 - 6} Q ${(x1 + x2) / 2} ${y1 - 34} ${x2} ${y2 - 6}`} fill="none" stroke="#f2d14a" strokeWidth="2.5" />
+        : <line key={k} x1={x1} y1={y1 + 6} x2={x2} y2={y2 - 6} stroke="#f2d14a" strokeWidth="2.5" />; })}
+      {[[A, yA], [B, yB]].map(([s, y], r) => <g key={r}>{s.split("").map((c, i) => { const a = AA.find((x) => x[0] === c); return <g key={i}><circle cx={X(i)} cy={y} r="5" fill={c === "C" ? "#f2d14a" : AA_COL[a[2]] + "88"} />{c === "C" && <text x={X(i)} y={y + (r ? 18 : -10)} textAnchor="middle" fontSize="8" fill="#f2d14a">{(r ? "B" : "A") + (i + 1)}</text>}</g>; })}</g>)}
+      <text x="330" y="150" textAnchor="end" fontSize="9" fill="#f2d14a">–S–S–</text>
+    </svg>
+    <p className="cq-nz-txt">{T.ssT} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+    <p className="cq-nz-txt">{T.egg}</p>
+  </div>);
+}
+
+function AminoLab({ L, lang, onMol, init }) {
+  const T = AA_TXT[lang] || AA_TXT.fr;
+  const [k, setK] = useState(init || "aa");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["aa", "pep", "lev"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{T.sub[x]}</button>)}</div>
+      {k === "aa" ? <AaFree T={T} lang={lang} onMol={onMol} /> : k === "pep" ? <AaPeptide T={T} lang={lang} /> : <>
+        <ProteinFold L={L} lang={lang} />
+        <InsulinSS lang={lang} />
+        <ol className="cq-aa-lev">{T.lev.map(([h, t], i) => <li key={i}><b>{h}</b><span>{t}</span></li>)}</ol>
+        <p className="cq-nz-txt">{T.levNote}</p>
+      </>}
+    </div>
+  );
+}
+
+/* ===================== Vivant : nucléotides, ADN, ARN et code génétique ===================== */
+// Masses molaires des nucléosides monophosphates (ribo, forme acide, g/mol) ; désoxy = −16,00 ; chaque phosphate en plus ≈ +79,98
+const NA_B = {
+  A: { pur: 1, nmp: 347.22, col: "#ff7b7b" }, G: { pur: 1, nmp: 363.22, col: "#5fd39b" },
+  C: { pur: 0, nmp: 323.2, col: "#6fa8ff" }, T: { pur: 0, nmp: 338.21, col: "#E8C778" }, U: { pur: 0, nmp: 324.18, col: "#c9a7ff" },
+};
+const NA_PAIR = { A: "T", T: "A", G: "C", C: "G", U: "A" };
+const NA_HB = (a, b) => ((a === "A" && (b === "T" || b === "U")) || ((a === "T" || a === "U") && b === "A") ? 2 : (a === "G" && b === "C") || (a === "C" && b === "G") ? 3 : 0);
+const NA_CODE = "FFLLSSSSYY**CC*WLLLLPPPPHHQQRRRRIIIMTTTTNNKKSSRRVVVVAAAADDEEGGGG";   // code génétique standard, ordre U C A G
+const naCodon = (c) => { const o = "UCAG", i = o.indexOf(c[0]) * 16 + o.indexOf(c[1]) * 4 + o.indexOf(c[2]); return i >= 0 ? NA_CODE[i] : "?"; };
+const NA_TXT = {
+  fr: { tab: "ADN / ARN", sub: { nt: "Nucléotide", ds: "Double brin", helix: "Double hélice", rna: "ARN et code" },
+    base: { A: "adénine", G: "guanine", C: "cytosine", T: "thymine", U: "uracile" }, pur: "purine (deux cycles)", pyr: "pyrimidine (un cycle)",
+    sugar: { r: "ribose", d: "désoxyribose" }, sugarT: { r: "ribose : un groupe –OH sur le carbone 2′", d: "désoxyribose : un simple H sur le carbone 2′ (« dé-oxy »)" },
+    nIntro: "Un nucléotide se construit en trois pièces : une base azotée, un sucre à cinq carbones et un à trois groupes phosphate. Sans phosphate, c'est un nucléoside.",
+    pBase: "Base", pSugar: "Sucre", pPhos: "Phosphates", nucleoside: "nucléoside", nucleotide: "nucléotide",
+    nsName: { A: "adénosine", G: "guanosine", C: "cytidine", U: "uridine", T: "ribothymidine" }, nsNameD: { A: "désoxyadénosine", G: "désoxyguanosine", C: "désoxycytidine", U: "désoxyuridine", T: "thymidine" },
+    mp: ["", "monophosphate", "diphosphate", "triphosphate"], mass: "Masse molaire ≈",
+    inDNA: "Brique de l'ADN.", inRNA: "Brique de l'ARN.", unusual: "Combinaison inhabituelle mais réelle : elle existe dans la cellule en petite quantité (par exemple dans certains ARN de transfert ou comme intermédiaire), pas comme brique courante de l'ADN ou de l'ARN.",
+    tri: "Les nucléotides triphosphates (ATP, GTP, CTP, UTP pour l'ARN ; dATP, dGTP, dCTP, dTTP pour l'ADN) sont les vraies briques utilisées par les polymérases : en se liant à la chaîne, ils libèrent deux phosphates (pyrophosphate), ce qui fournit l'énergie de la réaction. L'ATP est aussi la principale réserve d'énergie de la cellule.",
+    dsIntro: "Touche les bases pour écrire le brin 5′→3′ ; le brin complémentaire se forme en face, antiparallèle (3′→5′). Touche une base du brin du haut pour la changer.",
+    lock: "Garder l'autre brin figé (pour voir l'effet d'une mutation)", clear: "Effacer", undo: "Retirer la dernière",
+    hb: "liaisons hydrogène entre les bases", gc: "taux de GC", tm: "température de fusion estimée", tmW: "règle de Wallace, valable pour les brins courts", tmL: "formule approchée pour les brins plus longs", mis: "mésappariement(s) : aucune liaison hydrogène correcte, la double hélice est déformée à cet endroit",
+    cov: "Dans chaque brin, les nucléotides sont reliés par des liaisons covalentes phosphodiester (sucre–phosphate–sucre) : c'est le squelette. Entre les deux brins, les bases ne sont tenues que par des liaisons hydrogène (A=T : 2, G≡C : 3) et par l'empilement des bases.",
+    hIntro: "La forme B de l'ADN, la plus courante dans la cellule : deux brins antiparallèles enroulés en hélice droite.",
+    hFacts: ["environ 10,5 paires de bases par tour", "un tour mesure environ 3,4 nm", "diamètre d'environ 2 nm", "un grand sillon et un petit sillon, où se fixent les protéines", "les bases sont empilées à l'intérieur, le squelette sucre-phosphate (chargé négativement) à l'extérieur"],
+    hNote: "Illustration schématique de la double hélice (les proportions sont approchées). Structure déterminée en 1953 par Watson et Crick, à partir notamment des images de diffraction X de Rosalind Franklin.",
+    rIntro: "L'ARN messager est une copie d'un gène : il a la même séquence que le brin codant de l'ADN, avec U à la place de T. Le ribosome le lit ensuite par groupes de trois bases (codons), chacun correspondant à un acide aminé.",
+    coding: "Brin codant de l'ADN (celui écrit dans « Double brin »)", mrna: "ARN messager (transcription)", prot: "Chaîne d'acides aminés (traduction)", stop: "codon stop", start: "AUG = méthionine, codon de départ habituel",
+    rNote: "Code génétique standard. Dans la cellule, l'ARN polymérase lit le brin matrice (le brin complémentaire) et fabrique l'ARN de 5′ vers 3′ ; la traduction commence en général au premier AUG.",
+    rna: "ARN : un seul brin, ribose et uracile ; il se replie sur lui-même et peut former des appariements A–U et G–C entre ses propres bases.",
+    enz: [["ADN polymérase", "ajoute les dNTP un à un pour copier un brin d'ADN (réplication) ; a besoin d'ions Mg²⁺"], ["ARN polymérase", "fabrique l'ARN à partir d'un brin d'ADN (transcription), avec les NTP"], ["Hélicase", "sépare les deux brins en cassant les liaisons hydrogène entre les bases"], ["Ribosome", "lit l'ARN messager et assemble les acides aminés (traduction)"]],
+    enzT: "Les acteurs de la copie et de la lecture" },
+  en: { tab: "DNA / RNA", sub: { nt: "Nucleotide", ds: "Double strand", helix: "Double helix", rna: "RNA and code" },
+    base: { A: "adenine", G: "guanine", C: "cytosine", T: "thymine", U: "uracil" }, pur: "purine (two rings)", pyr: "pyrimidine (one ring)",
+    sugar: { r: "ribose", d: "deoxyribose" }, sugarT: { r: "ribose: an –OH group on carbon 2′", d: "deoxyribose: just an H on carbon 2′ (“de-oxy”)" },
+    nIntro: "A nucleotide is built from three parts: a nitrogenous base, a five-carbon sugar and one to three phosphate groups. Without phosphate, it is a nucleoside.",
+    pBase: "Base", pSugar: "Sugar", pPhos: "Phosphates", nucleoside: "nucleoside", nucleotide: "nucleotide",
+    nsName: { A: "adenosine", G: "guanosine", C: "cytidine", U: "uridine", T: "ribothymidine" }, nsNameD: { A: "deoxyadenosine", G: "deoxyguanosine", C: "deoxycytidine", U: "deoxyuridine", T: "thymidine" },
+    mp: ["", "monophosphate", "diphosphate", "triphosphate"], mass: "Molar mass ≈",
+    inDNA: "Building block of DNA.", inRNA: "Building block of RNA.", unusual: "Unusual but real combination: it exists in the cell in small amounts (for example in some transfer RNAs or as an intermediate), not as a regular building block of DNA or RNA.",
+    tri: "Nucleoside triphosphates (ATP, GTP, CTP, UTP for RNA; dATP, dGTP, dCTP, dTTP for DNA) are the real building blocks used by polymerases: when they join the chain, they release two phosphates (pyrophosphate), which powers the reaction. ATP is also the cell's main energy currency.",
+    dsIntro: "Tap bases to write the 5′→3′ strand; the complementary strand forms opposite, antiparallel (3′→5′). Tap a base on the top strand to change it.",
+    lock: "Keep the other strand fixed (to see the effect of a mutation)", clear: "Clear", undo: "Remove the last one",
+    hb: "hydrogen bonds between bases", gc: "GC content", tm: "estimated melting temperature", tmW: "Wallace rule, valid for short strands", tmL: "approximate formula for longer strands", mis: "mismatch(es): no correct hydrogen bonding, the double helix is distorted there",
+    cov: "Within each strand, nucleotides are joined by covalent phosphodiester bonds (sugar–phosphate–sugar): this is the backbone. Between the two strands, bases are held only by hydrogen bonds (A=T: 2, G≡C: 3) and by base stacking.",
+    hIntro: "B-form DNA, the most common in the cell: two antiparallel strands wound into a right-handed helix.",
+    hFacts: ["about 10.5 base pairs per turn", "one turn is about 3.4 nm long", "about 2 nm in diameter", "a major groove and a minor groove, where proteins bind", "bases stacked inside, the (negatively charged) sugar-phosphate backbone outside"],
+    hNote: "Schematic illustration of the double helix (proportions approximate). Structure determined in 1953 by Watson and Crick, drawing notably on Rosalind Franklin's X-ray diffraction images.",
+    rIntro: "Messenger RNA is a copy of a gene: it has the same sequence as the coding strand of DNA, with U instead of T. The ribosome then reads it in groups of three bases (codons), each corresponding to an amino acid.",
+    coding: "DNA coding strand (the one written in “Double strand”)", mrna: "Messenger RNA (transcription)", prot: "Amino-acid chain (translation)", stop: "stop codon", start: "AUG = methionine, the usual start codon",
+    rNote: "Standard genetic code. In the cell, RNA polymerase reads the template strand (the complementary strand) and makes RNA from 5′ to 3′; translation usually starts at the first AUG.",
+    rna: "RNA: a single strand, ribose and uracil; it folds back on itself and can form A–U and G–C pairs between its own bases.",
+    enz: [["DNA polymerase", "adds dNTPs one by one to copy a DNA strand (replication); needs Mg²⁺ ions"], ["RNA polymerase", "makes RNA from a DNA strand (transcription), using NTPs"], ["Helicase", "separates the two strands by breaking the hydrogen bonds between bases"], ["Ribosome", "reads messenger RNA and assembles amino acids (translation)"]],
+    enzT: "The players that copy and read" },
+  ar: { tab: "ADN / ARN", sub: { nt: "النوكليوتيد", ds: "السلسلة المزدوجة", helix: "اللولب المزدوج", rna: "ARN والشفرة" },
+    base: { A: "أدينين", G: "غوانين", C: "سيتوزين", T: "ثايمين", U: "يوراسيل" }, pur: "بيورين (حلقتان)", pyr: "بيريميدين (حلقة واحدة)",
+    sugar: { r: "ريبوز", d: "ديوكسي ريبوز" }, sugarT: { r: "ريبوز: مجموعة –OH على الكربون ′2", d: "ديوكسي ريبوز: مجرّد H على الكربون ′2 («منزوع الأكسجين»)" },
+    nIntro: "يُبنى النوكليوتيد من ثلاث قطع: قاعدة آزوتية، وسكّر خماسي الكربون، ومن مجموعة إلى ثلاث مجموعات فوسفات. ودون فوسفات يكون نوكليوزيدًا.",
+    pBase: "القاعدة", pSugar: "السكّر", pPhos: "الفوسفات", nucleoside: "نوكليوزيد", nucleotide: "نوكليوتيد",
+    nsName: { A: "أدينوزين", G: "غوانوزين", C: "سيتيدين", U: "يوريدين", T: "ريبوثيميدين" }, nsNameD: { A: "ديوكسي أدينوزين", G: "ديوكسي غوانوزين", C: "ديوكسي سيتيدين", U: "ديوكسي يوريدين", T: "ثيميدين" },
+    mp: ["", "أحادي الفوسفات", "ثنائي الفوسفات", "ثلاثي الفوسفات"], mass: "الكتلة المولية ≈",
+    inDNA: "لبنة من لبنات الـADN.", inRNA: "لبنة من لبنات الـARN.", unusual: "تركيب غير معتاد لكنه حقيقي: يوجد في الخلية بكمّيات صغيرة (مثلًا في بعض ARN النقل أو كوسيط)، لا كلبنة معتادة للـADN أو الـARN.",
+    tri: "النوكليوتيدات ثلاثية الفوسفات (ATP وGTP وCTP وUTP للـARN؛ dATP وdGTP وdCTP وdTTP للـADN) هي اللبنات الحقيقية التي تستعملها البوليميرازات: حين ترتبط بالسلسلة تحرّر فوسفاتين (بيروفوسفات)، وهذا يزوّد التفاعل بالطاقة. والـATP هو أيضًا مخزن الطاقة الرئيسي في الخلية.",
+    dsIntro: "المس القواعد لكتابة السلسلة ′5←′3؛ تتكوّن السلسلة المكمّلة قبالتها معاكسة الاتجاه. المس قاعدة في السلسلة العليا لتغييرها.",
+    lock: "إبقاء السلسلة الأخرى ثابتة (لرؤية أثر طفرة)", clear: "مسح", undo: "إزالة الأخيرة",
+    hb: "روابط هيدروجينية بين القواعد", gc: "نسبة GC", tm: "درجة حرارة الانصهار المقدّرة", tmW: "قاعدة والاس، صالحة للسلاسل القصيرة", tmL: "صيغة تقريبية للسلاسل الأطول", mis: "عدم تزاوج: لا روابط هيدروجينية صحيحة، فيتشوّه اللولب المزدوج في هذا الموضع",
+    cov: "في كل سلسلة ترتبط النوكليوتيدات بروابط تساهمية فوسفوديستر (سكّر–فوسفات–سكّر): إنه الهيكل. وبين السلسلتين لا تمسك القواعدَ إلا روابطُ هيدروجينية (A=T: 2، G≡C: 3) وتراصُّ القواعد.",
+    hIntro: "الشكل B للـADN، الأكثر شيوعًا في الخلية: سلسلتان متعاكستان ملتفّتان في لولب يميني.",
+    hFacts: ["نحو 10,5 أزواج قواعد في كل لفّة", "طول اللفّة نحو 3,4 nm", "قطر نحو 2 nm", "أخدود كبير وأخدود صغير تثبت فيهما البروتينات", "القواعد متراصّة في الداخل، والهيكل سكّر-فوسفات (المشحون سالبًا) في الخارج"],
+    hNote: "رسم تخطيطي للّولب المزدوج (النسب تقريبية). حُدّدت البنية سنة 1953 على يد واتسون وكريك، بالاعتماد خاصّة على صور حيود الأشعة السينية لروزاليند فرانكلين.",
+    rIntro: "الـARN الرسول نسخة من جين: له تسلسل السلسلة المشفِّرة للـADN نفسه مع U مكان T. ثم يقرؤه الريبوزوم ثلاث قواعد ثلاثًا (كودونات)، ويقابل كلُّ كودون حمضًا أمينيًّا.",
+    coding: "السلسلة المشفِّرة للـADN (المكتوبة في «السلسلة المزدوجة»)", mrna: "ARN رسول (نسخ)", prot: "سلسلة أحماض أمينية (ترجمة)", stop: "كودون توقّف", start: "AUG = ميثيونين، كودون البدء المعتاد",
+    rNote: "الشفرة الوراثية المعيارية. في الخلية يقرأ بوليميراز الـARN السلسلةَ القالب (السلسلة المكمّلة) ويصنع الـARN من ′5 إلى ′3، وتبدأ الترجمة عادة عند أوّل AUG.",
+    rna: "الـARN: سلسلة واحدة، ريبوز ويوراسيل؛ ينطوي على نفسه وقد يكوّن تزاوجات A–U وG–C بين قواعده.",
+    enz: [["بوليميراز الـADN", "يضيف الـdNTP واحدًا بعد آخر لنسخ سلسلة ADN (التضاعف)؛ يحتاج إلى أيونات Mg²⁺"], ["بوليميراز الـARN", "يصنع الـARN انطلاقًا من سلسلة ADN (النسخ) باستعمال الـNTP"], ["الهليكاز", "يفصل السلسلتين بكسر الروابط الهيدروجينية بين القواعد"], ["الريبوزوم", "يقرأ الـARN الرسول ويجمع الأحماض الأمينية (الترجمة)"]],
+    enzT: "الفاعلون في النسخ والقراءة" },
+};
+function NaNucleotide({ T, lang }) {
+  const [b, setB] = useState("A"), [sg, setSg] = useState("d"), [np, setNp] = useState(1);
+  const B = NA_B[b], ns = (sg === "d" ? T.nsNameD : T.nsName)[b];
+  const abbr = (sg === "d" ? "d" : "") + b + ["", "M", "D", "T"][np] + (np ? "P" : "");
+  const M = B.nmp - (sg === "d" ? 16.0 : 0) + (np - 1) * 79.98;
+  const usual = (sg === "d" && b !== "U") || (sg === "r" && b !== "T");
+  const name = np ? `${ns} ${T.mp[np]}` : ns;
+  return (<>
+    <p className="cq-lab-intro">{T.nIntro}</p>
+    <p className="cq-nz-txt"><b>{T.pBase}</b></p>
+    <div className="cq-rx-row cq-wi-btns" dir="ltr">{Object.keys(NA_B).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (b === k ? " on" : "")} aria-pressed={b === k} onClick={() => setB(k)}><span style={{ color: NA_B[k].col }}>{k}</span> {T.base[k]}</button>)}</div>
+    <p className="cq-nz-txt"><b>{T.pSugar}</b></p>
+    <div className="cq-rx-row cq-wi-btns">{["d", "r"].map((k) => <button key={k} type="button" className={"cq-orb-btn" + (sg === k ? " on" : "")} aria-pressed={sg === k} onClick={() => setSg(k)}>{T.sugar[k]}</button>)}</div>
+    <p className="cq-nz-txt"><b>{T.pPhos}</b></p>
+    <div className="cq-rx-row cq-wi-btns" dir="ltr">{[0, 1, 2, 3].map((k) => <button key={k} type="button" className={"cq-orb-btn" + (np === k ? " on" : "")} aria-pressed={np === k} onClick={() => setNp(k)}>{k}</button>)}</div>
+    <svg viewBox="0 0 340 170" className="cq-rx-svg" role="img" aria-label={name} dir="ltr">
+      {Array.from({ length: np }, (_, k) => { const x = 22 + k * 26 + (3 - np) * 26; return <g key={k}><circle cx={x + 10} cy="98" r="11" fill="#f2a64a" /><text x={x + 10} y="102" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1b1f2e">P</text>{<line x1={x + 21} y1="98" x2={x + 26} y2="98" stroke="#cfd8ea" strokeWidth="2" />}</g>; })}
+      <line x1="100" y1="98" x2="122" y2="98" stroke="#cfd8ea" strokeWidth="2" />
+      <text x="110" y="90" textAnchor="middle" fontSize="8" fill="#8d9bb8">5′</text>
+      <polygon points="122,98 142,74 172,78 176,108 146,118" fill={sg === "d" ? "#4a5b80" : "#5d4a80"} stroke="#cfd8ea" strokeWidth="1.5" />
+      <text x="150" y="99" textAnchor="middle" fontSize="10" fill="#fff">{sg === "d" ? "dR" : "R"}</text>
+      <text x="152" y="134" textAnchor="middle" fontSize="10" fill={sg === "d" ? "#8d9bb8" : "#ffb3b3"}>2′: {sg === "d" ? "–H" : "–OH"}</text>
+      <text x="124" y="134" textAnchor="middle" fontSize="9" fill="#8d9bb8">3′–OH</text>
+      <line x1="172" y1="78" x2="196" y2="64" stroke="#cfd8ea" strokeWidth="2" /><text x="182" y="62" fontSize="8" fill="#8d9bb8">1′</text>
+      {B.pur ? <><polygon points="196,64 214,50 234,58 234,80 214,88" fill={B.col + "55"} stroke={B.col} strokeWidth="2" /><polygon points="234,58 256,48 278,58 278,80 256,90 234,80" fill={B.col + "55"} stroke={B.col} strokeWidth="2" /></>
+        : <polygon points="196,64 216,48 240,52 248,72 232,90 206,86" fill={B.col + "55"} stroke={B.col} strokeWidth="2" />}
+      <text x={B.pur ? 246 : 222} y="74" textAnchor="middle" fontSize="16" fontWeight="700" fill="#fff">{b}</text>
+      <text x="230" y="112" textAnchor="middle" fontSize="10" fill={B.col}>{T.base[b]}</text>
+      <text x="170" y="160" textAnchor="middle" fontSize="11" fill="#c9d3ea">{np ? T.nucleotide : T.nucleoside}</text>
+    </svg>
+    <p className="cq-mol-name">{name}{np ? <span dir="ltr"> · {abbr}</span> : null}</p>
+    <p className="cq-nz-txt">{B.pur ? T.pur : T.pyr} · {T.sugarT[sg]} · {T.mass} <span dir="ltr">{fmt2(M, lang, 1)} g/mol</span></p>
+    <p className={"cq-mol-status " + (usual ? "ok" : "hyp")}>{usual ? (sg === "d" ? T.inDNA : T.inRNA) : T.unusual}</p>
+    {np === 3 && <p className="cq-nz-txt">{T.tri}</p>}
+  </>);
+}
+function NaDouble({ T, lang, seq, setSeq }) {
+  const [lock, setLock] = useState(false), [bot, setBot] = useState(null);
+  const comp = bot && lock ? bot : seq.split("").map((c) => NA_PAIR[c]);
+  const setTop = (s) => { if (lock && !bot) setBot(seq.split("").map((c) => NA_PAIR[c])); setSeq(s); };
+  const toggleLock = () => { if (!lock) setBot(seq.split("").map((c) => NA_PAIR[c])); else setBot(null); setLock(!lock); };
+  const add = (c) => { if (seq.length >= 30) return; const s = seq + c; if (lock) setBot([...comp, NA_PAIR[c]]); setSeq(s); };
+  const cyc = (i) => { const o = "ATGC", s = seq.split(""); s[i] = o[(o.indexOf(s[i]) + 1) % 4]; setTop(s.join("")); };
+  const n = seq.length, hb = seq.split("").reduce((t, c, i) => t + NA_HB(c, comp[i]), 0), mis = seq.split("").filter((c, i) => !NA_HB(c, comp[i])).length;
+  const gcN = seq.split("").filter((c) => c === "G" || c === "C").length, atN = n - gcN;
+  const tm = n < 14 ? 2 * atN + 4 * gcN : 64.9 + (41 * (gcN - 16.4)) / Math.max(1, n);
+  const per = 10;
+  return (<>
+    <p className="cq-lab-intro">{T.dsIntro}</p>
+    <div className="cq-rx-row cq-wi-btns" dir="ltr">{"ATGC".split("").map((c) => <button key={c} type="button" className="cq-orb-btn cq-na-add" style={{ color: NA_B[c].col }} onClick={() => add(c)}>+ {c}</button>)}
+      <button type="button" className="cq-anim-btn" disabled={!n} onClick={() => { if (lock) setBot(comp.slice(0, -1)); setSeq(seq.slice(0, -1)); }}>⌫</button>
+      <button type="button" className="cq-anim-btn" disabled={!n} onClick={() => { setSeq(""); setBot(lock ? [] : null); }}>↺ {T.clear}</button></div>
+    <label className="cq-na-lock"><input type="checkbox" checked={lock} onChange={toggleLock} /> {T.lock}</label>
+    <svg viewBox={`0 0 340 ${Math.max(1, Math.ceil(n / per)) * 92 + 6}`} className="cq-rx-svg" role="img" aria-label={seq} dir="ltr">
+      {Array.from({ length: Math.max(1, Math.ceil(n / per)) }, (_, r) => <g key={r} transform={`translate(0 ${r * 92})`}>
+        <text x="4" y="22" fontSize="8" fill="#8d9bb8">5′</text><text x="4" y="78" fontSize="8" fill="#8d9bb8">3′</text>
+        {seq.slice(r * per, r * per + per).split("").map((c, k) => {
+          const i = r * per + k, x = 34 + k * 30, d = comp[i], h = NA_HB(c, d);
+          return <g key={k}>
+            <g role="button" tabIndex={0} className="cq-na-b" onClick={() => cyc(i)} onKeyDown={(e) => { if (e.key === "Enter") cyc(i); }}>
+              <rect x={x - 12} y="8" width="24" height="22" rx="5" fill={NA_B[c].col + "44"} stroke={NA_B[c].col} />
+              <text x={x} y="24" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">{c}</text></g>
+            {h ? Array.from({ length: h }, (_, q) => <line key={q} x1={x - (h - 1) * 3 + q * 6} x2={x - (h - 1) * 3 + q * 6} y1="32" y2="56" stroke="#6FD3E8" strokeDasharray="2 2" />) : <text x={x} y="48" textAnchor="middle" fontSize="13" fill="#ff7b7b">✕</text>}
+            <rect x={x - 12} y="58" width="24" height="22" rx="5" fill={NA_B[d].col + "44"} stroke={h ? NA_B[d].col : "#ff7b7b"} strokeWidth={h ? 1 : 2} />
+            <text x={x} y="74" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">{d}</text>
+          </g>;
+        })}
+        <text x="330" y="22" textAnchor="end" fontSize="8" fill="#8d9bb8">3′</text><text x="330" y="78" textAnchor="end" fontSize="8" fill="#8d9bb8">5′</text>
+      </g>)}
+    </svg>
+    {n > 0 && <>
+      <p className="cq-mol-name" dir="ltr">{n} bp · {hb} H · GC {Math.round((100 * gcN) / n)} %</p>
+      <p className="cq-nz-txt">{hb} {T.hb} · {T.gc} <span dir="ltr">{Math.round((100 * gcN) / n)} %</span> · {T.tm} <span dir="ltr">≈ {Math.round(tm)} °C</span> <span className="cq-orb-lab">({n < 14 ? T.tmW : T.tmL})</span> <WiTag k="ext" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+      {mis > 0 && <p className="cq-mol-status hyp">{mis} {T.mis}</p>}
+    </>}
+    <p className="cq-nz-txt">{T.cov}</p>
+  </>);
+}
+function NaHelix({ T, seq }) {
+  const [t, setT] = useState(0), [run, setRun] = useState(true);
+  useEffect(() => { if (!run) return; let raf; const f = () => { setT((v) => v + 0.025); raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf); }, [run]);
+  const s = (seq || "ATGCGTAC").padEnd(21, seq || "ATGCGTAC").slice(0, 21);
+  const items = s.split("").map((c, i) => { const y = 14 + i * 9.2, a = (i * 2 * Math.PI) / 10.5 + t, x1 = 170 + Math.sin(a) * 70, x2 = 170 + Math.sin(a + Math.PI * 0.8) * 70, z = Math.cos(a); return { c, i, y, x1, x2, z }; });
+  return (<>
+    <p className="cq-lab-intro">{T.hIntro}</p>
+    <svg viewBox="0 0 340 214" className="cq-rx-svg" role="img" aria-label="ADN" dir="ltr">
+      {items.map((p) => <line key={"r" + p.i} x1={p.x1} y1={p.y} x2={p.x2} y2={p.y} stroke={NA_B[p.c].col} strokeWidth="3" opacity={0.45 + 0.35 * Math.abs(p.z)} />)}
+      <polyline points={items.map((p) => `${p.x1},${p.y}`).join(" ")} fill="none" stroke="#f2a64a" strokeWidth="4" strokeLinecap="round" />
+      <polyline points={items.map((p) => `${p.x2},${p.y}`).join(" ")} fill="none" stroke="#c9a7ff" strokeWidth="4" strokeLinecap="round" />
+    </svg>
+    <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => setRun(!run)}>{run ? "⏸" : "▶"}</button></div>
+    <ul className="cq-aa-lev">{T.hFacts.map((f, i) => <li key={i}>{f}</li>)}</ul>
+    <p className="cq-nrg-src">{T.hNote}</p>
+  </>);
+}
+function NaRna({ T, lang, seq }) {
+  const m = seq.replace(/T/g, "U"), cod = m.match(/.{3}/g) || [];
+  let stopped = false;
+  const aa = cod.map((c) => { if (stopped) return null; const a = naCodon(c); if (a === "*") stopped = true; return a; }).filter((x) => x !== null);
+  const name3 = (a) => (a === "*" ? "Stop" : (AA.find((x) => x[0] === a) || [])[1] || "?");
+  return (<>
+    <p className="cq-lab-intro">{T.rIntro}</p>
+    <p className="cq-nz-txt"><b>{T.coding}</b></p><p className="cq-mr-eq" dir="ltr">5′ {seq || "—"} 3′</p>
+    <p className="cq-nz-txt"><b>{T.mrna}</b></p><p className="cq-mr-eq" dir="ltr">5′ {m || "—"} 3′</p>
+    <p className="cq-nz-txt"><b>{T.prot}</b></p>
+    <div className="cq-na-cod" dir="ltr">{cod.slice(0, aa.length).map((c, i) => { const a = aa[i], cl = a === "*" ? null : (AA.find((x) => x[0] === a) || [])[2]; return <span key={i} style={{ borderColor: cl ? AA_COL[cl] : "#ff7b7b" }}><small>{c}</small><b>{name3(a)}</b></span>; })}</div>
+    {aa.includes("*") && <p className="cq-nz-txt">■ Stop = {T.stop}</p>}
+    <p className="cq-nz-txt">{T.start}</p>
+    <p className="cq-nz-txt">{T.rna}</p>
+    <p className="cq-nz-txt"><b>{T.enzT}</b></p>
+    <ul className="cq-aa-loc">{T.enz.map(([h, d]) => <li key={h}><span><b style={{ fontFamily: "inherit" }}>{h}</b> — {d}</span></li>)}</ul>
+    <p className="cq-nrg-src">{T.rNote}</p>
+  </>);
+}
+function NucleicLab({ L, lang, init }) {
+  const T = NA_TXT[lang] || NA_TXT.fr;
+  const [k, setK] = useState(init || "nt"), [seq, setSeq] = useState("ATGGCATTCGGA");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["nt", "ds", "helix", "rna"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{T.sub[x]}</button>)}</div>
+      {k === "nt" ? <NaNucleotide T={T} lang={lang} /> : k === "ds" ? <NaDouble T={T} lang={lang} seq={seq} setSeq={setSeq} /> : k === "helix" ? <NaHelix T={T} seq={seq} /> : <NaRna T={T} lang={lang} seq={seq} />}
+    </div>
+  );
+}
+
+/* ===================== Charges, loi de Coulomb, liaison ionique et liaison métallique ===================== */
+const CB_K = 8.988e9;
+const CB_TXT = {
+  fr: { tab: "Charges et cristaux", sub: { coul: "Loi de Coulomb", ion: "Liaison ionique", met: "Liaison métallique" },
+    cIntro: "Deux charges électriques s'attirent si elles sont de signes opposés et se repoussent si elles sont de même signe. Fais glisser la charge de droite, ou change les charges et le milieu.",
+    q1: "Charge q₁", q2: "Charge q₂", r: "Distance r", med: "Milieu", vac: "vide ou air", water: "eau (εr ≈ 80)",
+    att: "ATTRACTION", rep: "RÉPULSION", none: "aucune force (une charge est nulle)", F: "Force", law: "F = k·|q₁·q₂| / (εr·r²)",
+    dbl: "Double la distance : la force est divisée par 4. Divise-la par 2 : la force est multipliée par 4.",
+    wat: "Dans l'eau, la force entre deux charges est environ 80 fois plus faible que dans le vide : les molécules d'eau, polaires, s'orientent autour des charges et les « écrantent ». C'est pour cela que l'eau sépare les ions du sel.",
+    atom: "À l'échelle des ions, entre Na⁺ et Cl⁻ distants de 0,282 nm dans le sel, la force vaut environ 2,9 × 10⁻⁹ N : minuscule pour nous, mais énorme pour des particules aussi légères.",
+    limit: "La loi de Coulomb décrit des charges ponctuelles. Une liaison covalente, elle, ne se réduit pas à une attraction entre deux charges : elle vient du partage des électrons et s'explique par la mécanique quantique.",
+    iIntro: "Le sodium perd facilement son électron de valence, le chlore en capte un : il se forme des ions Na⁺ et Cl⁻, qui s'attirent et s'empilent en un cristal.",
+    steps: [["Na → Na⁺ + e⁻", "il faut fournir 496 kJ/mol (énergie d'ionisation)"], ["Cl + e⁻ → Cl⁻", "libère 349 kJ/mol (affinité électronique)"], ["Na⁺ + Cl⁻ → cristal", "libère 787 kJ/mol (énergie réticulaire) : c'est surtout elle qui rend le sel si stable"]],
+    lat: "Le cristal de chlorure de sodium", latT: "Chaque ion est entouré de 6 ions de charge opposée. Il n'y a pas de « molécule NaCl » : la formule indique seulement qu'il y a autant de Na⁺ que de Cl⁻.",
+    sphere: "Compact", ball: "Ions séparés", rad: "Rayons ioniques : Na⁺ 0,102 nm, Cl⁻ 0,181 nm ; distance Na⁺–Cl⁻ 0,282 nm.",
+    props: "Propriétés", pr: ["Fond à 801 °C : il faut rompre de nombreuses attractions fortes.", "Dur mais cassant : un choc décale les couches, des ions de même signe se retrouvent face à face et se repoussent.", "Ne conduit pas l'électricité à l'état solide (ions immobiles), mais conduit une fois fondu ou dissous (ions mobiles)."],
+    shift: "Décaler une couche", unshift: "Remettre en place", shiftT: "Décalée d'un cran, chaque ion se retrouve face à un ion de même signe : répulsion, le cristal se fend.",
+    dis: "Dissoudre dans l'eau", disT: "Les molécules d'eau entourent chaque ion : leur oxygène (δ−) se tourne vers Na⁺, leurs hydrogènes (δ+) vers Cl⁻. Ces interactions ion-dipôle arrachent les ions au cristal.",
+    mIntro: "Dans un métal, chaque atome libère un ou plusieurs électrons de valence. Les cations restent rangés en réseau, et les électrons libérés circulent dans tout le métal : une « mer d'électrons » qui tient les cations ensemble.",
+    volt: "Appliquer une tension", hit: "Frapper le métal", alloy: "Faire un alliage", reset: "Revenir",
+    voltT: "Les électrons libres dérivent vers la borne + : c'est le courant électrique. Ils transportent aussi la chaleur, d'où la bonne conductivité thermique.",
+    hitT: "Les couches de cations glissent les unes sur les autres sans se séparer, car la mer d'électrons les suit : le métal se déforme sans casser (malléable, ductile). Comparer avec le sel qui se fend.",
+    alloyT: "Des atomes de taille différente (ici plus gros) bloquent le glissement des couches : l'alliage est plus dur que le métal pur, comme le bronze (cuivre + étain) ou l'acier (fer + carbone).",
+    tbl: [["cuivre", "1 085 °C", "59,6"], ["aluminium", "660 °C", "37,7"], ["fer", "1 538 °C", "10,0"], ["argent", "962 °C", "63,0"]], tblH: ["Métal", "Fusion", "Conductivité (MS/m, 20 °C)"],
+    mNote: "Modèle de la « mer d'électrons » : simple et utile ; une description plus précise utilise les bandes d'énergie (mécanique quantique).",
+    ill: "Animation illustrative, pas une simulation des mouvements réels.", note: "k = 8,99 × 10⁹ N·m²/C² ; valeurs d'énergie et de propriétés : données mesurées usuelles." },
+  en: { tab: "Charges and crystals", sub: { coul: "Coulomb's law", ion: "Ionic bonding", met: "Metallic bonding" },
+    cIntro: "Two electric charges attract if their signs are opposite and repel if their signs are the same. Drag the right-hand charge, or change the charges and the medium.",
+    q1: "Charge q₁", q2: "Charge q₂", r: "Distance r", med: "Medium", vac: "vacuum or air", water: "water (εr ≈ 80)",
+    att: "ATTRACTION", rep: "REPULSION", none: "no force (one charge is zero)", F: "Force", law: "F = k·|q₁·q₂| / (εr·r²)",
+    dbl: "Double the distance: the force is divided by 4. Halve it: the force is multiplied by 4.",
+    wat: "In water, the force between two charges is about 80 times weaker than in vacuum: polar water molecules turn around the charges and “screen” them. This is why water separates the ions of salt.",
+    atom: "At the scale of ions, between Na⁺ and Cl⁻ 0.282 nm apart in salt, the force is about 2.9 × 10⁻⁹ N: tiny for us, but huge for such light particles.",
+    limit: "Coulomb's law describes point charges. A covalent bond is not just an attraction between two charges: it comes from sharing electrons and is explained by quantum mechanics.",
+    iIntro: "Sodium easily loses its valence electron and chlorine captures one: Na⁺ and Cl⁻ ions form, attract each other and stack into a crystal.",
+    steps: [["Na → Na⁺ + e⁻", "requires 496 kJ/mol (ionisation energy)"], ["Cl + e⁻ → Cl⁻", "releases 349 kJ/mol (electron affinity)"], ["Na⁺ + Cl⁻ → crystal", "releases 787 kJ/mol (lattice energy): this is mostly what makes salt so stable"]],
+    lat: "The sodium chloride crystal", latT: "Each ion is surrounded by 6 ions of opposite charge. There is no “NaCl molecule”: the formula only says there are as many Na⁺ as Cl⁻.",
+    sphere: "Space-filling", ball: "Separated ions", rad: "Ionic radii: Na⁺ 0.102 nm, Cl⁻ 0.181 nm; Na⁺–Cl⁻ distance 0.282 nm.",
+    props: "Properties", pr: ["Melts at 801 °C: many strong attractions must be broken.", "Hard but brittle: a blow shifts the layers, ions of the same sign end up face to face and repel.", "Does not conduct electricity as a solid (ions fixed), but conducts when molten or dissolved (mobile ions)."],
+    shift: "Shift a layer", unshift: "Put it back", shiftT: "Shifted by one step, each ion faces an ion of the same sign: repulsion, the crystal splits.",
+    dis: "Dissolve in water", disT: "Water molecules surround each ion: their oxygen (δ−) turns toward Na⁺, their hydrogens (δ+) toward Cl⁻. These ion-dipole interactions pull the ions out of the crystal.",
+    mIntro: "In a metal, each atom releases one or more valence electrons. The cations stay arranged in a lattice and the released electrons move through the whole metal: a “sea of electrons” that holds the cations together.",
+    volt: "Apply a voltage", hit: "Hit the metal", alloy: "Make an alloy", reset: "Reset",
+    voltT: "Free electrons drift towards the + terminal: this is electric current. They also carry heat, hence good thermal conductivity.",
+    hitT: "Layers of cations slide over each other without separating, because the electron sea follows them: the metal bends without breaking (malleable, ductile). Compare with salt, which splits.",
+    alloyT: "Atoms of a different size (here larger) block the sliding of layers: the alloy is harder than the pure metal, like bronze (copper + tin) or steel (iron + carbon).",
+    tbl: [["copper", "1,085 °C", "59.6"], ["aluminium", "660 °C", "37.7"], ["iron", "1,538 °C", "10.0"], ["silver", "962 °C", "63.0"]], tblH: ["Metal", "Melting", "Conductivity (MS/m, 20 °C)"],
+    mNote: "“Electron sea” model: simple and useful; a more precise description uses energy bands (quantum mechanics).",
+    ill: "Illustrative animation, not a simulation of real motion.", note: "k = 8.99 × 10⁹ N·m²/C²; energy and property values: usual measured data." },
+  ar: { tab: "الشحنات والبلّورات", sub: { coul: "قانون كولوم", ion: "الرابطة الأيونية", met: "الرابطة الفلزية" },
+    cIntro: "تتجاذب شحنتان كهربائيتان إن اختلفت إشارتاهما وتتنافران إن تماثلتا. اسحب الشحنة اليمنى، أو غيّر الشحنتين والوسط.",
+    q1: "الشحنة q₁", q2: "الشحنة q₂", r: "المسافة r", med: "الوسط", vac: "فراغ أو هواء", water: "ماء (εr ≈ 80)",
+    att: "تجاذب", rep: "تنافر", none: "لا قوّة (إحدى الشحنتين منعدمة)", F: "القوّة", law: "F = k·|q₁·q₂| / (εr·r²)",
+    dbl: "ضاعف المسافة: تُقسم القوّة على 4. اقسمها على 2: تُضرب القوّة في 4.",
+    wat: "في الماء تكون القوّة بين شحنتين أضعف بنحو 80 مرّة منها في الفراغ: تتوجّه جزيئات الماء القطبية حول الشحنات و«تحجبها». لذلك يفصل الماء أيونات الملح.",
+    atom: "على مستوى الأيونات، بين Na⁺ وCl⁻ المتباعدين بـ0,282 nm في الملح، تبلغ القوّة نحو ‎2,9 × 10⁻⁹ N: ضئيلة بالنسبة إلينا لكنها هائلة لجسيمات بهذه الخفّة.",
+    limit: "يصف قانون كولوم شحنات نقطية. أمّا الرابطة التساهمية فلا تُختزل في تجاذب بين شحنتين: إنها ناتجة عن تقاسم الإلكترونات وتفسّرها ميكانيكا الكم.",
+    iIntro: "يفقد الصوديوم بسهولة إلكترون تكافئه، ويلتقط الكلور إلكترونًا: تتكوّن أيونات Na⁺ وCl⁻ فتتجاذب وتتراصّ في بلّورة.",
+    steps: [["Na → Na⁺ + e⁻", "يتطلّب 496 kJ/mol (طاقة التأيّن)"], ["Cl + e⁻ → Cl⁻", "يحرّر 349 kJ/mol (الألفة الإلكترونية)"], ["Na⁺ + Cl⁻ ← بلّورة", "يحرّر 787 kJ/mol (طاقة الشبكة): وهي أساسًا ما يجعل الملح شديد الاستقرار"]],
+    lat: "بلّورة كلوريد الصوديوم", latT: "يحيط بكل أيون 6 أيونات معاكسة الشحنة. لا توجد «جزيئة NaCl»: الصيغة تعني فقط أن عدد Na⁺ يساوي عدد Cl⁻.",
+    sphere: "متراصّ", ball: "أيونات منفصلة", rad: "الأنصاف الأيونية: Na⁺ 0,102 nm، Cl⁻ 0,181 nm؛ المسافة Na⁺–Cl⁻ 0,282 nm.",
+    props: "الخصائص", pr: ["ينصهر عند 801 °C: يلزم كسر تجاذبات قويّة كثيرة.", "صلب لكنه هشّ: الصدمة تزيح الطبقات فتتقابل أيونات متماثلة الإشارة وتتنافر.", "لا يوصل الكهرباء صلبًا (أيونات ثابتة)، لكنه يوصلها منصهرًا أو مذابًا (أيونات متحرّكة)."],
+    shift: "أزِح طبقة", unshift: "أعِدها", shiftT: "بعد إزاحة خطوة واحدة يقابل كلُّ أيون أيونًا من إشارته: تنافر فتنشقّ البلّورة.",
+    dis: "أذِب في الماء", disT: "تحيط جزيئات الماء بكل أيون: يتّجه أكسجينها (δ−) نحو Na⁺ وهيدروجيناتها (δ+) نحو Cl⁻. وهذه التفاعلات أيون-ثنائي قطب تنتزع الأيونات من البلّورة.",
+    mIntro: "في الفلز تحرّر كل ذرّة إلكترونًا أو أكثر من إلكترونات تكافئها. تبقى الكاتيونات مرتّبة في شبكة، وتتنقّل الإلكترونات المحرّرة في الفلز كلّه: «بحر إلكترونات» يمسك الكاتيونات معًا.",
+    volt: "طبّق توتّرًا", hit: "اطرق الفلز", alloy: "اصنع سبيكة", reset: "عُد",
+    voltT: "تنجرف الإلكترونات الحرّة نحو القطب +: إنه التيار الكهربائي. وهي تنقل الحرارة أيضًا، ومن هنا جودة التوصيل الحراري.",
+    hitT: "تنزلق طبقات الكاتيونات بعضها فوق بعض دون أن تنفصل لأن بحر الإلكترونات يتبعها: يتشوّه الفلز دون أن ينكسر (قابل للطرق والسحب). قارِن بالملح الذي ينشقّ.",
+    alloyT: "ذرّات مختلفة الحجم (هنا أكبر) تعيق انزلاق الطبقات: السبيكة أصلد من الفلز النقي، مثل البرونز (نحاس + قصدير) أو الفولاذ (حديد + كربون).",
+    tbl: [["النحاس", "1 085 °C", "59,6"], ["الألومنيوم", "660 °C", "37,7"], ["الحديد", "1 538 °C", "10,0"], ["الفضّة", "962 °C", "63,0"]], tblH: ["الفلز", "الانصهار", "الموصلية (MS/m، 20 °C)"],
+    mNote: "نموذج «بحر الإلكترونات»: بسيط ومفيد؛ ويستعمل الوصفُ الأدقّ نطاقاتِ الطاقة (ميكانيكا الكم).",
+    ill: "حركة توضيحية، لا محاكاة للحركات الحقيقية.", note: "k = 8,99 × 10⁹ N·m²/C² ؛ قيم الطاقة والخصائص: بيانات مُقاسة معتادة." },
+};
+const cbFmtF = (F, lang) => { if (!isFinite(F) || F === 0) return "0 N"; const e = Math.floor(Math.log10(F)), m = F / Math.pow(10, e); return (e >= -2 && e < 4 ? F.toPrecision(3) : m.toFixed(2) + " × 10" + String(e).replace("-", "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d])).replace(".", lang === "en" ? "." : ",") + " N"; };
+function CbCoulomb({ T, lang }) {
+  const [q1, setQ1] = useState(3), [q2, setQ2] = useState(-3), [r, setR] = useState(4), [er, setEr] = useState(1);
+  const svg = useRef(null), drag = useRef(false);
+  const F = q1 && q2 ? (CB_K * Math.abs(q1 * q2) * 1e-12) / (er * Math.pow(r / 100, 2)) : 0, att = q1 * q2 < 0;
+  const X1 = 70, X2 = 70 + r * 25, len = F ? Math.min(60, 10 + 12 * Math.log10(1 + F)) : 0;
+  const mv = (e) => { if (!drag.current || !svg.current) return; const p = svg.current.getBoundingClientRect(), x = ((e.clientX - p.left) / p.width) * 340; setR(Math.max(1, Math.min(10, Math.round((x - 70) / 2.5) / 10))); };
+  const qc = (q) => (q > 0 ? "#ff7b7b" : q < 0 ? "#6fa8ff" : "#8d9bb8"), qs = (q) => (q > 0 ? "+" + q : q < 0 ? "−" + Math.abs(q) : "0");
+  const arrow = (x, dir, key) => <g key={key}><line x1={x} y1="70" x2={x + dir * len} y2="70" stroke="#E8C778" strokeWidth="3" /><polygon points={`${x + dir * (len + 8)},70 ${x + dir * len},64 ${x + dir * len},76`} fill="#E8C778" /></g>;
+  const pts = Array.from({ length: 46 }, (_, k) => 1 + k * 0.2).map((d) => { const f = q1 && q2 ? (CB_K * Math.abs(q1 * q2) * 1e-12) / (er * Math.pow(d / 100, 2)) : 0; const fm = q1 && q2 ? (CB_K * 25e-12) / Math.pow(0.01, 2) : 1; return `${30 + (d - 1) * 33},${150 - (f / fm) * 110}`; }).join(" ");
+  const fMax = (CB_K * 25e-12) / Math.pow(0.01, 2);
+  const sl = (lab, v, set, min, max, step, unit) => <label className="cq-po-rot"><span>{lab}</span><input type="range" min={min} max={max} step={step} value={v} onChange={(e) => set(+e.target.value)} aria-label={lab} /><b dir="ltr">{unit(v)}</b></label>;
+  return (<>
+    <p className="cq-lab-intro">{T.cIntro}</p>
+    <svg ref={svg} viewBox="0 0 340 120" className="cq-rx-svg cq-cb-svg" role="img" aria-label={T.law} dir="ltr" onPointerMove={mv} onPointerUp={() => (drag.current = false)} onPointerLeave={() => (drag.current = false)}>
+      {er > 1 && Array.from({ length: 14 }, (_, k) => <text key={k} x={20 + ((k * 47) % 300)} y={20 + ((k * 29) % 90)} fontSize="9" fill="#6FD3E866">H₂O</text>)}
+      <line x1={X1} y1="100" x2={X2} y2="100" stroke="#8d9bb8" /><text x={(X1 + X2) / 2} y="114" textAnchor="middle" fontSize="10" fill="#c9d3ea">{String(r).replace(".", lang === "en" ? "." : ",")} cm</text>
+      {len > 0 && arrow(X1 + (att ? 22 : -22), att ? 1 : -1, "a1")}{len > 0 && arrow(X2 + (att ? -22 : 22), att ? -1 : 1, "a2")}
+      <circle cx={X1} cy="70" r="20" fill={qc(q1)} /><text x={X1} y="75" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">{qs(q1)}</text>
+      <g style={{ cursor: "grab", touchAction: "none" }} onPointerDown={(e) => { drag.current = true; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er2) {} }}>
+        <circle cx={X2} cy="70" r="24" fill="transparent" /><circle cx={X2} cy="70" r="20" fill={qc(q2)} /><text x={X2} y="75" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">{qs(q2)}</text>
+        <text x={X2} y="40" textAnchor="middle" fontSize="9" fill="#8d9bb8">⇆</text></g>
+    </svg>
+    <p className={"cq-mol-status " + (F ? (att ? "ok" : "hyp") : "")} aria-live="polite">{F ? (att ? T.att : T.rep) : T.none} · {T.F} <span dir="ltr">≈ {cbFmtF(F, lang)}</span></p>
+    {sl(T.q1, q1, setQ1, -5, 5, 1, (v) => qs(v) + " µC")}
+    {sl(T.q2, q2, setQ2, -5, 5, 1, (v) => qs(v) + " µC")}
+    {sl(T.r, r, setR, 1, 10, 0.1, (v) => String(v).replace(".", lang === "en" ? "." : ",") + " cm")}
+    <div className="cq-rx-row cq-wi-btns"><span className="cq-orb-lab">{T.med}</span>{[[1, T.vac], [80, T.water]].map(([v, l]) => <button key={v} type="button" className={"cq-orb-btn" + (er === v ? " on" : "")} aria-pressed={er === v} onClick={() => setEr(v)}>{l}</button>)}</div>
+    <svg viewBox="0 0 340 170" className="cq-rx-svg" role="img" aria-label="F(r)" dir="ltr">
+      <line x1="30" y1="150" x2="330" y2="150" stroke="#ffffff40" /><line x1="30" y1="150" x2="30" y2="20" stroke="#ffffff40" />
+      <polyline points={pts} fill="none" stroke="#E8C778" strokeWidth="2" />
+      {F > 0 && <circle cx={30 + (r - 1) * 33} cy={150 - (F / fMax) * 110} r="5" fill="#fff" />}
+      <text x="330" y="164" textAnchor="end" fontSize="9" fill="#8d9bb8">r (cm)</text><text x="34" y="20" fontSize="9" fill="#8d9bb8">F</text>
+      {[1, 2, 4, 6, 8, 10].map((d) => <text key={d} x={30 + (d - 1) * 33} y="162" textAnchor="middle" fontSize="8.5" fill="#8d9bb8">{d}</text>)}
+    </svg>
+    <p className="cq-mr-eq" dir="ltr" style={{ textAlign: "center" }}>{T.law}</p>
+    <p className="cq-nz-txt">{T.dbl}</p>
+    {er > 1 && <p className="cq-nz-txt">{T.wat}</p>}
+    <p className="cq-nz-txt">{T.atom} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+    <p className="cq-nrg-src">{T.limit}</p>
+  </>);
+}
+function cbNaCl(compact) {
+  const a = 2.82, atoms = [];
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (let k = -1; k <= 1; k++) {
+    const na = (i + j + k + 3) % 2 === 0;
+    atoms.push({ x: i * a, y: j * a, z: k * a, el: na ? "Na" : "Cl", color: na ? "#ab5cf2" : "#3fcf6a", vdw: na ? 1.02 : 1.81, ball: compact ? (na ? 1.02 : 1.81) : na ? 0.45 : 0.8 });
+  }
+  return { atoms, bonds: [] };
+}
+function CbLattice({ T, L }) {
+  const box = useRef(null), vw = useRef(null), [st, setSt] = useState(() => (canWebGL() ? "loading" : "fail")), [cmp, setCmp] = useState(false);
+  const model = useMemo(() => cbNaCl(cmp), [cmp]), mref = useRef(model); mref.current = model;
+  useEffect(() => {
+    if (st === "fail") return; let alive = true;
+    loadCQ3D().then((lib) => { if (!alive || !box.current) return; if (!lib.supported()) { setSt("fail"); return; }
+      try { vw.current = lib.create(box.current, { lowPower: lowPowerDevice(), onLost: () => setSt("fail"), style: "ballstick", noSelect: true, margin: 1.05 }); vw.current.setModel(mref.current, "ballstick"); vw.current.setAutoRotate(true); setSt("ok"); } catch (e) { setSt("fail"); } }).catch(() => { if (alive) setSt("fail"); });
+    return () => { alive = false; if (vw.current) { try { vw.current.dispose(); } catch (e) {} vw.current = null; } };
+  }, [st === "fail"]);
+  useEffect(() => { if (vw.current) vw.current.setModel(model, "ballstick", true); }, [model, st]);
+  return (<>
+    {st === "fail" ? <VsSvg model={model} label={T.lat} /> : <div className="cq-gl-wrap"><div className="cq-gl cq-vs-gl" ref={box} role="img" aria-label={T.lat}>{st === "loading" && <div className="cq-gl-load">{L.g3Loading}</div>}</div></div>}
+    <div className="cq-rx-row cq-wi-btns">{[[false, T.ball], [true, T.sphere]].map(([v, l]) => <button key={l} type="button" className={"cq-orb-btn" + (cmp === v ? " on" : "")} aria-pressed={cmp === v} onClick={() => setCmp(v)}>{l}</button>)}</div>
+  </>);
+}
+function CbIonic({ T, L, lang }) {
+  const [shift, setShift] = useState(false), [dis, setDis] = useState(false);
+  const grid = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) grid.push({ r, c, na: (r + c) % 2 === 0 });
+  return (<>
+    <p className="cq-lab-intro">{T.iIntro}</p>
+    <ol className="cq-aa-lev">{T.steps.map(([e, t], i) => <li key={i}><b dir="ltr">{e}</b><span>{t}</span></li>)}</ol>
+    <p className="cq-mol-name">{T.lat}</p>
+    <CbLattice T={T} L={L} />
+    <p className="cq-nz-txt">{T.latT} {T.rad} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+    <p className="cq-nz-txt"><b>{T.props}</b></p>
+    <ul className="cq-aa-lev">{T.pr.map((p, i) => <li key={i}>{p}</li>)}</ul>
+    <svg viewBox="0 0 340 170" className="cq-rx-svg" role="img" aria-label={T.shift} dir="ltr">
+      {dis && [[30, 20], [300, 24], [40, 150], [304, 150], [170, 160]].map(([x, y], k) => <g key={k} transform={`translate(${x} ${y})`}><circle r="6" fill="#ff5a5a" /><circle cx="-5" cy="5" r="3" fill="#e8eef8" /><circle cx="5" cy="5" r="3" fill="#e8eef8" /></g>)}
+      {grid.map((g, i) => {
+        const out = dis && (i === 0 || i === 5 || i === 23), sx = shift && g.r < 2 ? 40 : 0;
+        const x = 70 + g.c * 40 + sx + (out ? (g.c < 3 ? -40 : 40) : 0), y = 40 + g.r * 30 + (out ? (g.r < 2 ? -18 : 18) : 0);
+        const bad = shift && g.r === 1;
+        return <g key={i} style={{ transition: "transform .8s" }} transform={`translate(${x} ${y})`}>
+          {out && [0, 1, 2, 3].map((q) => { const a = (q * Math.PI) / 2 + 0.6, ox = Math.cos(a) * 22, oy = Math.sin(a) * 22; return <g key={q} transform={`translate(${ox} ${oy}) rotate(${(a * 180) / Math.PI + (g.na ? 0 : 180)})`}><circle r="5" fill="#ff5a5a" /><circle cx="5" cy="-4" r="2.6" fill="#e8eef8" /><circle cx="5" cy="4" r="2.6" fill="#e8eef8" /></g>; })}
+          <circle r={g.na ? 9 : 13} fill={g.na ? "#ab5cf2" : "#3fcf6a"} stroke={bad ? "#ff7b7b" : "none"} strokeWidth="2" />
+          <text y="4" textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">{g.na ? "+" : "−"}</text></g>;
+      })}
+      {shift && <line x1="50" x2="310" y1="85" y2="85" stroke="#ff7b7b" strokeDasharray="5 4" />}
+    </svg>
+    <div className="cq-rx-row">
+      <button type="button" className="cq-lab-go" onClick={() => { setShift(!shift); setDis(false); }}>{shift ? "↺ " + T.unshift : "🔨 " + T.shift}</button>
+      <button type="button" className="cq-anim-btn" onClick={() => { setDis(!dis); setShift(false); }}>{dis ? "↺ " + T.reset : "💧 " + T.dis}</button>
+    </div>
+    {shift && <p className="cq-nz-txt">{T.shiftT}</p>}
+    {dis && <p className="cq-nz-txt">{T.disT}</p>}
+    <p className="cq-nrg-src">{T.ill} {T.note}</p>
+  </>);
+}
+function CbMetal({ T, lang }) {
+  const [mode, setMode] = useState(null), [t, setT] = useState(0);
+  useEffect(() => { let raf; const f = () => { setT((v) => v + 1); raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf); }, []);
+  const ions = []; for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) ions.push({ r, c });
+  const big = (i) => mode === "alloy" && [5, 10, 16, 22].includes(i);
+  const el = Array.from({ length: 34 }, (_, k) => {
+    const sd = k * 97.13, x0 = (sd * 7.31) % 300, y0 = 22 + ((sd * 3.17) % 124);
+    const drift = mode === "volt" ? (t * 1.2 + x0) % 300 : x0 + Math.sin(t / 23 + k) * 14;
+    return [20 + ((drift % 300) + 300) % 300, y0 + Math.cos(t / 17 + k * 1.7) * 9];
+  });
+  return (<>
+    <p className="cq-lab-intro">{T.mIntro}</p>
+    <svg viewBox="0 0 340 170" className="cq-rx-svg" role="img" aria-label={T.sub.met} dir="ltr">
+      <rect x="10" y="10" width="320" height="150" rx="10" fill="#E8C77812" />
+      {ions.map((p, i) => { const sx = mode === "hit" && p.r < 2 ? 22 : 0; return <g key={i} style={{ transition: "transform .8s" }} transform={`translate(${45 + p.c * 42 + sx} ${30 + p.r * 37})`}><circle r={big(i) ? 17 : 13} fill={big(i) ? "#c08a5a" : "#d9a441"} /><text y="4" textAnchor="middle" fontSize="11" fontWeight="700" fill="#1b1f2e">+</text></g>; })}
+      {el.map(([x, y], k) => <circle key={k} cx={x} cy={y} r="3" fill="#6FD3E8" />)}
+      {mode === "volt" && <><text x="16" y="88" fontSize="16" fill="#ff7b7b">−</text><text x="318" y="88" fontSize="16" fill="#5fd39b">+</text></>}
+    </svg>
+    <div className="cq-rx-row">
+      {[["volt", "⚡ " + T.volt], ["hit", "🔨 " + T.hit], ["alloy", "⚙ " + T.alloy]].map(([k, l]) => <button key={k} type="button" className={"cq-orb-btn" + (mode === k ? " on" : "")} aria-pressed={mode === k} onClick={() => setMode(mode === k ? null : k)}>{l}</button>)}
+    </div>
+    {mode && <p className="cq-nz-txt">{T[mode + "T"]}</p>}
+    <div className="cq-mol-table-wrap"><table className="cq-cb-tbl"><thead><tr>{T.tblH.map((h) => <th key={h}>{h}</th>)}</tr></thead><tbody>{T.tbl.map((r) => <tr key={r[0]}>{r.map((c, i) => <td key={i} dir={i ? "ltr" : undefined}>{c}</td>)}</tr>)}</tbody></table></div>
+    <p className="cq-nrg-src">{T.mNote} {T.ill}</p>
+  </>);
+}
+/* ===================== Ions dans l'eau (conductivité) et ions dans les nerfs ===================== */
+const IO_TXT = {
+  fr: { sub: { aq: "Ions dans l'eau", nrv: "Ions et nerfs" },
+    aIntro: "Deux électrodes reliées à une pile et à une ampoule plongent dans un liquide. L'ampoule ne s'allume que si des particules chargées peuvent se déplacer d'une électrode à l'autre.",
+    subs: { pure: "Eau pure", sugar: "Eau sucrée", salt: "Eau salée", vin: "Vinaigre", solid: "Sel solide", molten: "Sel fondu (801 °C)" },
+    ex: {
+      pure: "L'eau pure ne contient presque pas d'ions : environ 1 molécule sur 550 millions seulement est ionisée (H₃O⁺ et HO⁻). Elle conduit très mal.",
+      sugar: "Le sucre se dissout, mais ses molécules restent entières et neutres : aucune charge ne se déplace.",
+      salt: "Le sel se sépare en ions Na⁺ et Cl⁻ entourés d'eau. Les Na⁺ migrent vers la borne −, les Cl⁻ vers la borne + : c'est le courant. Plus il y a de sel, mieux la solution conduit.",
+      vin: "L'acide éthanoïque ne s'ionise qu'en petite partie (environ 0,5 % des molécules) : peu d'ions, l'ampoule brille faiblement. C'est un électrolyte faible.",
+      solid: "Le sel solide contient des ions, mais ils sont bloqués dans le cristal : rien ne circule.",
+      molten: "Fondu, le cristal se défait : les ions deviennent mobiles et le sel conduit très bien. C'est par électrolyse du sel fondu qu'on fabrique le sodium métallique." },
+    conc: "Sel dissous", sea: "L'eau de mer contient environ 35 g de sels par litre.", kappa: "Conductivité",
+    on: "L'ampoule s'allume.", dim: "L'ampoule brille faiblement.", off: "L'ampoule reste éteinte.",
+    rule: "Règle : un liquide conduit le courant s'il contient des ions libres de se déplacer. On l'appelle un électrolyte.",
+    aNote: "Valeurs à 25 °C : eau pure, vinaigre et sel fondu mesurés ; eau salée calculée par la loi de Kohlrausch étendue (écart inférieur à 2 % avec les tables). Animation illustrative.",
+    nIntro: "Une cellule nerveuse fonctionne comme une petite pile : l'intérieur est négatif par rapport à l'extérieur, d'environ −70 mV. Cette tension vient des ions Na⁺ et K⁺, répartis différemment de part et d'autre de la membrane.",
+    th: ["Ion", "Dehors (mmol/L)", "Dedans (mmol/L)", "Équilibre (mV)"],
+    nernst: "Chaque ion pousse la tension vers sa propre valeur d'équilibre (équation de Nernst). Au repos, la membrane laisse surtout passer K⁺ : la tension est proche de celle du potassium.",
+    rest: "Tension de repos", ko: "K⁺ à l'extérieur",
+    koT: "Plus il y a de K⁺ à l'extérieur, moins l'intérieur est négatif : la cellule devient d'abord plus excitable, puis cesse de fonctionner. C'est pourquoi le taux de potassium du sang est étroitement contrôlé.",
+    stim: "Envoyer un stimulus", block: "Bloquer les canaux Na⁺", unblock: "Débloquer",
+    apT: "Influx nerveux (potentiel d'action) : les canaux Na⁺ s'ouvrent, Na⁺ entre et l'intérieur devient positif ; puis les canaux K⁺ s'ouvrent, K⁺ sort et la tension redescend, un peu sous le repos. Le tout dure environ 2 ms.",
+    blockT: "Canaux Na⁺ bloqués : Na⁺ ne peut pas entrer, il n'y a pas d'influx. Certains anesthésiques locaux et la tétrodotoxine du poisson-globe agissent ainsi.",
+    pump: "La pompe Na⁺/K⁺", pumpT: "Une protéine de la membrane utilise 1 ATP pour faire sortir 3 Na⁺ et entrer 2 K⁺. Elle entretient les différences de concentration. Elle consomme une part importante de l'énergie de l'organisme au repos (de l'ordre de 20 %), et davantage dans le cerveau.",
+    stop: "Arrêter la pompe", restart: "Relancer la pompe",
+    stopT: "Sans pompe, les ions fuient peu à peu selon leurs gradients : les concentrations s'égalisent et la tension de repos disparaît. La cellule ne peut plus envoyer d'influx.",
+    outside: "dehors", inside: "dedans (cellule)", time: "temps (ms)",
+    nNote: "Modèle simplifié : tension calculée par l'équation de Goldman-Hodgkin-Katz à 37 °C, avec des perméabilités qui varient selon un profil imposé (ce n'est pas un modèle de Hodgkin-Huxley). Concentrations : valeurs usuelles pour un neurone de mammifère. Arrêt de la pompe : temps fortement accéléré. Contenu éducatif, sans valeur médicale." },
+  en: { sub: { aq: "Ions in water", nrv: "Ions and nerves" },
+    aIntro: "Two electrodes connected to a battery and a bulb dip into a liquid. The bulb lights up only if charged particles can move from one electrode to the other.",
+    subs: { pure: "Pure water", sugar: "Sugar water", salt: "Salt water", vin: "Vinegar", solid: "Solid salt", molten: "Molten salt (801 °C)" },
+    ex: {
+      pure: "Pure water contains almost no ions: only about 1 molecule in 550 million is ionised (H₃O⁺ and HO⁻). It conducts very poorly.",
+      sugar: "Sugar dissolves, but its molecules stay whole and neutral: no charge moves.",
+      salt: "Salt splits into Na⁺ and Cl⁻ ions surrounded by water. Na⁺ moves towards the − terminal, Cl⁻ towards the + terminal: that is the current. The more salt, the better the solution conducts.",
+      vin: "Ethanoic acid ionises only slightly (about 0.5% of the molecules): few ions, the bulb glows faintly. It is a weak electrolyte.",
+      solid: "Solid salt contains ions, but they are locked in the crystal: nothing flows.",
+      molten: "When molten, the crystal comes apart: the ions become mobile and the salt conducts very well. Metallic sodium is made by electrolysis of molten salt." },
+    conc: "Dissolved salt", sea: "Seawater contains about 35 g of salts per litre.", kappa: "Conductivity",
+    on: "The bulb lights up.", dim: "The bulb glows faintly.", off: "The bulb stays off.",
+    rule: "Rule: a liquid conducts current if it contains ions that are free to move. It is called an electrolyte.",
+    aNote: "Values at 25 °C: pure water, vinegar and molten salt measured; salt water computed with the extended Kohlrausch law (within 2% of tabulated values). Illustrative animation.",
+    nIntro: "A nerve cell works like a small battery: the inside is negative compared with the outside, by about −70 mV. This voltage comes from Na⁺ and K⁺ ions, distributed differently on each side of the membrane.",
+    th: ["Ion", "Outside (mmol/L)", "Inside (mmol/L)", "Equilibrium (mV)"],
+    nernst: "Each ion pulls the voltage towards its own equilibrium value (Nernst equation). At rest, the membrane mostly lets K⁺ through: the voltage is close to that of potassium.",
+    rest: "Resting voltage", ko: "K⁺ outside",
+    koT: "The more K⁺ outside, the less negative the inside: the cell first becomes more excitable, then stops working. This is why blood potassium is tightly controlled.",
+    stim: "Send a stimulus", block: "Block Na⁺ channels", unblock: "Unblock",
+    apT: "Nerve impulse (action potential): Na⁺ channels open, Na⁺ enters and the inside becomes positive; then K⁺ channels open, K⁺ leaves and the voltage falls back, slightly below rest. It all lasts about 2 ms.",
+    blockT: "Na⁺ channels blocked: Na⁺ cannot enter, there is no impulse. Some local anaesthetics and pufferfish tetrodotoxin work this way.",
+    pump: "The Na⁺/K⁺ pump", pumpT: "A membrane protein uses 1 ATP to push 3 Na⁺ out and bring 2 K⁺ in. It maintains the concentration differences. It uses a large share of the body's resting energy (around 20%), and more in the brain.",
+    stop: "Stop the pump", restart: "Restart the pump",
+    stopT: "Without the pump, ions slowly leak down their gradients: the concentrations even out and the resting voltage disappears. The cell can no longer send impulses.",
+    outside: "outside", inside: "inside (cell)", time: "time (ms)",
+    nNote: "Simplified model: voltage computed with the Goldman-Hodgkin-Katz equation at 37 °C, with permeabilities following an imposed profile (not a Hodgkin-Huxley model). Concentrations: usual values for a mammalian neuron. Pump stop: time greatly accelerated. Educational content, not medical advice." },
+  ar: { sub: { aq: "الأيونات في الماء", nrv: "الأيونات والأعصاب" },
+    aIntro: "قطبان موصولان ببطارية ومصباح يُغمَسان في سائل. لا يضيء المصباح إلا إذا استطاعت جسيمات مشحونة أن تنتقل من قطب إلى آخر.",
+    subs: { pure: "ماء نقي", sugar: "ماء مُحلّى", salt: "ماء مالح", vin: "خلّ", solid: "ملح صلب", molten: "ملح منصهر (801 °C)" },
+    ex: {
+      pure: "لا يحتوي الماء النقي تقريبًا على أيونات: جزيء واحد فقط من نحو 550 مليونًا متأيّن (H₃O⁺ وHO⁻). فهو موصل رديء جدًّا.",
+      sugar: "يذوب السكّر لكن جزيئاته تبقى كاملة ومتعادلة: لا تنتقل أي شحنة.",
+      salt: "ينفصل الملح إلى أيونات Na⁺ وCl⁻ يحيط بها الماء. تهاجر Na⁺ نحو القطب − وCl⁻ نحو القطب +: هذا هو التيار. كلّما زاد الملح زادت الموصلية.",
+      vin: "لا يتأيّن حمض الإيثانويك إلا جزئيًّا (نحو 0,5 % من الجزيئات): أيونات قليلة، فيضيء المصباح ضعيفًا. إنه إلكتروليت ضعيف.",
+      solid: "يحتوي الملح الصلب على أيونات، لكنها مقيّدة في البلّورة: لا شيء يتحرّك.",
+      molten: "عند الانصهار تتفكّك البلّورة: تصبح الأيونات حرّة الحركة فيوصل الملح جيّدًا. وبالتحليل الكهربائي للملح المنصهر يُصنَع الصوديوم الفلزي." },
+    conc: "الملح المذاب", sea: "يحتوي ماء البحر على نحو 35 g من الأملاح في اللتر.", kappa: "الموصلية",
+    on: "يضيء المصباح.", dim: "يضيء المصباح ضعيفًا.", off: "يبقى المصباح مطفأً.",
+    rule: "القاعدة: يوصل السائل التيار إذا احتوى على أيونات حرّة الحركة. ويُسمّى إلكتروليتًا.",
+    aNote: "قيم عند 25 °C: الماء النقي والخلّ والملح المنصهر مُقاسة؛ والماء المالح محسوب بقانون كولراوش الموسَّع (فرق أقل من 2 % عن الجداول). تحريك توضيحي.",
+    nIntro: "تعمل الخلية العصبية كبطارية صغيرة: داخلها سالب بالنسبة إلى خارجها بنحو ‎−70 mV. يأتي هذا الجهد من أيونات Na⁺ وK⁺ الموزّعة توزيعًا مختلفًا على جانبي الغشاء.",
+    th: ["الأيون", "الخارج (mmol/L)", "الداخل (mmol/L)", "التوازن (mV)"],
+    nernst: "يدفع كل أيون الجهدَ نحو قيمة توازنه الخاصة (معادلة نيرنست). في الراحة يسمح الغشاء بمرور K⁺ أساسًا: فيقترب الجهد من جهد البوتاسيوم.",
+    rest: "جهد الراحة", ko: "K⁺ في الخارج",
+    koT: "كلّما زاد K⁺ في الخارج قلّت سالبية الداخل: تصبح الخلية أوّلًا أكثر قابلية للتهيّج ثم تتوقّف عن العمل. لذلك يُضبط بوتاسيوم الدم بدقّة.",
+    stim: "أرسل منبّهًا", block: "احجب قنوات Na⁺", unblock: "أزل الحجب",
+    apT: "السيالة العصبية (جهد الفعل): تنفتح قنوات Na⁺ فيدخل Na⁺ ويصبح الداخل موجبًا؛ ثم تنفتح قنوات K⁺ فيخرج K⁺ وينخفض الجهد إلى ما دون الراحة قليلًا. ويستغرق ذلك نحو 2 ms.",
+    blockT: "قنوات Na⁺ محجوبة: لا يدخل Na⁺ فلا سيالة. هكذا تعمل بعض المخدّرات الموضعية وتيترودوتوكسين السمكة المنتفخة.",
+    pump: "مضخّة Na⁺/K⁺", pumpT: "بروتين في الغشاء يستعمل ATP واحدًا ليُخرج 3 Na⁺ ويُدخل 2 K⁺، فيحافظ على فروق التركيز. ويستهلك جزءًا مهمًّا من طاقة الجسم في الراحة (نحو 20 %)، وأكثر في الدماغ.",
+    stop: "أوقف المضخّة", restart: "أعد تشغيل المضخّة",
+    stopT: "من دون المضخّة تتسرّب الأيونات شيئًا فشيئًا وفق تدرّجاتها: تتساوى التراكيز ويختفي جهد الراحة، فلا تستطيع الخلية إرسال سيالات.",
+    outside: "الخارج", inside: "الداخل (الخلية)", time: "الزمن (ms)",
+    nNote: "نموذج مبسّط: يُحسب الجهد بمعادلة غولدمان-هودجكن-كاتز عند 37 °C، مع نفاذيات تتغيّر وفق منحنى مفروض (ليس نموذج هودجكن-هكسلي). التراكيز: قيم معتادة لعصبون ثديي. إيقاف المضخّة: الزمن مُسرَّع كثيرًا. محتوى تعليمي بلا قيمة طبية." },
+};
+const ioNum = (v, d, lang) => v.toFixed(d).replace(".", lang === "en" ? "." : ",");
+// conductivité en µS/cm ; eau salée : loi de Kohlrausch étendue Λ = Λ° − A·√c/(1+√c), Λ° = 126,4 S·cm²/mol, A = 82 (NaCl, 25 °C ; écart < 2 % avec les tables de 0,01 à 1 mol/L)
+const ioKappa = (s, g) => {
+  if (s === "salt") { const c = g / 58.44; const r = Math.sqrt(c); return g <= 0 ? 0.055 : (126.4 - (82 * r) / (1 + r)) * c * 1000 + 0.055; }
+  return { pure: 0.055, sugar: 0.06, vin: 1500, solid: 0, molten: 3.6e6 }[s];
+};
+const ioKfmt = (k, lang) => k === 0 ? "≈ 0" : k >= 1e6 ? ioNum(k / 1e6, 1, lang) + " S/cm" : k >= 1000 ? ioNum(k / 1000, k >= 1e4 ? 0 : 1, lang) + " mS/cm" : ioNum(k, k < 1 ? 3 : 0, lang) + " µS/cm";
+function CbAqueous({ lang }) {
+  const T = IO_TXT[lang] || IO_TXT.fr;
+  const [s, setS] = useState("pure"), [g, setG] = useState(10), [t, setT] = useState(0);
+  const svgRef = useRef(null);
+  useEffect(() => {
+    let raf, vis = true, io;
+    try { io = new IntersectionObserver((e) => { vis = e[0].isIntersecting; }); svgRef.current && io.observe(svgRef.current); } catch (e) {}
+    const f = () => { if (vis) setT((v) => v + 1); raf = requestAnimationFrame(f); }; raf = requestAnimationFrame(f);
+    return () => { cancelAnimationFrame(raf); if (io) io.disconnect(); };
+  }, []);
+  const k = ioKappa(s, g), b = k <= 0 ? 0 : Math.max(0, Math.min(1, (Math.log10(k) - 2) / 3));
+  const nIon = s === "salt" ? (g <= 0 ? 0 : Math.max(1, Math.round(3 + 2.5 * Math.log10(1 + g)))) : s === "molten" ? 12 : s === "vin" ? 1 : s === "solid" ? 12 : 0;
+  const ions = [];
+  for (let i = 0; i < nIon; i++) for (const na of [true, false]) {
+    const sd = (i * 2 + (na ? 0 : 1)) * 71.37, y = 70 + ((sd * 3.17) % 90);
+    if (s === "solid") { ions.push({ x: 130 + (i % 4) * 22 + (na ? 0 : 11), y: 128 + Math.floor(i / 4) * 11 + (na ? 0 : 0), na, fix: true }); continue; }
+    const x0 = 70 + ((sd * 7.31) % 200), v = (s === "molten" ? 0.9 : 0.55) * (na ? -1 : 1);
+    ions.push({ x: 70 + ((((x0 - 70 + v * t) % 200) + 200) % 200), y: y + Math.sin(t / 15 + i) * 3, na });
+  }
+  const neutral = s === "sugar" ? 9 : s === "vin" ? 10 : 0;
+  const status = b > 0.66 ? T.on : b > 0.12 ? T.dim : T.off;
+  const cls = b > 0.66 ? "ok" : b > 0.12 ? "" : "hyp";
+  return (<>
+    <p className="cq-lab-intro">{T.aIntro}</p>
+    <div className="cq-rx-row cq-wi-btns">{Object.keys(T.subs).map((x) => <button key={x} type="button" className={"cq-orb-btn" + (s === x ? " on" : "")} aria-pressed={s === x} onClick={() => setS(x)}>{T.subs[x]}</button>)}</div>
+    <svg ref={svgRef} viewBox="0 0 340 200" className="cq-rx-svg" role="img" aria-label={T.subs[s] + " · " + status} dir="ltr">
+      <path d="M 70 20 L 70 6 L 170 6 M 270 20 L 270 6 L 190 6" fill="none" stroke="#8d9bb8" strokeWidth="2" />
+      <circle cx="180" cy="10" r="9" fill={b > 0 ? `rgba(255,214,102,${0.15 + 0.85 * b})` : "#2a3148"} stroke="#E8C778" />
+      {b > 0.3 && <circle cx="180" cy="10" r={12 + 14 * b} fill="none" stroke={`rgba(255,214,102,${0.5 * b})`} strokeWidth="2" />}
+      <rect x="40" y="20" width="16" height="8" fill="#8d9bb8" /><text x="34" y="27" fontSize="11" fill="#ff7b7b">−</text>
+      <rect x="284" y="20" width="16" height="8" fill="#8d9bb8" /><text x="302" y="27" fontSize="11" fill="#5fd39b">+</text>
+      <path d="M 48 20 L 48 6 L 70 6 M 292 20 L 292 6 L 270 6" fill="none" stroke="#8d9bb8" strokeWidth="1.5" />
+      <path d="M 45 40 L 45 180 Q 45 192 57 192 L 283 192 Q 295 192 295 180 L 295 40" fill={s === "solid" ? "none" : s === "molten" ? "#ff9b6b22" : "#6FD3E816"} stroke="#c9d3ea66" strokeWidth="2" />
+      <rect x="64" y="20" width="12" height="150" fill="#9aa6bf" /><rect x="264" y="20" width="12" height="150" fill="#9aa6bf" />
+      {s === "solid" && <rect x="122" y="118" width="100" height="60" rx="4" fill="#ffffff10" stroke="#ffffff33" />}
+      {Array.from({ length: neutral }, (_, i) => { const x = 90 + ((i * 53.7) % 160) + Math.sin(t / 20 + i * 2) * 4, y = 70 + ((i * 37.3) % 90) + Math.cos(t / 24 + i) * 4; return s === "sugar" ? <polygon key={"n" + i} points={[0, 1, 2, 3, 4, 5].map((q) => `${x + 7 * Math.cos((q * Math.PI) / 3)},${y + 7 * Math.sin((q * Math.PI) / 3)}`).join(" ")} fill="#E8C77855" stroke="#E8C778" /> : <g key={"n" + i}><circle cx={x} cy={y} r="5" fill="#8d9bb8" /><circle cx={x + 6} cy={y} r="4" fill="#ff5a5a99" /></g>; })}
+      {ions.map((p, i) => <g key={i} transform={`translate(${p.x} ${p.y})`}><circle r={p.na ? 6 : 8} fill={p.na ? "#ab5cf2" : "#3fcf6a"} /><text y="3.5" textAnchor="middle" fontSize="9" fontWeight="700" fill="#fff">{p.na ? "+" : "−"}</text></g>)}
+      {s === "vin" && <text x="170" y="186" textAnchor="middle" fontSize="8.5" fill="#c9d3ea">H₃O⁺ / CH₃COO⁻</text>}
+      {s === "salt" || s === "molten" ? <text x="170" y="186" textAnchor="middle" fontSize="8.5" fill="#c9d3ea">Na⁺ ← − · · · + → Cl⁻</text> : null}
+    </svg>
+    {s === "salt" && <label className="cq-po-rot"><span>{T.conc}</span><input type="range" min="0" max="40" step="1" value={g} onChange={(e) => setG(+e.target.value)} aria-label={T.conc} /><b dir="ltr">{g} g/L</b></label>}
+    <p className={"cq-mol-status " + cls} aria-live="polite">{status} · {T.kappa} <span dir="ltr">{ioKfmt(k, lang)}</span> {s !== "salt" && s !== "sugar" ? <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /> : null}</p>
+    <p className="cq-nz-txt">{T.ex[s]}{s === "salt" && g >= 30 ? " " + T.sea : ""}</p>
+    <p className="cq-nz-txt"><b>{T.rule}</b></p>
+    <p className="cq-nrg-src">{T.aNote}</p>
+  </>);
+}
+
+// Potentiel de membrane : équation de Goldman-Hodgkin-Katz (37 °C, 61,5 mV par décade)
+const NV_C = { K: [4, 140], Na: [145, 12], Cl: [110, 10] };
+const nvGHK = (c, pK, pNa, pCl) => 61.5 * Math.log10((pK * c.K[0] + pNa * c.Na[0] + pCl * c.Cl[1]) / (pK * c.K[1] + pNa * c.Na[1] + pCl * c.Cl[0]));
+const nvPerm = (t, block) => ({ pNa: 0.05 + (block ? 0 : 20) * Math.exp(-Math.pow((t - 1.25) / (t < 1.25 ? 0.28 : 0.4), 2)), pK: 1 + 6 * Math.exp(-Math.pow((t - 2.3) / 0.9, 2)) });
+function LpNerve({ lang }) {
+  const T = IO_TXT[lang] || IO_TXT.fr;
+  const [ko, setKo] = useState(4), [block, setBlock] = useState(false), [tm, setTm] = useState(-1), [pumpOff, setPumpOff] = useState(false), [run, setRun] = useState(0);
+  useEffect(() => {
+    if (tm < 0 || tm >= 6) return; let raf, t0 = null, start = tm;
+    const f = (ts) => { if (t0 === null) t0 = ts; const v = Math.min(6, start + ((ts - t0) / 2400) * 6); setTm(v); if (v < 6) raf = requestAnimationFrame(f); };
+    raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf);
+  }, [tm >= 0 && tm < 6, run]);
+  const [leak, setLeak] = useState(0);
+  useEffect(() => {
+    let raf, last = null;
+    const f = (ts) => { const dt = last === null ? 0 : (ts - last) / 1000; last = ts; let done = false;
+      setLeak((v) => { const n = pumpOff ? Math.min(1, v + dt / 4) : Math.max(0, v - dt / 2); done = pumpOff ? n >= 1 : n <= 0; return n; });
+      if (!done) raf = requestAnimationFrame(f); };
+    raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf);
+  }, [pumpOff]);
+  const mix = (o, i) => { const m = (o + i) / 2; return [o + (m - o) * leak, i + (m - i) * leak]; };
+  const c = { K: mix(ko, 140), Na: mix(145, 12), Cl: mix(110, 10) };
+  const nernst = (o, i, z) => (61.5 / z) * Math.log10(o / i);
+  const Vrest = nvGHK(c, 1, 0.05, 0.45);
+  const trace = Array.from({ length: 61 }, (_, k) => { const t = k / 10, p = nvPerm(t, block); return [t, nvGHK(c, p.pK, p.pNa, 0.45)]; });
+  const X = (t) => 40 + t * 48, Y = (v) => 70 - v * 0.85;
+  const shown = tm < 0 ? [] : trace.filter(([t]) => t <= tm);
+  const pNow = tm >= 0 ? nvPerm(tm, block) : { pNa: 0.05, pK: 1 }, Vnow = tm >= 0 ? nvGHK(c, pNow.pK, pNow.pNa, 0.45) : Vrest;
+  const naIn = pNow.pNa > 2, kOut = pNow.pK > 3;
+  const fm = (v) => (v > 0 ? "+" : v < 0 ? "−" : "") + ioNum(Math.abs(v), 0, lang);
+  const stim = () => { setTm(0); setRun((r) => r + 1); };
+  return (<>
+    <p className="cq-lab-intro">{T.nIntro}</p>
+    <div className="cq-mol-table-wrap"><table className="cq-cb-tbl"><thead><tr>{T.th.map((h) => <th key={h}>{h}</th>)}</tr></thead>
+      <tbody>{[["K⁺", "K", 1], ["Na⁺", "Na", 1], ["Cl⁻", "Cl", -1]].map(([n, kk, z]) => <tr key={kk}><td dir="ltr">{n}</td><td dir="ltr">{ioNum(c[kk][0], 0, lang)}</td><td dir="ltr">{ioNum(c[kk][1], 0, lang)}</td><td dir="ltr">{Math.abs(c[kk][0] - c[kk][1]) < 0.5 ? "0" : fm(nernst(c[kk][0], c[kk][1], z))}</td></tr>)}</tbody></table></div>
+    <p className="cq-nz-txt">{T.nernst}</p>
+    <svg viewBox="0 0 340 120" className="cq-rx-svg" role="img" aria-label={T.rest} dir="ltr">
+      <rect x="0" y="0" width="340" height="46" fill="#6FD3E812" /><rect x="0" y="74" width="340" height="46" fill="#ab5cf212" />
+      <text x="6" y="12" fontSize="9" fill="#8d9bb8">{T.outside}</text><text x="6" y="116" fontSize="9" fill="#8d9bb8">{T.inside}</text>
+      {Array.from({ length: 17 }, (_, i) => 10 + i * 20).filter((x) => !(x > 102 && x < 140) && !(x > 192 && x < 230) && !(x > 262 && x < 308)).map((x) => <g key={x}><circle cx={x} cy="50" r="4" fill="#6fa8ff" /><circle cx={x} cy="70" r="4" fill="#6fa8ff" /></g>)}
+      <rect x="110" y="44" width="22" height="32" rx="6" fill={naIn ? "#ab5cf2aa" : "#ab5cf233"} stroke="#ab5cf2" /><text x="121" y="64" textAnchor="middle" fontSize="7.5" fill="#fff">Na⁺</text>
+      <rect x="200" y="44" width="22" height="32" rx="6" fill={kOut ? "#5fd39baa" : "#5fd39b44"} stroke="#5fd39b" /><text x="211" y="64" textAnchor="middle" fontSize="7.5" fill="#fff">K⁺</text>
+      <rect x="270" y="42" width="30" height="36" rx="8" fill={pumpOff ? "#55555588" : "#E8C77866"} stroke="#E8C778" /><text x="285" y="63" textAnchor="middle" fontSize="7" fill="#fff">ATP</text>
+      {[[70, 22], [110, 34], [160, 18], [240, 30], [310, 22]].map(([x, y], i) => <text key={"o" + i} x={x} y={y} fontSize="9" fill="#d7b8ff">Na⁺</text>)}
+      {[[90, 98], [140, 108], [180, 94], [235, 104]].map(([x, y], i) => <text key={"i" + i} x={x} y={y} fontSize="9" fill="#9df0c5">K⁺</text>)}
+      {naIn && <text x="121" y="40" textAnchor="middle" fontSize="12" fill="#d7b8ff">↓</text>}
+      {kOut && <text x="211" y="40" textAnchor="middle" fontSize="12" fill="#9df0c5">↑</text>}
+      <text x="334" y="96" textAnchor="end" fontSize="11" fontWeight="700" fill={Vnow > 0 ? "#ff9b6b" : "#6FD3E8"}>{fm(Vnow)} mV</text>
+    </svg>
+    <p className="cq-mol-status ok" aria-live="polite">{T.rest} <span dir="ltr">≈ {fm(Vrest)} mV</span></p>
+    <label className="cq-po-rot"><span>{T.ko}</span><input type="range" min="2" max="15" step="1" value={ko} onChange={(e) => setKo(+e.target.value)} aria-label={T.ko} /><b dir="ltr">{ko} mmol/L</b></label>
+    {ko > 6 && <p className="cq-nz-txt">{T.koT}</p>}
+    <svg viewBox="0 0 340 170" className="cq-rx-svg" role="img" aria-label={T.apT} dir="ltr">
+      <line x1="40" y1={Y(0)} x2="330" y2={Y(0)} stroke="#ffffff30" strokeDasharray="3 3" /><line x1="40" y1="10" x2="40" y2="160" stroke="#ffffff40" />
+      {[50, 0, -50, -100].map((v) => <text key={v} x="34" y={Y(v) + 3} textAnchor="end" fontSize="8.5" fill="#8d9bb8">{v}</text>)}
+      <text x="44" y="12" fontSize="8.5" fill="#8d9bb8">mV</text>
+      {[0, 1, 2, 3, 4, 5, 6].map((t) => <text key={t} x={X(t)} y="168" textAnchor="middle" fontSize="8.5" fill="#8d9bb8">{t}</text>)}
+      <text x="330" y="158" textAnchor="end" fontSize="8.5" fill="#8d9bb8">{T.time}</text>
+      <line x1="40" y1={Y(Vrest)} x2="330" y2={Y(Vrest)} stroke="#6FD3E855" />
+      {shown.length > 1 && <polyline points={shown.map(([t, v]) => `${X(t)},${Y(v)}`).join(" ")} fill="none" stroke="#E8C778" strokeWidth="2.2" />}
+      {tm >= 0 && <circle cx={X(Math.min(tm, 6))} cy={Y(Vnow)} r="4" fill="#fff" />}
+    </svg>
+    <div className="cq-rx-row">
+      <button type="button" className="cq-lab-go" onClick={stim} disabled={tm >= 0 && tm < 6}>⚡ {T.stim}</button>
+      <button type="button" className={"cq-orb-btn" + (block ? " on" : "")} aria-pressed={block} onClick={() => { setBlock(!block); setTm(-1); }}>{block ? "↺ " + T.unblock : "⛔ " + T.block}</button>
+    </div>
+    {tm >= 6 && <p className="cq-nz-txt">{block ? T.blockT : T.apT}</p>}
+    <p className="cq-mol-name">{T.pump}</p>
+    <p className="cq-nz-txt">{T.pumpT}</p>
+    <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => setPumpOff(!pumpOff)}>{pumpOff ? "▶ " + T.restart : "⏸ " + T.stop}</button></div>
+    {pumpOff && <p className="cq-nz-txt">{T.stopT}</p>}
+    <p className="cq-nrg-src">{T.nNote}</p>
+  </>);
+}
+/* ===================== Visionneuse moléculaire : une molécule, plusieurs représentations ===================== */
+// Modèle 3D (ångströms, hydrogènes explicites) construit à partir d'un graphe de la bibliothèque : géométrie idéalisée
+function molModel3D(m) {
+  const emb = molEmbed3D(m), map = {}, atoms = [];
+  emb.kind.forEach((k, i) => {
+    if (k.t === "l") return;
+    map[i] = atoms.length;
+    const p = emb.pts[i];
+    atoms.push({ x: p[0] * 1.54, y: p[1] * 1.54, z: p[2] * 1.54, el: k.el, color: MCOL[k.el] || "#cccccc", vdw: VDW[k.el] || 1.6, ball: BALL_R(k.el), src: k.t === "a" ? k.i : null });
+  });
+  const bonds = emb.bonds.filter(([a, b]) => map[a] !== undefined && map[b] !== undefined).map(([a, b, o]) => ({ a: map[a], b: map[b], o }));
+  bonds.forEach((b) => { [[b.a, b.b], [b.b, b.a]].forEach(([x, y]) => { if (atoms[x].src === null && atoms[y].src !== null) { atoms[x].parent = atoms[y].el; atoms[x].pi = atoms[y].src; } }); });
+  return { atoms, bonds };
+}
+// Géométries expérimentales (molécules isolées, phase gazeuse ; valeurs de référence NIST CCCBDB) : distances en Å, angles en degrés
+let MV_EXP_C = null;
+const mvExp = () => MV_EXP_C || (MV_EXP_C = (() => {
+  const rad = (d) => (d * Math.PI) / 180;
+  const mk = (list, bonds) => ({ atoms: list.map(([el, x, y, z]) => ({ el, x, y, z: z || 0, color: MCOL[el] || "#ccc", vdw: VDW[el] || 1.6, ball: BALL_R(el) })), bonds: bonds.map(([a, b, o]) => ({ a, b, o: o || 1 })) });
+  const bent = (r, th) => [r * Math.sin(rad(th / 2)), -r * Math.cos(rad(th / 2))];
+  const [wx, wy] = bent(0.9572, 104.52);
+  const nd = 2 * 1.0124 * Math.sin(rad(106.67 / 2)), nr = nd / Math.sqrt(3), nh = Math.sqrt(1.0124 * 1.0124 - nr * nr);
+  const ct = 1.087 / Math.sqrt(3);
+  const [fx, fy] = bent(1.111, 116.13);
+  const ex = 1.339 / 2, ea = rad(180 - 117.6 / 2);
+  const bz = [], bzb = [];
+  for (let k = 0; k < 6; k++) { const a = rad(60 * k + 30); bz.push(["C", 1.397 * Math.cos(a), 1.397 * Math.sin(a)]); }
+  for (let k = 0; k < 6; k++) { const a = rad(60 * k + 30); bz.push(["H", 2.481 * Math.cos(a), 2.481 * Math.sin(a)]); bzb.push([k, (k + 1) % 6, k % 2 ? 1 : 2], [k, k + 6]); }
+  return {
+    h2o: mk([["O", 0, 0], ["H", wx, wy], ["H", -wx, wy]], [[0, 1], [0, 2]]),
+    nh3: mk([["N", 0, 0, 0], ...[0, 1, 2].map((k) => ["H", nr * Math.cos(rad(120 * k + 90)), -nh, nr * Math.sin(rad(120 * k + 90))])], [[0, 1], [0, 2], [0, 3]]),
+    ch4: mk([["C", 0, 0, 0], ["H", ct, ct, ct], ["H", -ct, -ct, ct], ["H", -ct, ct, -ct], ["H", ct, -ct, -ct]], [[0, 1], [0, 2], [0, 3], [0, 4]]),
+    co2: mk([["C", 0, 0], ["O", 1.16, 0], ["O", -1.16, 0]], [[0, 1, 2], [0, 2, 2]]),
+    hcl: mk([["Cl", 0, 0], ["H", 1.2746, 0]], [[0, 1]]),
+    methanal: mk([["C", 0, 0], ["O", 0, 1.205], ["H", fx, fy], ["H", -fx, fy]], [[0, 1, 2], [0, 2], [0, 3]]),
+    ethene: mk([["C", ex, 0], ["C", -ex, 0], ["H", ex - 1.086 * Math.cos(ea), 1.086 * Math.sin(ea)], ["H", ex - 1.086 * Math.cos(ea), -1.086 * Math.sin(ea)], ["H", -ex + 1.086 * Math.cos(ea), 1.086 * Math.sin(ea)], ["H", -ex + 1.086 * Math.cos(ea), -1.086 * Math.sin(ea)]], [[0, 1, 2], [0, 2], [0, 3], [1, 4], [1, 5]]),
+    benzene: mk(bz, bzb),
+  };
+})());
+// moments dipolaires mesurés (debye, phase gazeuse) ; 0 : nul par symétrie
+const MV_MU = { h2o: 1.85, nh3: 1.47, ch4: 0, co2: 0, hcl: 1.11, methanal: 2.33, ethene: 0, benzene: 0, ethanol: 1.69, acetic: 1.74 };
+const MV_IDEAL = ["ethanol", "acetic", "glycine", "caffeine"];
+// Charges partielles : méthode de Gasteiger-Marsili (égalisation partielle des électronégativités orbitalaires, 1980)
+const GM_PAR = { H: [7.17, 6.24, -0.56], C3: [7.98, 9.18, 1.88], C2: [8.79, 9.32, 1.51], C1: [10.39, 9.45, 0.73], N3: [11.54, 10.82, 1.36], N2: [12.87, 11.15, 0.85], N1: [15.68, 11.7, -0.27],
+  O3: [14.18, 12.92, 1.39], O2: [17.07, 13.79, 0.47], F: [14.66, 13.85, 2.31], Cl: [11.0, 9.69, 1.35], Br: [10.08, 8.47, 1.16], I: [9.9, 7.96, 0.96], S3: [10.14, 9.13, 1.38], S2: [10.88, 9.485, 1.325], P: [8.9, 8.24, 0.96] };
+function gasteiger(model) {
+  const n = model.atoms.length, nb = Array.from({ length: n }, () => []);
+  model.bonds.forEach((b) => { nb[b.a].push([b.b, b.o]); nb[b.b].push([b.a, b.o]); });
+  const par = model.atoms.map((a, i) => {
+    const os = nb[i].map((x) => x[1]), tri = os.some((o) => o >= 3) || os.filter((o) => o >= 2).length >= 2, dbl = os.some((o) => o >= 2);
+    const hyb = tri ? "1" : dbl ? "2" : "3";
+    return GM_PAR[a.el] || GM_PAR[a.el + hyb] || GM_PAR[a.el + (hyb === "1" ? "2" : "3")] || GM_PAR.C3;
+  });
+  const q = new Array(n).fill(0);
+  let damp = 1;
+  for (let it = 0; it < 6; it++) {
+    damp *= 0.5;
+    const chi = par.map((p, i) => p[0] + p[1] * q[i] + p[2] * q[i] * q[i]);
+    const dq = new Array(n).fill(0);
+    model.bonds.forEach((b) => {
+      const [i, j] = chi[b.a] <= chi[b.b] ? [b.a, b.b] : [b.b, b.a];   // j plus électronégatif : il prend des électrons à i
+      const cplus = model.atoms[i].el === "H" ? 20.02 : par[i][0] + par[i][1] + par[i][2];
+      const t = ((chi[j] - chi[i]) / cplus) * damp;
+      dq[i] += t; dq[j] -= t;
+    });
+    for (let i = 0; i < n; i++) q[i] += dq[i];
+  }
+  return q;
+}
+function mvDipole(model, q) {   // μ = Σ q·r (e·Å) → debye ; centre géométrique
+  const c = [0, 0, 0], N = model.atoms.length; model.atoms.forEach((a) => { c[0] += a.x / N; c[1] += a.y / N; c[2] += a.z / N; });
+  const mu = [0, 0, 0]; model.atoms.forEach((a, i) => { mu[0] += q[i] * a.x; mu[1] += q[i] * a.y; mu[2] += q[i] * a.z; });
+  return { c, mu, D: 4.803 * Math.hypot(mu[0], mu[1], mu[2]) };
+}
+const MV_TXT = {
+  fr: { tab: "Visionneuse", title: "Une molécule, plusieurs représentations",
+    intro: "Choisis une molécule, puis change de représentation : la molécule, ses atomes et son orientation restent les mêmes, seul le regard change. Chaque représentation montre certaines choses et en simplifie d'autres.",
+    gExp: "Géométrie expérimentale", gIdeal: "Géométrie idéalisée",
+    st: { ballstick: "Boules et bâtons", sticks: "Bâtonnets", wire: "Filaire", spacefill: "Compact", esp: "Potentiel électrostatique" },
+    shows: "Montre", simp: "Simplifie",
+    info: {
+      ballstick: ["les atomes, les liaisons (simples, doubles, triples), les angles et la géométrie.", "en réalité, les atomes sont bien plus gros par rapport aux distances ; une liaison n'est pas une tige, mais une région où des électrons sont partagés."],
+      sticks: ["le squelette et la géométrie, sans que les atomes de devant cachent ceux de derrière.", "ni la taille des atomes ni l'ordre des liaisons ne sont représentés."],
+      wire: ["seulement les liaisons : idéal pour les très grosses molécules (protéines, polymères).", "les atomes disparaissent ; il ne reste que l'enchaînement des liaisons."],
+      spacefill: ["le volume occupé : chaque sphère a le rayon de van der Waals de l'atome, la distance à laquelle deux molécules commencent à se repousser. On voit l'encombrement et les zones accessibles.", "les liaisons et les angles sont cachés ; un atome n'a pas de surface nette, cette frontière est une convention."],
+      esp: ["la surface de la molécule colorée selon le potentiel électrique qu'y ressentirait une petite charge + : rouge = zone riche en électrons (attire les charges +), bleu = zone pauvre en électrons (attire les charges −), vert = proche de zéro.", "le potentiel est calculé à partir de charges partielles estimées par la méthode de Gasteiger-Marsili (1980), placées au centre des atomes. Ce n'est pas un calcul quantique : les zones et les tendances sont fiables, les valeurs sont approchées."] },
+    legend: "potentiel (kcal/mol, pour une charge +)", neg: "riche en e⁻", pos: "pauvre en e⁻",
+    hideH: "Masquer les H", showH: "Afficher les H", sym: "Symboles", q: "Charges δ", dip: "Dipôle", meas: "Mesurer", cmp: "Comparer côte à côte", second: "Deuxième vue",
+    measHint: "Touche 2 atomes pour une distance, 3 pour un angle. Touche un 4e atome pour recommencer.",
+    dist: "Distance", ang: "Angle",
+    srcExp: "Géométrie expérimentale : molécule isolée, en phase gazeuse (valeurs de référence NIST CCCBDB). Les distances et les angles mesurés ici sont ceux de la vraie molécule.",
+    srcIdeal: "Géométrie idéalisée : construite avec le modèle VSEPR et des longueurs de liaison typiques. Les distances et les angles sont approchés.",
+    muM: "Moment dipolaire mesuré", mu0: "nul par symétrie : les effets des liaisons se compensent", muE: "estimé à partir des charges", muNote: "(cette méthode simple le sous-estime souvent)",
+    arrow: "La flèche va du côté δ+ vers le côté δ− (convention des chimistes ; les physiciens orientent le moment dipolaire dans l'autre sens).",
+    qNote: "Charges partielles en charge élémentaire e, estimées par la méthode de Gasteiger-Marsili. D'autres méthodes donnent d'autres valeurs : seul l'ordre de grandeur et le signe comptent ici.",
+    open2D: "Lewis et formules 2D dans l'atelier des molécules",
+    tour: "Visite guidée : la molécule d'eau", prev: "Précédent", next: "Suivant", stop: "Quitter la visite",
+    ts: [["Formule", "H₂O : deux atomes d'hydrogène et un atome d'oxygène. Masse molaire : 18,02 g/mol."],
+      ["Lewis", "L'oxygène partage 2 électrons avec les hydrogènes (2 liaisons O–H) et garde 2 doublets non liants : il est entouré de 8 électrons."],
+      ["Géométrie", "Les 4 doublets de l'oxygène se placent en tétraèdre ; seuls 2 portent un atome : la molécule est coudée. Mesuré : O–H = 0,957 Å et angle H–O–H = 104,5°, un peu moins que 109,5° car les doublets non liants repoussent davantage."],
+      ["Bâtonnets", "Le squelette et l'angle, sans que l'oxygène cache quoi que ce soit."],
+      ["Compact", "Le volume réellement occupé : l'oxygène, plus gros, englobe presque les deux hydrogènes. C'est cette « silhouette » que voit une autre molécule qui s'approche."],
+      ["Charges et dipôle", "L'oxygène, plus électronégatif, attire les électrons des liaisons : δ− sur O, δ+ sur les H. La forme coudée empêche les deux effets de se compenser : l'eau est polaire (1,85 D)."],
+      ["Potentiel", "Rouge du côté de l'oxygène et de ses doublets, bleu du côté des hydrogènes. Ces deux zones expliquent presque tout le comportement de l'eau."],
+      ["Interactions", "La zone bleue d'une molécule est attirée par la zone rouge d'une voisine : c'est la liaison hydrogène. Elle explique la température d'ébullition élevée de l'eau, la glace qui flotte et la dissolution du sel, dont les ions s'entourent de molécules d'eau orientées."]],
+    goHB: "Voir les liaisons hydrogène", goSalt: "Voir le sel se dissoudre", lewisAlt: "Structure de Lewis de l'eau" },
+  en: { tab: "Viewer", title: "One molecule, several representations",
+    intro: "Choose a molecule, then change the representation: the molecule, its atoms and its orientation stay the same, only the way of looking changes. Each representation shows some things and simplifies others.",
+    gExp: "Experimental geometry", gIdeal: "Idealised geometry",
+    st: { ballstick: "Ball and stick", sticks: "Sticks", wire: "Wireframe", spacefill: "Space-filling", esp: "Electrostatic potential" },
+    shows: "Shows", simp: "Simplifies",
+    info: {
+      ballstick: ["atoms, bonds (single, double, triple), angles and geometry.", "real atoms are much bigger compared with the distances; a bond is not a rod but a region where electrons are shared."],
+      sticks: ["the skeleton and the geometry, without front atoms hiding those behind.", "neither atom size nor bond order is shown."],
+      wire: ["only the bonds: ideal for very large molecules (proteins, polymers).", "atoms disappear; only the chain of bonds remains."],
+      spacefill: ["the space occupied: each sphere has the atom's van der Waals radius, the distance at which two molecules start to repel. You see the bulk and the accessible regions.", "bonds and angles are hidden; an atom has no sharp surface, this boundary is a convention."],
+      esp: ["the molecule's surface coloured by the electric potential a small + charge would feel there: red = electron-rich (attracts + charges), blue = electron-poor (attracts − charges), green = close to zero.", "the potential is computed from partial charges estimated with the Gasteiger-Marsili method (1980), placed at the atom centres. It is not a quantum calculation: regions and trends are reliable, values are approximate."] },
+    legend: "potential (kcal/mol, for a + charge)", neg: "e⁻-rich", pos: "e⁻-poor",
+    hideH: "Hide H", showH: "Show H", sym: "Symbols", q: "δ charges", dip: "Dipole", meas: "Measure", cmp: "Compare side by side", second: "Second view",
+    measHint: "Tap 2 atoms for a distance, 3 for an angle. Tap a 4th atom to start again.",
+    dist: "Distance", ang: "Angle",
+    srcExp: "Experimental geometry: isolated molecule in the gas phase (NIST CCCBDB reference values). The distances and angles measured here are those of the real molecule.",
+    srcIdeal: "Idealised geometry: built with the VSEPR model and typical bond lengths. Distances and angles are approximate.",
+    muM: "Measured dipole moment", mu0: "zero by symmetry: the bond effects cancel", muE: "estimated from the charges", muNote: "(this simple method often underestimates it)",
+    arrow: "The arrow points from the δ+ side to the δ− side (chemists' convention; physicists orient the dipole moment the other way).",
+    qNote: "Partial charges in elementary charge e, estimated with the Gasteiger-Marsili method. Other methods give other values: only the order of magnitude and the sign matter here.",
+    open2D: "Lewis and 2D formulas in the molecule workshop",
+    tour: "Guided tour: the water molecule", prev: "Previous", next: "Next", stop: "Leave the tour",
+    ts: [["Formula", "H₂O: two hydrogen atoms and one oxygen atom. Molar mass: 18.02 g/mol."],
+      ["Lewis", "Oxygen shares 2 electrons with the hydrogens (2 O–H bonds) and keeps 2 lone pairs: it is surrounded by 8 electrons."],
+      ["Geometry", "Oxygen's 4 electron pairs form a tetrahedron; only 2 carry an atom: the molecule is bent. Measured: O–H = 0.957 Å and H–O–H angle = 104.5°, a little less than 109.5° because lone pairs push harder."],
+      ["Sticks", "The skeleton and the angle, with nothing hidden by the oxygen."],
+      ["Space-filling", "The space really occupied: the larger oxygen almost swallows the two hydrogens. This “silhouette” is what an approaching molecule sees."],
+      ["Charges and dipole", "Oxygen, more electronegative, pulls the bonding electrons: δ− on O, δ+ on the Hs. The bent shape stops the two effects cancelling: water is polar (1.85 D)."],
+      ["Potential", "Red on the oxygen side and its lone pairs, blue on the hydrogen side. These two regions explain almost all of water's behaviour."],
+      ["Interactions", "The blue region of one molecule is attracted to the red region of a neighbour: this is the hydrogen bond. It explains water's high boiling point, floating ice and the dissolving of salt, whose ions become surrounded by oriented water molecules."]],
+    goHB: "See hydrogen bonds", goSalt: "See salt dissolve", lewisAlt: "Lewis structure of water" },
+  ar: { tab: "العارض", title: "جزيء واحد، تمثيلات عديدة",
+    intro: "اختر جزيئًا ثم غيّر التمثيل: يبقى الجزيء وذرّاته واتّجاهه كما هي، ولا يتغيّر إلا أسلوب النظر. كل تمثيل يُظهر أشياء ويبسّط أخرى.",
+    gExp: "هندسة تجريبية", gIdeal: "هندسة مثالية",
+    st: { ballstick: "كرات وعصيّ", sticks: "عصيّ", wire: "سلكي", spacefill: "متراصّ", esp: "الجهد الكهروستاتيكي" },
+    shows: "يُظهر", simp: "يبسّط",
+    info: {
+      ballstick: ["الذرّات والروابط (أحادية وثنائية وثلاثية) والزوايا والهندسة.", "الذرّات في الواقع أكبر بكثير مقارنةً بالمسافات؛ والرابطة ليست عصا بل منطقة تُتقاسَم فيها الإلكترونات."],
+      sticks: ["الهيكل والهندسة، دون أن تحجب الذرّات الأمامية ما خلفها.", "لا يُمثَّل حجم الذرّات ولا رتبة الروابط."],
+      wire: ["الروابط فقط: مثالي للجزيئات الكبيرة جدًّا (البروتينات والبوليمرات).", "تختفي الذرّات ولا يبقى إلا تسلسل الروابط."],
+      spacefill: ["الحيّز المشغول: لكل كرة نصف قطر فان دير فالس للذرّة، أي المسافة التي يبدأ عندها جزيئان بالتنافر. نرى التزاحم والمناطق التي يمكن بلوغها.", "تُخفى الروابط والزوايا؛ وليس للذرّة سطح محدّد، فهذه الحدود اصطلاح."],
+      esp: ["سطح الجزيء ملوَّنًا بحسب الجهد الكهربائي الذي تشعر به شحنة موجبة صغيرة: الأحمر = منطقة غنية بالإلكترونات (تجذب الشحنات +)، الأزرق = منطقة فقيرة بالإلكترونات (تجذب الشحنات −)، الأخضر = قريب من الصفر.", "يُحسب الجهد من شحنات جزئية مقدَّرة بطريقة غاستايغر-مارسيلي (1980) موضوعة في مراكز الذرّات. ليس حسابًا كموميًّا: المناطق والاتجاهات موثوقة والقيم تقريبية."] },
+    legend: "الجهد (kcal/mol لشحنة +)", neg: "غني بـe⁻", pos: "فقير بـe⁻",
+    hideH: "أخفِ H", showH: "أظهِر H", sym: "الرموز", q: "الشحنات δ", dip: "ثنائي القطب", meas: "قِس", cmp: "قارن جنبًا إلى جنب", second: "العرض الثاني",
+    measHint: "المس ذرّتين لقياس مسافة، وثلاثًا لقياس زاوية. المس ذرّة رابعة للبدء من جديد.",
+    dist: "المسافة", ang: "الزاوية",
+    srcExp: "هندسة تجريبية: جزيء معزول في الطور الغازي (قيم مرجعية من NIST CCCBDB). المسافات والزوايا المقيسة هنا هي مسافات الجزيء الحقيقي وزواياه.",
+    srcIdeal: "هندسة مثالية: مبنية بنموذج VSEPR وأطوال روابط نموذجية. المسافات والزوايا تقريبية.",
+    muM: "عزم ثنائي القطب المقيس", mu0: "منعدم بسبب التناظر: تتعادل تأثيرات الروابط", muE: "مقدَّر من الشحنات", muNote: "(هذه الطريقة البسيطة تقلّل من قيمته غالبًا)",
+    arrow: "يتّجه السهم من الجانب δ+ نحو الجانب δ− (اصطلاح الكيميائيين؛ أما الفيزيائيون فيوجّهون عزم ثنائي القطب في الاتجاه المعاكس).",
+    qNote: "الشحنات الجزئية بوحدة الشحنة الأوّلية e، مقدَّرة بطريقة غاستايغر-مارسيلي. تعطي طرق أخرى قيمًا أخرى: المهم هنا رتبة المقدار والإشارة.",
+    open2D: "لويس والصيغ ثنائية الأبعاد في ورشة الجزيئات",
+    tour: "جولة موجَّهة: جزيء الماء", prev: "السابق", next: "التالي", stop: "اخرج من الجولة",
+    ts: [["الصيغة", "H₂O: ذرّتا هيدروجين وذرّة أكسجين. الكتلة المولية: 18,02 g/mol."],
+      ["لويس", "يتقاسم الأكسجين إلكترونين مع الهيدروجينين (رابطتان O–H) ويحتفظ بزوجين غير رابطين: يحيط به 8 إلكترونات."],
+      ["الهندسة", "تترتّب أزواج الأكسجين الأربعة على شكل رباعي أوجه، ولا يحمل ذرّةً إلا زوجان: فالجزيء منحنٍ. المقيس: O–H = 0,957 Å والزاوية H–O–H = 104,5°، أقلّ قليلًا من 109,5° لأن الأزواج غير الرابطة تدفع أكثر."],
+      ["العصيّ", "الهيكل والزاوية دون أن يحجب الأكسجين شيئًا."],
+      ["المتراصّ", "الحيّز المشغول فعلًا: الأكسجين الأكبر يكاد يبتلع الهيدروجينين. هذا «الظلّ» هو ما يراه جزيء آخر يقترب."],
+      ["الشحنات وثنائي القطب", "الأكسجين أكثر كهرسلبية فيجذب إلكترونات الروابط: δ− على O وδ+ على H. والشكل المنحني يمنع تعادل التأثيرين: الماء قطبي (1,85 D)."],
+      ["الجهد", "أحمر من جهة الأكسجين وأزواجه، وأزرق من جهة الهيدروجينين. تفسّر هاتان المنطقتان كلّ سلوك الماء تقريبًا."],
+      ["التآثرات", "تنجذب المنطقة الزرقاء لجزيء إلى المنطقة الحمراء لجاره: إنها الرابطة الهيدروجينية. وهي تفسّر ارتفاع درجة غليان الماء وطفو الجليد وذوبان الملح الذي تحيط بأيوناته جزيئات ماء موجَّهة."]],
+    goHB: "شاهد الروابط الهيدروجينية", goSalt: "شاهد الملح يذوب", lewisAlt: "بنية لويس للماء" },
+};
+const MV_STYLES = ["ballstick", "sticks", "wire", "spacefill", "esp"];
+function MvView({ model, style, hideH, labels, guides, charges, onPick, onView, viewRef, label, L, onReady }) {
+  const box = useRef(null), vw = useRef(null), [st, setSt] = useState(() => (canWebGL() ? "loading" : "fail"));
+  const cb = useRef({}); cb.current = { onPick, onView, model, style, hideH, labels, guides, charges };
+  useEffect(() => {
+    if (st === "fail") return; let alive = true;
+    loadCQ3D().then((lib) => { if (!alive || !box.current) return; if (!lib.supported()) { setSt("fail"); return; }
+      try { const C = cb.current;
+        vw.current = lib.create(box.current, { lowPower: lowPowerDevice(), onLost: () => setSt("fail"), style: C.style, margin: 1.05,
+          onSelect: (s) => { if (s && s.kind === "atom" && cb.current.onPick) cb.current.onPick(s.id); if (vw.current) vw.current.select(null); },
+          onView: (v) => { if (cb.current.onView) cb.current.onView(v); } });
+        vw.current.setHideH(C.hideH); vw.current.setCharges(C.charges, 20); vw.current.setModel(C.model, C.style);
+        vw.current.setLabels(C.labels); vw.current.setGuides(C.guides); if (viewRef) viewRef.current = vw.current; if (onReady) onReady(vw.current); setSt("ok");
+      } catch (e) { setSt("fail"); } }).catch(() => { if (alive) setSt("fail"); });
+    return () => { alive = false; if (viewRef && viewRef.current === vw.current) viewRef.current = null; if (vw.current) { try { vw.current.dispose(); } catch (e) {} vw.current = null; } };
+  }, [st === "fail"]);
+  useEffect(() => { if (vw.current) { vw.current.setCharges(charges); vw.current.setModel(model, style); vw.current.setLabels(labels); vw.current.setGuides(guides); } }, [model]);
+  useEffect(() => { if (vw.current) { vw.current.setStyle(style); vw.current.setGuides(guides); } }, [style]);
+  useEffect(() => { if (vw.current) { vw.current.setHideH(hideH); vw.current.setGuides(guides); } }, [hideH]);
+  useEffect(() => { if (vw.current) vw.current.setLabels(labels); }, [labels]);
+  useEffect(() => { if (vw.current) vw.current.setGuides(guides); }, [guides]);
+  if (st === "fail") return <VsSvg model={model} label={label} />;
+  return <div className="cq-gl cq-mv-gl" ref={box} role="img" aria-label={label}>{st === "loading" && <div className="cq-gl-load">{L.g3Loading}</div>}</div>;
+}
+function MvLewisWater({ label }) {
+  return (
+    <svg viewBox="0 0 160 90" className="cq-mv-lewis" role="img" aria-label={label} dir="ltr">
+      <text x="80" y="42" textAnchor="middle" fontSize="22" fontWeight="700" fill="#ff8a7a">O</text>
+      <text x="38" y="72" textAnchor="middle" fontSize="20" fill="#e8eef8">H</text><text x="122" y="72" textAnchor="middle" fontSize="20" fill="#e8eef8">H</text>
+      <line x1="70" y1="44" x2="46" y2="60" stroke="#e8eef8" strokeWidth="2.5" /><line x1="90" y1="44" x2="114" y2="60" stroke="#e8eef8" strokeWidth="2.5" />
+      <line x1="70" y1="16" x2="90" y2="16" stroke="#6FD3E8" strokeWidth="2.5" /><line x1="100" y1="22" x2="100" y2="38" stroke="#6FD3E8" strokeWidth="2.5" />
+    </svg>
+  );
+}
+function MolViewerLab({ L, lang, onMol, onNav }) {
+  const T = MV_TXT[lang] || MV_TXT.fr;
+  const [id, setId] = useState("h2o"), [style, setStyle] = useState("ballstick"), [style2, setStyle2] = useState("spacefill"), [cmp, setCmp] = useState(false);
+  const [hideH, setHideH] = useState(false), [sym, setSym] = useState(false), [showQ, setShowQ] = useState(false), [dip, setDip] = useState(false), [meas, setMeas] = useState(false), [pick, setPick] = useState([]);
+  const [tour, setTour] = useState(-1);
+  const v1 = useRef(null), v2 = useRef(null);
+  const exp = !!mvExp()[id];
+  const model = useMemo(() => (exp ? mvExp()[id] : molModel3D(MOLLIB[id].m)), [id]);
+  const q = useMemo(() => gasteiger(model), [model]);
+  const dp = useMemo(() => mvDipole(model, q), [model, q]);
+  const nf = (v, d) => v.toFixed(d).replace(".", lang === "en" ? "." : ",");
+  const labels = useMemo(() => (showQ ? q.map((x) => (Math.abs(x) < 0.005 ? "δ 0" : "δ" + (x > 0 ? "+" : "−") + nf(Math.abs(x), 2))) : sym ? model.atoms.map((a) => a.el) : null), [showQ, sym, q, model, lang]);
+  const guides = useMemo(() => {
+    const g = {};
+    if (meas && pick.length >= 2) g.lines = pick.slice(1).map((b, k) => [pick[k], b]);
+    if (dip && dp.D > 0.05) { const L0 = Math.min(2.2, 0.8 + dp.D * 0.9), u = dp.mu.map((x) => -x / Math.hypot(...dp.mu)); g.arrow = { from: dp.c.map((c, k) => c - (u[k] * L0) / 2), to: dp.c.map((c, k) => c + (u[k] * L0) / 2) }; }
+    return g.lines || g.arrow ? g : null;
+  }, [meas, pick, dip, dp]);
+  const choose = (k) => { setId(k); setPick([]); };
+  const onPick = (i) => { if (!meas) return; setPick((p) => (p.length >= 3 || p.includes(i) ? [i] : [...p, i])); };
+  const A = (i) => model.atoms[i], P3 = (i) => [A(i).x, A(i).y, A(i).z];
+  const dist = (i, j) => Math.hypot(A(i).x - A(j).x, A(i).y - A(j).y, A(i).z - A(j).z);
+  const angle = (i, j, k) => { const a = P3(i).map((x, n) => x - P3(j)[n]), b = P3(k).map((x, n) => x - P3(j)[n]); const c = (a[0] * b[0] + a[1] * b[1] + a[2] * b[2]) / (Math.hypot(...a) * Math.hypot(...b)); return (Math.acos(Math.max(-1, Math.min(1, c))) * 180) / Math.PI; };
+  const lbl = (i) => A(i).el + (model.atoms.filter((x) => x.el === A(i).el).length > 1 ? model.atoms.slice(0, i + 1).filter((x) => x.el === A(i).el).length : "");
+  const goTour = (k) => {
+    setTour(k); if (k < 0) return;
+    setId("h2o"); setCmp(false); setHideH(false); setMeas(k === 2); setPick(k === 2 ? [1, 0, 2] : []);
+    setStyle(["ballstick", "ballstick", "ballstick", "sticks", "spacefill", "ballstick", "esp", "esp"][k]);
+    setSym(k === 1 || k === 2); setShowQ(k === 5); setDip(k === 5);
+  };
+  useEffect(() => {   // en comparaison, les deux vues gardent la même orientation et la même échelle
+    if (!cmp) return; const t = setTimeout(() => { const a = v1.current, b = v2.current; if (!a || !b) return; const v = a.getView(); v.L = Math.max(a.getFitDist(), b.getFitDist()); a.setView(v); b.setView(v); }, 60);
+    return () => clearTimeout(t);
+  }, [id, cmp, style, style2]);
+  const syncV = (src) => (v) => { const o = src === 1 ? v2.current : v1.current; if (cmp && o) o.setView(v); };
+  const name = (k) => (MOLLIB[k] ? MOLLIB[k].n[lang] || MOLLIB[k].n.fr : k);
+  const mu = MV_MU[id], cl = lang === "fr" ? " :" : ":";
+  const chips = (list) => list.map((k) => <button key={k} type="button" className={"cq-orb-btn" + (id === k ? " on" : "")} aria-pressed={id === k} onClick={() => { choose(k); if (tour >= 0) setTour(-1); }}>{name(k)}</button>);
+  const stChips = (cur, set) => MV_STYLES.map((k) => <button key={k} type="button" className={"cq-orb-btn" + (cur === k ? " on" : "")} aria-pressed={cur === k} onClick={() => set(k)}>{T.st[k]}</button>);
+  return (
+    <div className="cq-ti">
+      <p className="cq-mol-name">🔭 {T.title}</p>
+      <p className="cq-lab-intro">{T.intro}</p>
+      <p className="cq-orb-lab">{T.gExp}</p>
+      <div className="cq-rx-row cq-wi-btns">{chips(Object.keys(mvExp()))}</div>
+      <p className="cq-orb-lab">{T.gIdeal}</p>
+      <div className="cq-rx-row cq-wi-btns">{chips(MV_IDEAL)}</div>
+      <p className="cq-nz-txt" dir="ltr" style={{ textAlign: "center" }}><b>{molFormula(MOLLIB[id].m)}</b> · {nf(molMass(MOLLIB[id].m), 2)} g/mol</p>
+      <div className={"cq-mv-views" + (cmp ? " two" : "")}>
+        <div><MvView model={model} style={style} hideH={hideH} labels={labels} guides={guides} charges={q} onPick={onPick} onView={syncV(1)} viewRef={v1} label={name(id) + " · " + T.st[style]} L={L} />
+          {cmp && <p className="cq-mv-cap">{T.st[style]}</p>}</div>
+        {cmp && <div><MvView model={model} style={style2} hideH={hideH} labels={labels} guides={guides} charges={q} onPick={onPick} onView={syncV(2)} viewRef={v2} onReady={(w) => { const a = v1.current; if (!a) return; const v = a.getView(); v.L = Math.max(v.L, w.getFitDist(), a.getFitDist()); w.setView(v); a.setView(v); }} label={name(id) + " · " + T.st[style2]} L={L} /><p className="cq-mv-cap">{T.st[style2]}</p></div>}
+      </div>
+      <div className="cq-rx-row cq-wi-btns" role="toolbar">{stChips(style, setStyle)}</div>
+      {cmp && <><p className="cq-orb-lab">{T.second}</p><div className="cq-rx-row cq-wi-btns">{stChips(style2, setStyle2)}</div></>}
+      <div className="cq-rx-row cq-wi-btns">
+        <button type="button" className={"cq-orb-btn" + (hideH ? " on" : "")} aria-pressed={hideH} onClick={() => setHideH(!hideH)}>{hideH ? T.showH : T.hideH}</button>
+        <button type="button" className={"cq-orb-btn" + (sym ? " on" : "")} aria-pressed={sym} onClick={() => { setSym(!sym); setShowQ(false); }}>{T.sym}</button>
+        <button type="button" className={"cq-orb-btn" + (showQ ? " on" : "")} aria-pressed={showQ} onClick={() => { setShowQ(!showQ); setSym(false); }}>{T.q}</button>
+        <button type="button" className={"cq-orb-btn" + (dip ? " on" : "")} aria-pressed={dip} onClick={() => setDip(!dip)}>{T.dip}</button>
+        <button type="button" className={"cq-orb-btn" + (meas ? " on" : "")} aria-pressed={meas} onClick={() => { setMeas(!meas); setPick([]); }}>📏 {T.meas}</button>
+        <button type="button" className={"cq-orb-btn" + (cmp ? " on" : "")} aria-pressed={cmp} onClick={() => setCmp(!cmp)}>◫ {T.cmp}</button>
+      </div>
+      {meas && <p className="cq-mol-status" aria-live="polite">{pick.length < 2 ? T.measHint
+        : pick.length === 2 ? <>{T.dist} <span dir="ltr">{lbl(pick[0])}–{lbl(pick[1])} = {nf(dist(pick[0], pick[1]), 3)} Å</span></>
+        : <>{T.ang} <span dir="ltr">{lbl(pick[0])}–{lbl(pick[1])}–{lbl(pick[2])} = {nf(angle(pick[0], pick[1], pick[2]), 1)}°</span> · <span dir="ltr">{nf(dist(pick[0], pick[1]), 3)} Å, {nf(dist(pick[1], pick[2]), 3)} Å</span></>}</p>}
+      {dip && <p className="cq-nz-txt">{mu === 0 ? <><b>{T.muM}</b>{cl} {T.mu0}.</> : <>{mu ? <><b>{T.muM}</b>{cl} <span dir="ltr">{nf(mu, 2)} D</span> · </> : null}{T.muE}{cl} <span dir="ltr">{nf(dp.D, 2)} D</span> {T.muNote}. {dp.D > 0.05 ? T.arrow : ""}</>}</p>}
+      {showQ && <p className="cq-nrg-src">{T.qNote}</p>}
+      <div className="cq-mv-info">
+        <p><b>{T.st[style]}</b></p>
+        <p><span className="cq-mv-k">{T.shows}</span> {T.info[style][0]}</p>
+        <p><span className="cq-mv-k">{T.simp}</span> {T.info[style][1]}</p>
+        {style === "esp" && <div className="cq-mv-leg" dir="ltr"><span>−20</span><i /><span>+20</span></div>}
+        {style === "esp" && <p className="cq-mv-legt"><span>{T.neg}</span><span>{T.legend}</span><span>{T.pos}</span></p>}
+      </div>
+      <p className="cq-nrg-src">{exp ? "🔬 " + T.srcExp : "📐 " + T.srcIdeal}</p>
+      {onMol && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => onMol(id)}>⬡ {T.open2D}</button></div>}
+      <div className="cq-mv-tour">
+        <p className="cq-mol-name">💧 {T.tour}</p>
+        <div className="cq-rx-row cq-mv-steps" dir="ltr">{T.ts.map((s, k) => <button key={k} type="button" className={"cq-orb-btn" + (tour === k ? " on" : "")} aria-pressed={tour === k} onClick={() => goTour(k)} aria-label={s[0]}>{k + 1}</button>)}</div>
+        {tour >= 0 && <>
+          <p className="cq-nz-txt"><b>{tour + 1}. {T.ts[tour][0]}</b> — {T.ts[tour][1]}</p>
+          {tour === 1 && <MvLewisWater label={T.lewisAlt} />}
+          {tour === 7 && onNav && <div className="cq-rx-row">
+            <button type="button" className="cq-lab-go" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "fm", sub: "sim" } })}>↗ {T.goHB}</button>
+            <button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "cb", sub: "ion" } })}>↗ {T.goSalt}</button></div>}
+          <div className="cq-rx-row">
+            {tour > 0 && <button type="button" className="cq-anim-btn" onClick={() => goTour(tour - 1)}>← {T.prev}</button>}
+            {tour < 7 && <button type="button" className="cq-lab-go" onClick={() => goTour(tour + 1)}>{T.next} →</button>}
+            <button type="button" className="cq-anim-btn" onClick={() => goTour(-1)}>✕ {T.stop}</button>
+          </div></>}
+        {tour < 0 && <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => goTour(0)}>▶ {T.tour}</button></div>}
+      </div>
+    </div>
+  );
+}
+/* ===================== Phénomènes naturels : cycles du carbone et de l'azote ===================== */
+// Réservoirs (GtC) : ordres de grandeur du GIEC (AR6, chap. 5) ; atmosphère : 419 ppm en 2023 × 2,124 GtC/ppm
+const CY_RES = { atm: [890, 170, 24], veg: [450, 58, 104], soil: [1700, 58, 184], surf: [900, 282, 104], deep: [37100, 282, 184], fos: [930, 170, 140], rock: [6e7, 170, 232] };
+// Flux : [id, de, vers, valeur GtC/an, humain ?]
+const CY_FLUX = [["photo", "atm", "veg", "≈ 120", 0], ["resp", "veg", "atm", "≈ 120", 0], ["dec", "soil", "atm", "≈ 60", 0], ["oce", "atm", "surf", "≈ 80", 0], ["pump", "surf", "deep", "≈ 90", 0],
+  ["foss", "fos", "atm", "9,7", 1], ["luc", "veg", "atm", "1,1", 1], ["sinkO", "atm", "surf", "2,9", 1], ["sinkL", "atm", "veg", "3,2", 1], ["weath", "rock", "surf", "≈ 0,3", 0], ["volc", "rock", "atm", "≈ 0,1", 0]];
+const CY_TXT = {
+  fr: { stS: { n2: "N₂", nh4: "NH₄⁺", no2: "NO₂⁻", no3: "NO₃⁻", plant: "plante", animal: "animal", river: "rivière", n2o: "N₂O" }, peryr: "GtC/an", tab: "Cycles", sub: { c: "Carbone", co2: "Bilan du CO₂", n: "Azote" },
+    cIntro: "Le carbone circule sans cesse entre l'air, les êtres vivants, les sols, l'océan et les roches. Les atomes ne disparaissent pas : ils changent de forme et de réservoir. Touche un réservoir ou un échange.",
+    unit: "GtC = milliard de tonnes de carbone", res: { atm: "Atmosphère", veg: "Végétation", soil: "Sols", surf: "Océan de surface", deep: "Océan profond", fos: "Combustibles fossiles", rock: "Roches (calcaires…)" },
+    resT: { atm: "Surtout du CO₂ (419 ppm en 2023, contre 278 avant 1750), un peu de méthane CH₄.", veg: "Matière organique : cellulose, amidon, protéines… construite par la photosynthèse.", soil: "Matière organique morte, humus, racines ; elle se décompose lentement.", surf: "CO₂ dissous, ions hydrogénocarbonate HCO₃⁻ et carbonate CO₃²⁻ ; plancton.", deep: "Le plus grand réservoir actif : le carbone y reste des siècles.", fos: "Charbon, pétrole, gaz : restes d'êtres vivants enfouis il y a des millions d'années.", rock: "Calcaire (CaCO₃) et matière organique fossile des roches : de loin le plus grand réservoir, mais il n'échange que très lentement." },
+    flux: { photo: "Photosynthèse", resp: "Respiration des êtres vivants", dec: "Décomposition des sols", oce: "Échange air-océan", pump: "Plongée vers l'océan profond", foss: "Combustion des fossiles", luc: "Déforestation", sinkO: "Puits océanique (net)", sinkL: "Puits terrestre (net)", weath: "Altération des roches", volc: "Volcanisme" },
+    fluxT: { photo: ["6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂", "Avec l'énergie de la lumière, les plantes transforment le CO₂ en glucose, puis en toute leur matière."],
+      resp: ["C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O", "La réaction inverse : les êtres vivants récupèrent l'énergie du glucose (sous forme d'ATP) et rejettent du CO₂."],
+      dec: ["matière organique + O₂ → CO₂ + H₂O", "Bactéries et champignons décomposent les restes morts : c'est aussi une respiration."],
+      oce: ["CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺", "Le CO₂ se dissout dans l'eau de mer et devient en partie un acide : l'océan s'acidifie quand il absorbe plus de CO₂ (son pH de surface a baissé d'environ 0,1)."],
+      pump: ["Ca²⁺ + 2 HCO₃⁻ → CaCO₃ + CO₂ + H₂O", "Le plancton fabrique des coquilles de calcaire et de la matière organique qui coulent ; les courants entraînent aussi l'eau froide, riche en CO₂, vers le fond."],
+      foss: ["CH₄ + 2 O₂ → CO₂ + 2 H₂O", "Brûler du gaz, du pétrole ou du charbon libère en quelques années du carbone stocké pendant des millions d'années."],
+      luc: ["bois + O₂ → CO₂ + H₂O", "Brûler ou défricher les forêts libère leur carbone et supprime un puits."],
+      sinkO: ["CO₂ + CO₃²⁻ + H₂O → 2 HCO₃⁻", "Chaque année, l'océan absorbe plus de CO₂ qu'il n'en rejette : environ un quart de nos émissions."],
+      sinkL: ["6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂", "Les forêts poussent un peu plus vite dans un air plus riche en CO₂ : elles absorbent environ un tiers de nos émissions."],
+      weath: ["CaSiO₃ + 2 CO₂ + H₂O → Ca²⁺ + 2 HCO₃⁻ + SiO₂", "La pluie, légèrement acide, attaque les roches : ce thermostat géologique agit sur des centaines de milliers d'années."],
+      volc: ["CaCO₃ → CaO + CO₂ (en profondeur)", "Les volcans rendent à l'air du carbone des roches : environ cent fois moins que nos émissions."] },
+    human: "dû aux activités humaines", natural: "flux naturel", gross: "Les flux naturels sont des ordres de grandeur et s'équilibrent presque ; les flux humains (en orange) sont des moyennes 2014-2023 du Global Carbon Budget.",
+    sIntro: "Chaque année (moyenne 2014-2023), les activités humaines émettent environ 10,8 GtC. Où vont-elles ?",
+    src: "Sources", snk: "Où elles vont", fosL: "combustibles fossiles", lucL: "déforestation", atmL: "reste dans l'air", oceL: "océan", landL: "végétation et sols",
+    imb: "Les deux colonnes diffèrent d'environ 0,4 GtC : c'est l'incertitude des mesures (« déséquilibre du budget »).",
+    simT: "Et demain ? Choisis un scénario d'émissions.", sc: { const: "Émissions constantes", half: "Divisées par 2 en 2050", zero: "Zéro en 2050", stop: "Arrêt immédiat" },
+    emi: "Émissions en 2024", year: "année", ppm: "CO₂ (ppm)",
+    res2100: "CO₂ en 2100 avec ce modèle", pre: "avant 1750",
+    simNote: "Modèle simplifié : chaque tonne de carbone émise est retirée de l'air peu à peu par l'océan et la végétation, selon la réponse moyenne d'un modèle du cycle du carbone (modèle de Berne, valeurs du GIEC) ; environ un cinquième reste dans l'air pendant des milliers d'années. Il ne tient pas compte des effets du réchauffement sur les puits ni des autres gaz. Ce n'est pas une projection officielle du GIEC.",
+    stopT: "Même sans émissions, le CO₂ ne revient pas vite au niveau d'avant 1750 : les puits le retirent lentement, sur des décennies à des siècles.",
+    nIntro: "L'air contient 78 % de diazote N₂, mais presque aucun être vivant ne peut l'utiliser : la triple liaison N≡N est très solide. Suis un atome d'azote : à chaque étape, choisis ce qui lui arrive et observe son nombre d'oxydation.",
+    ox: "nombre d'oxydation", here: "L'atome est sous forme", choose: "Que lui arrive-t-il ?", restart: "Recommencer", steps: "étapes",
+    st: { n2: "N₂ dans l'air", nh4: "NH₄⁺ dans le sol", no2: "NO₂⁻ dans le sol", no3: "NO₃⁻ dans le sol", plant: "acide aminé d'une plante", animal: "protéine d'un animal", river: "NO₃⁻ dans une rivière", n2o: "N₂O dans l'air" },
+    tr: { fixB: "Fixation par des bactéries (racines de niébé, d'arachide…)", fixH: "Fixation industrielle (engrais, procédé Haber-Bosch)", light: "Foudre", nit1: "Nitrification, étape 1", nit2: "Nitrification, étape 2", assim: "Absorbé par une plante", assimA: "Absorbé par une plante", eat: "Mangé par un animal", amm: "Décomposition, déjections (ammonification)", ammP: "La plante meurt et se décompose", den: "Dénitrification (sol gorgé d'eau, sans O₂)", denN2O: "Dénitrification incomplète", leach: "Entraîné par la pluie (lessivage)", denR: "Dénitrification dans les sédiments", n2oB: "Détruit dans la haute atmosphère" },
+    trT: { fixB: ["N₂ + 8 H⁺ + 8 e⁻ + 16 ATP → 2 NH₃ + H₂ + 16 ADP + 16 Pi", "L'enzyme nitrogénase des bactéries Rhizobium, logées dans les nodosités des légumineuses, casse N≡N. Elle coûte beaucoup d'ATP : la plante la nourrit en sucres. C'est pourquoi le niébé enrichit le sol pour le mil qui suit."],
+      fixH: ["N₂ + 3 H₂ ⇌ 2 NH₃ (450 °C, 200 bar, catalyseur au fer)", "Inventé en 1909-1913, il produit l'ammoniac des engrais. Environ la moitié de l'azote de nos protéines est passée par ce procédé."],
+      light: ["N₂ + O₂ → 2 NO, puis NO → NO₂ → NO₃⁻", "L'énergie de l'éclair casse N₂ ; l'oxyde formé devient nitrate dans la pluie."],
+      nit1: ["2 NH₄⁺ + 3 O₂ → 2 NO₂⁻ + 4 H⁺ + 2 H₂O", "Des bactéries (Nitrosomonas) tirent leur énergie de cette oxydation."],
+      nit2: ["2 NO₂⁻ + O₂ → 2 NO₃⁻", "D'autres bactéries (Nitrobacter) achèvent l'oxydation."],
+      assim: ["NO₃⁻ → NO₂⁻ → NH₄⁺ → acides aminés", "La plante réduit le nitrate avec de l'énergie, puis fixe l'azote sur des squelettes carbonés : acides aminés, bases de l'ADN."],
+      assimA: ["NH₄⁺ + squelette carboné → acide aminé", "La plante peut aussi utiliser directement l'ammonium."],
+      eat: ["protéines végétales → acides aminés → protéines animales", "L'animal digère les protéines (hydrolyse des liaisons peptidiques) et reconstruit les siennes."],
+      amm: ["–NH₂ (organique) → NH₄⁺", "Les décomposeurs libèrent l'azote sous forme d'ammonium ; l'urée de l'urine donne aussi de l'ammoniac."],
+      ammP: ["–NH₂ (organique) → NH₄⁺", "Bactéries et champignons recyclent l'azote des restes de la plante."],
+      den: ["2 NO₃⁻ + 10 e⁻ + 12 H⁺ → N₂ + 6 H₂O", "Sans oxygène, certaines bactéries « respirent » le nitrate : l'azote retourne à l'air. Le cycle est bouclé."],
+      denN2O: ["2 NO₃⁻ → … → N₂O", "Une partie s'échappe en protoxyde d'azote, un gaz à effet de serre puissant, surtout quand on met trop d'engrais."],
+      leach: ["NO₃⁻ (très soluble) → eaux", "Le nitrate, chargé négativement, n'est pas retenu par le sol. Trop de nitrate dans l'eau nourrit les algues : eutrophisation, manque d'oxygène, poissons qui meurent."],
+      denR: ["2 NO₃⁻ + 10 e⁻ + 12 H⁺ → N₂ + 6 H₂O", "Au fond des rivières et des lacs, sans oxygène, des bactéries finissent par le renvoyer dans l'air."],
+      n2oB: ["2 N₂O + rayonnement UV → 2 N₂ + O₂", "Il vit environ un siècle dans l'air avant d'être détruit dans la stratosphère, où il abîme aussi la couche d'ozone."] },
+    oxid: "oxydation", red: "réduction", none: "pas de changement",
+    fixTitle: "Qui fixe l'azote ? (millions de tonnes d'azote par an, vers 2010)",
+    fix: [["Bactéries marines", 140, 0], ["Bactéries des sols naturels", 58, 0], ["Foudre", 5, 0], ["Engrais (Haber-Bosch)", 120, 1], ["Cultures de légumineuses", 60, 1], ["Combustions (moteurs…)", 30, 1]],
+    fixNote: "Aujourd'hui, les activités humaines fixent autant d'azote que tous les processus naturels réunis. Source : Fowler et al., 2013 (valeurs incertaines, parfois de ±50 %).",
+    goCarb: "Voir le glucose et l'ATP", goAA: "Voir les acides aminés", goRedox: "Voir l'oxydoréduction" },
+  en: { stS: { n2: "N₂", nh4: "NH₄⁺", no2: "NO₂⁻", no3: "NO₃⁻", plant: "plant", animal: "animal", river: "river", n2o: "N₂O" }, peryr: "GtC/yr", tab: "Cycles", sub: { c: "Carbon", co2: "CO₂ budget", n: "Nitrogen" },
+    cIntro: "Carbon constantly moves between the air, living things, soils, the ocean and rocks. Atoms never disappear: they change form and reservoir. Tap a reservoir or an exchange.",
+    unit: "GtC = billion tonnes of carbon", res: { atm: "Atmosphere", veg: "Vegetation", soil: "Soils", surf: "Surface ocean", deep: "Deep ocean", fos: "Fossil fuels", rock: "Rocks (limestone…)" },
+    resT: { atm: "Mostly CO₂ (419 ppm in 2023, against 278 before 1750), some methane CH₄.", veg: "Organic matter: cellulose, starch, proteins… built by photosynthesis.", soil: "Dead organic matter, humus, roots; it decomposes slowly.", surf: "Dissolved CO₂, hydrogencarbonate HCO₃⁻ and carbonate CO₃²⁻ ions; plankton.", deep: "The largest active reservoir: carbon stays there for centuries.", fos: "Coal, oil, gas: remains of living things buried millions of years ago.", rock: "Limestone (CaCO₃) and fossil organic matter in rocks: by far the largest reservoir, but it exchanges only very slowly." },
+    flux: { photo: "Photosynthesis", resp: "Respiration of living things", dec: "Soil decomposition", oce: "Air-sea exchange", pump: "Sinking to the deep ocean", foss: "Burning fossil fuels", luc: "Deforestation", sinkO: "Ocean sink (net)", sinkL: "Land sink (net)", weath: "Rock weathering", volc: "Volcanism" },
+    fluxT: { photo: ["6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂", "Using light energy, plants turn CO₂ into glucose, then into all their matter."],
+      resp: ["C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O", "The reverse reaction: living things recover glucose's energy (as ATP) and release CO₂."],
+      dec: ["organic matter + O₂ → CO₂ + H₂O", "Bacteria and fungi break down dead remains: this is respiration too."],
+      oce: ["CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺", "CO₂ dissolves in seawater and partly becomes an acid: the ocean acidifies as it absorbs more CO₂ (its surface pH has dropped by about 0.1)."],
+      pump: ["Ca²⁺ + 2 HCO₃⁻ → CaCO₃ + CO₂ + H₂O", "Plankton build limestone shells and organic matter that sink; currents also carry cold, CO₂-rich water down."],
+      foss: ["CH₄ + 2 O₂ → CO₂ + 2 H₂O", "Burning gas, oil or coal releases in a few years carbon stored for millions of years."],
+      luc: ["wood + O₂ → CO₂ + H₂O", "Burning or clearing forests releases their carbon and removes a sink."],
+      sinkO: ["CO₂ + CO₃²⁻ + H₂O → 2 HCO₃⁻", "Each year the ocean absorbs more CO₂ than it releases: about a quarter of our emissions."],
+      sinkL: ["6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂", "Forests grow a little faster in CO₂-richer air: they absorb about a third of our emissions."],
+      weath: ["CaSiO₃ + 2 CO₂ + H₂O → Ca²⁺ + 2 HCO₃⁻ + SiO₂", "Slightly acidic rain attacks rocks: this geological thermostat works over hundreds of thousands of years."],
+      volc: ["CaCO₃ → CaO + CO₂ (deep underground)", "Volcanoes return rock carbon to the air: about a hundred times less than our emissions."] },
+    human: "due to human activities", natural: "natural flux", gross: "Natural fluxes are orders of magnitude and almost balance; human fluxes (orange) are 2014-2023 averages from the Global Carbon Budget.",
+    sIntro: "Each year (2014-2023 average), human activities emit about 10.8 GtC. Where does it go?",
+    src: "Sources", snk: "Where it goes", fosL: "fossil fuels", lucL: "deforestation", atmL: "stays in the air", oceL: "ocean", landL: "vegetation and soils",
+    imb: "The two columns differ by about 0.4 GtC: this is measurement uncertainty (the “budget imbalance”).",
+    simT: "And tomorrow? Choose an emissions scenario.", sc: { const: "Constant emissions", half: "Halved by 2050", zero: "Zero by 2050", stop: "Immediate stop" },
+    emi: "Emissions in 2024", year: "year", ppm: "CO₂ (ppm)",
+    res2100: "CO₂ in 2100 with this model", pre: "before 1750",
+    simNote: "Simplified model: each tonne of carbon emitted is gradually removed from the air by the ocean and vegetation, following the average response of a carbon-cycle model (Bern model, IPCC values); about a fifth stays in the air for thousands of years. It ignores the effect of warming on the sinks and other gases. It is not an official IPCC projection.",
+    stopT: "Even with no emissions, CO₂ does not quickly return to its pre-1750 level: sinks remove it slowly, over decades to centuries.",
+    nIntro: "Air is 78% dinitrogen N₂, but almost no living thing can use it: the N≡N triple bond is very strong. Follow a nitrogen atom: at each step, choose what happens to it and watch its oxidation number.",
+    ox: "oxidation number", here: "The atom is now", choose: "What happens to it?", restart: "Start again", steps: "steps",
+    st: { n2: "N₂ in the air", nh4: "NH₄⁺ in the soil", no2: "NO₂⁻ in the soil", no3: "NO₃⁻ in the soil", plant: "an amino acid in a plant", animal: "a protein in an animal", river: "NO₃⁻ in a river", n2o: "N₂O in the air" },
+    tr: { fixB: "Fixation by bacteria (roots of cowpea, groundnut…)", fixH: "Industrial fixation (fertiliser, Haber-Bosch process)", light: "Lightning", nit1: "Nitrification, step 1", nit2: "Nitrification, step 2", assim: "Taken up by a plant", assimA: "Taken up by a plant", eat: "Eaten by an animal", amm: "Decomposition, droppings (ammonification)", ammP: "The plant dies and decomposes", den: "Denitrification (waterlogged soil, no O₂)", denN2O: "Incomplete denitrification", leach: "Washed out by rain (leaching)", denR: "Denitrification in sediments", n2oB: "Destroyed in the upper atmosphere" },
+    trT: { fixB: ["N₂ + 8 H⁺ + 8 e⁻ + 16 ATP → 2 NH₃ + H₂ + 16 ADP + 16 Pi", "The nitrogenase enzyme of Rhizobium bacteria, housed in legume root nodules, breaks N≡N. It costs a lot of ATP: the plant feeds it sugars. This is why cowpea enriches the soil for the millet that follows."],
+      fixH: ["N₂ + 3 H₂ ⇌ 2 NH₃ (450 °C, 200 bar, iron catalyst)", "Invented in 1909-1913, it makes the ammonia in fertilisers. About half the nitrogen in our proteins has passed through this process."],
+      light: ["N₂ + O₂ → 2 NO, then NO → NO₂ → NO₃⁻", "The lightning's energy breaks N₂; the oxide formed becomes nitrate in rain."],
+      nit1: ["2 NH₄⁺ + 3 O₂ → 2 NO₂⁻ + 4 H⁺ + 2 H₂O", "Bacteria (Nitrosomonas) get their energy from this oxidation."],
+      nit2: ["2 NO₂⁻ + O₂ → 2 NO₃⁻", "Other bacteria (Nitrobacter) complete the oxidation."],
+      assim: ["NO₃⁻ → NO₂⁻ → NH₄⁺ → amino acids", "The plant reduces nitrate using energy, then attaches the nitrogen to carbon skeletons: amino acids, DNA bases."],
+      assimA: ["NH₄⁺ + carbon skeleton → amino acid", "The plant can also use ammonium directly."],
+      eat: ["plant proteins → amino acids → animal proteins", "The animal digests proteins (hydrolysis of peptide bonds) and rebuilds its own."],
+      amm: ["–NH₂ (organic) → NH₄⁺", "Decomposers release the nitrogen as ammonium; urea in urine also gives ammonia."],
+      ammP: ["–NH₂ (organic) → NH₄⁺", "Bacteria and fungi recycle the nitrogen in plant remains."],
+      den: ["2 NO₃⁻ + 10 e⁻ + 12 H⁺ → N₂ + 6 H₂O", "Without oxygen, some bacteria “breathe” nitrate: the nitrogen returns to the air. The cycle is closed."],
+      denN2O: ["2 NO₃⁻ → … → N₂O", "Some escapes as nitrous oxide, a powerful greenhouse gas, especially when too much fertiliser is used."],
+      leach: ["NO₃⁻ (very soluble) → water", "Nitrate, negatively charged, is not held by the soil. Too much nitrate in water feeds algae: eutrophication, lack of oxygen, dying fish."],
+      denR: ["2 NO₃⁻ + 10 e⁻ + 12 H⁺ → N₂ + 6 H₂O", "At the bottom of rivers and lakes, without oxygen, bacteria eventually send it back to the air."],
+      n2oB: ["2 N₂O + UV radiation → 2 N₂ + O₂", "It lasts about a century in the air before being destroyed in the stratosphere, where it also damages the ozone layer."] },
+    oxid: "oxidation", red: "reduction", none: "no change",
+    fixTitle: "Who fixes nitrogen? (million tonnes of nitrogen per year, around 2010)",
+    fix: [["Marine bacteria", 140, 0], ["Bacteria in natural soils", 58, 0], ["Lightning", 5, 0], ["Fertiliser (Haber-Bosch)", 120, 1], ["Legume crops", 60, 1], ["Combustion (engines…)", 30, 1]],
+    fixNote: "Today, human activities fix as much nitrogen as all natural processes combined. Source: Fowler et al., 2013 (uncertain values, sometimes ±50%).",
+    goCarb: "See glucose and ATP", goAA: "See amino acids", goRedox: "See redox" },
+  ar: { stS: { n2: "N₂", nh4: "NH₄⁺", no2: "NO₂⁻", no3: "NO₃⁻", plant: "نبتة", animal: "حيوان", river: "نهر", n2o: "N₂O" }, peryr: "GtC/سنة", tab: "الدورات", sub: { c: "الكربون", co2: "ميزانية CO₂", n: "النيتروجين" },
+    cIntro: "يتنقّل الكربون بلا توقّف بين الهواء والكائنات الحيّة والتربة والمحيط والصخور. لا تختفي الذرّات: إنها تغيّر شكلها وخزّانها. المس خزّانًا أو تبادلًا.",
+    unit: "GtC = مليار طنّ من الكربون", res: { atm: "الغلاف الجوّي", veg: "النباتات", soil: "التربة", surf: "سطح المحيط", deep: "أعماق المحيط", fos: "الوقود الأحفوري", rock: "الصخور (الكلس…)" },
+    resT: { atm: "غالبًا CO₂ (419 ppm سنة 2023 مقابل 278 قبل 1750)، وقليل من الميثان CH₄.", veg: "مادة عضوية: سليلوز ونشا وبروتينات… يبنيها التركيب الضوئي.", soil: "مادة عضوية ميتة ودبال وجذور؛ تتحلّل ببطء.", surf: "CO₂ مذاب وأيونات الهيدروجينوكربونات HCO₃⁻ والكربونات CO₃²⁻؛ عوالق.", deep: "أكبر خزّان نشِط: يبقى فيه الكربون قرونًا.", fos: "فحم ونفط وغاز: بقايا كائنات حيّة دُفنت منذ ملايين السنين.", rock: "الحجر الكلسي (CaCO₃) والمادة العضوية الأحفورية في الصخور: أكبر خزّان بفارق كبير، لكنه لا يتبادل إلا ببطء شديد." },
+    flux: { photo: "التركيب الضوئي", resp: "تنفّس الكائنات الحيّة", dec: "تحلّل التربة", oce: "التبادل بين الهواء والمحيط", pump: "الغوص نحو أعماق المحيط", foss: "احتراق الوقود الأحفوري", luc: "إزالة الغابات", sinkO: "بالوعة المحيط (صافٍ)", sinkL: "بالوعة اليابسة (صافٍ)", weath: "تجوية الصخور", volc: "البراكين" },
+    fluxT: { photo: ["6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂", "بطاقة الضوء تحوّل النباتات CO₂ إلى غلوكوز ثم إلى كل مادّتها."],
+      resp: ["C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O", "التفاعل المعاكس: تسترجع الكائنات الحيّة طاقة الغلوكوز (على شكل ATP) وتطرح CO₂."],
+      dec: ["مادة عضوية + O₂ → CO₂ + H₂O", "تحلّل البكتيريا والفطريات البقايا الميتة: إنه تنفّس أيضًا."],
+      oce: ["CO₂ + H₂O ⇌ H₂CO₃ ⇌ HCO₃⁻ + H⁺", "يذوب CO₂ في ماء البحر ويصير جزئيًّا حمضًا: يتحمّض المحيط حين يمتصّ مزيدًا من CO₂ (انخفض pH سطحه بنحو 0,1)."],
+      pump: ["Ca²⁺ + 2 HCO₃⁻ → CaCO₃ + CO₂ + H₂O", "تصنع العوالق أصدافًا كلسية ومادة عضوية تغوص؛ وتحمل التيارات أيضًا الماء البارد الغني بـCO₂ نحو القاع."],
+      foss: ["CH₄ + 2 O₂ → CO₂ + 2 H₂O", "حرق الغاز أو النفط أو الفحم يحرّر في سنوات قليلة كربونًا خُزّن ملايين السنين."],
+      luc: ["خشب + O₂ → CO₂ + H₂O", "حرق الغابات أو قطعها يحرّر كربونها ويزيل بالوعة."],
+      sinkO: ["CO₂ + CO₃²⁻ + H₂O → 2 HCO₃⁻", "يمتصّ المحيط كل سنة من CO₂ أكثر ممّا يطرح: نحو ربع انبعاثاتنا."],
+      sinkL: ["6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂", "تنمو الغابات أسرع قليلًا في هواء أغنى بـCO₂: فتمتصّ نحو ثلث انبعاثاتنا."],
+      weath: ["CaSiO₃ + 2 CO₂ + H₂O → Ca²⁺ + 2 HCO₃⁻ + SiO₂", "يهاجم المطر الحمضي قليلًا الصخور: هذا المنظّم الحراري الجيولوجي يعمل على مدى مئات آلاف السنين."],
+      volc: ["CaCO₃ → CaO + CO₂ (في الأعماق)", "تعيد البراكين كربون الصخور إلى الهواء: أقلّ من انبعاثاتنا بنحو مئة مرّة."] },
+    human: "بسبب الأنشطة البشرية", natural: "تدفّق طبيعي", gross: "التدفّقات الطبيعية رتب مقادير وتكاد تتوازن؛ والتدفّقات البشرية (بالبرتقالي) متوسّطات 2014-2023 من الميزانية العالمية للكربون.",
+    sIntro: "كل سنة (متوسّط 2014-2023) تطلق الأنشطة البشرية نحو 10,8 GtC. إلى أين تذهب؟",
+    src: "المصادر", snk: "إلى أين تذهب", fosL: "الوقود الأحفوري", lucL: "إزالة الغابات", atmL: "تبقى في الهواء", oceL: "المحيط", landL: "النباتات والتربة",
+    imb: "يختلف العمودان بنحو 0,4 GtC: إنه عدم يقين القياسات («اختلال الميزانية»).",
+    simT: "وماذا عن الغد؟ اختر سيناريو انبعاثات.", sc: { const: "انبعاثات ثابتة", half: "نصفها سنة 2050", zero: "صفر سنة 2050", stop: "توقّف فوري" },
+    emi: "الانبعاثات سنة 2024", year: "السنة", ppm: "CO₂ (ppm)",
+    res2100: "CO₂ سنة 2100 بهذا النموذج", pre: "قبل 1750",
+    simNote: "نموذج مبسّط: يزيل المحيط والنباتات كل طنّ كربون منبعث من الهواء شيئًا فشيئًا وفق الاستجابة المتوسّطة لنموذج لدورة الكربون (نموذج برن، قيم الهيئة الحكومية الدولية المعنية بتغيّر المناخ)؛ ويبقى نحو الخُمس في الهواء آلاف السنين. لا يأخذ في الحسبان أثر الاحترار على البالوعات ولا الغازات الأخرى. ليس إسقاطًا رسميًّا للهيئة.",
+    stopT: "حتى من دون انبعاثات لا يعود CO₂ سريعًا إلى مستوى ما قبل 1750: تزيله البالوعات ببطء على مدى عقود إلى قرون.",
+    nIntro: "يحتوي الهواء على 78 % من ثنائي النيتروجين N₂، لكن لا يكاد أي كائن حيّ يستطيع استعماله: الرابطة الثلاثية N≡N متينة جدًّا. تتبّع ذرّة نيتروجين: في كل مرحلة اختر ما يحدث لها ولاحظ عدد أكسدتها.",
+    ox: "عدد الأكسدة", here: "الذرّة الآن على شكل", choose: "ماذا يحدث لها؟", restart: "ابدأ من جديد", steps: "مراحل",
+    st: { n2: "N₂ في الهواء", nh4: "NH₄⁺ في التربة", no2: "NO₂⁻ في التربة", no3: "NO₃⁻ في التربة", plant: "حمض أميني في نبتة", animal: "بروتين في حيوان", river: "NO₃⁻ في نهر", n2o: "N₂O في الهواء" },
+    tr: { fixB: "تثبيت بالبكتيريا (جذور اللوبيا والفول السوداني…)", fixH: "تثبيت صناعي (أسمدة، طريقة هابر-بوش)", light: "البرق", nit1: "النترجة، المرحلة 1", nit2: "النترجة، المرحلة 2", assim: "تمتصّه نبتة", assimA: "تمتصّه نبتة", eat: "يأكله حيوان", amm: "التحلّل والفضلات (النشدرة)", ammP: "تموت النبتة وتتحلّل", den: "نزع النترجة (تربة مشبعة بالماء بلا O₂)", denN2O: "نزع نترجة غير تامّ", leach: "يجرفه المطر (الغسل)", denR: "نزع النترجة في الرواسب", n2oB: "يتفكّك في أعالي الغلاف الجوّي" },
+    trT: { fixB: ["N₂ + 8 H⁺ + 8 e⁻ + 16 ATP → 2 NH₃ + H₂ + 16 ADP + 16 Pi", "يكسر إنزيم النيتروجيناز لبكتيريا الريزوبيوم، الساكنة في عُقَد جذور البقوليات، الرابطة N≡N. وهو مكلف بالـATP: فتغذّيه النبتة بالسكّريات. لهذا تُغني اللوبيا التربةَ للدخن الذي يليها."],
+      fixH: ["N₂ + 3 H₂ ⇌ 2 NH₃ (450 °C، 200 bar، محفّز من الحديد)", "اختُرعت بين 1909 و1913 وتنتج أمونيا الأسمدة. نحو نصف نيتروجين بروتيناتنا مرّ بهذه الطريقة."],
+      light: ["N₂ + O₂ → 2 NO ثم NO → NO₂ → NO₃⁻", "تكسر طاقة البرق N₂؛ ويصير الأكسيد المتكوّن نترات في المطر."],
+      nit1: ["2 NH₄⁺ + 3 O₂ → 2 NO₂⁻ + 4 H⁺ + 2 H₂O", "تستمدّ بكتيريا (النيتروزوموناس) طاقتها من هذه الأكسدة."],
+      nit2: ["2 NO₂⁻ + O₂ → 2 NO₃⁻", "تكمل بكتيريا أخرى (النيتروباكتر) الأكسدة."],
+      assim: ["NO₃⁻ → NO₂⁻ → NH₄⁺ → أحماض أمينية", "تختزل النبتة النترات مستعملةً الطاقة، ثم تثبّت النيتروجين على هياكل كربونية: أحماض أمينية وقواعد الـADN."],
+      assimA: ["NH₄⁺ + هيكل كربوني → حمض أميني", "يمكن للنبتة أيضًا استعمال الأمونيوم مباشرة."],
+      eat: ["بروتينات نباتية → أحماض أمينية → بروتينات حيوانية", "يهضم الحيوان البروتينات (حلمهة الروابط الببتيدية) ويعيد بناء بروتيناته."],
+      amm: ["–NH₂ (عضوي) → NH₄⁺", "تحرّر المحلّلات النيتروجين على شكل أمونيوم؛ واليوريا في البول تعطي أيضًا الأمونيا."],
+      ammP: ["–NH₂ (عضوي) → NH₄⁺", "تعيد البكتيريا والفطريات تدوير نيتروجين بقايا النبتة."],
+      den: ["2 NO₃⁻ + 10 e⁻ + 12 H⁺ → N₂ + 6 H₂O", "من دون أكسجين «تتنفّس» بعض البكتيريا النترات: فيعود النيتروجين إلى الهواء. وتكتمل الدورة."],
+      denN2O: ["2 NO₃⁻ → … → N₂O", "يفلت جزء منه على شكل أكسيد النيتروز، وهو غاز دفيء قويّ، خاصةً عند الإفراط في الأسمدة."],
+      leach: ["NO₃⁻ (شديد الذوبان) → المياه", "النترات السالبة الشحنة لا تحتفظ بها التربة. وكثرة النترات في الماء تغذّي الطحالب: إثراء غذائي ونقص أكسجين وموت الأسماك."],
+      denR: ["2 NO₃⁻ + 10 e⁻ + 12 H⁺ → N₂ + 6 H₂O", "في قاع الأنهار والبحيرات، بلا أكسجين، تعيده البكتيريا في النهاية إلى الهواء."],
+      n2oB: ["2 N₂O + أشعة فوق بنفسجية → 2 N₂ + O₂", "يبقى نحو قرن في الهواء قبل أن يتفكّك في الستراتوسفير، حيث يضرّ أيضًا بطبقة الأوزون."] },
+    oxid: "أكسدة", red: "اختزال", none: "بلا تغيّر",
+    fixTitle: "من يثبّت النيتروجين؟ (مليون طنّ من النيتروجين في السنة، نحو 2010)",
+    fix: [["البكتيريا البحرية", 140, 0], ["بكتيريا التربة الطبيعية", 58, 0], ["البرق", 5, 0], ["الأسمدة (هابر-بوش)", 120, 1], ["زراعة البقوليات", 60, 1], ["الاحتراق (المحرّكات…)", 30, 1]],
+    fixNote: "اليوم تثبّت الأنشطة البشرية من النيتروجين بقدر ما تثبّته كل العمليات الطبيعية مجتمعة. المصدر: Fowler وآخرون، 2013 (قيم غير يقينية، أحيانًا ±50 %).",
+    goCarb: "شاهد الغلوكوز والـATP", goAA: "شاهد الأحماض الأمينية", goRedox: "شاهد الأكسدة والاختزال" },
+};
+const cyNum = (v, lang) => v.toLocaleString(lang === "en" ? "en-US" : lang === "ar" ? "ar-u-nu-latn" : "fr-FR");
+function CyCarbon({ T, lang, onNav }) {
+  const [sel, setSel] = useState({ k: "res", id: "atm" });
+  const box = (id) => { const [v, x, y] = CY_RES[id], on = sel.k === "res" && sel.id === id;
+    return <g key={id} style={{ cursor: "pointer" }} onClick={() => setSel({ k: "res", id })} role="button" aria-label={T.res[id]} aria-pressed={on}>
+      <rect x={x - 46} y={y - 15} width="92" height="32" rx="8" fill={id === "rock" ? "#8d9bb822" : id === "fos" ? "#ff9b4a1a" : "#6FD3E81a"} stroke={on ? "#E8C778" : "#ffffff33"} strokeWidth={on ? 2 : 1} />
+      <text x={x} y={y - 2} textAnchor="middle" fontSize="8.5" fill="#e8eef8">{T.res[id]}</text>
+      <text x={x} y={y + 11} textAnchor="middle" fontSize="9" fontWeight="700" fill="#E8C778">{v >= 1e6 ? "≈ 60 000 000" : "≈ " + cyNum(v, lang)}</text></g>; };
+  const arrow = ([id, a, b, , hum]) => { const A = CY_RES[a], B = CY_RES[b], on = sel.k === "flux" && sel.id === id;
+    // courbe de Bézier quadratique ; chaque flux a sa propre courbure pour ne pas se superposer
+    const bend = { photo: -16, resp: 16, sinkL: -38, luc: 38, oce: -16, sinkO: 16, dec: 0, pump: 0, foss: 0, weath: 26, volc: 62 }[id] || 0;
+    const mx = (A[1] + B[1]) / 2, my = (A[2] + B[2]) / 2, dx = B[1] - A[1], dy = B[2] - A[2], L0 = Math.hypot(dx, dy) || 1;
+    const cx = mx - (dy / L0) * bend, cy = my + (dx / L0) * bend;
+    const edge = (P, Q, g) => { const ex = Q[0] - P[0], ey = Q[1] - P[1], l = Math.hypot(ex, ey) || 1, t = Math.min(48 / Math.abs(ex || 1e-6), 18 / Math.abs(ey || 1e-6)) + g / l; return [P[0] + ex * Math.min(t, 0.9), P[1] + ey * Math.min(t, 0.9)]; };
+    const [x1, y1] = edge([A[1], A[2]], [cx, cy], 0), [x2, y2] = edge([B[1], B[2]], [cx, cy], 3);
+    const col = on ? "#E8C778" : hum ? "#ff9b4a" : "#6FD3E8", d = `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`;
+    return <g key={id} style={{ cursor: "pointer" }} onClick={() => setSel({ k: "flux", id })}><path d={d} fill="none" stroke="transparent" strokeWidth="12" /><path d={d} fill="none" stroke={col} strokeWidth={on ? 3 : 1.8} markerEnd={`url(#cy-ar-${on ? "s" : hum ? "h" : "n"})`} opacity={on ? 1 : 0.8} /></g>; };
+  const F = sel.k === "flux" ? CY_FLUX.find((f) => f[0] === sel.id) : null;
+  return (<>
+    <p className="cq-lab-intro">{T.cIntro}</p>
+    <svg viewBox="0 0 340 254" className="cq-rx-svg" role="img" aria-label={T.sub.c} dir="ltr">
+      <defs>{[["s", "#E8C778"], ["h", "#ff9b4a"], ["n", "#6FD3E8"]].map(([k, c]) => <marker key={k} id={"cy-ar-" + k} viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill={c} /></marker>)}</defs>
+      <rect x="0" y="0" width="340" height="50" fill="#6FD3E808" /><rect x="228" y="80" width="112" height="128" rx="10" fill="#2f6bd418" /><rect x="0" y="212" width="340" height="42" fill="#8d9bb812" />
+      {CY_FLUX.map(arrow)}
+      {Object.keys(CY_RES).map(box)}
+    </svg>
+    <p className="cq-nrg-src">{T.unit}</p>
+    <div className="cq-rx-row cq-wi-btns">{CY_FLUX.map(([id, , , v, hum]) => <button key={id} type="button" className={"cq-orb-btn" + (sel.k === "flux" && sel.id === id ? " on" : "") + (hum ? " cq-cy-h" : "")} aria-pressed={sel.k === "flux" && sel.id === id} onClick={() => setSel({ k: "flux", id })}>{T.flux[id]} <span dir="ltr">{v}</span></button>)}</div>
+    <div className="cq-mv-info" aria-live="polite">
+      {sel.k === "res" ? <><p><b>{T.res[sel.id]}</b> · <span dir="ltr">≈ {sel.id === "rock" ? "60 000 000" : cyNum(CY_RES[sel.id][0], lang)} GtC</span></p><p>{T.resT[sel.id]}</p></>
+        : <><p><b>{T.flux[F[0]]}</b> · <span dir="ltr">{F[3]} {T.peryr}</span> · <span className={F[4] ? "cq-cy-hum" : ""}>{F[4] ? T.human : T.natural}</span></p>
+          <p className="cq-mr-eq" dir="ltr">{T.fluxT[F[0]][0]}</p><p>{T.fluxT[F[0]][1]}</p>
+          {onNav && ["photo", "resp", "sinkL"].includes(F[0]) && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "gl", sub: "atp" } })}>↗ {T.goCarb}</button></div>}</>}
+    </div>
+    <p className="cq-nrg-src">{T.gross}</p>
+  </>);
+}
+// Scénarios : émissions E(t) en GtC/an. Chaque tonne émise décroît selon la réponse impulsionnelle du modèle de Berne
+// (Joos et al. 2013, valeurs du GIEC AR5) ; l'excès actuel (≈ 300 GtC au-dessus de 1750) décroît selon une loi calée sur 2014-2023.
+const CY_IRF = (t) => 0.2173 + 0.224 * Math.exp(-t / 394.4) + 0.2824 * Math.exp(-t / 36.54) + 0.2763 * Math.exp(-t / 4.304);
+const CY_LEG = (t) => 300 * (0.55 + 0.3 * Math.exp(-t / 150) + 0.15 * Math.exp(-t / 9));
+function cySim(sc, e0) {
+  const E = [];
+  for (let y = 2024; y < 2100; y++) E.push(sc === "stop" ? 0 : sc === "const" ? e0 : sc === "half" ? (y < 2050 ? e0 * (1 - 0.5 * (y - 2024) / 26) : e0 / 2) : Math.max(0, e0 * (1 - (y - 2024) / 26)));
+  const pts = [];
+  for (let t = 0; t <= 76; t++) { let C = 590 + CY_LEG(t); for (let i = 0; i < t; i++) C += E[i] * CY_IRF(t - i - 0.5); pts.push([2024 + t, C / 2.124]); }
+  return pts;
+}
+function CyBudget({ T, lang }) {
+  const [sc, setSc] = useState("const"), [e0, setE0] = useState(10.8);
+  const pts = useMemo(() => cySim(sc, e0), [sc, e0]);
+  const nf = (v, d) => v.toFixed(d).replace(".", lang === "en" ? "." : ",");
+  const X = (y) => 40 + (y - 2024) * 3.8, Y = (p) => 150 - (p - 250) * 0.4;
+  const bar = (items, x) => { let y0 = 150; return items.map(([v, col, lab], i) => { const h = v * 11; y0 -= h; return <g key={i}><rect x={x} y={y0} width="44" height={h} fill={col} rx="3" /><text x={x + 50} y={y0 + h / 2 + 3} fontSize="8.5" fill="#e8eef8">{lab} {nf(v, 1)}</text></g>; }); };
+  const end = pts[pts.length - 1][1];
+  return (<>
+    <p className="cq-lab-intro">{T.sIntro}</p>
+    <svg viewBox="0 0 340 170" className="cq-rx-svg" role="img" aria-label={T.sIntro} dir="ltr">
+      <text x="30" y="164" textAnchor="middle" fontSize="9" fill="#c9d3ea">{T.src}</text><text x="204" y="164" textAnchor="middle" fontSize="9" fill="#c9d3ea">{T.snk}</text>
+      {bar([[9.7, "#ff9b4a", T.fosL], [1.1, "#c0703a", T.lucL]], 8)}
+      {bar([[5.2, "#E8C778", T.atmL], [2.9, "#2f6bd4", T.oceL], [3.2, "#5fd39b", T.landL]], 182)}
+    </svg>
+    <p className="cq-nrg-src">{T.imb} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+    <p className="cq-mol-name">{T.simT}</p>
+    <div className="cq-rx-row cq-wi-btns">{Object.keys(T.sc).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (sc === k ? " on" : "")} aria-pressed={sc === k} onClick={() => setSc(k)}>{T.sc[k]}</button>)}</div>
+    {sc !== "stop" && <label className="cq-po-rot"><span>{T.emi}</span><input type="range" min="0" max="20" step="0.1" value={e0} onChange={(e) => setE0(+e.target.value)} aria-label={T.emi} /><b dir="ltr">{nf(e0, 1)} GtC</b></label>}
+    <svg viewBox="0 0 340 170" className="cq-rx-svg" role="img" aria-label={T.ppm} dir="ltr">
+      <line x1="40" y1="10" x2="40" y2="150" stroke="#ffffff40" /><line x1="40" y1="150" x2="330" y2="150" stroke="#ffffff40" />
+      {[300, 400, 500, 600].map((p) => <g key={p}><line x1="40" x2="330" y1={Y(p)} y2={Y(p)} stroke="#ffffff12" /><text x="35" y={Y(p) + 3} textAnchor="end" fontSize="8.5" fill="#8d9bb8">{p}</text></g>)}
+      <line x1="40" x2="330" y1={Y(278)} y2={Y(278)} stroke="#5fd39b88" strokeDasharray="4 3" /><text x="326" y={Y(278) - 3} textAnchor="end" fontSize="8" fill="#5fd39b">278 ppm · {T.pre}</text>
+      {[2024, 2050, 2075, 2100].map((y) => <text key={y} x={X(y)} y="163" textAnchor="middle" fontSize="8.5" fill="#8d9bb8">{y}</text>)}
+      <text x="44" y="14" fontSize="8.5" fill="#8d9bb8">{T.ppm}</text>
+      <polyline points={pts.map(([y, p]) => `${X(y)},${Y(p)}`).join(" ")} fill="none" stroke="#E8C778" strokeWidth="2.2" />
+      <circle cx={X(2100)} cy={Y(end)} r="4" fill="#fff" />
+    </svg>
+    <p className="cq-mol-status" aria-live="polite">{T.res2100}{lang === "fr" ? " :" : ":"} <span dir="ltr">≈ {Math.round(end)} ppm</span> <WiTag k="hyp" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+    {sc === "stop" && <p className="cq-nz-txt">{T.stopT}</p>}
+    <p className="cq-nrg-src">{T.simNote}</p>
+  </>);
+}
+// Azote : états (nombre d'oxydation) et transformations possibles
+const NC_OX = { n2: 0, nh4: -3, no2: 3, no3: 5, plant: -3, animal: -3, river: 5, n2o: 1 };
+const NC_TR = { n2: [["fixB", "nh4"], ["fixH", "nh4"], ["light", "no3"]], nh4: [["nit1", "no2"], ["assimA", "plant"]], no2: [["nit2", "no3"]], no3: [["assim", "plant"], ["den", "n2"], ["denN2O", "n2o"], ["leach", "river"]],
+  plant: [["eat", "animal"], ["ammP", "nh4"]], animal: [["amm", "nh4"]], river: [["denR", "n2"]], n2o: [["n2oB", "n2"]] };
+function CyNitrogen({ T, lang, onNav }) {
+  const [st, setSt] = useState("n2"), [hist, setHist] = useState([]), [last, setLast] = useState(null);
+  const go = (tr, to) => { setHist((h) => [...h.slice(-11), { from: st, tr, to }]); setLast({ tr, from: st, to }); setSt(to); };
+  const Y = (ox) => 110 - ox * 12;
+  const states = Object.keys(NC_OX), xs = { n2: 62, nh4: 142, plant: 212, animal: 286, no2: 142, no3: 212, river: 286, n2o: 62 };
+  const ys = { n2: Y(0), nh4: Y(-3) - 8, plant: Y(-3) + 8, animal: Y(-3) - 8, no2: Y(3), no3: Y(5), river: Y(5) + 6, n2o: Y(1) - 10 };
+  const d = last ? NC_OX[last.to] - NC_OX[last.from] : 0;
+  const fmt = (o) => (o > 0 ? "+" + o : o < 0 ? "−" + Math.abs(o) : "0");
+  return (<>
+    <p className="cq-lab-intro">{T.nIntro}</p>
+    <svg viewBox="0 0 340 190" className="cq-rx-svg" role="img" aria-label={T.st[st]} dir="ltr">
+      {[5, 3, 1, 0, -3].map((o) => <g key={o}><line x1="22" x2="330" y1={Y(o)} y2={Y(o)} stroke="#ffffff10" /><text x="16" y={Y(o) + 3} textAnchor="end" fontSize="9" fill="#8d9bb8">{fmt(o)}</text></g>)}
+      <text x="4" y="186" fontSize="8.5" fill="#8d9bb8">{T.ox}</text>
+      {hist.map((h, i) => <line key={i} x1={xs[h.from]} y1={ys[h.from]} x2={xs[h.to]} y2={ys[h.to]} stroke="#E8C778" strokeWidth="1.5" opacity={0.25 + (0.75 * (i + 1)) / hist.length} strokeDasharray="4 3" />)}
+      {states.map((k) => <g key={k}><rect x={xs[k] - 34} y={ys[k] - 9} width="68" height="18" rx="9" fill={k === st ? "#E8C778" : "#1b2440"} stroke={k === st ? "#E8C778" : "#ffffff30"} />
+        <text x={xs[k]} y={ys[k] + 3.5} textAnchor="middle" fontSize="8" fill={k === st ? "#1b1f2e" : "#e8eef8"} fontWeight={k === st ? 700 : 400}>{T.stS[k]}</text></g>)}
+    </svg>
+    <p className="cq-mol-status ok" aria-live="polite">{T.here}{lang === "fr" ? " :" : ":"} <b>{T.st[st]}</b> · {T.ox} <span dir="ltr">{fmt(NC_OX[st])}</span></p>
+    {last && <div className="cq-mv-info">
+      <p><b>{T.tr[last.tr]}</b> · <span dir="ltr">{fmt(NC_OX[last.from])} → {fmt(NC_OX[last.to])}</span>{lang === "fr" ? " :" : ":"} <span className={d > 0 ? "cq-cy-hum" : ""}>{d > 0 ? T.oxid : d < 0 ? T.red : T.none}</span></p>
+      <p className="cq-mr-eq" dir="ltr">{T.trT[last.tr][0]}</p><p>{T.trT[last.tr][1]}</p></div>}
+    <p className="cq-orb-lab">{T.choose}</p>
+    <div className="cq-rx-row cq-wi-btns">{NC_TR[st].map(([tr, to]) => <button key={tr} type="button" className="cq-orb-btn" onClick={() => go(tr, to)}>{T.tr[tr]} → {T.st[to]}</button>)}</div>
+    {hist.length > 0 && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => { setSt("n2"); setHist([]); setLast(null); }}>↺ {T.restart}</button><span className="cq-orb-lab" dir="ltr">{hist.length} {T.steps}</span></div>}
+    {onNav && <div className="cq-rx-row">
+      <button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "aa", sub: "aa" } })}>↗ {T.goAA}</button>
+      <button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "redox" } })}>↗ {T.goRedox}</button></div>}
+    <p className="cq-mol-name">{T.fixTitle}</p>
+    <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={T.fixTitle}>
+      {T.fix.map(([lab, v, hum], i) => <g key={i}><text x="4" y={18 + i * 23} fontSize="9" fill="#e8eef8">{lab}</text>
+        <rect x="4" y={22 + i * 23} width={v * 1.9} height="8" rx="3" fill={hum ? "#ff9b4a" : "#6FD3E8"} /><text x={10 + v * 1.9} y={30 + i * 23} fontSize="9" fill="#E8C778" dir="ltr">{v}</text></g>)}
+    </svg>
+    <p className="cq-nrg-src">{T.fixNote}</p>
+  </>);
+}
+// Cycles « à suivre » : eau, phosphore, soufre (états, positions, nombres d'oxydation éventuels, transformations)
+const CYF = {
+  h2o: { start: "ocean", ox: null, pos: { vap: [170, 22], cloud: [285, 22], glacier: [285, 82], plant: [55, 70], soil: [150, 110], river: [245, 135], ground: [130, 170], ocean: [285, 175] },
+    tr: { ocean: [["evap", "vap"]], vap: [["cond", "cloud"]], cloud: [["rainSea", "ocean"], ["rainLand", "soil"], ["snow", "glacier"], ["rainRiv", "river"]], glacier: [["melt", "river"], ["subl", "vap"]],
+      soil: [["evapS", "vap"], ["uptake", "plant"], ["infil", "ground"], ["runoff", "river"]], plant: [["transp", "vap"]], ground: [["spring", "river"], ["well", "soil"]], river: [["flow", "ocean"], ["evapR", "vap"], ["infilR", "ground"]] } },
+  p: { start: "rock", ox: { rock: 5, fert: 5, soil: 5, plant: 5, animal: 5, river: 5, ocean: 5, sed: 5 }, pos: { rock: [55, 170], fert: [55, 100], soil: [150, 110], plant: [150, 30], animal: [270, 30], river: [270, 110], ocean: [270, 170], sed: [160, 170] },
+    tr: { rock: [["weathP", "soil"], ["mine", "fert"]], fert: [["spread", "soil"]], soil: [["upP", "plant"], ["eros", "river"]], plant: [["eatP", "animal"], ["decP", "soil"]], animal: [["dung", "soil"]], river: [["toSea", "ocean"]], ocean: [["settle", "sed"]], sed: [["uplift", "rock"]] } },
+  s: { start: "so4", ox: { so4: 6, so2: 4, s8: 0, pyr: -1, h2s: -2, prot: -2, dms: -2, fos: -2 }, ticks: [6, 4, 0, -1, -2],
+    pos: { so4: [215, 16], so2: [105, 50], s8: [150, 118], pyr: [250, 132], h2s: [192, 152], prot: [52, 152], dms: [298, 152], fos: [122, 152] },
+    tr: { so4: [["assS", "prot"], ["redS", "h2s"], ["plank", "dms"]], prot: [["decS", "h2s"], ["bury", "fos"]], h2s: [["oxH", "so4"], ["toS", "s8"], ["toPyr", "pyr"]], s8: [["oxS8", "so4"]],
+      dms: [["dmsOx", "so4"]], pyr: [["weathPy", "so4"]], fos: [["burn", "so2"]], so2: [["acid", "so4"]] } },
+};
+const CYF_TXT = {
+  fr: { sub: { h2o: "Eau", p: "Phosphore", s: "Soufre" },
+    intro: { h2o: "L'eau ne disparaît jamais : la même molécule passe de l'océan à l'air, à un nuage, à un sol, à une plante… Suis une molécule d'eau et découvre combien de temps elle reste dans chaque réservoir.",
+      p: "Le phosphore est indispensable à la vie (ADN, ATP, membranes, os), mais son cycle est le plus lent : suis un atome de phosphore depuis une roche.",
+      s: "Le soufre change beaucoup de nombre d'oxydation, de −2 à +6 : suis un atome de soufre entre l'océan, les êtres vivants, les volcans et l'air." },
+    st: { h2o: { vap: "vapeur d'eau dans l'air", cloud: "gouttelette d'un nuage", glacier: "glace d'un glacier", plant: "eau d'une plante", soil: "eau du sol", river: "eau d'une rivière", ground: "eau d'une nappe souterraine", ocean: "eau de l'océan" },
+      p: { rock: "phosphate d'une roche (apatite)", fert: "engrais phosphaté", soil: "ion phosphate du sol", plant: "ADN ou ATP d'une plante", animal: "os ou ATP d'un animal", river: "phosphate d'une rivière", ocean: "phosphate de l'océan", sed: "sédiment marin" },
+      s: { so4: "ion sulfate SO₄²⁻ (océan, sol)", so2: "dioxyde de soufre SO₂ dans l'air", s8: "soufre S (dépôt jaune)", pyr: "pyrite FeS₂ des sédiments", h2s: "sulfure d'hydrogène H₂S", prot: "cystéine d'une protéine", dms: "sulfure de diméthyle du plancton", fos: "soufre du charbon ou du pétrole" } },
+    stS: { h2o: { vap: "vapeur", cloud: "nuage", glacier: "glace", plant: "plante", soil: "sol", river: "rivière", ground: "nappe", ocean: "océan" },
+      p: { rock: "roche", fert: "engrais", soil: "sol", plant: "plante", animal: "animal", river: "rivière", ocean: "océan", sed: "sédiment" },
+      s: { so4: "SO₄²⁻", so2: "SO₂", s8: "S", pyr: "FeS₂", h2s: "H₂S", prot: "protéine", dms: "(CH₃)₂S", fos: "fossile" } },
+    info: { h2o: { vap: "≈ 0,001 % de l'eau de la Terre ; une molécule y reste en moyenne 9 jours.", cloud: "Une gouttelette mesure environ 0,02 mm ; il en faut des millions pour faire une goutte de pluie.", glacier: "≈ 1,7 % de l'eau ; de quelques dizaines d'années dans un glacier de montagne à des centaines de milliers d'années en Antarctique.", plant: "Une plante rejette par ses feuilles l'essentiel de l'eau qu'elle absorbe ; elle n'en garde que quelques jours.", soil: "≈ 0,001 % de l'eau ; elle y reste de 1 à 2 mois.", river: "≈ 0,0002 % de l'eau ; elle y reste de 2 à 6 mois.", ground: "≈ 1,7 % de l'eau ; de 100 ans à plus de 10 000 ans. Certaines nappes du Sahara et du Sahel contiennent une eau tombée il y a des milliers d'années, quand le climat était plus humide.", ocean: "≈ 96,5 % de l'eau de la Terre ; une molécule y reste en moyenne environ 3 000 ans." },
+      p: { all: "Nombre d'oxydation +5 à chaque étape : le phosphore ne change presque pas de forme chimique (toujours des phosphates PO₄³⁻) et n'a presque pas de forme gazeuse. Il ne voyage que dissous dans l'eau ou fixé à des particules : c'est le cycle le plus lent, à l'échelle de millions d'années." },
+      s: { so4: "La forme la plus oxydée et la plus abondante : l'eau de mer en contient beaucoup.", so2: "Émis par les volcans et par la combustion du charbon et du pétrole.", s8: "Il se dépose en cristaux jaunes autour des volcans et des sources chaudes.", pyr: "« L'or des fous » : le soufre stocké dans les sédiments pour des millions d'années.", h2s: "Le gaz à l'odeur d'œuf pourri des marais et des volcans, toxique.", prot: "Dans la cystéine et la méthionine ; les ponts disulfure –S–S– tiennent la forme des protéines.", dms: "Le plancton en produit ; il donne en partie son odeur à la mer.", fos: "Le charbon contient souvent de 1 à 3 % de soufre." } },
+    trs: { evap: "Évaporation", cond: "Condensation", rainSea: "Pluie sur l'océan", rainLand: "Pluie sur la terre", snow: "Neige sur un glacier", rainRiv: "Pluie dans une rivière", melt: "Fonte", subl: "Sublimation", evapS: "Évaporation du sol", uptake: "Absorbée par les racines", infil: "Infiltration", runoff: "Ruissellement", transp: "Transpiration des feuilles", spring: "Source", well: "Puits, irrigation", flow: "Écoulement vers la mer", evapR: "Évaporation", infilR: "Infiltration dans le lit",
+      weathP: "Altération de la roche", mine: "Extraction minière", spread: "Épandage dans un champ", upP: "Absorbé par les racines", eros: "Érosion, ruissellement", eatP: "Mangé par un animal", decP: "Décomposition", dung: "Déjections, os qui se décomposent", toSea: "Transport vers la mer", settle: "Sédimentation", uplift: "Enfouissement puis soulèvement des fonds marins",
+      assS: "Absorbé par une plante", redS: "Bactéries sans oxygène (réduction des sulfates)", plank: "Absorbé par le plancton", decS: "Décomposition", bury: "Enfouissement (formation du charbon)", oxH: "Bactéries oxydantes", toS: "Oxydation partielle", toPyr: "Réaction avec le fer des sédiments", oxS8: "Oxydation", dmsOx: "Oxydation dans l'air (aérosols)", weathPy: "Altération à l'air", burn: "Combustion", acid: "Oxydation et dissolution dans les gouttes" },
+    trT: { evap: ["H₂O (liquide) → H₂O (gaz)", "Il faut environ 2 450 kJ par kilogramme à 20 °C pour rompre les liaisons hydrogène : l'évaporation refroidit la surface. Le sel reste dans la mer : la vapeur est de l'eau pure."],
+      cond: ["H₂O (gaz) → H₂O (liquide)", "En se refroidissant en altitude, la vapeur se condense sur de minuscules poussières ou gouttelettes de sulfate (noyaux de condensation) et rend sa chaleur à l'air."],
+      rainSea: ["gouttelettes → gouttes de pluie", "La plus grande partie de la pluie retombe directement sur l'océan."], rainLand: ["CO₂ + H₂O ⇌ H₂CO₃", "La pluie dissout un peu de CO₂ : elle est naturellement légèrement acide (pH ≈ 5,6)."],
+      snow: ["H₂O (gaz) → H₂O (solide)", "En dessous de 0 °C, la vapeur forme directement des cristaux de glace hexagonaux : les flocons."], rainRiv: ["gouttelettes → gouttes de pluie", "Une partie tombe directement dans les rivières et les lacs."],
+      melt: ["H₂O (solide) → H₂O (liquide)", "La fonte absorbe 334 kJ par kilogramme. Les glaciers de montagne alimentent de grands fleuves."], subl: ["H₂O (solide) → H₂O (gaz)", "Dans l'air sec et froid, la glace peut passer directement à l'état de vapeur."],
+      evapS: ["H₂O (liquide) → H₂O (gaz)", "Au Sahel, sous un soleil fort, une grande partie de la pluie s'évapore avant d'atteindre les nappes."], uptake: ["eau du sol → racines → tiges → feuilles", "Elle monte par capillarité et parce que les feuilles « tirent » sur la colonne d'eau, grâce à la cohésion des molécules (liaisons hydrogène)."],
+      infil: ["eau → sol → roches poreuses", "En traversant le sol et les roches, l'eau est filtrée et se charge en ions dissous (calcium, hydrogénocarbonate…)."], runoff: ["eau → rivière", "Sur un sol nu, dur ou en pente, l'eau ruisselle et emporte de la terre : c'est l'érosion."],
+      transp: ["H₂O (liquide) → H₂O (gaz)", "Par les stomates des feuilles : sur les continents, la transpiration renvoie plus d'eau à l'air que l'évaporation directe du sol."], spring: ["nappe → rivière", "Une nappe peut alimenter une rivière par une source, même en saison sèche."],
+      well: ["nappe → surface", "Puits et forages remontent l'eau. Une nappe fossile ne se recharge presque pas : on y puise un stock."], flow: ["rivière → océan", "Les fleuves apportent à la mer les ions dissous arrachés aux roches : c'est de là que vient, en partie, le sel de la mer."],
+      evapR: ["H₂O (liquide) → H₂O (gaz)", "Les lacs et les fleuves du Sahel perdent beaucoup d'eau par évaporation."], infilR: ["rivière → nappe", "Le lit d'une rivière recharge les nappes voisines."],
+      weathP: ["Ca₅(PO₄)₃(OH) + 7 H⁺ → 5 Ca²⁺ + 3 H₂PO₄⁻ + H₂O", "L'eau légèrement acide dissout lentement l'apatite des roches : c'est presque la seule source naturelle de phosphate pour les sols."],
+      mine: ["Ca₃(PO₄)₂ + 2 H₂SO₄ → Ca(H₂PO₄)₂ + 2 CaSO₄", "On extrait les roches phosphatées et on les attaque à l'acide sulfurique pour faire un engrais soluble. Les gisements sont concentrés dans quelques pays (Maroc surtout)."],
+      spread: ["engrais → H₂PO₄⁻ dans le sol", "Le phosphate est vite fixé par le fer, l'aluminium ou le calcium du sol : une partie seulement reste utilisable par les plantes."],
+      upP: ["H₂PO₄⁻ → ATP, ADN, phospholipides", "Le phosphore est souvent le nutriment qui limite la croissance des plantes, avec l'azote."], eatP: ["phosphates des aliments → os, ATP", "Le squelette contient l'essentiel du phosphore du corps : l'hydroxyapatite Ca₅(PO₄)₃(OH), la même famille de minéral que la roche."],
+      decP: ["ADN, ATP → H₂PO₄⁻", "Les décomposeurs libèrent le phosphate, qui retourne au sol."], dung: ["os, déjections → H₂PO₄⁻", "Fumier et os sont des engrais phosphatés naturels."],
+      eros: ["particules de sol → rivière", "Le phosphate voyage surtout fixé sur des particules de terre."], toSea: ["phosphate → mer", "Trop de phosphate dans les lacs et les rivières nourrit les algues : eutrophisation."],
+      settle: ["phosphate → sédiment", "Il se dépose au fond avec les restes d'organismes."], uplift: ["sédiment → roche → montagne", "Il faut des dizaines de millions d'années pour que les sédiments deviennent des roches et remontent à la surface : le cycle est bouclé."],
+      assS: ["SO₄²⁻ + 8 e⁻ + 10 H⁺ → H₂S + 4 H₂O → cystéine", "La plante réduit le sulfate et place le soufre dans des acides aminés."], redS: ["SO₄²⁻ + 2 CH₂O → H₂S + 2 HCO₃⁻", "Dans la vase sans oxygène, des bactéries « respirent » le sulfate."],
+      plank: ["SO₄²⁻ → DMSP → (CH₃)₂S", "Le plancton fabrique une molécule soufrée qui donne du sulfure de diméthyle."], decS: ["R–SH → H₂S", "La décomposition des protéines libère l'odeur d'œuf pourri."],
+      bury: ["protéines enfouies → charbon, pétrole", "Pendant des millions d'années, la matière organique enfouie devient combustible fossile en gardant une partie de son soufre."], oxH: ["H₂S + 2 O₂ → SO₄²⁻ + 2 H⁺", "Des bactéries tirent leur énergie de cette oxydation, jusque dans les sources chaudes des fonds marins."],
+      toS: ["2 H₂S + O₂ → 2 S + 2 H₂O", "Avec peu d'oxygène, l'oxydation s'arrête au soufre, qui se dépose en cristaux jaunes."], toPyr: ["FeS + H₂S → FeS₂ + H₂", "Avec le fer des sédiments, le soufre forme la pyrite et reste stocké."],
+      oxS8: ["2 S + 3 O₂ + 2 H₂O → 2 SO₄²⁻ + 4 H⁺", "Des bactéries achèvent l'oxydation jusqu'au sulfate."], dmsOx: ["(CH₃)₂S + OH → … → SO₄²⁻", "Les fines gouttelettes de sulfate servent de noyaux de condensation : le plancton aide à former des nuages."],
+      weathPy: ["2 FeS₂ + 7 O₂ + 2 H₂O → 2 Fe²⁺ + 4 SO₄²⁻ + 4 H⁺", "Exposée à l'air (par exemple dans une mine), la pyrite produit de l'acide : les eaux deviennent très acides."], burn: ["S + O₂ → SO₂", "Brûler du charbon ou du pétrole soufré, ou une éruption volcanique, libère du SO₂."],
+      acid: ["2 SO₂ + O₂ + 2 H₂O → 2 H₂SO₄", "C'est l'acide des pluies acides, qui abîment forêts, lacs et monuments. Filtrer les fumées et désulfurer les carburants l'a fortement réduit dans de nombreux pays."] },
+    oxid: "oxydation", red: "réduction", none: "pas de changement", ox: "nombre d'oxydation", here: "Forme actuelle", choose: "Que lui arrive-t-il ?", restart: "Recommencer", steps: "étapes",
+    resTitle: "Où est l'eau de la Terre ?", res: [["Océans", 96.5], ["Glaces", 1.74], ["Nappes souterraines", 1.69], ["Lacs", 0.013], ["Humidité des sols", 0.001], ["Atmosphère", 0.001], ["Rivières", 0.0002]],
+    resNote: "Échelle logarithmique : chaque graduation vaut 10 fois plus. Données : Shiklomanov (1993), reprises par l'USGS. L'eau douce liquide facile d'accès est une toute petite part du total.", goForces: "Voir les liaisons hydrogène" },
+  en: { sub: { h2o: "Water", p: "Phosphorus", s: "Sulfur" },
+    intro: { h2o: "Water never disappears: the same molecule goes from the ocean to the air, a cloud, a soil, a plant… Follow a water molecule and find out how long it stays in each reservoir.",
+      p: "Phosphorus is essential to life (DNA, ATP, membranes, bones), but its cycle is the slowest: follow a phosphorus atom from a rock.",
+      s: "Sulfur changes oxidation number a lot, from −2 to +6: follow a sulfur atom between the ocean, living things, volcanoes and the air." },
+    st: { h2o: { vap: "water vapour in the air", cloud: "a cloud droplet", glacier: "ice in a glacier", plant: "water in a plant", soil: "soil water", river: "river water", ground: "groundwater", ocean: "ocean water" },
+      p: { rock: "phosphate in a rock (apatite)", fert: "phosphate fertiliser", soil: "phosphate ion in soil", plant: "DNA or ATP in a plant", animal: "bone or ATP in an animal", river: "phosphate in a river", ocean: "phosphate in the ocean", sed: "marine sediment" },
+      s: { so4: "sulfate ion SO₄²⁻ (ocean, soil)", so2: "sulfur dioxide SO₂ in the air", s8: "sulfur S (yellow deposit)", pyr: "pyrite FeS₂ in sediments", h2s: "hydrogen sulfide H₂S", prot: "cysteine in a protein", dms: "dimethyl sulfide from plankton", fos: "sulfur in coal or oil" } },
+    stS: { h2o: { vap: "vapour", cloud: "cloud", glacier: "ice", plant: "plant", soil: "soil", river: "river", ground: "groundwater", ocean: "ocean" },
+      p: { rock: "rock", fert: "fertiliser", soil: "soil", plant: "plant", animal: "animal", river: "river", ocean: "ocean", sed: "sediment" },
+      s: { so4: "SO₄²⁻", so2: "SO₂", s8: "S", pyr: "FeS₂", h2s: "H₂S", prot: "protein", dms: "(CH₃)₂S", fos: "fossil" } },
+    info: { h2o: { vap: "≈ 0.001% of Earth's water; a molecule stays there 9 days on average.", cloud: "A droplet is about 0.02 mm across; millions are needed to make one raindrop.", glacier: "≈ 1.7% of the water; from a few decades in a mountain glacier to hundreds of thousands of years in Antarctica.", plant: "A plant releases through its leaves most of the water it absorbs; it keeps it only a few days.", soil: "≈ 0.001% of the water; it stays 1 to 2 months.", river: "≈ 0.0002% of the water; it stays 2 to 6 months.", ground: "≈ 1.7% of the water; from 100 to more than 10,000 years. Some aquifers under the Sahara and the Sahel hold water that fell thousands of years ago, when the climate was wetter.", ocean: "≈ 96.5% of Earth's water; a molecule stays there about 3,000 years on average." },
+      p: { all: "Oxidation number +5 at every step: phosphorus hardly changes chemical form (always phosphates PO₄³⁻) and has almost no gas form. It only travels dissolved in water or attached to particles: it is the slowest cycle, on a scale of millions of years." },
+      s: { so4: "The most oxidised and most abundant form: seawater contains a lot.", so2: "Released by volcanoes and by burning coal and oil.", s8: "It settles as yellow crystals around volcanoes and hot springs.", pyr: "“Fool's gold”: sulfur stored in sediments for millions of years.", h2s: "The rotten-egg gas of swamps and volcanoes, toxic.", prot: "In cysteine and methionine; disulfide bridges –S–S– hold proteins in shape.", dms: "Plankton make it; it partly gives the sea its smell.", fos: "Coal often contains 1 to 3% sulfur." } },
+    trs: { evap: "Evaporation", cond: "Condensation", rainSea: "Rain on the ocean", rainLand: "Rain on land", snow: "Snow on a glacier", rainRiv: "Rain into a river", melt: "Melting", subl: "Sublimation", evapS: "Evaporation from soil", uptake: "Taken up by roots", infil: "Infiltration", runoff: "Runoff", transp: "Transpiration from leaves", spring: "Spring", well: "Well, irrigation", flow: "Flow to the sea", evapR: "Evaporation", infilR: "Seepage through the bed",
+      weathP: "Rock weathering", mine: "Mining", spread: "Spread on a field", upP: "Taken up by roots", eros: "Erosion, runoff", eatP: "Eaten by an animal", decP: "Decomposition", dung: "Droppings, decaying bones", toSea: "Carried to the sea", settle: "Sedimentation", uplift: "Burial then uplift of the seabed",
+      assS: "Taken up by a plant", redS: "Bacteria without oxygen (sulfate reduction)", plank: "Taken up by plankton", decS: "Decomposition", bury: "Burial (coal formation)", oxH: "Oxidising bacteria", toS: "Partial oxidation", toPyr: "Reaction with iron in sediments", oxS8: "Oxidation", dmsOx: "Oxidation in the air (aerosols)", weathPy: "Weathering in air", burn: "Combustion", acid: "Oxidation and dissolving in droplets" },
+    trT: { evap: ["H₂O (liquid) → H₂O (gas)", "About 2,450 kJ per kilogram are needed at 20 °C to break the hydrogen bonds: evaporation cools the surface. Salt stays in the sea: vapour is pure water."],
+      cond: ["H₂O (gas) → H₂O (liquid)", "Cooling at altitude, vapour condenses on tiny dust or sulfate droplets (condensation nuclei) and gives its heat back to the air."],
+      rainSea: ["droplets → raindrops", "Most rain falls straight back onto the ocean."], rainLand: ["CO₂ + H₂O ⇌ H₂CO₃", "Rain dissolves a little CO₂: it is naturally slightly acidic (pH ≈ 5.6)."],
+      snow: ["H₂O (gas) → H₂O (solid)", "Below 0 °C, vapour forms hexagonal ice crystals directly: snowflakes."], rainRiv: ["droplets → raindrops", "Some falls directly into rivers and lakes."],
+      melt: ["H₂O (solid) → H₂O (liquid)", "Melting absorbs 334 kJ per kilogram. Mountain glaciers feed great rivers."], subl: ["H₂O (solid) → H₂O (gas)", "In dry, cold air, ice can turn straight into vapour."],
+      evapS: ["H₂O (liquid) → H₂O (gas)", "In the Sahel, under strong sun, much of the rain evaporates before reaching the aquifers."], uptake: ["soil water → roots → stems → leaves", "It rises by capillarity and because leaves “pull” on the water column, thanks to the cohesion of molecules (hydrogen bonds)."],
+      infil: ["water → soil → porous rocks", "Passing through soil and rocks, water is filtered and picks up dissolved ions (calcium, hydrogencarbonate…)."], runoff: ["water → river", "On bare, hard or sloping ground, water runs off and carries soil away: this is erosion."],
+      transp: ["H₂O (liquid) → H₂O (gas)", "Through leaf stomata: over the continents, transpiration returns more water to the air than direct evaporation from soil."], spring: ["aquifer → river", "An aquifer can feed a river through a spring, even in the dry season."],
+      well: ["aquifer → surface", "Wells and boreholes bring water up. A fossil aquifer hardly recharges: we draw on a stock."], flow: ["river → ocean", "Rivers bring to the sea the dissolved ions torn from rocks: this is partly where sea salt comes from."],
+      evapR: ["H₂O (liquid) → H₂O (gas)", "Sahel lakes and rivers lose a lot of water by evaporation."], infilR: ["river → aquifer", "A river bed recharges nearby aquifers."],
+      weathP: ["Ca₅(PO₄)₃(OH) + 7 H⁺ → 5 Ca²⁺ + 3 H₂PO₄⁻ + H₂O", "Slightly acidic water slowly dissolves apatite in rocks: it is almost the only natural source of phosphate for soils."],
+      mine: ["Ca₃(PO₄)₂ + 2 H₂SO₄ → Ca(H₂PO₄)₂ + 2 CaSO₄", "Phosphate rock is mined and treated with sulfuric acid to make a soluble fertiliser. Deposits are concentrated in a few countries (mainly Morocco)."],
+      spread: ["fertiliser → H₂PO₄⁻ in soil", "Phosphate is quickly bound by iron, aluminium or calcium in the soil: only part stays available to plants."],
+      upP: ["H₂PO₄⁻ → ATP, DNA, phospholipids", "Phosphorus is often the nutrient that limits plant growth, along with nitrogen."], eatP: ["phosphates in food → bones, ATP", "The skeleton holds most of the body's phosphorus: hydroxyapatite Ca₅(PO₄)₃(OH), the same mineral family as the rock."],
+      decP: ["DNA, ATP → H₂PO₄⁻", "Decomposers release phosphate, which returns to the soil."], dung: ["bones, droppings → H₂PO₄⁻", "Manure and bones are natural phosphate fertilisers."],
+      eros: ["soil particles → river", "Phosphate travels mostly attached to soil particles."], toSea: ["phosphate → sea", "Too much phosphate in lakes and rivers feeds algae: eutrophication."],
+      settle: ["phosphate → sediment", "It settles to the bottom with the remains of organisms."], uplift: ["sediment → rock → mountain", "It takes tens of millions of years for sediments to become rocks and rise to the surface: the cycle is closed."],
+      assS: ["SO₄²⁻ + 8 e⁻ + 10 H⁺ → H₂S + 4 H₂O → cysteine", "The plant reduces sulfate and puts the sulfur into amino acids."], redS: ["SO₄²⁻ + 2 CH₂O → H₂S + 2 HCO₃⁻", "In oxygen-free mud, bacteria “breathe” sulfate."],
+      plank: ["SO₄²⁻ → DMSP → (CH₃)₂S", "Plankton make a sulfur molecule that gives dimethyl sulfide."], decS: ["R–SH → H₂S", "Decomposing proteins release the rotten-egg smell."],
+      bury: ["buried proteins → coal, oil", "Over millions of years, buried organic matter becomes fossil fuel and keeps some of its sulfur."], oxH: ["H₂S + 2 O₂ → SO₄²⁻ + 2 H⁺", "Bacteria get their energy from this oxidation, even in deep-sea hot springs."],
+      toS: ["2 H₂S + O₂ → 2 S + 2 H₂O", "With little oxygen, oxidation stops at sulfur, which settles as yellow crystals."], toPyr: ["FeS + H₂S → FeS₂ + H₂", "With iron in sediments, sulfur forms pyrite and stays stored."],
+      oxS8: ["2 S + 3 O₂ + 2 H₂O → 2 SO₄²⁻ + 4 H⁺", "Bacteria complete the oxidation to sulfate."], dmsOx: ["(CH₃)₂S + OH → … → SO₄²⁻", "Fine sulfate droplets act as condensation nuclei: plankton help form clouds."],
+      weathPy: ["2 FeS₂ + 7 O₂ + 2 H₂O → 2 Fe²⁺ + 4 SO₄²⁻ + 4 H⁺", "Exposed to air (in a mine, for example), pyrite makes acid: waters become very acidic."], burn: ["S + O₂ → SO₂", "Burning sulfur-rich coal or oil, or a volcanic eruption, releases SO₂."],
+      acid: ["2 SO₂ + O₂ + 2 H₂O → 2 H₂SO₄", "This is the acid in acid rain, which damages forests, lakes and monuments. Filtering smoke and desulfurising fuels has greatly reduced it in many countries."] },
+    oxid: "oxidation", red: "reduction", none: "no change", ox: "oxidation number", here: "Current form", choose: "What happens to it?", restart: "Start again", steps: "steps",
+    resTitle: "Where is Earth's water?", res: [["Oceans", 96.5], ["Ice", 1.74], ["Groundwater", 1.69], ["Lakes", 0.013], ["Soil moisture", 0.001], ["Atmosphere", 0.001], ["Rivers", 0.0002]],
+    resNote: "Logarithmic scale: each step is 10 times more. Data: Shiklomanov (1993), as used by the USGS. Easily reached liquid fresh water is a tiny part of the total.", goForces: "See hydrogen bonds" },
+  ar: { sub: { h2o: "الماء", p: "الفوسفور", s: "الكبريت" },
+    intro: { h2o: "لا يختفي الماء أبدًا: الجزيء نفسه ينتقل من المحيط إلى الهواء إلى سحابة إلى تربة إلى نبتة… تتبّع جزيء ماء واكتشف كم يبقى في كل خزّان.",
+      p: "الفوسفور ضروري للحياة (ADN وATP والأغشية والعظام)، لكن دورته هي الأبطأ: تتبّع ذرّة فوسفور انطلاقًا من صخرة.",
+      s: "يغيّر الكبريت عدد أكسدته كثيرًا، من ‎−2 إلى ‎+6: تتبّع ذرّة كبريت بين المحيط والكائنات الحيّة والبراكين والهواء." },
+    st: { h2o: { vap: "بخار ماء في الهواء", cloud: "قُطيرة في سحابة", glacier: "جليد في نهر جليدي", plant: "ماء في نبتة", soil: "ماء التربة", river: "ماء نهر", ground: "ماء طبقة جوفية", ocean: "ماء المحيط" },
+      p: { rock: "فوسفات في صخرة (أباتيت)", fert: "سماد فوسفاتي", soil: "أيون فوسفات في التربة", plant: "ADN أو ATP في نبتة", animal: "عظم أو ATP في حيوان", river: "فوسفات في نهر", ocean: "فوسفات في المحيط", sed: "رواسب بحرية" },
+      s: { so4: "أيون الكبريتات SO₄²⁻ (المحيط، التربة)", so2: "ثنائي أكسيد الكبريت SO₂ في الهواء", s8: "كبريت S (ترسّب أصفر)", pyr: "بيريت FeS₂ في الرواسب", h2s: "كبريتيد الهيدروجين H₂S", prot: "سيستئين في بروتين", dms: "كبريتيد ثنائي الميثيل من العوالق", fos: "كبريت الفحم أو النفط" } },
+    stS: { h2o: { vap: "بخار", cloud: "سحابة", glacier: "جليد", plant: "نبتة", soil: "تربة", river: "نهر", ground: "طبقة جوفية", ocean: "محيط" },
+      p: { rock: "صخرة", fert: "سماد", soil: "تربة", plant: "نبتة", animal: "حيوان", river: "نهر", ocean: "محيط", sed: "رواسب" },
+      s: { so4: "SO₄²⁻", so2: "SO₂", s8: "S", pyr: "FeS₂", h2s: "H₂S", prot: "بروتين", dms: "(CH₃)₂S", fos: "أحفوري" } },
+    info: { h2o: { vap: "≈ 0,001 % من ماء الأرض؛ يبقى فيه الجزيء 9 أيام في المتوسّط.", cloud: "قطر القُطيرة نحو 0,02 mm؛ ويلزم الملايين منها لتكوين قطرة مطر.", glacier: "≈ 1,7 % من الماء؛ من بضعة عقود في نهر جليدي جبلي إلى مئات آلاف السنين في القارة القطبية الجنوبية.", plant: "تطرح النبتة عبر أوراقها معظم الماء الذي تمتصّه؛ ولا تحتفظ به إلا أيامًا.", soil: "≈ 0,001 % من الماء؛ يبقى فيها من شهر إلى شهرين.", river: "≈ 0,0002 % من الماء؛ يبقى فيها من شهرين إلى 6 أشهر.", ground: "≈ 1,7 % من الماء؛ من 100 سنة إلى أكثر من 10 000 سنة. تحوي بعض طبقات الصحراء الكبرى والساحل ماءً سقط منذ آلاف السنين حين كان المناخ أكثر رطوبة.", ocean: "≈ 96,5 % من ماء الأرض؛ يبقى فيه الجزيء نحو 3 000 سنة في المتوسّط." },
+      p: { all: "عدد الأكسدة ‎+5 في كل مرحلة: لا يكاد الفوسفور يغيّر شكله الكيميائي (فوسفات PO₄³⁻ دائمًا) ولا يكاد يكون له شكل غازي. لا ينتقل إلا ذائبًا في الماء أو ملتصقًا بالجسيمات: إنها أبطأ دورة، على سلّم ملايين السنين." },
+      s: { so4: "الشكل الأكثر أكسدة والأوفر: ماء البحر غني به.", so2: "تطلقه البراكين واحتراق الفحم والنفط.", s8: "يترسّب بلّورات صفراء حول البراكين والينابيع الحارّة.", pyr: "«ذهب المغفّلين»: كبريت مخزَّن في الرواسب لملايين السنين.", h2s: "غاز رائحة البيض الفاسد في المستنقعات والبراكين، سامّ.", prot: "في السيستئين والميثيونين؛ وجسور ثنائي الكبريت –S–S– تحفظ شكل البروتينات.", dms: "تنتجه العوالق؛ ويعطي البحر جزءًا من رائحته.", fos: "يحتوي الفحم غالبًا على 1 إلى 3 % من الكبريت." } },
+    trs: { evap: "التبخّر", cond: "التكاثف", rainSea: "مطر على المحيط", rainLand: "مطر على اليابسة", snow: "ثلج على نهر جليدي", rainRiv: "مطر في نهر", melt: "الذوبان", subl: "التسامي", evapS: "تبخّر من التربة", uptake: "تمتصّه الجذور", infil: "التسرّب", runoff: "الجريان السطحي", transp: "نتح الأوراق", spring: "ينبوع", well: "بئر، ريّ", flow: "الجريان نحو البحر", evapR: "التبخّر", infilR: "التسرّب عبر المجرى",
+      weathP: "تجوية الصخرة", mine: "استخراج منجمي", spread: "النثر في حقل", upP: "تمتصّه الجذور", eros: "التعرية والجريان", eatP: "يأكله حيوان", decP: "التحلّل", dung: "فضلات وعظام متحلّلة", toSea: "النقل نحو البحر", settle: "الترسيب", uplift: "الدفن ثم ارتفاع قاع البحر",
+      assS: "تمتصّه نبتة", redS: "بكتيريا بلا أكسجين (اختزال الكبريتات)", plank: "تمتصّه العوالق", decS: "التحلّل", bury: "الدفن (تكوّن الفحم)", oxH: "بكتيريا مؤكسِدة", toS: "أكسدة جزئية", toPyr: "تفاعل مع حديد الرواسب", oxS8: "الأكسدة", dmsOx: "الأكسدة في الهواء (الهباء)", weathPy: "التجوية في الهواء", burn: "الاحتراق", acid: "الأكسدة والذوبان في القطيرات" },
+    trT: { evap: ["H₂O (سائل) → H₂O (غاز)", "يلزم نحو 2 450 kJ لكل كيلوغرام عند 20 °C لكسر الروابط الهيدروجينية: فالتبخّر يبرّد السطح. ويبقى الملح في البحر: البخار ماء نقي."],
+      cond: ["H₂O (غاز) → H₂O (سائل)", "حين يبرد البخار في الأعالي يتكاثف على غبار دقيق أو قطيرات كبريتات (نوى التكاثف) ويعيد حرارته إلى الهواء."],
+      rainSea: ["قطيرات → قطرات مطر", "يسقط معظم المطر مباشرة على المحيط."], rainLand: ["CO₂ + H₂O ⇌ H₂CO₃", "يذيب المطر قليلًا من CO₂: فهو حمضي قليلًا بطبيعته (pH ≈ 5,6)."],
+      snow: ["H₂O (غاز) → H₂O (صلب)", "دون 0 °C يكوّن البخار مباشرة بلّورات جليد سداسية: ندف الثلج."], rainRiv: ["قطيرات → قطرات مطر", "يسقط جزء منه مباشرة في الأنهار والبحيرات."],
+      melt: ["H₂O (صلب) → H₂O (سائل)", "يمتصّ الذوبان 334 kJ لكل كيلوغرام. وتغذّي الأنهار الجليدية الجبلية أنهارًا كبرى."], subl: ["H₂O (صلب) → H₂O (غاز)", "في الهواء الجافّ البارد يمكن للجليد أن يتحوّل مباشرة إلى بخار."],
+      evapS: ["H₂O (سائل) → H₂O (غاز)", "في الساحل، تحت شمس قوية، يتبخّر جزء كبير من المطر قبل أن يبلغ الطبقات الجوفية."], uptake: ["ماء التربة → الجذور → السيقان → الأوراق", "يصعد بالخاصية الشعرية ولأن الأوراق «تسحب» عمود الماء بفضل تماسك الجزيئات (الروابط الهيدروجينية)."],
+      infil: ["ماء → تربة → صخور مسامية", "حين يعبر الماء التربة والصخور يُرشَّح ويحمل أيونات ذائبة (كالسيوم، هيدروجينوكربونات…)."], runoff: ["ماء → نهر", "على تربة عارية أو صلبة أو مائلة يجري الماء ويجرف التراب: إنها التعرية."],
+      transp: ["H₂O (سائل) → H₂O (غاز)", "عبر ثغور الأوراق: على القارات يعيد النتح إلى الهواء ماءً أكثر من التبخّر المباشر من التربة."], spring: ["طبقة جوفية → نهر", "يمكن لطبقة جوفية أن تغذّي نهرًا عبر ينبوع حتى في الموسم الجافّ."],
+      well: ["طبقة جوفية → السطح", "ترفع الآبار والأثقاب الماء. والطبقة الأحفورية لا تكاد تتجدّد: فنحن نغرف من مخزون."], flow: ["نهر → محيط", "تحمل الأنهار إلى البحر الأيونات الذائبة المنتزعة من الصخور: ومن هنا يأتي جزء من ملح البحر."],
+      evapR: ["H₂O (سائل) → H₂O (غاز)", "تفقد بحيرات الساحل وأنهاره كثيرًا من الماء بالتبخّر."], infilR: ["نهر → طبقة جوفية", "يعيد مجرى النهر شحن الطبقات الجوفية المجاورة."],
+      weathP: ["Ca₅(PO₄)₃(OH) + 7 H⁺ → 5 Ca²⁺ + 3 H₂PO₄⁻ + H₂O", "يذيب الماء الحمضي قليلًا أباتيت الصخور ببطء: إنه تقريبًا المصدر الطبيعي الوحيد لفوسفات التربة."],
+      mine: ["Ca₃(PO₄)₂ + 2 H₂SO₄ → Ca(H₂PO₄)₂ + 2 CaSO₄", "تُستخرج الصخور الفوسفاتية وتُعالَج بحمض الكبريتيك لصنع سماد ذوّاب. وتتركّز المكامن في بلدان قليلة (المغرب أساسًا)."],
+      spread: ["سماد → H₂PO₄⁻ في التربة", "يُثبَّت الفوسفات بسرعة بحديد التربة أو ألومينيومها أو كالسيومها: فلا يبقى متاحًا للنباتات إلا جزء منه."],
+      upP: ["H₂PO₄⁻ → ATP، ADN، فوسفوليبيدات", "الفوسفور غالبًا هو المغذّي الذي يحدّ من نمو النباتات، مع النيتروجين."], eatP: ["فوسفات الغذاء → عظام، ATP", "يحوي الهيكل العظمي معظم فوسفور الجسم: هيدروكسي أباتيت Ca₅(PO₄)₃(OH)، من عائلة معدن الصخرة نفسها."],
+      decP: ["ADN، ATP → H₂PO₄⁻", "تحرّر المحلّلات الفوسفات فيعود إلى التربة."], dung: ["عظام، فضلات → H₂PO₄⁻", "السماد البلدي والعظام أسمدة فوسفاتية طبيعية."],
+      eros: ["جسيمات التربة → نهر", "ينتقل الفوسفات غالبًا ملتصقًا بجسيمات التراب."], toSea: ["فوسفات → بحر", "كثرة الفوسفات في البحيرات والأنهار تغذّي الطحالب: الإثراء الغذائي."],
+      settle: ["فوسفات → رواسب", "يترسّب في القاع مع بقايا الكائنات."], uplift: ["رواسب → صخرة → جبل", "يلزم عشرات ملايين السنين لتصير الرواسب صخورًا وتصعد إلى السطح: فتكتمل الدورة."],
+      assS: ["SO₄²⁻ + 8 e⁻ + 10 H⁺ → H₂S + 4 H₂O → سيستئين", "تختزل النبتة الكبريتات وتضع الكبريت في أحماض أمينية."], redS: ["SO₄²⁻ + 2 CH₂O → H₂S + 2 HCO₃⁻", "في الوحل الخالي من الأكسجين «تتنفّس» البكتيريا الكبريتات."],
+      plank: ["SO₄²⁻ → DMSP → (CH₃)₂S", "تصنع العوالق جزيئًا كبريتيًّا يعطي كبريتيد ثنائي الميثيل."], decS: ["R–SH → H₂S", "يطلق تحلّل البروتينات رائحة البيض الفاسد."],
+      bury: ["بروتينات مدفونة → فحم، نفط", "على مدى ملايين السنين تصير المادة العضوية المدفونة وقودًا أحفوريًّا يحتفظ بجزء من كبريته."], oxH: ["H₂S + 2 O₂ → SO₄²⁻ + 2 H⁺", "تستمدّ بكتيريا طاقتها من هذه الأكسدة، حتى في الينابيع الحارّة لقاع البحر."],
+      toS: ["2 H₂S + O₂ → 2 S + 2 H₂O", "مع قليل من الأكسجين تتوقّف الأكسدة عند الكبريت الذي يترسّب بلّورات صفراء."], toPyr: ["FeS + H₂S → FeS₂ + H₂", "مع حديد الرواسب يكوّن الكبريت البيريت ويبقى مخزَّنًا."],
+      oxS8: ["2 S + 3 O₂ + 2 H₂O → 2 SO₄²⁻ + 4 H⁺", "تكمل البكتيريا الأكسدة حتى الكبريتات."], dmsOx: ["(CH₃)₂S + OH → … → SO₄²⁻", "تعمل قطيرات الكبريتات الدقيقة نوى تكاثف: فالعوالق تساعد على تكوين السحب."],
+      weathPy: ["2 FeS₂ + 7 O₂ + 2 H₂O → 2 Fe²⁺ + 4 SO₄²⁻ + 4 H⁺", "حين يتعرّض البيريت للهواء (في منجم مثلًا) يُنتج حمضًا: فتصير المياه شديدة الحموضة."], burn: ["S + O₂ → SO₂", "حرق فحم أو نفط غنيّ بالكبريت، أو ثوران بركان، يطلق SO₂."],
+      acid: ["2 SO₂ + O₂ + 2 H₂O → 2 H₂SO₄", "إنه حمض الأمطار الحمضية التي تضرّ بالغابات والبحيرات والمعالم. وقد قلّلها كثيرًا ترشيح الأدخنة ونزع الكبريت من الوقود في بلدان عديدة."] },
+    oxid: "أكسدة", red: "اختزال", none: "بلا تغيّر", ox: "عدد الأكسدة", here: "الشكل الحالي", choose: "ماذا يحدث لها؟", restart: "ابدأ من جديد", steps: "مراحل",
+    resTitle: "أين يوجد ماء الأرض؟", res: [["المحيطات", 96.5], ["الجليد", 1.74], ["المياه الجوفية", 1.69], ["البحيرات", 0.013], ["رطوبة التربة", 0.001], ["الغلاف الجوّي", 0.001], ["الأنهار", 0.0002]],
+    resNote: "سلّم لوغاريتمي: كل تدريجة تساوي 10 أضعاف. المعطيات: Shiklomanov (1993) كما تعتمدها هيئة المسح الجيولوجي الأمريكية. الماء العذب السائل السهل المنال جزء ضئيل من المجموع.", goForces: "شاهد الروابط الهيدروجينية" },
+};
+function CyFollow({ cyc, lang, onNav }) {
+  const T = CYF_TXT[lang] || CYF_TXT.fr, D = CYF[cyc];
+  const [st, setSt] = useState(D.start), [hist, setHist] = useState([]), [last, setLast] = useState(null);
+  const go = (tr, to) => { setHist((h) => [...h.slice(-11), { from: st, to }]); setLast({ tr, from: st, to }); setSt(to); };
+  const ox = D.ox, fmt = (o) => (o > 0 ? "+" + o : o < 0 ? "−" + Math.abs(o) : "0"), cl = lang === "fr" ? " :" : ":";
+  const P = D.pos, d = last && ox ? ox[last.to] - ox[last.from] : 0;
+  const nf = (v) => String(v).replace(".", lang === "en" ? "." : ",");
+  const info = cyc === "p" ? T.info.p.all : T.info[cyc][st];
+  return (<>
+    <p className="cq-lab-intro">{T.intro[cyc]}</p>
+    <svg viewBox="0 0 340 192" className="cq-rx-svg" role="img" aria-label={T.st[cyc][st]} dir="ltr">
+      {cyc === "h2o" && <><rect x="0" y="0" width="340" height="48" fill="#6FD3E80c" /><rect x="0" y="150" width="340" height="42" fill="#8d9bb812" /></>}
+      {D.ticks && D.ticks.map((o) => { const y = Object.keys(ox).filter((k) => ox[k] === o).map((k) => P[k][1])[0]; return <g key={o}><line x1="18" x2="336" y1={y} y2={y} stroke="#ffffff10" /><text x="14" y={y + 3} textAnchor="end" fontSize="9" fill="#8d9bb8">{fmt(o)}</text></g>; })}
+      {hist.map((h, i) => <line key={i} x1={P[h.from][0]} y1={P[h.from][1]} x2={P[h.to][0]} y2={P[h.to][1]} stroke="#E8C778" strokeWidth="1.5" opacity={0.25 + (0.75 * (i + 1)) / hist.length} strokeDasharray="4 3" />)}
+      {Object.keys(P).map((k) => <g key={k}><rect x={P[k][0] - 33} y={P[k][1] - 9} width="66" height="18" rx="9" fill={k === st ? "#E8C778" : "#1b2440"} stroke={k === st ? "#E8C778" : "#ffffff30"} />
+        <text x={P[k][0]} y={P[k][1] + 3.5} textAnchor="middle" fontSize="8.5" fill={k === st ? "#1b1f2e" : "#e8eef8"} fontWeight={k === st ? 700 : 400}>{T.stS[cyc][k]}</text></g>)}
+    </svg>
+    <p className="cq-mol-status ok" aria-live="polite">{T.here}{cl} <b>{T.st[cyc][st]}</b>{ox ? <> · {T.ox} <span dir="ltr">{fmt(ox[st])}</span></> : null}</p>
+    <p className="cq-nz-txt">{info}</p>
+    {last && <div className="cq-mv-info">
+      <p><b>{T.trs[last.tr]}</b>{ox ? <> · <span dir="ltr">{fmt(ox[last.from])} → {fmt(ox[last.to])}</span>{cl} <span className={d > 0 ? "cq-cy-hum" : ""}>{d > 0 ? T.oxid : d < 0 ? T.red : T.none}</span></> : null}</p>
+      <p className="cq-mr-eq" dir="ltr">{T.trT[last.tr][0]}</p><p>{T.trT[last.tr][1]}</p></div>}
+    <p className="cq-orb-lab">{T.choose}</p>
+    <div className="cq-rx-row cq-wi-btns">{D.tr[st].map(([tr, to]) => <button key={tr} type="button" className="cq-orb-btn" onClick={() => go(tr, to)}>{T.trs[tr]} → {T.stS[cyc][to]}</button>)}</div>
+    {hist.length > 0 && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => { setSt(D.start); setHist([]); setLast(null); }}>↺ {T.restart}</button><span className="cq-orb-lab" dir="ltr">{hist.length} {T.steps}</span></div>}
+    {cyc === "h2o" && <>
+      {onNav && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "fm", sub: "sim" } })}>↗ {T.goForces}</button></div>}
+      <p className="cq-mol-name">{T.resTitle}</p>
+      <svg viewBox="0 0 340 176" className="cq-rx-svg" role="img" aria-label={T.resTitle}>
+        {T.res.map(([lab, v], i) => { const w = ((Math.log10(v) + 4) / 6) * 230; return <g key={i}><text x="4" y={20 + i * 23} fontSize="9" fill="#e8eef8">{lab}</text>
+          <rect x="4" y={23 + i * 23} width={Math.max(3, w)} height="8" rx="3" fill="#6FD3E8" /><text x={10 + Math.max(3, w)} y={31 + i * 23} fontSize="9" fill="#E8C778" dir="ltr">{nf(v)} %</text></g>; })}
+      </svg>
+      <p className="cq-nrg-src">{T.resNote}</p></>}
+  </>);
+}
+function CycleLab({ L, lang, init, onNav }) {
+  const T = CY_TXT[lang] || CY_TXT.fr;
+  const TF = CYF_TXT[lang] || CYF_TXT.fr, KS = ["c", "co2", "n", "h2o", "p", "s"];
+  const [k, setK] = useState(KS.includes(init) ? init : "c");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{KS.map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{T.sub[x] || TF.sub[x]}</button>)}</div>
+      {k === "c" ? <CyCarbon T={T} lang={lang} onNav={onNav} /> : k === "co2" ? <CyBudget T={T} lang={lang} /> : k === "n" ? <CyNitrogen T={T} lang={lang} onNav={onNav} /> : <CyFollow key={k} cyc={k} lang={lang} onNav={onNav} />}
+    </div>
+  );
+}
+function ChargesLab({ L, lang, init }) {
+  const T = CB_TXT[lang] || CB_TXT.fr, IT = IO_TXT[lang] || IO_TXT.fr;
+  const [k, setK] = useState(["coul", "ion", "aq", "met"].includes(init) ? init : "coul");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["coul", "ion", "aq", "met"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{T.sub[x] || IT.sub[x]}</button>)}</div>
+      {k === "coul" ? <CbCoulomb T={T} lang={lang} /> : k === "ion" ? <CbIonic T={T} L={L} lang={lang} /> : k === "aq" ? <CbAqueous lang={lang} /> : <CbMetal T={T} lang={lang} />}
+    </div>
+  );
+}
+
+/* ===================== Isomérie et stéréochimie ===================== */
+// Familles d'isomères de constitution : [clé, formule brute, [[clé du nom, type, éb. °C, atomes, liaisons]]]
+let ISO_CACHE = null;
+const isoSets = () => ISO_CACHE || (ISO_CACHE = [
+  ["c4h10", "C₄H₁₀", [["butane", "ref", -0.5, ZIG(4).map((p) => ["C", ...p]), [[0, 1], [1, 2], [2, 3]]], ["isobutane", "chain", -11.7, [["C", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["C", 0.87, -1.5]], [[0, 1], [1, 2], [1, 3]]]]],
+  ["c5h12", "C₅H₁₂", [["pentane", "ref", 36.1, ZIG(5).map((p) => ["C", ...p]), [[0, 1], [1, 2], [2, 3], [3, 4]]], ["isopentane", "chain", 27.8, [...ZIG(4).map((p) => ["C", ...p]), ["C", 0.87, -1.5]], [[0, 1], [1, 2], [2, 3], [1, 4]]], ["neopentane", "chain", 9.5, [["C", 0, 0], ["C", 1, 0], ["C", -1, 0], ["C", 0, 1], ["C", 0, -1]], [[0, 1], [0, 2], [0, 3], [0, 4]]]]],
+  ["c2h6o", "C₂H₆O", [["ethanol", "ref", 78.4, [["C", 0, 0], ["C", 0.87, -0.5], ["O", 1.74, 0]], [[0, 1], [1, 2]]], ["dme", "func", -24, [["C", 0, 0], ["O", 0.87, -0.5], ["C", 1.74, 0]], [[0, 1], [1, 2]]]]],
+  ["c3h8o", "C₃H₈O", [["propan1ol", "ref", 97.2, [["C", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["O", 2.61, -0.5]], [[0, 1], [1, 2], [2, 3]]], ["propan2ol", "pos", 82.5, [...ZIG(3).map((p) => ["C", ...p]), ["O", 0.87, -1.5]], [[0, 1], [1, 2], [1, 3]]], ["mee", "func", 7.4, [["C", 0, 0], ["C", 0.87, -0.5], ["O", 1.74, 0], ["C", 2.61, -0.5]], [[0, 1], [1, 2], [2, 3]]]]],
+  ["c4h8", "C₄H₈", [["but1ene", "ref", -6.3, ZIG(4).map((p) => ["C", ...p]), [[0, 1, 2], [1, 2], [2, 3]]], ["but2ene", "pos", 0.9, ZIG(4).map((p) => ["C", ...p]), [[0, 1], [1, 2, 2], [2, 3]]], ["methylpropene", "chain", -6.9, [["C", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["C", 0.87, -1.5]], [[0, 1], [1, 2], [1, 3, 2]]], ["cyclobutane", "cycle", 12.5, [["C", 0, 0], ["C", 1, 0], ["C", 1, 1], ["C", 0, 1]], [[0, 1], [1, 2], [2, 3], [3, 0]]], ["mcp", "cycle", 0.7, [["C", 0, 0], ["C", 1, 0], ["C", 0.5, -0.87], ["C", 0.5, -1.87]], [[0, 1], [1, 2], [2, 0], [2, 3]]]]],
+]);
+const IS_TXT = {
+  fr: { tab: "Isomères", sub: { con: "Constitution", ct: "Cis / trans", chi: "Chiralité" },
+    cIntro: "Des isomères ont la même formule brute mais des atomes reliés autrement : ce sont des espèces chimiques différentes, avec des propriétés différentes.",
+    pred: "Prédis d'abord : combien d'isomères pour {f} ?", ok: "Exact.", ko: "Pas tout à fait : regarde la liste.", bp: "ébullition",
+    n: { butane: "butane", isobutane: "2-méthylpropane", pentane: "pentane", isopentane: "2-méthylbutane", neopentane: "2,2-diméthylpropane", ethanol: "éthanol", dme: "méthoxyméthane", propan1ol: "propan-1-ol", propan2ol: "propan-2-ol", mee: "méthoxyéthane", but1ene: "but-1-ène", but2ene: "but-2-ène (trans)", methylpropene: "méthylpropène", cyclobutane: "cyclobutane", mcp: "méthylcyclopropane" },
+    type: { ref: "référence", chain: "isomère de chaîne", pos: "isomère de position", func: "isomère de fonction", cycle: "isomère de cycle" },
+    tExp: { chain: "la chaîne carbonée est ramifiée autrement", pos: "le groupe ou la double liaison est à une autre place", func: "le groupe fonctionnel change (alcool → éther…)", cycle: "la chaîne se referme en cycle" },
+    c4h8: "Le but-2-ène existe en plus sous deux formes, cis et trans (onglet suivant) : en les comptant, C₄H₈ a 6 isomères.",
+    bpNote: "Plus la molécule est ramifiée (compacte), moins les forces de London sont fortes : elle bout plus bas. L'alcool bout bien plus haut que l'éther grâce aux liaisons hydrogène.",
+    ctIntro: "Autour d'une double liaison C=C, la rotation est bloquée : deux arrangements différents existent, cis (Z, du même côté) et trans (E, de part et d'autre). Ce sont des stéréo-isomères : mêmes liaisons, disposition différente dans l'espace.",
+    cis: "cis (Z)", trans: "trans (E)", rot: "Essaie de tourner une extrémité", single: "liaison simple C–C (butane)", dbl: "double liaison C=C (but-2-ène)",
+    rotS: "Autour d'une liaison simple, la rotation coûte très peu d'énergie (≈ 12 kJ/mol pour l'éthane) : elle se fait des milliards de fois par seconde à température ambiante. Ces formes s'appellent des conformations.",
+    rotD: "Pour tourner autour de C=C, il faudrait casser la liaison π (≈ 265 kJ/mol) : impossible à température ambiante. Cis et trans ne se transforment pas l'un en l'autre.",
+    props: [["cis-but-2-ène", "ébullition 3,7 °C · fusion −138,9 °C"], ["trans-but-2-ène", "ébullition 0,9 °C · fusion −105,5 °C"]],
+    vision: "Dans l'œil, la lumière transforme le rétinal cis en rétinal trans : ce changement de forme déclenche le signal visuel.",
+    xIntro: "Un carbone lié à quatre groupes différents est asymétrique : la molécule et son image dans un miroir ne sont pas superposables, comme une main gauche et une main droite. On dit qu'elle est chirale.",
+    mol: "Exemple : bromochlorofluorométhane CHBrClF", mirror: "Côte à côte (miroir)", over: "Essayer de les superposer", overT: "H et Br se superposent, mais Cl et F sont inversés. Aucune rotation ne permet de faire coïncider les quatre : ce sont deux énantiomères.",
+    rs: "Règle R / S : on classe les groupes par numéro atomique (Br > Cl > F > H), on regarde avec H vers l'arrière, et on suit Br → Cl → F : sens des aiguilles d'une montre = R, sens inverse = S.",
+    left: "à gauche", right: "à droite",
+    ex: ["Les acides aminés des protéines sont presque tous de la forme L ; leur image miroir (forme D) est rare dans le vivant.", "La (R)-carvone sent la menthe verte, la (S)-carvone sent le carvi : nos récepteurs olfactifs sont eux-mêmes chiraux.", "Pour un médicament, les deux énantiomères peuvent avoir des effets différents : c'est pourquoi la chiralité est vérifiée avec soin."],
+    note: "Températures mesurées sous 1 bar. Géométrie 3D idéale (tétraèdre à 109,5°)." },
+  en: { tab: "Isomers", sub: { con: "Constitution", ct: "Cis / trans", chi: "Chirality" },
+    cIntro: "Isomers have the same molecular formula but their atoms are connected differently: they are different chemical species, with different properties.",
+    pred: "Predict first: how many isomers for {f}?", ok: "Correct.", ko: "Not quite: look at the list.", bp: "boiling",
+    n: { butane: "butane", isobutane: "2-methylpropane", pentane: "pentane", isopentane: "2-methylbutane", neopentane: "2,2-dimethylpropane", ethanol: "ethanol", dme: "methoxymethane", propan1ol: "propan-1-ol", propan2ol: "propan-2-ol", mee: "methoxyethane", but1ene: "but-1-ene", but2ene: "but-2-ene (trans)", methylpropene: "methylpropene", cyclobutane: "cyclobutane", mcp: "methylcyclopropane" },
+    type: { ref: "reference", chain: "chain isomer", pos: "position isomer", func: "functional isomer", cycle: "ring isomer" },
+    tExp: { chain: "the carbon chain is branched differently", pos: "the group or the double bond is in another place", func: "the functional group changes (alcohol → ether…)", cycle: "the chain closes into a ring" },
+    c4h8: "But-2-ene also exists in two forms, cis and trans (next tab): counting them, C₄H₈ has 6 isomers.",
+    bpNote: "The more branched (compact) the molecule, the weaker the London forces: it boils lower. The alcohol boils much higher than the ether thanks to hydrogen bonds.",
+    ctIntro: "Around a C=C double bond, rotation is blocked: two different arrangements exist, cis (Z, same side) and trans (E, opposite sides). They are stereoisomers: same bonds, different arrangement in space.",
+    cis: "cis (Z)", trans: "trans (E)", rot: "Try to rotate one end", single: "C–C single bond (butane)", dbl: "C=C double bond (but-2-ene)",
+    rotS: "Around a single bond, rotation costs very little energy (≈ 12 kJ/mol for ethane): it happens billions of times per second at room temperature. These shapes are called conformations.",
+    rotD: "To rotate around C=C, the π bond would have to break (≈ 265 kJ/mol): impossible at room temperature. Cis and trans do not turn into each other.",
+    props: [["cis-but-2-ene", "boils 3.7 °C · melts −138.9 °C"], ["trans-but-2-ene", "boils 0.9 °C · melts −105.5 °C"]],
+    vision: "In the eye, light turns cis-retinal into trans-retinal: this change of shape triggers the visual signal.",
+    xIntro: "A carbon bonded to four different groups is asymmetric: the molecule and its mirror image cannot be superimposed, like a left hand and a right hand. The molecule is called chiral.",
+    mol: "Example: bromochlorofluoromethane CHBrClF", mirror: "Side by side (mirror)", over: "Try to superimpose them", overT: "H and Br coincide, but Cl and F are swapped. No rotation can make all four match: these are two enantiomers.",
+    rs: "R / S rule: rank the groups by atomic number (Br > Cl > F > H), look with H pointing away, and follow Br → Cl → F: clockwise = R, anticlockwise = S.",
+    left: "left", right: "right",
+    ex: ["Protein amino acids are almost all the L form; their mirror image (D form) is rare in living things.", "(R)-carvone smells of spearmint, (S)-carvone of caraway: our smell receptors are chiral themselves.", "For a medicine, the two enantiomers can have different effects: this is why chirality is checked carefully."],
+    note: "Temperatures measured at 1 bar. Ideal 3D geometry (109.5° tetrahedron)." },
+  ar: { tab: "المتماكبات", sub: { con: "البنية", ct: "مقرون / مفروق", chi: "الكيرالية" },
+    cIntro: "للمتماكبات الصيغة الجزيئية نفسها لكن ذرّاتها مرتبطة بطريقة أخرى: إنها أنواع كيميائية مختلفة ذات خصائص مختلفة.",
+    pred: "تنبّأ أوّلًا: كم متماكبًا للصيغة {f}؟", ok: "صحيح.", ko: "ليس تمامًا: انظر القائمة.", bp: "غليان",
+    n: { butane: "بيوتان", isobutane: "2-ميثيل بروبان", pentane: "بنتان", isopentane: "2-ميثيل بيوتان", neopentane: "2,2-ثنائي ميثيل بروبان", ethanol: "إيثانول", dme: "ميثوكسي ميثان", propan1ol: "بروبان-1-ول", propan2ol: "بروبان-2-ول", mee: "ميثوكسي إيثان", but1ene: "بيوت-1-ين", but2ene: "بيوت-2-ين (مفروق)", methylpropene: "ميثيل بروبين", cyclobutane: "بيوتان حلقي", mcp: "ميثيل بروبان حلقي" },
+    type: { ref: "مرجع", chain: "متماكب سلسلة", pos: "متماكب موضع", func: "متماكب وظيفة", cycle: "متماكب حلقي" },
+    tExp: { chain: "السلسلة الكربونية متفرّعة بشكل آخر", pos: "المجموعة أو الرابطة الثنائية في موضع آخر", func: "المجموعة الوظيفية تتغيّر (كحول ← إيثر…)", cycle: "السلسلة تنغلق في حلقة" },
+    c4h8: "يوجد البيوت-2-ين أيضًا في شكلين، مقرون ومفروق (التبويب التالي): وبعدّهما يكون لـC₄H₈ ستّة متماكبات.",
+    bpNote: "كلما كان الجزيء أكثر تفرّعًا (أكثر تراصًّا) ضعفت قوى لندن فيغلي عند درجة أدنى. ويغلي الكحول أعلى بكثير من الإيثر بفضل الروابط الهيدروجينية.",
+    ctIntro: "حول الرابطة الثنائية C=C يكون الدوران ممنوعًا: يوجد ترتيبان مختلفان، مقرون (Z، في الجهة نفسها) ومفروق (E، على جانبين). إنهما متماكبان فراغيان: الروابط نفسها وترتيب مختلف في الفضاء.",
+    cis: "مقرون (Z)", trans: "مفروق (E)", rot: "حاول أن تدير أحد الطرفين", single: "رابطة بسيطة C–C (بيوتان)", dbl: "رابطة ثنائية C=C (بيوت-2-ين)",
+    rotS: "حول الرابطة البسيطة لا يكلّف الدوران إلا قليلًا من الطاقة (≈ 12 kJ/mol للإيثان): يحدث مليارات المرّات في الثانية في درجة حرارة الغرفة. وتسمّى هذه الأشكال تشاكلات.",
+    rotD: "للدوران حول C=C يجب كسر الرابطة π (≈ 265 kJ/mol): مستحيل في درجة حرارة الغرفة. فلا يتحوّل المقرون إلى مفروق.",
+    props: [["مقرون بيوت-2-ين", "غليان 3,7 °C · انصهار ‎−138,9 °C"], ["مفروق بيوت-2-ين", "غليان 0,9 °C · انصهار ‎−105,5 °C"]],
+    vision: "في العين يحوّل الضوءُ الريتينالَ المقرون إلى ريتينال مفروق: وهذا التغيّر في الشكل يطلق الإشارة البصرية.",
+    xIntro: "الكربون المرتبط بأربع مجموعات مختلفة غير متناظر: لا يمكن مطابقة الجزيء مع صورته في المرآة، كاليد اليسرى واليد اليمنى. ويُقال إنه كيرالي.",
+    mol: "مثال: بروموكلوروفلوروميثان CHBrClF", mirror: "متجاوران (مرآة)", over: "حاول مطابقتهما", overT: "يتطابق H وBr لكن Cl وF متبادلان. لا دوران يجعل الأربعة تتطابق: إنهما متماكبان ضوئيان (متشاكلان مرآويان).",
+    rs: "قاعدة R / S: نرتّب المجموعات حسب العدد الذرّي (Br > Cl > F > H)، وننظر وH إلى الخلف، ونتبع Br ← Cl ← F: اتجاه عقارب الساعة = R، والعكس = S.",
+    left: "يسار", right: "يمين",
+    ex: ["الأحماض الأمينية في البروتينات كلّها تقريبًا من الشكل L؛ وصورتها المرآوية (الشكل D) نادرة في الكائنات الحيّة.", "رائحة (R)-كارفون رائحة النعناع، و(S)-كارفون رائحة الكراوية: فمستقبلات الشمّ نفسها كيرالية.", "في الدواء قد يكون للمتماكبين الضوئيين تأثيران مختلفان: لذلك تُفحص الكيرالية بعناية."],
+    note: "درجات حرارة مُقاسة تحت 1 bar. هندسة ثلاثية الأبعاد مثالية (رباعي أوجه بزاوية 109,5°)." },
+};
+function IsoCon({ T, lang }) {
+  const [si, setSi] = useState(0), [pred, setPred] = useState({});
+  const ISO_SETS = isoSets(), set = ISO_SETS[si], p = pred[set[0]], nIso = set[2].length;
+  return (<>
+    <p className="cq-lab-intro">{T.cIntro}</p>
+    <div className="cq-rx-row cq-lw-mols" dir="ltr">{ISO_SETS.map((x, k) => <button key={x[0]} type="button" className={"cq-orb-btn" + (k === si ? " on" : "")} aria-pressed={k === si} onClick={() => setSi(k)}>{x[1]}</button>)}</div>
+    <div className="cq-ch-pred"><p><b>{T.pred.replace("{f}", set[1])}</b></p>
+      <div className="cq-rx-row cq-wi-btns" dir="ltr">{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" data-n={n} disabled={p !== undefined} className={"cq-orb-btn" + (p === n ? " on" : "") + (p !== undefined && n === nIso ? " good" : "")} onClick={() => setPred((x) => ({ ...x, [set[0]]: n }))}>{n}</button>)}</div>
+      {p !== undefined && <p className={"cq-mol-status " + (p === nIso ? "ok" : "hyp")}>{p === nIso ? T.ok : T.ko}</p>}
+    </div>
+    {p !== undefined && <div className="cq-is-grid">{set[2].map(([k, ty, bp, at, bo]) => { const m = molMake(at, bo); return (
+      <div key={k} className="cq-is-card">
+        <MolTopo m={m} label={T.n[k]} />
+        <p className="cq-mol-name">{T.n[k]}</p>
+        <p className="cq-mr-eq" dir="ltr">{molCondensed(m) || ""}</p>
+        <p className="cq-nz-txt"><span className={"cq-is-t cq-is-" + ty}>{T.type[ty]}</span>{ty !== "ref" ? " — " + T.tExp[ty] : ""}</p>
+        <p className="cq-nz-txt">{T.bp} <span dir="ltr">{fmt2(bp, lang, 1)} °C</span></p>
+      </div>); })}</div>}
+    {p !== undefined && set[0] === "c4h8" && <p className="cq-nz-txt">{T.c4h8}</p>}
+    {p !== undefined && <p className="cq-nz-txt">{T.bpNote} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>}
+  </>);
+}
+function IsoCisTrans({ T, lang }) {
+  const [cis, setCis] = useState(true), [ang, setAng] = useState(0), [bond, setBond] = useState("d");
+  const rad = (ang * Math.PI) / 180, E = bond === "d" ? 265 * Math.pow(Math.sin(rad), 2) : 6 * (1 + Math.cos(3 * rad + Math.PI)) * 1;
+  // dessin : C2 fixe à gauche, C3 à droite ; groupes de C3 tournent (projection de la rotation)
+  const c2 = [130, 90], c3 = [210, 90], up = cis ? -1 : 1;
+  const lg = [[c2[0] - 40, c2[1] - 40, "CH₃"], [c2[0] - 40, c2[1] + 40, "H"]];
+  const k = Math.cos(rad);
+  const rg = [[c3[0] + 40, c3[1] + up * 40 * k, cis ? "CH₃" : "H"], [c3[0] + 40, c3[1] - up * 40 * k, cis ? "H" : "CH₃"]];
+  const X = (a) => 30 + (a / 180) * 290, Y = (e) => 150 - (e / 280) * 120;
+  const curve = Array.from({ length: 91 }, (_, i) => i * 2).map((a) => { const r = (a * Math.PI) / 180, e = bond === "d" ? 265 * Math.pow(Math.sin(r), 2) : 6 * (1 + Math.cos(3 * r + Math.PI)); return `${X(a)},${Y(e)}`; }).join(" ");
+  return (<>
+    <p className="cq-lab-intro">{T.ctIntro}</p>
+    <div className="cq-rx-row cq-wi-btns">{[[true, T.cis], [false, T.trans]].map(([v, l]) => <button key={l} type="button" className={"cq-orb-btn" + (cis === v ? " on" : "")} aria-pressed={cis === v} onClick={() => { setCis(v); setAng(0); }}>{l}</button>)}</div>
+    <svg viewBox="0 0 340 180" className="cq-rx-svg" role="img" aria-label={cis ? T.cis : T.trans} dir="ltr">
+      {[...lg].map(([x, y], i) => <line key={"l" + i} x1={c2[0]} y1={c2[1]} x2={x} y2={y} stroke="#e6ecf8" strokeWidth="2.4" />)}
+      {rg.map(([x, y], i) => <line key={"r" + i} x1={c3[0]} y1={c3[1]} x2={x} y2={y} stroke="#e6ecf8" strokeWidth="2.4" />)}
+      <line x1={c2[0]} y1={c2[1] - 4} x2={c3[0]} y2={c3[1] - 4} stroke="#e6ecf8" strokeWidth="2.4" />
+      {bond === "d" && <line x1={c2[0] + 6} y1={c2[1] + 4} x2={c3[0] - 6} y2={c3[1] + 4} stroke={ang > 45 ? "#ff7b7b" : "#e6ecf8"} strokeWidth="2.4" strokeDasharray={ang > 45 ? "4 4" : ""} />}
+      {[[c2[0], c2[1]], [c3[0], c3[1]]].map(([x, y], i) => <text key={i} x={x} y={y + 22} textAnchor="middle" fontSize="12" fill="#8d9bb8">C</text>)}
+      {[...lg, ...rg].map(([x, y, l], i) => <text key={i} x={x + (i < 2 ? -6 : 6)} y={y + 5} textAnchor={i < 2 ? "end" : "start"} fontSize="14" fontWeight="700" fill={l === "H" ? "#c9d3ea" : "#E8C778"}>{l}</text>)}
+    </svg>
+    <div className="cq-rx-row cq-wi-btns">{[["d", T.dbl], ["s", T.single]].map(([v, l]) => <button key={v} type="button" className={"cq-orb-btn" + (bond === v ? " on" : "")} aria-pressed={bond === v} onClick={() => setBond(v)}>{l}</button>)}</div>
+    <label className="cq-po-rot"><span>{T.rot}</span><input type="range" min="0" max="180" value={ang} onChange={(e) => setAng(+e.target.value)} aria-label={T.rot} /><b dir="ltr">{ang}°</b></label>
+    <svg viewBox="0 0 340 170" className="cq-rx-svg" role="img" aria-label="E(θ)" dir="ltr">
+      <line x1="30" y1="150" x2="330" y2="150" stroke="#ffffff40" /><line x1="30" y1="150" x2="30" y2="20" stroke="#ffffff40" />
+      {[0, 100, 200].map((e) => <text key={e} x="26" y={Y(e) + 3} textAnchor="end" fontSize="8.5" fill="#8d9bb8">{e}</text>)}
+      <text x="34" y="18" fontSize="9" fill="#8d9bb8">kJ/mol</text>
+      <polyline points={curve} fill="none" stroke={bond === "d" ? "#ff9b6b" : "#5fd39b"} strokeWidth="2" />
+      <circle cx={X(ang)} cy={Y(E)} r="5" fill="#fff" />
+      {[0, 60, 90, 120, 180].map((a) => <text key={a} x={X(a)} y="163" textAnchor="middle" fontSize="8.5" fill="#8d9bb8">{a}°</text>)}
+    </svg>
+    <p className="cq-nz-txt">{bond === "d" ? T.rotD : T.rotS}</p>
+    <ul className="cq-aa-loc">{T.props.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul>
+    <p className="cq-nz-txt">{T.vision}</p>
+  </>);
+}
+function isoChiral(mode) {
+  const C = { H: ["#e8eef8", 0.25], F: ["#9be37a", 0.3], Cl: ["#3fcf6a", 0.36], Br: ["#b5463a", 0.42] };
+  // repère de la vue 3D : la caméra regarde depuis +z ; H est placé derrière la molécule (z < 0)
+  const dirs = { H: [0, 0, -1], Br: [0, 0.943, 0.333], Cl: [0.816, -0.471, 0.333], F: [-0.816, -0.471, 0.333] };
+  const atoms = [], bonds = [];
+  const add = (ox, mir, op) => {
+    const c = atoms.length; atoms.push({ x: ox, y: 0, z: 0, el: "C", color: "#5b6475", vdw: 0.7, ball: 0.34, op });
+    Object.keys(dirs).forEach((el) => { const d = dirs[el], L = 1.6; atoms.push({ x: ox + (mir ? -d[0] : d[0]) * L, y: d[1] * L, z: d[2] * L, el, color: C[el][0], vdw: C[el][1] * 2, ball: C[el][1], op }); bonds.push({ a: c, b: atoms.length - 1, o: 1 }); });
+  };
+  if (mode === "over") { add(0, false); add(0, true, 0.45); } else { add(-2.3, false); add(2.3, true); }
+  return { atoms, bonds };
+}
+function IsoChiral({ T, L, lang }) {
+  const [mode, setMode] = useState("mirror");
+  const box = useRef(null), vw = useRef(null), [st, setSt] = useState(() => (canWebGL() ? "loading" : "fail"));
+  const model = useMemo(() => isoChiral(mode), [mode]), mref = useRef(model); mref.current = model;
+  useEffect(() => {
+    if (st === "fail") return; let alive = true;
+    loadCQ3D().then((lib) => { if (!alive || !box.current) return; if (!lib.supported()) { setSt("fail"); return; }
+      try { vw.current = lib.create(box.current, { lowPower: lowPowerDevice(), onLost: () => setSt("fail"), style: "ballstick", noSelect: true, margin: 1.1 }); vw.current.setModel(mref.current, "ballstick"); setSt("ok"); } catch (e) { setSt("fail"); } }).catch(() => { if (alive) setSt("fail"); });
+    return () => { alive = false; if (vw.current) { try { vw.current.dispose(); } catch (e) {} vw.current = null; } };
+  }, [st === "fail"]);
+  useEffect(() => { if (vw.current) vw.current.setModel(model, "ballstick"); }, [model, st]);
+  return (<>
+    <p className="cq-lab-intro">{T.xIntro}</p>
+    <p className="cq-mol-name">{T.mol}</p>
+    {st === "fail" ? <VsSvg model={model} label={T.mol} /> : <div className="cq-gl-wrap"><div className="cq-gl cq-vs-gl" ref={box} role="img" aria-label={T.mol}>{st === "loading" && <div className="cq-gl-load">{L.g3Loading}</div>}</div></div>}
+    <div className="cq-is-leg" dir="ltr">{[["Br", "#b5463a"], ["Cl", "#3fcf6a"], ["F", "#9be37a"], ["H", "#e8eef8"]].map(([e, c]) => <span key={e}><i style={{ background: c }} />{e}</span>)}</div>
+    {mode === "mirror" && <p className="cq-nz-txt" dir="auto">(R) {T.left} · (S) {T.right}</p>}
+    <div className="cq-rx-row">{[["mirror", "🪞 " + T.mirror], ["over", "🤲 " + T.over]].map(([k, l]) => <button key={k} type="button" className={"cq-orb-btn" + (mode === k ? " on" : "")} aria-pressed={mode === k} onClick={() => setMode(k)}>{l}</button>)}</div>
+    {mode === "over" && <p className="cq-mol-status hyp">{T.overT}</p>}
+    <p className="cq-nz-txt">{T.rs}</p>
+    <ul className="cq-aa-lev">{T.ex.map((x, i) => <li key={i}>{x}</li>)}</ul>
+  </>);
+}
+function IsomerLab({ L, lang, init }) {
+  const T = IS_TXT[lang] || IS_TXT.fr;
+  const [k, setK] = useState(init || "con");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["con", "ct", "chi"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{T.sub[x]}</button>)}</div>
+      {k === "con" ? <IsoCon T={T} lang={lang} /> : k === "ct" ? <IsoCisTrans T={T} lang={lang} /> : <IsoChiral T={T} L={L} lang={lang} />}
+      <p className="cq-nrg-src">{T.note}</p>
+    </div>
+  );
+}
+
+/* ===================== Vivant : lipides, auto-assemblage et membrane ===================== */
+// acides gras : [clé, nombre de C, doubles liaisons cis (positions), fusion °C]
+const LP_FA = [["palm", 16, [], 62.9], ["stear", 18, [], 69.3], ["ole", 18, [9], 13.4], ["lin", 18, [9, 12], -5]];
+const LP_PERM = [["o2", "O₂", 1], ["co2", "CO₂", 1], ["eth", "C₂H₅OH", 1], ["h2o", "H₂O", 2], ["glu", "C₆H₁₂O₆", 0], ["na", "Na⁺", 0], ["cl", "Cl⁻", 0]];
+const LP_TXT = {
+  fr: { tab: "Lipides", sub: { mol: "Molécules", self: "Auto-assemblage", mem: "Membrane" },
+    fa: { palm: "acide palmitique (C16, saturé)", stear: "acide stéarique (C18, saturé)", ole: "acide oléique (C18, 1 double liaison cis)", lin: "acide linoléique (C18, 2 doubles liaisons cis)" },
+    mIntro: "Les lipides sont des molécules du vivant peu ou pas solubles dans l'eau. Beaucoup sont amphiphiles : une tête polaire qui aime l'eau (hydrophile) et une longue queue hydrocarbonée qui la fuit (hydrophobe).",
+    head: "tête hydrophile", tail: "queue hydrophobe", mp: "fusion",
+    faT: "Une double liaison cis plie la chaîne : les molécules s'empilent mal, les forces de London entre elles sont plus faibles, et la graisse fond plus bas. C'est pourquoi les huiles végétales (riches en acides gras insaturés) sont liquides, et le beurre ou le suif (saturés) solides.",
+    others: [["Triglycéride", "Un glycérol estérifié par trois acides gras (trois liaisons ester, comme dans l'atelier d'estérification). C'est la forme de réserve des graisses et des huiles : très apolaire, il ne se mélange pas à l'eau."], ["Phospholipide", "Un glycérol portant deux acides gras (deux queues) et un groupe phosphate chargé (la tête). C'est la brique des membranes cellulaires."], ["Cholestérol", "Quatre cycles accolés et un seul groupe –OH : très peu polaire. Il se glisse entre les phospholipides et règle la fluidité des membranes ; il sert aussi à fabriquer des hormones et la vitamine D."]],
+    sIntro: "Dans l'eau, les molécules amphiphiles se regroupent toutes seules : leurs queues se cachent de l'eau, leurs têtes restent à son contact. Ce n'est pas une liaison entre elles : c'est l'effet hydrophobe, qui vient surtout de l'organisation des molécules d'eau.",
+    soap: "Savon (1 queue)", phos: "Phospholipides (2 queues)", oil: "Savon + goutte d'huile", go: "Laisser faire l'eau", mix: "Agiter",
+    rSoap: "Micelles : des boules où les queues se rejoignent au centre, les têtes tournées vers l'eau.", rPhos: "Bicouche : deux feuillets dos à dos, queues à l'intérieur. En se refermant, elle forme une vésicule, comme une cellule.", rOil: "L'huile se cache au cœur des micelles de savon : c'est ainsi que le savon lave les graisses, qui partent ensuite avec l'eau.",
+    eIntro: "La membrane d'une cellule est une bicouche de phospholipides d'environ 5 nm d'épaisseur, avec du cholestérol et des protéines. Choisis une molécule et essaie de la faire traverser.",
+    pass: { 1: "Elle traverse facilement : petite et peu polaire, elle se dissout dans le cœur hydrophobe de la membrane.", 2: "Elle traverse lentement : petite mais polaire ; la cellule a aussi des canaux spécialisés, les aquaporines.", 0: "Elle ne traverse pas seule : trop polaire ou chargée pour le cœur hydrophobe. Il lui faut une protéine (transporteur ou canal)." },
+    tryIt: "Faire traverser", prot: "protéine de transport", chol: "cholestérol",
+    note: "Animations illustratives ; températures de fusion mesurées. Épaisseur et comportements : ordres de grandeur usuels." },
+  en: { tab: "Lipids", sub: { mol: "Molecules", self: "Self-assembly", mem: "Membrane" },
+    fa: { palm: "palmitic acid (C16, saturated)", stear: "stearic acid (C18, saturated)", ole: "oleic acid (C18, 1 cis double bond)", lin: "linoleic acid (C18, 2 cis double bonds)" },
+    mIntro: "Lipids are biological molecules that dissolve little or not at all in water. Many are amphiphilic: a polar head that likes water (hydrophilic) and a long hydrocarbon tail that avoids it (hydrophobic).",
+    head: "hydrophilic head", tail: "hydrophobic tail", mp: "melting",
+    faT: "A cis double bond bends the chain: the molecules stack poorly, the London forces between them are weaker, and the fat melts lower. This is why vegetable oils (rich in unsaturated fatty acids) are liquid, and butter or tallow (saturated) solid.",
+    others: [["Triglyceride", "A glycerol esterified by three fatty acids (three ester bonds, as in the esterification workshop). It is how fats and oils are stored: very non-polar, it does not mix with water."], ["Phospholipid", "A glycerol carrying two fatty acids (two tails) and a charged phosphate group (the head). It is the building block of cell membranes."], ["Cholesterol", "Four fused rings and a single –OH group: barely polar. It slips between phospholipids and tunes membrane fluidity; it is also used to make hormones and vitamin D."]],
+    sIntro: "In water, amphiphilic molecules gather on their own: their tails hide from the water, their heads stay in contact with it. This is not a bond between them: it is the hydrophobic effect, which comes mainly from how water molecules organise themselves.",
+    soap: "Soap (1 tail)", phos: "Phospholipids (2 tails)", oil: "Soap + oil drop", go: "Let the water act", mix: "Stir",
+    rSoap: "Micelles: balls where the tails meet in the centre, heads facing the water.", rPhos: "Bilayer: two sheets back to back, tails inside. Closing on itself, it forms a vesicle, like a cell.", rOil: "The oil hides in the core of soap micelles: this is how soap washes away grease, which then leaves with the water.",
+    eIntro: "A cell membrane is a phospholipid bilayer about 5 nm thick, with cholesterol and proteins. Choose a molecule and try to make it cross.",
+    pass: { 1: "It crosses easily: small and barely polar, it dissolves in the hydrophobic core of the membrane.", 2: "It crosses slowly: small but polar; cells also have specialised channels, aquaporins.", 0: "It cannot cross on its own: too polar or charged for the hydrophobic core. It needs a protein (carrier or channel)." },
+    tryIt: "Try to cross", prot: "transport protein", chol: "cholesterol",
+    note: "Illustrative animations; measured melting points. Thickness and behaviours: usual orders of magnitude." },
+  ar: { tab: "الدهون", sub: { mol: "الجزيئات", self: "التجمّع الذاتي", mem: "الغشاء" },
+    fa: { palm: "حمض البالمتيك (C16، مشبع)", stear: "حمض الستياريك (C18، مشبع)", ole: "حمض الأوليك (C18، رابطة ثنائية مقرونة واحدة)", lin: "حمض اللينوليك (C18، رابطتان ثنائيتان مقرونتان)" },
+    mIntro: "الدهون جزيئات حيوية قليلة الذوبان أو عديمته في الماء. وكثير منها أمفيفيلي: رأس قطبي يحبّ الماء (محبّ للماء) وذيل هيدروكربوني طويل يتجنّبه (كاره للماء).",
+    head: "رأس محبّ للماء", tail: "ذيل كاره للماء", mp: "انصهار",
+    faT: "الرابطة الثنائية المقرونة تثني السلسلة: فتتراصّ الجزيئات بصعوبة وتضعف قوى لندن بينها وينصهر الدهن عند درجة أدنى. لذلك الزيوت النباتية (الغنية بالأحماض الدهنية غير المشبعة) سائلة، والزبدة أو الشحم (المشبعة) صلبة.",
+    others: [["ثلاثي الغليسيريد", "غليسيرول مؤستَر بثلاثة أحماض دهنية (ثلاث روابط إستر، كما في ورشة الأسترة). إنه شكل تخزين الدهون والزيوت: شديد اللاقطبية لا يمتزج بالماء."], ["فوسفوليبيد", "غليسيرول يحمل حمضين دهنيين (ذيلين) ومجموعة فوسفات مشحونة (الرأس). إنه لبنة الأغشية الخلوية."], ["الكوليسترول", "أربع حلقات متلاصقة ومجموعة –OH واحدة: قليل القطبية جدًّا. يندسّ بين الفوسفوليبيدات وينظّم سيولة الأغشية، ويُستعمل أيضًا لصنع الهرمونات وفيتامين D."]],
+    sIntro: "في الماء تتجمّع الجزيئات الأمفيفيلية من تلقاء نفسها: تختبئ ذيولها من الماء وتبقى رؤوسها على تماسّ معه. ليس ذلك رابطة بينها: إنه التأثير الكاره للماء، الناتج أساسًا عن تنظيم جزيئات الماء.",
+    soap: "صابون (ذيل واحد)", phos: "فوسفوليبيدات (ذيلان)", oil: "صابون + قطرة زيت", go: "دع الماء يعمل", mix: "حرّك",
+    rSoap: "مذيلات: كرات تلتقي ذيولها في المركز ورؤوسها متّجهة نحو الماء.", rPhos: "طبقة مزدوجة: صفيحتان ظهرًا لظهر والذيول في الداخل. وحين تنغلق تكوّن حويصلة كالخلية.", rOil: "يختبئ الزيت في قلب مذيلات الصابون: هكذا يغسل الصابون الدهون التي تذهب بعد ذلك مع الماء.",
+    eIntro: "غشاء الخلية طبقة مزدوجة من الفوسفوليبيدات سمكها نحو 5 nm، مع الكوليسترول والبروتينات. اختر جزيئًا وحاول أن تجعله يعبر.",
+    pass: { 1: "يعبر بسهولة: صغير وقليل القطبية، يذوب في القلب الكاره للماء من الغشاء.", 2: "يعبر ببطء: صغير لكنه قطبي؛ وللخلية أيضًا قنوات متخصّصة هي الأكوابورينات.", 0: "لا يعبر وحده: شديد القطبية أو مشحون بالنسبة إلى القلب الكاره للماء. يحتاج إلى بروتين (ناقل أو قناة)." },
+    tryIt: "اجعله يعبر", prot: "بروتين ناقل", chol: "كوليسترول",
+    note: "حركات توضيحية؛ درجات انصهار مُقاسة. السمك والسلوكيات: رتب مقادير معتادة." },
+};
+function lpChain(n, cis, x0, y0, step = 9, dir = 0) {   // chaîne en zigzag ; un coude de 30° à chaque double liaison cis
+  const pts = [[x0, y0]]; let a = dir;
+  for (let i = 1; i < n; i++) { if (cis.includes(i)) a += 0.55; const z = i % 2 ? 0.52 : -0.52; const p = pts[i - 1]; pts.push([p[0] + Math.cos(a + z) * step, p[1] + Math.sin(a + z) * step]); }
+  return pts;
+}
+function LpMolecules({ T, lang }) {
+  return (<>
+    <p className="cq-lab-intro">{T.mIntro}</p>
+    {LP_FA.map(([k, n, cis, mp]) => { const pts = lpChain(n, cis, 50, 30, 14.5, cis.length ? -0.25 : 0); return (
+      <div key={k} className="cq-lp-fa">
+        <svg viewBox="0 0 340 86" className="cq-rx-svg" role="img" aria-label={T.fa[k]} dir="ltr">
+          <rect x="6" y="20" width="40" height="28" rx="8" fill="#6fa8ff33" stroke="#6fa8ff" /><text x="26" y="38" textAnchor="middle" fontSize="10" fontWeight="700" fill="#cfe0ff">COOH</text>
+          <polyline points={pts.map((p) => p.join(",")).join(" ")} fill="none" stroke="#E8C778" strokeWidth="2.4" strokeLinejoin="round" />
+          {cis.map((c) => { const p = pts[c - 1], q = pts[c]; return <line key={c} x1={p[0]} y1={p[1] + 4} x2={q[0]} y2={q[1] + 4} stroke="#ff9b6b" strokeWidth="2.4" />; })}
+        </svg>
+        <p className="cq-nz-txt"><b>{T.fa[k]}</b> · {T.mp} <span dir="ltr">{fmt2(mp, lang, 1)} °C</span></p>
+      </div>); })}
+    <p className="cq-nz-txt">{T.faT} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+    <div className="cq-aa-leg"><span><i style={{ background: "#6fa8ff" }} />{T.head}</span><span><i style={{ background: "#E8C778" }} />{T.tail}</span></div>
+    <ol className="cq-aa-lev">{T.others.map(([h, t]) => <li key={h}><b>{h}</b><span>{t}</span></li>)}</ol>
+  </>);
+}
+function lpTargets(kind, n) {   // positions finales (x, y, angle de la queue) des amphiphiles
+  const out = [];
+  if (kind === "phos") {
+    const per = n / 2;
+    for (let i = 0; i < per; i++) { const x = 30 + i * (280 / (per - 1)); out.push([x, 73, Math.PI / 2]); out.push([x, 117, -Math.PI / 2]); }
+  } else {
+    const C = kind === "oil" ? [[100, 95], [240, 95]] : [[80, 60], [230, 70], [150, 135]], per = Math.ceil(n / C.length), R = kind === "oil" ? 40 : 25;
+    for (let i = 0; i < n; i++) { const c = C[i % C.length], k = Math.floor(i / C.length), a = (k / per) * 2 * Math.PI; out.push([c[0] + Math.cos(a) * R, c[1] + Math.sin(a) * R, a + Math.PI]); }
+  }
+  return out;
+}
+function LpSelf({ T }) {
+  const [kind, setKind] = useState("soap"), [t, setT] = useState(0), [goal, setGoal] = useState(0);
+  const n = kind === "phos" ? 24 : 24;
+  const start = useMemo(() => Array.from({ length: n }, (_, i) => [20 + ((i * 73) % 300), 20 + ((i * 41) % 150), (i * 2.39) % (2 * Math.PI)]), [kind]);
+  const tgt = useMemo(() => lpTargets(kind, n), [kind]);
+  useEffect(() => { if (t === goal) return; const id = requestAnimationFrame(() => setT((v) => (goal > v ? Math.min(goal, v + 0.02) : Math.max(goal, v - 0.04)))); return () => cancelAnimationFrame(id); }, [t, goal]);
+  const e = t * t * (3 - 2 * t);
+  const choose = (k) => { setKind(k); setT(0); setGoal(0); };
+  return (<>
+    <p className="cq-lab-intro">{T.sIntro}</p>
+    <div className="cq-rx-row cq-wi-btns">{[["soap", T.soap], ["phos", T.phos], ["oil", T.oil]].map(([k, l]) => <button key={k} type="button" className={"cq-orb-btn" + (kind === k ? " on" : "")} aria-pressed={kind === k} onClick={() => choose(k)}>{l}</button>)}</div>
+    <svg viewBox="0 0 340 190" className="cq-rx-svg" role="img" aria-label={T.sub.self} dir="ltr">
+      <rect x="0" y="0" width="340" height="190" rx="8" fill="#6FD3E814" />
+      {kind === "oil" && [[100, 95], [240, 95]].map(([x, y], i) => <circle key={i} cx={x + (1 - e) * (i ? 40 : -40)} cy={y + (1 - e) * 50} r={14 + 6 * e} fill="#e8c34acc" />)}
+      {start.map((s, i) => {
+        const g = tgt[i], x = s[0] + (g[0] - s[0]) * e, y = s[1] + (g[1] - s[1]) * e, a = s[2] + (g[2] - s[2]) * e, L = 20;
+        const tx = x + Math.cos(a) * L, ty = y + Math.sin(a) * L;
+        return <g key={i}>
+          {kind === "phos" ? [-3, 3].map((o) => <line key={o} x1={x - Math.sin(a) * o} y1={y + Math.cos(a) * o} x2={tx - Math.sin(a) * o} y2={ty + Math.cos(a) * o} stroke="#E8C778" strokeWidth="2" />)
+            : <line x1={x} y1={y} x2={tx} y2={ty} stroke="#E8C778" strokeWidth="2.2" />}
+          <circle cx={x} cy={y} r="5.5" fill="#6fa8ff" />
+        </g>;
+      })}
+    </svg>
+    <div className="cq-rx-row">
+      <button type="button" className="cq-lab-go" onClick={() => setGoal(1)} disabled={goal === 1}>💧 {T.go}</button>
+      <button type="button" className="cq-anim-btn" onClick={() => setGoal(0)}>🌀 {T.mix}</button>
+    </div>
+    {t > 0.98 && <p className="cq-mol-status ok" aria-live="polite">{kind === "soap" ? T.rSoap : kind === "phos" ? T.rPhos : T.rOil}</p>}
+  </>);
+}
+function LpMembrane({ T, lang }) {
+  const [mi, setMi] = useState(0), [t, setT] = useState(0), [run, setRun] = useState(false);
+  const M = LP_PERM[mi], pass = M[2];
+  useEffect(() => { if (!run) return; let raf, t0 = null; const f = (ts) => { if (t0 === null) t0 = ts; const v = Math.min(1, (ts - t0) / (pass === 2 ? 3200 : 1800)); setT(v); if (v < 1) raf = requestAnimationFrame(f); else setRun(false); }; raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf); }, [run]);
+  const y = pass ? 20 + t * 150 : 20 + Math.min(t * 2, 1) * 40 - Math.max(0, t * 2 - 1) * 30;
+  const heads = Array.from({ length: 17 }, (_, i) => 12 + i * 20);
+  return (<>
+    <p className="cq-lab-intro">{T.eIntro}</p>
+    <div className="cq-rx-row cq-lw-mols" dir="ltr">{LP_PERM.map((x, k) => <button key={x[0]} type="button" className={"cq-orb-btn" + (k === mi ? " on" : "")} aria-pressed={k === mi} onClick={() => { setMi(k); setT(0); setRun(false); }}>{x[1]}</button>)}</div>
+    <svg viewBox="0 0 340 190" className="cq-rx-svg" role="img" aria-label={T.sub.mem} dir="ltr">
+      <rect x="0" y="0" width="340" height="68" fill="#6FD3E812" /><rect x="0" y="122" width="340" height="68" fill="#6FD3E812" />
+      {heads.map((x) => x > 250 && x < 300 ? null : <g key={x}>
+        <circle cx={x} cy="72" r="6" fill="#6fa8ff" /><line x1={x - 2} y1="78" x2={x - 2} y2="96" stroke="#E8C778" strokeWidth="1.8" /><line x1={x + 2} y1="78" x2={x + 2} y2="96" stroke="#E8C778" strokeWidth="1.8" />
+        <circle cx={x} cy="118" r="6" fill="#6fa8ff" /><line x1={x - 2} y1="112" x2={x - 2} y2="96" stroke="#E8C778" strokeWidth="1.8" /><line x1={x + 2} y1="112" x2={x + 2} y2="96" stroke="#E8C778" strokeWidth="1.8" /></g>)}
+      <rect x="252" y="62" width="46" height="66" rx="16" fill="#c9a7ff55" stroke="#c9a7ff" /><text x="275" y="99" textAnchor="middle" fontSize="8" fill="#e2d2ff">{T.prot.split(" ")[0]}</text>
+      <rect x="105" y="82" width="8" height="26" rx="3" fill="#ff9b6b" /><text x="117" y="58" fontSize="8" fill="#ffb38f">{T.chol}</text>
+      <g transform={`translate(${pass === 0 ? 150 : 170} ${y})`}><circle r="10" fill={pass === 1 ? "#5fd39b" : pass === 2 ? "#6FD3E8" : M[0] === "na" || M[0] === "cl" ? "#ff7b7b" : "#E8C778"} /><text y="22" textAnchor="middle" fontSize="9" fill="#fff">{M[1]}</text></g>
+      <text x="6" y="14" fontSize="9" fill="#8d9bb8">≈ 5 nm ↕</text>
+    </svg>
+    <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => { setT(0); setRun(true); }} disabled={run}>▶ {T.tryIt}</button></div>
+    {t >= 1 && <p className={"cq-mol-status " + (pass ? "ok" : "hyp")} aria-live="polite">{T.pass[pass]}</p>}
+  </>);
+}
+function LipidLab({ L, lang, init }) {
+  const T = LP_TXT[lang] || LP_TXT.fr, IT = IO_TXT[lang] || IO_TXT.fr;
+  const [k, setK] = useState(["mol", "self", "mem", "nrv"].includes(init) ? init : "mol");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["mol", "self", "mem", "nrv"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{T.sub[x] || IT.sub[x]}</button>)}</div>
+      {k === "mol" ? <LpMolecules T={T} lang={lang} /> : k === "self" ? <LpSelf T={T} /> : k === "nrv" ? <LpNerve lang={lang} /> : <LpMembrane T={T} lang={lang} />}
+      {k !== "nrv" && <p className="cq-nrg-src">{T.note}</p>}
+    </div>
+  );
+}
+
+/* ===================== Vivant : glucides et énergie (ATP) ===================== */
+const GL_TXT = {
+  fr: { tab: "Glucides et ATP", sub: { glu: "Glucose", di: "Liaison glycosidique", poly: "Polysaccharides", atp: "ATP et énergie" },
+    gIntro: "Le glucose C₆H₁₂O₆ (180,16 g/mol) est le carburant principal des cellules. Dans l'eau, il existe surtout sous forme de cycle : le groupe –OH du carbone 5 réagit avec le groupe aldéhyde du carbone 1.",
+    open: "Chaîne ouverte", a: "Cycle α", b: "Cycle β",
+    oT: "Forme ouverte : un aldéhyde (C1) et cinq groupes –OH. Elle représente moins de 0,1 % du glucose dissous, mais c'est par elle que le cycle s'ouvre et se referme.",
+    aT: "α-glucose : le –OH du carbone 1 est sous le cycle. Environ 36 % du glucose dans l'eau.", bT: "β-glucose : le –OH du carbone 1 est au-dessus du cycle. Environ 64 % du glucose dans l'eau.",
+    gNote: "Les deux formes α et β passent de l'une à l'autre dans l'eau en repassant par la forme ouverte (mutarotation). Le fructose, lui, se referme en un cycle à 5 atomes ; le ribose de l'ARN aussi.",
+    dIntro: "Deux sucres se lient en éliminant une molécule d'eau : c'est une liaison glycosidique (C–O–C). L'inverse, l'hydrolyse, est réalisé par des enzymes de la digestion.",
+    di: { mal: ["maltose", "glucose + glucose", "α(1→4)", "maltase", "issu de la digestion de l'amidon (céréales, bière)"], lac: ["lactose", "galactose + glucose", "β(1→4)", "lactase", "sucre du lait ; sans assez de lactase chez l'adulte, il est mal digéré (intolérance au lactose)"], sac: ["saccharose", "glucose + fructose", "α(1→2)β", "invertase (saccharase)", "le sucre de table, extrait de la canne ou de la betterave"] },
+    bond: "Liaison", enz: "Enzyme qui le coupe", eq: "C₆H₁₂O₆ + C₆H₁₂O₆ → C₁₂H₂₂O₁₁ + H₂O",
+    pIntro: "Des centaines ou des milliers de glucoses enchaînés : les polysaccharides. Une petite différence (α ou β) change tout.",
+    poly: { am: ["Amidon", "Liaisons α(1→4) (et α(1→6) aux ramifications) : la chaîne s'enroule en hélice. Réserve d'énergie des plantes (riz, mil, manioc, pomme de terre) ; nos enzymes (amylases) le digèrent."], gly: ["Glycogène", "Comme l'amidon mais très ramifié : beaucoup d'extrémités, donc du glucose libéré très vite. Réserve d'énergie des animaux, dans le foie et les muscles."], cel: ["Cellulose", "Liaisons β(1→4) : chaînes droites, liées entre elles par de nombreuses liaisons hydrogène en fibres très solides (bois, coton, papier). Nous n'avons pas l'enzyme pour la couper ; les ruminants y arrivent grâce aux microbes de leur panse."] },
+    aIntro: "L'ATP (adénosine triphosphate) est la « monnaie d'énergie » de la cellule : sa construction est la même que celle des nucléotides de l'ARN, avec trois phosphates.",
+    spend: "Dépenser un ATP", recharge: "Respiration : recharger", stock: "ATP disponibles",
+    sT: "ATP + H₂O → ADP + phosphate : environ 30,5 kJ/mol libérés dans les conditions standard (davantage dans la cellule). Cette énergie fait travailler les muscles, les pompes des membranes, la fabrication des protéines…",
+    rT: "La respiration cellulaire oxyde le glucose : C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O (≈ 2 870 kJ/mol). Une partie de cette énergie reforme environ 30 ATP par glucose ; le reste devient de la chaleur.",
+    nad: "Les coenzymes NAD⁺ et FAD transportent les électrons arrachés au glucose : NAD⁺ + 2 e⁻ + H⁺ → NADH. Ils les cèdent ensuite à la chaîne respiratoire, dans les mitochondries.",
+    fact: "Un être humain recycle chaque jour une masse d'ATP voisine de sa propre masse : chaque molécule est rechargée des centaines de fois.",
+    note: "Valeurs usuelles des manuels de biochimie (pourcentages à l'équilibre dans l'eau, énergies standard). Dessins en projection de Haworth simplifiée." },
+  en: { tab: "Carbohydrates and ATP", sub: { glu: "Glucose", di: "Glycosidic bond", poly: "Polysaccharides", atp: "ATP and energy" },
+    gIntro: "Glucose C₆H₁₂O₆ (180.16 g/mol) is the cells' main fuel. In water it exists mostly as a ring: the –OH group of carbon 5 reacts with the aldehyde group of carbon 1.",
+    open: "Open chain", a: "α ring", b: "β ring",
+    oT: "Open form: an aldehyde (C1) and five –OH groups. It is less than 0.1% of dissolved glucose, but it is through this form that the ring opens and closes.",
+    aT: "α-glucose: the –OH on carbon 1 is below the ring. About 36% of glucose in water.", bT: "β-glucose: the –OH on carbon 1 is above the ring. About 64% of glucose in water.",
+    gNote: "The α and β forms interconvert in water by going back through the open form (mutarotation). Fructose closes into a 5-membered ring; so does the ribose of RNA.",
+    dIntro: "Two sugars join by eliminating a water molecule: this is a glycosidic bond (C–O–C). The reverse, hydrolysis, is carried out by digestive enzymes.",
+    di: { mal: ["maltose", "glucose + glucose", "α(1→4)", "maltase", "from the digestion of starch (cereals, beer)"], lac: ["lactose", "galactose + glucose", "β(1→4)", "lactase", "milk sugar; without enough lactase in adults, it is poorly digested (lactose intolerance)"], sac: ["sucrose", "glucose + fructose", "α(1→2)β", "invertase (sucrase)", "table sugar, extracted from cane or beet"] },
+    bond: "Bond", enz: "Enzyme that cuts it", eq: "C₆H₁₂O₆ + C₆H₁₂O₆ → C₁₂H₂₂O₁₁ + H₂O",
+    pIntro: "Hundreds or thousands of glucose units linked together: polysaccharides. A small difference (α or β) changes everything.",
+    poly: { am: ["Starch", "α(1→4) bonds (and α(1→6) at branches): the chain coils into a helix. Plants' energy store (rice, millet, cassava, potato); our enzymes (amylases) digest it."], gly: ["Glycogen", "Like starch but highly branched: many ends, so glucose is released very fast. Animals' energy store, in the liver and muscles."], cel: ["Cellulose", "β(1→4) bonds: straight chains, joined by many hydrogen bonds into very strong fibres (wood, cotton, paper). We lack the enzyme to cut it; ruminants manage thanks to the microbes in their stomach."] },
+    aIntro: "ATP (adenosine triphosphate) is the cell's “energy currency”: it is built like the RNA nucleotides, with three phosphates.",
+    spend: "Spend an ATP", recharge: "Respiration: recharge", stock: "ATP available",
+    sT: "ATP + H₂O → ADP + phosphate: about 30.5 kJ/mol released under standard conditions (more in the cell). This energy powers muscles, membrane pumps, protein synthesis…",
+    rT: "Cellular respiration oxidises glucose: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O (≈ 2,870 kJ/mol). Part of this energy re-forms about 30 ATP per glucose; the rest becomes heat.",
+    nad: "The coenzymes NAD⁺ and FAD carry the electrons taken from glucose: NAD⁺ + 2 e⁻ + H⁺ → NADH. They then hand them to the respiratory chain, in the mitochondria.",
+    fact: "A human recycles every day a mass of ATP close to their own body mass: each molecule is recharged hundreds of times.",
+    note: "Usual values from biochemistry textbooks (equilibrium percentages in water, standard energies). Drawings in simplified Haworth projection." },
+  ar: { tab: "السكّريات وATP", sub: { glu: "الغلوكوز", di: "الرابطة الغليكوزيدية", poly: "السكّريات المتعدّدة", atp: "ATP والطاقة" },
+    gIntro: "الغلوكوز C₆H₁₂O₆ (180,16 g/mol) هو الوقود الرئيسي للخلايا. وفي الماء يوجد أساسًا على شكل حلقة: تتفاعل مجموعة –OH للكربون 5 مع مجموعة الألدهيد للكربون 1.",
+    open: "سلسلة مفتوحة", a: "حلقة α", b: "حلقة β",
+    oT: "الشكل المفتوح: ألدهيد (C1) وخمس مجموعات –OH. يمثّل أقلّ من 0,1 % من الغلوكوز المذاب، لكن عبره تنفتح الحلقة وتنغلق.",
+    aT: "α-غلوكوز: مجموعة –OH على الكربون 1 تحت الحلقة. نحو 36 % من الغلوكوز في الماء.", bT: "β-غلوكوز: مجموعة –OH على الكربون 1 فوق الحلقة. نحو 64 % من الغلوكوز في الماء.",
+    gNote: "يتحوّل الشكلان α وβ أحدهما إلى الآخر في الماء بالمرور مجدّدًا بالشكل المفتوح (الدوران المتحوّل). أمّا الفركتوز فينغلق في حلقة خماسية، وكذلك ريبوز الـARN.",
+    dIntro: "يرتبط سكّران بنزع جزيئة ماء: إنها رابطة غليكوزيدية (C–O–C). والعكس، أي الحلمهة، تقوم به إنزيمات الهضم.",
+    di: { mal: ["مالتوز", "غلوكوز + غلوكوز", "α(1→4)", "مالتاز", "ناتج عن هضم النشاء (الحبوب)"], lac: ["لاكتوز", "غالاكتوز + غلوكوز", "β(1→4)", "لاكتاز", "سكّر الحليب؛ دون لاكتاز كافٍ لدى البالغ يُهضم بصعوبة (عدم تحمّل اللاكتوز)"], sac: ["سكّروز", "غلوكوز + فركتوز", "α(1→2)β", "إنفرتاز (سكراز)", "سكّر المائدة، يُستخرج من القصب أو الشمندر"] },
+    bond: "الرابطة", enz: "الإنزيم الذي يقطعها", eq: "C₆H₁₂O₆ + C₆H₁₂O₆ → C₁₂H₂₂O₁₁ + H₂O",
+    pIntro: "مئات أو آلاف من وحدات الغلوكوز المتسلسلة: السكّريات المتعدّدة. فرق صغير (α أو β) يغيّر كل شيء.",
+    poly: { am: ["النشاء", "روابط α(1→4) (وα(1→6) عند التفرّعات): تلتفّ السلسلة حلزونًا. مخزون طاقة النباتات (الأرز، الدخن، المنيهوت، البطاطس)؛ وإنزيماتنا (الأميلازات) تهضمه."], gly: ["الغليكوجين", "كالنشاء لكنه شديد التفرّع: أطراف كثيرة، فيتحرّر الغلوكوز بسرعة كبيرة. مخزون طاقة الحيوانات في الكبد والعضلات."], cel: ["السليلوز", "روابط β(1→4): سلاسل مستقيمة تربطها روابط هيدروجينية كثيرة في ألياف شديدة المتانة (الخشب، القطن، الورق). لا نملك الإنزيم الذي يقطعه؛ وتنجح المجترّات في ذلك بفضل ميكروبات كرشها."] },
+    aIntro: "الـATP (أدينوزين ثلاثي الفوسفات) هو «عملة الطاقة» في الخلية: بناؤه كبناء نوكليوتيدات الـARN مع ثلاث مجموعات فوسفات.",
+    spend: "أنفق ATP", recharge: "التنفّس: أعد الشحن", stock: "ATP المتاحة",
+    sT: "ATP + H₂O → ADP + فوسفات: تتحرّر نحو 30,5 kJ/mol في الظروف المعيارية (وأكثر في الخلية). هذه الطاقة تشغّل العضلات ومضخّات الأغشية وصنع البروتينات…",
+    rT: "يؤكسد التنفّسُ الخلوي الغلوكوزَ: C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O (≈ 2 870 kJ/mol). جزء من هذه الطاقة يعيد تكوين نحو 30 ATP لكل غلوكوز، والباقي يصير حرارة.",
+    nad: "تنقل المساعدات الإنزيمية NAD⁺ وFAD الإلكترونات المنتزعة من الغلوكوز: NAD⁺ + 2 e⁻ + H⁺ → NADH. ثم تسلّمها إلى السلسلة التنفّسية في الميتوكوندريا.",
+    fact: "يعيد الإنسان كل يوم تدوير كتلة من الـATP قريبة من كتلة جسمه: تُشحن كل جزيئة مئات المرّات.",
+    note: "قيم معتادة من كتب الكيمياء الحيوية (نسب التوازن في الماء، طاقات معيارية). الرسوم بإسقاط هاورث مبسّط." },
+};
+function GlRing({ x = 0, y = 0, s = 1, five, anomer, labels = true, col = "#E8C778" }) {   // cycle de Haworth (glucopyranose) ou furanose
+  const P = five ? [[60, 22], [92, 40], [80, 66], [40, 66], [28, 40]] : [[70, 20], [100, 40], [70, 62], [30, 62], [0, 40], [30, 20]];
+  const pts = P.map(([a, b]) => [x + a * s, y + b * s]);
+  const sub = five ? [] : [[1, "OH", anomer === "b" ? -1 : 1], [2, "OH", 1], [3, "OH", -1], [4, "OH", 1], [5, "CH₂OH", -1]];
+  return <g>
+    <polygon points={pts.map((p) => p.join(",")).join(" ")} fill={col + "22"} stroke={col} strokeWidth="2.2" />
+    <line x1={pts[2][0]} y1={pts[2][1]} x2={pts[3][0]} y2={pts[3][1]} stroke={col} strokeWidth="5" />
+    <text x={pts[0][0]} y={pts[0][1] - 4} textAnchor="middle" fontSize={11 * s} fontWeight="700" fill="#ff8b8b">O</text>
+    {labels && sub.map(([k, l, d]) => { const p = pts[k]; return <g key={k}><line x1={p[0]} y1={p[1]} x2={p[0]} y2={p[1] + d * 18 * s} stroke="#c9d3ea" strokeWidth="1.4" /><text x={p[0]} y={p[1] + d * 18 * s + (d > 0 ? 10 : -3) * s} textAnchor="middle" fontSize={9.5 * s} fill={k === 1 ? "#E8C778" : "#c9d3ea"} fontWeight={k === 1 ? 700 : 400}>{l}</text></g>; })}
+  </g>;
+}
+function GlGlucose({ T, lang }) {
+  const [f, setF] = useState("b");
+  return (<>
+    <p className="cq-lab-intro">{T.gIntro}</p>
+    <div className="cq-rx-row cq-wi-btns">{[["o", T.open], ["a", T.a], ["b", T.b]].map(([k, l]) => <button key={k} type="button" className={"cq-orb-btn" + (f === k ? " on" : "")} aria-pressed={f === k} onClick={() => setF(k)}>{l}</button>)}</div>
+    <svg viewBox="0 0 340 190" className="cq-rx-svg" role="img" aria-label={f === "o" ? T.open : f === "a" ? T.a : T.b} dir="ltr">
+      {f === "o" ? <g>{[["CHO", null], ["C", "r"], ["C", "l"], ["C", "r"], ["C", "r"], ["CH₂OH", null]].map(([c, side], i) => { const y = 22 + i * 28; return <g key={i}>
+          {i < 5 && <line x1="170" y1={y + 6} x2="170" y2={y + 22} stroke="#c9d3ea" strokeWidth="2" />}
+          <text x="170" y={y + 5} textAnchor="middle" fontSize="14" fontWeight="700" fill={i === 0 ? "#ff8b8b" : "#fff"}>{c}</text>
+          {side && <><line x1={side === "r" ? 180 : 160} y1={y} x2={side === "r" ? 214 : 126} y2={y} stroke="#c9d3ea" strokeWidth="1.6" /><text x={side === "r" ? 218 : 122} y={y + 4} textAnchor={side === "r" ? "start" : "end"} fontSize="12" fill={i === 4 ? "#E8C778" : "#c9d3ea"}>OH</text><text x={side === "r" ? 122 : 218} y={y + 4} textAnchor={side === "r" ? "end" : "start"} fontSize="12" fill="#8d9bb8">H</text><line x1={side === "r" ? 160 : 180} y1={y} x2={side === "r" ? 132 : 208} y2={y} stroke="#8d9bb8" strokeWidth="1.2" /></>}
+          <text x="60" y={y + 4} fontSize="9" fill="#8d9bb8">C{i + 1}</text></g>; })}</g>
+        : <g transform="translate(100 40) scale(1.5)"><GlRing anomer={f} /></g>}
+    </svg>
+    <p className="cq-nz-txt">{f === "o" ? T.oT : f === "a" ? T.aT : T.bT} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
+    <p className="cq-nz-txt">{T.gNote}</p>
+  </>);
+}
+function GlDi({ T }) {
+  const [k, setK] = useState("mal"), [joined, setJoined] = useState(true);
+  const D = T.di[k], gap = joined ? 0 : 30;
+  return (<>
+    <p className="cq-lab-intro">{T.dIntro}</p>
+    <div className="cq-rx-row cq-wi-btns">{Object.keys(T.di).map((x) => <button key={x} type="button" className={"cq-orb-btn" + (k === x ? " on" : "")} aria-pressed={k === x} onClick={() => setK(x)}>{T.di[x][0]}</button>)}</div>
+    <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={D[0]} dir="ltr">
+      <g style={{ transition: "transform .8s" }} transform={`translate(${-gap} 0)`}><GlRing x={20} y={34} s={0.95} labels={false} col={k === "lac" ? "#c9a7ff" : "#E8C778"} /></g>
+      <g style={{ transition: "transform .8s" }} transform={`translate(${gap} 0)`}>{k === "sac" ? <GlRing x={200} y={30} s={1} five labels={false} col="#5fd39b" /> : <GlRing x={200} y={34} s={0.95} labels={false} />}</g>
+      {joined ? <><path d={k === "lac" ? "M115 72 L135 52 L162 52 L200 72" : "M115 72 L140 96 L170 96 L200 72"} fill="none" stroke="#ff8b8b" strokeWidth="2.4" /><text x="155" y={k === "lac" ? 46 : 112} textAnchor="middle" fontSize="12" fontWeight="700" fill="#ff8b8b">O</text></>
+        : <g className="cq-aa-h2o"><text x="170" y="40" textAnchor="middle" fontSize="13" fill="#6FD3E8">+ H₂O</text></g>}
+      <text x="65" y="140" textAnchor="middle" fontSize="10" fill="#c9d3ea">{D[1].split(" + ")[0]}</text><text x="250" y="140" textAnchor="middle" fontSize="10" fill="#c9d3ea">{D[1].split(" + ")[1]}</text>
+    </svg>
+    <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => setJoined(!joined)}>{joined ? "✂ " + D[3] : "🔗 " + D[0]}</button></div>
+    <p className="cq-mol-name">{D[0]} · <span dir="ltr">C₁₂H₂₂O₁₁</span></p>
+    <ul className="cq-aa-loc"><li><span>{T.bond}</span><b dir="ltr">{D[2]}</b></li><li><span>{T.enz}</span><b>{D[3]}</b></li></ul>
+    <p className="cq-nz-txt">{D[4]}</p>
+    <p className="cq-mr-eq" dir="ltr">{T.eq}</p>
+  </>);
+}
+function GlPoly({ T }) {
+  const [k, setK] = useState("am"), P = T.poly[k];
+  const hexes = []; const lines = [];
+  if (k === "am") for (let i = 0; i < 14; i++) { const a = i * 0.75; hexes.push([60 + i * 17, 90 + Math.sin(a) * 34, Math.cos(a)]); }
+  else if (k === "cel") for (let r = 0; r < 3; r++) for (let i = 0; i < 9; i++) { hexes.push([30 + i * 33, 40 + r * 48, 1, i % 2]); if (r < 2 && i % 2 === 0) lines.push([30 + i * 33, 50 + r * 48, 30 + i * 33, 78 + r * 48]); }
+  else {   // glycogène : chaîne principale + ramifications α(1→6) tous les 4 à 5 glucoses
+    for (let i = 0; i < 17; i++) hexes.push([24 + i * 17, 95, 1]);
+    [[3, -1], [7, 1], [11, -1], [14, 1]].forEach(([i, d], q) => { const x0 = 24 + i * 17; for (let k = 1; k <= 5; k++) hexes.push([x0 + (k - 1) * 15 + 6, 95 + d * (20 + k * 9), 1]); lines.push([x0, 95 + d * 8, x0 + 6, 95 + d * 26]);
+      if (q < 2) { const bx = x0 + 3 * 15 + 6, by = 95 + d * (20 + 4 * 9); for (let k = 1; k <= 3; k++) hexes.push([bx + k * 15, by - d * k * 10, 1]); } });
+  }
+  return (<>
+    <p className="cq-lab-intro">{T.pIntro}</p>
+    <div className="cq-rx-row cq-wi-btns">{Object.keys(T.poly).map((x) => <button key={x} type="button" className={"cq-orb-btn" + (k === x ? " on" : "")} aria-pressed={k === x} onClick={() => setK(x)}>{T.poly[x][0]}</button>)}</div>
+    <svg viewBox="0 0 340 180" className="cq-rx-svg" role="img" aria-label={P[0]} dir="ltr">
+      {lines.map(([a, b, c, d], i) => <line key={"l" + i} x1={a} y1={b} x2={c} y2={d} stroke={k === "cel" ? "#6FD3E8" : "#ff8b8b"} strokeWidth={k === "cel" ? 1 : 2} strokeDasharray={k === "cel" ? "3 3" : ""} />)}
+      {hexes.map(([x, y, z, flip], i) => <polygon key={i} points={[0, 1, 2, 3, 4, 5].map((q) => { const a = (Math.PI / 3) * q + Math.PI / 6; return `${x + Math.cos(a) * 8},${y + Math.sin(a) * (flip ? 6 : 8)}`; }).join(" ")} fill={k === "cel" ? "#5fd39b44" : "#E8C77844"} stroke={k === "cel" ? "#5fd39b" : "#E8C778"} strokeWidth="1.5" opacity={0.55 + 0.45 * Math.abs(z)} />)}
+    </svg>
+    <p className="cq-mol-name">{P[0]}</p>
+    <p className="cq-nz-txt">{P[1]}</p>
+  </>);
+}
+function GlAtp({ T, lang }) {
+  const [n, setN] = useState(5), [msg, setMsg] = useState(null), [flash, setFlash] = useState(0);
+  return (<>
+    <p className="cq-lab-intro">{T.aIntro}</p>
+    <svg viewBox="0 0 340 110" className="cq-rx-svg" role="img" aria-label="ATP" dir="ltr">
+      <rect x="230" y="34" width="80" height="40" rx="10" fill="#ff7b7b44" stroke="#ff7b7b" /><text x="270" y="58" textAnchor="middle" fontSize="12" fontWeight="700" fill="#fff">{(NA_TXT[lang] || NA_TXT.fr).base.A}</text>
+      <polygon points="160,74 180,50 210,54 214,84 184,94" fill="#5d4a80" stroke="#cfd8ea" /><text x="190" y="76" textAnchor="middle" fontSize="10" fill="#fff">{(NA_TXT[lang] || NA_TXT.fr).sugar.r}</text>
+      <line x1="212" y1="60" x2="230" y2="54" stroke="#cfd8ea" strokeWidth="2" />
+      {[0, 1, 2].map((i) => <g key={i} className={i === 0 && flash ? "cq-gl-flash" : ""}><circle cx={40 + i * 40} cy="74" r="15" fill={i === 0 && n === 0 ? "#f2a64a33" : "#f2a64a"} /><text x={40 + i * 40} y="79" textAnchor="middle" fontSize="12" fontWeight="700" fill="#1b1f2e">P</text>{<line x1={55 + i * 40} y1="74" x2={65 + i * 40} y2="74" stroke="#cfd8ea" strokeWidth="2" />}</g>)}
+      <text x="40" y="40" textAnchor="middle" fontSize="9" fill="#8d9bb8">γ</text><text x="80" y="40" textAnchor="middle" fontSize="9" fill="#8d9bb8">β</text><text x="120" y="40" textAnchor="middle" fontSize="9" fill="#8d9bb8">α</text>
+    </svg>
+    <div className="cq-gl-bank" aria-live="polite"><span>{T.stock}</span>{Array.from({ length: 10 }, (_, i) => <i key={i} className={i < n ? "on" : ""} />)}<b dir="ltr">{n}</b></div>
+    <div className="cq-rx-row">
+      <button type="button" className="cq-lab-go" disabled={n === 0} onClick={() => { setN(n - 1); setMsg("s"); setFlash((v) => v + 1); }}>⚡ {T.spend}</button>
+      <button type="button" className="cq-anim-btn" disabled={n >= 10} onClick={() => { setN(Math.min(10, n + 3)); setMsg("r"); }}>🍬 + O₂ → {T.recharge}</button>
+    </div>
+    {msg && <p className="cq-nz-txt">{msg === "s" ? T.sT : T.rT} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>}
+    <p className="cq-nz-txt">{T.nad}</p>
+    <p className="cq-nz-txt">{T.fact}</p>
+  </>);
+}
+function CarbLab({ L, lang, init }) {
+  const T = GL_TXT[lang] || GL_TXT.fr;
+  const [k, setK] = useState(init || "glu");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["glu", "di", "poly", "atp"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{T.sub[x]}</button>)}</div>
+      {k === "glu" ? <GlGlucose T={T} lang={lang} /> : k === "di" ? <GlDi T={T} /> : k === "poly" ? <GlPoly T={T} /> : <GlAtp T={T} lang={lang} />}
+      <p className="cq-nrg-src">{T.note}</p>
+    </div>
+  );
+}
+
+/* ===================== Vivant : molécules actives (vitamines, neurotransmetteurs, médicaments) ===================== */
+const MA_LIST = [["vitc", "vit"], ["niacin", "vit"], ["dopamine", "neuro"], ["adrenaline", "horm"], ["caffeine", "drug"], ["salicylic", "drug"], ["aspirin", "drug"], ["paracetamol", "drug"], ["ibuprofen", "drug"]];
+const MA_TXT = {
+  fr: { tab: "Molécules actives", intro: "Quelques petites molécules agissent puissamment sur le vivant. Leur structure explique leur solubilité, leur rôle, et parfois leurs dangers.",
+    fam: { vit: "vitamine", neuro: "neurotransmetteur", horm: "hormone et neurotransmetteur", drug: "médicament ou substance active" },
+    groups: "Groupes fonctionnels :", see: "Voir en 3D dans l'atelier", mass: "Masse molaire",
+    d: {
+      vitc: ["alcools (4 –OH), ester cyclique (lactone), double liaison C=C", "Vitamine C : antioxydant, nécessaire à la fabrication du collagène ; son manque provoque le scorbut. Très polaire (4 –OH) : elle est soluble dans l'eau, l'organisme ne la stocke pas."],
+      niacin: ["cycle aromatique azoté (pyridine), acide carboxylique", "Vitamine B3 : sert à fabriquer le NAD⁺, le transporteur d'électrons vu dans l'atelier ATP. Soluble dans l'eau."],
+      dopamine: ["deux –OH sur un cycle (catéchol), amine", "Messager chimique du cerveau (mouvement, motivation). Sa forme protonée (–NH₃⁺) au pH du corps la rend soluble dans l'eau."],
+      adrenaline: ["catéchol, alcool, amine ; un carbone asymétrique", "Hormone du stress (réaction de « fuite ou combat ») : accélère le cœur. Seule la forme (R) est active : la chiralité compte."],
+      caffeine: ["deux cycles azotés accolés (purine), deux C=O, trois groupes méthyle", "Stimulant du café, du thé, de la noix de cola. Sa charpente est celle de l'adénine et de la guanine de l'ADN : elle prend la place de l'adénosine sur ses récepteurs."],
+      salicylic: ["acide carboxylique, phénol (–OH sur le cycle)", "Présente dans l'écorce de saule, utilisée depuis l'Antiquité contre la douleur et la fièvre ; trop irritante pour l'estomac telle quelle."],
+      aspirin: ["acide carboxylique, ester (groupe acétyle)", "Fabriquée en 1897 à partir de l'acide salicylique par une estérification : le –OH devient un ester, moins irritant. Contre la douleur, la fièvre, l'inflammation."],
+      paracetamol: ["phénol, amide", "Contre la douleur et la fièvre. Médicament courant mais dangereux pour le foie en cas de surdosage."],
+      ibuprofen: ["cycle aromatique, acide carboxylique, longue partie apolaire ; un carbone asymétrique", "Anti-inflammatoire. Partie apolaire importante : peu soluble dans l'eau. Seul l'énantiomère (S) agit ; l'organisme convertit en partie le (R) en (S)."],
+    },
+    sol: "Vitamines solubles dans l'eau (B, C) ou dans les graisses (A, D, E, K) : c'est une question de polarité. Les premières, riches en –OH ou en groupes chargés, s'éliminent dans l'urine ; les secondes, presque entièrement hydrocarbonées, se stockent dans les graisses du corps.",
+    syn: "De la plante au médicament", synT: "Acide salicylique + anhydride acétique → aspirine + acide acétique", synE: "C₇H₆O₃ + C₄H₆O₃ → C₉H₈O₄ + C₂H₄O₂ : une estérification du groupe –OH, comme dans l'atelier d'estérification.",
+    warn: "Informations éducatives sur la structure des molécules. Elles ne remplacent pas l'avis d'un médecin ou d'un pharmacien et ne donnent aucune dose." },
+  en: { tab: "Active molecules", intro: "Some small molecules act powerfully on living things. Their structure explains their solubility, their role and sometimes their dangers.",
+    fam: { vit: "vitamin", neuro: "neurotransmitter", horm: "hormone and neurotransmitter", drug: "medicine or active substance" },
+    groups: "Functional groups:", see: "See in 3D in the workshop", mass: "Molar mass",
+    d: {
+      vitc: ["alcohols (4 –OH), cyclic ester (lactone), C=C double bond", "Vitamin C: antioxidant, needed to make collagen; lacking it causes scurvy. Very polar (4 –OH): it dissolves in water and the body does not store it."],
+      niacin: ["nitrogen aromatic ring (pyridine), carboxylic acid", "Vitamin B3: used to make NAD⁺, the electron carrier seen in the ATP workshop. Water-soluble."],
+      dopamine: ["two –OH on a ring (catechol), amine", "A chemical messenger of the brain (movement, motivation). Its protonated form (–NH₃⁺) at body pH makes it water-soluble."],
+      adrenaline: ["catechol, alcohol, amine; one asymmetric carbon", "The stress hormone (“fight or flight”): speeds up the heart. Only the (R) form is active: chirality matters."],
+      caffeine: ["two fused nitrogen rings (purine), two C=O, three methyl groups", "The stimulant in coffee, tea and kola nut. Its frame is that of adenine and guanine in DNA: it takes adenosine's place on its receptors."],
+      salicylic: ["carboxylic acid, phenol (–OH on the ring)", "Found in willow bark, used since antiquity against pain and fever; too irritating for the stomach as it is."],
+      aspirin: ["carboxylic acid, ester (acetyl group)", "Made in 1897 from salicylic acid by esterification: the –OH becomes an ester, less irritating. Against pain, fever and inflammation."],
+      paracetamol: ["phenol, amide", "Against pain and fever. A common medicine, but dangerous for the liver in overdose."],
+      ibuprofen: ["aromatic ring, carboxylic acid, long non-polar part; one asymmetric carbon", "Anti-inflammatory. A large non-polar part: poorly soluble in water. Only the (S) enantiomer acts; the body converts part of the (R) into (S)."],
+    },
+    sol: "Water-soluble vitamins (B, C) or fat-soluble ones (A, D, E, K): it is a question of polarity. The first, rich in –OH or charged groups, leave in urine; the second, almost entirely hydrocarbon, are stored in body fat.",
+    syn: "From plant to medicine", synT: "Salicylic acid + acetic anhydride → aspirin + acetic acid", synE: "C₇H₆O₃ + C₄H₆O₃ → C₉H₈O₄ + C₂H₄O₂: an esterification of the –OH group, as in the esterification workshop.",
+    warn: "Educational information about molecular structure. It does not replace the advice of a doctor or pharmacist and gives no doses." },
+  ar: { tab: "جزيئات فعّالة", intro: "بعض الجزيئات الصغيرة تؤثّر بقوّة في الكائنات الحيّة. وبنيتها تفسّر ذوبانها ودورها وأحيانًا أخطارها.",
+    fam: { vit: "فيتامين", neuro: "ناقل عصبي", horm: "هرمون وناقل عصبي", drug: "دواء أو مادة فعّالة" },
+    groups: "المجموعات الوظيفية:", see: "شاهده ثلاثي الأبعاد في الورشة", mass: "الكتلة المولية",
+    d: {
+      vitc: ["كحولات (4 –OH)، إستر حلقي (لاكتون)، رابطة ثنائية C=C", "فيتامين C: مضادّ للأكسدة، ضروري لصنع الكولاجين؛ ونقصه يسبّب الإسقربوط. شديد القطبية (4 –OH): يذوب في الماء ولا يخزّنه الجسم."],
+      niacin: ["حلقة عطرية آزوتية (بيريدين)، حمض كربوكسيلي", "فيتامين B3: يُستعمل لصنع NAD⁺، ناقل الإلكترونات الذي رأيناه في ورشة ATP. يذوب في الماء."],
+      dopamine: ["مجموعتا –OH على حلقة (كاتيكول)، أمين", "رسول كيميائي في الدماغ (الحركة، الدافعية). شكله المبرتن (–NH₃⁺) في pH الجسم يجعله ذوّابًا في الماء."],
+      adrenaline: ["كاتيكول، كحول، أمين؛ ذرّة كربون غير متناظرة", "هرمون الإجهاد («الهروب أو المواجهة»): يسرّع القلب. ولا ينشط إلا الشكل (R): الكيرالية مهمّة."],
+      caffeine: ["حلقتان آزوتيتان متلاصقتان (بيورين)، مجموعتا C=O، ثلاث مجموعات ميثيل", "المنبّه في القهوة والشاي وجوز الكولا. هيكله هيكل الأدينين والغوانين في الـADN: يأخذ مكان الأدينوزين على مستقبلاته."],
+      salicylic: ["حمض كربوكسيلي، فينول (–OH على الحلقة)", "موجود في لحاء الصفصاف، استُعمل منذ القدم ضدّ الألم والحمّى؛ لكنه مهيّج للمعدة كما هو."],
+      aspirin: ["حمض كربوكسيلي، إستر (مجموعة أسيتيل)", "صُنع سنة 1897 من حمض الساليسيليك بالأسترة: تصير –OH إسترًا أقلّ تهييجًا. ضدّ الألم والحمّى والالتهاب."],
+      paracetamol: ["فينول، أميد", "ضدّ الألم والحمّى. دواء شائع لكنه خطر على الكبد عند الجرعة الزائدة."],
+      ibuprofen: ["حلقة عطرية، حمض كربوكسيلي، جزء طويل غير قطبي؛ ذرّة كربون غير متناظرة", "مضادّ للالتهاب. جزء غير قطبي كبير: قليل الذوبان في الماء. ولا ينشط إلا المتماكب (S)؛ ويحوّل الجسم جزءًا من (R) إلى (S)."],
+    },
+    sol: "فيتامينات تذوب في الماء (B وC) أو في الدهون (A وD وE وK): إنها مسألة قطبية. الأولى الغنية بمجموعات –OH أو مجموعات مشحونة تُطرح في البول؛ والثانية الهيدروكربونية تقريبًا كليًّا تُخزَّن في دهون الجسم.",
+    syn: "من النبتة إلى الدواء", synT: "حمض الساليسيليك + أنهيدريد الأسيتيك ← أسبرين + حمض الأسيتيك", synE: "C₇H₆O₃ + C₄H₆O₃ → C₉H₈O₄ + C₂H₄O₂: أسترة لمجموعة –OH كما في ورشة الأسترة.",
+    warn: "معلومات تعليمية عن بنية الجزيئات. لا تعوّض رأي الطبيب أو الصيدلي ولا تعطي أي جرعة." },
+};
+function ActiveLab({ L, lang, onMol }) {
+  const T = MA_TXT[lang] || MA_TXT.fr;
+  const [id, setId] = useState("aspirin");
+  const fam = MA_LIST.find((x) => x[0] === id)[1], E = MOLLIB[id], D = T.d[id];
+  return (
+    <div className="cq-ti">
+      <p className="cq-lab-intro">{T.intro}</p>
+      <div className="cq-rx-row cq-wi-btns">{MA_LIST.map(([k]) => <button key={k} type="button" className={"cq-orb-btn" + (id === k ? " on" : "")} aria-pressed={id === k} onClick={() => setId(k)}>{(MOLLIB[k].n[lang] || MOLLIB[k].n.fr).split(" (")[0]}</button>)}</div>
+      <div className="cq-so-row">
+        <MolTopo m={E.m} label={E.n[lang] || E.n.fr} />
+        <p className="cq-mol-name">{E.n[lang] || E.n.fr}</p>
+        <p className="cq-nz-txt"><span className="cq-is-t cq-is-pos">{T.fam[fam]}</span> · <span dir="ltr">{molFormula(E.m)}</span> · {T.mass} <span dir="ltr">{fmt2(molMass(E.m), lang, 1)} g/mol</span></p>
+        <p className="cq-nz-txt"><b>{T.groups}</b> {D[0]}</p>
+        <p className="cq-nz-txt">{D[1]}</p>
+        {onMol && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => onMol(id)}>⚛ {T.see}</button></div>}
+      </div>
+      <p className="cq-nz-txt">{T.sol}</p>
+      <div className="cq-so-row">
+        <p className="cq-mol-name">{T.syn}</p>
+        <div className="cq-ma-syn">
+          <div><MolTopo m={MOLLIB.salicylic.m} label="salicylic" /></div><b>→</b><div><MolTopo m={MOLLIB.aspirin.m} label="aspirin" /></div>
+        </div>
+        <p className="cq-nz-txt">{T.synT}</p>
+        <p className="cq-mr-eq" dir="ltr">{T.synE.split(" : ")[0].split(": ")[0]}</p>
+        <p className="cq-nz-txt">{T.synE.includes(" : ") ? T.synE.split(" : ")[1] : T.synE.split(": ").slice(1).join(": ")}</p>
+      </div>
+      <p className="cq-mol-status hyp">⚠ {T.warn}</p>
+    </div>
+  );
+}
+
+const CHEM_GROUPS = [
+  ["struct", { fr: "Structure", en: "Structure", ar: "البنية" }, ["mv", "lw", "vs", "po", "fm", "cb", "iso"]],
+  ["rx", { fr: "Transformations", en: "Transformations", ar: "التحوّلات" }, ["eq", "kin", "eqb", "ester", "redox"]],
+  ["sol", { fr: "Solutions et conditions", en: "Solutions and conditions", ar: "المحاليل والظروف" }, ["sol", "tit", "cond"]],
+  ["bio", { fr: "Vivant", en: "Life", ar: "الحياة" }, ["aa", "enz", "met", "na", "lp", "gl", "ma"]],
+  ["nat", { fr: "Nature et cycles", en: "Nature and cycles", ar: "الطبيعة والدورات" }, ["cy"]],
+];
+function ChemLab({ L, lang, onMol, init, onNav }) {
+  const [exp, setExp] = useState((init && init.chem) || "eq"), [vsInit, setVsInit] = useState((init && init.vs) || null);
+  const sub = init && init.sub;
+  const lab = { met: "🔥 " + (MB_TXT[lang] || MB_TXT.fr).tab, eqb: "⇌ " + (EB_TXT[lang] || EB_TXT.fr).tab, enz: "🔑 " + (EZ_TXT[lang] || EZ_TXT.fr).tab, kin: "⏱ " + (KN_TXT[lang] || KN_TXT.fr).tab, cy: "♻ " + (CY_TXT[lang] || CY_TXT.fr).tab, mv: "🔭 " + (MV_TXT[lang] || MV_TXT.fr).tab, eq: "⚖ " + L.eqTab, lw: "e⁻ " + (LW_TXT[lang] || LW_TXT.fr).tab, vs: "📐 " + (VS_TXT[lang] || VS_TXT.fr).tab, po: "δ± " + (PO_TXT[lang] || PO_TXT.fr).tab, fm: "🧲 " + (FM_TXT[lang] || FM_TXT.fr).tab,
+    ester: "⚗ " + L.ceEster, tit: "💧 " + L.tiTab, cond: "🌡 " + L.cdTab, sol: "🧪 " + L.soTab, redox: "⚡ " + L.rdTab, aa: "🧬 " + (AA_TXT[lang] || AA_TXT.fr).tab, na: "🧬 " + (NA_TXT[lang] || NA_TXT.fr).tab, cb: "± " + (CB_TXT[lang] || CB_TXT.fr).tab, iso: "⇄ " + (IS_TXT[lang] || IS_TXT.fr).tab, lp: "🫧 " + (LP_TXT[lang] || LP_TXT.fr).tab, gl: "🍬 " + (GL_TXT[lang] || GL_TXT.fr).tab, ma: "💊 " + (MA_TXT[lang] || MA_TXT.fr).tab };
+  const grp = CHEM_GROUPS.find((g) => g[2].includes(exp)) || CHEM_GROUPS[1];
   return (
     <div>
-      <div className="cq-rx-tabs" role="tablist">
-        <button type="button" role="tab" aria-selected={exp === "eq"} className={"cq-orb-btn" + (exp === "eq" ? " on" : "")} onClick={() => setExp("eq")}>⚖ {L.eqTab}</button>
-        <button type="button" role="tab" aria-selected={exp === "lw"} className={"cq-orb-btn" + (exp === "lw" ? " on" : "")} onClick={() => setExp("lw")}>e⁻ {(LW_TXT[lang] || LW_TXT.fr).tab}</button>
-        <button type="button" role="tab" aria-selected={exp === "ester"} className={"cq-orb-btn" + (exp === "ester" ? " on" : "")} onClick={() => setExp("ester")}>{L.ceEster}</button>
-        <button type="button" role="tab" aria-selected={exp === "tit"} className={"cq-orb-btn" + (exp === "tit" ? " on" : "")} onClick={() => setExp("tit")}>{L.tiTab}</button>
-        <button type="button" role="tab" aria-selected={exp === "cond"} className={"cq-orb-btn" + (exp === "cond" ? " on" : "")} onClick={() => setExp("cond")}>🌡 {L.cdTab}</button>
-        <button type="button" role="tab" aria-selected={exp === "sol"} className={"cq-orb-btn" + (exp === "sol" ? " on" : "")} onClick={() => setExp("sol")}>🧪 {L.soTab}</button>
-        <button type="button" role="tab" aria-selected={exp === "redox"} className={"cq-orb-btn" + (exp === "redox" ? " on" : "")} onClick={() => setExp("redox")}>⚡ {L.rdTab}</button>
+      <div className="cq-chem-grp" role="tablist" aria-label={L.labChem}>
+        {CHEM_GROUPS.map((g) => <button key={g[0]} type="button" role="tab" aria-selected={grp === g} className={"cq-chem-g" + (grp === g ? " on" : "")} onClick={() => { if (grp !== g) { setVsInit(null); setExp(g[2][0]); } }}>{g[1][lang] || g[1].fr}</button>)}
       </div>
-      {exp === "eq" ? <EquationLab L={L} lang={lang} /> : exp === "lw" ? <LewisLab L={L} lang={lang} onMol={onMol} /> : exp === "ester" ? <EsterLab L={L} lang={lang} onMol={onMol} /> : exp === "tit" ? <TitrationLab L={L} lang={lang} /> : exp === "cond" ? <ConditionsLab L={L} lang={lang} /> : exp === "sol" ? <SolutionsLab L={L} lang={lang} /> : <RedoxLab L={L} lang={lang} />}
+      <div className="cq-rx-tabs" role="tablist">
+        {grp[2].map((k) => <button key={k} type="button" role="tab" aria-selected={exp === k} className={"cq-orb-btn" + (exp === k ? " on" : "")} onClick={() => { if (k === "vs") setVsInit(null); setExp(k); }}>{lab[k]}</button>)}
+      </div>
+      {exp === "met" ? <MetabolismLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "eqb" ? <EquilibriumLab L={L} lang={lang} init={sub} /> : exp === "enz" ? <EnzymeLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "kin" ? <KineticsLab L={L} lang={lang} init={sub} /> : exp === "cy" ? <CycleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "mv" ? <MolViewerLab L={L} lang={lang} onMol={onMol} onNav={onNav} /> : exp === "eq" ? <EquationLab L={L} lang={lang} /> : exp === "aa" ? <AminoLab L={L} lang={lang} onMol={onMol} init={sub} /> : exp === "na" ? <NucleicLab L={L} lang={lang} init={sub} /> : exp === "cb" ? <ChargesLab L={L} lang={lang} init={sub} /> : exp === "iso" ? <IsomerLab L={L} lang={lang} init={sub} /> : exp === "lp" ? <LipidLab L={L} lang={lang} init={sub} /> : exp === "gl" ? <CarbLab L={L} lang={lang} init={sub} /> : exp === "ma" ? <ActiveLab L={L} lang={lang} onMol={onMol} /> : exp === "lw" ? <LewisLab L={L} lang={lang} onMol={onMol} init={init && init.lw} onShape={(n, m, f) => { setVsInit({ n, m, f }); setExp("vs"); }} /> : exp === "po" ? <PolarityLab L={L} lang={lang} init={sub} /> : exp === "fm" ? <ForcesLab L={L} lang={lang} init={sub} /> : exp === "vs" ? <ShapeLab key={vsInit ? vsInit.f : "free"} L={L} lang={lang} init={vsInit} /> : exp === "ester" ? <EsterLab L={L} lang={lang} onMol={onMol} /> : exp === "tit" ? <TitrationLab L={L} lang={lang} /> : exp === "cond" ? <ConditionsLab L={L} lang={lang} /> : exp === "sol" ? <SolutionsLab L={L} lang={lang} /> : <RedoxLab L={L} lang={lang} />}
     </div>
   );
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["88", { fr: "Métabolisme : respiration cellulaire étape par étape (glycolyse, oxydation du pyruvate, cycle de Krebs, chaîne respiratoire) avec compteurs d'ATP, NADH, FADH₂, CO₂ et carbones suivis ; fermentations lactique et alcoolique ; photosynthèse (phase lumineuse, cycle de Calvin) et facteurs limitants, plantes C3 et C4 (mil, sorgho).", en: "Metabolism: cellular respiration step by step (glycolysis, pyruvate oxidation, Krebs cycle, respiratory chain) with counters for ATP, NADH, FADH₂, CO₂ and tracked carbons; lactic and alcoholic fermentation; photosynthesis (light phase, Calvin cycle) and limiting factors, C3 and C4 plants (millet, sorghum).", ar: "الأيض: التنفّس الخلوي مرحلةً مرحلة (تحلّل السكّر، أكسدة البيروفات، دورة كريبس، السلسلة التنفّسية) مع عدّادات ATP وNADH وFADH₂ وCO₂ وذرّات الكربون المتتبَّعة؛ التخمّر اللبني والكحولي؛ التركيب الضوئي (المرحلة الضوئية ودورة كالفن) والعوامل المحدِّدة، ونباتات C3 وC4 (الدخن والذرة الرفيعة)." }],
+  ["87", { fr: "Équilibres chimiques : équilibre dynamique (vitesses aller et retour, K = k₁/k₂), quotient de réaction Q comparé à K avec H₂ + I₂ ⇌ 2 HI (couleur du diiode, calcul exact de l'équilibre), principe de Le Chatelier avec la synthèse de l'ammoniac (température, pression, catalyseur, compromis industriel).", en: "Chemical equilibria: dynamic equilibrium (forward and reverse rates, K = k₁/k₂), reaction quotient Q against K with H₂ + I₂ ⇌ 2 HI (iodine colour, exact equilibrium calculation), Le Chatelier's principle with ammonia synthesis (temperature, pressure, catalyst, industrial compromise).", ar: "التوازنات الكيميائية: التوازن الديناميكي (السرعتان المباشرة والعكسية، K = k₁/k₂)، وخارج التفاعل Q مقارنةً بـK مع H₂ + I₂ ⇌ 2 HI (لون اليود وحساب دقيق للتوازن)، ومبدأ لوشاتلييه مع تخليق الأمونيا (الحرارة والضغط والمحفّز والحلّ الوسط الصناعي)." }],
+  ["86", { fr: "Enzymes : site actif et spécificité (la saccharase coupe le saccharose mais pas le lactose), saturation de Michaelis-Menten et inhibiteurs compétitifs ou non, effet de la température (dénaturation, Taq polymérase des sources chaudes) et du pH (pepsine, amylase, trypsine).", en: "Enzymes: active site and specificity (sucrase cuts sucrose but not lactose), Michaelis-Menten saturation and competitive or non-competitive inhibitors, effect of temperature (denaturation, hot-spring Taq polymerase) and pH (pepsin, amylase, trypsin).", ar: "الإنزيمات: الموقع النشط والنوعية (يقطع السكّراز السكّروز لا اللاكتوز)، وتشبّع ميكايليس-منتن والمثبّطات التنافسية وغير التنافسية، وأثر الحرارة (التمسّخ وبوليميراز Taq للينابيع الحارّة) والـpH (البيبسين والأميلاز والتربسين)." }],
+  ["85", { fr: "Cinétique chimique : simulation de collisions (température, concentration, barrière d'énergie, catalyseur), température et énergie d'activation (loi d'Arrhenius, répartition des énergies, profil énergétique avec catalyseur), concentration et temps (ordres 0, 1 et 2, temps de demi-réaction, vitesse initiale).", en: "Chemical kinetics: collision simulation (temperature, concentration, energy barrier, catalyst), temperature and activation energy (Arrhenius law, energy distribution, energy profile with catalyst), concentration and time (orders 0, 1 and 2, half-life, initial rate).", ar: "الحركية الكيميائية: محاكاة التصادمات (الحرارة والتركيز وحاجز الطاقة والمحفّز)، والحرارة وطاقة التنشيط (قانون أرينيوس وتوزّع الطاقات والمخطّط الطاقي مع المحفّز)، والتركيز والزمن (الرتب 0 و1 و2 وزمن نصف التفاعل والسرعة الابتدائية)." }],
+  ["84", { fr: "Quatrième parcours guidé « Du CO₂ à notre assiette » (10 étapes : carbone de l'air, photosynthèse, glucose, amidon du mil, ATP, azote de l'air, niébé, acides aminés, protéines, retour à l'air).", en: "Fourth guided path “From CO₂ to our plate” (10 steps: carbon from the air, photosynthesis, glucose, millet starch, ATP, nitrogen from the air, cowpea, amino acids, proteins, back to the air).", ar: "مسار موجَّه رابع «من CO₂ إلى طبقنا» (10 مراحل: كربون الهواء، التركيب الضوئي، الغلوكوز، نشا الدخن، الـATP، نيتروجين الهواء، اللوبيا، الأحماض الأمينية، البروتينات، العودة إلى الهواء)." }],
+  ["83", { fr: "Cycles de l'eau, du phosphore et du soufre : suivre une molécule d'eau (réservoirs et temps de séjour, où est l'eau de la Terre), un atome de phosphore (toujours +5, le cycle le plus lent, engrais et os) et un atome de soufre (de −2 à +6, plancton, volcans, pluies acides), avec les équations de chaque étape.", en: "Water, phosphorus and sulfur cycles: follow a water molecule (reservoirs and residence times, where Earth's water is), a phosphorus atom (always +5, the slowest cycle, fertilisers and bones) and a sulfur atom (from −2 to +6, plankton, volcanoes, acid rain), with the equation for each step.", ar: "دورات الماء والفوسفور والكبريت: تتبّع جزيء ماء (الخزّانات ومدد البقاء وأين يوجد ماء الأرض) وذرّة فوسفور (‎+5 دائمًا، أبطأ دورة، الأسمدة والعظام) وذرّة كبريت (من ‎−2 إلى ‎+6، العوالق والبراكين والأمطار الحمضية)، مع معادلة كل مرحلة." }],
+  ["82", { fr: "Nature et cycles : le cycle du carbone (réservoirs, échanges et leurs équations), le bilan du CO₂ humain et un modèle simplifié jusqu'en 2100 selon le scénario choisi ; le cycle de l'azote en suivant un atome et son nombre d'oxydation (fixation, nitrification, assimilation, dénitrification), et qui fixe l'azote.", en: "Nature and cycles: the carbon cycle (reservoirs, exchanges and their equations), the human CO₂ budget and a simplified model up to 2100 for the chosen scenario; the nitrogen cycle by following an atom and its oxidation number (fixation, nitrification, assimilation, denitrification), and who fixes nitrogen.", ar: "الطبيعة والدورات: دورة الكربون (الخزّانات والتبادلات ومعادلاتها)، وميزانية CO₂ البشرية ونموذج مبسّط حتى 2100 بحسب السيناريو المختار؛ ودورة النيتروجين بتتبّع ذرّة وعدد أكسدتها (التثبيت والنترجة والتمثّل ونزع النترجة)، ومن يثبّت النيتروجين." }],
+  ["81", { fr: "Visionneuse moléculaire : une même molécule en boules et bâtons, bâtonnets, filaire, compact ou surface de potentiel électrostatique (charges de Gasteiger), sans perdre l'orientation ; comparaison côte à côte synchronisée ; hydrogènes masquables, symboles, charges partielles, dipôle, mesure des distances et des angles ; géométries expérimentales ou idéalisées signalées ; visite guidée de la molécule d'eau en 8 étapes.", en: "Molecular viewer: the same molecule as ball and stick, sticks, wireframe, space-filling or electrostatic potential surface (Gasteiger charges), keeping its orientation; synchronised side-by-side comparison; hideable hydrogens, symbols, partial charges, dipole, distance and angle measurement; experimental or idealised geometries flagged; 8-step guided tour of the water molecule.", ar: "عارض الجزيئات: الجزيء نفسه بالكرات والعصيّ أو العصيّ أو السلكي أو المتراصّ أو سطح الجهد الكهروستاتيكي (شحنات غاستايغر) دون فقدان اتجاهه؛ مقارنة متزامنة جنبًا إلى جنب؛ إخفاء الهيدروجين والرموز والشحنات الجزئية وثنائي القطب وقياس المسافات والزوايا؛ تمييز الهندسة التجريبية من المثالية؛ جولة موجَّهة في جزيء الماء من 8 مراحل." }],
+  ["80", { fr: "Troisième parcours guidé « Le sel et les ions » (9 étapes, du sodium et du chlore jusqu'aux nerfs) ; conductivité de l'eau pure, sucrée, salée, du vinaigre et du sel fondu ; ions et nerfs : potentiel de repos, influx nerveux, canaux bloqués, pompe Na⁺/K⁺.", en: "Third guided path “Salt and ions” (9 steps, from sodium and chlorine to nerves); conductivity of pure, sugar and salt water, vinegar and molten salt; ions and nerves: resting potential, nerve impulse, blocked channels, Na⁺/K⁺ pump.", ar: "مسار موجَّه ثالث «الملح والأيونات» (9 مراحل، من الصوديوم والكلور إلى الأعصاب)؛ موصلية الماء النقي والمحلّى والمالح والخلّ والملح المنصهر؛ الأيونات والأعصاب: جهد الراحة، السيالة العصبية، حجب القنوات، مضخّة Na⁺/K⁺." }],
+  ["79", { fr: "Molécules actives : vitamines C et B3, dopamine, adrénaline, caféine, acide salicylique, aspirine, paracétamol, ibuprofène (structure, groupes fonctionnels, rôle, solubilité, chiralité) ; de l'écorce de saule à l'aspirine.", en: "Active molecules: vitamins C and B3, dopamine, adrenaline, caffeine, salicylic acid, aspirin, paracetamol, ibuprofen (structure, functional groups, role, solubility, chirality); from willow bark to aspirin.", ar: "جزيئات فعّالة: فيتامينا C وB3، الدوبامين، الأدرينالين، الكافيين، حمض الساليسيليك، الأسبرين، الباراسيتامول، الإيبوبروفين (البنية، المجموعات الوظيفية، الدور، الذوبان، الكيرالية)؛ من لحاء الصفصاف إلى الأسبرين." }],
+  ["78", { fr: "Plus rapide et plus pratique : les parties de page hors de l'écran ne sont plus calculées avant d'être atteintes ; sur téléphone, toucher un élément du tableau périodique remonte vers son atome.", en: "Faster and handier: off-screen parts of the page are no longer computed until reached; on phones, tapping an element in the periodic table scrolls up to its atom.", ar: "أسرع وأيسر: لم تعد أجزاء الصفحة خارج الشاشة تُحسب قبل الوصول إليها؛ وعلى الهاتف، لمس عنصر في الجدول الدوري يصعد إلى ذرّته." }],
+  ["77", { fr: "Deuxième parcours guidé « Du carbone à la vie » (9 étapes : atome de carbone, liaisons, tétraèdre, isomères, chiralité, acides aminés, protéines, ADN, ATP) ; choix du parcours.", en: "Second guided path “From carbon to life” (9 steps: carbon atom, bonds, tetrahedron, isomers, chirality, amino acids, proteins, DNA, ATP); path chooser.", ar: "مسار موجَّه ثانٍ «من الكربون إلى الحياة» (9 مراحل: ذرّة الكربون، الروابط، رباعي الأوجه، المتماكبات، الكيرالية، الأحماض الأمينية، البروتينات، الـADN، الـATP)؛ اختيار المسار." }],
+  ["76", { fr: "Glucides et ATP : glucose ouvert ou en cycle α / β, liaison glycosidique (maltose, lactose, saccharose) et hydrolyse, amidon, glycogène et cellulose, ATP et respiration.", en: "Carbohydrates and ATP: open-chain or α / β ring glucose, glycosidic bond (maltose, lactose, sucrose) and hydrolysis, starch, glycogen and cellulose, ATP and respiration.", ar: "السكّريات وATP: غلوكوز مفتوح أو حلقي α / β، الرابطة الغليكوزيدية (مالتوز، لاكتوز، سكّروز) والحلمهة، النشاء والغليكوجين والسليلوز، الـATP والتنفّس." }],
+  ["75", { fr: "Lipides : acides gras saturés et insaturés (coude cis, fusion), triglycérides, phospholipides, cholestérol ; auto-assemblage en micelles et en bicouche, savon et huile ; traversée de la membrane.", en: "Lipids: saturated and unsaturated fatty acids (cis kink, melting), triglycerides, phospholipids, cholesterol; self-assembly into micelles and bilayers, soap and oil; crossing the membrane.", ar: "الدهون: أحماض دهنية مشبعة وغير مشبعة (انثناء مقرون، انصهار)، ثلاثيات الغليسيريد، الفوسفوليبيدات، الكوليسترول؛ تجمّع ذاتي في مذيلات وطبقة مزدوجة، الصابون والزيت؛ عبور الغشاء." }],
+  ["74", { fr: "Protéines en 3D : hélice α et feuillet β avec leurs liaisons hydrogène, dénaturation par la chaleur, un pH extrême ou un solvant, ponts disulfure de l'insuline.", en: "Proteins in 3D: α-helix and β-sheet with their hydrogen bonds, denaturation by heat, extreme pH or a solvent, insulin's disulfide bridges.", ar: "البروتينات ثلاثية الأبعاد: حلزون α وصفيحة β بروابطهما الهيدروجينية، فقدان الطبيعة بالحرارة أو pH متطرّف أو مذيب، الجسور ثنائية الكبريت في الإنسولين." }],
+  ["73", { fr: "Isomères : isomérie de constitution (chaîne, position, fonction, cycle) avec prédiction et températures d'ébullition, cis / trans et rotation bloquée, chiralité en 3D (énantiomères, règle R / S).", en: "Isomers: constitutional isomerism (chain, position, function, ring) with prediction and boiling points, cis / trans and blocked rotation, chirality in 3D (enantiomers, R / S rule).", ar: "المتماكبات: تماكب البنية (سلسلة، موضع، وظيفة، حلقة) مع التنبّؤ ودرجات الغليان، المقرون والمفروق والدوران الممنوع، الكيرالية ثلاثية الأبعاد (متماكبات ضوئية، قاعدة R / S)." }],
+  ["72", { fr: "Représentations d'une même molécule : semi-développée, développée, Lewis, topologique, Cram et 3D, avec formule semi-développée écrite et, pour chacune, ce qu'elle montre et ce qu'elle simplifie.", en: "Representations of the same molecule: condensed, full structural, Lewis, skeletal, wedge-dash and 3D, with the condensed formula written out and, for each, what it shows and what it simplifies.", ar: "تمثيلات الجزيء الواحد: نصف مفصّلة ومفصّلة ولويس وطوبولوجية وكرام وثلاثية الأبعاد، مع الصيغة نصف المفصّلة مكتوبة، ولكل منها ما تُظهره وما تبسّطه." }],
+  ["71", { fr: "Charges et cristaux : loi de Coulomb manipulable (charges, distance, milieu), liaison ionique (cristal de NaCl en 3D, couche décalée, dissolution), liaison métallique (mer d'électrons, courant, malléabilité, alliages).", en: "Charges and crystals: hands-on Coulomb's law (charges, distance, medium), ionic bonding (NaCl crystal in 3D, shifted layer, dissolving), metallic bonding (electron sea, current, malleability, alloys).", ar: "الشحنات والبلّورات: قانون كولوم للتجريب (الشحنات، المسافة، الوسط)، الرابطة الأيونية (بلّورة NaCl ثلاثية الأبعاد، إزاحة طبقة، الذوبان)، الرابطة الفلزية (بحر الإلكترونات، التيار، قابلية الطرق، السبائك)." }],
+  ["70", { fr: "ADN et ARN : construire un nucléotide (base, sucre, phosphates), double brin complémentaire avec liaisons hydrogène et mutations, double hélice animée, transcription et code génétique.", en: "DNA and RNA: build a nucleotide (base, sugar, phosphates), complementary double strand with hydrogen bonds and mutations, animated double helix, transcription and genetic code.", ar: "الـADN والـARN: بناء نوكليوتيد (قاعدة، سكّر، فوسفات)، سلسلة مزدوجة مكمّلة بروابط هيدروجينية وطفرات، لولب مزدوج متحرّك، النسخ والشفرة الوراثية." }],
+  ["69", { fr: "Vivant : les 20 acides aminés (codes, classes, rôles), charge selon le pH, point isoélectrique, constructeur de peptides et niveaux de structure des protéines.", en: "Life: the 20 amino acids (codes, classes, roles), charge versus pH, isoelectric point, peptide builder and levels of protein structure.", ar: "الحياة: الأحماض الأمينية العشرون (رموز، أصناف، أدوار)، الشحنة حسب pH، النقطة المتعادلة كهربائيًّا، بانية الببتيدات ومستويات بنية البروتينات." }],
+  ["68", { fr: "Audit général et parcours guidé « Le fil de l'eau » (8 étapes, de l'atome aux propriétés et aux réactions) ; ateliers de chimie regroupés en Structure, Transformations, Solutions et conditions ; bouton de retour au parcours.", en: "General audit and guided path “Following water” (8 steps, from the atom to properties and reactions); chemistry workshops grouped into Structure, Transformations, Solutions and conditions; back-to-path button.", ar: "تدقيق عام ومسار موجَّه «خيط الماء» (8 مراحل من الذرّة إلى الخصائص والتفاعلات)؛ تجميع ورشات الكيمياء في البنية والتحوّلات والمحاليل والظروف؛ زرّ العودة إلى المسار." }],
+  ["67", { fr: "Atelier des molécules réparé et enrichi : boutons Ajouter, Changer, Effacer qui agissent sur l'atome sélectionné, outil Sélectionner/déplacer, édition en 3D, prise des atomes plus facile, groupes à greffer, et réactions (addition, substitution, élimination, oxydation, combustion).", en: "Molecule workshop fixed and extended: Add, Change and Erase act on the selected atom, Select/move tool, editing in 3D, easier atom picking, groups to graft, and reactions (addition, substitution, elimination, oxidation, combustion).", ar: "إصلاح ورشة الجزيئات وإثراؤها: أزرار الإضافة والتغيير والمسح تعمل على الذرّة المختارة، أداة الاختيار والتحريك، التعديل في العرض ثلاثي الأبعاد، التقاط أسهل للذرّات، مجموعات للتطعيم، وتفاعلات (إضافة، استبدال، حذف، أكسدة، احتراق)." }],
+  ["66", { fr: "Forces entre molécules : liquide animé (gaz, liquide, solide), ébullition comparée, la glace qui flotte.", en: "Intermolecular forces: animated liquid (gas, liquid, solid), compared boiling points, floating ice.", ar: "القوى بين الجزيئات: سائل متحرّك (غاز، سائل، صلب)، مقارنة الغليان، الجليد الذي يطفو." }],
+  ["65", { fr: "Polarité : électronégativité et liaisons, molécules polaires ou apolaires (addition des flèches), filet d'eau dévié et « qui se dissout dans quoi ».", en: "Polarity: electronegativity and bonds, polar or non-polar molecules (adding arrows), bent water stream and \u201cwhat dissolves in what\u201d.", ar: "القطبية: الكهرسلبية والروابط، جزيئات قطبية أو غير قطبية (جمع الأسهم)، انحراف خيط الماء و«ما الذي يذوب في ماذا»." }],
+  ["64", { fr: "Forme des molécules (VSEPR) en 3D : atomes liés, doublets non liants, angles et défis.", en: "Molecular shapes (VSEPR) in 3D: bonded atoms, lone pairs, angles and challenges.", ar: "أشكال الجزيئات (VSEPR) ثلاثية الأبعاد: ذرّات مرتبطة وأزواج غير رابطة وزوايا وتحدّيات." }],
   ["63", { fr: "Atelier des liaisons : construire une molécule électron par électron (modèle de Lewis, règle de l'octet).", en: "Bond workshop: build a molecule electron by electron (Lewis model, octet rule).", ar: "ورشة الروابط: ابنِ جزيئًا إلكترونًا بإلكترون (نموذج لويس، قاعدة الثمانية)." }],
   ["62", { fr: "« Et si… ? » : trois expériences de pensée à manipuler (atome géant, eau sans liaisons hydrogène, électron classique).", en: "\u201cWhat if…?\u201d: three hands-on thought experiments (giant atom, water without hydrogen bonds, classical electron).", ar: "«ماذا لو…؟»: ثلاث تجارب فكرية للتجريب (ذرّة عملاقة، ماء دون روابط هيدروجينية، إلكترون كلاسيكي)." }],
   ["61", { fr: "Parcours des modèles de l'atome, de Dalton au modèle quantique.", en: "Journey through atomic models, from Dalton to the quantum model.", ar: "مسار نماذج الذرّة من دالتون إلى النموذج الكمومي." }],
@@ -7435,7 +11002,284 @@ function InvPanel({ L, lang, onModel }) {
   );
 }
 
-function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, onBuild, onMol, onModel }) {
+/* ===================== Parcours guidé : le fil de l'eau, de l'atome aux propriétés ===================== */
+const PATH_KEY = "cq:path";
+const PATH_STEPS = [
+  { k: "atom", nav: { space: "explore", z: 8 } },
+  { k: "lewis", nav: { space: "labo", lab: { which: "chem", chem: "lw" } } },
+  { k: "shape", nav: { space: "labo", lab: { which: "chem", chem: "vs", vs: { n: 2, m: 2, f: "H₂O" } } } },
+  { k: "polar", nav: { space: "labo", lab: { which: "chem", chem: "po", sub: "mol" } } },
+  { k: "forces", nav: { space: "labo", lab: { which: "chem", chem: "fm", sub: "sim" } } },
+  { k: "ice", nav: { space: "labo", lab: { which: "chem", chem: "fm", sub: "ice" } } },
+  { k: "dissolve", nav: { space: "labo", lab: { which: "chem", chem: "po", sub: "exp" } } },
+  { k: "react", nav: { space: "mol", mol: "ethene" } },
+];
+const PATH_TXT = {
+  fr: { tab: "Parcours", title: "Le fil de l'eau : de l'atome aux propriétés", intro: "Un parcours en 8 étapes qui relie les ateliers entre eux : on part de l'atome d'oxygène et on arrive à la glace qui flotte, au sel qui se dissout et à une réaction. À chaque étape : ouvre l'atelier, observe, puis réponds.",
+    open: "Ouvrir l'atelier", back: "Revenir au parcours", step: "Étape", ok: "Exact.", ko: "Pas tout à fait : la bonne réponse est encadrée en vert.", reset: "Recommencer le parcours",
+    end: "Parcours terminé ! Tu as suivi un fil continu : les électrons de l'oxygène décident de ses liaisons, les liaisons et les doublets décident de la forme, la forme décide de la polarité, la polarité décide des forces entre molécules, et ces forces expliquent les propriétés : ébullition, glace qui flotte, dissolution. Puis la matière se transforme par des réactions.",
+    s: {
+      atom: { t: "L'atome d'oxygène", d: "Ouvre l'atome d'oxygène (Z = 8) et observe la répartition de ses électrons.", q: "Combien d'électrons l'oxygène a-t-il sur sa couche externe ?", o: ["6", "8", "2"], e: "2 électrons sur la première couche, 6 sur la deuxième : ce sont ses 6 électrons de valence. Il lui en manque 2 pour en avoir 8." },
+      lewis: { t: "Les liaisons", d: "Dans l'atelier des liaisons, construis H₂O électron par électron.", q: "Dans H₂O, combien de doublets non liants porte l'oxygène ?", o: ["2", "0", "4"], e: "L'oxygène partage 2 électrons (2 liaisons O–H) et garde 4 électrons en 2 doublets non liants : il est entouré de 8 électrons." },
+      shape: { t: "La forme", d: "Observe la forme de l'eau en 3D (2 atomes liés, 2 doublets non liants).", q: "Quelle est la forme de la molécule d'eau ?", o: ["coudée (≈ 104,5°)", "linéaire (180°)", "triangulaire plane (120°)"], e: "4 domaines électroniques se placent en tétraèdre ; seuls les 2 hydrogènes sont des atomes : la molécule est coudée, et les doublets non liants resserrent l'angle." },
+      polar: { t: "La polarité", d: "Dans l'atelier Polarité, choisis H₂O et additionne les flèches.", q: "La molécule d'eau est-elle polaire ?", o: ["oui", "non", "seulement quand elle est chaude"], e: "L'oxygène est plus électronégatif que l'hydrogène, et la forme coudée empêche les deux flèches de se compenser : l'eau est polaire (1,85 D)." },
+      forces: { t: "Les forces entre molécules", d: "Dans l'atelier Forces, compare l'eau et H₂S en changeant la température.", q: "L'eau (18 g/mol) bout à 100 °C et H₂S (34 g/mol) à −60 °C. Pourquoi ?", o: ["l'eau forme des liaisons hydrogène", "l'eau est plus lourde", "l'eau contient de l'oxygène gazeux"], e: "H₂S est même plus lourd, mais l'eau forme des liaisons hydrogène, beaucoup plus fortes : il faut plus d'énergie pour séparer ses molécules." },
+      ice: { t: "La glace flotte", d: "Compare l'eau liquide et la glace.", q: "Pourquoi la glace flotte-t-elle sur l'eau ?", o: ["son réseau de liaisons hydrogène est ouvert, donc moins dense", "elle contient de l'air", "elle est plus froide, donc plus légère"], e: "Dans la glace, chaque molécule fait 4 liaisons hydrogène dans un réseau hexagonal ouvert : 0,917 g/cm³ contre 1,000 g/cm³ pour l'eau liquide." },
+      dissolve: { t: "La dissolution", d: "Dans les expériences de polarité, essaie le sel dans l'eau puis dans le cyclohexane.", q: "Pourquoi le sel se dissout-il dans l'eau mais pas dans l'huile ?", o: ["les molécules d'eau, polaires, entourent et séparent les ions", "le sel fond dans l'eau", "l'huile est trop épaisse"], e: "Les côtés δ− de l'eau entourent Na⁺, les côtés δ+ entourent Cl⁻ : les ions se séparent. Un solvant apolaire ne peut pas le faire." },
+      react: { t: "Transformer la matière", d: "Dans l'atelier des molécules (éthène chargé), ouvre « Réactions » et fais réagir l'éthène avec H₂O.", q: "Quel type de réaction transforme éthène + eau en éthanol ?", o: ["une addition", "une substitution", "une combustion"], e: "La double liaison C=C s'ouvre et H et OH s'y fixent : c'est une addition. C'est ainsi qu'on fabrique de l'éthanol industriel." },
+    } },
+  en: { tab: "Path", title: "Following water: from the atom to properties", intro: "An 8-step path linking the workshops: start from the oxygen atom and end with floating ice, dissolving salt and a reaction. At each step: open the workshop, observe, then answer.",
+    open: "Open the workshop", back: "Back to the path", step: "Step", ok: "Correct.", ko: "Not quite: the right answer is outlined in green.", reset: "Restart the path",
+    end: "Path complete! You followed a continuous thread: oxygen's electrons decide its bonds, bonds and lone pairs decide the shape, the shape decides polarity, polarity decides the forces between molecules, and these forces explain properties: boiling, floating ice, dissolving. Then matter is transformed by reactions.",
+    s: {
+      atom: { t: "The oxygen atom", d: "Open the oxygen atom (Z = 8) and look at how its electrons are arranged.", q: "How many electrons does oxygen have in its outer shell?", o: ["6", "8", "2"], e: "2 electrons in the first shell, 6 in the second: these are its 6 valence electrons. It needs 2 more to have 8." },
+      lewis: { t: "Bonds", d: "In the bond workshop, build H₂O electron by electron.", q: "In H₂O, how many lone pairs does oxygen carry?", o: ["2", "0", "4"], e: "Oxygen shares 2 electrons (2 O–H bonds) and keeps 4 electrons as 2 lone pairs: it is surrounded by 8 electrons." },
+      shape: { t: "Shape", d: "Look at the shape of water in 3D (2 bonded atoms, 2 lone pairs).", q: "What is the shape of the water molecule?", o: ["bent (≈ 104.5°)", "linear (180°)", "trigonal planar (120°)"], e: "4 electron domains form a tetrahedron; only the 2 hydrogens are atoms: the molecule is bent, and the lone pairs squeeze the angle." },
+      polar: { t: "Polarity", d: "In the Polarity workshop, choose H₂O and add the arrows.", q: "Is the water molecule polar?", o: ["yes", "no", "only when hot"], e: "Oxygen is more electronegative than hydrogen, and the bent shape stops the two arrows cancelling: water is polar (1.85 D)." },
+      forces: { t: "Forces between molecules", d: "In the Forces workshop, compare water and H₂S while changing the temperature.", q: "Water (18 g/mol) boils at 100 °C and H₂S (34 g/mol) at −60 °C. Why?", o: ["water forms hydrogen bonds", "water is heavier", "water contains oxygen gas"], e: "H₂S is even heavier, but water forms hydrogen bonds, which are much stronger: more energy is needed to separate its molecules." },
+      ice: { t: "Ice floats", d: "Compare liquid water and ice.", q: "Why does ice float on water?", o: ["its hydrogen-bond network is open, so less dense", "it contains air", "it is colder, so lighter"], e: "In ice, each molecule makes 4 hydrogen bonds in an open hexagonal network: 0.917 g/cm³ versus 1.000 g/cm³ for liquid water." },
+      dissolve: { t: "Dissolving", d: "In the polarity experiments, try salt in water then in cyclohexane.", q: "Why does salt dissolve in water but not in oil?", o: ["polar water molecules surround and separate the ions", "salt melts in water", "oil is too thick"], e: "The δ− sides of water surround Na⁺, the δ+ sides surround Cl⁻: the ions separate. A non-polar solvent cannot do this." },
+      react: { t: "Transforming matter", d: "In the molecule workshop (ethene loaded), open “Reactions” and react ethene with H₂O.", q: "What type of reaction turns ethene + water into ethanol?", o: ["an addition", "a substitution", "a combustion"], e: "The C=C double bond opens and H and OH attach to it: this is an addition. This is how industrial ethanol is made." },
+    } },
+  ar: { tab: "مسار", title: "خيط الماء: من الذرّة إلى الخصائص", intro: "مسار من 8 مراحل يربط الورشات: ننطلق من ذرّة الأكسجين ونصل إلى الجليد الطافي والملح الذائب وتفاعل كيميائي. في كل مرحلة: افتح الورشة، ولاحظ، ثم أجب.",
+    open: "افتح الورشة", back: "العودة إلى المسار", step: "المرحلة", ok: "صحيح.", ko: "ليس تمامًا: الإجابة الصحيحة محاطة بالأخضر.", reset: "أعد المسار",
+    end: "اكتمل المسار! تتبّعت خيطًا متّصلًا: إلكترونات الأكسجين تحدّد روابطه، والروابط والأزواج تحدّد الشكل، والشكل يحدّد القطبية، والقطبية تحدّد القوى بين الجزيئات، وهذه القوى تفسّر الخصائص: الغليان، وطفو الجليد، والذوبان. ثم تتحوّل المادة بالتفاعلات.",
+    s: {
+      atom: { t: "ذرّة الأكسجين", d: "افتح ذرّة الأكسجين (Z = 8) ولاحظ توزّع إلكتروناتها.", q: "كم إلكترونًا في الطبقة الخارجية للأكسجين؟", o: ["6", "8", "2"], e: "إلكترونان في الطبقة الأولى و6 في الثانية: هذه إلكترونات تكافئه الستة. ينقصه إلكترونان ليبلغ 8." },
+      lewis: { t: "الروابط", d: "في ورشة الروابط، ابنِ H₂O إلكترونًا بإلكترون.", q: "في H₂O، كم زوجًا غير رابط يحمل الأكسجين؟", o: ["2", "0", "4"], e: "يشارك الأكسجين إلكترونين (رابطتان O–H) ويحتفظ بأربعة إلكترونات في زوجين غير رابطين: فيحيط به 8 إلكترونات." },
+      shape: { t: "الشكل", d: "لاحظ شكل الماء ثلاثي الأبعاد (ذرّتان مرتبطتان وزوجان غير رابطين).", q: "ما شكل جزيء الماء؟", o: ["منحنٍ (≈ 104,5°)", "خطّي (180°)", "مثلّثي مستوٍ (120°)"], e: "تترتّب 4 مناطق إلكترونية على شكل رباعي أوجه، ولا يوجد إلا ذرّتا هيدروجين: فالجزيء منحنٍ، والأزواج غير الرابطة تضيّق الزاوية." },
+      polar: { t: "القطبية", d: "في ورشة القطبية، اختر H₂O واجمع الأسهم.", q: "هل جزيء الماء قطبي؟", o: ["نعم", "لا", "فقط حين يكون ساخنًا"], e: "الأكسجين أكثر كهرسلبية من الهيدروجين، والشكل المنحني يمنع السهمين من التعادل: الماء قطبي (1,85 D)." },
+      forces: { t: "القوى بين الجزيئات", d: "في ورشة القوى، قارن الماء وH₂S بتغيير درجة الحرارة.", q: "يغلي الماء (18 g/mol) عند 100 °C وH₂S (34 g/mol) عند ‎−60 °C. لماذا؟", o: ["الماء يكوّن روابط هيدروجينية", "الماء أثقل", "الماء يحوي غاز الأكسجين"], e: "H₂S أثقل أيضًا، لكن الماء يكوّن روابط هيدروجينية أقوى بكثير: يلزم قدر أكبر من الطاقة لفصل جزيئاته." },
+      ice: { t: "الجليد يطفو", d: "قارن الماء السائل والجليد.", q: "لماذا يطفو الجليد على الماء؟", o: ["شبكة روابطه الهيدروجينية مفتوحة فهو أقلّ كثافة", "يحتوي على هواء", "أبرد فهو أخفّ"], e: "في الجليد تكوّن كل جزيئة 4 روابط هيدروجينية في شبكة سداسية مفتوحة: 0,917 g/cm³ مقابل 1,000 g/cm³ للماء السائل." },
+      dissolve: { t: "الذوبان", d: "في تجارب القطبية، جرّب الملح في الماء ثم في الهكسان الحلقي.", q: "لماذا يذوب الملح في الماء لا في الزيت؟", o: ["جزيئات الماء القطبية تحيط بالأيونات وتفصلها", "الملح ينصهر في الماء", "الزيت كثيف جدًّا"], e: "الجوانب δ− للماء تحيط بـNa⁺ والجوانب δ+ تحيط بـCl⁻ فتتفرّق الأيونات. والمذيب غير القطبي لا يستطيع ذلك." },
+      react: { t: "تحويل المادة", d: "في ورشة الجزيئات (الإيثين محمَّل)، افتح «التفاعلات» واجعل الإيثين يتفاعل مع H₂O.", q: "أي نوع من التفاعل يحوّل الإيثين + الماء إلى إيثانول؟", o: ["إضافة", "استبدال", "احتراق"], e: "تنفتح الرابطة الثنائية C=C ويتثبّت عليها H وOH: إنها إضافة. وهكذا يُصنَع الإيثانول صناعيًّا." },
+    } },
+};
+const pathLoad = () => { try { return JSON.parse(localStorage.getItem(PATH_KEY)) || {}; } catch (e) { return {}; } };
+const pathSave = (v) => { try { localStorage.setItem(PATH_KEY, JSON.stringify(v)); } catch (e) {} };
+function PathRun({ lang, onNav, pid }) {
+  const PP = PATHS[pid], PATH_STEPS = PP.steps, T = PP.txt(lang);
+  const pathSave = (v) => { try { localStorage.setItem(PP.key, JSON.stringify(v)); } catch (e) {} };
+  const [ans, setAns] = useState(() => pathLoadId(pid));
+  const first = PATH_STEPS.findIndex((s) => ans[s.k] === undefined);
+  const [open, setOpen] = useState(first < 0 ? PATH_STEPS.length - 1 : first);
+  const answer = (k, v) => { const n = { ...ans, [k]: v }; setAns(n); pathSave(n); };
+  const nOk = PATH_STEPS.filter((s) => ans[s.k] === 0).length, all = PATH_STEPS.every((s) => ans[s.k] !== undefined);
+  return (
+    <div className="cq-ti">
+      <p className="cq-mol-name">🧭 {T.title}</p>
+      <p className="cq-lab-intro">{T.intro}</p>
+      <div className="cq-lab-bar"><i style={{ width: `${(100 * PATH_STEPS.filter((s) => ans[s.k] !== undefined).length) / PATH_STEPS.length}%` }} /></div>
+      <ol className="cq-path">
+        {PATH_STEPS.map((st, i) => {
+          const S = T.s[st.k], a = ans[st.k], isOpen = open === i;
+          return (
+            <li key={st.k} className={"cq-path-step" + (a === 0 ? " ok" : a !== undefined ? " done" : "") + (isOpen ? " open" : "")}>
+              <button type="button" className="cq-path-head" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? -1 : i)}>
+                <span className="cq-lab-num" dir="ltr">{a === 0 ? "★" : i + 1}</span><span>{S.t}</span>
+              </button>
+              {isOpen && (
+                <div className="cq-path-body">
+                  <p className="cq-nz-txt">{S.d}</p>
+                  <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => onNav({ ...st.nav, path: { id: pid, i } })}>↗ {T.open}</button></div>
+                  <div className="cq-ch-pred"><p><b>{S.q}</b></p>
+                    <div className="cq-rx-row cq-mj-opts">{[0, 1, 2].map((j) => (j + i) % 3).map((k) => (
+                      <button key={k} type="button" data-k={k} disabled={a !== undefined} className={"cq-orb-btn" + (a === k ? " on" : "") + (a !== undefined && k === 0 ? " good" : "")} onClick={() => answer(st.k, k)}>{S.o[k]}</button>
+                    ))}</div>
+                    {a !== undefined && <><p className={"cq-mol-status " + (a === 0 ? "ok" : "hyp")}>{a === 0 ? T.ok : T.ko}</p><p className="cq-nz-txt">{S.e}</p>
+                      {i < PATH_STEPS.length - 1 && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => setOpen(i + 1)}>{T.step} {i + 2} →</button></div>}</>}
+                  </div>
+                </div>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      {all && <p className="cq-mol-status ok">🏁 {T.end} <span dir="ltr">({nOk}/{PATH_STEPS.length} ✓)</span></p>}
+      {Object.keys(ans).length > 0 && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => { setAns({}); pathSave({}); setOpen(0); }}>↺ {T.reset}</button></div>}
+    </div>
+  );
+}
+// Deuxième parcours : du carbone à la vie
+const PATH2_STEPS = [
+  { k: "c", nav: { space: "explore", z: 6 } },
+  { k: "ch4", nav: { space: "labo", lab: { which: "chem", chem: "lw", lw: "ch4" } } },
+  { k: "tet", nav: { space: "labo", lab: { which: "chem", chem: "vs", vs: { n: 4, m: 0, f: "CH₄" } } } },
+  { k: "iso", nav: { space: "labo", lab: { which: "chem", chem: "iso", sub: "con" } } },
+  { k: "chi", nav: { space: "labo", lab: { which: "chem", chem: "iso", sub: "chi" } } },
+  { k: "aa", nav: { space: "labo", lab: { which: "chem", chem: "aa", sub: "aa" } } },
+  { k: "prot", nav: { space: "labo", lab: { which: "chem", chem: "aa", sub: "lev" } } },
+  { k: "dna", nav: { space: "labo", lab: { which: "chem", chem: "na", sub: "ds" } } },
+  { k: "atp", nav: { space: "labo", lab: { which: "chem", chem: "gl", sub: "atp" } } },
+];
+const PATH2_TXT = {
+  fr: { title: "Du carbone à la vie", intro: "Un parcours en 9 étapes : pourquoi le carbone, avec ses 4 liaisons, peut construire des molécules sans fin, jusqu'aux protéines, à l'ADN et à l'énergie des cellules.",
+    end: "Parcours terminé ! Le carbone forme 4 liaisons orientées en tétraèdre ; il s'enchaîne, se ramifie et se replie en isomères innombrables, parfois chiraux. Avec l'hydrogène, l'oxygène, l'azote, le phosphore et le soufre, il construit les acides aminés, les protéines, l'ADN, les sucres, les graisses et l'ATP : la chimie du vivant.",
+    s: {
+      c: { t: "L'atome de carbone", d: "Ouvre l'atome de carbone (Z = 6) et regarde sa couche externe.", q: "Combien d'électrons de valence le carbone possède-t-il ?", o: ["4", "6", "2"], e: "2 électrons sur la première couche, 4 sur la deuxième : il lui en manque 4 pour avoir 8, il forme donc 4 liaisons." },
+      ch4: { t: "Quatre liaisons", d: "Dans l'atelier des liaisons, construis le méthane CH₄.", q: "Combien de liaisons le carbone forme-t-il dans CH₄ ?", o: ["4", "2", "6"], e: "Chacun de ses 4 électrons célibataires s'associe à celui d'un hydrogène : 4 doublets liants, l'octet est complet." },
+      tet: { t: "Le tétraèdre", d: "Regarde CH₄ en 3D : 4 atomes liés, aucun doublet non liant.", q: "Quel est l'angle entre deux liaisons C–H ?", o: ["109,5°", "90°", "120°"], e: "Les 4 doublets s'écartent au maximum : ils pointent vers les sommets d'un tétraèdre, à 109,5° les uns des autres. C'est la forme de base de toute la chimie organique." },
+      iso: { t: "Les isomères", d: "Dans l'atelier Isomères, choisis C₅H₁₂.", q: "Combien de molécules différentes ont la formule C₅H₁₂ ?", o: ["3", "1", "5"], e: "Pentane, 2-méthylbutane et 2,2-diméthylpropane : mêmes atomes, chaînes différentes, propriétés différentes. Le nombre d'isomères explose quand la chaîne s'allonge." },
+      chi: { t: "La chiralité", d: "Observe CHBrClF et son image dans un miroir.", q: "Un carbone lié à quatre groupes différents est…", o: ["asymétrique : la molécule est chirale", "plan", "instable"], e: "La molécule et son image miroir ne sont pas superposables, comme nos deux mains. Le vivant choisit presque toujours une seule des deux formes." },
+      aa: { t: "Les acides aminés", d: "Dans l'atelier Acides aminés, observe la charpente commune.", q: "Quel atome central porte le groupe amine, le groupe carboxyle, un H et la chaîne R ?", o: ["le carbone α", "un azote", "un oxygène"], e: "Le carbone α porte quatre groupes différents (sauf dans la glycine) : il est chiral, et les protéines n'utilisent que la forme L." },
+      prot: { t: "Les protéines", d: "Observe l'hélice α, puis chauffe-la.", q: "Quand une protéine est dénaturée par la chaleur, qu'est-ce qui reste intact ?", o: ["la séquence (liaisons peptidiques)", "l'hélice α", "toutes les liaisons hydrogène"], e: "Les liaisons hydrogène, faibles, se rompent ; les liaisons peptidiques, covalentes, restent. La séquence est conservée, mais la forme et la fonction sont perdues." },
+      dna: { t: "L'ADN", d: "Dans l'atelier ADN / ARN, écris une séquence et regarde le brin complémentaire.", q: "Combien de liaisons hydrogène relient G et C ?", o: ["3", "2", "1"], e: "G≡C : 3 liaisons hydrogène, A=T : 2. C'est cette complémentarité qui permet de copier l'information." },
+      atp: { t: "L'énergie", d: "Dépense et recharge des ATP.", q: "Quelle molécule sert de « monnaie d'énergie » dans la cellule ?", o: ["l'ATP", "le glucose", "l'ADN"], e: "Le glucose est le carburant, mais c'est l'ATP qui transporte l'énergie là où elle est utilisée : ATP → ADP + phosphate." },
+    } },
+  en: { title: "From carbon to life", intro: "A 9-step path: why carbon, with its 4 bonds, can build endless molecules, all the way to proteins, DNA and the energy of cells.",
+    end: "Path complete! Carbon forms 4 bonds pointing to the corners of a tetrahedron; it chains, branches and folds into countless isomers, sometimes chiral. With hydrogen, oxygen, nitrogen, phosphorus and sulfur, it builds amino acids, proteins, DNA, sugars, fats and ATP: the chemistry of life.",
+    s: {
+      c: { t: "The carbon atom", d: "Open the carbon atom (Z = 6) and look at its outer shell.", q: "How many valence electrons does carbon have?", o: ["4", "6", "2"], e: "2 electrons in the first shell, 4 in the second: it needs 4 more to have 8, so it forms 4 bonds." },
+      ch4: { t: "Four bonds", d: "In the bond workshop, build methane CH₄.", q: "How many bonds does carbon form in CH₄?", o: ["4", "2", "6"], e: "Each of its 4 unpaired electrons pairs with one from a hydrogen: 4 bonding pairs, the octet is complete." },
+      tet: { t: "The tetrahedron", d: "Look at CH₄ in 3D: 4 bonded atoms, no lone pair.", q: "What is the angle between two C–H bonds?", o: ["109.5°", "90°", "120°"], e: "The 4 pairs spread as far apart as possible: they point to the corners of a tetrahedron, 109.5° apart. This is the basic shape of all organic chemistry." },
+      iso: { t: "Isomers", d: "In the Isomers workshop, choose C₅H₁₂.", q: "How many different molecules have the formula C₅H₁₂?", o: ["3", "1", "5"], e: "Pentane, 2-methylbutane and 2,2-dimethylpropane: same atoms, different chains, different properties. The number of isomers explodes as the chain grows." },
+      chi: { t: "Chirality", d: "Look at CHBrClF and its mirror image.", q: "A carbon bonded to four different groups is…", o: ["asymmetric: the molecule is chiral", "flat", "unstable"], e: "The molecule and its mirror image cannot be superimposed, like our two hands. Living things almost always choose only one of the two forms." },
+      aa: { t: "Amino acids", d: "In the Amino acids workshop, look at the common frame.", q: "Which central atom carries the amine group, the carboxyl group, an H and the R chain?", o: ["the α carbon", "a nitrogen", "an oxygen"], e: "The α carbon carries four different groups (except in glycine): it is chiral, and proteins use only the L form." },
+      prot: { t: "Proteins", d: "Look at the α-helix, then heat it.", q: "When heat denatures a protein, what stays intact?", o: ["the sequence (peptide bonds)", "the α-helix", "all the hydrogen bonds"], e: "The weak hydrogen bonds break; the covalent peptide bonds stay. The sequence is kept, but the shape and function are lost." },
+      dna: { t: "DNA", d: "In the DNA / RNA workshop, write a sequence and look at the complementary strand.", q: "How many hydrogen bonds join G and C?", o: ["3", "2", "1"], e: "G≡C: 3 hydrogen bonds, A=T: 2. This complementarity is what allows information to be copied." },
+      atp: { t: "Energy", d: "Spend and recharge ATP.", q: "Which molecule is the cell's “energy currency”?", o: ["ATP", "glucose", "DNA"], e: "Glucose is the fuel, but ATP carries the energy to where it is used: ATP → ADP + phosphate." },
+    } },
+  ar: { title: "من الكربون إلى الحياة", intro: "مسار من 9 مراحل: لماذا يستطيع الكربون، بروابطه الأربع، أن يبني جزيئات لا تنتهي، وصولًا إلى البروتينات والـADN وطاقة الخلايا.",
+    end: "اكتمل المسار! يكوّن الكربون 4 روابط متّجهة نحو رؤوس رباعي أوجه؛ يتسلسل ويتفرّع وينطوي في متماكبات لا تُحصى، كيرالية أحيانًا. ومع الهيدروجين والأكسجين والنيتروجين والفوسفور والكبريت يبني الأحماض الأمينية والبروتينات والـADN والسكّريات والدهون والـATP: كيمياء الحياة.",
+    s: {
+      c: { t: "ذرّة الكربون", d: "افتح ذرّة الكربون (Z = 6) وانظر إلى طبقتها الخارجية.", q: "كم إلكترون تكافؤ للكربون؟", o: ["4", "6", "2"], e: "إلكترونان في الطبقة الأولى و4 في الثانية: ينقصه 4 ليبلغ 8، فيكوّن 4 روابط." },
+      ch4: { t: "أربع روابط", d: "في ورشة الروابط، ابنِ الميثان CH₄.", q: "كم رابطة يكوّن الكربون في CH₄؟", o: ["4", "2", "6"], e: "يتزاوج كلّ من إلكتروناته المنفردة الأربعة مع إلكترون هيدروجين: 4 أزواج رابطة، فتكتمل الثمانية." },
+      tet: { t: "رباعي الأوجه", d: "انظر إلى CH₄ ثلاثي الأبعاد: 4 ذرّات مرتبطة ولا زوج غير رابط.", q: "ما الزاوية بين رابطتين C–H؟", o: ["109,5°", "90°", "120°"], e: "تتباعد الأزواج الأربعة أقصى ما يمكن نحو رؤوس رباعي أوجه بزاوية 109,5°. إنه الشكل الأساسي للكيمياء العضوية كلّها." },
+      iso: { t: "المتماكبات", d: "في ورشة المتماكبات، اختر C₅H₁₂.", q: "كم جزيئًا مختلفًا له الصيغة C₅H₁₂؟", o: ["3", "1", "5"], e: "البنتان و2-ميثيل بيوتان و2,2-ثنائي ميثيل بروبان: الذرّات نفسها، سلاسل مختلفة، خصائص مختلفة. ويتضاعف عدد المتماكبات حين تطول السلسلة." },
+      chi: { t: "الكيرالية", d: "لاحظ CHBrClF وصورته في المرآة.", q: "الكربون المرتبط بأربع مجموعات مختلفة…", o: ["غير متناظر: الجزيء كيرالي", "مستوٍ", "غير مستقرّ"], e: "لا يمكن مطابقة الجزيء مع صورته المرآوية، كيدينا. والكائنات الحيّة تختار دائمًا تقريبًا أحد الشكلين فقط." },
+      aa: { t: "الأحماض الأمينية", d: "في ورشة الأحماض الأمينية، لاحظ الهيكل المشترك.", q: "أي ذرّة مركزية تحمل مجموعة الأمين ومجموعة الكربوكسيل وH والسلسلة R؟", o: ["الكربون α", "نيتروجين", "أكسجين"], e: "يحمل الكربون α أربع مجموعات مختلفة (إلا في الغليسين): فهو كيرالي، والبروتينات لا تستعمل إلا الشكل L." },
+      prot: { t: "البروتينات", d: "لاحظ الحلزون α ثم سخّنه.", q: "حين تفقد الحرارةُ البروتينَ طبيعته، ما الذي يبقى سليمًا؟", o: ["التسلسل (الروابط الببتيدية)", "الحلزون α", "كل الروابط الهيدروجينية"], e: "تنكسر الروابط الهيدروجينية الضعيفة، وتبقى الروابط الببتيدية التساهمية. يُحفظ التسلسل لكن الشكل والوظيفة يضيعان." },
+      dna: { t: "الـADN", d: "في ورشة ADN / ARN، اكتب تسلسلًا وانظر إلى السلسلة المكمّلة.", q: "كم رابطة هيدروجينية تربط G وC؟", o: ["3", "2", "1"], e: "G≡C: ثلاث روابط هيدروجينية، A=T: اثنتان. وهذا التكامل هو ما يتيح نسخ المعلومة." },
+      atp: { t: "الطاقة", d: "أنفق ATP ثم أعد شحنه.", q: "أي جزيء هو «عملة الطاقة» في الخلية؟", o: ["الـATP", "الغلوكوز", "الـADN"], e: "الغلوكوز هو الوقود، لكن الـATP هو الذي ينقل الطاقة إلى حيث تُستعمل: ATP → ADP + فوسفات." },
+    } },
+};
+// Troisième parcours : le sel et les ions
+const PATH3_STEPS = [
+  { k: "na", nav: { space: "explore", z: 11 } },
+  { k: "cl", nav: { space: "explore", z: 17 } },
+  { k: "ion", nav: { space: "labo", lab: { which: "chem", chem: "cb", sub: "ion" } } },
+  { k: "coul", nav: { space: "labo", lab: { which: "chem", chem: "cb", sub: "coul" } } },
+  { k: "crys", nav: { space: "labo", lab: { which: "chem", chem: "cb", sub: "ion" } } },
+  { k: "dis", nav: { space: "labo", lab: { which: "chem", chem: "po", sub: "exp" } } },
+  { k: "aq", nav: { space: "labo", lab: { which: "chem", chem: "cb", sub: "aq" } } },
+  { k: "rest", nav: { space: "labo", lab: { which: "chem", chem: "lp", sub: "nrv" } } },
+  { k: "ap", nav: { space: "labo", lab: { which: "chem", chem: "lp", sub: "nrv" } } },
+];
+const PATH3_TXT = {
+  fr: { title: "Le sel et les ions : du cristal aux nerfs", intro: "Un parcours en 9 étapes : comment le sodium et le chlore échangent un électron, forment un cristal, se dissolvent dans l'eau, conduisent le courant et portent les messages de nos nerfs.",
+    end: "Parcours terminé ! Le sodium cède un électron, le chlore le capte : les ions Na⁺ et Cl⁻ s'attirent selon la loi de Coulomb et s'empilent en cristal. L'eau, polaire, les sépare ; libres de bouger, ils conduisent le courant. Dans notre corps, les mêmes ions, répartis de part et d'autre des membranes, créent une tension et transmettent l'influx nerveux.",
+    s: {
+      na: { t: "L'atome de sodium", d: "Ouvre l'atome de sodium (Z = 11) et regarde sa couche externe.", q: "Combien d'électrons le sodium a-t-il sur sa couche externe ?", o: ["1", "7", "11"], e: "2 + 8 + 1 : un seul électron sur la troisième couche. En le perdant, le sodium garde une couche externe complète de 8 électrons." },
+      cl: { t: "L'atome de chlore", d: "Ouvre l'atome de chlore (Z = 17).", q: "Combien d'électrons manque-t-il au chlore pour compléter sa couche externe ?", o: ["1", "7", "2"], e: "2 + 8 + 7 : il en a 7, il lui en manque 1. Il capte facilement un électron." },
+      ion: { t: "Le transfert d'électron", d: "Dans l'atelier Charges et cristaux, ouvre « Liaison ionique ».", q: "Que forment le sodium et le chlore en réagissant ?", o: ["des ions Na⁺ et Cl⁻ qui s'attirent", "une molécule où ils partagent un doublet", "un alliage"], e: "Le sodium cède son électron au chlore : Na⁺ et Cl⁻ portent des charges opposées et s'attirent. C'est la liaison ionique." },
+      coul: { t: "La force entre les ions", d: "Avec la loi de Coulomb, fais varier la distance entre deux charges opposées.", q: "Si la distance entre deux charges double, la force…", o: ["est divisée par 4", "est divisée par 2", "ne change pas"], e: "F est proportionnelle à 1/r² : distance × 2, force ÷ 4. Très proches dans le cristal, les ions s'attirent très fort." },
+      crys: { t: "Le cristal", d: "Fais tourner le cristal de sel en 3D.", q: "Combien d'ions de charge opposée entourent chaque ion dans le sel ?", o: ["6", "2", "12"], e: "Chaque Na⁺ est entouré de 6 Cl⁻, et chaque Cl⁻ de 6 Na⁺. Il n'y a pas de molécule NaCl isolée : c'est un empilement géant d'ions." },
+      dis: { t: "La dissolution", d: "Dans les expériences de polarité, mets le sel dans l'eau puis dans le cyclohexane.", q: "Quelle partie de la molécule d'eau se tourne vers l'ion Na⁺ ?", o: ["l'oxygène (δ−)", "les hydrogènes (δ+)", "aucune : l'eau ne s'oriente pas"], e: "Na⁺ attire le côté négatif de l'eau, l'oxygène ; Cl⁻ attire les hydrogènes. Entourés d'eau, les ions quittent le cristal : ils sont hydratés." },
+      aq: { t: "Le courant dans l'eau", d: "Dans « Ions dans l'eau », teste l'eau pure, l'eau sucrée et l'eau salée.", q: "Pourquoi l'eau salée conduit-elle le courant, et pas l'eau sucrée ?", o: ["elle contient des ions libres de se déplacer", "le sel est un métal", "l'eau sucrée est trop épaisse"], e: "Le sel se sépare en ions mobiles ; le sucre reste en molécules neutres. Dans un liquide, le courant est un déplacement d'ions." },
+      rest: { t: "Les ions dans les nerfs", d: "Dans l'atelier Lipides, ouvre « Ions et nerfs » et observe le tableau des concentrations.", q: "Au repos, quel ion est le plus concentré à l'intérieur de la cellule ?", o: ["K⁺", "Na⁺", "Cl⁻"], e: "Dedans, beaucoup de K⁺ (≈ 140 mmol/L) ; dehors, beaucoup de Na⁺ (≈ 145 mmol/L). La membrane laisse surtout fuir K⁺ : l'intérieur devient négatif (≈ −70 mV)." },
+      ap: { t: "L'influx nerveux", d: "Envoie un stimulus, puis bloque les canaux Na⁺ et recommence.", q: "Pendant l'influx nerveux, quel ion entre en premier dans la cellule ?", o: ["Na⁺", "K⁺", "Cl⁻"], e: "Les canaux Na⁺ s'ouvrent : Na⁺ entre et l'intérieur devient positif. Puis K⁺ sort et la tension redescend. Le message nerveux est une vague d'ions qui avance le long du nerf." },
+    } },
+  en: { title: "Salt and ions: from crystal to nerves", intro: "A 9-step path: how sodium and chlorine swap an electron, form a crystal, dissolve in water, conduct current and carry the messages of our nerves.",
+    end: "Path complete! Sodium gives up an electron, chlorine takes it: Na⁺ and Cl⁻ ions attract according to Coulomb's law and stack into a crystal. Polar water pulls them apart; free to move, they conduct current. In our body, the same ions, spread across membranes, create a voltage and carry the nerve impulse.",
+    s: {
+      na: { t: "The sodium atom", d: "Open the sodium atom (Z = 11) and look at its outer shell.", q: "How many electrons does sodium have in its outer shell?", o: ["1", "7", "11"], e: "2 + 8 + 1: a single electron in the third shell. By losing it, sodium is left with a full outer shell of 8 electrons." },
+      cl: { t: "The chlorine atom", d: "Open the chlorine atom (Z = 17).", q: "How many electrons does chlorine lack to complete its outer shell?", o: ["1", "7", "2"], e: "2 + 8 + 7: it has 7 and lacks 1. It readily picks up an electron." },
+      ion: { t: "Electron transfer", d: "In the Charges and crystals workshop, open “Ionic bonding”.", q: "What do sodium and chlorine form when they react?", o: ["Na⁺ and Cl⁻ ions that attract each other", "a molecule sharing a pair", "an alloy"], e: "Sodium gives its electron to chlorine: Na⁺ and Cl⁻ carry opposite charges and attract. This is ionic bonding." },
+      coul: { t: "The force between ions", d: "With Coulomb's law, change the distance between two opposite charges.", q: "If the distance between two charges doubles, the force…", o: ["is divided by 4", "is divided by 2", "does not change"], e: "F is proportional to 1/r²: distance × 2, force ÷ 4. Very close together in the crystal, the ions attract very strongly." },
+      crys: { t: "The crystal", d: "Rotate the salt crystal in 3D.", q: "How many oppositely charged ions surround each ion in salt?", o: ["6", "2", "12"], e: "Each Na⁺ is surrounded by 6 Cl⁻, and each Cl⁻ by 6 Na⁺. There is no separate NaCl molecule: it is a giant stack of ions." },
+      dis: { t: "Dissolving", d: "In the polarity experiments, put salt in water then in cyclohexane.", q: "Which part of the water molecule turns towards the Na⁺ ion?", o: ["the oxygen (δ−)", "the hydrogens (δ+)", "neither: water does not orient"], e: "Na⁺ attracts the negative side of water, the oxygen; Cl⁻ attracts the hydrogens. Surrounded by water, the ions leave the crystal: they are hydrated." },
+      aq: { t: "Current in water", d: "In “Ions in water”, test pure water, sugar water and salt water.", q: "Why does salt water conduct current but sugar water does not?", o: ["it contains ions free to move", "salt is a metal", "sugar water is too thick"], e: "Salt splits into mobile ions; sugar stays as neutral molecules. In a liquid, current is a movement of ions." },
+      rest: { t: "Ions in nerves", d: "In the Lipids workshop, open “Ions and nerves” and look at the concentration table.", q: "At rest, which ion is most concentrated inside the cell?", o: ["K⁺", "Na⁺", "Cl⁻"], e: "Inside, lots of K⁺ (≈ 140 mmol/L); outside, lots of Na⁺ (≈ 145 mmol/L). The membrane mostly lets K⁺ leak out: the inside becomes negative (≈ −70 mV)." },
+      ap: { t: "The nerve impulse", d: "Send a stimulus, then block the Na⁺ channels and try again.", q: "During a nerve impulse, which ion enters the cell first?", o: ["Na⁺", "K⁺", "Cl⁻"], e: "Na⁺ channels open: Na⁺ enters and the inside becomes positive. Then K⁺ leaves and the voltage falls back. The nerve message is a wave of ions travelling along the nerve." },
+    } },
+  ar: { title: "الملح والأيونات: من البلّورة إلى الأعصاب", intro: "مسار من 9 مراحل: كيف يتبادل الصوديوم والكلور إلكترونًا، ويكوّنان بلّورة، ويذوبان في الماء، ويوصلان التيار، وينقلان رسائل أعصابنا.",
+    end: "اكتمل المسار! يتخلّى الصوديوم عن إلكترون ويلتقطه الكلور: تتجاذب أيونات Na⁺ وCl⁻ وفق قانون كولوم وتتراصّ في بلّورة. يفصلها الماء القطبي؛ وحين تتحرّر توصل التيار. وفي أجسامنا، تُحدث الأيونات نفسها، الموزّعة على جانبي الأغشية، جهدًا كهربائيًّا وتنقل السيالة العصبية.",
+    s: {
+      na: { t: "ذرّة الصوديوم", d: "افتح ذرّة الصوديوم (Z = 11) وانظر إلى طبقتها الخارجية.", q: "كم إلكترونًا في الطبقة الخارجية للصوديوم؟", o: ["1", "7", "11"], e: "2 + 8 + 1: إلكترون وحيد في الطبقة الثالثة. حين يفقده يبقى للصوديوم طبقة خارجية مكتملة بثمانية إلكترونات." },
+      cl: { t: "ذرّة الكلور", d: "افتح ذرّة الكلور (Z = 17).", q: "كم إلكترونًا ينقص الكلور لتكتمل طبقته الخارجية؟", o: ["1", "7", "2"], e: "2 + 8 + 7: لديه 7 وينقصه 1. فهو يلتقط إلكترونًا بسهولة." },
+      ion: { t: "انتقال الإلكترون", d: "في ورشة الشحنات والبلّورات، افتح «الرابطة الأيونية».", q: "ماذا يكوّن الصوديوم والكلور حين يتفاعلان؟", o: ["أيونات Na⁺ وCl⁻ تتجاذب", "جزيئًا يتشاركان فيه زوجًا", "سبيكة"], e: "يعطي الصوديوم إلكترونه للكلور: يحمل Na⁺ وCl⁻ شحنتين متعاكستين فيتجاذبان. هذه هي الرابطة الأيونية." },
+      coul: { t: "القوّة بين الأيونات", d: "باستعمال قانون كولوم، غيّر المسافة بين شحنتين متعاكستين.", q: "إذا تضاعفت المسافة بين شحنتين، فإن القوّة…", o: ["تُقسَم على 4", "تُقسَم على 2", "لا تتغيّر"], e: "تتناسب F مع 1/r²: المسافة × 2، القوّة ÷ 4. ولأن الأيونات متقاربة جدًّا في البلّورة فهي تتجاذب بقوّة كبيرة." },
+      crys: { t: "البلّورة", d: "أدِر بلّورة الملح ثلاثية الأبعاد.", q: "كم أيونًا ذا شحنة معاكسة يحيط بكل أيون في الملح؟", o: ["6", "2", "12"], e: "يحيط بكل Na⁺ ستّة Cl⁻، وبكل Cl⁻ ستّة Na⁺. لا يوجد جزيء NaCl منفرد: إنه تراصّ هائل من الأيونات." },
+      dis: { t: "الذوبان", d: "في تجارب القطبية، ضع الملح في الماء ثم في الهكسان الحلقي.", q: "أي جزء من جزيء الماء يتّجه نحو أيون Na⁺؟", o: ["الأكسجين (δ−)", "الهيدروجينان (δ+)", "لا شيء: الماء لا يتوجّه"], e: "يجذب Na⁺ الجانب السالب من الماء أي الأكسجين، ويجذب Cl⁻ الهيدروجينين. وحين يحيط بها الماء تغادر الأيونات البلّورة: إنها مُميَّهة." },
+      aq: { t: "التيار في الماء", d: "في «الأيونات في الماء»، جرّب الماء النقي والماء المحلّى والماء المالح.", q: "لماذا يوصل الماء المالح التيار ولا يوصله الماء المحلّى؟", o: ["لأنه يحتوي على أيونات حرّة الحركة", "لأن الملح فلزّ", "لأن الماء المحلّى كثيف جدًّا"], e: "ينفصل الملح إلى أيونات متحرّكة، ويبقى السكّر جزيئات متعادلة. التيار في السائل هو حركة أيونات." },
+      rest: { t: "الأيونات في الأعصاب", d: "في ورشة الدهون، افتح «الأيونات والأعصاب» ولاحظ جدول التراكيز.", q: "في الراحة، أي أيون هو الأكثر تركيزًا داخل الخلية؟", o: ["K⁺", "Na⁺", "Cl⁻"], e: "في الداخل كثير من K⁺ (≈ 140 mmol/L)، وفي الخارج كثير من Na⁺ (≈ 145 mmol/L). يسمح الغشاء بتسرّب K⁺ أساسًا: فيصبح الداخل سالبًا (≈ ‎−70 mV)." },
+      ap: { t: "السيالة العصبية", d: "أرسل منبّهًا، ثم احجب قنوات Na⁺ وأعد المحاولة.", q: "أثناء السيالة العصبية، أي أيون يدخل الخلية أوّلًا؟", o: ["Na⁺", "K⁺", "Cl⁻"], e: "تنفتح قنوات Na⁺ فيدخل Na⁺ ويصبح الداخل موجبًا. ثم يخرج K⁺ فينخفض الجهد. الرسالة العصبية موجة من الأيونات تتقدّم على طول العصب." },
+    } },
+};
+// Quatrième parcours : du CO₂ à notre assiette
+const PATH4_STEPS = [
+  { k: "air", nav: { space: "labo", lab: { which: "chem", chem: "cy", sub: "c" } } },
+  { k: "photo", nav: { space: "labo", lab: { which: "chem", chem: "cy", sub: "c" } } },
+  { k: "glu", nav: { space: "labo", lab: { which: "chem", chem: "gl", sub: "glu" } } },
+  { k: "starch", nav: { space: "labo", lab: { which: "chem", chem: "gl", sub: "poly" } } },
+  { k: "atp", nav: { space: "labo", lab: { which: "chem", chem: "gl", sub: "atp" } } },
+  { k: "n2", nav: { space: "labo", lab: { which: "chem", chem: "cy", sub: "n" } } },
+  { k: "cowpea", nav: { space: "labo", lab: { which: "chem", chem: "cy", sub: "n" } } },
+  { k: "aa", nav: { space: "labo", lab: { which: "chem", chem: "aa", sub: "aa" } } },
+  { k: "pep", nav: { space: "labo", lab: { which: "chem", chem: "aa", sub: "pep" } } },
+  { k: "back", nav: { space: "labo", lab: { which: "chem", chem: "cy", sub: "co2" } } },
+];
+const PATH4_TXT = {
+  fr: { title: "Du CO₂ à notre assiette", intro: "Un parcours en 10 étapes : comment le carbone de l'air et l'azote fixé dans le sol deviennent le mil, le niébé et les protéines de notre repas, puis retournent dans l'air.",
+    end: "Parcours terminé ! La plante capte le CO₂ de l'air et, avec la lumière, en fait du glucose, stocké en amidon. Nos cellules brûlent ce glucose pour fabriquer de l'ATP et rejettent le CO₂. L'azote de l'air, fixé par les bactéries du niébé, entre dans les acides aminés, reliés en protéines. Chaque atome de notre repas a déjà fait le tour du monde, et il repartira.",
+    s: {
+      air: { t: "Le carbone de l'air", d: "Dans l'atelier Cycles, onglet Carbone, touche le réservoir « Atmosphère ».", q: "D'où vient le carbone qui constitue une plante de mil ?", o: ["du CO₂ de l'air", "des minéraux du sol", "de l'eau de pluie"], e: "Presque toute la matière sèche d'une plante vient du CO₂ de l'air ; le sol apporte l'eau et quelques minéraux (azote, phosphore, potassium…)." },
+      photo: { t: "La photosynthèse", d: "Touche l'échange « Photosynthèse ».", q: "Quel gaz la photosynthèse rejette-t-elle ?", o: ["le dioxygène O₂", "le dioxyde de carbone CO₂", "le diazote N₂"], e: "6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂ : l'oxygène que nous respirons vient de la photosynthèse, et ses atomes viennent de l'eau." },
+      glu: { t: "Le glucose", d: "Dans Glucides et ATP, observe le glucose en chaîne ouverte puis en cycle.", q: "Combien d'atomes de carbone le glucose contient-il ?", o: ["6", "12", "5"], e: "C₆H₁₂O₆ : six carbones. Dans l'eau, il se referme surtout en un cycle de cinq carbones et un oxygène." },
+      starch: { t: "L'amidon des grains", d: "Ouvre « Polysaccharides ».", q: "Sous quelle forme le mil stocke-t-il le glucose dans ses grains ?", o: ["l'amidon", "la cellulose", "l'ATP"], e: "L'amidon est une longue chaîne de glucoses que nos enzymes savent couper. La cellulose, faite elle aussi de glucose, forme les parois des cellules et nous ne la digérons pas." },
+      atp: { t: "L'énergie du repas", d: "Ouvre « ATP et énergie ».", q: "Que produit la respiration cellulaire, à partir du glucose, pour faire fonctionner la cellule ?", o: ["de l'ATP", "de l'amidon", "du diazote"], e: "C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O libère l'énergie, récupérée sous forme d'ATP : environ 30 ATP par glucose." },
+      n2: { t: "L'azote de l'air", d: "Dans l'onglet Azote, regarde l'atome sous forme N₂.", q: "Pourquoi les plantes ne peuvent-elles pas utiliser directement l'azote de l'air ?", o: ["la triple liaison N≡N est très difficile à casser", "l'air ne contient presque pas d'azote", "l'azote est toxique pour elles"], e: "L'air contient 78 % de N₂, mais la triple liaison N≡N est l'une des plus solides de la chimie : il faut une enzyme spéciale ou un procédé industriel pour la rompre." },
+      cowpea: { t: "Le niébé", d: "Choisis « Fixation par des bactéries ».", q: "Comment le niébé enrichit-il le sol en azote ?", o: ["des bactéries de ses racines fixent l'azote de l'air", "il absorbe l'azote de la pluie", "ses feuilles captent l'azote par photosynthèse"], e: "Les bactéries Rhizobium, logées dans les nodosités des racines, transforment N₂ en ammoniac grâce à la nitrogénase. Après la récolte, le sol est plus riche pour le mil." },
+      aa: { t: "Les acides aminés", d: "Dans l'atelier Acides aminés, observe la charpente commune.", q: "Dans un acide aminé, où se trouve l'azote ?", o: ["dans le groupe amine –NH₂", "dans le groupe carboxyle –COOH", "dans la chaîne carbonée seulement"], e: "Chaque acide aminé porte un groupe amine –NH₂ et un groupe carboxyle –COOH sur le même carbone α ; c'est par là que l'azote du sol entre dans nos protéines." },
+      pep: { t: "Les protéines", d: "Dans « Peptides », relie plusieurs acides aminés.", q: "Quand deux acides aminés se relient par une liaison peptidique, que libèrent-ils ?", o: ["une molécule d'eau", "du dioxygène", "du dioxyde de carbone"], e: "Le –COOH de l'un réagit avec le –NH₂ de l'autre : c'est une condensation, qui libère H₂O. La digestion fait l'inverse : une hydrolyse." },
+      back: { t: "Retour à l'air", d: "Dans « Bilan du CO₂ », regarde ce que devient le carbone émis.", q: "Que devient le carbone du glucose que nous mangeons ?", o: ["nous l'expirons sous forme de CO₂", "il reste pour toujours dans notre corps", "il devient de l'azote"], e: "Par la respiration, il retourne à l'air sous forme de CO₂, où une plante pourra le capter à nouveau : le cycle est bouclé." },
+    } },
+  en: { title: "From CO₂ to our plate", intro: "A 10-step path: how carbon from the air and nitrogen fixed in the soil become the millet, cowpeas and proteins of our meal, then return to the air.",
+    end: "Path complete! The plant takes CO₂ from the air and, with light, turns it into glucose, stored as starch. Our cells burn this glucose to make ATP and release the CO₂. Nitrogen from the air, fixed by cowpea bacteria, enters amino acids, linked into proteins. Every atom in our meal has already travelled around the world, and it will set off again.",
+    s: {
+      air: { t: "Carbon from the air", d: "In the Cycles workshop, Carbon tab, tap the “Atmosphere” reservoir.", q: "Where does the carbon that makes up a millet plant come from?", o: ["from CO₂ in the air", "from soil minerals", "from rainwater"], e: "Almost all of a plant's dry matter comes from CO₂ in the air; the soil supplies water and some minerals (nitrogen, phosphorus, potassium…)." },
+      photo: { t: "Photosynthesis", d: "Tap the “Photosynthesis” exchange.", q: "Which gas does photosynthesis release?", o: ["oxygen O₂", "carbon dioxide CO₂", "nitrogen N₂"], e: "6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂: the oxygen we breathe comes from photosynthesis, and its atoms come from water." },
+      glu: { t: "Glucose", d: "In Carbohydrates and ATP, look at glucose as an open chain then as a ring.", q: "How many carbon atoms does glucose contain?", o: ["6", "12", "5"], e: "C₆H₁₂O₆: six carbons. In water it mostly closes into a ring of five carbons and one oxygen." },
+      starch: { t: "Starch in grains", d: "Open “Polysaccharides”.", q: "In what form does millet store glucose in its grains?", o: ["starch", "cellulose", "ATP"], e: "Starch is a long chain of glucose units that our enzymes can cut. Cellulose, also made of glucose, forms cell walls and we cannot digest it." },
+      atp: { t: "The energy of the meal", d: "Open “ATP and energy”.", q: "What does cellular respiration make from glucose to power the cell?", o: ["ATP", "starch", "nitrogen"], e: "C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O releases energy, captured as ATP: about 30 ATP per glucose." },
+      n2: { t: "Nitrogen from the air", d: "In the Nitrogen tab, look at the atom as N₂.", q: "Why can plants not use nitrogen from the air directly?", o: ["the N≡N triple bond is very hard to break", "air contains almost no nitrogen", "nitrogen is toxic to them"], e: "Air is 78% N₂, but the N≡N triple bond is one of the strongest in chemistry: a special enzyme or an industrial process is needed to break it." },
+      cowpea: { t: "Cowpea", d: "Choose “Fixation by bacteria”.", q: "How does cowpea enrich the soil with nitrogen?", o: ["bacteria in its roots fix nitrogen from the air", "it absorbs nitrogen from rain", "its leaves capture nitrogen by photosynthesis"], e: "Rhizobium bacteria, housed in root nodules, turn N₂ into ammonia using nitrogenase. After harvest, the soil is richer for the millet." },
+      aa: { t: "Amino acids", d: "In the Amino acids workshop, look at the common frame.", q: "Where is the nitrogen in an amino acid?", o: ["in the amine group –NH₂", "in the carboxyl group –COOH", "only in the carbon chain"], e: "Each amino acid carries an amine group –NH₂ and a carboxyl group –COOH on the same α carbon; this is how soil nitrogen enters our proteins." },
+      pep: { t: "Proteins", d: "In “Peptides”, link several amino acids.", q: "When two amino acids join by a peptide bond, what do they release?", o: ["a water molecule", "oxygen", "carbon dioxide"], e: "The –COOH of one reacts with the –NH₂ of the other: a condensation that releases H₂O. Digestion does the reverse: a hydrolysis." },
+      back: { t: "Back to the air", d: "In “CO₂ budget”, see what becomes of emitted carbon.", q: "What becomes of the carbon in the glucose we eat?", o: ["we breathe it out as CO₂", "it stays in our body forever", "it becomes nitrogen"], e: "Through respiration it returns to the air as CO₂, where a plant can capture it again: the cycle is closed." },
+    } },
+  ar: { title: "من CO₂ إلى طبقنا", intro: "مسار من 10 مراحل: كيف يصير كربون الهواء والنيتروجين المثبَّت في التربة دخنًا ولوبيا وبروتينات في وجبتنا، ثم يعودان إلى الهواء.",
+    end: "اكتمل المسار! تلتقط النبتة CO₂ من الهواء وتحوّله بالضوء إلى غلوكوز يُخزَّن نشًا. وتحرق خلايانا هذا الغلوكوز لتصنع ATP وتطرح CO₂. والنيتروجين الجوّي، الذي تثبّته بكتيريا اللوبيا، يدخل في الأحماض الأمينية التي ترتبط بروتينات. كل ذرّة في وجبتنا جالت العالم من قبل، وستنطلق من جديد.",
+    s: {
+      air: { t: "كربون الهواء", d: "في ورشة الدورات، تبويب الكربون، المس خزّان «الغلاف الجوّي».", q: "من أين يأتي الكربون الذي تتكوّن منه نبتة الدخن؟", o: ["من CO₂ الهواء", "من معادن التربة", "من ماء المطر"], e: "تأتي كل المادة الجافّة للنبتة تقريبًا من CO₂ الهواء؛ وتوفّر التربة الماء وبعض المعادن (النيتروجين والفوسفور والبوتاسيوم…)." },
+      photo: { t: "التركيب الضوئي", d: "المس تبادل «التركيب الضوئي».", q: "أي غاز يطلقه التركيب الضوئي؟", o: ["ثنائي الأكسجين O₂", "ثنائي أكسيد الكربون CO₂", "ثنائي النيتروجين N₂"], e: "6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂: الأكسجين الذي نتنفّسه يأتي من التركيب الضوئي، وذرّاته تأتي من الماء." },
+      glu: { t: "الغلوكوز", d: "في «السكّريات وATP»، لاحظ الغلوكوز سلسلةً مفتوحة ثم حلقة.", q: "كم ذرّة كربون في الغلوكوز؟", o: ["6", "12", "5"], e: "C₆H₁₂O₆: ستّ ذرّات كربون. وفي الماء ينغلق غالبًا في حلقة من خمس ذرّات كربون وذرّة أكسجين." },
+      starch: { t: "نشا الحبوب", d: "افتح «السكّريات المتعدّدة».", q: "على أي شكل يخزّن الدخن الغلوكوز في حبوبه؟", o: ["النشا", "السليلوز", "الـATP"], e: "النشا سلسلة طويلة من الغلوكوز تعرف إنزيماتنا كيف تقطعها. أما السليلوز، المكوّن من الغلوكوز أيضًا، فيكوّن جدران الخلايا ولا نهضمه." },
+      atp: { t: "طاقة الوجبة", d: "افتح «ATP والطاقة».", q: "ماذا ينتج التنفّس الخلوي من الغلوكوز لتشغيل الخلية؟", o: ["ATP", "النشا", "ثنائي النيتروجين"], e: "C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O يحرّر الطاقة التي تُلتقَط على شكل ATP: نحو 30 ATP لكل غلوكوز." },
+      n2: { t: "نيتروجين الهواء", d: "في تبويب النيتروجين، انظر إلى الذرّة على شكل N₂.", q: "لماذا لا تستطيع النباتات استعمال نيتروجين الهواء مباشرة؟", o: ["الرابطة الثلاثية N≡N صعبة الكسر جدًّا", "الهواء لا يكاد يحتوي على نيتروجين", "النيتروجين سامّ لها"], e: "يحتوي الهواء على 78 % من N₂، لكن الرابطة الثلاثية N≡N من أمتن روابط الكيمياء: يلزم إنزيم خاص أو طريقة صناعية لكسرها." },
+      cowpea: { t: "اللوبيا", d: "اختر «تثبيت بالبكتيريا».", q: "كيف تُغني اللوبيا التربة بالنيتروجين؟", o: ["بكتيريا جذورها تثبّت نيتروجين الهواء", "تمتصّ النيتروجين من المطر", "تلتقط أوراقها النيتروجين بالتركيب الضوئي"], e: "تحوّل بكتيريا الريزوبيوم، الساكنة في عُقَد الجذور، N₂ إلى أمونيا بفضل النيتروجيناز. وبعد الحصاد تصير التربة أغنى للدخن." },
+      aa: { t: "الأحماض الأمينية", d: "في ورشة الأحماض الأمينية، لاحظ الهيكل المشترك.", q: "أين يوجد النيتروجين في الحمض الأميني؟", o: ["في مجموعة الأمين ‎–NH₂", "في مجموعة الكربوكسيل ‎–COOH", "في السلسلة الكربونية فقط"], e: "يحمل كل حمض أميني مجموعة أمين ‎–NH₂ ومجموعة كربوكسيل ‎–COOH على الكربون α نفسه؛ ومن هنا يدخل نيتروجين التربة في بروتيناتنا." },
+      pep: { t: "البروتينات", d: "في «الببتيدات»، اربط عدّة أحماض أمينية.", q: "حين يرتبط حمضان أمينيان برابطة ببتيدية، ماذا يطلقان؟", o: ["جزيء ماء", "ثنائي الأكسجين", "ثنائي أكسيد الكربون"], e: "يتفاعل ‎–COOH لأحدهما مع ‎–NH₂ للآخر: إنه تكاثف يطلق H₂O. والهضم يفعل العكس: حلمهة." },
+      back: { t: "العودة إلى الهواء", d: "في «ميزانية CO₂»، انظر ماذا يصير الكربون المنبعث.", q: "ماذا يصير كربون الغلوكوز الذي نأكله؟", o: ["نزفره على شكل CO₂", "يبقى في أجسامنا إلى الأبد", "يصير نيتروجينًا"], e: "بالتنفّس يعود إلى الهواء على شكل CO₂ حيث يمكن لنبتة أن تلتقطه من جديد: فتكتمل الدورة." },
+    } },
+};
+const PATHS = { water: { steps: PATH_STEPS, key: "cq:path", txt: (lang) => PATH_TXT[lang] || PATH_TXT.fr, icon: "💧" }, carbon: { steps: PATH2_STEPS, key: "cq:path:carbon", txt: (lang) => ({ ...(PATH_TXT[lang] || PATH_TXT.fr), ...(PATH2_TXT[lang] || PATH2_TXT.fr) }), icon: "🌱" }, salt: { steps: PATH3_STEPS, key: "cq:path:salt", txt: (lang) => ({ ...(PATH_TXT[lang] || PATH_TXT.fr), ...(PATH3_TXT[lang] || PATH3_TXT.fr) }), icon: "🧂" }, plate: { steps: PATH4_STEPS, key: "cq:path:plate", txt: (lang) => ({ ...(PATH_TXT[lang] || PATH_TXT.fr), ...(PATH4_TXT[lang] || PATH4_TXT.fr) }), icon: "🌾" } };
+const pathLoadId = (id) => { try { return JSON.parse(localStorage.getItem(PATHS[id].key)) || {}; } catch (e) { return {}; } };
+function PathLab({ lang, onNav, init }) {
+  const [pid, setPid] = useState(init && PATHS[init] ? init : "water");
+  const [prog] = useState(() => Object.fromEntries(Object.keys(PATHS).map((id) => [id, Object.keys(pathLoadId(id)).length])));
+  return (
+    <div>
+      <div className="cq-path-pick">{Object.keys(PATHS).map((id) => { const P = PATHS[id], T = P.txt(lang); return (
+        <button key={id} type="button" className={"cq-path-card" + (pid === id ? " on" : "")} aria-pressed={pid === id} onClick={() => setPid(id)}>
+          <span>{P.icon}</span><b>{T.title}</b><small dir="ltr">{prog[id]}/{P.steps.length}</small>
+        </button>); })}</div>
+      <PathRun key={pid} lang={lang} onNav={onNav} pid={pid} />
+    </div>
+  );
+}
+
+function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, onBuild, onMol, onModel, onNav }) {
   const [which, setWhich] = useState((init && init.which) || "atom");  // atom | table | nuc
   const LABX = which === "atom" ? LAB : LAB_TABLE;
   const [cur, setCur] = useState(null);       // index de l'activité ouverte
@@ -7468,10 +11312,12 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
   return (
     <section className="cq-lab" ref={panelRef} aria-labelledby="cq-lab-h">
       <div className="cq-lab-head">
-        <h2 id="cq-lab-h" className="cq-lab-h">{which === "atom" ? L.labTitle : which === "table" ? L.labTitle2 : which === "chem" ? L.ceTitle : which === "inv" ? L.invTitle : L.labTitle3}</h2>
-        {which !== "nuc" && which !== "chem" && which !== "inv" && <span className="cq-lab-prog" dir="ltr">{nDone} / {LABX.length} ★</span>}
+        <h2 id="cq-lab-h" className="cq-lab-h">{which === "atom" ? L.labTitle : which === "table" ? L.labTitle2 : which === "chem" ? L.ceTitle : which === "inv" ? L.invTitle : which === "path" ? (PATH_TXT[lang] || PATH_TXT.fr).tab : L.labTitle3}</h2>
+        {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && <span className="cq-lab-prog" dir="ltr">{nDone} / {LABX.length} ★</span>}
       </div>
       <div className="cq-lab-tabs" role="tablist">
+        <button type="button" role="tab" aria-selected={which === "path"} className={"cq-lab-tab" + (which === "path" ? " on" : "")}
+                onClick={() => { setWhich("path"); setCur(null); }}>🧭 {(PATH_TXT[lang] || PATH_TXT.fr).tab}</button>
         <button type="button" role="tab" aria-selected={which === "atom"} className={"cq-lab-tab" + (which === "atom" ? " on" : "")}
                 onClick={() => { setWhich("atom"); setCur(null); }}>⚛ {L.labAtom} <span dir="ltr">{nAtom}/{LAB.length}</span></button>
         <button type="button" role="tab" aria-selected={which === "table"} className={"cq-lab-tab" + (which === "table" ? " on" : "")}
@@ -7483,12 +11329,13 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
         <button type="button" role="tab" aria-selected={which === "chem"} className={"cq-lab-tab" + (which === "chem" ? " on" : "")}
                 onClick={() => { setWhich("chem"); setCur(null); }}>⚗ {L.labChem}</button>
       </div>
-      {which === "chem" && <ChemLab L={L} lang={lang} onMol={onMol} />}
+      {which === "path" && <PathLab lang={lang} onNav={onNav} init={init && init.which === "path" ? init.pid : null} />}
+      {which === "chem" && <ChemLab L={L} lang={lang} onMol={onMol} onNav={onNav} init={init && init.which === "chem" ? init : null} />}
       {which === "inv" && <InvPanel L={L} lang={lang} onModel={onModel} />}
       {which === "nuc" && <ReactorBench L={L} lang={lang} onLoad={onLoad} init={init} onBuild={onBuild} />}
-      {which !== "nuc" && which !== "chem" && which !== "inv" && <div className="cq-lab-bar"><i style={{ width: `${(100 * nDone) / LABX.length}%` }} /></div>}
+      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && <div className="cq-lab-bar"><i style={{ width: `${(100 * nDone) / LABX.length}%` }} /></div>}
 
-      {which !== "nuc" && which !== "chem" && which !== "inv" && !act && (
+      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && !act && (
         <>
           <p className="cq-lab-intro">{which === "atom" ? L.labIntro : L.labIntro2}</p>
           <ol className="cq-lab-list">
@@ -7797,8 +11644,32 @@ const MOLLIB = (() => {
   def("acetamide", "éthanamide", "ethanamide", "الإيثاناميد", [["C", 0, 0], ["C", 0.87, -0.5], ["N", 1.74, 0], ["O", 0.87, -1.5]], [[0, 1], [1, 2], [1, 3, 2]]);
   def("acetonitrile", "éthanenitrile", "ethanenitrile", "الإيثان نتريل", [["C", 0, 0], ["C", 1, 0], ["N", 1.85, 0]], [[0, 1], [1, 2, 3]]);
   def("ch3cl", "chlorométhane", "chloromethane", "كلوروميثان", [["C", 0, 0], ["Cl", 1, 0]], [[0, 1]]);
+  def("ch2cl2", "dichlorométhane", "dichloromethane", "ثنائي كلوروميثان", [["C", 0, 0], ["Cl", 1, 0], ["Cl", 0, -1]], [[0, 1], [0, 2]]);
+  def("chcl3", "trichlorométhane (chloroforme)", "trichloromethane (chloroform)", "ثلاثي كلوروميثان (الكلوروفورم)", [["C", 0, 0], ["Cl", 1, 0], ["Cl", 0, -1], ["Cl", -1, 0]], [[0, 1], [0, 2], [0, 3]]);
+  def("ccl4", "tétrachlorométhane", "tetrachloromethane", "رباعي كلوروميثان", [["C", 0, 0], ["Cl", 1, 0], ["Cl", 0, -1], ["Cl", -1, 0], ["Cl", 0, 1]], [[0, 1], [0, 2], [0, 3], [0, 4]]);
+  def("propene", "propène", "propene", "البروبين", ZIG(3).map((p) => ["C", ...p]), [[0, 1], [1, 2, 2]]);
+  def("chloroethane", "chloroéthane", "chloroethane", "كلوروإيثان", [["C", 0, 0], ["C", 0.87, -0.5], ["Cl", 1.74, 0]], [[0, 1], [1, 2]]);
+  def("bromoethane", "bromoéthane", "bromoethane", "بروموإيثان", [["C", 0, 0], ["C", 0.87, -0.5], ["Br", 1.74, 0]], [[0, 1], [1, 2]]);
+  def("dibromoethane", "1,2-dibromoéthane", "1,2-dibromoethane", "1,2-ثنائي بروموإيثان", [["Br", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["Br", 2.61, -0.5]], [[0, 1], [1, 2], [2, 3]]);
+  def("dichloroethane", "1,2-dichloroéthane", "1,2-dichloroethane", "1,2-ثنائي كلوروإيثان", [["Cl", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["Cl", 2.61, -0.5]], [[0, 1], [1, 2], [2, 3]]);
+  def("dibromoethene", "1,2-dibromoéthène", "1,2-dibromoethene", "1,2-ثنائي بروموإيثين", [["Br", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["Br", 2.61, -0.5]], [[0, 1], [1, 2, 2], [2, 3]]);
+  def("bromopropane2", "2-bromopropane", "2-bromopropane", "2-بروموبروبان", [["C", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["Br", 0.87, -1.5]], [[0, 1], [1, 2], [1, 3]]);
+  { const r = ring6("CCCCCC", true); def("bromobenzene", "bromobenzène", "bromobenzene", "بروموبنزين", [...r.at, ["Br", 1.73, 1]], [...r.bo, [0, 6]]); }
+  { const r = ring6("CCCCCC", true); def("salicylic", "acide salicylique", "salicylic acid", "حمض الساليسيليك", [...r.at, ["C", 1.73, 1], ["O", 1.73, 2], ["O", 2.6, 0.5], ["O", 1.73, -1]], [...r.bo, [0, 6], [6, 7, 2], [6, 8], [5, 9]]); }
+  { const r = ring6("CCCCCC", true); def("aspirin", "aspirine (acide acétylsalicylique)", "aspirin (acetylsalicylic acid)", "الأسبرين (حمض الأسيتيل ساليسيليك)", [...r.at, ["C", 1.73, 1], ["O", 1.73, 2], ["O", 2.6, 0.5], ["O", 1.73, -1], ["C", 2.6, -1.5], ["O", 3.46, -1], ["C", 2.6, -2.5]], [...r.bo, [0, 6], [6, 7, 2], [6, 8], [5, 9], [9, 10], [10, 11, 2], [10, 12]]); }
+  { const r = ring6("CCCCCC", true); def("paracetamol", "paracétamol", "paracetamol", "باراسيتامول", [...r.at, ["O", 1.73, 1], ["N", -1.73, -1], ["C", -2.6, -0.5], ["O", -2.6, 0.5], ["C", -3.46, -1]], [...r.bo, [0, 6], [3, 7], [7, 8], [8, 9, 2], [8, 10]]); }
+  { const r = ring6("CCCCCC", true); def("ibuprofen", "ibuprofène", "ibuprofen", "إيبوبروفين", [...r.at, ["C", 1.73, 1], ["C", 1.73, 2], ["C", 2.6, 0.5], ["O", 3.46, 1], ["O", 2.6, -0.5], ["C", -1.73, -1], ["C", -2.6, -0.5], ["C", -3.46, -1], ["C", -2.6, 0.5]], [...r.bo, [0, 6], [6, 7], [6, 8], [8, 9, 2], [8, 10], [3, 11], [11, 12], [12, 13], [12, 14]]); }
+  { const r = ring6("CCCCCC", true); def("dopamine", "dopamine", "dopamine", "دوبامين", [...r.at, ["C", 1.73, 1], ["C", 2.6, 0.5], ["N", 3.46, 1], ["O", -1.73, 1], ["O", -1.73, -1]], [...r.bo, [0, 6], [6, 7], [7, 8], [2, 9], [3, 10]]); }
+  { const r = ring6("CCCCCC", true); def("adrenaline", "adrénaline", "adrenaline (epinephrine)", "أدرينالين", [...r.at, ["C", 1.73, 1], ["C", 2.6, 0.5], ["N", 3.46, 1], ["O", -1.73, 1], ["O", -1.73, -1], ["O", 1.73, 2], ["C", 4.33, 0.5]], [...r.bo, [0, 6], [6, 7], [7, 8], [2, 9], [3, 10], [6, 11], [8, 12]]); }
+  { const r = ring6("CCNCCC", true); def("niacin", "niacine (vitamine B3)", "niacin (vitamin B3)", "النياسين (فيتامين B3)", [...r.at, ["C", 1.73, 1], ["O", 1.73, 2], ["O", 2.6, 0.5]], [...r.bo, [0, 6], [6, 7, 2], [6, 8]]); }
+  def("caffeine", "caféine", "caffeine", "الكافيين", [["N", -0.87, 0.5], ["C", -0.87, -0.5], ["N", 0, -1], ["C", 0.87, -0.5], ["C", 0.87, 0.5], ["C", 0, 1], ["N", 1.82, 0.81], ["C", 2.4, 0], ["N", 1.82, -0.81], ["O", 0, 2], ["O", -1.73, -1], ["C", -1.73, 1], ["C", 0, -2], ["C", 2.13, 1.76]],
+    [[0, 1], [1, 2], [2, 3], [3, 4, 2], [4, 5], [5, 0], [4, 6], [6, 7], [7, 8, 2], [8, 3], [5, 9, 2], [1, 10, 2], [0, 11], [2, 12], [6, 13]]);
+  def("vitc", "vitamine C (acide ascorbique)", "vitamin C (ascorbic acid)", "فيتامين C (حمض الأسكوربيك)", [["O", 0, 1], ["C", 0.95, 0.31], ["C", 0.59, -0.81], ["C", -0.59, -0.81], ["C", -0.95, 0.31], ["O", 1.9, 0.62], ["O", 1.18, -1.62], ["O", -1.18, -1.62], ["C", -1.9, 0.62], ["O", -1.9, 1.62], ["C", -2.8, 0.1], ["O", -3.7, 0.6]],
+    [[0, 1], [1, 2], [2, 3, 2], [3, 4], [4, 0], [1, 5, 2], [2, 6], [3, 7], [4, 8], [8, 9], [8, 10], [10, 11]]);
+  { const r = ring6("CCCCCC", true); def("chlorobenzene", "chlorobenzène", "chlorobenzene", "كلوروبنزين", [...r.at, ["Cl", 1.73, 1]], [...r.bo, [0, 6]]); }
   def("ethanethiol", "éthanethiol", "ethanethiol", "الإيثان ثيول", [["C", 0, 0], ["C", 0.87, -0.5], ["S", 1.74, 0]], [[0, 1], [1, 2]]);
   def("glycine", "glycine (acide aminé)", "glycine (amino acid)", "الغلايسين (حمض أميني)", [["N", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["O", 1.74, 1], ["O", 2.61, -0.5]], [[0, 1], [1, 2], [2, 3, 2], [2, 4]]);
+  def("alanine", "alanine (acide aminé)", "alanine (amino acid)", "الألانين (حمض أميني)", [["N", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["O", 1.74, 1], ["O", 2.61, -0.5], ["C", 0.87, -1.5]], [[0, 1], [1, 2], [2, 3, 2], [2, 4], [1, 5]]);
   Object.values(L).forEach((e) => { e.key = molKey(e.m); });
   return L;
 })();
@@ -7840,7 +11711,7 @@ const BOND_REF = { "C1C": 1.54, "C2C": 1.34, "C3C": 1.20, "C1H": 1.09, "C1O": 1.
 const bondRef = (a, b, o) => { const [x, y] = [a, b].sort(); return BOND_REF[x + o + y]; };
 const BALL_R = (el) => (el === "H" ? 0.26 : ["Cl", "Br", "I", "S", "P"].includes(el) ? 0.48 : 0.38);
 
-function Mol3DGL({ m, L, lang, compact, onAtom }) {
+function Mol3DGL({ m, L, lang, compact, onAtom, anchor, onPick }) {
   const box = useRef(null), vw = useRef(null);
   const [st, setSt] = useState(() => (canWebGL() ? "loading" : "fail"));
   const [style, setStyle] = useState(compact ? "spacefill" : "ballstick");
@@ -7848,23 +11719,11 @@ function Mol3DGL({ m, L, lang, compact, onAtom }) {
   const [sel, setSel] = useState(null);
   const [hiEl, setHiEl] = useState(null);
   const [vibOn, setVibOn] = useState(false), [temp, setTemp] = useState(300), [manip, setManip] = useState(false), [tw, setTw] = useState(0);
-  const emb = useMemo(() => molEmbed3D(m), [m]);
   const geo = useMemo(() => molGeometry(m), [m]);
-  // modèle transmis à la visionneuse : coordonnées en ångströms (1 unité du modèle = liaison C–C, 1,54 Å)
-  const model = useMemo(() => {
-    const map = {}, atoms = [];
-    emb.kind.forEach((k, i) => {
-      if (k.t === "l") return;
-      map[i] = atoms.length;
-      const p = emb.pts[i];
-      atoms.push({ x: p[0] * 1.54, y: p[1] * 1.54, z: p[2] * 1.54, el: k.el, color: MCOL[k.el] || "#cccccc", vdw: VDW[k.el] || 1.6, ball: BALL_R(k.el), src: k.t === "a" ? k.i : null });
-    });
-    const bonds = emb.bonds.filter(([a, b]) => map[a] !== undefined && map[b] !== undefined).map(([a, b, o]) => ({ a: map[a], b: map[b], o }));
-    bonds.forEach((b) => { [[b.a, b.b], [b.b, b.a]].forEach(([x, y]) => { if (atoms[x].src === null && atoms[y].src !== null) atoms[x].parent = atoms[y].el; }); });
-    return { atoms, bonds };
-  }, [emb]);
+  const model = useMemo(() => molModel3D(m), [m]);
   const modelRef = useRef(model); modelRef.current = model;
   const styleRef = useRef(style); styleRef.current = style;
+  const pickRef = useRef(onPick); pickRef.current = onPick;
   useEffect(() => { setStyle(compact ? "spacefill" : "ballstick"); }, [compact]);
   useEffect(() => {
     if (st === "fail") return;
@@ -7873,14 +11732,19 @@ function Mol3DGL({ m, L, lang, compact, onAtom }) {
       if (!alive || !box.current) return;
       if (!lib.supported()) { setSt("fail"); return; }
       try {
-        vw.current = lib.create(box.current, { onSelect: (s) => setSel(s), lowPower: lowPowerDevice(), onLost: () => setSt("fail"), style: styleRef.current });
+        vw.current = lib.create(box.current, { onSelect: (s) => { setSel(s); const a = s && s.kind === "atom" ? modelRef.current.atoms[s.id] : null; if (a && pickRef.current) pickRef.current(a.src !== null ? a.src : a.pi, a.src === null); }, lowPower: lowPowerDevice(), onLost: () => setSt("fail"), style: styleRef.current });
         vw.current.setModel(modelRef.current, styleRef.current);
         setSt("ok");
       } catch (e) { setSt("fail"); }
     }).catch(() => { if (alive) setSt("fail"); });
     return () => { alive = false; if (vw.current) { try { vw.current.dispose(); } catch (e) {} vw.current = null; } };
   }, [st === "fail"]);
-  useEffect(() => { if (vw.current) { vw.current.setModel(model, style); setSel(null); } setHiEl(null); }, [model]);
+  const firstM = useRef(true);
+  useEffect(() => { if (vw.current) { vw.current.setModel(model, style, !firstM.current); firstM.current = false; setSel(null); } setHiEl(null); }, [model]);
+  useEffect(() => {   // l'atome actif de l'atelier reste entouré dans la vue 3D
+    if (!vw.current || anchor === null || anchor === undefined) return;
+    const id = model.atoms.findIndex((a) => a.src === anchor); if (id >= 0) vw.current.select({ kind: "atom", id });
+  }, [model, anchor, st]);
   useEffect(() => { if (vw.current) vw.current.highlight(hiEl); }, [hiEl, st]);
   // amplitude d'agitation (ångströms) : proportionnelle à √T, très agrandie pour être visible
   useEffect(() => { if (vw.current) vw.current.setVibration(vibOn, 0.11 * Math.sqrt(Math.max(temp, 20) / 300)); }, [vibOn, temp, st]);
@@ -8030,8 +11894,322 @@ function Mol3D({ m, L, compact }) {
 }
 
 /* ---------- Constructeur 2D ---------- */
-function MolEditor({ m, setM, tool, el, lewis }) {
-  const svgRef = useRef(null);
+/* ===================== Atelier des molécules : édition directe et réactions ===================== */
+function molFreeDir(m, i) {   // direction libre (plan 2D) pour une nouvelle branche
+  const nb = molNb(m, i).map((x) => Math.atan2(m.atoms[x.j].y - m.atoms[i].y, m.atoms[x.j].x - m.atoms[i].x));
+  let best = 0, bestD = -1;
+  for (let k = 0; k < 24; k++) { const a = (k * Math.PI) / 12 - Math.PI / 6; const d = nb.length ? Math.min(...nb.map((b) => Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))))) : 10 - Math.abs(a + Math.PI / 6); if (d > bestD) { bestD = d; best = a; } }
+  return best;
+}
+function molAttach(n, i, el, o = 1, ang) {   // accroche un nouvel atome à l'atome i ; renvoie son indice
+  const a = ang === undefined ? molFreeDir(n, i) : ang, L0 = el === "H" ? 0.7 : 0.95;
+  n.atoms.push({ el, x: n.atoms[i].x + Math.cos(a) * L0, y: n.atoms[i].y + Math.sin(a) * L0 });
+  n.bonds.push({ a: i, b: n.atoms.length - 1, o }); return n.atoms.length - 1;
+}
+function molRemoveAtom(n, i) {
+  n.atoms.splice(i, 1);
+  n.bonds = n.bonds.filter((b) => b.a !== i && b.b !== i).map((b) => ({ a: b.a > i ? b.a - 1 : b.a, b: b.b > i ? b.b - 1 : b.b, o: b.o }));
+}
+// Groupes à greffer sur l'atome sélectionné
+const MOL_FRAGS = [
+  ["CH3", "–CH₃", (n, i) => [molAttach(n, i, "C")]],
+  ["OH", "–OH", (n, i) => [molAttach(n, i, "O")]],
+  ["NH2", "–NH₂", (n, i) => [molAttach(n, i, "N")]],
+  ["Cl", "–Cl", (n, i) => [molAttach(n, i, "Cl")]],
+  ["CHO", "–CHO", (n, i) => { const c = molAttach(n, i, "C"); return [c, molAttach(n, c, "O", 2)]; }],
+  ["COOH", "–COOH", (n, i) => { const c = molAttach(n, i, "C"); return [c, molAttach(n, c, "O", 2), molAttach(n, c, "O")]; }],
+  ["Ph", "–C₆H₅", (n, i) => {
+    const a = molFreeDir(n, i), c0 = molAttach(n, i, "C", 1, a), P = n.atoms[c0], cx = P.x + Math.cos(a) * 0.95, cy = P.y + Math.sin(a) * 0.95, out = [c0];
+    for (let k = 1; k < 6; k++) { const t = a + Math.PI + (k * Math.PI) / 3; n.atoms.push({ el: "C", x: cx + Math.cos(t) * 0.95, y: cy + Math.sin(t) * 0.95 }); out.push(n.atoms.length - 1); }
+    for (let k = 0; k < 6; k++) n.bonds.push({ a: out[k], b: out[(k + 1) % 6], o: k % 2 ? 1 : 2 });
+    return out;
+  }],
+];
+// Moteur de réactions (règles d'enseignement, simplifiées) : chaque réaction transforme le graphe de la molécule
+function molReactions(m, anchor) {
+  if (!m.atoms.length || m.atoms.some((_, i) => molOver(m, i))) return [];
+  const R = [], A = m.atoms, rings = molRings(m), arom = molAromatic(m, rings), isC = (i) => A[i].el === "C";
+  const pref = (list) => (anchor !== null && anchor !== undefined ? [...list.filter((x) => x.inv.includes(anchor)), ...list.filter((x) => !x.inv.includes(anchor))] : list)[0];
+  // 1) additions sur C=C ou C≡C (hors cycle aromatique)
+  const multi = m.bonds.map((b, k) => ({ b, k, inv: [b.a, b.b] })).filter((x) => x.b.o >= 2 && isC(x.b.a) && isC(x.b.b) && !(arom.has(x.b.a) && arom.has(x.b.b)));
+  const mb = pref(multi);
+  if (mb) {
+    const add = (k, reag, X, Y, cond, markov) => R.push({ k, type: "add", reag, cond, markov, run: (n) => {
+      const b = n.bonds[mb.k]; b.o -= 1;
+      // Markovnikov : X sur le carbone qui porte le moins d'hydrogènes
+      const [p, q] = molHimp(n, b.a) <= molHimp(n, b.b) ? [b.a, b.b] : [b.b, b.a], fresh = [];
+      if (X) fresh.push(molAttach(n, p, X)); if (Y) fresh.push(molAttach(n, q, Y));
+      return fresh.length ? fresh : [b.a, b.b];
+    } });
+    add("h2", "H₂", null, null, "ni"); add("br2", "Br₂", "Br", "Br", "rt"); add("cl2a", "Cl₂", "Cl", "Cl", "rt");
+    add("hbr", "HBr", "Br", null, "rt", true); add("hcl", "HCl", "Cl", null, "rt", true); add("h2o", "H₂O", "O", null, "acid", true);
+  }
+  // 2) substitution radicalaire sur un carbone saturé portant des H
+  const sat = A.map((a, i) => ({ i, inv: [i] })).filter((x) => isC(x.i) && !arom.has(x.i) && molHimp(m, x.i) > 0 && molNb(m, x.i).every((y) => y.o === 1));
+  const s0 = pref(sat);
+  if (s0 && !mb) [["cl2", "Cl₂", "Cl", "HCl"], ["br2s", "Br₂", "Br", "HBr"]].forEach(([k, reag, X, byp]) => R.push({ k, type: "sub", reag, byp, cond: "light", run: (n) => [molAttach(n, s0.i, X)] }));
+  // 3) substitution aromatique (le cycle reste intact)
+  const ar = pref([...arom].filter((i) => molHimp(m, i) > 0).map((i) => ({ i, inv: [i] })));
+  if (ar) {
+    R.push({ k: "arbr", type: "sub", arom: true, reag: "Br₂", byp: "HBr", cond: "febr3", run: (n) => [molAttach(n, ar.i, "Br")] });
+    R.push({ k: "arcl", type: "sub", arom: true, reag: "Cl₂", byp: "HCl", cond: "alcl3", run: (n) => [molAttach(n, ar.i, "Cl")] });
+  }
+  // 4) alcools : substitution par HX, déshydratation, oxydation
+  const alc = A.map((a, i) => ({ i, inv: [i] })).filter((x) => A[x.i].el === "O" && molHimp(m, x.i) === 1 && molNb(m, x.i).length === 1)
+    .map((x) => ({ ...x, c: molNb(m, x.i)[0].j })).filter((x) => isC(x.c) && !arom.has(x.c) && molNb(m, x.c).every((y) => y.o === 1));
+  const al = alc.length ? (anchor !== null && anchor !== undefined ? alc.find((x) => x.i === anchor || x.c === anchor) || alc[0] : alc[0]) : null;
+  if (al) {
+    R.push({ k: "ohbr", type: "sub", reag: "HBr", byp: "H₂O", cond: "heat", run: (n) => { n.atoms[al.i].el = "Br"; return [al.i]; } });
+    const nbC = molNb(m, al.c).map((y) => y.j).find((j) => isC(j) && molHimp(m, j) > 0 && molNb(m, j).every((y) => y.o === 1));
+    if (nbC !== undefined) R.push({ k: "dehyd", type: "elim", reag: null, byp: "H₂O", cond: "h2so4", run: (n) => {
+      const b = n.bonds.find((x) => (x.a === al.c && x.b === nbC) || (x.a === nbC && x.b === al.c)); b.o = 2; molRemoveAtom(n, al.i);
+      return [al.c > al.i ? al.c - 1 : al.c, nbC > al.i ? nbC - 1 : nbC]; } });
+    const hC = molHimp(m, al.c);
+    if (hC >= 1) R.push({ k: "oxalc", type: "ox", reag: "[O]", byp: "H₂O", cond: "mno4", cls: hC >= 2 ? "ald" : "ket", run: (n) => {
+      const b = n.bonds.find((x) => (x.a === al.c && x.b === al.i) || (x.a === al.i && x.b === al.c)); b.o = 2; return [al.i, al.c]; } });
+    else R.push({ k: "oxno", type: "ox", none: true });
+  }
+  // 5) aldéhyde → acide carboxylique
+  const ald = A.map((a, i) => i).find((i) => isC(i) && molHimp(m, i) >= 1 && molNb(m, i).some((y) => A[y.j].el === "O" && y.o === 2) && !molNb(m, i).some((y) => A[y.j].el === "O" && y.o === 1));
+  if (ald !== undefined) R.push({ k: "oxald", type: "ox", reag: "[O]", byp: null, cond: "mno4", run: (n) => [molAttach(n, ald, "O")] });
+  // 6) combustion complète (C, H, O seulement)
+  const c = molCounts(m);
+  if (c.C && Object.keys(c).every((k) => "CHO".includes(k))) {
+    const x = c.C, y = c.H || 0, z = c.O || 0;
+    let f = 1; while (((x + y / 4 - z / 2) * f) % 1 || ((y / 2) * f) % 1) f++;
+    R.push({ k: "comb", type: "comb", eq: [f, (x + y / 4 - z / 2) * f, x * f, (y / 2) * f], cond: "flame" });
+  }
+  return R;
+}
+const MR_TXT = {
+  fr: { title: "Réactions",
+    move: "Sélectionner", moveHelp: "Touche un atome pour le sélectionner (entouré en pointillés) ; fais-le glisser pour le déplacer sur le dessin. Les boutons Ajouter, Changer, Effacer, les groupes et les réactions agissent sur l'atome sélectionné.",
+    added: "✓ {x} posé.", addedTo: "✓ {x} accroché à {y}.", swapped: "✓ {x} remplacé par {y}.", erased: "✓ {x} effacé.", grafted: "✓ Groupe {x} greffé sur {y}.", pick: "Touche d'abord un atome pour le sélectionner (outil « Sélectionner » ou directement en 3D).",
+    bond0: "Touche deux atomes pour les lier ; touche une liaison pour la rendre double puis triple.", bond1: "Premier atome choisi : touche le second.", bonded: "✓ Liaison formée.",
+    edit3d: "En 3D aussi tu peux construire : touche un atome pour le sélectionner (un hydrogène sélectionne l'atome qui le porte), puis utilise Ajouter, Changer, Effacer, les groupes ou les réactions. « Déplacer les atomes à la main » (plus bas) permet de tirer un atome du doigt.", intro: "Fais réagir la molécule affichée : choisis une réaction, observe ce qui se casse, ce qui se forme et la nouvelle molécule obtenue. Tu peux annuler avec ↶.",
+    none: "Aucune réaction proposée pour cette molécule dans l'atelier. Essaie :", go: "Réaliser",
+    type: { add: "Addition", sub: "Substitution", elim: "Élimination", ox: "Oxydation", comb: "Combustion" },
+    expl: { add: "La liaison multiple s'ouvre : un nouvel atome se fixe sur chaque carbone. Aucun atome n'est perdu.", sub: "Un atome d'hydrogène (ou un groupe) est remplacé par un autre atome ; ce qui est remplacé part avec le reste du réactif.", elim: "Une petite molécule d'eau est retirée et une double liaison se forme : c'est l'inverse d'une addition.", ox: "Le carbone qui porte l'oxygène perd des hydrogènes ou gagne un oxygène. [O] désigne l'oxydant.", comb: "La molécule est entièrement détruite : ses carbones deviennent CO₂, ses hydrogènes H₂O, en libérant de l'énergie (chaleur, flamme)." },
+    cond: { ni: "catalyseur (nickel ou platine)", rt: "à température ambiante", acid: "catalyseur acide (H₂SO₄)", light: "à la lumière (UV)", febr3: "catalyseur FeBr₃", alcl3: "catalyseur AlCl₃", heat: "en chauffant", h2so4: "acide sulfurique concentré, vers 170 °C", mno4: "permanganate de potassium acidifié", flame: "flamme, dioxygène en excès" },
+    markov: "Règle de Markovnikov : l'hydrogène se fixe sur le carbone qui porte déjà le plus d'hydrogènes, l'autre atome sur le plus substitué.",
+    arom: "Cycle aromatique : ses électrons sont partagés par tout le cycle, ce qui le rend très stable. Il subit une substitution, qui garde le cycle intact, plutôt qu'une addition.",
+    br2test: "Test de l'eau de brome : la solution orange se décolore au contact d'une double liaison. C'est ainsi qu'on repère un alcène.",
+    ald: "Alcool primaire → aldéhyde (et, si l'oxydant est en excès, acide carboxylique).", ket: "Alcool secondaire → cétone.", oxno: "Alcool tertiaire : le carbone qui porte –OH n'a plus d'hydrogène, l'oxydation ménagée ne se fait pas.",
+    done: "Réaction réalisée", undo: "Annuler", product: "Produit :", eqLab: "Équation :",
+    frag: "Greffer un groupe sur l'atome sélectionné :", noSel: "Touche d'abord un atome pour le sélectionner (il s'entoure en pointillés).", full: "Cet atome n'a plus de liaison libre (valence complète).",
+    note: "Réactions présentées selon les règles d'enseignement : seul le produit principal est montré, et les mécanismes (étapes, intermédiaires) sont simplifiés." },
+  en: { title: "Reactions",
+    move: "Select", moveHelp: "Tap an atom to select it (dotted circle); drag it to move it on the drawing. The Add, Change and Erase buttons, groups and reactions act on the selected atom.",
+    added: "✓ {x} placed.", addedTo: "✓ {x} attached to {y}.", swapped: "✓ {x} replaced by {y}.", erased: "✓ {x} erased.", grafted: "✓ Group {x} grafted onto {y}.", pick: "First tap an atom to select it (“Select” tool, or directly in 3D).",
+    bond0: "Tap two atoms to bond them; tap a bond to make it double then triple.", bond1: "First atom chosen: tap the second.", bonded: "✓ Bond formed.",
+    edit3d: "You can build in 3D too: tap an atom to select it (a hydrogen selects the atom carrying it), then use Add, Change, Erase, groups or reactions. “Move atoms by hand” (below) lets you pull an atom with your finger.", intro: "React the molecule shown: choose a reaction, see what breaks, what forms and the new molecule you get. You can undo with ↶.",
+    none: "No reaction offered for this molecule in the workshop. Try:", go: "Run",
+    type: { add: "Addition", sub: "Substitution", elim: "Elimination", ox: "Oxidation", comb: "Combustion" },
+    expl: { add: "The multiple bond opens: a new atom attaches to each carbon. No atom is lost.", sub: "A hydrogen atom (or a group) is replaced by another atom; what is replaced leaves with the rest of the reagent.", elim: "A small water molecule is removed and a double bond forms: the reverse of an addition.", ox: "The carbon carrying the oxygen loses hydrogens or gains an oxygen. [O] stands for the oxidant.", comb: "The molecule is completely destroyed: its carbons become CO₂, its hydrogens H₂O, releasing energy (heat, flame)." },
+    cond: { ni: "catalyst (nickel or platinum)", rt: "at room temperature", acid: "acid catalyst (H₂SO₄)", light: "in light (UV)", febr3: "FeBr₃ catalyst", alcl3: "AlCl₃ catalyst", heat: "on heating", h2so4: "concentrated sulfuric acid, about 170 °C", mno4: "acidified potassium permanganate", flame: "flame, excess oxygen" },
+    markov: "Markovnikov's rule: hydrogen goes to the carbon that already has more hydrogens, the other atom to the more substituted one.",
+    arom: "Aromatic ring: its electrons are shared around the whole ring, which makes it very stable. It undergoes substitution, which keeps the ring intact, rather than addition.",
+    br2test: "Bromine water test: the orange solution loses its colour with a double bond. That is how an alkene is detected.",
+    ald: "Primary alcohol → aldehyde (and, with excess oxidant, carboxylic acid).", ket: "Secondary alcohol → ketone.", oxno: "Tertiary alcohol: the carbon carrying –OH has no hydrogen left, so mild oxidation does not happen.",
+    done: "Reaction done", undo: "Undo", product: "Product:", eqLab: "Equation:",
+    frag: "Graft a group onto the selected atom:", noSel: "First tap an atom to select it (it gets a dotted circle).", full: "This atom has no free bond left (full valence).",
+    note: "Reactions follow teaching rules: only the main product is shown, and mechanisms (steps, intermediates) are simplified." },
+  ar: { title: "التفاعلات",
+    move: "اختيار", moveHelp: "المس ذرّة لاختيارها (دائرة منقّطة)، واسحبها لتحريكها على الرسم. أزرار الإضافة والتغيير والمسح والمجموعات والتفاعلات تعمل على الذرّة المختارة.",
+    added: "✓ وُضعت {x}.", addedTo: "✓ رُبطت {x} بـ{y}.", swapped: "✓ استُبدلت {x} بـ{y}.", erased: "✓ مُسحت {x}.", grafted: "✓ طُعّمت المجموعة {x} على {y}.", pick: "المس ذرّة أوّلًا لاختيارها (أداة «اختيار» أو مباشرة في العرض ثلاثي الأبعاد).",
+    bond0: "المس ذرّتين لربطهما، والمس رابطة لجعلها ثنائية ثم ثلاثية.", bond1: "اختيرت الذرّة الأولى: المس الثانية.", bonded: "✓ تكوّنت رابطة.",
+    edit3d: "يمكنك البناء في العرض ثلاثي الأبعاد أيضًا: المس ذرّة لاختيارها (لمس الهيدروجين يختار الذرّة الحاملة له)، ثم استعمل الإضافة أو التغيير أو المسح أو المجموعات أو التفاعلات. «تحريك الذرّات باليد» (في الأسفل) يتيح سحب ذرّة بإصبعك.", intro: "اجعل الجزيء المعروض يتفاعل: اختر تفاعلًا، ولاحظ ما ينكسر وما يتكوّن والجزيء الجديد الناتج. يمكنك التراجع بـ↶.",
+    none: "لا يُقترح تفاعل لهذا الجزيء في الورشة. جرّب:", go: "نفّذ",
+    type: { add: "إضافة", sub: "استبدال", elim: "حذف", ox: "أكسدة", comb: "احتراق" },
+    expl: { add: "تنفتح الرابطة المتعدّدة: تتثبّت ذرّة جديدة على كل كربون. لا تُفقَد أي ذرّة.", sub: "تُستبدَل ذرّة هيدروجين (أو مجموعة) بذرّة أخرى، ويغادر ما استُبدل مع بقية الكاشف.", elim: "تُنزَع جزيئة ماء صغيرة وتتكوّن رابطة ثنائية: عكس الإضافة.", ox: "الكربون الحامل للأكسجين يفقد ذرّات هيدروجين أو يكسب أكسجينًا. ويرمز [O] إلى المؤكسِد.", comb: "يُهدَم الجزيء كليًّا: تصير كربوناته CO₂ وهيدروجيناته H₂O، مع تحرير طاقة (حرارة، لهب)." },
+    cond: { ni: "حفّاز (نيكل أو بلاتين)", rt: "في درجة حرارة الغرفة", acid: "حفّاز حمضي (H₂SO₄)", light: "في الضوء (فوق البنفسجي)", febr3: "حفّاز FeBr₃", alcl3: "حفّاز AlCl₃", heat: "بالتسخين", h2so4: "حمض الكبريتيك المركّز، نحو 170 °C", mno4: "برمنغنات البوتاسيوم المحمّضة", flame: "لهب، أكسجين بوفرة" },
+    markov: "قاعدة ماركوفنيكوف: يتثبّت الهيدروجين على الكربون الذي يحمل أكثر عدد من الهيدروجين، والذرّة الأخرى على الأكثر استبدالًا.",
+    arom: "حلقة عطرية: إلكتروناتها مشتركة على الحلقة كلها، ما يجعلها شديدة الاستقرار. فهي تخضع للاستبدال الذي يحفظ الحلقة بدل الإضافة.",
+    br2test: "اختبار ماء البروم: يزول لون المحلول البرتقالي بوجود رابطة ثنائية. هكذا يُكشَف الألكين.",
+    ald: "كحول أوّلي ← ألدهيد (وحمض كربوكسيلي إذا كان المؤكسِد بوفرة).", ket: "كحول ثانوي ← كيتون.", oxno: "كحول ثالثي: الكربون الحامل لـ–OH لا هيدروجين عليه، فلا تحدث الأكسدة المعتدلة.",
+    done: "تمّ التفاعل", undo: "تراجع", product: "الناتج:", eqLab: "المعادلة:",
+    frag: "اطعم مجموعة على الذرّة المختارة:", noSel: "المس ذرّة أوّلًا لاختيارها (تُحاط بدائرة منقّطة).", full: "هذه الذرّة لم يبقَ لها رابطة حرّة (تكافؤ مكتمل).",
+    note: "التفاعلات معروضة وفق قواعد التدريس: لا يظهر إلا الناتج الرئيسي، والآليات (المراحل والوسائط) مبسّطة." },
+};
+function MolReactions({ m, setM, anchor, lang, onDone, last }) {
+  const T = MR_TXT[lang] || MR_TXT.fr;
+  const list = useMemo(() => molReactions(m, anchor), [m, anchor]);
+  const name = (x) => { const f = molFind(x); return f ? (f.n[lang] || f.n.fr) : null; };
+  const run = (r) => {
+    const n = molClone(m), fresh = r.run(n), before = molFormula(m), bName = name(m);
+    setM(n); onDone({ r, fresh, before, bName, after: molFormula(n), aName: name(n) });
+  };
+  return (
+    <div className="cq-mr">
+      <p className="cq-mol-name cq-mr-h">⚗ {T.title}</p>
+      <p className="cq-rx-hint">{T.intro}</p>
+      {last && (
+        <div className="cq-mr-res" aria-live="polite">
+          <p className="cq-mol-status ok">✓ {T.done} · {T.type[last.r.type]}</p>
+          <p className="cq-mr-eq" dir="ltr">{last.before}{last.r.reag ? " + " + last.r.reag : ""} → {last.after}{last.r.byp ? " + " + last.r.byp : ""}</p>
+          <p className="cq-nz-txt">{last.bName || last.before} → <b>{last.aName || last.after}</b> · <i>{T.cond[last.r.cond]}</i></p>
+          <p className="cq-nz-txt">{T.expl[last.r.type]}</p>
+          {last.r.markov && <p className="cq-nz-txt">{T.markov}</p>}
+          {last.r.arom && <p className="cq-nz-txt">{T.arom}</p>}
+          {last.r.k === "br2" && <p className="cq-nz-txt">{T.br2test}</p>}
+          {last.r.cls && <p className="cq-nz-txt">{T[last.r.cls]}</p>}
+        </div>
+      )}
+      {list.length === 0 ? (
+        <div className="cq-rx-row"><span className="cq-orb-lab">{T.none}</span>
+          {["ethene", "ethanol", "benzene", "ch4", "ethanal"].filter((k) => MOLLIB[k]).map((k) => <button key={k} type="button" className="cq-link-chip" onClick={() => setM(molClone(MOLLIB[k].m))}>{MOLLIB[k].n[lang] || MOLLIB[k].n.fr}</button>)}
+        </div>
+      ) : (
+        <div className="cq-mr-list">
+          {list.map((r) => r.none ? <p key={r.k} className="cq-nz-txt">{T.oxno}</p> : r.type === "comb" ? (
+            <div key={r.k} className="cq-mr-card"><span className={"cq-mr-t cq-mr-" + r.type}>{T.type.comb}</span>
+              <span className="cq-mr-eq" dir="ltr">{r.eq[0] > 1 ? r.eq[0] + " " : ""}{molFormula(m)} + {r.eq[1]} O₂ → {r.eq[2]} CO₂ + {r.eq[3]} H₂O</span>
+              <span className="cq-rx-hint">{T.cond.flame} · {T.expl.comb}</span></div>
+          ) : (
+            <button key={r.k} type="button" className="cq-mr-card cq-mr-btn" onClick={() => run(r)}>
+              <span className={"cq-mr-t cq-mr-" + r.type}>{T.type[r.type]}</span>
+              <span className="cq-mr-eq" dir="ltr">{molFormula(m)}{r.reag ? " + " + r.reag : ""} →</span>
+              <span className="cq-rx-hint">{T.cond[r.cond]}</span>
+              <b className="cq-mr-go">▶ {T.go}</b>
+            </button>
+          ))}
+        </div>
+      )}
+      <p className="cq-nrg-src">{T.note}</p>
+    </div>
+  );
+}
+
+/* ===================== Représentations d'une même molécule ===================== */
+const subNum = (n) => String(n).replace(/\d/g, (d) => "₀₁₂₃₄₅₆₇₈₉"[d]);
+function molGroupLabel(m, i) { const h = molHimp(m, i), el = m.atoms[i].el; return el + (h ? "H" + (h > 1 ? subNum(h) : "") : ""); }
+// Formule semi-développée en une ligne (molécules sans cycle) : chaîne la plus longue, ramifications entre parenthèses
+function molCondensed(m) {
+  const n = m.atoms.length; if (!n) return "";
+  if (molRings(m).length) return null;
+  // groupes regroupés : –COOH et –CHO (les O terminaux sont absorbés dans l'étiquette du carbone)
+  const absorbed = new Set(), lab = {};
+  m.atoms.forEach((a, i) => {
+    if (a.el !== "C") return;
+    const O = molNb(m, i).filter(({ j }) => m.atoms[j].el === "O" && molNb(m, j).length === 1);
+    const dO = O.find((x) => x.o === 2), sO = O.find((x) => x.o === 1 && molHimp(m, x.j) === 1);
+    if (dO && sO) { absorbed.add(dO.j); absorbed.add(sO.j); lab[i] = "COOH"; }
+    else if (dO && molHimp(m, i) === 1) { absorbed.add(dO.j); lab[i] = "CHO"; }
+  });
+  const nb = (i) => molNb(m, i).filter(({ j }) => !absorbed.has(j));
+  const molGroupLabel = (mm, i) => lab[i] || (mm.atoms[i].el + (molHimp(mm, i) ? "H" + (molHimp(mm, i) > 1 ? subNum(molHimp(mm, i)) : "") : ""));
+  const far = (s) => { const d = Array(n).fill(-1), par = Array(n).fill(-1); d[s] = 0; const q = [s]; while (q.length) { const x = q.shift(); nb(x).forEach(({ j }) => { if (d[j] < 0) { d[j] = d[x] + 1; par[j] = x; q.push(j); } }); } let b = s; d.forEach((v, i) => { if (v > d[b]) b = i; }); return { b, par }; };
+  const s0 = m.atoms.findIndex((_, i) => !absorbed.has(i)), a = far(far(s0).b).b, { b: z, par } = far(a);
+  let path = []; for (let x = z; x !== -1; x = par[x]) path.push(x);
+  if (m.atoms[path[0]].el !== "C" && m.atoms[path[path.length - 1]].el === "C") path.reverse();
+  if (lab[path[0]] && path.length > 1 && !lab[path[path.length - 1]]) path.reverse();
+  const onPath = new Set(path), seen = new Set([...path, ...absorbed]);
+  const sym = (o) => (o === 2 ? "=" : o === 3 ? "≡" : "–");
+  const branch = (i, from) => { seen.add(i); const kids = nb(i).filter(({ j }) => j !== from && !seen.has(j)); let s = molGroupLabel(m, i); kids.forEach(({ j, o }) => { s += "(" + (o > 1 ? sym(o) : "") + branch(j, i) + ")"; }); return s; };
+  let out = "";
+  path.forEach((i, k) => {
+    if (k) { const o = nb(path[k - 1]).find((x) => x.j === i).o; out += sym(o); }
+    let g = k === 0 && path.length > 1 && lab[i] ? { COOH: "HOOC", CHO: "OHC" }[lab[i]] : molGroupLabel(m, i);
+    nb(i).filter(({ j }) => !onPath.has(j) && !seen.has(j)).forEach(({ j, o }) => { g += "(" + (o > 1 ? sym(o) : "") + branch(j, i) + ")"; });
+    out += g;
+  });
+  return seen.size < n ? out + " …" : out;
+}
+function MolTopo({ m, label }) {
+  const S = 46, xs = m.atoms.map((a) => a.x * S), ys = m.atoms.map((a) => a.y * S);
+  const pad = 34, x0 = Math.min(...xs) - pad, y0 = Math.min(...ys) - pad, w = Math.max(...xs) - x0 + pad, h = Math.max(...ys) - y0 + pad;
+  const shown = (i) => m.atoms[i].el !== "C" || molNb(m, i).length === 0;
+  const trim = (i) => (shown(i) ? 13 : 0);
+  const rings = molRings(m), cen = {};
+  rings.forEach((r) => { const cx = r.reduce((s, i) => s + xs[i], 0) / r.length, cy = r.reduce((s, i) => s + ys[i], 0) / r.length; r.forEach((i) => { (cen[i] = cen[i] || []).push([cx, cy]); }); });
+  return (
+    <svg viewBox={`${x0} ${y0} ${Math.max(w, 120)} ${Math.max(h, 90)}`} className="cq-med cq-topo" role="img" aria-label={label} dir="ltr">
+      {m.bonds.map((b, k) => {
+        const x1 = xs[b.a], y1 = ys[b.a], x2 = xs[b.b], y2 = ys[b.b], d = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / d, uy = (y2 - y1) / d, nx = -uy, ny = ux;
+        const p1 = [x1 + ux * trim(b.a), y1 + uy * trim(b.a)], p2 = [x2 - ux * trim(b.b), y2 - uy * trim(b.b)];
+        const lines = [[0, 0]];
+        if (b.o >= 2) {
+          // double liaison : trait intérieur côté cycle si possible
+          const c = (cen[b.a] || []).find((p) => (cen[b.b] || []).some((q) => q[0] === p[0] && q[1] === p[1]));
+          const side = c ? Math.sign((c[0] - (x1 + x2) / 2) * nx + (c[1] - (y1 + y2) / 2) * ny) || 1 : 0;
+          if (b.o === 2) lines.splice(0, 1, ...(c ? [[0, 0], [side * 6, 0.18]] : [[-3, 0], [3, 0]]));
+          else lines.splice(0, 1, [-5, 0], [0, 0], [5, 0]);
+        }
+        return <g key={k}>{lines.map(([o, sh], q) => <line key={q} x1={p1[0] + nx * o + ux * d * sh} y1={p1[1] + ny * o + uy * d * sh} x2={p2[0] + nx * o - ux * d * sh} y2={p2[1] + ny * o - uy * d * sh} stroke="#e6ecf8" strokeWidth="2.2" strokeLinecap="round" />)}</g>;
+      })}
+      {m.atoms.map((a, i) => shown(i) && <text key={i} x={xs[i]} y={ys[i] + 5} textAnchor="middle" className="cq-topo-lbl" fill={a.el === "C" ? "#e6ecf8" : MCOL[a.el]}>{molGroupLabel(m, i)}</text>)}
+    </svg>
+  );
+}
+function MolCram({ m, label }) {
+  const E = useMemo(() => molEmbed3D(m), [m]);
+  const keep = E.kind.map((k) => k.t !== "l");
+  // orientation : on regarde la molécule perpendiculairement au plan de ses trois premiers atomes lourds (sinon telle quelle)
+  const P = useMemo(() => {   // orientation : on regarde perpendiculairement au plan principal (analyse en composantes principales)
+    const Q = E.pts.filter((_, i) => keep[i]), n = Q.length || 1, c = [0, 1, 2].map((k) => Q.reduce((s, p) => s + p[k], 0) / n);
+    const C = [0, 1, 2].map((a) => [0, 1, 2].map((b) => Q.reduce((s, p) => s + (p[a] - c[a]) * (p[b] - c[b]), 0)));
+    const mul = (v) => [0, 1, 2].map((a) => C[a][0] * v[0] + C[a][1] * v[1] + C[a][2] * v[2]), nrm = (v) => { const l = Math.hypot(...v) || 1; return v.map((x) => x / l); };
+    let e1 = nrm([1, 0.3, 0.1]); for (let k = 0; k < 50; k++) e1 = nrm(mul(e1));
+    let e2 = nrm([0.2, 1, 0.3]); for (let k = 0; k < 50; k++) { e2 = mul(e2); const d = e2[0] * e1[0] + e2[1] * e1[1] + e2[2] * e1[2]; e2 = nrm(e2.map((x, i) => x - d * e1[i])); }
+    const e3 = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
+    const ax = 0.5, ay = 0.35;   // légère inclinaison : les liaisons hors du plan gardent une longueur visible
+    return E.pts.map((p) => { const q = p.map((x, k) => x - c[k]); const [x, y, z] = [e1, e2, e3].map((e) => q[0] * e[0] + q[1] * e[1] + q[2] * e[2]);
+      const y1 = y * Math.cos(ax) - z * Math.sin(ax), z1 = y * Math.sin(ax) + z * Math.cos(ax), x2 = x * Math.cos(ay) + z1 * Math.sin(ay), z2 = -x * Math.sin(ay) + z1 * Math.cos(ay); return [x2, y1, z2]; });
+  }, [E]);
+  const S = 62, xs = P.map((p) => p[0] * S), ys = P.map((p) => -p[1] * S), zs = P.map((p) => p[2]);
+  const ids = P.map((_, i) => i).filter((i) => keep[i]);
+  const pad = 30, x0 = Math.min(...ids.map((i) => xs[i])) - pad, y0 = Math.min(...ids.map((i) => ys[i])) - pad;
+  const w = Math.max(...ids.map((i) => xs[i])) - x0 + pad, h = Math.max(...ids.map((i) => ys[i])) - y0 + pad;
+  const deg = P.map((_, i) => E.bonds.filter((b) => b[0] === i || b[1] === i).length);
+  const elOf = (i) => (E.kind[i].t === "h" ? "H" : E.kind[i].el);
+  return (
+    <svg viewBox={`${x0} ${y0} ${Math.max(w, 120)} ${Math.max(h, 90)}`} className="cq-med cq-topo" role="img" aria-label={label} dir="ltr">
+      {E.bonds.filter((b) => keep[b[0]] && keep[b[1]]).map((b, k) => {
+        let [a, c, o] = b; if (deg[c] > deg[a]) [a, c] = [c, a];   // le coin part de l'atome le plus entouré
+        const x1 = xs[a], y1 = ys[a], x2 = xs[c], y2 = ys[c], d = Math.hypot(x2 - x1, y2 - y1) || 1, ux = (x2 - x1) / d, uy = (y2 - y1) / d, nx = -uy, ny = ux;
+        const L3 = Math.hypot(P[c][0] - P[a][0], P[c][1] - P[a][1], P[c][2] - P[a][2]) || 1, dz = (zs[c] - zs[a]) / L3;
+        const p1 = [x1 + ux * 10, y1 + uy * 10], p2 = [x2 - ux * 10, y2 - uy * 10];
+        if (o === 1 && dz > 0.38) return <polygon key={k} points={`${p1[0]},${p1[1]} ${p2[0] + nx * 5},${p2[1] + ny * 5} ${p2[0] - nx * 5},${p2[1] - ny * 5}`} fill="#e6ecf8" />;
+        if (o === 1 && dz < -0.38) return <g key={k}>{[0.15, 0.3, 0.45, 0.6, 0.75, 0.9].map((t) => { const cx = p1[0] + (p2[0] - p1[0]) * t, cy = p1[1] + (p2[1] - p1[1]) * t, hw = 5 * t; return <line key={t} x1={cx + nx * hw} y1={cy + ny * hw} x2={cx - nx * hw} y2={cy - ny * hw} stroke="#e6ecf8" strokeWidth="1.6" />; })}</g>;
+        const offs = o === 1 ? [0] : o === 2 ? [-3, 3] : [-5, 0, 5];
+        return <g key={k}>{offs.map((q) => <line key={q} x1={p1[0] + nx * q} y1={p1[1] + ny * q} x2={p2[0] + nx * q} y2={p2[1] + ny * q} stroke="#e6ecf8" strokeWidth="2" strokeLinecap="round" />)}</g>;
+      })}
+      {ids.map((i) => <text key={i} x={xs[i]} y={ys[i] + 5} textAnchor="middle" className="cq-topo-lbl cq-cram-lbl" fill={elOf(i) === "H" ? "#c9d3ea" : elOf(i) === "C" ? "#e6ecf8" : MCOL[elOf(i)]}>{elOf(i)}</text>)}
+    </svg>
+  );
+}
+const RP_TXT = {
+  fr: { semi: "Semi-développée", dev: "Développée", topo: "Topologique", cram: "Cram", line: "Formule semi-développée :", ring: "molécule cyclique : voir le dessin", same: "Même molécule, autre représentation : rien n'a changé dans la molécule, seulement la façon de la dessiner.",
+    info: {
+      semi: ["Atomes « lourds » reliés entre eux ; chaque atome porte ses hydrogènes (CH₃, OH…). C'est ici qu'on construit et modifie la molécule.", "Les liaisons avec les hydrogènes ne sont pas dessinées, et la molécule est aplatie."],
+      dev: ["Tous les atomes et toutes les liaisons, y compris chaque C–H.", "La forme réelle : tout est mis à plat, avec des angles de 90° ou 120° au lieu de 109,5°."],
+      lewis: ["Les électrons de valence : doublets liants (traits) et doublets non liants (paires de points).", "La géométrie dans l'espace et la répartition réelle des électrons."],
+      topo: ["Chaque sommet et chaque extrémité de trait est un carbone ; les hydrogènes des carbones ne sont pas écrits ; seuls les autres atomes (O, N, Cl…) sont notés. Très rapide pour les grandes molécules organiques.", "Il faut savoir compter soi-même les carbones et les hydrogènes cachés."],
+      cram: ["La 3D sur papier : trait simple = dans le plan de la feuille ; coin plein = vers toi ; coin hachuré = derrière la feuille. Indispensable pour la stéréochimie (molécules chirales).", "On ne montre bien qu'un ou deux centres à la fois ; la projection dépend de l'orientation choisie."],
+      "3d": ["La forme dans l'espace, les angles et les distances ; le modèle compact montre l'encombrement.", "Les bâtonnets ne sont pas des objets matériels : ils symbolisent des électrons partagés entre deux noyaux. Les sphères du modèle compact ne sont pas des frontières rigides : la densité d'électrons diminue progressivement."] },
+    shows: "Ce qu'elle montre :", hides: "Ce qu'elle simplifie :", cramNote: "Disposition 3D calculée par le modèle de l'atelier (géométrie approchée)." },
+  en: { semi: "Condensed", dev: "Full structural", topo: "Skeletal", cram: "Wedge-dash (Cram)", line: "Condensed formula:", ring: "cyclic molecule: see the drawing", same: "Same molecule, another representation: nothing changed in the molecule, only the way it is drawn.",
+    info: {
+      semi: ["“Heavy” atoms joined to each other; each atom carries its hydrogens (CH₃, OH…). This is where you build and edit the molecule.", "Bonds to hydrogens are not drawn, and the molecule is flattened."],
+      dev: ["Every atom and every bond, including each C–H.", "The real shape: everything is laid flat, with 90° or 120° angles instead of 109.5°."],
+      lewis: ["Valence electrons: bonding pairs (lines) and lone pairs (pairs of dots).", "The shape in space and the real distribution of electrons."],
+      topo: ["Each corner and each line end is a carbon; hydrogens on carbons are not written; only other atoms (O, N, Cl…) are labelled. Very fast for large organic molecules.", "You have to count the hidden carbons and hydrogens yourself."],
+      cram: ["3D on paper: plain line = in the plane of the page; solid wedge = towards you; hashed wedge = behind the page. Essential for stereochemistry (chiral molecules).", "It shows only one or two centres well at a time; the projection depends on the orientation chosen."],
+      "3d": ["Shape in space, angles and distances; the space-filling model shows bulk.", "Sticks are not material objects: they symbolise electrons shared between two nuclei. Space-filling spheres are not rigid boundaries: electron density fades gradually."] },
+    shows: "What it shows:", hides: "What it simplifies:", cramNote: "3D arrangement computed by the workshop model (approximate geometry)." },
+  ar: { semi: "نصف مفصّلة", dev: "مفصّلة", topo: "طوبولوجية", cram: "كرام", line: "الصيغة نصف المفصّلة:", ring: "جزيء حلقي: انظر الرسم", same: "الجزيء نفسه بتمثيل آخر: لم يتغيّر شيء في الجزيء، بل طريقة رسمه فقط.",
+    info: {
+      semi: ["ذرّات «ثقيلة» مرتبط بعضها ببعض، وكل ذرّة تحمل هيدروجيناتها (CH₃، OH…). هنا تبني الجزيء وتعدّله.", "لا تُرسَم الروابط مع الهيدروجين، والجزيء مسطّح."],
+      dev: ["كل الذرّات وكل الروابط، بما فيها كل رابطة C–H.", "الشكل الحقيقي: كل شيء مبسوط في مستوٍ بزوايا 90° أو 120° بدل 109,5°."],
+      lewis: ["إلكترونات التكافؤ: أزواج رابطة (خطوط) وأزواج غير رابطة (أزواج نقاط).", "الشكل في الفضاء والتوزّع الحقيقي للإلكترونات."],
+      topo: ["كل رأس وكل طرف خطّ كربون؛ لا تُكتب هيدروجينات الكربون؛ ولا تُذكر إلا الذرّات الأخرى (O، N، Cl…). سريعة جدًّا للجزيئات العضوية الكبيرة.", "عليك أن تعدّ بنفسك الكربونات والهيدروجينات المخفيّة."],
+      cram: ["الأبعاد الثلاثة على الورق: خطّ بسيط = في مستوى الورقة؛ إسفين ممتلئ = نحوك؛ إسفين مخطّط = خلف الورقة. لا غنى عنها في الكيمياء الفراغية (الجزيئات الكيرالية).", "لا تُظهر جيّدًا إلا مركزًا أو مركزين في آن؛ والإسقاط يتوقّف على الاتجاه المختار."],
+      "3d": ["الشكل في الفضاء والزوايا والمسافات؛ والنموذج المتراصّ يُظهر الحيّز.", "العصيّ ليست أجسامًا مادية: إنها ترمز إلى إلكترونات مشتركة بين نواتين. وكرات النموذج المتراصّ ليست حدودًا صلبة: كثافة الإلكترونات تتناقص تدريجيًّا."] },
+    shows: "ما تُظهره:", hides: "ما تبسّطه:", cramNote: "ترتيب ثلاثي الأبعاد يحسبه نموذج الورشة (هندسة تقريبية)." },
+};
+
+function MolEditor({ m, setM, setLive, tool, el, lewis, anchor, onPick, fresh }) {
+  const svgRef = useRef(null), drag = useRef(null);
   const [sel, setSel] = useState(null);
   const geoL = useMemo(() => (lewis ? molGeometry(m) : null), [m, lewis]);
   const S = 52;
@@ -8049,16 +12227,32 @@ function MolEditor({ m, setM, tool, el, lewis }) {
     return best;
   };
   const clickBg = (e) => {
-    if (tool !== "add") { setSel(null); return; }
-    const p = toWorld(e); const n = molClone(n0()); n.atoms.push({ el, x: p.x, y: p.y }); setM(n);
+    if (tool !== "add") { setSel(null); if (tool === "move" && onPick) onPick(null); return; }
+    const p = toWorld(e); const n = molClone(n0()); n.atoms.push({ el, x: p.x, y: p.y }); setM(n); onPick && onPick(n.atoms.length - 1);
   };
   const n0 = () => m;
+  // outil « Déplacer » : toucher sélectionne, glisser déplace l'atome
+  const downAtom = (i, e) => {
+    if (tool !== "move") return;
+    e.stopPropagation(); onPick && onPick(i);
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {}
+    drag.current = { i, start: toWorld(e), x0: m.atoms[i].x, y0: m.atoms[i].y, moved: false, base: m, vb };
+  };
+  const moveAtom = (e) => {
+    const d = drag.current; if (!d) return;
+    const p = toWorld(e), dx = p.x - d.start.x, dy = p.y - d.start.y;
+    if (!d.moved && Math.hypot(dx, dy) < 0.08) return;
+    if (!d.moved) { d.moved = true; setM(molClone(d.base)); }
+    const n = molClone(d.base); n.atoms[d.i].x = d.x0 + dx; n.atoms[d.i].y = d.y0 + dy; setLive(n);
+  };
+  const upAtom = () => { drag.current = null; };
   const clickAtom = (i, e) => {
     e.stopPropagation();
+    if (tool === "move") return;
     const n = molClone(m);
     if (tool === "add") {
-      const a = freeDir(i); n.atoms.push({ el, x: m.atoms[i].x + Math.cos(a) * 0.95, y: m.atoms[i].y + Math.sin(a) * 0.95 });
-      n.bonds.push({ a: i, b: n.atoms.length - 1, o: 1 }); setM(n);
+      if (molHimp(m, i) < 1) { onPick && onPick(i, "full"); return; }
+      const k = molAttach(n, i, el); setM(n); onPick && onPick(MVAL[el] > 1 ? k : i);
     } else if (tool === "bond") {
       if (sel === null) { setSel(i); return; }
       if (sel !== i) {
@@ -8068,11 +12262,9 @@ function MolEditor({ m, setM, tool, el, lewis }) {
       }
       setSel(null);
     } else if (tool === "swap") {
-      n.atoms[i].el = el; setM(n);
+      n.atoms[i].el = el; setM(n); onPick && onPick(i);
     } else if (tool === "erase") {
-      n.atoms.splice(i, 1);
-      n.bonds = n.bonds.filter((b) => b.a !== i && b.b !== i).map((b) => ({ a: b.a > i ? b.a - 1 : b.a, b: b.b > i ? b.b - 1 : b.b, o: b.o }));
-      setM(n);
+      molRemoveAtom(n, i); setM(n); onPick && onPick(null);
     }
   };
   const clickBond = (k, e) => {
@@ -8082,8 +12274,9 @@ function MolEditor({ m, setM, tool, el, lewis }) {
     setM(n);
   };
   return (
-    <svg ref={svgRef} viewBox={vb.join(" ")} className="cq-med" onClick={clickBg} role="application" aria-label="éditeur">
+    <svg ref={svgRef} viewBox={(drag.current && drag.current.vb ? drag.current.vb : vb).join(" ")} className={"cq-med" + (tool === "move" ? " cq-med-move" : "")} onClick={clickBg} role="application" aria-label="éditeur">
       <rect x={vb[0]} y={vb[1]} width={vb[2]} height={vb[3]} className="cq-med-bg" />
+      {!m.atoms.length && <text x={vb[0] + vb[2] / 2} y={vb[1] + vb[3] / 2} textAnchor="middle" className="cq-med-empty">＋ {el}</text>}
       {m.bonds.map((b, k) => {
         const A = m.atoms[b.a], B = m.atoms[b.b]; if (!A || !B) return null;
         const x1 = A.x * S, y1 = A.y * S, x2 = B.x * S, y2 = B.y * S, dx = x2 - x1, dy = y2 - y1, L2 = Math.hypot(dx, dy) || 1, nx = (-dy / L2) * 4, ny = (dx / L2) * 4;
@@ -8096,7 +12289,7 @@ function MolEditor({ m, setM, tool, el, lewis }) {
         );
       })}
       {lewis && m.atoms.map((a, i) => {   // Lewis : hydrogènes explicites et doublets non liants (paires de points)
-        const h = molHimp(m, i), lp = molOver(m, i) ? 0 : geoL[i].lp;
+        const h = molHimp(m, i), lp = molOver(m, i) || lewis === "dev" ? 0 : geoL[i].lp;
         const taken = molNb(m, i).map((x) => Math.atan2(m.atoms[x.j].y - a.y, m.atoms[x.j].x - a.x));
         const dirs = freeAngles(taken, h + lp);
         return (
@@ -8118,7 +12311,8 @@ function MolEditor({ m, setM, tool, el, lewis }) {
         const h = molHimp(m, i), over = molOver(m, i);
         const lab = a.el + (!lewis && h ? "H" + (h > 1 ? subN(h) : "") : "");
         return (
-          <g key={i} transform={`translate(${a.x * S} ${a.y * S})`} onClick={(e) => clickAtom(i, e)} className={"cq-med-atom" + (sel === i ? " sel" : "") + (over ? " over" : "")}>
+          <g key={i} transform={`translate(${a.x * S} ${a.y * S})`} onClick={(e) => clickAtom(i, e)} onPointerDown={(e) => downAtom(i, e)} onPointerMove={moveAtom} onPointerUp={upAtom} onPointerCancel={upAtom} className={"cq-med-atom" + (sel === i ? " sel" : "") + (over ? " over" : "") + (fresh && fresh.includes(i) ? " fresh" : "")}>
+            {anchor === i && <circle r="23" className="cq-med-anchor" />}
             <circle r="17" fill={MCOL[a.el]} fillOpacity="0.22" stroke={over ? "#ff6b6b" : sel === i ? "#E8C778" : MCOL[a.el]} strokeWidth={sel === i || over ? 2.5 : 1.4} />
             <text y="5" textAnchor="middle" className="cq-med-lbl" dir="ltr">{lab}</text>
           </g>
@@ -8180,10 +12374,42 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const [tool, setTool] = useState("add");
   const [el, setEl] = useState("C");
   const [view, setView] = useState("2d");
+  const [anchor, setAnchor] = useState(null), [msg, setMsg] = useState(null), [fresh, setFresh] = useState(null), [last, setLast] = useState(null), [pend, setPend] = useState(null);
+  const MT = MR_TXT[lang] || MR_TXT.fr, RT = RP_TXT[lang] || RP_TXT.fr;
   const [ch, setCh] = useState(null);       // défi en cours
   const [won, setWon] = useState(null);
-  const setM = (n) => { setHist((h) => [...h.slice(-30), m]); setMraw(n); };
-  const undo = () => { if (hist.length) { setMraw(hist[hist.length - 1]); setHist(hist.slice(0, -1)); } };
+  const setM = (n) => { setHist((h) => [...h.slice(-30), m]); setMraw(n); setFresh(null); setLast(null); if (anchor !== null && anchor >= n.atoms.length) setAnchor(null); };
+  const undo = () => { if (hist.length) { setMraw(hist[hist.length - 1]); setHist(hist.slice(0, -1)); setFresh(null); setLast(null); setAnchor(null); setMsg(null); } };
+  const say = (t) => setMsg(t);
+  const elLab = (i, mm) => (mm || m).atoms[i] ? (mm || m).atoms[i].el : "";
+  // les boutons d'outils agissent tout de suite sur l'atome sélectionné
+  const doAdd = () => {
+    setTool("add");
+    if (!m.atoms.length) { setM({ atoms: [{ el, x: 1, y: 0 }], bonds: [] }); setAnchor(0); say(MT.added.replace("{x}", el)); return; }
+    let t = anchor !== null && m.atoms[anchor] && molHimp(m, anchor) > 0 ? anchor : -1;
+    if (t < 0) for (let i = m.atoms.length - 1; i >= 0; i--) if (molHimp(m, i) > 0 && !molOver(m, i)) { t = i; break; }
+    const n = molClone(m);
+    if (t < 0) { n.atoms.push({ el, x: Math.max(...m.atoms.map((a) => a.x)) + 1.6, y: 0 }); setM(n); setAnchor(n.atoms.length - 1); say(MT.added.replace("{x}", el)); return; }
+    const k = molAttach(n, t, el); setM(n); setAnchor((MVAL[el] || 1) > 1 ? k : t); say(MT.addedTo.replace("{x}", el).replace("{y}", elLab(t)));
+  };
+  const doSwap = () => { setTool("swap"); if (anchor === null || !m.atoms[anchor]) { say(MT.pick); return; } const n = molClone(m); const was = n.atoms[anchor].el; n.atoms[anchor].el = el; setM(n); say(MT.swapped.replace("{x}", was).replace("{y}", el)); };
+  const doErase = () => { setTool("erase"); if (anchor === null || !m.atoms[anchor]) { say(MT.pick); return; } const n = molClone(m); const was = n.atoms[anchor].el; molRemoveAtom(n, anchor); setM(n); setAnchor(null); say(MT.erased.replace("{x}", was)); };
+  const onPick = (i, why) => { setAnchor(i); setMsg(why === "full" ? (MR_TXT[lang] || MR_TXT.fr).full : null); };
+  const pick3D = (i) => {   // en 3D : toucher un atome le sélectionne ; outil « Lier » : deux atomes
+    if (i === null || i === undefined) return;
+    if (tool === "bond") {
+      if (pend === null || pend === i) { setPend(i); setAnchor(i); say(MT.bond1); return; }
+      const n = molClone(m), b = n.bonds.find((x) => (x.a === pend && x.b === i) || (x.a === i && x.b === pend));
+      if (b) b.o = b.o >= 3 ? 1 : b.o + 1; else n.bonds.push({ a: pend, b: i, o: 1 });
+      setM(n); setPend(null); setAnchor(i); say(MT.bonded); return;
+    }
+    setAnchor(i); setMsg(null);
+  };
+  const graft = (f) => {
+    if (anchor === null || !m.atoms[anchor]) { say(MT.noSel); return; }
+    if (molHimp(m, anchor) < 1) { say(MT.full); return; }
+    const n = molClone(m), fr = f[2](n, anchor); setM(n); setFresh(fr); say(MT.grafted.replace("{x}", f[1]).replace("{y}", elLab(anchor)));
+  };
   const found = useMemo(() => (m.atoms.length ? molFind(m) : null), [m]);
   const ana = useMemo(() => molAnalyze(m), [m]);
   const over = m.atoms.some((_, i) => molOver(m, i));
@@ -8243,8 +12469,8 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
 
       {/* outils */}
       <div className="cq-rx-row" role="toolbar" aria-label={L.molTools}>
-        {[["add", "＋ " + L.molAdd], ["bond", "⟋ " + L.molBond], ["swap", "⇄ " + L.molSwap], ["erase", "⌫ " + L.molErase]].map(([k, lab]) => (
-          <button key={k} type="button" className={"cq-orb-btn" + (tool === k ? " on" : "")} onClick={() => setTool(k)}>{lab}</button>
+        {[["move", "☝ " + MT.move, () => { setTool("move"); say(MT.moveHelp); }], ["add", "＋ " + L.molAdd, doAdd], ["bond", "⟋ " + L.molBond, () => { setTool("bond"); setPend(null); say(MT.bond0); }], ["swap", "⇄ " + L.molSwap, doSwap], ["erase", "⌫ " + L.molErase, doErase]].map(([k, lab, fn]) => (
+          <button key={k} type="button" className={"cq-orb-btn" + (tool === k ? " on" : "")} onClick={fn}>{lab}</button>
         ))}
         <button type="button" className="cq-orb-btn" aria-label={L.molRing} title={L.molRing} onClick={() => {
           // gabarit : cycle de 6 carbones posé à droite de la molécule
@@ -8263,18 +12489,36 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
                   style={{ "--c": MCOL[x] }} onClick={() => setEl(x)} dir="ltr">{x}</button>
         ))}
       </div>
-      <p className="cq-rx-hint">{L["molHelp_" + tool]}</p>
+      <p className="cq-rx-hint">{tool === "move" ? MT.moveHelp : L["molHelp_" + tool]}</p>
+      {msg && msg !== MT.moveHelp && <p className="cq-mol-msg" aria-live="polite">{msg}</p>}
+      <div className="cq-rx-row cq-mr-frags"><span className="cq-orb-lab">{MT.frag}</span>
+        {MOL_FRAGS.map((f) => <button key={f[0]} type="button" className="cq-link-chip" dir="ltr" onClick={() => graft(f)}>{f[1]}</button>)}
+      </div>
 
       <div className="cq-rx-tabs cq-mol-views" role="tablist" aria-label={L.molViews}>
-        {[["2d", L.molV2d], ["lewis", "Lewis"], ["3d", L.molV3d], ["cpk", L.molVcpk]].map(([k, lab]) => (
-          <button key={k} type="button" role="tab" aria-selected={view === k} className={"cq-orb-btn" + (view === k ? " on" : "")}
-                  disabled={(k === "3d" || k === "cpk") && (over || !fixable)} onClick={() => setView(k)}>{lab}</button>
-        ))}
+        {[["2d", RT.semi], ["dev", RT.dev], ["lewis", "Lewis"], ["topo", RT.topo], ["cram", RT.cram], ["3d", "3D"]].map(([k, lab]) => {
+          const ro = k === "3d" || k === "topo" || k === "cram", blocked = ro && (over || !fixable || !m.atoms.length);
+          const on = (k === "3d" && (view === "3d" || view === "cpk") && !blocked) || (k !== "3d" && view === k && !blocked) || (k === "2d" && (["3d", "cpk", "topo", "cram"].includes(view)) && (over || !fixable || !m.atoms.length));
+          return <button key={k} type="button" role="tab" aria-selected={on} className={"cq-orb-btn" + (on ? " on" : "")}
+                  disabled={blocked} onClick={() => setView(k)}>{lab}</button>;
+        })}
       </div>
-      {view === "2d" || view === "lewis" || over || !fixable
-        ? <MolEditor m={m} setM={setM} tool={tool} el={el} lewis={view === "lewis"} />
-        : <Mol3DGL m={m} L={L} lang={lang} compact={view === "cpk"} onAtom={onAtom} />}
-      <p className="cq-rx-hint">{L["molVh_" + (view === "lewis" ? "lewis" : view === "cpk" ? "cpk" : view)]}</p>
+      {view === "2d" || view === "lewis" || view === "dev" || over || !fixable || !m.atoms.length
+        ? <MolEditor m={m} setM={setM} setLive={setMraw} tool={tool} el={el} lewis={view === "lewis" ? true : view === "dev" ? "dev" : false} anchor={anchor} onPick={onPick} fresh={fresh} />
+        : view === "topo" ? <MolTopo m={m} label={RT.topo} />
+        : view === "cram" ? <MolCram m={m} label={RT.cram} />
+        : <Mol3DGL m={m} L={L} lang={lang} compact={view === "cpk"} onAtom={onAtom} anchor={anchor} onPick={pick3D} />}
+      {(() => {
+        const vk = over || !fixable || !m.atoms.length ? "semi" : view === "2d" ? "semi" : view === "cpk" ? "3d" : view, inf = RT.info[vk], cond = m.atoms.length && !over ? molCondensed(m) : "";
+        return <div className="cq-rp-info">
+          {cond !== "" && <p className="cq-nz-txt"><b>{RT.line}</b> {cond === null ? <i>{RT.ring}</i> : <span className="cq-mr-eq" dir="ltr">{cond}</span>}</p>}
+          <p className="cq-nz-txt"><b>{RT.shows}</b> {inf[0]}</p>
+          <p className="cq-nz-txt"><b>{RT.hides}</b> {inf[1]}</p>
+          {vk === "cram" && <p className="cq-nrg-src">{RT.cramNote}</p>}
+          {vk === "3d" && <p className="cq-rx-hint">{MT.edit3d}</p>}
+          {vk !== "semi" && <p className="cq-nrg-src">{RT.same}</p>}
+        </div>;
+      })()}
 
       {/* analyse */}
       {fixable && (
@@ -8309,6 +12553,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
           )}
         </div>
       )}
+      <MolReactions m={m} setM={setM} anchor={anchor} lang={lang} last={last} onDone={(x) => { setLast(x); setFresh(x.fresh); setAnchor(null); setMsg(null); }} />
       <Feedback L={L} ctx={`${L.molTab} · ${m.atoms.length ? molFormula(m) : "—"}${found ? " · " + (found.n[lang] || found.n.fr) : ""}`} />
     </section>
   );
@@ -8563,8 +12808,10 @@ export default function ChemistryQuest() {
   const loadAtom = (z, n) => {
     if (z === Z) { setNeutrons(n); setIon({ z, q: 0 }); } else { deepRef.current = { z, n, q: 0 }; jump(z); }
   };
+  const [pathRet, setPathRet] = useState(null);
   const go = (t) => {
     navRef.current = t; setNavK((k) => k + 1);
+    setPathRet(t.path !== undefined ? t.path : null);
     if (t.space === "explore") { setMode("explore"); if (t.n !== undefined) loadAtom(t.z, t.n); else if (t.z) jump(t.z); scrollTo("svg.cq-atom", "center"); return; }
     if (t.space === "mol" || t.space === "nuc") setLastBuild(t.space);
     setMode(t.space); scrollTo(".cq-modes");
@@ -8742,7 +12989,13 @@ export default function ChemistryQuest() {
                   init={nav.lab} onBuild={(z, n) => go({ space: "nuc", nuc: [z, n] })} onMol={(id) => go({ space: "mol", mol: id })}
                   onModel={(m, z) => { LAST_MODEL.v = m; go({ space: "explore", z }); setTimeout(() => { try { window.dispatchEvent(new CustomEvent("cq:model", { detail: m })); } catch (e) {} }, 60); }}
                   onLoad={(z, n) => { loadAtom(z, n); scrollTo("svg.cq-atom", "center"); }}
-                  startAt={(z) => { jump(z); setNeutrons(ELEMENTS[z - 1][2] - z); setIon({ z, q: 0 }); }} />
+                  startAt={(z) => { jump(z); setNeutrons(ELEMENTS[z - 1][2] - z); setIon({ z, q: 0 }); }} onNav={go} />
+      )}
+      {pathRet !== null && (
+        <div className="cq-path-ret">
+          <button type="button" onClick={() => go({ space: "labo", lab: { which: "path", pid: pathRet.id } })}>{PATHS[pathRet.id].icon} {(PATH_TXT[lang] || PATH_TXT.fr).step} <span dir="ltr">{pathRet.i + 1}/{PATHS[pathRet.id].steps.length}</span> · {(PATH_TXT[lang] || PATH_TXT.fr).back}</button>
+          <button type="button" className="cq-path-x" aria-label="✕" onClick={() => setPathRet(null)}>✕</button>
+        </div>
       )}
 
       {/* RECHERCHE (mode explorer seulement : en défi, trouver l'élément fait partie du jeu) */}
@@ -9072,7 +13325,11 @@ export default function ChemistryQuest() {
           <span className="cq-progress">{visited.size} / 118 {L.explored}</span>
         </div>
         <p className="cq-map-hint">{L.mapHint}</p>
-        <PeriodicTable Z={Z} onPick={jump} lang={lang} />
+        <PeriodicTable Z={Z} onPick={(z) => {
+          jump(z);
+          // sur téléphone, le tableau est sous l'atome : on remonte vers l'atome choisi pour qu'il soit visible
+          if (window.innerWidth < 900) setTimeout(() => { const el = document.querySelector(".cq-cols"); if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }, 30);
+        }} lang={lang} />
         <div className="cq-legend">
           {Object.entries(CATS).map(([k, v]) => (
             <span key={k} className="cq-leg-item">
@@ -10259,6 +14516,147 @@ const CSS = `
 @keyframes cqLwS{to{opacity:.55;}}
 @media (prefers-reduced-motion:reduce){.cq-lw-sel,.cq-lw-single{animation:none;}}
 .cq-lw-count{font-size:12.5px;}
+.cq-vs-steps{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0;}
+.cq-vs-step{display:flex;flex-direction:column;gap:5px;padding:8px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff14;font-size:12.5px;color:#c9d3ea;}
+.cq-vs-step>div{display:flex;align-items:center;justify-content:center;gap:10px;}
+.cq-vs-step b{font-family:'Space Mono',monospace;font-size:20px;color:#E8C778;min-width:22px;text-align:center;}
+.cq-vs-step .cq-anim-btn{min-width:40px;font-size:18px;padding:4px 10px;}
+.cq-po-svg{touch-action:pan-y;}
+.cq-po-rot{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:12.5px;color:#c9d3ea;}
+.cq-po-rot input{flex:1;accent-color:#E8C778;}
+.cq-lw-mols .cq-orb-btn small{opacity:.65;font-size:10px;margin-inline-start:3px;}
+.cq-po-rot b{font-family:'Space Mono',monospace;font-size:12px;color:#E8C778;min-width:62px;text-align:end;}
+.cq-fm-lon{color:#c9d3ea;background:#9fb1d11c;border:1px solid #9fb1d155;}
+.cq-fm-dip{color:#f2d14a;background:#f2d14a1c;border:1px solid #f2d14a55;}
+.cq-fm-hb{color:#6FD3E8;background:#6FD3E81c;border:1px solid #6FD3E866;}
+.cq-fm-st{display:inline-block;padding:0 10px;border-radius:999px;font-size:.8em;}
+.cq-fm-st-s{background:#c9a7ff33;color:#e2d2ff;}.cq-fm-st-l{background:#6FD3E833;color:#bff0fa;}.cq-fm-st-g{background:#ff9b6b33;color:#ffd0b8;}
+.cq-fm-trio .cq-nz-txt{margin:2px 0;}
+.cq-med-anchor{fill:none;stroke:#E8C778;stroke-width:2;stroke-dasharray:4 3;animation:cqAnc 6s linear infinite;}
+@keyframes cqAnc{to{stroke-dashoffset:-60;}}
+.cq-med-atom.fresh circle{animation:cqFresh 1.4s ease-out 2;}
+@keyframes cqFresh{0%{stroke-width:7;stroke:#5fd39b;}100%{stroke-width:1.4;}}
+.cq-med-move{touch-action:none;}
+.cq-med-move .cq-med-atom{cursor:grab;}
+@media (prefers-reduced-motion:reduce){.cq-med-anchor,.cq-med-atom.fresh circle{animation:none;}}
+.cq-mol-msg{margin:4px 0;padding:6px 10px;border-radius:10px;background:#5fd39b14;border:1px solid #5fd39b44;color:#bfeed6;font-size:13px;}
+.cq-mr-frags .cq-link-chip{font-family:'Space Mono',monospace;}
+.cq-mr{margin:12px 0 4px;padding:12px;border-radius:14px;background:#ffffff06;border:1px solid #E8C77833;}
+.cq-mr-list{display:grid;gap:8px;margin:8px 0;}
+.cq-mr-card{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:10px 12px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff1c;color:#e6ecf8;text-align:start;font:inherit;}
+.cq-mr-btn{cursor:pointer;}
+.cq-mr-btn:hover,.cq-mr-btn:focus-visible{border-color:#E8C778;background:#E8C77812;}
+.cq-mr-t{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;}
+.cq-mr-add{background:#6FD3E826;color:#bff0fa;}.cq-mr-sub{background:#c9a7ff26;color:#e2d2ff;}.cq-mr-elim{background:#ff9b6b26;color:#ffd0b8;}.cq-mr-ox{background:#ff6b6b26;color:#ffc2c2;}.cq-mr-comb{background:#f2d14a26;color:#fbeaa0;}
+.cq-mr-eq{font-family:'Space Mono',monospace;font-size:13px;}
+.cq-mr-go{margin-inline-start:auto;color:#E8C778;font-size:12.5px;}
+.cq-mr-res{padding:10px;border-radius:12px;background:#5fd39b0c;border:1px solid #5fd39b44;margin:8px 0;}
+.cq-mr-res .cq-mr-eq{display:block;font-size:14.5px;color:#fff;margin:4px 0;}
+.cq-med-empty{fill:#8d9bb8;font-size:22px;font-family:'Space Grotesk',sans-serif;opacity:.7;}
+.cq-chem-grp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:4px 0 8px;}
+.cq-chem-g:last-child:nth-child(odd){grid-column:1/-1;}
+.cq-mb-steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;}
+.cq-mb-steps .cq-orb-btn{min-width:40px;}
+.cq-mb-steps .cq-orb-btn.done{border-color:#E8C77888;color:#E8C778;}
+.cq-mb-cnt{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;margin:8px 0;}
+.cq-mb-c{border:1px solid;border-radius:10px;padding:5px 8px;background:#ffffff06;text-align:center;}
+.cq-mb-c span{display:block;font-size:11px;color:#9aa6bf;}
+.cq-mb-c b{font-size:18px;}
+.cq-mb-bars{display:flex;flex-direction:column;gap:5px;margin:8px 0;}
+.cq-mb-bar{display:grid;grid-template-columns:minmax(80px,auto) 1fr 44px;gap:8px;align-items:center;font-size:12.5px;color:#c9d3ea;}
+.cq-mb-bar i{height:10px;border-radius:5px;background:#ffffff12;overflow:hidden;}
+.cq-mb-bar em{display:block;height:100%;background:#6FD3E8;}
+.cq-mb-bar.lim em{background:#ff9b4a;}
+.cq-mb-bar.lim span{color:#ffb27a;font-weight:700;}
+.cq-mb-bar b{font-size:12px;color:#E8C778;text-align:end;}
+.cq-kn-cv{display:block;width:100%;max-width:520px;aspect-ratio:8/5;margin:6px auto;background:#0d1426;border:1px solid #ffffff22;border-radius:10px;}
+.cq-kn-fr{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0;}
+.cq-kn-fr div{background:#ffffff08;border:1px solid #ffffff1a;border-radius:10px;padding:6px 8px;text-align:center;}
+.cq-kn-fr span{display:block;font-size:11px;color:#9aa6bf;}
+.cq-kn-fr b{font-size:13px;color:#E8C778;}
+.cq-cy-h{border-color:#ff9b4a88;}
+.cq-cy-hum{color:#ffb27a;font-weight:600;}
+.cq-chem-g{padding:9px 6px;border-radius:12px;border:1px solid #E8C77844;background:#E8C7780d;color:#f3e3b5;font:600 13px 'Space Grotesk',sans-serif;cursor:pointer;line-height:1.2;}
+.cq-chem-g.on{background:#E8C778;color:#1b1f2e;border-color:#E8C778;}
+.cq-path{list-style:none;padding:0;margin:10px 0;display:grid;gap:8px;}
+.cq-path-step{border-radius:14px;border:1px solid #ffffff1c;background:#ffffff06;}
+.cq-path-step.ok{border-color:#5fd39b66;}.cq-path-step.done{border-color:#E8C77866;}
+.cq-path-head{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;background:none;border:0;color:#e6ecf8;font:600 14.5px 'Space Grotesk',sans-serif;text-align:start;cursor:pointer;}
+.cq-path-body{padding:0 12px 12px;}
+.cq-path-ret{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:flex;gap:6px;max-width:520px;margin:0 auto;}
+.cq-path-ret button{flex:1;padding:11px 14px;border-radius:999px;border:0;background:#E8C778;color:#1b1f2e;font:700 14px 'Space Grotesk',sans-serif;box-shadow:0 6px 24px #0008;cursor:pointer;}
+.cq-path-ret .cq-path-x{flex:0 0 auto;width:44px;padding:0;background:#2a3350;color:#e6ecf8;}
+.cq-aa-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:5px;margin:8px 0;}
+.cq-aa-chip{display:flex;flex-direction:column;align-items:center;padding:5px 2px;border-radius:10px;background:#ffffff08;border:1.5px solid color-mix(in srgb,var(--c) 55%,transparent);color:#e6ecf8;cursor:pointer;font-family:'Space Grotesk',sans-serif;}
+.cq-aa-chip b{font-size:15px;color:var(--c);}.cq-aa-chip small{font-size:10px;opacity:.8;}
+.cq-aa-chip.on{background:color-mix(in srgb,var(--c) 22%,transparent);border-color:var(--c);}
+.cq-aa-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:#c9d3ea;margin-bottom:6px;}
+.cq-aa-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;}
+.cq-aa-loc{list-style:none;padding:0;margin:4px 0;display:grid;gap:4px;font-size:12.5px;}
+.cq-aa-loc li{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:8px;background:#ffffff08;color:#c9d3ea;}
+.cq-aa-loc b{font-family:'Space Mono',monospace;font-size:11.5px;white-space:nowrap;color:#fff;}
+.cq-aa-lev{padding-inline-start:20px;display:grid;gap:8px;}
+.cq-aa-lev li{color:#c9d3ea;font-size:13.5px;line-height:1.45;}.cq-aa-lev b{display:block;color:#E8C778;}
+.cq-aa-new{animation:cqAaNew .8s ease-out;}
+@keyframes cqAaNew{from{r:3;stroke-width:6;}}
+.cq-aa-h2o{animation:cqH2o 1.3s ease-out forwards;}
+@keyframes cqH2o{from{opacity:1;transform:translateY(10px);}to{opacity:0;transform:translateY(-10px);}}
+@media (prefers-reduced-motion:reduce){.cq-aa-new,.cq-aa-h2o{animation:none;}}
+.cq-na-lock{display:flex;gap:8px;align-items:flex-start;font-size:12.5px;color:#c9d3ea;margin:6px 0;}
+.cq-na-b{cursor:pointer;outline:none;}.cq-na-b:focus-visible rect{stroke-width:3;}
+.cq-na-add{font-family:'Space Mono',monospace;font-weight:700;}
+.cq-na-cod{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0;}
+.cq-na-cod span{display:flex;flex-direction:column;align-items:center;padding:4px 7px;border-radius:9px;border:1.5px solid;background:#ffffff08;}
+.cq-na-cod small{font-family:'Space Mono',monospace;font-size:10px;color:#8d9bb8;}.cq-na-cod b{font-size:12.5px;color:#fff;}
+.cq-mv-views{display:grid;grid-template-columns:1fr;gap:8px;margin-top:6px;}
+.cq-mv-views.two{grid-template-columns:1fr 1fr;}
+.cq-mv-views.two .cq-mv-gl{height:230px;}
+.cq-mv-cap{text-align:center;font-size:12px;color:#c9d3ea;margin:3px 0 0;}
+.cq3d-lab{position:absolute;left:0;top:0;font:600 12px/1 "Space Grotesk",system-ui,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 6px #000;white-space:nowrap;will-change:transform;}
+.cq3d-lab.q{font-size:11px;color:#ffe9a8;}
+.cq-mv-info{background:#ffffff08;border:1px solid #ffffff1a;border-radius:10px;padding:8px 10px;margin:8px 0;font-size:13.5px;line-height:1.45;color:#dfe6f5;}
+.cq-mv-info p{margin:3px 0;}
+.cq-mv-k{display:inline-block;font-size:11px;font-weight:700;color:#1b1f2e;background:#E8C778;border-radius:6px;padding:1px 6px;margin-inline-end:4px;}
+.cq-mv-leg{display:flex;align-items:center;gap:6px;font-size:11px;color:#c9d3ea;margin-top:6px;}
+.cq-mv-leg i{flex:1;height:10px;border-radius:5px;background:linear-gradient(90deg,#db1f1a,#fa9e1f,#59d16b,#33b3eb,#294cf2);}
+.cq-mv-legt{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;color:#9aa6bf;}
+.cq-mv-legt span:nth-child(2){text-align:center;}
+.cq-mv-tour{border-top:1px solid #ffffff1a;margin-top:10px;padding-top:6px;}
+.cq-mv-steps .cq-orb-btn{min-width:36px;}
+.cq-mv-lewis{display:block;width:180px;max-width:60%;margin:4px auto;}
+.cq-cb-svg{touch-action:pan-y;user-select:none;-webkit-user-select:none;}
+.cq-cb-tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin:8px 0;color:#c9d3ea;}
+.cq-cb-tbl th{text-align:start;color:#E8C778;font-weight:600;padding:5px 6px;border-bottom:1px solid #ffffff22;}
+.cq-cb-tbl td{padding:5px 6px;border-bottom:1px solid #ffffff10;}
+.cq-topo{background:#0b1430;}
+.cq-topo-lbl{font:700 15px 'Space Grotesk',sans-serif;paint-order:stroke;stroke:#0b1430;stroke-width:5px;}
+.cq-rp-info{margin:6px 0;padding:8px 10px;border-radius:12px;background:#ffffff06;border:1px solid #ffffff14;}
+.cq-mol-views{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+.cq-cram-lbl{font-size:13px;}
+.cq-is-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin:8px 0;}
+.cq-is-card{padding:8px;border-radius:12px;background:#ffffff06;border:1px solid #ffffff18;min-width:0;}
+.cq-is-card .cq-topo{max-height:110px;width:100%;}
+.cq-is-card .cq-mol-name{font-size:17px;margin:4px 0 0;}
+.cq-is-card .cq-mr-eq{font-size:11px;word-break:break-all;}
+.cq-is-t{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:#ffffff14;}
+.cq-is-chain{color:#E8C778;}.cq-is-pos{color:#6FD3E8;}.cq-is-func{color:#ff9b9b;}.cq-is-cycle{color:#c9a7ff;}.cq-is-ref{color:#c9d3ea;}
+.cq-is-leg{display:flex;gap:12px;font-size:12px;color:#c9d3ea;margin:4px 0;}
+.cq-is-leg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-inline-end:5px;}
+.cq-lp-fa{margin:4px 0;}
+.cq-lp-fa .cq-nz-txt{margin:0 0 6px;}
+.cq-gl-bank{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin:8px 0;font-size:12.5px;color:#c9d3ea;}
+.cq-gl-bank span{margin-inline-end:6px;}.cq-gl-bank b{margin-inline-start:6px;font-family:'Space Mono',monospace;color:#E8C778;}
+.cq-gl-bank i{width:14px;height:22px;border-radius:4px;background:#ffffff14;border:1px solid #f2a64a55;}
+.cq-gl-bank i.on{background:#f2a64a;}
+.cq-path-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;}
+.cq-path-card{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:10px 12px;border-radius:14px;border:1px solid #ffffff22;background:#ffffff08;color:#e6ecf8;cursor:pointer;text-align:start;font-family:'Space Grotesk',sans-serif;}
+.cq-path-card span{font-size:20px;}.cq-path-card b{font-size:13.5px;line-height:1.25;}.cq-path-card small{font-family:'Space Mono',monospace;color:#E8C778;font-size:11px;}
+.cq-path-card.on{border-color:#E8C778;background:#E8C77814;}
+@media (max-width: 900px){.cq-right{content-visibility:auto;contain-intrinsic-size:auto 1840px;}}
+.cq-map{content-visibility:auto;contain-intrinsic-size:auto 570px;}
+.cq-ma-syn{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;}
+.cq-ma-syn .cq-topo{max-height:120px;width:100%;}
+.cq-ma-syn b{font-size:22px;color:#E8C778;}
 .cq-rx-svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;}
 .cq-rx-bg{fill:#081130;stroke:#ffffff14;}
 .cq-rx-lbl{fill:#e6ecf8;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;}
