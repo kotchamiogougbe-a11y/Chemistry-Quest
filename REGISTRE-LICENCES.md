@@ -26,6 +26,7 @@ Chemistry Quest, à condition de conserver leurs mentions de droits.
 | Longueurs de liaison, angles VSEPR, constantes d'équilibre d'estérification | valeurs d'enseignement usuelles | molécules, laboratoire de réactions | valeurs moyennes, signalées comme approchées |
 
 Tous les textes, exercices, simulations et illustrations de l'application sont originaux.
+La musique et les effets sonores sont originaux et générés par le code ; leur origine et leurs licences sont tenues dans AUDIO-CREDITS.md.
 
 ## 3. Étudiés comme références, non intégrés
 

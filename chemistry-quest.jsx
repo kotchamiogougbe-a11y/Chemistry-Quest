@@ -3750,7 +3750,7 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "89";
+const APP_VERSION = "94";
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -7347,6 +7347,650 @@ function ThermoLab({ L, lang, init, onNav }) {
     </div>
   );
 }
+/* ===================== Chimie appliquée : traitement de l'eau, éléments du quotidien ===================== */
+const AP_EL = [["F", 9], ["Cl", 17], ["I", 53], ["Fe", 26], ["Ca", 20], ["Na", 11], ["Si", 14], ["Al", 13], ["Cu", 29], ["Zn", 30], ["Li", 3], ["U", 92]];
+const AP_TXT = {
+  fr: { tab: "Au quotidien", sub: { water: "Eau potable", el: "Éléments utiles" },
+    wIntro: "Rendre une eau potable, c'est de la chimie : on enlève les particules, on tue les microbes et on vérifie ce qui est dissous. Suis les étapes d'une station de traitement.",
+    steps: [["Dégrillage et décantation", "Des grilles arrêtent les gros déchets ; au repos, le sable et la terre tombent au fond.", "particules lourdes → fond du bassin"],
+      ["Coagulation et floculation", "On ajoute du sulfate d'aluminium (alun). Il forme des flocons d'hydroxyde d'aluminium qui piègent les fines particules et une partie des microbes.", "Al³⁺ + 3 HO⁻ → Al(OH)₃ (flocons)"],
+      ["Filtration", "L'eau traverse des couches de sable et de gravier qui retiennent les flocons restants.", "eau trouble → eau claire"],
+      ["Désinfection au chlore", "Le chlore réagit avec l'eau et forme l'acide hypochloreux HOCl, qui détruit les bactéries et les virus. On en laisse un peu (chlore résiduel) pour protéger l'eau dans les tuyaux.", "Cl₂ + H₂O → HOCl + H⁺ + Cl⁻"],
+      ["Contrôle", "On mesure le chlore résiduel, le pH et les substances dissoutes (fluor, nitrates…) par rapport aux valeurs guides de l'OMS.", "analyse → eau distribuée"]],
+    next: "Étape suivante", again: "Recommencer",
+    hocl: "Chlore actif selon le pH", hoclT: "HOCl tue les microbes environ 80 fois mieux que l'ion hypochlorite ClO⁻. Or HOCl ⇌ H⁺ + ClO⁻ (pKa ≈ 7,5) : plus l'eau est basique, moins le chlore est efficace. On vise un pH entre 6,5 et 8.",
+    form: "forme efficace",
+    an: "Analyse d'une eau", fl: "Fluorure F⁻", no3: "Nitrate NO₃⁻", cl: "Chlore résiduel", guide: "valeur guide OMS",
+    flZ: [[0.5, "Trop peu pour bien protéger les dents contre les caries."], [1.2, "Zone utile : le fluor renforce l'émail des dents."], [1.5, "Encore sous la valeur guide de l'OMS, mais de légères taches peuvent apparaître sur les dents (fluorose dentaire)."], [3, "Au-dessus de 1,5 mg/L : risque de fluorose dentaire, l'eau ne convient pas à la boisson."], [100, "Dès 3 à 6 mg/L, risque de fluorose osseuse (os déformés, raideurs). Au Niger, à Tibiri, un forage trop riche en fluor a rendu malades plus de 500 enfants avant d'être fermé."]],
+    no3T: ["Sous la valeur guide.", "Au-dessus de 50 mg/L, l'eau est dangereuse pour les nourrissons (le nitrate gêne le transport de l'oxygène dans le sang). Il vient souvent des engrais et des latrines trop proches des puits."],
+    clT: ["Trop peu : l'eau n'est plus protégée contre une recontamination.", "Bonne zone : l'eau reste protégée jusqu'au robinet.", "Goût de chlore marqué ; au-delà de 5 mg/L (valeur guide), l'eau est trop chlorée."],
+    home: "À la maison, sans station", homeT: "Une eau claire peut être désinfectée avec de l'eau de Javel (hypochlorite de sodium à 5-9 %) : environ 2 gouttes par litre, puis attendre au moins 30 minutes ; doubler la dose si l'eau est trouble ou froide, après l'avoir filtrée dans un tissu propre. Sinon, faire bouillir. Suivre toujours les consignes des autorités sanitaires locales.",
+    wNote: "Sources : OMS, Directives de qualité pour l'eau de boisson (fluorure 1,5 mg/L ; nitrate 50 mg/L ; chlore 5 mg/L, résiduel conseillé ≥ 0,2 mg/L) ; CDC pour la désinfection domestique. Contenu éducatif : il ne remplace pas une analyse en laboratoire.",
+    eIntro: "Beaucoup d'éléments du tableau périodique sont dans notre vie de tous les jours. Touche un élément pour voir à quoi il sert, pourquoi, et les précautions à connaître.",
+    use: "Usages", why: "Pourquoi ça marche", care: "À savoir", open: "Ouvrir sa fiche",
+    el: {
+      F: ["Dentifrice au fluorure ; poêles antiadhésives (téflon) ; fluor naturel de certaines eaux.", "L'ion fluorure remplace une partie des OH de l'émail : la fluorapatite résiste mieux aux acides des bactéries. La liaison C–F, très solide, rend le téflon inerte.", "Utile à petite dose, toxique en excès : surveiller le fluor des forages (valeur guide 1,5 mg/L). Ne pas avaler le dentifrice."],
+      Cl: ["Eau de Javel, désinfection de l'eau potable et des piscines ; sel de cuisine NaCl ; tuyaux en PVC.", "L'hypochlorite et l'acide hypochloreux sont de puissants oxydants : ils détruisent les membranes et les enzymes des microbes.", "Ne jamais mélanger l'eau de Javel avec un acide (vinaigre, détartrant) : il se dégage du dichlore Cl₂, un gaz toxique. Ni avec de l'ammoniac."],
+      I: ["Sel iodé ; désinfection des plaies (teinture ou povidone iodée).", "La thyroïde a besoin d'iode pour fabriquer ses hormones, qui règlent la croissance et le développement du cerveau.", "Le manque d'iode provoque le goitre et des retards de développement chez l'enfant : c'est pourquoi le sel est iodé dans de nombreux pays, dont le Niger."],
+      Fe: ["Acier des constructions, outils, tôles ; hémoglobine du sang.", "Dans l'hémoglobine, l'ion fer fixe le dioxygène de façon réversible. Allié à un peu de carbone, il devient l'acier.", "La carence en fer (anémie) est très fréquente, surtout chez les enfants et les femmes enceintes. Le fer rouille : 4 Fe + 3 O₂ + 2 H₂O → 2 Fe₂O₃·H₂O."],
+      Ca: ["Os et dents ; ciment et chaux ; craie.", "Le phosphate de calcium (hydroxyapatite) est dur et peu soluble. Le calcaire chauffé donne la chaux, qui durcit en reprenant du CO₂.", "Lait, poissons avec arêtes et légumes verts en apportent. Le ciment frais est très basique : il brûle la peau."],
+      Na: ["Sel de cuisine ; bicarbonate ; sels de réhydratation orale.", "Na⁺ et K⁺ créent la tension des cellules nerveuses (voir « Ions et nerfs »). Le glucose aide l'intestin à absorber le sodium et l'eau : c'est le principe des sels de réhydratation.", "Trop de sel augmente la tension artérielle. Le sodium métal réagit violemment avec l'eau."],
+      Si: ["Verre (sable SiO₂) ; puces électroniques ; panneaux solaires.", "Le silicium est un semi-conducteur : la lumière y libère des électrons, ce qui produit un courant dans les panneaux solaires.", "Le soleil du Sahel en fait une ressource énergétique majeure. Respirer longtemps des poussières de silice abîme les poumons."],
+      Al: ["Casseroles, canettes, fenêtres ; alun pour clarifier l'eau.", "Léger et protégé par une fine couche d'alumine Al₂O₃ qui empêche la corrosion.", "Le recyclage de l'aluminium consomme environ 95 % d'énergie en moins que sa production à partir du minerai."],
+      Cu: ["Fils et câbles électriques ; tuyauterie ; bronze.", "Le cuivre conduit très bien l'électricité grâce à sa « mer » d'électrons libres (voir « Liaison métallique »).", "Oligo-élément indispensable à petite dose, toxique en grande quantité."],
+      Zn: ["Tôles galvanisées des toits ; piles ; complément contre la diarrhée de l'enfant.", "Le zinc s'oxyde à la place du fer : il le protège même quand la couche est rayée (protection sacrificielle).", "L'OMS recommande le zinc avec les sels de réhydratation dans la diarrhée de l'enfant, sur avis d'un soignant."],
+      Li: ["Batteries des téléphones et des voitures électriques.", "Petit et très léger, l'ion Li⁺ se déplace facilement entre les électrodes : beaucoup d'énergie pour peu de masse.", "Une batterie abîmée ou percée peut chauffer et prendre feu."],
+      U: ["Combustible des centrales nucléaires ; le Niger est l'un des producteurs d'uranium (mines d'Arlit).", "La fission d'un noyau d'uranium 235 libère environ 200 MeV, des millions de fois plus qu'une réaction chimique (voir l'atelier « Noyau »).", "Radioactif et toxique : son extraction et ses déchets demandent une protection stricte des travailleurs, de l'eau et des sols."] } },
+  en: { tab: "Everyday", sub: { water: "Drinking water", el: "Useful elements" },
+    wIntro: "Making water safe to drink is chemistry: particles are removed, microbes killed and dissolved substances checked. Follow the steps of a treatment plant.",
+    steps: [["Screening and settling", "Screens stop large debris; at rest, sand and soil fall to the bottom.", "heavy particles → bottom of the tank"],
+      ["Coagulation and flocculation", "Aluminium sulfate (alum) is added. It forms flakes of aluminium hydroxide that trap fine particles and some of the microbes.", "Al³⁺ + 3 HO⁻ → Al(OH)₃ (flakes)"],
+      ["Filtration", "Water passes through layers of sand and gravel that hold back the remaining flakes.", "cloudy water → clear water"],
+      ["Chlorine disinfection", "Chlorine reacts with water to form hypochlorous acid HOCl, which destroys bacteria and viruses. A little is left (residual chlorine) to protect the water in the pipes.", "Cl₂ + H₂O → HOCl + H⁺ + Cl⁻"],
+      ["Testing", "Residual chlorine, pH and dissolved substances (fluoride, nitrates…) are measured against WHO guideline values.", "analysis → water supplied"]],
+    next: "Next step", again: "Start again",
+    hocl: "Active chlorine depending on pH", hoclT: "HOCl kills microbes about 80 times better than the hypochlorite ion ClO⁻. But HOCl ⇌ H⁺ + ClO⁻ (pKa ≈ 7.5): the more basic the water, the less effective the chlorine. A pH between 6.5 and 8 is the target.",
+    form: "effective form",
+    an: "Testing a water sample", fl: "Fluoride F⁻", no3: "Nitrate NO₃⁻", cl: "Residual chlorine", guide: "WHO guideline value",
+    flZ: [[0.5, "Too little to protect teeth well against decay."], [1.2, "Useful range: fluoride strengthens tooth enamel."], [1.5, "Still below the WHO guideline value, but light marks can appear on teeth (dental fluorosis)."], [3, "Above 1.5 mg/L: risk of dental fluorosis, the water is not suitable for drinking."], [100, "From 3 to 6 mg/L, risk of skeletal fluorosis (deformed bones, stiffness). In Niger, at Tibiri, a borehole too rich in fluoride made more than 500 children ill before it was closed."]],
+    no3T: ["Below the guideline value.", "Above 50 mg/L, the water is dangerous for babies (nitrate hinders oxygen transport in the blood). It often comes from fertilisers and latrines too close to wells."],
+    clT: ["Too little: the water is no longer protected against recontamination.", "Good range: the water stays protected up to the tap.", "Strong chlorine taste; above 5 mg/L (guideline value), the water is over-chlorinated."],
+    home: "At home, without a plant", homeT: "Clear water can be disinfected with household bleach (5-9% sodium hypochlorite): about 2 drops per litre, then wait at least 30 minutes; double the dose if the water is cloudy or cold, after filtering it through a clean cloth. Otherwise, boil it. Always follow local health authority advice.",
+    wNote: "Sources: WHO Guidelines for drinking-water quality (fluoride 1.5 mg/L; nitrate 50 mg/L; chlorine 5 mg/L, residual advised ≥ 0.2 mg/L); CDC for household disinfection. Educational content: it does not replace a laboratory analysis.",
+    eIntro: "Many elements of the periodic table are part of our everyday life. Tap an element to see what it is used for, why, and what precautions to know.",
+    use: "Uses", why: "Why it works", care: "Good to know", open: "Open its page",
+    el: {
+      F: ["Fluoride toothpaste; non-stick pans (Teflon); natural fluoride in some waters.", "The fluoride ion replaces some of the OH in enamel: fluorapatite resists bacterial acids better. The very strong C–F bond makes Teflon inert.", "Useful in small amounts, toxic in excess: monitor fluoride in boreholes (guideline value 1.5 mg/L). Do not swallow toothpaste."],
+      Cl: ["Bleach, disinfecting drinking water and pools; table salt NaCl; PVC pipes.", "Hypochlorite and hypochlorous acid are powerful oxidisers: they destroy microbes' membranes and enzymes.", "Never mix bleach with an acid (vinegar, descaler): toxic chlorine gas Cl₂ is released. Nor with ammonia."],
+      I: ["Iodised salt; wound disinfection (tincture or povidone-iodine).", "The thyroid needs iodine to make its hormones, which control growth and brain development.", "Lack of iodine causes goitre and developmental delays in children: this is why salt is iodised in many countries, including Niger."],
+      Fe: ["Steel for buildings, tools, roofing; haemoglobin in blood.", "In haemoglobin, the iron ion binds oxygen reversibly. Alloyed with a little carbon, it becomes steel.", "Iron deficiency (anaemia) is very common, especially in children and pregnant women. Iron rusts: 4 Fe + 3 O₂ + 2 H₂O → 2 Fe₂O₃·H₂O."],
+      Ca: ["Bones and teeth; cement and lime; chalk.", "Calcium phosphate (hydroxyapatite) is hard and barely soluble. Heated limestone gives lime, which hardens by taking CO₂ back.", "Milk, fish with bones and green vegetables supply it. Fresh cement is very basic: it burns the skin."],
+      Na: ["Table salt; baking soda; oral rehydration salts.", "Na⁺ and K⁺ create the voltage of nerve cells (see “Ions and nerves”). Glucose helps the gut absorb sodium and water: this is how rehydration salts work.", "Too much salt raises blood pressure. Sodium metal reacts violently with water."],
+      Si: ["Glass (sand SiO₂); computer chips; solar panels.", "Silicon is a semiconductor: light frees electrons in it, producing a current in solar panels.", "Sahel sunshine makes it a major energy resource. Breathing silica dust for a long time damages the lungs."],
+      Al: ["Pots, cans, windows; alum to clarify water.", "Light and protected by a thin layer of alumina Al₂O₃ that prevents corrosion.", "Recycling aluminium uses about 95% less energy than making it from ore."],
+      Cu: ["Electric wires and cables; plumbing; bronze.", "Copper conducts electricity very well thanks to its “sea” of free electrons (see “Metallic bonding”).", "An essential trace element in small amounts, toxic in large quantities."],
+      Zn: ["Galvanised roofing sheets; batteries; supplement for children's diarrhoea.", "Zinc oxidises instead of iron: it protects it even when the coating is scratched (sacrificial protection).", "WHO recommends zinc with rehydration salts for children's diarrhoea, on the advice of a health worker."],
+      Li: ["Batteries in phones and electric cars.", "Small and very light, the Li⁺ ion moves easily between the electrodes: a lot of energy for little mass.", "A damaged or punctured battery can overheat and catch fire."],
+      U: ["Fuel for nuclear power stations; Niger is one of the uranium producers (Arlit mines).", "Fission of one uranium-235 nucleus releases about 200 MeV, millions of times more than a chemical reaction (see the “Nucleus” workshop).", "Radioactive and toxic: mining it and its waste require strict protection of workers, water and soil."] } },
+  ar: { tab: "في الحياة اليومية", sub: { water: "ماء الشرب", el: "عناصر مفيدة" },
+    wIntro: "جعل الماء صالحًا للشرب كيمياء: نزيل الجسيمات ونقتل الميكروبات ونتحقّق ممّا هو مذاب. تتبّع مراحل محطة معالجة.",
+    steps: [["الغربلة والترسيب", "توقف الشبكات النفايات الكبيرة؛ وعند السكون يسقط الرمل والتراب إلى القاع.", "جسيمات ثقيلة → قاع الحوض"],
+      ["التخثير والتلبيد", "يُضاف كبريتات الألومنيوم (الشبّة). فيكوّن ندفًا من هيدروكسيد الألومنيوم تحبس الجسيمات الدقيقة وجزءًا من الميكروبات.", "Al³⁺ + 3 HO⁻ → Al(OH)₃ (ندف)"],
+      ["الترشيح", "يعبر الماء طبقات من الرمل والحصى تحتجز الندف المتبقّية.", "ماء عكر → ماء صافٍ"],
+      ["التطهير بالكلور", "يتفاعل الكلور مع الماء فيكوّن حمض الهيبوكلوروز HOCl الذي يقضي على البكتيريا والفيروسات. ويُترك قليل منه (الكلور المتبقّي) لحماية الماء في الأنابيب.", "Cl₂ + H₂O → HOCl + H⁺ + Cl⁻"],
+      ["المراقبة", "يُقاس الكلور المتبقّي والـpH والمواد المذابة (الفلور والنترات…) مقارنةً بالقيم التوجيهية لمنظمة الصحة العالمية.", "تحليل → ماء موزَّع"]],
+    next: "المرحلة التالية", again: "ابدأ من جديد",
+    hocl: "الكلور النشط بحسب الـpH", hoclT: "يقتل HOCl الميكروبات أفضل بنحو 80 مرّة من أيون الهيبوكلوريت ClO⁻. لكن HOCl ⇌ H⁺ + ClO⁻ (pKa ≈ 7,5): كلّما كان الماء أكثر قاعدية قلّت فعالية الكلور. والهدف pH بين 6,5 و8.",
+    form: "الشكل الفعّال",
+    an: "تحليل عيّنة ماء", fl: "الفلوريد F⁻", no3: "النترات NO₃⁻", cl: "الكلور المتبقّي", guide: "القيمة التوجيهية لمنظمة الصحة العالمية",
+    flZ: [[0.5, "قليل جدًّا لحماية الأسنان جيّدًا من التسوّس."], [1.2, "منطقة مفيدة: يقوّي الفلور مينا الأسنان."], [1.5, "ما زال تحت القيمة التوجيهية، لكن قد تظهر بقع خفيفة على الأسنان (تفلّر الأسنان)."], [3, "فوق 1,5 mg/L: خطر تفلّر الأسنان، والماء غير صالح للشرب."], [100, "من 3 إلى 6 mg/L خطر تفلّر العظام (عظام مشوّهة وتيبّس). في النيجر، في تيبيري، أمرض بئرٌ غنية جدًّا بالفلور أكثر من 500 طفل قبل إغلاقها."]],
+    no3T: ["تحت القيمة التوجيهية.", "فوق 50 mg/L يصير الماء خطرًا على الرضّع (تعيق النترات نقل الأكسجين في الدم). وكثيرًا ما تأتي من الأسمدة ومن المراحيض القريبة جدًّا من الآبار."],
+    clT: ["قليل جدًّا: لم يعد الماء محميًّا من تلوّث جديد.", "منطقة جيّدة: يبقى الماء محميًّا حتى الصنبور.", "طعم كلور واضح؛ وفوق 5 mg/L (القيمة التوجيهية) يكون الماء مفرط الكلورة."],
+    home: "في البيت، من دون محطة", homeT: "يمكن تطهير الماء الصافي بماء الجافيل (هيبوكلوريت الصوديوم 5-9 %): نحو قطرتين لكل لتر ثم الانتظار 30 دقيقة على الأقل؛ وتُضاعف الجرعة إذا كان الماء عكرًا أو باردًا بعد ترشيحه بقطعة قماش نظيفة. وإلا فليُغلَ. واتّبع دائمًا تعليمات السلطات الصحية المحلية.",
+    wNote: "المصادر: منظمة الصحة العالمية، إرشادات جودة مياه الشرب (الفلوريد 1,5 mg/L، النترات 50 mg/L، الكلور 5 mg/L والمتبقّي المنصوح به ≥ 0,2 mg/L)؛ ومراكز مكافحة الأمراض الأمريكية للتطهير المنزلي. محتوى تعليمي لا يغني عن تحليل مخبري.",
+    eIntro: "كثير من عناصر الجدول الدوري حاضرة في حياتنا اليومية. المس عنصرًا لترى فيمَ يُستعمل ولماذا، والاحتياطات الواجب معرفتها.",
+    use: "الاستعمالات", why: "لماذا ينجح", care: "يجب معرفته", open: "افتح بطاقته",
+    el: {
+      F: ["معجون الأسنان بالفلوريد؛ المقالي غير اللاصقة (التفلون)؛ الفلور الطبيعي في بعض المياه.", "يحلّ أيون الفلوريد محلّ جزء من مجموعات OH في المينا: فيقاوم الفلوروأباتيت أحماض البكتيريا أفضل. والرابطة C–F المتينة جدًّا تجعل التفلون خاملًا.", "مفيد بجرعة صغيرة وسامّ عند الإفراط: راقب فلور الآبار (القيمة التوجيهية 1,5 mg/L). لا تبتلع معجون الأسنان."],
+      Cl: ["ماء الجافيل وتطهير ماء الشرب والمسابح؛ ملح الطعام NaCl؛ أنابيب PVC.", "الهيبوكلوريت وحمض الهيبوكلوروز مؤكسِدان قويّان: يدمّران أغشية الميكروبات وإنزيماتها.", "لا تخلط أبدًا ماء الجافيل بحمض (خلّ أو مزيل ترسّبات): ينطلق غاز الكلور Cl₂ السامّ. ولا بالأمونيا."],
+      I: ["الملح المعالَج باليود؛ تطهير الجروح (صبغة اليود أو البوفيدون اليودي).", "تحتاج الغدّة الدرقية إلى اليود لصنع هرموناتها التي تنظّم النموّ ونموّ الدماغ.", "يسبّب نقص اليود تضخّم الغدّة الدرقية وتأخّر النموّ عند الأطفال: لذلك يُضاف اليود إلى الملح في بلدان كثيرة منها النيجر."],
+      Fe: ["فولاذ المباني والأدوات والصفائح؛ هيموغلوبين الدم.", "في الهيموغلوبين يربط أيون الحديد الأكسجين بشكل عكوس. ومع قليل من الكربون يصير فولاذًا.", "نقص الحديد (فقر الدم) شائع جدًّا، خاصة عند الأطفال والحوامل. والحديد يصدأ: 4 Fe + 3 O₂ + 2 H₂O → 2 Fe₂O₃·H₂O."],
+      Ca: ["العظام والأسنان؛ الإسمنت والجير؛ الطباشير.", "فوسفات الكالسيوم (هيدروكسي أباتيت) صلب وقليل الذوبان. والكلس المسخَّن يعطي الجير الذي يتصلّب باسترجاع CO₂.", "يوفّره الحليب والأسماك بعظامها والخضر الورقية. والإسمنت الطري شديد القاعدية: يحرق الجلد."],
+      Na: ["ملح الطعام؛ بيكربونات الصوديوم؛ أملاح الإماهة الفموية.", "تُحدث Na⁺ وK⁺ جهد الخلايا العصبية (انظر «الأيونات والأعصاب»). ويساعد الغلوكوز الأمعاء على امتصاص الصوديوم والماء: هذا مبدأ أملاح الإماهة.", "الإفراط في الملح يرفع ضغط الدم. والصوديوم الفلزي يتفاعل بعنف مع الماء."],
+      Si: ["الزجاج (رمل SiO₂)؛ الرقائق الإلكترونية؛ الألواح الشمسية.", "السيليسيوم شبه موصل: يحرّر الضوء فيه إلكترونات فيُنتج تيارًا في الألواح الشمسية.", "شمس الساحل تجعله موردًا طاقيًّا كبيرًا. واستنشاق غبار السيليكا طويلًا يضرّ بالرئتين."],
+      Al: ["القدور والعلب والنوافذ؛ الشبّة لتصفية الماء.", "خفيف ومحميّ بطبقة رقيقة من الألومينا Al₂O₃ تمنع التآكل.", "تدوير الألومنيوم يستهلك طاقة أقلّ بنحو 95 % من إنتاجه من الخام."],
+      Cu: ["الأسلاك والكابلات الكهربائية؛ الأنابيب؛ البرونز.", "يوصل النحاس الكهرباء جيّدًا جدًّا بفضل «بحر» إلكتروناته الحرّة (انظر «الرابطة الفلزية»).", "عنصر نادر ضروري بكمّيات صغيرة، وسامّ بكمّيات كبيرة."],
+      Zn: ["صفائح الأسطح المجلفنة؛ البطاريات؛ مكمّل لإسهال الأطفال.", "يتأكسد الزنك بدل الحديد: فيحميه حتى عندما تُخدش الطبقة (الحماية بالتضحية).", "توصي منظمة الصحة العالمية بالزنك مع أملاح الإماهة في إسهال الأطفال، بإشراف عامل صحي."],
+      Li: ["بطاريات الهواتف والسيارات الكهربائية.", "أيون Li⁺ صغير وخفيف جدًّا ويتنقّل بسهولة بين الأقطاب: طاقة كثيرة لكتلة قليلة.", "قد تسخن البطارية التالفة أو المثقوبة وتشتعل."],
+      U: ["وقود المحطات النووية؛ النيجر من منتجي اليورانيوم (مناجم أرليت).", "يحرّر انشطار نواة يورانيوم 235 نحو 200 MeV، أي ملايين المرّات أكثر من تفاعل كيميائي (انظر ورشة «النواة»).", "مشعّ وسامّ: يتطلّب استخراجه ونفاياته حماية صارمة للعمّال والماء والتربة."] } },
+};
+function ApWater({ X, lang }) {
+  const [st, setSt] = useState(0), [ph, setPh] = useState(7), [F, setF] = useState(0.8), [N, setN] = useState(20), [C, setC] = useState(0.5);
+  const fHOCl = 1 / (1 + Math.pow(10, ph - 7.5)), cl = lang === "fr" ? " :" : ":";
+  const nf = (v, d) => v.toFixed(d).replace(".", lang === "en" ? "." : ",");
+  const turb = [0.8, 0.55, 0.15, 0.05, 0.05][st], microbes = st < 3 ? (st === 1 ? 6 : st === 2 ? 3 : 9) : 0;
+  const fz = X.flZ.find(([m]) => F <= m)[1], fBad = F > 1.5, nBad = N > 50, cIdx = C < 0.2 ? 0 : C <= 1 ? 1 : 2;
+  const gauge = (lab, v, max, g, bad, unit, step, set) => <div className="cq-ap-g"><label className="cq-po-rot"><span>{lab}</span><input type="range" min="0" max={max} step={step} value={v} onChange={(e) => set(+e.target.value)} aria-label={lab} /><b dir="ltr" className={bad ? "bad" : ""}>{nf(v, step < 1 ? (step < 0.1 ? 2 : 1) : 0)} {unit}</b></label>
+    <div className="cq-ap-bar" dir="ltr"><i style={{ width: Math.min(100, (100 * v) / max) + "%", background: bad ? "#ff5a5a" : "#3fcf6a" }} /><s style={{ left: (100 * g) / max + "%" }} title={X.guide} /></div></div>;
+  return (<>
+    <p className="cq-lab-intro">{X.wIntro}</p>
+    <div className="cq-mb-steps" dir="ltr">{X.steps.map((s, k) => <button key={k} type="button" className={"cq-orb-btn" + (k === st ? " on" : "") + (k < st ? " done" : "")} aria-pressed={k === st} aria-label={s[0]} onClick={() => setSt(k)}>{k + 1}</button>)}</div>
+    <svg viewBox="0 0 340 90" className="cq-rx-svg" role="img" aria-label={X.steps[st][0]} dir="ltr">
+      <rect x="40" y="10" width="260" height="70" rx="8" fill={`rgba(150,110,60,${turb})`} stroke="#6FD3E8" />
+      <rect x="40" y="10" width="260" height="70" rx="8" fill="#6FD3E822" />
+      {Array.from({ length: microbes }, (_, i) => <ellipse key={i} cx={70 + i * 26} cy={30 + (i % 3) * 16} rx="6" ry="3.5" fill="#3fcf6a" />)}
+      {st === 1 && Array.from({ length: 5 }, (_, i) => <circle key={"f" + i} cx={80 + i * 45} cy="60" r="8" fill="#ffffff55" />)}
+      {st === 0 && <rect x="40" y="68" width="260" height="12" rx="4" fill="#8a6a3a" />}
+      {st >= 3 && <text x="170" y="50" textAnchor="middle" fontSize="12" fill="#e8eef8">{st === 3 ? "HOCl ✓" : "✓"}</text>}
+    </svg>
+    <p className="cq-mol-name">{st + 1}. {X.steps[st][0]}</p>
+    <p className="cq-nz-txt">{X.steps[st][1]}</p>
+    <p className="cq-mr-eq" dir="ltr">{X.steps[st][2]}</p>
+    <div className="cq-rx-row">{st < 4 ? <button type="button" className="cq-lab-go" onClick={() => setSt(st + 1)}>▶ {X.next}</button> : <button type="button" className="cq-anim-btn" onClick={() => setSt(0)}>↺ {X.again}</button>}</div>
+    <p className="cq-mol-name">{X.hocl}</p>
+    <label className="cq-po-rot"><span>pH</span><input type="range" min="5" max="10" step="0.1" value={ph} onChange={(e) => setPh(+e.target.value)} aria-label="pH" /><b dir="ltr">{nf(ph, 1)}</b></label>
+    <div className="cq-ap-split" dir="ltr"><i style={{ width: 100 * fHOCl + "%" }}>HOCl {Math.round(100 * fHOCl)} %</i><em style={{ width: 100 * (1 - fHOCl) + "%" }}>ClO⁻ {Math.round(100 * (1 - fHOCl))} %</em></div>
+    <p className="cq-nz-txt">{X.hoclT}</p>
+    <p className="cq-mol-name">🔬 {X.an}</p>
+    {gauge(X.fl, F, 8, 1.5, fBad, "mg/L", 0.05, setF)}<p className="cq-nz-txt">{fz}</p>
+    {gauge(X.no3, N, 150, 50, nBad, "mg/L", 1, setN)}<p className="cq-nz-txt">{X.no3T[nBad ? 1 : 0]}</p>
+    {gauge(X.cl, C, 6, 5, C > 5 || C < 0.2, "mg/L", 0.05, setC)}<p className="cq-nz-txt">{X.clT[cIdx]}</p>
+    <div className="cq-mv-info"><p><b>🏠 {X.home}</b></p><p>{X.homeT}</p></div>
+    <p className="cq-nrg-src">{X.wNote}</p>
+  </>);
+}
+function ApElements({ X, lang, onNav }) {
+  const [e, setE] = useState("Cl"); const z = AP_EL.find(([s]) => s === e)[1], d = X.el[e];
+  return (<>
+    <p className="cq-lab-intro">{X.eIntro}</p>
+    <div className="cq-ap-grid" dir="ltr">{AP_EL.map(([s, zz]) => <button key={s} type="button" className={"cq-ap-el" + (e === s ? " on" : "")} aria-pressed={e === s} onClick={() => setE(s)}><small>{zz}</small><b>{s}</b></button>)}</div>
+    <div className="cq-mv-info" aria-live="polite">
+      <p className="cq-mol-name" dir="ltr">{e} · Z = {z}</p>
+      <p><span className="cq-mv-k">{X.use}</span> {d[0]}</p>
+      <p><span className="cq-mv-k">{X.why}</span> {d[1]}</p>
+      <p><span className="cq-mv-k">{X.care}</span> {d[2]}</p>
+    </div>
+    {onNav && <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => onNav({ space: "explore", z })}>⚛ {X.open}</button></div>}
+  </>);
+}
+/* ===================== Jeu : fertiliser un champ de mil au Sahel ===================== */
+// Apports (kg d'éléments par hectare) : N, P, K, matière organique (MO), coût en pièces ; slow = part libérée la saison suivante
+const FG_IN = {
+  manure: { N: 20, P: 5, K: 20, mo: 1, cost: 15, slow: 0.5, icon: "🐄" },
+  compost: { N: 16, P: 6, K: 14, mo: 1.5, cost: 20, slow: 0.4, icon: "🍂" },
+  urea: { N: 23, P: 0, K: 0, mo: 0, cost: 25, icon: "⚪" },
+  npk: { N: 15, P: 6.5, K: 12.5, mo: 0, cost: 35, icon: "🟤" },
+  dap: { N: 9, P: 10, K: 0, mo: 0, cost: 30, icon: "⚫" },
+  micro: { N: 9, P: 4, K: 7.5, mo: 0, cost: 20, eff: 1.5, icon: "🤏" },
+  rock: { N: 0, P: 26, K: 0, mo: 0, cost: 15, rockP: 1, icon: "🪨" },
+  cowpea: { N: 0, P: 0, K: 0, mo: 0.3, cost: 10, fixN: 20, icon: "🌱" },
+  mulch: { N: 0, P: 0, K: 3, mo: 0.5, cost: 5, water: 0.12, icon: "🌾" },
+};
+const FG_NEED = { N: 50, P: 10, K: 40 }, FG_YMAX = 1500;
+const FG_RAIN = [["good", 1, 0.3], ["avg", 0.8, 0.45], ["dry", 0.5, 0.25]];
+const FG_TXT = {
+  fr: { tab: "Jeu : le champ", title: "Fertilise ton champ de mil",
+    intro: "Tu cultives un hectare de mil au Sahel pendant 3 saisons. Avec tes pièces, choisis les apports, puis sème et attends la pluie. Une plante ne pousse qu'autant que le lui permet l'élément qui manque le plus : c'est la loi du minimum. Ton but : une bonne récolte, un sol qui s'améliore, et le moins de pertes possible.",
+    season: "Saison", of: "sur", coins: "pièces", buy: "Ajouter", remove: "Retirer", sow: "Semer et attendre la saison", next: "Saison suivante", again: "Rejouer", best: "Meilleur score",
+    in: { manure: "Fumier", compost: "Compost", urea: "Urée", npk: "Engrais NPK 15-15-15", dap: "DAP (phosphate d'ammonium)", micro: "Microdose d'engrais au poquet", rock: "Phosphate naturel de Tahoua", cowpea: "Niébé associé", mulch: "Paillage (résidus de récolte)" },
+    inT: { manure: "Apporte N, P, K et de la matière organique ; la moitié de l'azote n'est libérée qu'à la saison suivante.",
+      compost: "Comme le fumier, plus riche en matière organique stable : le sol retient mieux l'eau et les éléments.",
+      urea: "CO(NH₂)₂ : 46 % d'azote, très rapide. Mais CO(NH₂)₂ + H₂O → 2 NH₃ + CO₂ : en surface et au sec, une partie s'envole en ammoniac ; sous forte pluie, le nitrate formé est lessivé.",
+      npk: "Les nombres donnent les pourcentages de N, de P₂O₅ et de K₂O : un sac équilibré.",
+      dap: "(NH₄)₂HPO₄ : riche en phosphore, l'élément qui manque le plus dans beaucoup de sols du Sahel.",
+      micro: "Une petite pincée (environ une capsule) placée dans le trou de semis : la plante en profite beaucoup mieux qu'un épandage à la volée. Technique mise au point pour le Sahel.",
+      rock: "Roche phosphatée du Niger, bon marché : elle libère son phosphore lentement, sur plusieurs saisons.",
+      cowpea: "Ses bactéries fixent l'azote de l'air : le sol en profite surtout la saison suivante, et tu récoltes aussi des graines de niébé.",
+      mulch: "Couvrir le sol de tiges limite l'évaporation, protège du vent et nourrit les êtres vivants du sol." },
+    sel: "Tes apports cette saison", none: "aucun apport", left: "Il te reste",
+    rain: { good: "Bonne saison des pluies", avg: "Pluies moyennes", dry: "Saison sèche, pluies faibles" },
+    res: "Récolte", kg: "kg de mil par hectare", cow: "et 200 kg de niébé", earned: "Vente", lim: "Facteur limitant", lims: { N: "l'azote (N)", P: "le phosphore (P)", K: "le potassium (K)", W: "l'eau" },
+    limT: { N: "Feuilles jaunes : la plante manque d'azote pour fabriquer ses protéines et sa chlorophylle.", P: "Feuilles violacées et racines faibles : le phosphore manque (ATP, ADN, racines).", K: "Bords des feuilles qui sèchent : le potassium règle l'eau de la plante.", W: "Même bien nourrie, une plante sans eau ne pousse pas : couvrir le sol et la matière organique aident." },
+    loss: "Pertes d'azote", lossT: "Trop d'azote, ou de l'urée au mauvais moment : une partie part dans les nappes (nitrate) ou dans l'air (ammoniac, N₂O, gaz à effet de serre). C'est de l'argent perdu et de la pollution.",
+    soil: "Santé du sol (matière organique)", barrel: "Le tonneau de Liebig : l'eau déborde par la planche la plus courte.", water: "Eau",
+    end: "Bilan des 3 saisons", total: "Mil récolté", envS: "Environnement", soilS: "Sol", score: "Score",
+    tips: ["Le phosphore était probablement ton premier frein : DAP, phosphate naturel ou microdose le lèvent à bas prix.", "Associer fumier ou compost et un peu d'engrais minéral donne souvent le meilleur résultat : le sol s'améliore saison après saison.", "Le niébé apporte de l'azote gratuit pour la saison suivante."],
+    note: "Jeu fondé sur un modèle simplifié (loi du minimum, besoins indicatifs d'un mil à 1,5 t/ha, libération lente des apports organiques, pertes d'azote) inspiré des essais agronomiques au Sahel. Les valeurs servent à comprendre, pas à calculer une vraie fumure : demande conseil aux services agricoles.", goN: "Voir le cycle de l'azote" },
+  en: { tab: "Game: the field", title: "Fertilise your millet field",
+    intro: "You farm one hectare of millet in the Sahel for 3 seasons. With your coins, choose what to add, then sow and wait for the rain. A plant only grows as much as its scarcest nutrient allows: this is the law of the minimum. Your goal: a good harvest, a soil that improves, and as little loss as possible.",
+    season: "Season", of: "of", coins: "coins", buy: "Add", remove: "Remove", sow: "Sow and wait for the season", next: "Next season", again: "Play again", best: "Best score",
+    in: { manure: "Manure", compost: "Compost", urea: "Urea", npk: "NPK 15-15-15 fertiliser", dap: "DAP (ammonium phosphate)", micro: "Fertiliser microdose in the planting hole", rock: "Tahoua rock phosphate", cowpea: "Intercropped cowpea", mulch: "Mulch (crop residues)" },
+    inT: { manure: "Supplies N, P, K and organic matter; half of the nitrogen is only released the following season.",
+      compost: "Like manure, richer in stable organic matter: the soil holds water and nutrients better.",
+      urea: "CO(NH₂)₂: 46% nitrogen, very fast. But CO(NH₂)₂ + H₂O → 2 NH₃ + CO₂: on the surface and in dry weather, some escapes as ammonia; in heavy rain, the nitrate formed is leached.",
+      npk: "The numbers give the percentages of N, P₂O₅ and K₂O: a balanced bag.",
+      dap: "(NH₄)₂HPO₄: rich in phosphorus, the nutrient most lacking in many Sahel soils.",
+      micro: "A small pinch (about a bottle cap) placed in the planting hole: the plant uses it much better than broadcast spreading. A technique developed for the Sahel.",
+      rock: "Cheap phosphate rock from Niger: it releases its phosphorus slowly, over several seasons.",
+      cowpea: "Its bacteria fix nitrogen from the air: the soil benefits mostly the following season, and you also harvest cowpea seeds.",
+      mulch: "Covering the soil with stalks limits evaporation, shields from wind and feeds soil life." },
+    sel: "Your inputs this season", none: "no input", left: "You have left",
+    rain: { good: "Good rainy season", avg: "Average rains", dry: "Dry season, weak rains" },
+    res: "Harvest", kg: "kg of millet per hectare", cow: "and 200 kg of cowpea", earned: "Sale", lim: "Limiting factor", lims: { N: "nitrogen (N)", P: "phosphorus (P)", K: "potassium (K)", W: "water" },
+    limT: { N: "Yellow leaves: the plant lacks nitrogen to make its proteins and chlorophyll.", P: "Purplish leaves and weak roots: phosphorus is lacking (ATP, DNA, roots).", K: "Leaf edges drying out: potassium regulates the plant's water.", W: "Even well fed, a plant without water does not grow: mulch and organic matter help." },
+    loss: "Nitrogen losses", lossT: "Too much nitrogen, or urea at the wrong time: some goes into groundwater (nitrate) or the air (ammonia, N₂O, a greenhouse gas). That is wasted money and pollution.",
+    soil: "Soil health (organic matter)", barrel: "Liebig's barrel: water overflows at the shortest stave.", water: "Water",
+    end: "Results of the 3 seasons", total: "Millet harvested", envS: "Environment", soilS: "Soil", score: "Score",
+    tips: ["Phosphorus was probably your first brake: DAP, rock phosphate or microdosing lift it cheaply.", "Combining manure or compost with a little mineral fertiliser often gives the best result: the soil improves season after season.", "Cowpea brings free nitrogen for the next season."],
+    note: "Game based on a simplified model (law of the minimum, indicative needs of millet at 1.5 t/ha, slow release of organic inputs, nitrogen losses) inspired by agronomic trials in the Sahel. The values are for understanding, not for calculating real fertiliser doses: ask agricultural advisers.", goN: "See the nitrogen cycle" },
+  ar: { tab: "لعبة: الحقل", title: "سمّد حقل الدخن",
+    intro: "تزرع هكتارًا من الدخن في الساحل خلال 3 مواسم. بقطعك النقدية اختر ما تضيفه، ثم ازرع وانتظر المطر. لا تنمو النبتة إلا بقدر ما يسمح به العنصر الأكثر نقصًا: إنه قانون الحدّ الأدنى. هدفك: محصول جيّد وتربة تتحسّن وأقلّ ما يمكن من الضياع.",
+    season: "الموسم", of: "من", coins: "قطعة", buy: "أضف", remove: "أزل", sow: "ازرع وانتظر الموسم", next: "الموسم التالي", again: "العب من جديد", best: "أفضل نتيجة",
+    in: { manure: "السماد البلدي", compost: "السماد العضوي (الكومبوست)", urea: "اليوريا", npk: "سماد NPK 15-15-15", dap: "DAP (فوسفات الأمونيوم)", micro: "جرعة صغيرة من السماد في حفرة البذر", rock: "فوسفات تاهوا الطبيعي", cowpea: "لوبيا مزروعة معه", mulch: "تغطية التربة (بقايا المحصول)" },
+    inT: { manure: "يوفّر N وP وK ومادة عضوية؛ ولا يتحرّر نصف نيتروجينه إلا في الموسم التالي.",
+      compost: "كالسماد البلدي وأغنى بمادة عضوية مستقرّة: تحتفظ التربة بالماء والعناصر أفضل.",
+      urea: "CO(NH₂)₂: ‏46 % نيتروجين وسريع جدًّا. لكن CO(NH₂)₂ + H₂O → 2 NH₃ + CO₂: على السطح وفي الجفاف يتطاير جزء منه أمونيا؛ وتحت المطر الغزير تُغسل النترات المتكوّنة.",
+      npk: "تعطي الأرقام النسب المئوية لـN وP₂O₅ وK₂O: كيس متوازن.",
+      dap: "(NH₄)₂HPO₄: غني بالفوسفور، العنصر الأكثر نقصًا في كثير من تربات الساحل.",
+      micro: "قبصة صغيرة (نحو غطاء قارورة) توضع في حفرة البذر: تستفيد منها النبتة أكثر بكثير من النثر. تقنية طُوّرت للساحل.",
+      rock: "صخر فوسفاتي من النيجر رخيص: يحرّر فوسفوره ببطء على عدّة مواسم.",
+      cowpea: "تثبّت بكتيرياها نيتروجين الهواء: تستفيد التربة خصوصًا في الموسم التالي، وتحصد أيضًا حبوب اللوبيا.",
+      mulch: "تغطية التربة بالسيقان تحدّ من التبخّر وتحمي من الريح وتغذّي كائنات التربة." },
+    sel: "إضافاتك هذا الموسم", none: "لا إضافة", left: "يبقى لك",
+    rain: { good: "موسم أمطار جيّد", avg: "أمطار متوسّطة", dry: "موسم جافّ وأمطار ضعيفة" },
+    res: "المحصول", kg: "كغ من الدخن في الهكتار", cow: "و200 كغ من اللوبيا", earned: "البيع", lim: "العامل المحدِّد", lims: { N: "النيتروجين (N)", P: "الفوسفور (P)", K: "البوتاسيوم (K)", W: "الماء" },
+    limT: { N: "أوراق صفراء: تنقص النبتة النيتروجين لصنع بروتيناتها ويخضورها.", P: "أوراق ضاربة إلى البنفسجي وجذور ضعيفة: ينقص الفوسفور (ATP وADN والجذور).", K: "حوافّ الأوراق تجفّ: البوتاسيوم ينظّم ماء النبتة.", W: "حتى المغذّاة جيّدًا لا تنمو النبتة دون ماء: تغطية التربة والمادة العضوية تساعدان." },
+    loss: "ضياع النيتروجين", lossT: "نيتروجين أكثر من اللازم، أو يوريا في وقت غير مناسب: يذهب جزء إلى المياه الجوفية (نترات) أو إلى الهواء (أمونيا وN₂O، غاز دفيء). إنه مال ضائع وتلوّث.",
+    soil: "صحّة التربة (المادة العضوية)", barrel: "برميل ليبيغ: يفيض الماء عند أقصر لوح.", water: "الماء",
+    end: "حصيلة المواسم الثلاثة", total: "الدخن المحصود", envS: "البيئة", soilS: "التربة", score: "النتيجة",
+    tips: ["كان الفوسفور على الأرجح أوّل عائق: يرفعه DAP أو الفوسفات الطبيعي أو الجرعة الصغيرة بثمن زهيد.", "الجمع بين السماد البلدي أو العضوي وقليل من السماد المعدني يعطي غالبًا أفضل نتيجة: تتحسّن التربة موسمًا بعد موسم.", "تجلب اللوبيا نيتروجينًا مجّانيًّا للموسم التالي."],
+    note: "لعبة مبنية على نموذج مبسّط (قانون الحدّ الأدنى، احتياجات تقريبية لدخن بـ1,5 طن/هكتار، تحرّر بطيء للإضافات العضوية، ضياع النيتروجين) مستوحى من تجارب زراعية في الساحل. القيم للفهم لا لحساب تسميد حقيقي: استشر المصالح الفلاحية.", goN: "شاهد دورة النيتروجين" },
+};
+function fgSeason(state, picks, rainK) {
+  const r = FG_RAIN.find((x) => x[0] === rainK), wet = rainK === "good";
+  let N = 10 + state.mo * 5 + state.carryN, P = 1.6 + state.rockP, K = 25, mo = state.mo, water = r[1], carryN = 0, rockP = state.rockP * 0.6, loss = 0, cow = false;
+  picks.forEach((k) => { const I = FG_IN[k], e = I.eff || 1;
+    if (I.slow) { N += I.N * (1 - I.slow) * e; carryN += I.N * I.slow; } else if (k === "urea") { const l = rainK === "dry" ? 0.25 : wet ? 0.2 : 0.1; N += I.N * (1 - l); loss += I.N * l; } else N += I.N * e;
+    if (I.rockP) { P += I.P * 0.3; rockP += I.P * 0.4; } else P += I.P * e;
+    K += I.K * e; mo += I.mo; if (I.fixN) { carryN += I.fixN; cow = true; } if (I.water) water += I.water; });
+  water = Math.min(1, water + Math.min(0.12, (mo - 1) * 0.05));
+  if (cow) water = Math.max(0.3, water - 0.04);
+  const f = (s, n) => 1 - Math.exp((-3 * s) / n);
+  const fs = { N: f(N, FG_NEED.N), P: f(P, FG_NEED.P), K: f(K, FG_NEED.K), W: water };
+  const lim = Object.keys(fs).reduce((a, b) => (fs[b] < fs[a] ? b : a), "N");
+  if (N > FG_NEED.N * 1.2) loss += (N - FG_NEED.N * 1.2) * (wet ? 0.6 : 0.3);
+  const y = Math.round(FG_YMAX * fs[lim] / 10) * 10;
+  mo = Math.max(0.5, mo - 0.3);   // la matière organique se minéralise un peu chaque saison
+  return { y, fs, lim, loss: Math.round(loss), next: { mo, carryN, rockP }, cow, N, P, K };
+}
+function FgPlant({ x, h, col, i }) {
+  return <g transform={`translate(${x} 150)`}><g className="cq-fg-sway" style={{ animationDelay: (-i * 0.37) + "s" }}><line x1="0" y1="0" x2="0" y2={-h} stroke={col} strokeWidth="2.2" />
+    <path d={`M0,${-h * 0.45} q-10,-6 -14,-2 M0,${-h * 0.6} q10,-6 14,-2 M0,${-h * 0.75} q-9,-5 -12,-1`} stroke={col} strokeWidth="1.8" fill="none" />
+    {h > 40 && <rect x="-2.5" y={-h - 14} width="5" height="16" rx="2.5" fill="#c9a45a" />}</g></g>;
+}
+function FarmGame({ lang, onNav }) {
+  const T = FG_TXT[lang] || FG_TXT.fr, cl = lang === "fr" ? " :" : ":";
+  const fresh = () => ({ s: 1, coins: 100, soil: { mo: 1, carryN: 0, rockP: 0 }, picks: [], res: null, hist: [] });
+  const [g, setG] = useState(fresh), [grow, setGrow] = useState(1);
+  const [best, setBest] = useState(() => { try { return +localStorage.getItem("cq:farm:best") || 0; } catch (e) { return 0; } });
+  const spent = g.picks.reduce((a, k) => a + FG_IN[k].cost, 0), left = g.coins - spent;
+  const add = (k) => { if (g.res || FG_IN[k].cost > left || g.picks.filter((x) => x === k).length >= 2) return; setG({ ...g, picks: [...g.picks, k] }); cqSfx("bond"); };
+  const rem = (i) => { if (g.res) return; setG({ ...g, picks: g.picks.filter((_, j) => j !== i) }); };
+  const sow = () => {
+    const u = Math.random(), rainK = u < 0.3 ? "good" : u < 0.75 ? "avg" : "dry";
+    const res = fgSeason(g.soil, g.picks, rainK); res.rain = rainK; res.earn = Math.round(res.y / 20) + (res.cow ? 8 : 0);
+    setG({ ...g, res, hist: [...g.hist, { y: res.y, loss: res.loss, mo: res.next.mo, lim: res.lim, cow: res.cow }] }); setGrow(0); cqSfx("react");
+  };
+  useEffect(() => { if (grow >= 1) return; let raf, t0 = null; const f = (ts) => { if (t0 === null) t0 = ts; const v = Math.min(1, (ts - t0) / 1800); setGrow(v); if (v < 1) raf = requestAnimationFrame(f); else cqSfx(g.res && g.res.y >= 1000 ? "success" : "step"); }; raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf); }, [grow < 1]);
+  const next = () => { const R = g.res; setG({ s: g.s + 1, coins: left + R.earn, soil: R.next, picks: [], res: null, hist: g.hist }); };
+  const done = g.s === 3 && g.res;
+  const total = g.hist.reduce((a, h) => a + h.y, 0), lossT = g.hist.reduce((a, h) => a + h.loss, 0), soilEnd = g.hist.length ? g.hist[g.hist.length - 1].mo : g.soil.mo;
+  const score = Math.max(0, Math.round(total / 10 - lossT * 2 + (soilEnd - 1) * 60));
+  useEffect(() => { if (done) { cqSfx("milestone"); if (score > best) { setBest(score); try { localStorage.setItem("cq:farm:best", String(score)); } catch (e) {} } } }, [done]);
+  const R = g.res, fs = R ? R.fs : null;
+  const col = !R ? "#5fae5a" : R.lim === "N" ? "#c9c25a" : R.lim === "P" ? "#8a6aa8" : R.lim === "K" ? "#9aa35a" : "#6f9a52";
+  const H = R ? 25 + 95 * (R.y / FG_YMAX) * grow : 12;
+  const stars = (v) => "★★★".slice(0, v) + "☆☆☆".slice(0, 3 - v);
+  return (<div className="cq-fg">
+    <p className="cq-mol-name">🌾 {T.title}</p>
+    <p className="cq-lab-intro">{T.intro}</p>
+    <div className="cq-fg-top" dir="ltr"><b>{T.season} {g.s} {T.of} 3</b><span>🪙 {left} {T.coins}</span>{best > 0 && <span>🏆 {best}</span>}</div>
+    <svg viewBox="0 0 340 170" className="cq-rx-svg cq-fg-field" role="img" aria-label={R ? T.rain[R.rain] : T.title} dir="ltr">
+      <rect x="0" y="0" width="340" height="150" fill={R && R.rain === "dry" ? "#3a2f1f" : "#1d2c3f"} />
+      <circle cx="300" cy="28" r="14" fill={R && R.rain === "dry" ? "#ffcc55" : "#ffd97a99"} />
+      {R && R.rain !== "dry" && grow < 1 && <g className="cq-fg-rain">{Array.from({ length: R.rain === "good" ? 40 : 18 }, (_, i) => { const x = (i * 53) % 340, y = (i * 37) % 150; return <line key={i} x1={x} y1={y - 150} x2={x - 2} y2={y - 143} stroke="#8fc8ff" strokeWidth="1.2" style={{ animationDelay: (-(i % 7) * 0.13) + "s" }} />; })}</g>}
+      <rect x="0" y="150" width="340" height="20" fill={`rgb(${Math.round(120 - 15 * (soilEnd - 1))},${Math.round(80 - 5 * (soilEnd - 1))},${Math.round(45 - 5 * (soilEnd - 1))})`} />
+      {Array.from({ length: 11 }, (_, i) => <FgPlant key={i} i={i} x={18 + i * 30} h={H * (0.85 + ((i * 7) % 5) * 0.06)} col={col} />)}
+      {R && R.cow && Array.from({ length: 10 }, (_, i) => <circle key={"c" + i} cx={33 + i * 30} cy="146" r={3 + 3 * grow} fill="#3fae4a" />)}
+    </svg>
+    {!R && <>
+      <p className="cq-orb-lab">{T.sel}{cl} {g.picks.length ? "" : T.none}</p>
+      <div className="cq-rx-row cq-wi-btns">{g.picks.map((k, i) => <button key={i} type="button" className="cq-orb-btn on" onClick={() => rem(i)} aria-label={T.remove + " " + T.in[k]}>{FG_IN[k].icon} {T.in[k]} ✕</button>)}</div>
+      <div className="cq-fg-shop">{Object.keys(FG_IN).map((k) => { const I = FG_IN[k], can = I.cost <= left && g.picks.filter((x) => x === k).length < 2;
+        return <div key={k} className={"cq-fg-item" + (can ? "" : " off")}>
+          <div><b>{I.icon} {T.in[k]}</b> <span dir="ltr">🪙 {I.cost}</span></div>
+          <small>{T.inT[k]}</small>
+          <div className="cq-fg-npk" dir="ltr">{I.N ? <i>N {I.N}</i> : null}{I.P ? <i>P {I.P}</i> : null}{I.K ? <i>K {I.K}</i> : null}{I.mo ? <i>MO +{I.mo}</i> : null}{I.fixN ? <i>N +{I.fixN} ↷</i> : null}{I.water ? <i>💧 +</i> : null}</div>
+          <button type="button" className="cq-anim-btn" disabled={!can} onClick={() => add(k)}>＋ {T.buy}</button></div>; })}</div>
+      <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={sow}>🌧 {T.sow}</button></div>
+    </>}
+    {R && grow >= 1 && <>
+      <p className="cq-mol-status ok" aria-live="polite">{T.rain[R.rain]} · {T.res}{cl} <b dir="ltr">{R.y}</b> {T.kg}{R.cow ? " " + T.cow : ""} · {T.earned}{cl} <b dir="ltr">🪙 +{R.earn}</b></p>
+      <p className="cq-orb-lab">{T.barrel}</p>
+      <svg viewBox="0 0 340 120" className="cq-rx-svg" role="img" aria-label={T.lim + " " + T.lims[R.lim]} dir="ltr">
+        {["N", "P", "K", "W"].map((k, i) => { const h = 15 + 70 * fs[k], x = 90 + i * 42; return <g key={k}><rect x={x} y={105 - h} width="36" height={h} rx="4" fill={k === R.lim ? "#ff9b4a" : "#8a6a3a"} stroke="#00000055" /><text x={x + 18} y="116" textAnchor="middle" fontSize="9" fill="#e8eef8">{k === "W" ? T.water : k}</text><text x={x + 18} y={100 - h} textAnchor="middle" fontSize="8.5" fill="#E8C778">{Math.round(100 * fs[k])} %</text></g>; })}
+        <rect x="90" y={105 - (15 + 70 * fs[R.lim])} width="162" height={15 + 70 * fs[R.lim]} fill="#6FD3E844" />
+      </svg>
+      <p className="cq-nz-txt"><b>{T.lim}{cl} {T.lims[R.lim]}</b>. {T.limT[R.lim]}</p>
+      {R.loss > 0 && <p className="cq-nz-txt">⚠ <b>{T.loss}{cl} <span dir="ltr">{R.loss} kg N/ha</span></b>. {T.lossT}</p>}
+      <p className="cq-nz-txt">{T.soil}{cl} <b dir="ltr">{"●".repeat(Math.max(1, Math.round(R.next.mo * 2)))}</b></p>
+      {!done ? <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={next}>▶ {T.next}</button></div>
+        : <div className="cq-mv-info"><p><b>🏁 {T.end}</b></p>
+          <p>{T.total}{cl} <b dir="ltr">{total} kg</b> · {T.envS}{cl} <b>{stars(lossT === 0 ? 3 : lossT < 10 ? 2 : 1)}</b> · {T.soilS}{cl} <b>{stars(soilEnd >= 2 ? 3 : soilEnd >= 1.2 ? 2 : 1)}</b></p>
+          <p>{T.score}{cl} <b dir="ltr">{score}</b> · 🏆 {T.best}{cl} <b dir="ltr">{Math.max(best, score)}</b></p>
+          {T.tips.filter((x, i) => (i === 0 ? g.hist.some((h) => h.lim === "P") : i === 2 ? !g.hist.some((h) => h.cow) : true)).map((x, i) => <p key={i}>💡 {x}</p>)}
+          <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => { setG(fresh()); setGrow(1); }}>↺ {T.again}</button>
+            {onNav && <button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "cy", sub: "n" } })}>↗ {T.goN}</button>}</div></div>}
+    </>}
+    <p className="cq-nrg-src">{T.note}</p>
+  </div>);
+}
+function AppliedLab({ L, lang, init, onNav }) {
+  const X = AP_TXT[lang] || AP_TXT.fr;
+  const [k, setK] = useState(["farm", "water", "el"].includes(init) ? init : "farm");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["farm", "water", "el"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{x === "farm" ? "🌾 " + (FG_TXT[lang] || FG_TXT.fr).tab : X.sub[x]}</button>)}</div>
+      {k === "farm" ? <FarmGame lang={lang} onNav={onNav} /> : k === "water" ? <ApWater X={X} lang={lang} /> : <ApElements X={X} lang={lang} onNav={onNav} />}
+    </div>
+  );
+}
+/* ===================== Son : musique générative originale et effets sonores (Web Audio, aucun fichier, hors connexion) ===================== */
+// Chaque ambiance est composée en direct par l'application : accords, arpèges, cloches et basse, uniquement en modes majeurs ou lumineux.
+const AU_AMB = {
+  mol: { bpm: 88, chords: [[48, 55, 59, 64, 71], [52, 55, 59, 62, 67], [53, 57, 60, 64, 71], [55, 59, 62, 64, 69]], pad: "triangle", arp: 0.7, pluck: "triangle", bell: 0.12, bass: 1, cut: 1500 },
+  cosmos: { bpm: 60, chords: [[50, 57, 62, 64, 69], [55, 59, 62, 66, 71], [47, 54, 57, 62, 66], [57, 61, 64, 69, 71]], pad: "sine", arp: 0, pluck: "sine", bell: 0.3, bass: 0.5, cut: 1100 },
+  vivant: { bpm: 76, chords: [[53, 57, 60, 65, 67], [50, 57, 60, 65, 69], [58, 62, 65, 69, 72], [48, 55, 60, 62, 67]], pad: "sine", arp: 0.55, pluck: "sine", bell: 0.08, bass: 0.7, cut: 1300 },
+  focus: { bpm: 70, chords: [[55, 59, 62, 66, 69], [55, 59, 62, 66, 69], [48, 55, 59, 64, 67], [48, 55, 59, 64, 67]], pad: "sine", arp: 0.25, pluck: "sine", bell: 0, bass: 0.6, cut: 900, pulse: 1 },
+  wonder: { bpm: 72, chords: [[48, 55, 60, 64, 67], [47, 55, 59, 62, 67], [45, 52, 57, 60, 64], [41, 53, 57, 60, 67]], pad: "triangle", arp: 0.35, pluck: "sine", bell: 0.3, bass: 0.8, cut: 1700 },
+  adventure: { bpm: 104, chords: [[50, 57, 62, 66, 69], [45, 52, 57, 61, 64], [47, 54, 59, 62, 66], [43, 50, 55, 59, 62]], pad: "triangle", arp: 0.9, pluck: "triangle", bell: 0.1, bass: 1, cut: 1900, pulse: 1 },
+};
+const AU_KEY = "cq:audio";
+// Thème principal de Chemistry Quest : cinq notes montantes (degrés 1-5-3-6-8 de la gamme majeure), toujours joué sur l'accord de départ.
+const AU_THEME = [[0, 0, 1.4], [7, 0.5, 1.2], [4, 1, 1.2], [9, 1.5, 1.6], [12, 2.5, 2.6]];
+// Ambiance associée à chaque espace et atelier (choix automatique)
+const AU_CTX = { explore: "wonder", mol: "mol", nuc: "cosmos", defi: "adventure", path: "adventure", atom: "wonder", table: "wonder", inv: "focus",
+  struct: "mol", rx: "adventure", sol: "focus", bio: "vivant", nat: "vivant", app: "vivant" };
+const AU = (() => {
+  let ctx = null, master, musicBus, sfxBus, delay, fb, timer = null, step = 0, nextT = 0, amb = null, live = false, duckN = 0;
+  let ctxAmb = null, pending = null, themeNext = false, sleepT = null, sleepEnd = 0;
+  const lastSfx = {};
+  let prefs = { music: false, sfx: false, mv: 0.5, sv: 0.6, amb: "mol", auto: true };
+  try { const p = JSON.parse(localStorage.getItem(AU_KEY) || "null"); if (p) prefs = { ...prefs, ...p }; } catch (e) {}
+  const emit = () => window.dispatchEvent(new CustomEvent("cq:audio", { detail: { ...prefs, now: amb || eff(), sleepEnd } }));
+  const save = () => { try { localStorage.setItem(AU_KEY, JSON.stringify(prefs)); } catch (e) {} emit(); };
+  const eff = () => (prefs.auto && ctxAmb ? ctxAmb : prefs.amb);
+  const hz = (m) => 440 * Math.pow(2, (m - 69) / 12);
+  function init() {
+    if (ctx) return true;
+    try { const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return false; ctx = new AC(); } catch (e) { return false; }
+    master = ctx.createGain(); master.gain.value = 1; master.connect(ctx.destination);
+    musicBus = ctx.createGain(); musicBus.gain.value = 0; musicBus.connect(master);
+    sfxBus = ctx.createGain(); sfxBus.gain.value = prefs.sv * 1.2; sfxBus.connect(master);
+    // écho doux (moins coûteux qu'une réverbération) pour donner de l'espace
+    delay = ctx.createDelay(1.5); delay.delayTime.value = 0.36; fb = ctx.createGain(); fb.gain.value = 0.32;
+    const lp = ctx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 2200;
+    delay.connect(lp); lp.connect(fb); fb.connect(delay); lp.connect(musicBus);
+    document.addEventListener("visibilitychange", () => { if (!ctx) return; if (document.hidden) ctx.suspend().catch(() => {}); else if (prefs.music || prefs.sfx) ctx.resume().catch(() => {}); });
+    return true;
+  }
+  function voice(type, f, t, dur, peak, att, rel, dest, cut, detune) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.value = f; if (detune) o.detune.value = detune;
+    let out = o; if (cut) { const fl = ctx.createBiquadFilter(); fl.type = "lowpass"; fl.frequency.value = cut; o.connect(fl); out = fl; }
+    out.connect(g); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + att); g.gain.setValueAtTime(peak, t + Math.max(att, dur - rel)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    g.connect(dest || musicBus); if (!dest) g.connect(delay);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  // le thème, joué en clochettes douces (fondamentale + partiel inharmonique, comme un carillon)
+  function theme(t, key, beat, vol, dest) {
+    AU_THEME.forEach(([m, b, d]) => { const f = hz(key + 24 + m), tt = t + b * beat;
+      voice("sine", f, tt, d, vol, 0.006, d * 0.95, dest); voice("sine", f * 2.76, tt, d * 0.4, vol * 0.18, 0.004, d * 0.35, dest); voice("triangle", f / 2, tt, d * 0.8, vol * 0.25, 0.02, d * 0.7, dest, 1200); });
+  }
+  // passage d'un univers à l'autre : un balayage ascendant très doux, comme une porte qui s'ouvre
+  function door(t, key) { [0, 4, 7, 11, 14, 19].forEach((m, i) => voice("sine", hz(key + 36 + m), t + i * 0.07, 1.6, 0.012, 0.01, 1.5)); }
+  function schedule() {
+    while (nextT < ctx.currentTime + 0.7) {
+      let s = step % 32;
+      if (pending && s % 8 === 0) {   // changement d'ambiance au début d'une mesure : pas de coupure
+        amb = pending; pending = null; step = 0; s = 0; themeNext = true; door(nextT, AU_AMB[amb].chords[0][0]); emit();
+      }
+      const A = AU_AMB[amb]; if (!A) return; const st = 60 / A.bpm / 2;   // croche
+      const bar = Math.floor(s / 8), ch = A.chords[bar], t = nextT, barLen = st * 8;
+      if (s % 8 === 0) {   // nappe d'accord et basse
+        ch.slice(1).forEach((m, i) => { voice(A.pad, hz(m), t, barLen + 1.2, 0.028, 1.2, 1.4, null, A.cut, (i % 2 ? 6 : -6)); });
+        if (A.bass) voice("sine", hz(ch[0] - 12), t, barLen * 0.9, 0.06 * A.bass, 0.05, 0.6);
+      }
+      // le thème revient au début du cycle (à l'ouverture, puis tous les quatre cycles), sur l'accord de départ
+      const themeHere = s === 0 && (themeNext || step % 128 === 0 && step > 0);
+      if (themeHere) { theme(t + st * 2, A.chords[0][0], st * 2, themeNext ? 0.03 : 0.02); themeNext = false; }
+      if (A.pulse && s % 2 === 0) voice("sine", hz(ch[0]), t, 0.25, 0.018, 0.005, 0.2);
+      if (!(bar === 0 && step % 128 < 8) && A.arp && Math.random() < A.arp) { const n = ch[1 + ((s * 3 + Math.floor(Math.random() * 2)) % 4)] + 12; voice(A.pluck, hz(n), t, 0.9, 0.035, 0.006, 0.85, null, 3200); }
+      if (A.bell && Math.random() < A.bell / 4) { const n = ch[1 + Math.floor(Math.random() * 4)] + 24; voice("sine", hz(n), t, 2.2, 0.02, 0.004, 2.1); voice("sine", hz(n) * 2.76, t, 0.8, 0.006, 0.003, 0.75); }
+      nextT += st; step++;
+    }
+  }
+  function startMusic() {
+    if (!init()) return; ctx.resume().catch(() => {});
+    if (live) { if (eff() !== amb) pending = eff(); return; }
+    amb = eff(); pending = null; step = 0; nextT = ctx.currentTime + 0.1; live = true; themeNext = true;
+    musicBus.gain.cancelScheduledValues(ctx.currentTime); musicBus.gain.setTargetAtTime(prefs.mv * 1.8 * (duckN ? 0.3 : 1), ctx.currentTime, 0.8);
+    if (!timer) timer = setInterval(() => { if (live && ctx.state === "running") schedule(); }, 200);
+    emit();
+  }
+  function stopMusic() { live = false; pending = null; if (ctx) musicBus.gain.setTargetAtTime(0, ctx.currentTime, 0.4); if (timer) { clearInterval(timer); timer = null; } }
+  // effets sonores : courts, doux, avec une petite variation de hauteur pour ne pas lasser
+  const SFX = {
+    bond: [[76, 0, 0.12], [83, 0.06, 0.18]], step: [[79, 0, 0.25]], react: [[72, 0, 0.3], [76, 0.08, 0.3], [79, 0.16, 0.5]],
+    success: [[72, 0, 0.5], [76, 0.09, 0.5], [79, 0.18, 0.5], [84, 0.27, 0.9]], soft: [[69, 0, 0.35], [72, 0.12, 0.45]],
+    discover: [[88, 0, 0.4], [91, 0.06, 0.4], [96, 0.12, 0.5], [93, 0.2, 0.6]], transition: [[67, 0, 0.35]],
+  };
+  function noise(t, dur, peak, type, freq) {
+    const len = Math.floor(ctx.sampleRate * dur), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, type === "lowpass" ? 3 : 1.5);
+    const src = ctx.createBufferSource(), fl = ctx.createBiquadFilter(), g = ctx.createGain(); src.buffer = buf; fl.type = type; fl.frequency.value = freq; g.gain.value = peak;
+    src.connect(fl); fl.connect(g); g.connect(sfxBus); src.start(t);
+  }
+  function sfx(name) {
+    if (!prefs.sfx) return; if (!init()) return; ctx.resume().catch(() => {});
+    if (name === "boom") { const t = ctx.currentTime + 0.01; noise(t, 1.2, 0.55, "lowpass", 420); voice("sine", 55, t, 0.9, 0.25, 0.005, 0.85, sfxBus); duck(1600); return; }
+    if (name === "fizz") { noise(ctx.currentTime + 0.01, 2.2, 0.08, "highpass", 4000); return; }
+    // grande étape : le thème de Chemistry Quest lui-même, en signature de réussite
+    if (name === "milestone") { theme(ctx.currentTime + 0.02, 60, 0.2, 0.08, sfxBus); duck(2400); return; }
+    if (!SFX[name]) return;
+    const now = performance.now(); if (lastSfx[name] && now - lastSfx[name] < 140) return; lastSfx[name] = now;
+    const tr = [0, 2, -3, 5][Math.floor(Math.random() * 4)], t = ctx.currentTime + 0.01;
+    SFX[name].forEach(([m, d, dur]) => { voice("sine", hz(m + tr), t + d, dur, 0.09, 0.004, dur * 0.9, sfxBus); voice("triangle", hz(m + tr + 12), t + d, dur * 0.6, 0.015, 0.004, dur * 0.5, sfxBus); });
+    if (name === "success") duck(1400);
+  }
+  function duck(ms) { if (!ctx || !live) return; duckN++; musicBus.gain.setTargetAtTime(prefs.mv * 1.8 * 0.3, ctx.currentTime, 0.15);
+    setTimeout(() => { duckN = Math.max(0, duckN - 1); if (!duckN && live) musicBus.gain.setTargetAtTime(prefs.mv * 1.8, ctx.currentTime, 0.6); }, ms); }
+  function sleep(min) {
+    if (sleepT) { clearTimeout(sleepT); sleepT = null; } sleepEnd = 0;
+    if (min > 0) { sleepEnd = Date.now() + min * 60000;
+      sleepT = setTimeout(() => { sleepT = null; sleepEnd = 0; if (ctx && live) musicBus.gain.setTargetAtTime(0, ctx.currentTime, 4); setTimeout(() => api.set({ music: false }), 9000); }, min * 60000); }
+    emit();
+  }
+  const api = {
+    prefs: () => ({ ...prefs }), now: () => (live ? pending || amb : eff()), sleepEnd: () => sleepEnd,
+    set(p) { const was = { ...prefs }; prefs = { ...prefs, ...p }; save();
+      if (prefs.music && !live) startMusic();
+      else if (prefs.music && live && eff() !== (pending || amb)) pending = eff();
+      if (!prefs.music && was.music) { stopMusic(); if (sleepT) sleep(0); }
+      if (ctx) { sfxBus.gain.value = prefs.sv * 1.2; if (live && !duckN) musicBus.gain.setTargetAtTime(prefs.mv * 1.8, ctx.currentTime, 0.2); } },
+    // l'application signale l'espace ou l'atelier ouvert ; la musique suit si le choix automatique est activé
+    context(k) { const a = AU_CTX[k]; if (!a || a === ctxAmb) return; ctxAmb = a;
+      if (live && prefs.auto && eff() !== (pending || amb)) pending = eff(); emit(); },
+    // écouter le thème pour tester le son, même si tout est coupé
+    test() { if (!init()) return false; ctx.resume().catch(() => {}); theme(ctx.currentTime + 0.05, 60, 0.22, 0.05, master); return true; },
+    sleep, sfx, duck,
+    resumeIfWanted() { if (prefs.music && !live) startMusic(); },
+  };
+  return api;
+})();
+const cqSfx = (n) => { try { AU.sfx(n); } catch (e) {} };
+const cqCtx = (k) => { try { AU.context(k); } catch (e) {} };
+const AU_TXT = {
+  fr: { sn: { bond: "liaison", react: "réaction", success: "réussite", discover: "découverte", milestone: "grande étape" }, btn: "Son", title: "Musique et sons", music: "Musique de fond", sfx: "Effets sonores", mv: "Volume de la musique", sv: "Volume des effets", amb: "Ambiance",
+    ambs: { mol: "Exploration moléculaire", cosmos: "Voyage dans l'univers", vivant: "Chimie du vivant", focus: "Concentration", wonder: "Émerveillement", adventure: "Aventure scientifique" },
+    auto: "Ambiance selon l'atelier", autoT: "La musique change doucement quand tu passes d'un univers à l'autre : molécules, vivant, réactions, noyau…", now: "En ce moment :",
+    test: "▶ Écouter le thème", testT: "Le thème de Chemistry Quest : cinq notes qui reviennent dans toutes les ambiances et à chaque grande étape. Sert aussi à tester le haut-parleur.",
+    sleep: "Arrêter la musique dans", sleepOff: "jamais", min: "min", left: "Arrêt dans",
+    on: "Activée", off: "Coupée", note: "Musique originale composée en direct par l'application : aucun fichier à télécharger, rien à payer, fonctionne hors connexion. Tout est coupé par défaut et vos choix sont gardés sur cet appareil. La musique baisse un instant pendant les sons de réussite. Origine et licences : fichier AUDIO-CREDITS.md.", close: "Fermer" },
+  en: { sn: { bond: "bond", react: "reaction", success: "success", discover: "discovery", milestone: "milestone" }, btn: "Sound", title: "Music and sounds", music: "Background music", sfx: "Sound effects", mv: "Music volume", sv: "Effects volume", amb: "Ambience",
+    ambs: { mol: "Molecular exploration", cosmos: "Journey through the universe", vivant: "Chemistry of life", focus: "Focus", wonder: "Wonder", adventure: "Scientific adventure" },
+    auto: "Ambience follows the workshop", autoT: "The music changes gently as you move from one universe to another: molecules, life, reactions, nucleus…", now: "Now playing:",
+    test: "▶ Play the theme", testT: "The Chemistry Quest theme: five notes that come back in every ambience and at each milestone. Also useful to test the speaker.",
+    sleep: "Stop the music in", sleepOff: "never", min: "min", left: "Stops in",
+    on: "On", off: "Off", note: "Original music composed live by the app: no file to download, nothing to pay, works offline. Everything is off by default and your choices are kept on this device. The music dips briefly during success sounds. Origin and licences: AUDIO-CREDITS.md file.", close: "Close" },
+  ar: { sn: { bond: "رابطة", react: "تفاعل", success: "نجاح", discover: "اكتشاف", milestone: "مرحلة كبرى" }, btn: "الصوت", title: "الموسيقى والأصوات", music: "موسيقى الخلفية", sfx: "المؤثّرات الصوتية", mv: "مستوى الموسيقى", sv: "مستوى المؤثّرات", amb: "الأجواء",
+    ambs: { mol: "استكشاف الجزيئات", cosmos: "رحلة في الكون", vivant: "كيمياء الحياة", focus: "التركيز", wonder: "الدهشة", adventure: "مغامرة علمية" },
+    auto: "الأجواء بحسب الورشة", autoT: "تتغيّر الموسيقى بلطف عند الانتقال من عالم إلى آخر: الجزيئات، الحياة، التفاعلات، النواة…", now: "الآن:",
+    test: "▶ استمع إلى اللحن", testT: "لحن Chemistry Quest: خمس نغمات تعود في كل الأجواء وعند كل مرحلة كبرى. ويفيد أيضًا لاختبار مكبّر الصوت.",
+    sleep: "إيقاف الموسيقى بعد", sleepOff: "أبدًا", min: "دقيقة", left: "الإيقاف بعد",
+    on: "مفعّلة", off: "متوقّفة", note: "موسيقى أصلية يؤلّفها التطبيق مباشرة: لا ملفّ للتنزيل ولا شيء للدفع، وتعمل دون اتصال. كل شيء متوقّف افتراضيًّا وتُحفظ اختياراتك على هذا الجهاز. تنخفض الموسيقى لحظة أثناء أصوات النجاح. المصدر والتراخيص: ملف AUDIO-CREDITS.md.", close: "إغلاق" },
+};
+function SoundPanel({ lang, onClose }) {
+  const T = AU_TXT[lang] || AU_TXT.fr; const [p, setP] = useState(AU.prefs()), [now, setNow] = useState(AU.now()), [se, setSe] = useState(AU.sleepEnd()), [, tick] = useState(0);
+  const set = (q) => { AU.set(q); setP(AU.prefs()); };
+  useEffect(() => { const k = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k);
+    const h = (e) => { setP(AU.prefs()); setNow(AU.now()); setSe(AU.sleepEnd()); }; window.addEventListener("cq:audio", h);
+    const iv = setInterval(() => tick((x) => x + 1), 15000);
+    return () => { window.removeEventListener("keydown", k); window.removeEventListener("cq:audio", h); clearInterval(iv); }; }, []);
+  const sw = (on, f, lab) => <button type="button" role="switch" aria-checked={on} className={"cq-au-sw" + (on ? " on" : "")} onClick={f}><span>{lab}</span><b>{on ? T.on : T.off}</b></button>;
+  const left = se ? Math.max(1, Math.ceil((se - Date.now()) / 60000)) : 0;
+  return (
+    <div className="cq-modal" onClick={onClose}>
+      <div className="cq-modal-card cq-au-card" role="dialog" aria-modal="true" aria-label={T.title} onClick={(e) => e.stopPropagation()}>
+        <div className="cq-au-head"><b>🎵 {T.title}</b><button type="button" className="cq-anim-btn" onClick={onClose} aria-label={T.close}>✕</button></div>
+        <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => AU.test()}>{T.test}</button></div>
+        <p className="cq-nrg-src">{T.testT}</p>
+        {sw(p.music, () => set({ music: !p.music }), T.music)}
+        <label className="cq-po-rot"><span>{T.mv}</span><input type="range" min="0" max="1" step="0.05" value={p.mv} onChange={(e) => set({ mv: +e.target.value })} aria-label={T.mv} /><b dir="ltr">{Math.round(p.mv * 100)} %</b></label>
+        {sw(p.auto, () => set({ auto: !p.auto, music: true }), T.auto)}
+        {p.auto && <p className="cq-nrg-src">{T.autoT} {p.music && <>· {T.now} <b>{T.ambs[now]}</b></>}</p>}
+        <p className="cq-orb-lab">{T.amb}</p>
+        <div className="cq-rx-row cq-wi-btns">{Object.keys(AU_AMB).map((k) => { const on = p.auto ? p.music && now === k : p.amb === k;
+          return <button key={k} type="button" className={"cq-orb-btn" + (on ? " on" : "")} aria-pressed={on} onClick={() => set({ amb: k, auto: false, music: true })}>{T.ambs[k]}</button>; })}</div>
+        {p.music && <><p className="cq-orb-lab">{T.sleep}{left ? <> · {T.left} <b dir="ltr">{left} {T.min}</b></> : null}</p>
+          <div className="cq-rx-row cq-wi-btns">{[0, 15, 30, 60].map((m) => { const on = m === 0 ? !se : false;
+            return <button key={m} type="button" className={"cq-orb-btn" + (on ? " on" : "")} aria-pressed={on} onClick={() => AU.sleep(m)}>{m === 0 ? T.sleepOff : <span dir="ltr">{m} {T.min}</span>}</button>; })}</div></>}
+        {sw(p.sfx, () => { set({ sfx: !p.sfx }); if (!p.sfx) setTimeout(() => cqSfx("success"), 50); }, T.sfx)}
+        <label className="cq-po-rot"><span>{T.sv}</span><input type="range" min="0" max="1" step="0.05" value={p.sv} onChange={(e) => set({ sv: +e.target.value })} aria-label={T.sv} /><b dir="ltr">{Math.round(p.sv * 100)} %</b></label>
+        {p.sfx && <div className="cq-rx-row cq-wi-btns">{["bond", "react", "success", "discover", "milestone"].map((n) => <button key={n} type="button" className="cq-orb-btn" onClick={() => cqSfx(n)}>♪ {T.sn[n]}</button>)}</div>}
+        <p className="cq-nrg-src">{T.note}</p>
+      </div>
+    </div>
+  );
+}
+/* ===================== Énergie des réactions : réactions spectaculaires et comparaisons ===================== */
+// ΔH par mole d'équation (kJ), masse de réactifs correspondante (g), seuil d'allumage (0-100), vitesse du front, couleurs, type d'effet
+const SR_RX = {
+  h2: { eq: "2 H₂ + O₂ → 2 H₂O", dH: -572, m: 36.03, ign: 25, speed: 9, col: ["#e8eef8", "#ff6b6b"], prod: "#6FD3E8", fx: "boom", T: 2800 },
+  ch4: { eq: "CH₄ + 2 O₂ → CO₂ + 2 H₂O", dH: -890, m: 80.04, ign: 35, speed: 1.6, col: ["#9df0c5", "#ff6b6b"], prod: "#8d9bb8", fx: "flame", T: 1950 },
+  na: { eq: "2 Na + 2 H₂O → 2 NaOH + H₂", dH: -368, m: 82.0, ign: 0, speed: 0.6, col: ["#c9d3ea", "#6FD3E8"], prod: "#ffd27a", fx: "fizz", T: 400 },
+  therm: { eq: "Fe₂O₃ + 2 Al → Al₂O₃ + 2 Fe", dH: -852, m: 213.6, ign: 70, speed: 0.9, col: ["#b5502e", "#c9d3ea"], prod: "#ffb02e", fx: "glow", T: 2500 },
+  cold: { eq: "NH₄NO₃ (solide) → NH₄⁺ + NO₃⁻ (dans l'eau)", dH: 25.7, m: 80.04, ign: 0, speed: 0.8, col: ["#ffffff", "#6FD3E8"], prod: "#9fd8ff", fx: "frost", T: -10 },
+};
+// Énergie libérée par kilogramme (MJ/kg), ordres de grandeur
+const SR_E = [["liion", 0.9], ["therm", 4], ["glu", 15.6], ["wood", 16], ["ch4", 55.5], ["h2", 142], ["fis", 8.2e7], ["fus", 3.4e8]];
+const SR_TXT = {
+  fr: { tab: "Énergie des réactions", sub: { show: "Réactions spectaculaires", cmp: "Comparer les énergies" },
+    intro: "Choisis une réaction, apporte un peu d'énergie pour l'allumer, et observe ce qu'elle libère. Les liaisons qui se forment dans les produits sont plus solides que celles qui se cassent : la différence sort sous forme de chaleur et de lumière.",
+    rx: { h2: "Dihydrogène + dioxygène", ch4: "Combustion du gaz (méthane)", na: "Sodium dans l'eau", therm: "Thermite", cold: "Poche de froid (dissolution)" },
+    rxT: { h2: "Un mélange d'hydrogène et d'oxygène reste calme… jusqu'à l'étincelle. La réaction se propage alors en quelques millisecondes : c'est une explosion. C'est aussi la réaction des fusées et des piles à combustible, où elle est contrôlée.",
+      ch4: "Le gaz de cuisine brûle sans exploser : la flamme avance au rythme où le gaz et l'air se mélangent. C'est la même réaction que dans la respiration de nos cellules, mais d'un seul coup.",
+      na: "Pas besoin d'allumer : le sodium réagit tout seul avec l'eau, en dégageant du dihydrogène qui peut s'enflammer. La solution devient basique (soude). C'est pourquoi le sodium se conserve dans l'huile.",
+      therm: "L'aluminium arrache l'oxygène de la rouille. Il faut beaucoup d'énergie pour la démarrer, mais ensuite elle atteint environ 2 500 °C et produit du fer liquide : on s'en sert pour souder les rails de chemin de fer.",
+      cold: "Toutes les réactions ne chauffent pas : dissoudre du nitrate d'ammonium absorbe de la chaleur. L'eau se refroidit : c'est le principe des poches de froid des trousses de secours. Elle se fait quand même, poussée par l'entropie (voir la thermodynamique)." },
+    spark: "Énergie apportée (étincelle, chaleur)", go: "Allumer", goNo: "Mélanger", reset: "Recommencer", qty: "Quantité de réactifs",
+    tooLow: "Pas assez d'énergie pour démarrer : les réactifs restent stables. Il faut franchir l'énergie d'activation.", noNeed: "Cette réaction démarre toute seule, sans étincelle.",
+    released: "Énergie libérée", absorbed: "Énergie absorbée", heat: "de quoi chauffer", water: "d'eau de 20 à 100 °C", cool: "de quoi refroidir", water2: "d'eau de 20 à 10 °C", temp: "Température atteinte", warn: "⚠ Expériences réservées aux professionnels, avec protections : ne pas reproduire.",
+    note: "ΔH : valeurs des tables (eau liquide pour les combustions). L'animation est illustrative : elle montre l'allumage, la propagation et l'énergie, pas les vraies durées. Températures : ordres de grandeur.",
+    cIntro: "Combien d'énergie dans un kilogramme ? Échelle logarithmique : chaque graduation vaut 10 fois plus. Les réactions chimiques réarrangent les électrons ; les réactions nucléaires transforment les noyaux et libèrent des millions de fois plus.",
+    e: { liion: "Batterie lithium-ion", therm: "Thermite", glu: "Glucose (nourriture)", wood: "Bois sec", ch4: "Méthane (gaz)", h2: "Dihydrogène", fis: "Fission de l'uranium 235", fus: "Fusion deutérium-tritium" },
+    chem: "chimique", nuc: "nucléaire", cT: "1 kg d'uranium 235 qui fissionne libère autant d'énergie qu'environ 2 000 tonnes de pétrole. La fusion deutérium-tritium, celle que visent les futurs réacteurs, en libère encore environ 4 fois plus par kilogramme (le Soleil, lui, fusionne surtout des noyaux d'hydrogène).", goNuc: "Voir la fusion dans le réacteur", goTh: "Voir l'enthalpie" },
+  en: { tab: "Reaction energy", sub: { show: "Spectacular reactions", cmp: "Compare energies" },
+    intro: "Choose a reaction, add a little energy to set it off, and watch what it releases. The bonds formed in the products are stronger than those that break: the difference comes out as heat and light.",
+    rx: { h2: "Hydrogen + oxygen", ch4: "Burning gas (methane)", na: "Sodium in water", therm: "Thermite", cold: "Cold pack (dissolving)" },
+    rxT: { h2: "A mixture of hydrogen and oxygen stays calm… until the spark. The reaction then spreads in a few milliseconds: it is an explosion. It is also the reaction in rockets and fuel cells, where it is controlled.",
+      ch4: "Cooking gas burns without exploding: the flame advances as fast as gas and air mix. It is the same reaction as respiration in our cells, but all at once.",
+      na: "No need to light it: sodium reacts on its own with water, giving off hydrogen that can catch fire. The solution becomes basic (caustic soda). That is why sodium is kept in oil.",
+      therm: "Aluminium tears the oxygen from rust. It takes a lot of energy to start, but then it reaches about 2,500 °C and makes liquid iron: it is used to weld railway tracks.",
+      cold: "Not all reactions heat up: dissolving ammonium nitrate absorbs heat. The water cools down: this is how first-aid cold packs work. It still happens, driven by entropy (see thermodynamics)." },
+    spark: "Energy supplied (spark, heat)", go: "Ignite", goNo: "Mix", reset: "Start again", qty: "Amount of reactants",
+    tooLow: "Not enough energy to start: the reactants stay stable. The activation energy must be overcome.", noNeed: "This reaction starts on its own, without a spark.",
+    released: "Energy released", absorbed: "Energy absorbed", heat: "enough to heat", water: "of water from 20 to 100 °C", cool: "enough to cool", water2: "of water from 20 to 10 °C", temp: "Temperature reached", warn: "⚠ Experiments for professionals only, with protection: do not reproduce.",
+    note: "ΔH: table values (liquid water for combustions). The animation is illustrative: it shows ignition, spreading and energy, not real durations. Temperatures: orders of magnitude.",
+    cIntro: "How much energy in one kilogram? Logarithmic scale: each step is 10 times more. Chemical reactions rearrange electrons; nuclear reactions transform nuclei and release millions of times more.",
+    e: { liion: "Lithium-ion battery", therm: "Thermite", glu: "Glucose (food)", wood: "Dry wood", ch4: "Methane (gas)", h2: "Hydrogen", fis: "Fission of uranium-235", fus: "Deuterium-tritium fusion" },
+    chem: "chemical", nuc: "nuclear", cT: "1 kg of uranium-235 undergoing fission releases as much energy as about 2,000 tonnes of oil. Deuterium-tritium fusion, the one future reactors aim for, releases about 4 times more again per kilogram (the Sun mostly fuses hydrogen nuclei).", goNuc: "See fusion in the reactor", goTh: "See enthalpy" },
+  ar: { tab: "طاقة التفاعلات", sub: { show: "تفاعلات مذهلة", cmp: "قارن الطاقات" },
+    intro: "اختر تفاعلًا، وأعطه قليلًا من الطاقة لإشعاله، ولاحظ ما يحرّره. الروابط المتكوّنة في النواتج أمتن من التي تنكسر: والفرق يخرج حرارةً وضوءًا.",
+    rx: { h2: "الهيدروجين + الأكسجين", ch4: "احتراق الغاز (الميثان)", na: "الصوديوم في الماء", therm: "الثرميت", cold: "كيس التبريد (الذوبان)" },
+    rxT: { h2: "يبقى خليط الهيدروجين والأكسجين هادئًا… حتى الشرارة. ثم ينتشر التفاعل في أجزاء من الألف من الثانية: إنه انفجار. وهو أيضًا تفاعل الصواريخ وخلايا الوقود، حيث يكون مضبوطًا.",
+      ch4: "يحترق غاز المطبخ دون أن ينفجر: يتقدّم اللهب بقدر ما يختلط الغاز بالهواء. إنه التفاعل نفسه الذي يجري في تنفّس خلايانا، لكن دفعة واحدة.",
+      na: "لا حاجة إلى إشعاله: يتفاعل الصوديوم وحده مع الماء مطلقًا هيدروجينًا قد يشتعل. ويصير المحلول قاعديًّا (الصودا الكاوية). لهذا يُحفظ الصوديوم في الزيت.",
+      therm: "ينتزع الألومنيوم الأكسجين من الصدأ. يحتاج إلى طاقة كبيرة ليبدأ، ثم يبلغ نحو 2 500 °C وينتج حديدًا سائلًا: يُستعمل للحام سكك الحديد.",
+      cold: "ليست كل التفاعلات مسخّنة: ذوبان نترات الأمونيوم يمتصّ الحرارة. فيبرد الماء: هذا مبدأ أكياس التبريد في حقائب الإسعاف. ويحدث مع ذلك مدفوعًا بالإنتروبي (انظر الديناميكا الحرارية)." },
+    spark: "الطاقة المقدَّمة (شرارة، حرارة)", go: "أشعل", goNo: "اخلط", reset: "ابدأ من جديد", qty: "كمّية المتفاعلات",
+    tooLow: "الطاقة غير كافية للبدء: تبقى المتفاعلات مستقرّة. يجب تجاوز طاقة التنشيط.", noNeed: "يبدأ هذا التفاعل وحده دون شرارة.",
+    released: "الطاقة المحرَّرة", absorbed: "الطاقة الممتصّة", heat: "تكفي لتسخين", water: "من الماء من 20 إلى 100 °C", cool: "تكفي لتبريد", water2: "من الماء من 20 إلى 10 °C", temp: "درجة الحرارة المبلوغة", warn: "⚠ تجارب للمختصّين فقط مع وسائل الحماية: لا تُعِدها.",
+    note: "ΔH: قيم الجداول (الماء سائل في الاحتراقات). التحريك توضيحي: يُظهر الإشعال والانتشار والطاقة لا المدد الحقيقية. درجات الحرارة: رتب مقادير.",
+    cIntro: "كم من الطاقة في كيلوغرام واحد؟ سلّم لوغاريتمي: كل تدريجة تساوي 10 أضعاف. التفاعلات الكيميائية تعيد ترتيب الإلكترونات؛ والتفاعلات النووية تحوّل الأنوية وتحرّر ملايين المرّات أكثر.",
+    e: { liion: "بطارية ليثيوم-أيون", therm: "الثرميت", glu: "الغلوكوز (الغذاء)", wood: "الخشب الجافّ", ch4: "الميثان (غاز)", h2: "ثنائي الهيدروجين", fis: "انشطار اليورانيوم 235", fus: "اندماج الديوتيريوم والتريتيوم" },
+    chem: "كيميائي", nuc: "نووي", cT: "كيلوغرام واحد من اليورانيوم 235 المنشطر يحرّر طاقة تعادل نحو 2 000 طنّ من النفط. واندماج الديوتيريوم والتريتيوم، الذي تستهدفه المفاعلات المستقبلية، يحرّر نحو 4 أضعاف ذلك لكل كيلوغرام (أما الشمس فتدمج أساسًا أنوية الهيدروجين).", goNuc: "شاهد الاندماج في المفاعل", goTh: "شاهد الإنثالبي" },
+};
+function SrShow({ X, lang, onNav }) {
+  const [r, setR] = useState("h2"), [sp, setSp] = useState(50), [g, setG] = useState(10), [st, setSt] = useState("idle"), [frac, setFrac] = useState(0);
+  const R = SR_RX[r], cv = useRef(null), P = useRef([]), run = useRef(null);
+  const reduce = (() => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } })();
+  const init = () => { const a = []; for (let i = 0; i < 70; i++) a.push({ x: 10 + Math.random() * 300, y: 10 + Math.random() * 180, t: i % 3 === 2 ? 1 : 0, at: null, vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5 }); P.current = a; };
+  useEffect(() => { init(); setSt("idle"); setFrac(0); draw(0, 0); }, [r]);
+  const draw = (tm, shake) => { const c = cv.current; if (!c) return; const k = c.width / 320, x = c.getContext("2d"); x.setTransform(k, 0, 0, k, shake ? (Math.random() - 0.5) * shake * k : 0, shake ? (Math.random() - 0.5) * shake * k : 0);
+    const f = P.current.filter((p) => p.at !== null && tm >= p.at).length / P.current.length;
+    x.fillStyle = R.fx === "frost" ? `rgb(${13 - f * 5},${20 + f * 30},${38 + f * 60})` : `rgb(${13 + f * (R.fx === "boom" ? 120 : 70)},${20 + f * 30},${38})`; x.fillRect(-10, -10, 340, 220);
+    for (const p of P.current) { const done = p.at !== null && tm >= p.at, age = done ? tm - p.at : 0;
+      if (done && age < 25 && !reduce) { x.beginPath(); x.arc(p.x, p.y, 5 + age * (R.fx === "boom" ? 1.6 : 0.6), 0, 6.283); x.fillStyle = R.fx === "frost" ? `rgba(160,220,255,${0.5 - age / 50})` : `rgba(255,${180 - age * 3},60,${0.6 - age / 42})`; x.fill(); }
+      x.beginPath(); x.arc(p.x, p.y, 4, 0, 6.283); x.fillStyle = done ? R.prod : R.col[p.t]; x.fill(); }
+    if (R.fx === "fizz" && st === "run") for (let i = 0; i < 12; i++) { x.beginPath(); x.arc(Math.random() * 320, 200 - ((tm * 2 + i * 17) % 200), 2, 0, 6.283); x.strokeStyle = "#ffffffaa"; x.stroke(); }
+    return f; };
+  useEffect(() => { const c = cv.current; if (!c) return; const r2 = Math.min(2, window.devicePixelRatio || 1); c.width = 320 * r2; c.height = 200 * r2; draw(0, 0); }, []);
+  const go = () => {
+    if (R.ign > 0 && sp < R.ign) { setSt("low"); cqSfx("soft"); return; }
+    init(); const sx = R.ign ? 20 : 160, sy = R.ign ? 100 : 100;
+    P.current.forEach((p) => { const d = Math.hypot(p.x - sx, p.y - sy); p.at = d / R.speed + Math.random() * (R.fx === "fizz" || R.fx === "frost" ? 120 : 10); });
+    setSt("run"); cqSfx(R.fx === "boom" ? "boom" : R.fx === "fizz" ? "fizz" : R.fx === "frost" ? "soft" : "react");
+    let tm = 0; cancelAnimationFrame(run.current);
+    const step = () => { tm += 1; P.current.forEach((p) => { p.x += p.vx * (1 + tm / 60); p.y += p.vy * (1 + tm / 60); });
+      const f = draw(tm, R.fx === "boom" && tm < 30 && !reduce ? 6 * (1 - tm / 30) : 0); setFrac(f);
+      if (f < 1 || tm < 60) run.current = requestAnimationFrame(step); else setSt("done"); };
+    run.current = requestAnimationFrame(step);
+  };
+  useEffect(() => () => cancelAnimationFrame(run.current), []);
+  const n = g / R.m, E = Math.abs(R.dH) * n, Ef = E * frac, exo = R.dH < 0, cl = lang === "fr" ? " :" : ":";
+  const litres = exo ? Ef / 334.4 : Ef / 41.8;
+  const nf = (v, d) => v.toFixed(d).replace(".", lang === "en" ? "." : ",");
+  return (<>
+    <p className="cq-lab-intro">{X.intro}</p>
+    <div className="cq-rx-row cq-wi-btns">{Object.keys(SR_RX).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (r === k ? " on" : "")} aria-pressed={r === k} onClick={() => setR(k)}>{X.rx[k]}</button>)}</div>
+    <p className="cq-mr-eq" dir="ltr" style={{ textAlign: "center" }}>{R.eq} · ΔH = {R.dH > 0 ? "+" : "−"}{Math.abs(R.dH)} kJ</p>
+    <canvas ref={cv} className="cq-kn-cv" role="img" aria-label={X.rx[r]} />
+    <div className="cq-sr-meter" dir="ltr"><span>{exo ? "🔥" : "❄"}</span><i><em style={{ width: 100 * frac + "%", background: exo ? "linear-gradient(90deg,#ffb02e,#ff5a3a)" : "linear-gradient(90deg,#9fd8ff,#4f8cff)" }} /></i><b>{nf(Ef, Ef < 10 ? 1 : 0)} kJ</b></div>
+    {R.ign > 0 ? <label className="cq-po-rot"><span>{X.spark}</span><input type="range" min="0" max="100" step="1" value={sp} onChange={(e) => { setSp(+e.target.value); if (st === "low") setSt("idle"); }} aria-label={X.spark} /><b dir="ltr">{sp} %</b></label> : <p className="cq-nz-txt">{X.noNeed}</p>}
+    <label className="cq-po-rot"><span>{X.qty}</span><input type="range" min="1" max="100" step="1" value={g} onChange={(e) => setG(+e.target.value)} aria-label={X.qty} /><b dir="ltr">{g} g</b></label>
+    <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={go} disabled={st === "run"}>{R.ign ? "⚡ " + X.go : "🥄 " + X.goNo}</button>{st !== "idle" && <button type="button" className="cq-anim-btn" onClick={() => { cancelAnimationFrame(run.current); init(); setSt("idle"); setFrac(0); draw(0, 0); }}>↺ {X.reset}</button>}</div>
+    {st === "low" && <p className="cq-mol-status" aria-live="polite">{X.tooLow}</p>}
+    {(st === "run" || st === "done") && <p className="cq-mol-status ok" aria-live="polite">{exo ? X.released : X.absorbed}{cl} <b dir="ltr">{nf(Ef, Ef < 10 ? 1 : 0)} kJ</b> · {exo ? X.heat : X.cool} <b dir="ltr">{litres < 1 ? Math.round(litres * 1000) + " mL" : nf(litres, litres < 10 ? 1 : 0) + " L"}</b> {exo ? X.water : X.water2} · {X.temp}{cl} <b dir="ltr">≈ {R.T} °C</b></p>}
+    <p className="cq-nz-txt">{X.rxT[r]}</p>
+    {r !== "cold" && r !== "ch4" && <p className="cq-nz-txt"><b>{X.warn}</b></p>}
+    {onNav && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "th", sub: "dh" } })}>↗ {X.goTh}</button></div>}
+    <p className="cq-nrg-src">{X.note}</p>
+  </>);
+}
+function SrCompare({ X, lang, onNav }) {
+  const xs = (v) => 8 + ((Math.log10(v) + 1) / 10) * 300;
+  const nf = (v) => (v >= 1e6 ? (() => { const [m, e] = v.toExponential(1).split("e+"); return m.replace(".", lang === "en" ? "." : ",") + " × 10" + e.split("").map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join(""); })() : String(v).replace(".", lang === "en" ? "." : ","));
+  return (<>
+    <p className="cq-lab-intro">{X.cIntro}</p>
+    <svg viewBox="0 0 340 250" className="cq-rx-svg" role="img" aria-label={X.cIntro} dir="ltr">
+      {[0, 2, 4, 6, 8].map((e) => <g key={e}><line x1={xs(Math.pow(10, e))} x2={xs(Math.pow(10, e))} y1="8" y2="236" stroke="#ffffff12" /><text x={xs(Math.pow(10, e))} y="246" textAnchor="middle" fontSize="8" fill="#8d9bb8">10{["⁰", "", "²", "", "⁴", "", "⁶", "", "⁸"][e]}</text></g>)}
+      {SR_E.map(([k, v], i) => { const nuc = k === "fis" || k === "fus", y = 12 + i * 28; return <g key={k}><text x="8" y={y} fontSize="9" fill="#e8eef8">{X.e[k]} · <tspan fill={nuc ? "#ff9b4a" : "#6FD3E8"}>{nuc ? X.nuc : X.chem}</tspan></text>
+        <rect x="8" y={y + 4} width={Math.max(3, xs(v) - 8)} height="11" rx="3" fill={nuc ? "#ff9b4a" : "#6FD3E8"} />{nuc ? <text x={xs(v) - 4} y={y + 13} textAnchor="end" fontSize="8.5" fontWeight="700" fill="#1b1f2e">{nf(v)} MJ/kg</text> : <text x={xs(v) + 4} y={y + 13} fontSize="8.5" fill="#E8C778">{nf(v)} MJ/kg</text>}</g>; })}
+    </svg>
+    <p className="cq-nz-txt">{X.cT}</p>
+    {onNav && <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => onNav({ space: "labo", lab: { which: "nuc", tab: "fusion" } })}>☢ {X.goNuc}</button></div>}
+  </>);
+}
+function SpectacleLab({ L, lang, init, onNav }) {
+  const X = SR_TXT[lang] || SR_TXT.fr;
+  const [k, setK] = useState(["show", "cmp"].includes(init) ? init : "show");
+  return (
+    <div className="cq-ti">
+      <div className="cq-rx-row cq-wi-btns" role="tablist">{["show", "cmp"].map((x) => <button key={x} type="button" role="tab" aria-selected={k === x} className={"cq-orb-btn" + (k === x ? " on" : "")} onClick={() => setK(x)}>{X.sub[x]}</button>)}</div>
+      {k === "show" ? <SrShow X={X} lang={lang} onNav={onNav} /> : <SrCompare X={X} lang={lang} onNav={onNav} />}
+    </div>
+  );
+}
 function RedoxLab({ L, lang }) {
   const [metal, setMetal] = useState("Zn"), [sol, setSol] = useState("Cu"), [t, setT] = useState(0), [run, setRun] = useState(false), [pred, setPred] = useState(null);
   const [pa, setPa] = useState("Zn"), [pb, setPb] = useState("Cu"), [closed, setClosed] = useState(false);
@@ -7504,7 +8148,7 @@ function EquationLab({ L, lang }) {
   const mass = (T) => els.reduce((s, e) => s + (T[e] || 0) * EQ_M[e], 0);
   const fm = (x) => (Number.isInteger(x) ? String(x) : x.toFixed(1).replace(".", lang === "en" ? "." : ","));
   const AL = eqLayout(rx.l, cl, 6, 150, 180), AR = eqLayout(rx.r, cr, 184, 150, 180);
-  useEffect(() => { if (balanced && !won[rx.id]) setWon((w) => ({ ...w, [rx.id]: true })); }, [balanced, rx.id]);
+  useEffect(() => { if (balanced && !won[rx.id]) { setWon((w) => ({ ...w, [rx.id]: true })); cqSfx("success"); } }, [balanced, rx.id]);
   useEffect(() => {
     if (!playing) return;
     let raf, last = performance.now();
@@ -9748,7 +10392,7 @@ const NC_TR = { n2: [["fixB", "nh4"], ["fixH", "nh4"], ["light", "no3"]], nh4: [
   plant: [["eat", "animal"], ["ammP", "nh4"]], animal: [["amm", "nh4"]], river: [["denR", "n2"]], n2o: [["n2oB", "n2"]] };
 function CyNitrogen({ T, lang, onNav }) {
   const [st, setSt] = useState("n2"), [hist, setHist] = useState([]), [last, setLast] = useState(null);
-  const go = (tr, to) => { setHist((h) => [...h.slice(-11), { from: st, tr, to }]); setLast({ tr, from: st, to }); setSt(to); };
+  const go = (tr, to) => { setHist((h) => [...h.slice(-11), { from: st, tr, to }]); setLast({ tr, from: st, to }); setSt(to); cqSfx("step"); };
   const Y = (ox) => 110 - ox * 12;
   const states = Object.keys(NC_OX), xs = { n2: 62, nh4: 142, plant: 212, animal: 286, no2: 142, no3: 212, river: 286, n2o: 62 };
   const ys = { n2: Y(0), nh4: Y(-3) - 8, plant: Y(-3) + 8, animal: Y(-3) - 8, no2: Y(3), no3: Y(5), river: Y(5) + 6, n2o: Y(1) - 10 };
@@ -9927,7 +10571,7 @@ const CYF_TXT = {
 function CyFollow({ cyc, lang, onNav }) {
   const T = CYF_TXT[lang] || CYF_TXT.fr, D = CYF[cyc];
   const [st, setSt] = useState(D.start), [hist, setHist] = useState([]), [last, setLast] = useState(null);
-  const go = (tr, to) => { setHist((h) => [...h.slice(-11), { from: st, to }]); setLast({ tr, from: st, to }); setSt(to); };
+  const go = (tr, to) => { setHist((h) => [...h.slice(-11), { from: st, to }]); setLast({ tr, from: st, to }); setSt(to); cqSfx("step"); };
   const ox = D.ox, fmt = (o) => (o > 0 ? "+" + o : o < 0 ? "−" + Math.abs(o) : "0"), cl = lang === "fr" ? " :" : ":";
   const P = D.pos, d = last && ox ? ox[last.to] - ox[last.from] : 0;
   const nf = (v) => String(v).replace(".", lang === "en" ? "." : ",");
@@ -10549,15 +11193,18 @@ function ActiveLab({ L, lang, onMol }) {
 
 const CHEM_GROUPS = [
   ["struct", { fr: "Structure", en: "Structure", ar: "البنية" }, ["mv", "lw", "vs", "po", "fm", "cb", "iso"]],
-  ["rx", { fr: "Transformations", en: "Transformations", ar: "التحوّلات" }, ["eq", "th", "kin", "eqb", "ester", "redox"]],
+  ["rx", { fr: "Transformations", en: "Transformations", ar: "التحوّلات" }, ["eq", "sr", "th", "kin", "eqb", "ester", "redox"]],
   ["sol", { fr: "Solutions et conditions", en: "Solutions and conditions", ar: "المحاليل والظروف" }, ["sol", "tit", "cond"]],
   ["bio", { fr: "Vivant", en: "Life", ar: "الحياة" }, ["aa", "enz", "met", "na", "lp", "gl", "ma"]],
   ["nat", { fr: "Nature et cycles", en: "Nature and cycles", ar: "الطبيعة والدورات" }, ["cy"]],
+  ["app", { fr: "Chimie appliquée", en: "Applied chemistry", ar: "الكيمياء التطبيقية" }, ["apl"]],
 ];
 function ChemLab({ L, lang, onMol, init, onNav }) {
   const [exp, setExp] = useState((init && init.chem) || "eq"), [vsInit, setVsInit] = useState((init && init.vs) || null);
+  const expFirst = useRef(true); useEffect(() => { if (expFirst.current) { expFirst.current = false; return; } cqSfx("transition"); }, [exp]);
+  useEffect(() => { const g = CHEM_GROUPS.find((x) => x[2].includes(exp)); if (g) cqCtx(g[0]); }, [exp]);
   const sub = init && init.sub;
-  const lab = { th: "🌡 " + (TH_TXT[lang] || TH_TXT.fr).tab, met: "🔥 " + (MB_TXT[lang] || MB_TXT.fr).tab, eqb: "⇌ " + (EB_TXT[lang] || EB_TXT.fr).tab, enz: "🔑 " + (EZ_TXT[lang] || EZ_TXT.fr).tab, kin: "⏱ " + (KN_TXT[lang] || KN_TXT.fr).tab, cy: "♻ " + (CY_TXT[lang] || CY_TXT.fr).tab, mv: "🔭 " + (MV_TXT[lang] || MV_TXT.fr).tab, eq: "⚖ " + L.eqTab, lw: "e⁻ " + (LW_TXT[lang] || LW_TXT.fr).tab, vs: "📐 " + (VS_TXT[lang] || VS_TXT.fr).tab, po: "δ± " + (PO_TXT[lang] || PO_TXT.fr).tab, fm: "🧲 " + (FM_TXT[lang] || FM_TXT.fr).tab,
+  const lab = { sr: "💥 " + (SR_TXT[lang] || SR_TXT.fr).tab, apl: "🏠 " + (AP_TXT[lang] || AP_TXT.fr).tab, th: "🌡 " + (TH_TXT[lang] || TH_TXT.fr).tab, met: "🔥 " + (MB_TXT[lang] || MB_TXT.fr).tab, eqb: "⇌ " + (EB_TXT[lang] || EB_TXT.fr).tab, enz: "🔑 " + (EZ_TXT[lang] || EZ_TXT.fr).tab, kin: "⏱ " + (KN_TXT[lang] || KN_TXT.fr).tab, cy: "♻ " + (CY_TXT[lang] || CY_TXT.fr).tab, mv: "🔭 " + (MV_TXT[lang] || MV_TXT.fr).tab, eq: "⚖ " + L.eqTab, lw: "e⁻ " + (LW_TXT[lang] || LW_TXT.fr).tab, vs: "📐 " + (VS_TXT[lang] || VS_TXT.fr).tab, po: "δ± " + (PO_TXT[lang] || PO_TXT.fr).tab, fm: "🧲 " + (FM_TXT[lang] || FM_TXT.fr).tab,
     ester: "⚗ " + L.ceEster, tit: "💧 " + L.tiTab, cond: "🌡 " + L.cdTab, sol: "🧪 " + L.soTab, redox: "⚡ " + L.rdTab, aa: "🧬 " + (AA_TXT[lang] || AA_TXT.fr).tab, na: "🧬 " + (NA_TXT[lang] || NA_TXT.fr).tab, cb: "± " + (CB_TXT[lang] || CB_TXT.fr).tab, iso: "⇄ " + (IS_TXT[lang] || IS_TXT.fr).tab, lp: "🫧 " + (LP_TXT[lang] || LP_TXT.fr).tab, gl: "🍬 " + (GL_TXT[lang] || GL_TXT.fr).tab, ma: "💊 " + (MA_TXT[lang] || MA_TXT.fr).tab };
   const grp = CHEM_GROUPS.find((g) => g[2].includes(exp)) || CHEM_GROUPS[1];
   return (
@@ -10568,12 +11215,17 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
       <div className="cq-rx-tabs" role="tablist">
         {grp[2].map((k) => <button key={k} type="button" role="tab" aria-selected={exp === k} className={"cq-orb-btn" + (exp === k ? " on" : "")} onClick={() => { if (k === "vs") setVsInit(null); setExp(k); }}>{lab[k]}</button>)}
       </div>
-      {exp === "th" ? <ThermoLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "met" ? <MetabolismLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "eqb" ? <EquilibriumLab L={L} lang={lang} init={sub} /> : exp === "enz" ? <EnzymeLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "kin" ? <KineticsLab L={L} lang={lang} init={sub} /> : exp === "cy" ? <CycleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "mv" ? <MolViewerLab L={L} lang={lang} onMol={onMol} onNav={onNav} /> : exp === "eq" ? <EquationLab L={L} lang={lang} /> : exp === "aa" ? <AminoLab L={L} lang={lang} onMol={onMol} init={sub} /> : exp === "na" ? <NucleicLab L={L} lang={lang} init={sub} /> : exp === "cb" ? <ChargesLab L={L} lang={lang} init={sub} /> : exp === "iso" ? <IsomerLab L={L} lang={lang} init={sub} /> : exp === "lp" ? <LipidLab L={L} lang={lang} init={sub} /> : exp === "gl" ? <CarbLab L={L} lang={lang} init={sub} /> : exp === "ma" ? <ActiveLab L={L} lang={lang} onMol={onMol} /> : exp === "lw" ? <LewisLab L={L} lang={lang} onMol={onMol} init={init && init.lw} onShape={(n, m, f) => { setVsInit({ n, m, f }); setExp("vs"); }} /> : exp === "po" ? <PolarityLab L={L} lang={lang} init={sub} /> : exp === "fm" ? <ForcesLab L={L} lang={lang} init={sub} /> : exp === "vs" ? <ShapeLab key={vsInit ? vsInit.f : "free"} L={L} lang={lang} init={vsInit} /> : exp === "ester" ? <EsterLab L={L} lang={lang} onMol={onMol} /> : exp === "tit" ? <TitrationLab L={L} lang={lang} /> : exp === "cond" ? <ConditionsLab L={L} lang={lang} /> : exp === "sol" ? <SolutionsLab L={L} lang={lang} /> : <RedoxLab L={L} lang={lang} />}
+      {exp === "sr" ? <SpectacleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "apl" ? <AppliedLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "th" ? <ThermoLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "met" ? <MetabolismLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "eqb" ? <EquilibriumLab L={L} lang={lang} init={sub} /> : exp === "enz" ? <EnzymeLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "kin" ? <KineticsLab L={L} lang={lang} init={sub} /> : exp === "cy" ? <CycleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "mv" ? <MolViewerLab L={L} lang={lang} onMol={onMol} onNav={onNav} /> : exp === "eq" ? <EquationLab L={L} lang={lang} /> : exp === "aa" ? <AminoLab L={L} lang={lang} onMol={onMol} init={sub} /> : exp === "na" ? <NucleicLab L={L} lang={lang} init={sub} /> : exp === "cb" ? <ChargesLab L={L} lang={lang} init={sub} /> : exp === "iso" ? <IsomerLab L={L} lang={lang} init={sub} /> : exp === "lp" ? <LipidLab L={L} lang={lang} init={sub} /> : exp === "gl" ? <CarbLab L={L} lang={lang} init={sub} /> : exp === "ma" ? <ActiveLab L={L} lang={lang} onMol={onMol} /> : exp === "lw" ? <LewisLab L={L} lang={lang} onMol={onMol} init={init && init.lw} onShape={(n, m, f) => { setVsInit({ n, m, f }); setExp("vs"); }} /> : exp === "po" ? <PolarityLab L={L} lang={lang} init={sub} /> : exp === "fm" ? <ForcesLab L={L} lang={lang} init={sub} /> : exp === "vs" ? <ShapeLab key={vsInit ? vsInit.f : "free"} L={L} lang={lang} init={vsInit} /> : exp === "ester" ? <EsterLab L={L} lang={lang} onMol={onMol} /> : exp === "tit" ? <TitrationLab L={L} lang={lang} /> : exp === "cond" ? <ConditionsLab L={L} lang={lang} /> : exp === "sol" ? <SolutionsLab L={L} lang={lang} /> : <RedoxLab L={L} lang={lang} />}
     </div>
   );
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["94", { fr: "Identité sonore : un thème musical propre à Chemistry Quest (cinq notes) qui ouvre la musique, revient dans toutes les ambiances et signe chaque grande étape ; la musique suit l'atelier ouvert (molécules, vivant, réactions, noyau, défis…) avec un passage doux d'un univers à l'autre, sans coupure ; bouton pour écouter le thème et tester le haut-parleur ; arrêt automatique de la musique après 15, 30 ou 60 minutes ; registre de l'origine et des licences des sons (AUDIO-CREDITS.md).", en: "Sound identity: a musical theme of Chemistry Quest's own (five notes) that opens the music, returns in every ambience and marks each milestone; the music follows the open workshop (molecules, life, reactions, nucleus, challenges…) with a gentle passage from one universe to another, without a break; a button to hear the theme and test the speaker; automatic music stop after 15, 30 or 60 minutes; record of the origin and licences of the sounds (AUDIO-CREDITS.md).", ar: "الهوية الصوتية: لحن خاص بـChemistry Quest (خمس نغمات) يفتتح الموسيقى ويعود في كل الأجواء ويُعلن كل مرحلة كبرى؛ وتتبع الموسيقى الورشة المفتوحة (الجزيئات، الحياة، التفاعلات، النواة، التحدّيات…) مع انتقال لطيف من عالم إلى آخر دون انقطاع؛ وزرّ للاستماع إلى اللحن واختبار مكبّر الصوت؛ وإيقاف تلقائي للموسيقى بعد 15 أو 30 أو 60 دقيقة؛ وسجلّ لمصدر الأصوات وتراخيصها (AUDIO-CREDITS.md)." }],
+  ["93", { fr: "Énergie des réactions : cinq réactions spectaculaires animées (dihydrogène + dioxygène, gaz, sodium dans l'eau, thermite, poche de froid), étincelle à doser pour franchir l'énergie d'activation, jauge d'énergie libérée ou absorbée, litres d'eau chauffés, température atteinte, sons d'explosion et de pétillement ; comparaison de l'énergie par kilogramme, de la batterie à la fusion nucléaire.", en: "Reaction energy: five animated spectacular reactions (hydrogen + oxygen, gas, sodium in water, thermite, cold pack), a spark to set to overcome the activation energy, gauge of energy released or absorbed, litres of water heated, temperature reached, explosion and fizzing sounds; comparison of energy per kilogram, from batteries to nuclear fusion.", ar: "طاقة التفاعلات: خمسة تفاعلات مذهلة متحرّكة (الهيدروجين + الأكسجين، الغاز، الصوديوم في الماء، الثرميت، كيس التبريد)، وشرارة تُضبط لتجاوز طاقة التنشيط، ومقياس للطاقة المحرَّرة أو الممتصّة، ولترات الماء المسخَّنة، ودرجة الحرارة المبلوغة، وأصوات الانفجار والفوران؛ ومقارنة الطاقة لكل كيلوغرام من البطارية إلى الاندماج النووي." }],
+  ["92", { fr: "Jeu « Fertilise ton champ de mil » : 3 saisons au Sahel, 9 apports (fumier, compost, urée, NPK, DAP, microdose, phosphate naturel de Tahoua, niébé, paillage), pluies aléatoires, croissance animée, tonneau de Liebig (loi du minimum), pertes d'azote, santé du sol, score et meilleur score.", en: "Game “Fertilise your millet field”: 3 seasons in the Sahel, 9 inputs (manure, compost, urea, NPK, DAP, microdose, Tahoua rock phosphate, cowpea, mulch), random rains, animated growth, Liebig's barrel (law of the minimum), nitrogen losses, soil health, score and best score.", ar: "لعبة «سمّد حقل الدخن»: 3 مواسم في الساحل، 9 إضافات (سماد بلدي، كومبوست، يوريا، NPK، DAP، جرعة صغيرة، فوسفات تاهوا الطبيعي، لوبيا، تغطية التربة)، أمطار عشوائية، نموّ متحرّك، برميل ليبيغ (قانون الحدّ الأدنى)، ضياع النيتروجين، صحّة التربة، النتيجة وأفضل نتيجة." }],
+  ["91", { fr: "Musique et sons (bouton 🎵) : six ambiances musicales originales composées en direct par l'application (exploration moléculaire, voyage dans l'univers, chimie du vivant, concentration, émerveillement, aventure), effets sonores discrets (liaison, réaction, réussite, grande étape), volumes séparés, tout coupé par défaut, hors connexion. Audit complet des ateliers : 79 écrans, plus de 430 boutons et 57 curseurs testés ; atelier des molécules : message clair quand on « change » un atome par le même élément.", en: "Music and sounds (🎵 button): six original music ambiences composed live by the app (molecular exploration, journey through the universe, chemistry of life, focus, wonder, adventure), subtle sound effects (bond, reaction, success, milestone), separate volumes, all off by default, offline. Full audit of the workshops: 79 screens, more than 430 buttons and 57 sliders tested; molecule workshop: clear message when an atom is “changed” to the same element.", ar: "الموسيقى والأصوات (زرّ 🎵): ستّة أجواء موسيقية أصلية يؤلّفها التطبيق مباشرة (استكشاف الجزيئات، رحلة في الكون، كيمياء الحياة، التركيز، الدهشة، المغامرة)، ومؤثّرات صوتية خفيفة (رابطة، تفاعل، نجاح، مرحلة كبرى)، ومستويات منفصلة، وكل شيء متوقّف افتراضيًّا، ويعمل دون اتصال. تدقيق شامل للورشات: 79 شاشة وأكثر من 430 زرًّا و57 منزلقًا؛ ورشة الجزيئات: رسالة واضحة عند «تغيير» ذرّة بالعنصر نفسه." }],
+  ["90", { fr: "Chimie appliquée : l'eau potable (étapes d'une station de traitement, chlore actif selon le pH, analyse du fluor, des nitrates et du chlore résiduel comparée aux valeurs de l'OMS, désinfection à la maison) et douze éléments utiles au quotidien (fluor, chlore, iode, fer, calcium, sodium, silicium, aluminium, cuivre, zinc, lithium, uranium) : usages, raisons chimiques, précautions.", en: "Applied chemistry: drinking water (steps of a treatment plant, active chlorine depending on pH, testing fluoride, nitrate and residual chlorine against WHO values, disinfection at home) and twelve everyday useful elements (fluorine, chlorine, iodine, iron, calcium, sodium, silicon, aluminium, copper, zinc, lithium, uranium): uses, chemical reasons, precautions.", ar: "الكيمياء التطبيقية: ماء الشرب (مراحل محطة المعالجة، الكلور النشط بحسب الـpH، تحليل الفلور والنترات والكلور المتبقّي مقارنةً بقيم منظمة الصحة العالمية، التطهير في البيت) واثنا عشر عنصرًا مفيدًا في الحياة اليومية (الفلور والكلور واليود والحديد والكالسيوم والصوديوم والسيليسيوم والألومنيوم والنحاس والزنك والليثيوم واليورانيوم): الاستعمالات والأسباب الكيميائية والاحتياطات." }],
   ["89", { fr: "Thermodynamique chimique : enthalpie de réaction calculée avec les énergies de liaison et comparée aux tables, entropie comme nombre de façons (particules qui se répartissent, probabilités), énergie libre ΔG = ΔH − TΔS selon la température (fusion, ébullition, ammoniac, calcaire, diamant, glucose) et lien avec K ; spontané n'est pas rapide.", en: "Chemical thermodynamics: reaction enthalpy computed from bond energies and compared with tables, entropy as a number of ways (particles spreading out, probabilities), free energy ΔG = ΔH − TΔS versus temperature (melting, boiling, ammonia, limestone, diamond, glucose) and link with K; spontaneous is not fast.", ar: "الديناميكا الحرارية الكيميائية: إنثالبي التفاعل محسوبًا بطاقات الروابط ومقارنًا بالجداول، والإنتروبي كعدد طرق (توزّع الجسيمات والاحتمالات)، والطاقة الحرّة ΔG = ΔH − TΔS بدلالة الحرارة (الانصهار والغليان والأمونيا والكلس والماس والغلوكوز) والعلاقة بـK؛ التلقائي ليس سريعًا." }],
   ["88", { fr: "Métabolisme : respiration cellulaire étape par étape (glycolyse, oxydation du pyruvate, cycle de Krebs, chaîne respiratoire) avec compteurs d'ATP, NADH, FADH₂, CO₂ et carbones suivis ; fermentations lactique et alcoolique ; photosynthèse (phase lumineuse, cycle de Calvin) et facteurs limitants, plantes C3 et C4 (mil, sorgho).", en: "Metabolism: cellular respiration step by step (glycolysis, pyruvate oxidation, Krebs cycle, respiratory chain) with counters for ATP, NADH, FADH₂, CO₂ and tracked carbons; lactic and alcoholic fermentation; photosynthesis (light phase, Calvin cycle) and limiting factors, C3 and C4 plants (millet, sorghum).", ar: "الأيض: التنفّس الخلوي مرحلةً مرحلة (تحلّل السكّر، أكسدة البيروفات، دورة كريبس، السلسلة التنفّسية) مع عدّادات ATP وNADH وFADH₂ وCO₂ وذرّات الكربون المتتبَّعة؛ التخمّر اللبني والكحولي؛ التركيب الضوئي (المرحلة الضوئية ودورة كالفن) والعوامل المحدِّدة، ونباتات C3 وC4 (الدخن والذرة الرفيعة)." }],
   ["87", { fr: "Équilibres chimiques : équilibre dynamique (vitesses aller et retour, K = k₁/k₂), quotient de réaction Q comparé à K avec H₂ + I₂ ⇌ 2 HI (couleur du diiode, calcul exact de l'équilibre), principe de Le Chatelier avec la synthèse de l'ammoniac (température, pression, catalyseur, compromis industriel).", en: "Chemical equilibria: dynamic equilibrium (forward and reverse rates, K = k₁/k₂), reaction quotient Q against K with H₂ + I₂ ⇌ 2 HI (iodine colour, exact equilibrium calculation), Le Chatelier's principle with ammonia synthesis (temperature, pressure, catalyst, industrial compromise).", ar: "التوازنات الكيميائية: التوازن الديناميكي (السرعتان المباشرة والعكسية، K = k₁/k₂)، وخارج التفاعل Q مقارنةً بـK مع H₂ + I₂ ⇌ 2 HI (لون اليود وحساب دقيق للتوازن)، ومبدأ لوشاتلييه مع تخليق الأمونيا (الحرارة والضغط والمحفّز والحلّ الوسط الصناعي)." }],
@@ -11229,7 +11881,7 @@ function PathRun({ lang, onNav, pid }) {
   const [ans, setAns] = useState(() => pathLoadId(pid));
   const first = PATH_STEPS.findIndex((s) => ans[s.k] === undefined);
   const [open, setOpen] = useState(first < 0 ? PATH_STEPS.length - 1 : first);
-  const answer = (k, v) => { const n = { ...ans, [k]: v }; setAns(n); pathSave(n); };
+  const answer = (k, v) => { const n = { ...ans, [k]: v }; setAns(n); pathSave(n); cqSfx(Object.keys(n).length >= PATH_STEPS.length ? "milestone" : v === 0 ? "success" : "soft"); };
   const nOk = PATH_STEPS.filter((s) => ans[s.k] === 0).length, all = PATH_STEPS.every((s) => ans[s.k] !== undefined);
   return (
     <div className="cq-ti">
@@ -11447,6 +12099,7 @@ function PathLab({ lang, onNav, init }) {
 
 function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, onBuild, onMol, onModel, onNav }) {
   const [which, setWhich] = useState((init && init.which) || "atom");  // atom | table | nuc
+  useEffect(() => { if (which !== "chem") cqCtx(which); }, [which]);
   const LABX = which === "atom" ? LAB : LAB_TABLE;
   const [cur, setCur] = useState(null);       // index de l'activité ouverte
   const [step, setStep] = useState("ask");    // ask | do | done
@@ -12150,7 +12803,7 @@ function molReactions(m, anchor) {
 const MR_TXT = {
   fr: { title: "Réactions",
     move: "Sélectionner", moveHelp: "Touche un atome pour le sélectionner (entouré en pointillés) ; fais-le glisser pour le déplacer sur le dessin. Les boutons Ajouter, Changer, Effacer, les groupes et les réactions agissent sur l'atome sélectionné.",
-    added: "✓ {x} posé.", addedTo: "✓ {x} accroché à {y}.", swapped: "✓ {x} remplacé par {y}.", erased: "✓ {x} effacé.", grafted: "✓ Groupe {x} greffé sur {y}.", pick: "Touche d'abord un atome pour le sélectionner (outil « Sélectionner » ou directement en 3D).",
+    added: "✓ {x} posé.", addedTo: "✓ {x} accroché à {y}.", swapped: "✓ {x} remplacé par {y}.", same: "C'est déjà un atome {x} : choisis d'abord un autre élément dans la palette.", erased: "✓ {x} effacé.", grafted: "✓ Groupe {x} greffé sur {y}.", pick: "Touche d'abord un atome pour le sélectionner (outil « Sélectionner » ou directement en 3D).",
     bond0: "Touche deux atomes pour les lier ; touche une liaison pour la rendre double puis triple.", bond1: "Premier atome choisi : touche le second.", bonded: "✓ Liaison formée.",
     edit3d: "En 3D aussi tu peux construire : touche un atome pour le sélectionner (un hydrogène sélectionne l'atome qui le porte), puis utilise Ajouter, Changer, Effacer, les groupes ou les réactions. « Déplacer les atomes à la main » (plus bas) permet de tirer un atome du doigt.", intro: "Fais réagir la molécule affichée : choisis une réaction, observe ce qui se casse, ce qui se forme et la nouvelle molécule obtenue. Tu peux annuler avec ↶.",
     none: "Aucune réaction proposée pour cette molécule dans l'atelier. Essaie :", go: "Réaliser",
@@ -12166,7 +12819,7 @@ const MR_TXT = {
     note: "Réactions présentées selon les règles d'enseignement : seul le produit principal est montré, et les mécanismes (étapes, intermédiaires) sont simplifiés." },
   en: { title: "Reactions",
     move: "Select", moveHelp: "Tap an atom to select it (dotted circle); drag it to move it on the drawing. The Add, Change and Erase buttons, groups and reactions act on the selected atom.",
-    added: "✓ {x} placed.", addedTo: "✓ {x} attached to {y}.", swapped: "✓ {x} replaced by {y}.", erased: "✓ {x} erased.", grafted: "✓ Group {x} grafted onto {y}.", pick: "First tap an atom to select it (“Select” tool, or directly in 3D).",
+    added: "✓ {x} placed.", addedTo: "✓ {x} attached to {y}.", swapped: "✓ {x} replaced by {y}.", same: "It is already a {x} atom: first choose another element in the palette.", erased: "✓ {x} erased.", grafted: "✓ Group {x} grafted onto {y}.", pick: "First tap an atom to select it (“Select” tool, or directly in 3D).",
     bond0: "Tap two atoms to bond them; tap a bond to make it double then triple.", bond1: "First atom chosen: tap the second.", bonded: "✓ Bond formed.",
     edit3d: "You can build in 3D too: tap an atom to select it (a hydrogen selects the atom carrying it), then use Add, Change, Erase, groups or reactions. “Move atoms by hand” (below) lets you pull an atom with your finger.", intro: "React the molecule shown: choose a reaction, see what breaks, what forms and the new molecule you get. You can undo with ↶.",
     none: "No reaction offered for this molecule in the workshop. Try:", go: "Run",
@@ -12182,7 +12835,7 @@ const MR_TXT = {
     note: "Reactions follow teaching rules: only the main product is shown, and mechanisms (steps, intermediates) are simplified." },
   ar: { title: "التفاعلات",
     move: "اختيار", moveHelp: "المس ذرّة لاختيارها (دائرة منقّطة)، واسحبها لتحريكها على الرسم. أزرار الإضافة والتغيير والمسح والمجموعات والتفاعلات تعمل على الذرّة المختارة.",
-    added: "✓ وُضعت {x}.", addedTo: "✓ رُبطت {x} بـ{y}.", swapped: "✓ استُبدلت {x} بـ{y}.", erased: "✓ مُسحت {x}.", grafted: "✓ طُعّمت المجموعة {x} على {y}.", pick: "المس ذرّة أوّلًا لاختيارها (أداة «اختيار» أو مباشرة في العرض ثلاثي الأبعاد).",
+    added: "✓ وُضعت {x}.", addedTo: "✓ رُبطت {x} بـ{y}.", swapped: "✓ استُبدلت {x} بـ{y}.", same: "إنها ذرّة {x} أصلًا: اختر أوّلًا عنصرًا آخر من اللوحة.", erased: "✓ مُسحت {x}.", grafted: "✓ طُعّمت المجموعة {x} على {y}.", pick: "المس ذرّة أوّلًا لاختيارها (أداة «اختيار» أو مباشرة في العرض ثلاثي الأبعاد).",
     bond0: "المس ذرّتين لربطهما، والمس رابطة لجعلها ثنائية ثم ثلاثية.", bond1: "اختيرت الذرّة الأولى: المس الثانية.", bonded: "✓ تكوّنت رابطة.",
     edit3d: "يمكنك البناء في العرض ثلاثي الأبعاد أيضًا: المس ذرّة لاختيارها (لمس الهيدروجين يختار الذرّة الحاملة له)، ثم استعمل الإضافة أو التغيير أو المسح أو المجموعات أو التفاعلات. «تحريك الذرّات باليد» (في الأسفل) يتيح سحب ذرّة بإصبعك.", intro: "اجعل الجزيء المعروض يتفاعل: اختر تفاعلًا، ولاحظ ما ينكسر وما يتكوّن والجزيء الجديد الناتج. يمكنك التراجع بـ↶.",
     none: "لا يُقترح تفاعل لهذا الجزيء في الورشة. جرّب:", go: "نفّذ",
@@ -12203,7 +12856,7 @@ function MolReactions({ m, setM, anchor, lang, onDone, last }) {
   const name = (x) => { const f = molFind(x); return f ? (f.n[lang] || f.n.fr) : null; };
   const run = (r) => {
     const n = molClone(m), fresh = r.run(n), before = molFormula(m), bName = name(m);
-    setM(n); onDone({ r, fresh, before, bName, after: molFormula(n), aName: name(n) });
+    setM(n); cqSfx("react"); onDone({ r, fresh, before, bName, after: molFormula(n), aName: name(n) });
   };
   return (
     <div className="cq-mr">
@@ -12546,7 +13199,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const [won, setWon] = useState(null);
   const setM = (n) => { setHist((h) => [...h.slice(-30), m]); setMraw(n); setFresh(null); setLast(null); if (anchor !== null && anchor >= n.atoms.length) setAnchor(null); };
   const undo = () => { if (hist.length) { setMraw(hist[hist.length - 1]); setHist(hist.slice(0, -1)); setFresh(null); setLast(null); setAnchor(null); setMsg(null); } };
-  const say = (t) => setMsg(t);
+  const say = (t) => { setMsg(t); if (typeof t === "string" && t.indexOf("✓") === 0) cqSfx("bond"); };
   const elLab = (i, mm) => (mm || m).atoms[i] ? (mm || m).atoms[i].el : "";
   // les boutons d'outils agissent tout de suite sur l'atome sélectionné
   const doAdd = () => {
@@ -12558,7 +13211,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
     if (t < 0) { n.atoms.push({ el, x: Math.max(...m.atoms.map((a) => a.x)) + 1.6, y: 0 }); setM(n); setAnchor(n.atoms.length - 1); say(MT.added.replace("{x}", el)); return; }
     const k = molAttach(n, t, el); setM(n); setAnchor((MVAL[el] || 1) > 1 ? k : t); say(MT.addedTo.replace("{x}", el).replace("{y}", elLab(t)));
   };
-  const doSwap = () => { setTool("swap"); if (anchor === null || !m.atoms[anchor]) { say(MT.pick); return; } const n = molClone(m); const was = n.atoms[anchor].el; n.atoms[anchor].el = el; setM(n); say(MT.swapped.replace("{x}", was).replace("{y}", el)); };
+  const doSwap = () => { setTool("swap"); if (anchor === null || !m.atoms[anchor]) { say(MT.pick); return; } if (m.atoms[anchor].el === el) { say(MT.same.replace("{x}", el)); return; } const n = molClone(m); const was = n.atoms[anchor].el; n.atoms[anchor].el = el; setM(n); say(MT.swapped.replace("{x}", was).replace("{y}", el)); };
   const doErase = () => { setTool("erase"); if (anchor === null || !m.atoms[anchor]) { say(MT.pick); return; } const n = molClone(m); const was = n.atoms[anchor].el; molRemoveAtom(n, anchor); setM(n); setAnchor(null); say(MT.erased.replace("{x}", was)); };
   const onPick = (i, why) => { setAnchor(i); setMsg(why === "full" ? (MR_TXT[lang] || MR_TXT.fr).full : null); };
   const pick3D = (i) => {   // en 3D : toucher un atome le sélectionne ; outil « Lier » : deux atomes
@@ -12586,7 +13239,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   useEffect(() => {
     if (!ch || won === ch.id) return;
     if (chOk(ch, m)) {
-      setWon(ch.id); setLabDone((s) => { const n = new Set(s); n.add(ch.id); return n; });
+      setWon(ch.id); cqSfx("success"); setLabDone((s) => { const n = new Set(s); n.add(ch.id); return n; });
       try { if (navigator.vibrate) navigator.vibrate(40); } catch (e) {}
     }
   }, [m, ch]);
@@ -12824,6 +13477,13 @@ export default function ChemistryQuest() {
 
   // Fenêtre « Partager / Installer »
   const [panel, setPanel] = useState(null);                // null | "share" | "install"
+  const [soundOpen, setSoundOpen] = useState(false), [auOn, setAuOn] = useState(() => { const q = AU.prefs(); return q.music || q.sfx; });
+  useEffect(() => {   // musique choisie lors d'une visite précédente : elle ne démarre qu'au premier geste (règle des navigateurs)
+    const h = (e) => { const q = e.detail; setAuOn(q.music || q.sfx); }; window.addEventListener("cq:audio", h);
+    const g = () => { AU.resumeIfWanted(); window.removeEventListener("pointerdown", g); }; window.addEventListener("pointerdown", g);
+    return () => { window.removeEventListener("cq:audio", h); window.removeEventListener("pointerdown", g); };
+  }, []);
+  useEffect(() => { if (mode !== "labo") cqCtx(mode); }, [mode]);   // la musique suit l'espace ouvert
   const [shareKind, setShareKind] = useState("app");       // "app" | "defi" | "atom"
   const [posterState, setPosterState] = useState("");      // "" | "busy" | "saved" | "shared"
   const closePanel = () => setPanel(null);
@@ -12878,7 +13538,7 @@ export default function ChemistryQuest() {
       ? challenge.check(Z, neutrons, charge)
       : charge === 0 && challenge.check(Z, neutrons, 0);
     if (ok) {
-      setSolved(true);
+      setSolved(true); cqSfx("success");
       setScore((s) => s + (hintShown ? 5 : 10));
       setStreak((k) => k + 1);
       setDone((d) => d + 1);
@@ -13090,7 +13750,11 @@ export default function ChemistryQuest() {
         <button className="cq-act" onClick={() => openPanel("share")}>
           <Icon name="qr" size={16} /><span>{L.share}</span>
         </button>
+        <button className={"cq-act" + (auOn ? " cq-act-on" : "")} onClick={() => setSoundOpen(true)} aria-haspopup="dialog">
+          <span aria-hidden="true">{auOn ? "🎵" : "🔇"}</span><span>{(AU_TXT[lang] || AU_TXT.fr).btn}</span>
+        </button>
       </div>
+      {soundOpen && <SoundPanel lang={lang} onClose={() => setSoundOpen(false)} />}
 
       {/* BANDEAU : nouvelle version / prête hors connexion */}
       {toast && (
@@ -14167,6 +14831,12 @@ const CSS = `
   color:#cdab63;margin-top:16px;}
 
 /* BARRE D'ACTIONS · BANDEAU · RECHERCHE */
+.cq-act-on{border-color:#E8C77888!important;}
+.cq-au-card{max-width:460px;}
+.cq-au-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-size:16px;}
+.cq-au-sw{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:44px;padding:8px 12px;margin:8px 0;border-radius:12px;border:1px solid #ffffff22;background:#ffffff08;color:#e8eef8;font-family:inherit;font-size:14px;cursor:pointer;}
+.cq-au-sw b{font-size:12px;padding:3px 10px;border-radius:999px;background:#ffffff14;color:#9aa6bf;}
+.cq-au-sw.on b{background:#E8C778;color:#1b1f2e;}
 .cq-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin:2px 2px 12px;position:relative;z-index:2;}
 .cq-act{flex:1 1 auto;justify-content:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 17px;border-radius:12px;
   font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;cursor:pointer;color:var(--gold-bright);
@@ -14721,6 +15391,37 @@ const CSS = `
 .cq-med-empty{fill:#8d9bb8;font-size:22px;font-family:'Space Grotesk',sans-serif;opacity:.7;}
 .cq-chem-grp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:4px 0 8px;}
 .cq-chem-g:last-child:nth-child(odd){grid-column:1/-1;}
+.cq-sr-meter{display:grid;grid-template-columns:24px 1fr 70px;gap:8px;align-items:center;margin:6px 0;}
+.cq-sr-meter i{height:12px;border-radius:6px;background:#ffffff12;overflow:hidden;}
+.cq-sr-meter em{display:block;height:100%;}
+.cq-sr-meter b{color:#E8C778;font-size:13px;text-align:end;}
+.cq-fg-top{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0;font-size:14px;}
+.cq-fg-top span{color:#E8C778;font-weight:700;}
+.cq-fg-sway{animation:cq-sway 3.2s ease-in-out infinite alternate;transform-origin:0 0;}
+@keyframes cq-sway{from{transform:rotate(-2.5deg);}to{transform:rotate(2.5deg);}}
+.cq-fg-rain line{animation:cq-rain .9s linear infinite;}
+@keyframes cq-rain{from{transform:translateY(0);}to{transform:translateY(160px);}}
+@media (prefers-reduced-motion:reduce){.cq-fg-sway,.cq-fg-rain line{animation:none;}}
+.cq-fg-shop{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin:8px 0;}
+.cq-fg-item{border:1px solid #ffffff1f;border-radius:12px;padding:8px 10px;background:#ffffff07;display:flex;flex-direction:column;gap:5px;}
+.cq-fg-item.off{opacity:.55;}
+.cq-fg-item>div:first-child{display:flex;justify-content:space-between;gap:6px;font-size:13.5px;}
+.cq-fg-item>div:first-child span{color:#E8C778;white-space:nowrap;}
+.cq-fg-item small{font-size:12px;line-height:1.4;color:#b9c4dc;}
+.cq-fg-npk{display:flex;flex-wrap:wrap;gap:4px;}
+.cq-fg-npk i{font-style:normal;font-size:11px;padding:1px 6px;border-radius:6px;background:#ffffff12;color:#dfe6f5;}
+.cq-ap-g{margin:4px 0;}
+.cq-ap-g b.bad{color:#ff7b7b;}
+.cq-ap-bar{position:relative;height:8px;border-radius:4px;background:#ffffff12;margin:2px 0 4px;}
+.cq-ap-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:4px;}
+.cq-ap-bar s{position:absolute;top:-4px;bottom:-4px;width:2px;background:#E8C778;}
+.cq-ap-split{display:flex;height:24px;border-radius:8px;overflow:hidden;font-size:11px;margin:4px 0;}
+.cq-ap-split i,.cq-ap-split em{display:flex;align-items:center;justify-content:center;font-style:normal;white-space:nowrap;overflow:hidden;color:#0d1426;font-weight:700;}
+.cq-ap-split i{background:#3fcf6a;}.cq-ap-split em{background:#8d9bb8;}
+.cq-ap-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0;}
+.cq-ap-el{display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:10px;border:1px solid #ffffff22;background:#ffffff08;color:#e8eef8;cursor:pointer;font-family:inherit;}
+.cq-ap-el b{font-size:17px;}.cq-ap-el small{font-size:9.5px;color:#9aa6bf;}
+.cq-ap-el.on{border-color:#E8C778;background:#E8C77822;}
 .cq-mb-steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0;}
 .cq-mb-steps .cq-orb-btn{min-width:40px;}
 .cq-mb-steps .cq-orb-btn.done{border-color:#E8C77888;color:#E8C778;}

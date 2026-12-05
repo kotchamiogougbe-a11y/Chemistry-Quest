@@ -18,6 +18,7 @@ Ce dossier est une **application web autonome (PWA)**, déjà en ligne et prête
 - `robots.txt`, `sitemap.xml` — référencement
 - `confidentialite.html` — la **politique de confidentialité** (français, anglais, arabe), en ligne à `https://chimie.kotchami.com/confidentialite.html` : c'est l'adresse à donner à la Play Console
 - `CNAME` — sous-domaine personnalisé (voir section dédiée ci-dessous)
+- `AUDIO-CREDITS.md` — origine et licences de la musique et des sons (tous originaux, générés par le code)
 - `THIRD-PARTY-NOTICES.txt` — mentions de licence des deux bibliothèques libres embarquées (React et qrcode-generator, toutes deux MIT) : à laisser dans le dépôt
 - `_source/` — le code source pour les futures évolutions : `chemistry-quest.jsx` (l'application), `entry.jsx` (démarrage + service worker), `build.mjs` et `package.json` (compilation)
 
@@ -26,6 +27,54 @@ polices Google se chargent en ligne, avec repli si hors-ligne). Les logos des mo
 de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — aucun fichier
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
+
+## Nouveautés de la version 94 — « identité sonore »
+
+- **Bouton 🎵** : thème de Chemistry Quest (cinq notes) qui ouvre la musique, revient dans les
+  ambiances et signe chaque grande étape ; bouton « Écouter le thème » (test du haut-parleur).
+- **Ambiance selon l'atelier** (activée par défaut, désactivée dès qu'on choisit une ambiance) :
+  la musique change au début d'une mesure, avec un passage doux, sans coupure.
+- Arrêt automatique de la musique après 15, 30 ou 60 minutes.
+- Nouveau fichier **`AUDIO-CREDITS.md`** à la racine : origine et licences de tous les sons, à
+  compléter avant d'ajouter toute musique enregistrée. À publier avec les autres fichiers.
+- Cache : `chemistry-quest-v94`.
+
+## Nouveautés de la version 93 — « énergie des réactions »
+
+- **Labo → Chimie → Transformations → 💥 Énergie des réactions** : cinq réactions animées
+  (H₂ + O₂, méthane, sodium dans l'eau, thermite, poche de froid), étincelle à doser (énergie
+  d'activation), jauge d'énergie, eau chauffée, température ; sons d'explosion et de pétillement ;
+  comparaison de l'énergie par kilogramme (batterie → fusion D-T).
+- Cache : `chemistry-quest-v93`.
+
+## Nouveautés de la version 92 — « le jeu du champ »
+
+- **Labo → Chimie → Chimie appliquée → 🏠 Au quotidien → 🌾 Jeu : le champ** : 3 saisons de mil,
+  9 apports (fumier, compost, urée, NPK, DAP, microdose, phosphate de Tahoua, niébé, paillage),
+  pluies aléatoires, croissance animée, tonneau de Liebig, pertes d'azote, santé du sol, score.
+
+## Nouveautés de la version 91 — « musique et sons », audit complet
+
+- **Bouton 🎵 Son** dans la barre d'actions : musique de fond et effets sonores, réglés séparément,
+  coupés par défaut, choix gardés sur l'appareil. Six ambiances originales composées en direct par
+  l'application (Web Audio, aucun fichier, aucune licence, hors connexion) ; la musique se met en
+  pause quand l'application passe en arrière-plan et baisse pendant les sons de réussite.
+- Effets : liaison et réaction (atelier des molécules), réussite (défis, équations équilibrées,
+  parcours), grande étape (parcours terminé), changement d'atelier, étapes des cycles.
+- Audit d'interaction : 79 écrans du Labo, plus de 430 boutons et 57 curseurs actionnés un à un en
+  français et en arabe (320 px) : aucune erreur, aucun débordement.
+- Cache : `chemistry-quest-v91`.
+
+## Nouveautés de la version 90 — « chimie au quotidien »
+
+- **Labo → Chimie → Chimie appliquée → 🏠 Au quotidien** (nouveau groupe), deux onglets :
+  - **Eau potable** : 5 étapes d'une station de traitement (décantation, alun, filtration, chlore,
+    contrôle) ; part de HOCl efficace selon le pH ; analyse du fluorure, des nitrates et du chlore
+    résiduel comparée aux valeurs guides de l'OMS (fluorose, cas de Tibiri) ; désinfection domestique
+    à l'eau de Javel selon les consignes du CDC.
+  - **Éléments utiles** : fluor, chlore, iode, fer, calcium, sodium, silicium, aluminium, cuivre,
+    zinc, lithium, uranium : usages, pourquoi ça marche, précautions, lien vers la fiche de l'élément.
+- Cache : `chemistry-quest-v90`.
 
 ## Nouveautés de la version 89 — « thermodynamique »
 
@@ -852,7 +901,7 @@ La compilation produit `../app.js` (réglée pour les navigateurs d'environ 2018
 récents : Android 6+, iOS 12+, Windows 7+ avec un Chrome récent).
 
 Puis **incrémente le numéro de version** du cache dans `service-worker.js`
-(ex. `chemistry-quest-v89` → `v90`) et la constante `APP_VERSION` dans le fichier source
+(ex. `chemistry-quest-v94` → `v95`) et la constante `APP_VERSION` dans le fichier source
 (affichée en bas de l'app) pour forcer la mise à jour chez les utilisateurs — sinon leur
 navigateur continue d'afficher l'ancienne version en cache.
 
