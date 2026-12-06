@@ -863,12 +863,20 @@ function exportAtomImage(svg, title, lang) {
   } catch (e) { /* appareil trop ancien : on ne fait rien plutôt que de planter */ }
 }
 
+// Enveloppe colorée du noyau : masquée par défaut (elle cachait les nucléons) ; option avec son explication
+const NUC_ENV = { v: false };
+const NENV_TXT = {
+  fr: { btn: "Enveloppe du noyau", note: "Ce disque coloré n'est pas une partie réelle de l'atome : il signale seulement la zone du noyau, et sa couleur rappelle la famille de l'élément. Le vrai noyau n'a pas d'enveloppe : il est formé uniquement de protons et de neutrons serrés les uns contre les autres. Son rayon vaut environ 1,2 × A^(1/3) femtomètres (A = nombre de nucléons)." },
+  en: { btn: "Nucleus envelope", note: "This coloured disc is not a real part of the atom: it only marks where the nucleus is, and its colour recalls the element's family. The real nucleus has no envelope: it is made only of protons and neutrons packed together. Its radius is about 1.2 × A^(1/3) femtometres (A = number of nucleons)." },
+  ar: { btn: "غلاف النواة", note: "هذا القرص الملوّن ليس جزءًا حقيقيًّا من الذرّة: إنه يشير فقط إلى موضع النواة، ولونه يذكّر بعائلة العنصر. ليس للنواة الحقيقية غلاف: فهي تتكوّن فقط من بروتونات ونيوترونات متراصّة. يبلغ نصف قطرها نحو 1,2 × A^(1/3) فمتومتر (A = عدد النوكليونات)." },
+};
 function AtomView({ Z, neutrons, charge = 0, color, lang }) {
   const L = I18N[lang];
   const protons = Z;
   const [target, setTarget] = useState("orbits"); // 'orbits' | 'nucleus'
   // Modèle de l'atome : vue pédagogique (par défaut) ou un modèle historique
   const [model, setModel] = useState(LAST_MODEL.v); // edu | thomson | rutherford | bohr | sommerfeld | quantum
+  const [env, setEnv] = useState(NUC_ENV.v), NE = NENV_TXT[lang] || NENV_TXT.fr;
   // électrons de la couche externe mis en valeur (lu par la boucle d'animation via valRef)
   const [showVal, setShowVal] = useState(false);
   const valRef = useRef(false);
@@ -1643,8 +1651,8 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
               </radialGradient>
             </defs>
             <circle cx="0" cy="0" r={nucleus.coreR + 21} className="cq-nucleus-glow"
-                    fill={`url(#glow-${Z})`} />
-            <circle cx="0" cy="0" r={nucleus.coreR} fill={`url(#core-${Z})`} ref={coreRef} />
+                    fill={`url(#glow-${Z})`} style={env ? undefined : { display: "none" }} />
+            <circle cx="0" cy="0" r={nucleus.coreR} fill={`url(#core-${Z})`} ref={coreRef} opacity={env ? 1 : 0} />
             {nucleus.pts.map((n, i) => (
               <circle key={i} r={nucleus.dotR}
                       className={n.p ? "cq-proton" : "cq-neutron"}
@@ -1781,7 +1789,9 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
         <span className="cq-sub-lab">{L.nucleus}</span>
         <span className="cq-sub-chip"><i style={{ background: "#E85A47" }} />{L.protons} ({protons})</span>
         <span className="cq-sub-chip"><i style={{ background: "#8C9AB4" }} />{L.neutrons} ({neutrons})</span>
+        <button type="button" role="switch" aria-checked={env} className={"cq-sub-chip cq-env-btn" + (env ? " on" : "")} onClick={() => { NUC_ENV.v = !env; setEnv(!env); }}>{env ? "☑" : "☐"} {NE.btn}</button>
       </div>}
+      {env && model !== "thomson" && model !== "orbital" && <p className="cq-real-note">{NE.note}</p>}
 
       {model !== "thomson" && model !== "orbital" && <div className="cq-sub-legend">
         <span className="cq-sub-lab">{L.quarks}</span>
@@ -3752,9 +3762,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "103";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "104";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.4";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.5";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -8192,9 +8202,15 @@ const BK_FORMAT = 1, BK_UNDO = "cq:bk:before-import", BK_MAX = 3 * 1024 * 1024;
 const bkKeys = () => { const k = []; try { for (let i = 0; i < localStorage.length; i++) { const x = localStorage.key(i); if (x && x.indexOf("cq:") === 0 && x.indexOf("cq:bk:") !== 0) k.push(x); } } catch (e) {} return k.sort(); };
 const bkSnap = () => { const d = {}; bkKeys().forEach((k) => { try { d[k] = localStorage.getItem(k); } catch (e) {} }); return d; };
 function bkMigrate(o) { return o; }   // format 1 : rien à convertir pour l'instant
+// Le fichier enregistré est une page lisible (.html) qui contient aussi les données, dans un bloc JSON ; les anciens fichiers .json restent acceptés.
+const BK_TAG = "cq-mon-laboratoire";
 function bkCheck(txt) {
   if (txt.length > BK_MAX) return { err: "tooBig" };
-  let o; try { o = JSON.parse(txt); } catch (e) { return { err: "bad" }; }
+  let o; try { o = JSON.parse(txt); } catch (e) {
+    const m = txt.match(new RegExp('<script[^>]*id="' + BK_TAG + '"[^>]*>([\\s\\S]*?)</script>'));
+    try { o = m ? JSON.parse(m[1]) : null; } catch (e2) { o = null; }
+    if (!o) return { err: "bad" };
+  }
   if (!o || o.app !== "chemistry-quest" || o.kind !== "mon-laboratoire" || typeof o.data !== "object" || !o.data) return { err: "bad" };
   if (!(o.format >= 1)) return { err: "bad" };
   if (o.format > BK_FORMAT) return { err: "newer" };
@@ -8208,20 +8224,65 @@ function bkCheck(txt) {
   if (!n) return { err: "bad" };
   return { data, n, ver: o.appVersion, created: o.created };
 }
+const BKR_TXT = {
+  fr: { h: "Mon laboratoire", saved: "Enregistré le {d} · Chemistry Quest version {v}", els: "Éléments explorés", mols: "Molécules construites", nucs: "Noyaux étudiés", notes: "Notes d'expériences",
+    paths: "Parcours commencés", other: "Autres données gardées", none: "rien pour l'instant", stable: "stable", radio: "radioactif", natRadio: "radioactif naturel", built: "molécule construite",
+    hyp: "Hypothèse :", res: "Résultat :", concl: "Conclusion :", restore: "Pour retrouver ton laboratoire : ouvre Chemistry Quest, touche « 💾 Mon labo », puis « Ouvrir un fichier » et choisis ce fichier.",
+    tech: "Données techniques (lues par l'application pour la restauration)", priv: "Ce fichier contient tes notes personnelles : garde-le en lieu sûr.", sign: "Un produit de KOTCHAMI RUCHE" },
+  en: { h: "My laboratory", saved: "Saved on {d} · Chemistry Quest version {v}", els: "Elements explored", mols: "Molecules built", nucs: "Nuclei studied", notes: "Experiment notes",
+    paths: "Paths started", other: "Other data kept", none: "nothing yet", stable: "stable", radio: "radioactive", natRadio: "naturally radioactive", built: "molecule built",
+    hyp: "Hypothesis:", res: "Result:", concl: "Conclusion:", restore: "To get your laboratory back: open Chemistry Quest, tap “💾 My lab”, then “Open a file” and choose this file.",
+    tech: "Technical data (read by the app to restore)", priv: "This file contains your personal notes: keep it safe.", sign: "A product of KOTCHAMI RUCHE" },
+  ar: { h: "مختبري", saved: "حُفظ في {d} · Chemistry Quest الإصدار {v}", els: "العناصر المستكشفة", mols: "الجزيئات المبنية", nucs: "الأنوية المدروسة", notes: "ملاحظات التجارب",
+    paths: "المسارات التي بدأتها", other: "بيانات أخرى محفوظة", none: "لا شيء بعد", stable: "مستقرّ", radio: "مشعّ", natRadio: "مشعّ طبيعيًّا", built: "جزيء مبني",
+    hyp: "الفرضية:", res: "النتيجة:", concl: "الاستنتاج:", restore: "لاستعادة مختبرك: افتح Chemistry Quest، والمس «💾 مختبري»، ثم «افتح ملفًا» واختر هذا الملف.",
+    tech: "بيانات تقنية (يقرؤها التطبيق للاستعادة)", priv: "يحتوي هذا الملف على ملاحظاتك الشخصية: احفظه في مكان آمن.", sign: "منتَج من KOTCHAMI RUCHE" },
+};
+// Page lisible « Mon laboratoire » : ce que l'élève a exploré, en clair, plus les données pour la restauration
+function bkReport(o, lang) {
+  const R = BKR_TXT[lang] || BKR_TXT.fr, D = o.data, esc = (x) => String(x == null ? "" : x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const J = (k) => { try { return JSON.parse(D[k] || "null"); } catch (e) { return null; } };
+  const st = J("cq:v1") || {}, carnet = J("cq:carnet") || {}, notes = J("cq:notes") || [];
+  const dt = (() => { try { return new Date(o.created).toLocaleDateString(lang === "ar" ? "ar" : lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" }); } catch (e) { return o.created.slice(0, 10); } })();
+  const vis = (Array.isArray(st.visited) ? st.visited : []).filter((z) => Number.isInteger(z) && z >= 1 && z <= 118).sort((a, b) => a - b);
+  const mols = Array.isArray(carnet.mols) ? carnet.mols : [], nucs = Array.isArray(carnet.nucs) ? carnet.nucs : [];
+  const paths = Object.keys(D).filter((k) => k === "cq:path" || k.indexOf("cq:path:") === 0).map((k) => ({ "cq:path": "💧", "cq:path:carbon": "🌱", "cq:path:salt": "🧂", "cq:path:plate": "🌾" }[k] || "•") + " " + k.replace("cq:path:", "").replace("cq:path", "water"));
+  const known = ["cq:v1", "cq:carnet", "cq:notes", "cq:last"], other = Object.keys(D).filter((k) => known.indexOf(k) < 0 && k.indexOf("cq:path") !== 0);
+  const sec = (title, n, body) => `<section><h2>${esc(title)} <span>${n}</span></h2>${n ? body : `<p class="none">${esc(R.none)}</p>`}</section>`;
+  const json = JSON.stringify(o).replace(/</g, "\\u003c");
+  return `<!DOCTYPE html><html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(R.h)} · Chemistry Quest</title>
+<style>:root{color-scheme:dark}body{margin:0;background:#0b1430;color:#e6ecf8;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}main{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+h1{margin:0;font-size:28px}h1 b{color:#f2b519}.meta{color:#9fb0d6;margin:4px 0 18px}section{background:#121f4a;border:1px solid #ffffff14;border-radius:14px;padding:12px 14px;margin:12px 0}
+h2{margin:0 0 8px;font-size:18px;color:#f2c94c}h2 span{display:inline-block;min-width:22px;padding:0 7px;border-radius:10px;background:#f2b51933;color:#ffe08a;font-size:14px;text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{background:#0b1430;border:1px solid #ffffff1c;border-radius:9px;padding:3px 8px;font-size:14px}.chip b{color:#7fd3ff;margin-inline-end:4px}
+ul{margin:0;padding-inline-start:20px}li{margin:3px 0}.f{color:#9fb0d6}.note{border-top:1px solid #ffffff14;padding-top:8px;margin-top:8px}.note:first-child{border:0;margin:0;padding:0}.note i{color:#9fb0d6;font-style:normal}
+.none{color:#7d8bb0;margin:0}.restore{background:#16306e;border-color:#6fe3ff55}details{color:#7d8bb0;font-size:13px}.sign{text-align:center;color:#b89a55;font-size:13px;margin-top:22px;letter-spacing:.08em}</style></head><body><main>
+<h1>Chemistry <b>Quest</b> · ${esc(R.h)}</h1><p class="meta">${esc(R.saved.replace("{d}", dt).replace("{v}", o.appVersion || "?"))}</p>
+<section class="restore"><p style="margin:0">${esc(R.restore)}</p></section>
+${sec(R.els, vis.length, `<div class="chips">${vis.map((z) => `<span class="chip"><b>${esc(ELEMENTS[z - 1][0])}</b>${esc(NM(z, lang))}</span>`).join("")}</div>`)}
+${sec(R.mols, mols.length, `<ul>${mols.map((x) => { const lib = x.lib && MOLLIB[x.lib]; return `<li>${esc(lib ? lib.n[lang] || lib.n.fr : R.built)} <span class="f" dir="ltr">${esc(x.f || "")}</span></li>`; }).join("")}</ul>`)}
+${sec(R.nucs, nucs.length, `<div class="chips">${nucs.map((x) => `<span class="chip"><b dir="ltr">${esc((ELEMENTS[x.z - 1] || ["?"])[0])}-${(x.z || 0) + (x.n || 0)}</b>${esc(x.z >= 1 && x.z <= 118 ? NM(x.z, lang) : "")} · ${esc(R[x.s] || x.s || "")}</span>`).join("")}</div>`)}
+${sec(R.notes, notes.length, notes.map((x) => `<div class="note"><i>${esc(x.d || "")}</i><br><b>${esc(x.q || "")}</b><br>${esc(R.hyp)} ${esc(x.h || "")}<br>${esc(R.res)} ${esc(x.r || "")}<br>${esc(R.concl)} ${esc(x.c || "")}</div>`).join(""))}
+${sec(R.paths, paths.length, `<div class="chips">${paths.map((x) => `<span class="chip">${esc(x)}</span>`).join("")}</div>`)}
+${other.length ? `<details><summary>${esc(R.other)} (${other.length})</summary><p dir="ltr">${other.map(esc).join(", ")}</p></details>` : ""}
+<details><summary>${esc(R.tech)}</summary><p>${esc(R.priv)}</p></details>
+<p class="sign">${esc(R.sign)} · Soli Deo Gloria</p></main>
+<script type="application/json" id="${BK_TAG}">${json}</script></body></html>`;
+}
 const BK_TXT = {
-  fr: { btn: "Mon labo", title: "Mon laboratoire", intro: "Tes progrès, ton carnet, tes notes, tes parcours et tes réglages sont gardés sur cet appareil. Enregistre-les dans un fichier pour les protéger ou les retrouver sur un autre appareil.",
+  fr: { btn: "Mon labo", title: "Mon laboratoire", intro: "Tes progrès, ton carnet, tes notes, tes parcours et tes réglages sont gardés sur cet appareil. Enregistre-les dans un fichier pour les protéger ou les retrouver sur un autre appareil. Ce fichier s'ouvre comme une page lisible : éléments explorés, molécules, noyaux, notes.",
     have: "éléments gardés sur cet appareil", exp: "⬇ Enregistrer mon laboratoire", share: "↗ Envoyer le fichier", imp: "⬆ Ouvrir un fichier", none: "Rien à enregistrer pour l'instant : explore d'abord un peu !",
     done: "Fichier prêt.", bad: "Ce fichier n'est pas un fichier « Mon laboratoire » de Chemistry Quest.", tooBig: "Ce fichier est trop volumineux.", newer: "Ce fichier vient d'une version plus récente de l'application : mets d'abord l'application à jour.",
     found: "Fichier valide : {n} éléments, enregistré le {d} (version {v}).", warn: "L'import remplace les données du même type sur cet appareil. Une copie de l'état actuel est gardée pour pouvoir revenir en arrière.", go: "Importer", cancel: "Annuler",
     impOk: "Import terminé. L'application se recharge…", undo: "↺ Revenir à l'état d'avant l'import", undoOk: "État d'avant l'import rétabli. L'application se recharge…",
     priv: "Le fichier reste chez toi : rien n'est envoyé sur Internet. Garde-le en lieu sûr, il contient tes notes personnelles.", close: "Fermer" },
-  en: { btn: "My lab", title: "My laboratory", intro: "Your progress, notebook, notes, paths and settings are kept on this device. Save them to a file to protect them or to get them back on another device.",
+  en: { btn: "My lab", title: "My laboratory", intro: "Your progress, notebook, notes, paths and settings are kept on this device. Save them to a file to protect them or to get them back on another device. The file opens as a readable page: elements explored, molecules, nuclei, notes.",
     have: "items kept on this device", exp: "⬇ Save my laboratory", share: "↗ Send the file", imp: "⬆ Open a file", none: "Nothing to save yet: explore a little first!",
     done: "File ready.", bad: "This file is not a Chemistry Quest “My laboratory” file.", tooBig: "This file is too large.", newer: "This file comes from a newer version of the app: update the app first.",
     found: "Valid file: {n} items, saved on {d} (version {v}).", warn: "Importing replaces data of the same kind on this device. A copy of the current state is kept so you can go back.", go: "Import", cancel: "Cancel",
     impOk: "Import complete. The app is reloading…", undo: "↺ Go back to the state before the import", undoOk: "State before the import restored. The app is reloading…",
     priv: "The file stays with you: nothing is sent over the Internet. Keep it safe, it contains your personal notes.", close: "Close" },
-  ar: { btn: "مختبري", title: "مختبري", intro: "تُحفظ تقدّماتك ودفترك وملاحظاتك ومساراتك وإعداداتك على هذا الجهاز. احفظها في ملف لحمايتها أو لاستعادتها على جهاز آخر.",
+  ar: { btn: "مختبري", title: "مختبري", intro: "تُحفظ تقدّماتك ودفترك وملاحظاتك ومساراتك وإعداداتك على هذا الجهاز. احفظها في ملف لحمايتها أو لاستعادتها على جهاز آخر. يُفتح هذا الملف كصفحة مقروءة: العناصر المستكشفة، والجزيئات، والأنوية، والملاحظات.",
     have: "عنصرًا محفوظًا على هذا الجهاز", exp: "⬇ احفظ مختبري", share: "↗ أرسل الملف", imp: "⬆ افتح ملفًا", none: "لا شيء للحفظ بعد: استكشف قليلًا أوّلًا!",
     done: "الملف جاهز.", bad: "هذا الملف ليس ملف «مختبري» من Chemistry Quest.", tooBig: "هذا الملف كبير جدًّا.", newer: "هذا الملف من إصدار أحدث للتطبيق: حدِّث التطبيق أوّلًا.",
     found: "ملف صالح: {n} عنصرًا، حُفظ في {d} (الإصدار {v}).", warn: "الاستيراد يستبدل البيانات من النوع نفسه على هذا الجهاز. تُحفظ نسخة من الحالة الحالية للتمكّن من الرجوع.", go: "استيراد", cancel: "إلغاء",
@@ -8235,16 +8296,18 @@ function BackupPanel({ lang, onClose }) {
   useEffect(() => { const k = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
   const make = () => {
     const o = { app: "chemistry-quest", kind: "mon-laboratoire", format: BK_FORMAT, appVersion: APP_SEMVER, created: new Date().toISOString(), data: bkSnap() };
-    const name = "chemistry-quest-mon-laboratoire-" + o.created.slice(0, 10) + ".json";
-    return { name, blob: new Blob([JSON.stringify(o, null, 1)], { type: "application/json" }) };
+    const base = "chemistry-quest-mon-laboratoire-" + o.created.slice(0, 10);
+    return { name: base + ".html", blob: new Blob([bkReport(o, lang)], { type: "text/html" }), jname: base + ".json", jblob: new Blob([JSON.stringify(o, null, 1)], { type: "application/json" }) };
   };
   const doExport = () => {
     const { name, blob } = make(), url = URL.createObjectURL(blob), a = document.createElement("a");
     a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 4000);
     setMsg(T.done); cqSfx("success");
   };
-  const canShare = (() => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], "x.json", { type: "application/json" })] })); } catch (e) { return false; } })();
-  const doShare = async () => { const { name, blob } = make(); try { await navigator.share({ files: [new File([blob], name, { type: "application/json" })], title: T.title }); } catch (e) {} };
+  const shareOk = (n, t) => { try { return !!(navigator.canShare && navigator.canShare({ files: [new File(["x"], n, { type: t })] })); } catch (e) { return false; } };
+  const canShare = shareOk("x.html", "text/html") || shareOk("x.json", "application/json");
+  const doShare = async () => { const f = make(), html = shareOk("x.html", "text/html");   // la page lisible si le téléphone sait la partager, sinon le fichier de données
+    try { await navigator.share({ files: [html ? new File([f.blob], f.name, { type: "text/html" }) : new File([f.jblob], f.jname, { type: "application/json" })], title: T.title }); } catch (e) {} };
   const onFile = (e) => {
     const f = e.target.files && e.target.files[0]; e.target.value = ""; if (!f) return;
     if (f.size > BK_MAX) { setMsg(T.tooBig); return; }
@@ -8271,7 +8334,7 @@ function BackupPanel({ lang, onClose }) {
           <button type="button" className="cq-lab-go" onClick={doExport} disabled={!n}>{T.exp}</button>
           {canShare && n > 0 && <button type="button" className="cq-anim-btn" onClick={doShare}>{T.share}</button>}
           <button type="button" className="cq-anim-btn" onClick={() => fileRef.current && fileRef.current.click()}>{T.imp}</button>
-          <input ref={fileRef} type="file" accept=".json,application/json" hidden onChange={onFile} />
+          <input ref={fileRef} type="file" accept=".html,.htm,.json,text/html,application/json" hidden onChange={onFile} />
         </div>
         {!n && <p className="cq-nrg-src">{T.none}</p>}
         {pend && <div className="cq-mv-info"><p>{T.found.replace("{n}", pend.n).replace("{d}", dt(pend.created)).replace("{v}", pend.ver || "?")}</p><p className="cq-nrg-src">{T.warn}</p>
@@ -8987,6 +9050,57 @@ function eqLayout(ids, coefs, x0, w, H) {
   return out;
 }
 const eqTally = (ids, coefs) => { const t = {}; ids.forEach((id, k) => EQ_SP[id].a.forEach(([el]) => { t[el] = (t[el] || 0) + coefs[k]; })); return t; };
+
+/* ===================== Équations : voir chaque réactif et chaque produit dans toutes les représentations ===================== */
+const EQ_LIB = { h2: "h2", o2: "o2", n2: "n2", cl2: "cl2", h2o: "h2o", co2: "co2", ch4: "ch4", nh3: "nh3", hcl: "hcl", ch3cl: "ch3cl", h2o2: "h2o2", eth: "ethanol", c3h8: "propane" };
+const EQS_TXT = {
+  fr: { h: "Les molécules de l'équation", intro: "Chaque réactif et chaque produit, dans la représentation de ton choix. Touche une molécule pour la voir en 3D.",
+    noC: "C : le carbone solide (graphite) est un réseau d'atomes, pas une molécule isolée.", noCO: "CO : sa formule de Lewis demande des charges formelles (C≡O), que cet atelier ne dessine pas encore.",
+    pick3d: "Molécule affichée en 3D :", open: "Ouvrir dans l'atelier des molécules" },
+  en: { h: "The molecules of the equation", intro: "Every reactant and every product, in the representation you choose. Tap a molecule to see it in 3D.",
+    noC: "C: solid carbon (graphite) is a network of atoms, not a single molecule.", noCO: "CO: its Lewis formula needs formal charges (C≡O), which this workshop does not draw yet.",
+    pick3d: "Molecule shown in 3D:", open: "Open in the molecule workshop" },
+  ar: { h: "جزيئات المعادلة", intro: "كلّ متفاعل وكلّ ناتج، بالتمثيل الذي تختاره. المس جزيئًا لتراه ثلاثي الأبعاد.",
+    noC: "C: الكربون الصلب (الغرافيت) شبكة من الذرّات، وليس جزيئًا منفردًا.", noCO: "CO: تحتاج صيغة لويس الخاصة به إلى شحنات شكلية (C≡O)، ولا ترسمها هذه الورشة بعد.",
+    pick3d: "الجزيء المعروض ثلاثي الأبعاد:", open: "افتح في ورشة الجزيئات" },
+};
+function EqStructs({ rx, cf, L, lang }) {
+  const T = EQS_TXT[lang] || EQS_TXT.fr, RT = RP_TXT[lang] || RP_TXT.fr;
+  const [rep, setRep] = useState("2d"), [sel, setSel] = useState(null);
+  const ids = [...rx.l, ...rx.r], nl = rx.l.length;
+  const pick3 = sel !== null && EQ_LIB[ids[sel]] ? sel : ids.findIndex((id) => EQ_LIB[id]);
+  const draw = (id) => {
+    const m = MOLLIB[EQ_LIB[id]].m;
+    if (rep === "topo") return <MolTopo m={m} label={EQ_SP[id].f} />;
+    if (rep === "cram") return <MolCram m={m} label={EQ_SP[id].f} />;
+    return <MolEditor m={m} setM={() => {}} setLive={() => {}} tool="view" el="C" lewis={rep === "lewis" ? true : rep === "dev" ? "dev" : false} anchor={null} />;
+  };
+  const card = (id, k) => (
+    <React.Fragment key={k}>
+      {k > 0 && <b className="cq-eqs-op">{k === nl ? "→" : "+"}</b>}
+      <div className={"cq-eqs-card" + (rep === "3d" && pick3 === k ? " on" : "")} onClick={() => { if (EQ_LIB[id]) { setSel(k); if (rep !== "3d") setRep("3d"); } }}>
+        <p className="cq-eqs-f" dir="ltr">{cf[k] > 1 ? <b>{cf[k]} </b> : null}{EQ_SP[id].f}</p>
+        {EQ_LIB[id] ? (rep === "3d" ? <p className="cq-eqs-n">{MOLLIB[EQ_LIB[id]].n[lang] || MOLLIB[EQ_LIB[id]].n.fr}</p> : draw(id)) : <p className="cq-nrg-src">{id === "c" ? T.noC : T.noCO}</p>}
+      </div>
+    </React.Fragment>
+  );
+  return (
+    <div className="cq-eqs">
+      <h4 className="cq-bc-h">{T.h}</h4>
+      <p className="cq-nrg-src">{T.intro}</p>
+      <div className="cq-rx-tabs cq-mol-views" role="tablist">
+        {[["2d", RT.semi], ["dev", RT.dev], ["lewis", "Lewis"], ["topo", RT.topo], ["cram", RT.cram], ["3d", "3D"]].map(([k, lab]) =>
+          <button key={k} type="button" role="tab" aria-selected={rep === k} className={"cq-orb-btn" + (rep === k ? " on" : "")} onClick={() => setRep(k)}>{lab}</button>)}
+      </div>
+      <div className="cq-eqs-row" dir="ltr">{ids.map(card)}</div>
+      {rep === "3d" && pick3 >= 0 && <>
+        <p className="cq-orb-lab">{T.pick3d} <b dir="ltr">{EQ_SP[ids[pick3]].f}</b></p>
+        <Mol3DGL key={ids[pick3]} m={MOLLIB[EQ_LIB[ids[pick3]]].m} L={L} lang={lang} />
+      </>}
+      <p className="cq-nrg-src">{RT.same}</p>
+    </div>
+  );
+}
 function EquationLab({ L, lang }) {
   const [ri, setRi] = useState(0), rx = EQ_RX[ri], nl = rx.l.length, all = [...rx.l, ...rx.r];
   const [cf, setCf] = useState(() => all.map(() => 1)), [won, setWon] = useState({}), [hint, setHint] = useState(false);
@@ -9057,6 +9171,7 @@ function EquationLab({ L, lang }) {
           {hint && <p className="cq-nz-txt">{L.eqHintTxt}</p>}
         </>
       )}
+      <EqStructs rx={rx} cf={cf} L={L} lang={lang} />
       <p className="cq-nrg-src">{L.eqModel}</p>
     </div>
   );
@@ -12071,6 +12186,7 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.5", { fr: "Le fichier « Mon laboratoire » s'ouvre maintenant comme une page lisible : éléments explorés, molécules construites, noyaux étudiés, notes d'expériences et parcours. Il contient toujours les données pour restaurer le laboratoire, et les anciens fichiers .json restent acceptés. Équations : chaque réactif et chaque produit s'affiche en semi-développée, développée, Lewis, topologique, Cram ou 3D. Atome : la sphère colorée qui cachait le noyau est masquée par défaut, pour bien voir les protons et les neutrons ; elle reste disponible en option, avec son explication.", en: "The “My laboratory” file now opens as a readable page: elements explored, molecules built, nuclei studied, experiment notes and paths. It still holds the data to restore the laboratory, and old .json files are still accepted. Equations: every reactant and product can be shown as condensed, displayed, Lewis, skeletal, Cram or 3D. Atom: the coloured sphere that hid the nucleus is now off by default, so protons and neutrons are clearly visible; it remains available as an option, with its explanation.", ar: "صار ملف «مختبري» يُفتح كصفحة مقروءة: العناصر المستكشفة، والجزيئات المبنية، والأنوية المدروسة، وملاحظات التجارب، والمسارات. ولا يزال يحتوي على البيانات لاستعادة المختبر، وتبقى الملفات القديمة بصيغة json مقبولة. المعادلات: يُعرض كلّ متفاعل وكلّ ناتج بالصيغة نصف المفصّلة أو المفصّلة أو صيغة لويس أو الهيكلية أو كرام أو ثلاثية الأبعاد. الذرّة: الكرة الملوّنة التي كانت تخفي النواة مخفيّة الآن افتراضيًّا، لرؤية البروتونات والنيوترونات بوضوح؛ وتبقى متاحة كخيار مع شرحها." }],
   ["0.99.4", { fr: "Nouveau logo, choisi par l'auteur : un atome à trois orbites dorées, avec une fiole de laboratoire au centre et des électrons or et bleus, redessiné en vectoriel (icônes, écran de lancement, en-tête). Atelier des molécules : nouveau mode « je place chaque atome ». On part de n'importe quel élément ; chaque atome arrive seul, avec ses liaisons libres en bleu. On le lie à d'autres atomes par une liaison simple, double ou triple (O=O, N≡N, H–H…), on peut compléter avec des hydrogènes, et l'atelier propose les molécules connues qui contiennent ces éléments. 17 petites molécules ajoutées à la bibliothèque (H₂O₂, N₂H₄, HCN, Cl₂, HF…).", en: "New logo, chosen by the author: an atom with three golden orbits, a laboratory flask at its centre and gold and blue electrons, redrawn as vectors (icons, launch screen, header). Molecule workshop: new “I place every atom” mode. Start from any element; each atom arrives alone, with its free bonds in blue. Bond it to other atoms with a single, double or triple bond (O=O, N≡N, H–H…), fill with hydrogens if you wish, and the workshop suggests the known molecules containing these elements. 17 small molecules added to the library (H₂O₂, N₂H₄, HCN, Cl₂, HF…).", ar: "شعار جديد اختاره المؤلّف: ذرّة بثلاثة مدارات ذهبية، في وسطها دورق مختبر، وإلكترونات ذهبية وزرقاء، أُعيد رسمها بصيغة متّجهة (الأيقونات، شاشة البدء، الترويسة). ورشة الجزيئات: وضع جديد «أضع كلّ ذرّة بنفسي». ابدأ بأيّ عنصر؛ تصل كلّ ذرّة وحدها وروابطها الحرّة بالأزرق. اربطها بذرّات أخرى برابطة أحادية أو ثنائية أو ثلاثية (O=O، N≡N، H–H…)، وأكمِل بالهيدروجين إن شئت، وتقترح الورشة الجزيئات المعروفة التي تحتوي على هذه العناصر. أُضيف 17 جزيئًا صغيرًا إلى المكتبة (H₂O₂، N₂H₄، HCN، Cl₂، HF…)." }],
   ["0.99.3", { fr: "Emblème redessiné : une fiole dont le corps est un hexagone (cycle des molécules, alvéole de la Ruche), remplie d'un liquide doré, avec un noyau lumineux et l'orbite d'un électron qui sort de la fiole. Version simplifiée pour les petites tailles, nouvelles icônes, et l'écran de lancement signe désormais « Un produit de KOTCHAMI RUCHE », avec le monogramme K au-dessus.", en: "Redesigned emblem: a flask whose body is a hexagon (a molecular ring and a cell of the Hive), filled with a golden liquid, with a glowing nucleus and the orbit of an electron leaving the flask. Simplified version for small sizes, new icons, and the launch screen is now signed “A product of KOTCHAMI RUCHE”, with the K monogram above.", ar: "شعار مُعاد تصميمه: دورق جسمه مسدّس (حلقة جزيئية وخلية من خلايا «الخليّة»)، مملوء بسائل ذهبي، مع نواة مضيئة ومدار إلكترون يخرج من الدورق. نسخة مبسّطة للأحجام الصغيرة، وأيقونات جديدة، وشاشة البدء توقّع الآن «منتَج من KOTCHAMI RUCHE» مع الحرف K في الأعلى." }],
   ["0.99.2", { fr: "Nouvelle identité visuelle : Chemistry Quest a son propre emblème (un hexagone, à la fois cycle des molécules et alvéole de la Ruche, traversé par l'orbite d'un électron qui sort du cadre, avec un noyau lumineux et une étincelle de découverte) et son logotype. L'écran de lancement met le produit au premier plan et signe « Un produit de KOTCHAMI » ; nouvelles icônes de l'application et nouvelle image de partage.", en: "New visual identity: Chemistry Quest has its own emblem (a hexagon, both a molecular ring and a cell of the Hive, crossed by the orbit of an electron breaking out of the frame, with a glowing nucleus and a spark of discovery) and its own wordmark. The launch screen puts the product first and is signed “A product of KOTCHAMI”; new app icons and new sharing image.", ar: "هوية بصرية جديدة: لـChemistry Quest شعاره الخاص (مسدّس هو في آن واحد حلقة جزيئية وخلية من خلايا «الخليّة»، يعبره مدار إلكترون يخرج عن الإطار، مع نواة مضيئة وشرارة اكتشاف) وكتابته الخاصة. شاشة البدء تُبرز المنتَج وتوقّع «منتَج من KOTCHAMI»؛ مع أيقونات جديدة للتطبيق وصورة مشاركة جديدة." }],
@@ -16673,7 +16789,17 @@ const CSS = `
   background:color-mix(in srgb,var(--c) 22%,transparent);background:#ffffff0d;border:1.5px solid var(--c);}
 .cq-mol-el.on{background:var(--c);color:#0b1020;box-shadow:0 0 0 2px #E8C77866;}
 .cq-orb-btn.done{border-color:#d8b15a88;color:#E8C778;}
+.cq-env-btn{cursor:pointer;font:inherit;color:inherit;}
+.cq-env-btn.on{border-color:#e8c46a;color:#ffe08a;}
 .cq-med{display:block;width:100%;height:auto;max-height:360px;touch-action:manipulation;border-radius:12px;margin-top:6px;}
+.cq-eqs{margin-top:14px;}
+.cq-eqs-row{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x proximity;}
+.cq-eqs-card{flex:0 0 auto;width:min(46vw,210px);background:#0e1838;border:1px solid #ffffff14;border-radius:14px;padding:8px;scroll-snap-align:start;cursor:pointer;}
+.cq-eqs-card.on{border-color:#6fe3ff;box-shadow:0 0 0 1px #6fe3ff55;}
+.cq-eqs-card .cq-med{max-height:170px;margin-top:2px;}
+.cq-eqs-f{margin:0 0 2px;font-weight:600;text-align:center;}
+.cq-eqs-n{margin:18px 0;text-align:center;color:#9fb6e2;font-size:14px;}
+.cq-eqs-op{flex:0 0 auto;font-size:22px;color:#e8c46a;}
 .cq-med-bg{fill:#081130;stroke:#ffffff14;}
 .cq-med-bond{stroke:#c9d3ea;stroke-width:2.6;stroke-linecap:round;}
 .cq-med-hit{stroke:transparent;stroke-width:16;}

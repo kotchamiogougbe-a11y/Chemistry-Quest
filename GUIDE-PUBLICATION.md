@@ -28,6 +28,14 @@ de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — auc
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
 
+## Nouveautés de la version 0.99.5 — « labo lisible, équations en structures »
+
+- Le fichier « Mon laboratoire » est maintenant une page `.html` lisible qui contient aussi les données ;
+  l'import accepte ce fichier et les anciens `.json`.
+- Équations : panneau « Les molécules de l'équation » (6 représentations).
+- Atome : enveloppe colorée du noyau masquée par défaut (option avec explication).
+- Cache : `chemistry-quest-v104`.
+
 ## Nouveautés de la version 0.99.4 — « nouveau logo et atomes libres »
 
 - Nouveau logo (atome à trois orbites dorées, fiole au centre) : écran de lancement, en-tête,
