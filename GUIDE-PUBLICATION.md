@@ -28,6 +28,121 @@ de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — auc
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
 
+## Nouveautés de la version 0.99.22 — « exercice de chiralité »
+
+- Exercice « Trouve les carbones asymétriques » ; 8 molécules chirales ajoutées (25 molécules de référence vérifiées).
+- Cache : `chemistry-quest-v121`.
+
+## Nouveautés de la version 0.99.21 — « VSEPR et chiralité »
+
+- Atelier des molécules : étiquettes VSEPR (AXₙEₘ) et hybridation ; détection des carbones asymétriques (17 molécules de référence vérifiées).
+- Cache : `chemistry-quest-v120`.
+
+## Nouveautés de la version 0.99.20 — « équations »
+
+- 26 réactions à équilibrer (15 nouvelles), toutes vérifiées par calcul (coefficients minimaux ≤ 8). Glucose (forme ouverte) ajouté à la bibliothèque.
+- Cache : `chemistry-quest-v119`.
+
+## Nouveautés de la version 0.99.19 — « octet étendu »
+
+- Moteur des molécules : valences multiples pour S (2, 4, 6), P (3, 5), Cl, Br, I (1, 3, 5, 7), la plus petite qui convient étant prise par défaut.
+- 10 molécules ajoutées à la bibliothèque (H₂SO₄, SO₄²⁻, SO₂, SO₃, H₃PO₄, PO₄³⁻, SF₆, PCl₅, HClO₄, DMSO).
+- Cache : `chemistry-quest-v118`.
+
+## Nouveautés de la version 0.99.18 — « nombres d'oxydation »
+
+- Atelier des molécules : option « Nombres d'oxydation » (règle des électronégativités de Pauling ; H = +1 face aux non-métaux), avec vérification de la somme.
+- Studio enseignant : une étape peut ouvrir une molécule précise de la bibliothèque.
+- Cache : `chemistry-quest-v117`.
+
+## Nouveautés de la version 0.99.17 — « préparation Play Store »
+
+- Correctif d'affichage en arabe (schéma de Bohr, étiquette du noyau).
+- Outil de test : ajouter `?perf=1` à l'adresse affiche les images par seconde et la mémoire JavaScript (pour la fiche de test Android).
+- Cache : `chemistry-quest-v116`.
+
+## Nouveautés de la version 0.99.16 — « accessibilité »
+
+- Audit axe-core 4.14 (WCAG 2.1 A et AA) : 0 violation sur 13 écrans, en fr/ar/en, thèmes sombre et clair, 390 et 1280 px.
+- Navigation au clavier : indicateur de focus visible sur les 140 premiers éléments parcourus.
+- Cache : `chemistry-quest-v115`.
+
+## Nouveautés de la version 0.99.15 — « carnet PDF »
+
+- « 💾 Mon labo » → « Carnet à imprimer (PDF) » : page A4 composée sur l'appareil, imprimée ou enregistrée en PDF
+  par le navigateur (aucune bibliothèque ajoutée). Le nom et la classe saisis restent sur l'appareil.
+- Cache : `chemistry-quest-v114`.
+
+## Nouveautés de la version 0.99.14 — « spectres »
+
+- Labo → « Spectres » : raies d'émission de 11 éléments (données NIST, voir REGISTRE-LICENCES.md),
+  modèle de Bohr pour l'hydrogène (calcul comparé à la mesure), jeu « Spectre mystère ».
+- Cache : `chemistry-quest-v113`.
+
+## Nouveautés de la version 0.99.13 — « studio enseignant »
+
+- Bouton « Séquence » : préparer, dérouler et partager par lien (`?seq=…`) une suite d'écrans avec consignes.
+  Les séquences restent sur l'appareil (stockage local) ; le lien contient la séquence elle-même, rien n'est envoyé à un serveur.
+- Cache : `chemistry-quest-v112`.
+
+## Nouveautés de la version 0.99.12 — « classe »
+
+- Bouton « Affichage classe » (vidéoprojecteur). Lien direct pour l'enseignant : https://chimie.kotchami.com/?classe=1
+- Défis → « Défi grand écran » (chronomètre sur le tableau périodique), chargé à la demande dans `labs.js`.
+- Cache : `chemistry-quest-v111`.
+
+## Nouveautés de la version 0.99.11 — « thème clair »
+
+- Bouton ☾ / ☀ / ◐ (sombre, clair, automatique) à côté des langues. Le thème sombre reste celui par défaut.
+- Le thème clair est calculé à partir du thème sombre (couleurs de `CSS`, règles dans `thLight`) : toute
+  nouvelle règle CSS a automatiquement sa version claire. Une zone qui doit rester sombre porte la classe `cq-dark`.
+- Correctif : le message « Nouvelle version disponible » est capté dès l'ouverture de la page
+  (depuis la 0.99.10 il pouvait se perdre, app.js arrivant plus tard).
+- Cache : `chemistry-quest-v110`.
+
+## Nouveautés de la version 0.99.10 — « démarrage rapide »
+
+- **Nouveaux fichiers à publier** : `i18n-en.js`, `i18n-ar.js` (textes anglais et arabes de l'écran principal)
+  et `labs-en.js`, `labs-ar.js` (textes des laboratoires). Ils sont chargés seulement pour la langue choisie.
+  Comme toujours, remplace tout le contenu du dépôt par celui du zip : ils seront bien présents.
+- `index.html` charge maintenant `app.js` lui-même (avec le paquet de la langue) ; l'écran d'accueil s'efface
+  dès que l'application est prête.
+- Nouvelle étape de construction : `_source/i18n.mjs` (appelée par `build.mjs`, rien à faire de plus).
+- Cache : `chemistry-quest-v109`.
+
+## Nouveautés de la version 0.99.9 — « échelles et modèle standard »
+
+- Labo → « Échelles » : du grain de sel aux quarks (6 étapes), tableau du modèle standard, 4 interactions.
+- Tableau périodique : colorations « énergie d'ionisation » et « rayon atomique » (PubChem).
+- Fichiers modifiés : `app.js`, `labs.js`, `service-worker.js` (et les sources). Cache : `chemistry-quest-v108`.
+
+## Nouveautés de la version 0.99.8 — « orbitales 3D et charges formelles »
+
+- Orbitales de l'hydrogène en nuage 3D (dans `viewer3d.js`, qui change aussi : à publier).
+- Charges formelles dans l'atelier des molécules ; 12 ions et molécules chargées dans la bibliothèque.
+- Cache : `chemistry-quest-v107`.
+
+## Nouveautés de la version 0.99.7 — « tendances et orbitales »
+
+- **Adresse de contact** : l'application et la page de confidentialité affichent maintenant
+  `contact@kotchami.com`. Pense à créer cette boîte (ou une redirection vers ta boîte habituelle).
+- Tableau périodique : « Colorer selon » (électronégativité, masse volumique, fusion, ébullition,
+  année de découverte, état physique à une température choisie).
+- Enquête « 1926 · Schrödinger » : orbitales exactes de l'hydrogène.
+- L'historique des versions se charge à la demande (dans `labs.js`).
+- Cache : `chemistry-quest-v106`.
+
+## Nouveautés de la version 0.99.6 — « tableau zoomable, démarrage allégé »
+
+- **Nouveau fichier à publier : `labs.js`** (les laboratoires, chargés à la demande). Il doit être
+  envoyé avec `app.js` : sans lui, le Labo et l'atelier des molécules ne s'ouvrent pas.
+- `app.js` passe d'environ 2 Mo à 0,9 Mo (315 Ko compressés) : premier affichage plus rapide.
+- Pour recompiler soi-même : `npm install` puis `npm run build` dans `_source`. La source reste un seul
+  fichier, `chemistry-quest.jsx` ; `split.mjs` fabrique le découpage dans `_source/_gen` à chaque compilation.
+- Tableau périodique zoomable (deux doigts, double toucher, mini-carte, filtres familles et blocs),
+  nombre de masse entre crochets pour les éléments sans isotope stable, noyau compact.
+- Cache : `chemistry-quest-v105`.
+
 ## Nouveautés de la version 0.99.5 — « labo lisible, équations en structures »
 
 - Le fichier « Mon laboratoire » est maintenant une page `.html` lisible qui contient aussi les données ;

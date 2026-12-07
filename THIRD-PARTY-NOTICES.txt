@@ -70,3 +70,15 @@ Protéines (atelier « Protéines en 3D »), intégrées dans app.js
   et 2BEG (Lührs et al., PNAS 2005). Les données de la PDB sont dans le domaine public
   (CC0 1.0). Fichiers lus depuis les données d'essai des projets NGL (licence MIT)
   et Biopython, puis réduits aux atomes lourds du premier modèle par Chemistry Quest.
+
+------------------------------------------------------------------------
+- Énergies de première ionisation et rayons de van der Waals : PubChem Periodic Table
+  (National Library of Medicine, NIH ; données publiques), récupérées le 25 septembre 2023
+  par le paquet periodic-table-data 1.1.1 (licence MIT, Copyright (c) 2023 Jianfeng Song).
+  Seules les valeurs numériques sont reprises.
+
+------------------------------------------------------------------------
+- Raies d'émission (labo « Spectres ») : NIST, Handbook of Basic Atomic Spectroscopic Data
+  (J. E. Sansonetti et W. C. Martin, NIST Standard Reference Database 108), tableaux
+  « Strong Lines » des atomes neutres, longueurs d'onde dans l'air, consultés en décembre 2026.
+  Seules les valeurs numériques (longueur d'onde, intensité relative) sont reprises.
