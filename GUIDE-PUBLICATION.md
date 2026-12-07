@@ -1136,3 +1136,13 @@ commandes ci-dessus.
 ---
 
 *Construire sur du roc, pas sur du sable.*
+
+## Noms des découvreurs en arabe (version 0.99.25)
+
+Dans la fiche de chaque élément, quand la langue est l'arabe, le nom du découvreur s'affiche en écriture arabe (table `ELDISC_AR` dans la source).
+
+**Orthographe reprise telle quelle des articles de Wikipédia en arabe (vérifiée en décembre 2026) :** Cavendish, Ramsay, Cleve, Langlet, Arfwedson, Vauquelin, Davy, Gay-Lussac, Thénard, Daniel Rutherford, Priestley, Scheele, Moissan, Travers, Ørsted, Berzelius, Brand, Rayleigh, Nilson, Gregor, Sefström, Gahn, Brandt, Cronstedt, Lecoq de Boisbaudran, Winkler, Balard, Bunsen, Kirchhoff, Crawford, Gadolin, Klaproth, Segrè, Claus, Wollaston, Stromeyer, Reich, Müller von Reichenstein, Courtois, Mosander, Auer von Welsbach, Marignac, Urbain, Hevesy, Coster, Ekeberg, Elhuyar, Noddack, Berg, Tennant, Collet-Descotils, Ulloa, Crookes, Pierre et Marie Curie, Corson, MacKenzie, Ernest Rutherford, Perey, Debierne, Fajans, McMillan, Abelson, Seaborg, Wahl, Kennedy, Ghiorso, Oganessian, Armbruster.
+
+**Transcription phonétique faite selon les mêmes conventions, sans article arabe pour la confirmer** (à faire relire par un arabophone si possible) : Hisinger, Hatchett, Perrier, H. T. Richter, Marinsky, Glendenin, Coryell, Demarçay, Soret, Ida Tacke, Owens, Göhring, R. A. James, L. O. Morgan, S. G. Thompson, K. Street, B. G. Harvey, G. R. Choppin, Sikkeland, Larsh, Latimer, Donets, Zvara, Druin, Münzenberg, S. Hofmann, K. Morita, et les noms des laboratoires.
+
+Note : Wikipédia en arabe n'est pas toujours cohérente d'un article à l'autre (par exemple « كيرشوف » et « كيرشهوف »). Dans ces cas, c'est le titre de l'article consacré à la personne qui a été retenu.

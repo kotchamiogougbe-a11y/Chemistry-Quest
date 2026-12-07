@@ -255,67 +255,189 @@ const DANGER = {
   92: "Radioactif et toxique.",
   94: "Radioactif et très toxique.",
 };
+// Noms des découvreurs en écriture arabe (affichés quand la langue est l'arabe).
+// Orthographe reprise des titres d'articles de Wikipédia en arabe quand ils existent (vérifiés en décembre 2026) ;
+// pour les autres, transcription phonétique selon les mêmes conventions (liste dans GUIDE-PUBLICATION.md).
+const ELDISC_AR = {
+  1: "هنري كافنديش",
+  2: "وليام رامزي، بير تيودور كليفه، أبراهام لانغليت",
+  3: "يوهان آوغست أرفيدسون",
+  4: "لوي نيكولا فوكلان",
+  5: "همفري ديفي، لوي جوزيف غي-لوساك، لوي جاك تينار",
+  7: "دانيال رذرفورد",
+  8: "جوزيف بريستلي، كارل فلهلم شيله",
+  9: "هنري مواسان",
+  10: "وليام رامزي، موريس ترافرز",
+  11: "همفري ديفي",
+  12: "همفري ديفي",
+  13: "هانز كريستيان أورستد",
+  14: "يونس ياكوب بيرسيليوس",
+  15: "هينيغ براند",
+  17: "كارل فلهلم شيله",
+  18: "اللورد رايلي، وليام رامزي",
+  19: "همفري ديفي",
+  20: "همفري ديفي",
+  21: "لارس فريدريك نيلسون",
+  22: "وليام غريغور",
+  23: "نيلز غابرييل سيفستروم",
+  24: "لوي نيكولا فوكلان",
+  25: "يوهان غوتليب غان",
+  27: "غيورغ براندت",
+  28: "أكسل فريدريك كرونستيد",
+  31: "بول-إيميل ليكوك دو بوابدرون",
+  32: "كليمنس فنكلر",
+  34: "يونس ياكوب بيرسيليوس، يوهان غوتليب غان",
+  35: "أنطوان جيروم بالارد",
+  36: "وليام رامزي، موريس ترافرز",
+  37: "روبرت بنزن، غوستاف كيرشهوف",
+  38: "أداير كروفورد",
+  39: "يوهان غادولين",
+  40: "مارتن كلابروت",
+  41: "تشارلز هاتشيت",
+  42: "كارل فلهلم شيله",
+  43: "كارلو بيرييه، إميليو سيغري",
+  44: "كارل إرنست كلاوس",
+  45: "وليام هايد ولاستون",
+  46: "وليام هايد ولاستون",
+  48: "فريدريش شتروماير",
+  49: "فرديناند رايخ، هيرونيموس تيودور ريشتر",
+  52: "فرانز يوزف مولر فون رايشنشتاين",
+  53: "برنارد كورتوا",
+  54: "وليام رامزي، موريس ترافرز",
+  55: "روبرت بنزن، غوستاف كيرشهوف",
+  56: "همفري ديفي",
+  57: "كارل جوستاف موساندر",
+  58: "فيلهلم هيسينغر، يونس ياكوب بيرسيليوس، مارتن كلابروت",
+  59: "كارل آور فون فلسباخ",
+  60: "كارل آور فون فلسباخ",
+  61: "جاكوب مارينسكي، لورنس غليندينين، تشارلز كوريل",
+  62: "بول-إيميل ليكوك دو بوابدرون",
+  63: "أوجين ديمارسيه",
+  64: "جان شارل دو مارينياك",
+  65: "كارل جوستاف موساندر",
+  66: "بول-إيميل ليكوك دو بوابدرون",
+  67: "جاك لوي سوريه",
+  68: "كارل جوستاف موساندر",
+  69: "بير تيودور كليفه",
+  70: "جان شارل دو مارينياك",
+  71: "جورج أوربان",
+  72: "ديرك كوستر، جورج هيفيشي",
+  73: "آندرز غوستاف إيكبرغ",
+  74: "خوان خوسيه إلهويار، فاوستو إلهويار",
+  75: "فالتر نوداك، إيدا تاكه، أوتو بيرغ",
+  76: "سميثسون تينانت",
+  77: "سميثسون تينانت، هيبوليت-فكتور كوليه-ديكوتيل",
+  78: "أنطونيو دي أولوا",
+  81: "وليام كروكس",
+  84: "بيار كوري، ماري كوري",
+  85: "دالي كورسن، كينيث روس ماكنزي، إميليو سيغري",
+  86: "إرنست رذرفورد، روبرت أوينز",
+  87: "مارغريت بيري",
+  88: "بيار كوري، ماري كوري",
+  89: "أندريه لويس ديبيرن",
+  90: "يونس ياكوب بيرسيليوس",
+  91: "كازيميرز فايانس، أوسفالد غورينغ",
+  92: "مارتن كلابروت",
+  93: "إدوين ماكميلان، فيليب أبيلسون",
+  94: "غلين سيبورغ، آرثر واهل، جوزيف كينيدي، إدوين ماكميلان",
+  95: "غلين سيبورغ، رالف جيمس، ليون مورغان، ألبرت غيوروسو",
+  96: "غلين سيبورغ، رالف جيمس، ألبرت غيوروسو",
+  97: "غلين سيبورغ، ستانلي طومسون، ألبرت غيوروسو",
+  98: "غلين سيبورغ، ستانلي طومسون، ألبرت غيوروسو، كينيث ستريت الابن",
+  99: "ألبرت غيوروسو وآخرون (أرغون، لوس ألاموس، بيركلي)",
+  100: "ألبرت غيوروسو وآخرون (أرغون، لوس ألاموس، بيركلي)",
+  101: "ألبرت غيوروسو، برنارد هارفي، غريغوري تشوبين، ستانلي طومسون، غلين سيبورغ",
+  102: "المعهد المشترك للبحوث النووية، دوبنا (إ. د. دونيتس وآخرون)",
+  103: "ألبرت غيوروسو، توربيورن سيكلاند، ألمون لارش، روبرت لاتيمر",
+  104: "بيركلي (ألبرت غيوروسو وآخرون)، المعهد المشترك للبحوث النووية، دوبنا (إيفو زفارا وآخرون)",
+  105: "بيركلي (ألبرت غيوروسو وآخرون)، المعهد المشترك للبحوث النووية، دوبنا (ف. أ. درويين وآخرون)",
+  106: "بيركلي (ألبرت غيوروسو وآخرون)",
+  107: "مختبر GSI، دارمشتات (غوتفريد مونتسنبرغ وآخرون)",
+  108: "مختبر GSI، دارمشتات (غوتفريد مونتسنبرغ، بيتر أرمبراستر وآخرون)",
+  109: "مختبر GSI، دارمشتات (غوتفريد مونتسنبرغ، بيتر أرمبراستر وآخرون)",
+  110: "مختبر GSI، دارمشتات (زيغورد هوفمان وآخرون)",
+  111: "مختبر GSI، دارمشتات (زيغورد هوفمان وآخرون)",
+  112: "مختبر GSI، دارمشتات (زيغورد هوفمان وآخرون)",
+  113: "معهد ريكن، واكو (كوسوكي موريتا وآخرون)",
+  114: "المعهد المشترك للبحوث النووية، دوبنا، ومختبر لورنس ليفرمور (يوري أوغانيسيان وآخرون)",
+  115: "المعهد المشترك للبحوث النووية، دوبنا، ومختبرا لورنس ليفرمور وأوك ريدج (يوري أوغانيسيان وآخرون)",
+  116: "المعهد المشترك للبحوث النووية، دوبنا، ومختبر لورنس ليفرمور (يوري أوغانيسيان وآخرون)",
+  117: "المعهد المشترك للبحوث النووية، دوبنا، ومختبرا لورنس ليفرمور وأوك ريدج (يوري أوغانيسيان وآخرون)",
+  118: "المعهد المشترك للبحوث النووية، دوبنا، ومختبر لورنس ليفرمور (يوري أوغانيسيان وآخرون)",
+};
+// Éléments qui se subliment à pression atmosphérique : la « température d'ébullition » affichée est celle de sublimation.
+// Arsenic : la fusion (817 °C) n'a lieu que sous pression (≈ 36 atm).
+const SUBLIM = { 6: 1, 33: 1 };
+// Valeurs jamais mesurées sur un échantillon visible (prédictions théoriques ou extrapolations) : affichées « ≈ … (estimé) ».
+// m = température de fusion, d = masse volumique.
+const ESTIM = { 85: "md", 88: "d", 99: "d", 100: "md", 101: "md", 102: "md", 103: "md", 104: "d", 105: "d", 106: "d", 107: "d", 108: "d", 109: "d", 110: "d", 111: "d", 112: "d", 113: "d", 114: "d", 115: "d", 116: "d", 117: "d", 118: "d" };
+const ESTIM_TXT = { fr: "estimé", en: "estimated", ar: "تقديري" };
+const SUBLIM_TXT = {
+  fr: { sub: "Sublimation (1 atm)", press: "(sous pression)" },
+  en: { sub: "Sublimation (1 atm)", press: "(under pressure)" },
+  ar: { sub: "التسامي (1 ضغط جوي)", press: "(تحت الضغط)" },
+};
 const ELDATA = [
-  [1.008,-259.2,-252.9,0.0,2.2,"gaz",1766,"Henry Cavendish"],
-  [4.003,null,-268.9,0.0,null,"gaz",1895,"Sir William Ramsey, Nils Langet, P.T.Cleve"],
-  [6.94,180.5,1342.0,0.534,0.98,"solide",1817,"Johann Arfwedson"],
-  [9.012,1287.0,2468.0,1.85,1.57,"solide",1798,"Fredrich Wöhler, A.A.Bussy"],
-  [10.81,2077.0,4000.0,2.34,2.04,"solide",1808,"Sir H. Davy, J.L. Gay-Lussac, L.J. Thénard"],
-  [12.011,null,3825.0,2.2,2.55,"solide",null,"Connu depuis l'Antiquité"],
-  [14.007,-210.0,-195.8,0.001,3.04,"gaz",1772,"Daniel Rutherford"],
-  [15.999,-218.8,-183.0,0.001,3.44,"gaz",1774,"Joseph Priestly, Carl Wilhelm Scheele"],
-  [18.998,-219.7,-188.1,0.002,3.98,"gaz",1886,"Henri Moissan"],
-  [20.18,-248.6,-246.0,0.001,null,"gaz",1898,"Sir William Ramsey, M.W. Travers"],
-  [22.99,97.8,882.9,0.97,0.93,"solide",1807,"Sir Humphrey Davy"],
-  [24.305,650.0,1090.0,1.74,1.31,"solide",1808,"Sir Humphrey Davy"],
-  [26.982,660.3,2519.0,2.7,1.61,"solide",1825,"Hans Christian Oersted"],
+  [1.008,-259.2,-252.9,8.988e-05,2.2,"gaz",1766,"Henry Cavendish"],
+  [4.003,null,-268.9,0.0001786,null,"gaz",1895,"William Ramsay, Per Teodor Cleve, Nils Abraham Langlet"],
+  [6.94,180.5,1342.0,0.534,0.98,"solide",1817,"Johan August Arfwedson"],
+  [9.012,1287.0,2468.0,1.85,1.57,"solide",1798,"Louis-Nicolas Vauquelin"],
+  [10.81,2077.0,4000.0,2.34,2.04,"solide",1808,"Humphry Davy, Joseph Louis Gay-Lussac, Louis Jacques Thénard"],
+  [12.011,null,3642.0,2.2,2.55,"solide",null,"Connu depuis l'Antiquité"],
+  [14.007,-210.0,-195.8,0.0012506,3.04,"gaz",1772,"Daniel Rutherford"],
+  [15.999,-218.8,-183.0,0.001429,3.44,"gaz",1774,"Joseph Priestley, Carl Wilhelm Scheele"],
+  [18.998,-219.7,-188.1,0.001696,3.98,"gaz",1886,"Henri Moissan"],
+  [20.18,-248.6,-246.0,0.0009002,null,"gaz",1898,"William Ramsay, Morris William Travers"],
+  [22.99,97.8,882.9,0.97,0.93,"solide",1807,"Humphry Davy"],
+  [24.305,650.0,1090.0,1.74,1.31,"solide",1808,"Humphry Davy"],
+  [26.982,660.3,2519.0,2.7,1.61,"solide",1825,"Hans Christian Ørsted"],
   [28.085,1414.0,3265.0,2.33,1.9,"solide",1824,"Jöns Berzelius"],
   [30.974,44.15,280.5,1.823,2.19,"solide",1669,"Hennig Brand"],   // phosphore blanc (CRC Handbook)
   [32.06,115.21,444.6,2.07,2.58,"solide",null,"Connu depuis l'Antiquité"],
-  [35.45,-101.5,-34.0,0.003,3.16,"gaz",1774,"Carl Wilhelm Scheele"],
-  [39.948,-189.3,-185.8,0.002,null,"gaz",1894,"Sir William Ramsey, Baron Rayleigh"],
-  [39.098,63.5,759.0,0.89,0.82,"solide",1807,"Sir Humphrey Davy"],
-  [40.078,842.0,1484.0,1.54,1.0,"solide",1808,"Sir Humphrey Davy"],
-  [44.956,1541.0,2836.0,2.99,1.36,"solide",1879,"Lars Nilson"],
+  [35.45,-101.5,-34.0,0.003214,3.16,"gaz",1774,"Carl Wilhelm Scheele"],
+  [39.948,-189.3,-185.8,0.001784,null,"gaz",1894,"Lord Rayleigh, William Ramsay"],
+  [39.098,63.5,759.0,0.89,0.82,"solide",1807,"Humphry Davy"],
+  [40.078,842.0,1484.0,1.54,1.0,"solide",1808,"Humphry Davy"],
+  [44.956,1541.0,2836.0,2.99,1.36,"solide",1879,"Lars Fredrik Nilson"],
   [47.867,1670.0,3287.0,4.506,1.54,"solide",1791,"William Gregor"],
-  [50.941,1910.0,3407.0,6.0,1.63,"solide",1830,"Nils Sefström"],
-  [51.996,1907.0,2671.0,7.15,1.66,"solide",1797,"Louis Vauquelin"],
-  [54.938,1246.0,2061.0,7.3,1.55,"solide",1774,"Johann Gahn"],
+  [50.941,1910.0,3407.0,6.0,1.63,"solide",1830,"Nils Gabriel Sefström"],
+  [51.996,1907.0,2671.0,7.15,1.66,"solide",1797,"Louis-Nicolas Vauquelin"],
+  [54.938,1246.0,2061.0,7.3,1.55,"solide",1774,"Johan Gottlieb Gahn"],
   [55.845,1538.0,2861.0,7.87,1.83,"solide",null,"Connu depuis l'Antiquité"],
-  [58.933,1495.0,2927.0,8.86,1.88,"solide",1739,"George Brandt"],
+  [58.933,1495.0,2927.0,8.86,1.88,"solide",1735,"Georg Brandt"],
   [58.693,1455.0,2913.0,8.9,1.91,"solide",1751,"Axel Cronstedt"],
   [63.546,1084.6,2560.0,8.96,1.9,"solide",null,"Connu depuis l'Antiquité"],
   [65.38,419.5,907.0,7.134,1.65,"solide",null,"Connu depuis l'Antiquité"],
   [69.723,29.8,2229.0,5.91,1.81,"solide",1875,"Paul Émile Lecoq de Boisbaudran"],
   [72.63,938.3,2833.0,5.323,2.01,"solide",1886,"Clemens Winkler"],
-  [74.922,817.0,616.0,5.75,2.18,"solide",null,"Connu depuis l'Antiquité"],
-  [78.971,221,685.0,4.809,2.55,"solide",1818,"Jöns Berzelius"],
-  [79.904,-7.2,58.8,3.103,2.96,"liquide",1826,"Antoine J. Balard"],
-  [83.798,-157.4,-153.4,0.003,null,"gaz",1898,"Sir William Ramsey, M.W. Travers"],
-  [85.468,39.3,688.0,1.53,0.82,"solide",1861,"R. Bunsen, G. Kirchoff"],
-  [87.62,777.0,1377.0,2.64,0.95,"solide",1790,"A. Crawford"],
-  [88.906,1522.0,3345.0,4.47,1.22,"solide",1789,"Johann Gadolin"],
+  [74.922,817.0,614.0,5.75,2.18,"solide",null,"Connu depuis l'Antiquité"],
+  [78.971,221,685.0,4.809,2.55,"solide",1817,"Jöns Jacob Berzelius, Johan Gottlieb Gahn"],
+  [79.904,-7.2,58.8,3.103,2.96,"liquide",1826,"Antoine Jérôme Balard"],
+  [83.798,-157.4,-153.4,0.003749,null,"gaz",1898,"William Ramsay, Morris William Travers"],
+  [85.468,39.3,688.0,1.53,0.82,"solide",1861,"Robert Bunsen, Gustav Kirchhoff"],
+  [87.62,777.0,1377.0,2.64,0.95,"solide",1790,"Adair Crawford"],
+  [88.906,1522.0,3345.0,4.47,1.22,"solide",1794,"Johan Gadolin"],
   [91.224,1854.0,4406.0,6.52,1.33,"solide",1789,"Martin Klaproth"],
-  [92.906,2477.0,4741.0,8.57,1.6,"solide",1801,"Charles Hatchet"],
+  [92.906,2477.0,4741.0,8.57,1.6,"solide",1801,"Charles Hatchett"],
   [95.95,2622.0,4639.0,10.2,2.16,"solide",1778,"Carl Wilhelm Scheele"],
-  [97.907,2157.0,4262.0,11.0,2.1,"solide",1937,"Carlo Perrier, Émillo Segrè"],
-  [101.07,2333.0,4147.0,12.1,2.2,"solide",1844,"Karl Klaus"],
+  [97.907,2157.0,4262.0,11.0,2.1,"solide",1937,"Carlo Perrier, Emilio Segrè"],
+  [101.07,2333.0,4147.0,12.1,2.2,"solide",1844,"Karl Ernst Claus"],
   [102.906,1963.0,3695.0,12.4,2.28,"solide",1803,"William Wollaston"],
   [106.42,1554.8,2963.0,12.0,2.2,"solide",1803,"William Wollaston"],
   [107.868,961.8,2162.0,10.5,1.93,"solide",null,"Connu depuis l'Antiquité"],
-  [112.414,321.1,767.0,8.69,1.69,"solide",1817,"Fredrich Stromeyer"],
-  [114.818,156.6,2027.0,7.31,1.78,"solide",1863,"Ferdinand Reich, T. Richter"],
+  [112.414,321.1,767.0,8.69,1.69,"solide",1817,"Friedrich Stromeyer"],
+  [114.818,156.6,2027.0,7.31,1.78,"solide",1863,"Ferdinand Reich, Hieronymus Theodor Richter"],
   [118.71,231.93,2586.0,7.287,1.96,"solide",null,"Connu depuis l'Antiquité"],
   [121.76,630.6,1587.0,6.68,2.05,"solide",null,"Connu depuis l'Antiquité"],
   [127.6,449.5,988.0,6.232,2.1,"solide",1782,"Franz Müller von Reichenstein"],
   [126.904,113.7,184.4,4.933,2.66,"solide",1811,"Bernard Courtois"],
-  [131.293,-111.8,-108.1,0.005,2.6,"gaz",1898,"Sir William Ramsay; M. W. Travers"],
-  [132.905,28.5,671.0,1.873,0.79,"solide",1860,"Gustov Kirchoff, Robert Bunsen"],
-  [137.327,727.0,1845.0,3.62,0.89,"solide",1808,"Sir Humphrey Davy"],
+  [131.293,-111.8,-108.1,0.005894,2.6,"gaz",1898,"William Ramsay, Morris William Travers"],
+  [132.905,28.5,671.0,1.873,0.79,"solide",1860,"Robert Bunsen, Gustav Kirchhoff"],
+  [137.327,727.0,1845.0,3.62,0.89,"solide",1808,"Humphry Davy"],
   [138.905,920.0,3464.0,6.15,1.1,"solide",1839,"Carl Mosander"],
-  [140.116,799.0,3443.0,6.77,1.12,"solide",1803,"W. von Hisinger, J. Berzelius, M. Klaproth"],
-  [140.908,931.0,3520.0,6.773,1.13,"solide",1885,"C.F. Aver von Welsbach"],
-  [144.242,1016.0,3074.0,7.01,1.14,"solide",1925,"C.F. Aver von Welsbach"],
+  [140.116,799.0,3443.0,6.77,1.12,"solide",1803,"Wilhelm Hisinger, Jöns Jacob Berzelius, Martin Heinrich Klaproth"],
+  [140.908,931.0,3520.0,6.773,1.13,"solide",1885,"Carl Auer von Welsbach"],
+  [144.242,1016.0,3074.0,7.01,1.14,"solide",1885,"Carl Auer von Welsbach"],
   [144.913,1042.0,null,7.26,null,"solide",1945,"J.A. Marinsky, L.E. Glendenin, C.D. Coryell"],
   [150.36,1072.0,1794.0,7.52,1.17,"solide",1879,"Paul Émile Lecoq de Boisbaudran"],
   [151.964,822.0,1529.0,5.24,null,"solide",1901,"Eugène Demarçay"],
@@ -329,51 +451,51 @@ const ELDATA = [
   [174.967,1663.0,3402.0,9.84,1.0,"solide",1907,"Georges Urbain"],
   [178.49,2233.0,4600.0,13.3,1.3,"solide",1923,"Dirk Coster, Georg von Hevesy"],
   [180.948,3017.0,5455.0,16.4,1.5,"solide",1802,"Anders Ekeberg"],
-  [183.84,3414.0,5555.0,19.3,1.7,"solide",1783,"Fausto and Juan José de Elhuyar"],
+  [183.84,3414.0,5555.0,19.3,1.7,"solide",1783,"Juan José Elhuyar, Fausto Elhuyar"],
   [186.207,3185.0,5590.0,20.8,1.9,"solide",1925,"Walter Noddack, Ida Tacke, Otto Berg"],
-  [190.23,3033.0,5008.0,22.587,2.2,"solide",1804,"Smithson Tenant"],
-  [192.217,2446.0,4428.0,22.562,2.2,"solide",1804,"S.Tenant, A.F.Fourcory, L.N.Vauquelin, H.V.Collet-Descoltils"],
-  [195.084,1768.2,3825.0,21.5,2.2,"solide",1735,"Julius Scaliger"],
+  [190.23,3033.0,5008.0,22.587,2.2,"solide",1803,"Smithson Tennant"],
+  [192.217,2446.0,4428.0,22.562,2.2,"solide",1803,"Smithson Tennant, Hippolyte-Victor Collet-Descotils"],
+  [195.084,1768.2,3825.0,21.5,2.2,"solide",1748,"Antonio de Ulloa"],
   [196.967,1064.2,2836.0,19.3,2.4,"solide",null,"Connu depuis l'Antiquité"],
   [200.592,-38.8,356.6,13.534,1.9,"liquide",null,"Connu depuis l'Antiquité"],
   [204.38,304.0,1473.0,11.8,1.8,"solide",1861,"Sir William Crookes"],
   [207.2,327.5,1749.0,11.3,1.8,"solide",null,"Connu depuis l'Antiquité"],
   [208.98,271.4,1564.0,9.79,1.9,"solide",null,"Connu depuis l'Antiquité"],
-  [209.0,254.0,962.0,9.2,2.0,"solide",1898,"Pierre and Marie Curie"],
-  [210.0,302.0,null,7.0,2.2,"solide",1940,"D.R.Corson, K.R.MacKenzie, E.Segré"],
-  [222.0,-71.0,-61.7,0.009,null,"gaz",1898,"Fredrich Ernst Dorn"],
-  [223.0,21.0,null,1.87,0.7,"liquide",1939,"Marguerite Derey"],
-  [226.0,696.0,null,5.0,0.9,"solide",1898,"Pierre and Marie Curie"],
+  [209.0,254.0,962.0,9.2,2.0,"solide",1898,"Pierre Curie, Marie Curie"],
+  [210.0,302.0,null,7.0,2.2,"solide",1940,"Dale R. Corson, Kenneth R. MacKenzie, Emilio Segrè"],
+  [222.0,-71.0,-61.7,0.00973,null,"gaz",1899,"Ernest Rutherford, Robert B. Owens"],
+  [223.0,null,null,null,0.7,"?",1939,"Marguerite Perey"],
+  [226.0,696.0,null,5.5,0.9,"solide",1898,"Pierre Curie, Marie Curie"],
   [227.0,1050.0,3200.0,10.0,1.1,"solide",1899,"André Debierne"],
   [232.038,1750.0,4785.0,11.7,1.3,"solide",1828,"Jöns Berzelius"],
-  [231.036,1572.0,null,15.4,1.5,"solide",1917,"Fredrich Soddy, John Cranston, Otto Hahn, Lise Meitner"],
+  [231.036,1572.0,null,15.4,1.5,"solide",1913,"Kasimir Fajans, Oswald Helmuth Göhring"],
   [238.029,1135.0,4131.0,19.1,1.7,"solide",1789,"Martin Klaproth"],
-  [237.0,644.0,null,20.2,1.3,"solide",1940,"E.M. McMillan, P.H. Abelson"],
-  [244.0,640.0,3228.0,19.7,1.3,"solide",1940,"G.T.Seaborg, J.W.Kennedy, E.M.McMillan, A.C.Wohl"],
-  [243.0,1176.0,null,12.0,null,"solide",1945,"G.T.Seaborg, R.A.James, L.O.Morgan, A.Ghiorso"],
-  [247.0,1345.0,null,13.51,null,"solide",1944,"G.T.Seaborg, R.A.James, A.Ghiorso"],
-  [247.0,986.0,null,14.78,null,"solide",1949,"G.T.Seaborg, S.G.Tompson, A.Ghiorso"],
-  [251.0,900.0,null,15.1,null,"solide",1950,"G.T.Seaborg, S.G.Tompson, A.Ghiorso, K.Street Jr"],
-  [252.0,860.0,null,8.84,null,"solide",1952,"Argonne, Los Alamos, U of Calif"],
-  [257.0,1527.0,null,9.7,null,"solide",1953,"Argonne, Los Alamos, U of Calif"],
-  [258.0,827.0,null,10.3,null,"solide",1955,"G.T.Seaborg, S.G.Tompson, A.Ghiorso, K.Street Jr"],
-  [259.0,827.0,null,9.9,null,"solide",1957,"Nobel Institute for Physics"],
-  [262.0,1627.0,null,15.6,null,"solide",1961,"A.Ghiorso, T.Sikkeland, A.E.Larsh, R.M.Latimer"],
-  [267.0,null,null,23.3,null,"?",1969,"A. Ghiorso, et al"],
-  [268.0,null,null,29.3,null,"?",1970,"A. Ghiorso, et al"],
-  [271.0,null,null,35.0,null,"?",1974,"Soviet Nuclear Research/ U. of Cal at Berkeley"],
-  [274.0,null,null,37.1,null,"?",1976,"Heavy Ion Research Laboratory (HIRL)"],
-  [269.0,null,null,40.7,null,"?",1984,"Heavy Ion Research Laboratory (HIRL)"],
-  [276.0,null,null,37.4,null,"?",1982,"Heavy Ion Research Laboratory (HIRL)"],
-  [281.0,null,null,34.8,null,"?",1994,"Heavy Ion Research Laboratory (HIRL)"],
-  [281.0,null,null,28.7,null,"?",1994,"Heavy Ion Research Laboratory (HIRL)"],
-  [285.0,null,null,14.0,null,"?",1996,"GSI Helmholtz Centre for Heavy Ion Research"],
-  [286.0,null,null,16.0,null,"?",2015,"RIKEN"],
-  [289.0,null,null,9.928,null,"?",1998,"Joint Institute for Nuclear Research"],
-  [288.0,null,null,13.5,null,"?",2003,"Joint Institute for Nuclear Research"],
-  [293.0,null,null,12.9,null,"?",2000,"Lawrence Livermore National Laboratory"],
-  [294.0,null,null,7.2,null,"?",2010,"Joint Institute for Nuclear Research/Oak Ridge National Laboratory"],
-  [294.0,null,null,7.0,null,"?",2002,"Joint Institute for Nuclear Research"]
+  [237.0,644.0,null,20.2,1.3,"solide",1940,"Edwin McMillan, Philip Abelson"],
+  [244.0,640.0,3228.0,19.7,1.3,"solide",1940,"Glenn T. Seaborg, Arthur C. Wahl, Joseph W. Kennedy, Edwin McMillan"],
+  [243.0,1176.0,null,12.0,null,"solide",1944,"Glenn T. Seaborg, Ralph A. James, Leon O. Morgan, Albert Ghiorso"],
+  [247.0,1345.0,null,13.51,null,"solide",1944,"Glenn T. Seaborg, Ralph A. James, Albert Ghiorso"],
+  [247.0,986.0,null,14.78,null,"solide",1949,"Glenn T. Seaborg, Stanley G. Thompson, Albert Ghiorso"],
+  [251.0,900.0,null,15.1,null,"solide",1950,"Glenn T. Seaborg, Stanley G. Thompson, Albert Ghiorso, Kenneth Street Jr."],
+  [252.0,860.0,null,8.84,null,"solide",1952,"Albert Ghiorso et al. (Argonne, Los Alamos, Berkeley)"],
+  [257.0,1527.0,null,9.7,null,"solide",1953,"Albert Ghiorso et al. (Argonne, Los Alamos, Berkeley)"],
+  [258.0,827.0,null,10.3,null,"solide",1955,"Albert Ghiorso, Bernard G. Harvey, Gregory R. Choppin, Stanley G. Thompson, Glenn T. Seaborg"],
+  [259.0,827.0,null,9.9,null,"solide",1965,"JINR Dubna (E. D. Donets et al.)"],
+  [262.0,1627.0,null,15.6,null,"solide",1961,"Albert Ghiorso, Torbjørn Sikkeland, Almon E. Larsh, Robert M. Latimer"],
+  [267.0,null,null,23.3,null,"?",1969,"Berkeley (A. Ghiorso et al.), JINR Dubna (I. Zvara et al.)"],
+  [268.0,null,null,29.3,null,"?",1970,"Berkeley (A. Ghiorso et al.), JINR Dubna (V. A. Druin et al.)"],
+  [271.0,null,null,35.0,null,"?",1974,"Berkeley (A. Ghiorso et al.)"],
+  [274.0,null,null,37.1,null,"?",1981,"GSI Darmstadt (G. Münzenberg et al.)"],
+  [269.0,null,null,40.7,null,"?",1984,"GSI Darmstadt (G. Münzenberg, P. Armbruster et al.)"],
+  [276.0,null,null,37.4,null,"?",1982,"GSI Darmstadt (G. Münzenberg, P. Armbruster et al.)"],
+  [281.0,null,null,34.8,null,"?",1994,"GSI Darmstadt (S. Hofmann et al.)"],
+  [281.0,null,null,28.7,null,"?",1994,"GSI Darmstadt (S. Hofmann et al.)"],
+  [285.0,null,null,14.0,null,"?",1996,"GSI Darmstadt (S. Hofmann et al.)"],
+  [286.0,null,null,16.0,null,"?",2004,"RIKEN Wakō (K. Morita et al.)"],
+  [289.0,null,null,9.928,null,"?",1999,"JINR Dubna, LLNL (Y. Oganessian et al.)"],
+  [288.0,null,null,13.5,null,"?",2003,"JINR Dubna, LLNL, ORNL (Y. Oganessian et al.)"],
+  [293.0,null,null,12.9,null,"?",2000,"JINR Dubna, LLNL (Y. Oganessian et al.)"],
+  [294.0,null,null,7.2,null,"?",2010,"JINR Dubna, LLNL, ORNL (Y. Oganessian et al.)"],
+  [294.0,null,null,7.0,null,"?",2002,"JINR Dubna, LLNL (Y. Oganessian et al.)"]
 ];
 
 /* shellsFor() est défini plus bas : il dérive de subshellsFor() (source unique de vérité). */
@@ -1851,7 +1973,8 @@ const PT_TXT = {
 };
 // Données PubChem Periodic Table (NIH, domaine public), récupérées le 25 sept. 2023 (paquet periodic-table-data 1.1.1, licence MIT) :
 // énergie de première ionisation (eV, valeurs NIST) et rayon de van der Waals (pm). null : pas de valeur.
-const IE1 = [13.598,24.587,5.392,9.323,8.298,11.26,14.534,13.618,17.423,21.565,5.139,7.646,5.986,8.152,10.487,10.36,12.968,15.76,4.341,6.113,6.561,6.828,6.746,6.767,7.434,7.902,7.881,7.64,7.726,9.394,5.999,7.9,9.815,9.752,11.814,14,4.177,5.695,6.217,6.634,6.759,7.092,7.28,7.361,7.459,8.337,7.576,8.994,5.786,7.344,8.64,9.01,10.451,12.13,3.894,5.212,5.577,5.539,5.464,5.525,5.55,5.644,5.67,6.15,5.864,5.939,6.022,6.108,6.184,6.254,5.426,6.825,7.89,7.98,7.88,8.7,9.1,9,9.226,10.438,6.108,7.417,7.289,8.417,9.5,10.745,3.9,5.279,5.17,6.08,5.89,6.194,6.266,6.06,5.993,6.02,6.23,6.3,6.42,6.5,6.58,6.65,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null];
+// Énergies de première ionisation (eV) : NIST Atomic Spectra Database (valeurs vérifiées en décembre 2026).
+const IE1 = [13.598,24.587,5.392,9.323,8.298,11.26,14.534,13.618,17.423,21.565,5.139,7.646,5.986,8.152,10.487,10.36,12.968,15.76,4.341,6.113,6.561,6.828,6.746,6.767,7.434,7.902,7.881,7.64,7.726,9.394,5.999,7.9,9.815,9.752,11.814,14,4.177,5.695,6.217,6.634,6.759,7.092,7.119,7.361,7.459,8.337,7.576,8.994,5.786,7.344,8.64,9.01,10.451,12.13,3.894,5.212,5.577,5.539,5.464,5.525,5.582,5.644,5.67,6.15,5.864,5.939,6.022,6.108,6.184,6.254,5.426,6.825,7.55,7.864,7.834,8.438,8.967,9,9.226,10.438,6.108,7.417,7.289,8.417,9.318,10.745,4.073,5.279,5.38,6.307,5.89,6.194,6.266,6.026,5.993,6.02,6.198,6.3,6.368,6.5,6.58,6.65,4.96,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null];
 const RVDW = [120,140,182,153,192,170,155,152,135,154,227,173,184,210,180,180,175,188,275,231,211,187,179,189,197,194,192,163,140,139,187,211,185,190,183,202,303,249,219,186,207,209,209,207,195,202,172,158,193,217,206,206,198,216,343,268,240,235,239,229,236,229,233,237,221,229,216,235,227,242,221,212,217,210,217,216,202,209,166,209,196,202,207,197,202,220,348,283,260,237,243,240,221,243,244,245,244,245,245,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null];
 // Tendances : couleurs calculées à partir des valeurs des fiches (ELDATA) ; au-delà de Z = 100, valeurs non mesurées non affichées
 const PT_PROPS = { ie: { arr: () => IE1, unit: "eV" }, rad: { arr: () => RVDW, unit: "pm" }, en: { k: 4, unit: "" }, dens: { k: 3, unit: "g/cm³", log: true }, melt: { k: 1, unit: "°C" }, boil: { k: 2, unit: "°C" }, year: { k: 6, unit: "" } };
@@ -1860,7 +1983,7 @@ const VIR = [[68, 1, 84], [59, 82, 139], [33, 145, 140], [94, 201, 98], [253, 23
 const viridis = (t) => { t = Math.max(0, Math.min(1, t)) * 4; const i = Math.min(3, Math.floor(t)), f = t - i, a = VIR[i], b = VIR[i + 1]; return `rgb(${a.map((x, k) => Math.round(x + (b[k] - x) * f)).join(",")})`; };
 const PT_STATE_C = { s: "#7f93b8", l: "#2f9bff", g: "#ffc94d", u: "#2a3350" };
 // sous 1 bar : He reste liquide jusqu'au zéro absolu ; un élément sans fusion connue mais avec un point de sublimation (C) passe du solide au gaz ;
-// Fr : fusion estimée, ébullition inconnue → inconnu au-dessus
+// Fr : ni fusion ni ébullition mesurées → état inconnu
 const ptState = (z, t) => { const [, m, b] = ELDATA[z - 1]; if (z > 100) return "u"; if (b != null && t >= b) return "g";
   if (m != null) return t < m ? "s" : b != null ? "l" : "u"; if (b == null) return "u"; return z === 2 ? "l" : "s"; };
 const PT = { cell: 46, gap: 4, lab: 20, sp: 14, pad: 2 };
@@ -1904,7 +2027,10 @@ function PeriodicTable({ Z, onPick, lang }) {
   const fit = () => { const v = V.current, o = outer.current; if (!o) return; v.wv = o.clientWidth; v.s0 = Math.min(1.7, v.wv / PT.W); v.s = v.s0; v.tx = 0; v.ty = 0; apply(); };
   const zoomAt = (f, cx, cy) => { const v = V.current, ns = Math.max(v.s0, Math.min(Math.max(v.s0 * 4.5, 1.7), v.s * f)); v.tx = cx - (cx - v.tx) * (ns / v.s); v.ty = cy - (cy - v.ty) * (ns / v.s); v.s = ns; apply(); };
   const centerOn = (x, y) => { const v = V.current; v.tx = v.wv / 2 - x * v.s; v.ty = v.hv / 2 - y * v.s; apply(); };
-  useEffect(() => { fit(); const r = () => { const v = V.current, z = v.s / (v.s0 || 1); fit(); if (z > 1.04) { v.s = v.s0 * z; apply(); } }; window.addEventListener("resize", r); return () => window.removeEventListener("resize", r); }, []);
+  // on réajuste dès que la largeur de la zone change (fenêtre, affichage classe, plein écran, barre latérale), pas seulement au redimensionnement de la fenêtre
+  useEffect(() => { fit(); const r = () => { const v = V.current, o = outer.current; if (o && Math.abs(o.clientWidth - v.wv) < 0.5) return; const z = v.s / (v.s0 || 1); fit(); if (z > 1.04) { v.s = v.s0 * z; apply(); } };
+    window.addEventListener("resize", r); let ro = null; if (typeof ResizeObserver !== "undefined" && outer.current) { ro = new ResizeObserver(r); ro.observe(outer.current); }
+    return () => { window.removeEventListener("resize", r); if (ro) ro.disconnect(); }; }, []);
   useEffect(() => { const v = V.current; if (v.s > v.s0 * 1.04) { const c = ptCenter(Z); centerOn(c.x, c.y); } }, [Z]);
   const loc = (e) => { const b = outer.current.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
   const down = (e) => {
@@ -3620,35 +3746,35 @@ const NATURAL_ABUND = {
 
 /* Demi-vies d'isotopes notables (clé « Z-A »), valeurs arrondies. */
 const HALF_LIFE = {
-  "1-3":   {fr:"≈ 12,3 ans", en:"≈ 12.3 years", ar:"≈ 12.3 سنة"},
+  "1-3":   {fr:"≈ 12,3 ans", en:"≈ 12.3 years", ar:"≈ 12,3 سنة"},
   "6-14":  {fr:"≈ 5\u00a0730 ans", en:"≈ 5,730 years", ar:"≈ 5730 سنة"},
   "9-18":  {fr:"≈ 110 minutes", en:"≈ 110 minutes", ar:"≈ 110 دقيقة"},
-  "15-32": {fr:"≈ 14,3 jours", en:"≈ 14.3 days", ar:"≈ 14.3 يوم"},
-  "19-40": {fr:"≈ 1,25 milliard d'années", en:"≈ 1.25 billion years", ar:"≈ 1.25 مليار سنة"},
-  "27-60": {fr:"≈ 5,27 ans", en:"≈ 5.27 years", ar:"≈ 5.27 سنة"},
-  "38-90": {fr:"≈ 28,8 ans", en:"≈ 28.8 years", ar:"≈ 28.8 سنة"},
+  "15-32": {fr:"≈ 14,3 jours", en:"≈ 14.3 days", ar:"≈ 14,3 يوم"},
+  "19-40": {fr:"≈ 1,25 milliard d'années", en:"≈ 1.25 billion years", ar:"≈ 1,25 مليار سنة"},
+  "27-60": {fr:"≈ 5,27 ans", en:"≈ 5.27 years", ar:"≈ 5,27 سنة"},
+  "38-90": {fr:"≈ 28,8 ans", en:"≈ 28.8 years", ar:"≈ 28,8 سنة"},
   "43-99": {fr:"≈ 211\u00a0000 ans (son état excité, le technétium-99m, ne dure que ≈ 6 heures)", en:"≈ 211,000 years (its excited state, technetium-99m, lasts only ≈ 6 hours)", ar:"≈ 211000 سنة (أمّا حالته المثارة، التكنيشيوم-99m، فلا تدوم سوى ≈ 6 ساعات)"},
-  "43-98": {fr:"≈ 4,2 millions d'années", en:"≈ 4.2 million years", ar:"≈ 4.2 مليون سنة"},
-  "61-145":{fr:"≈ 17,7 ans", en:"≈ 17.7 years", ar:"≈ 17.7 سنة"},
+  "43-98": {fr:"≈ 4,2 millions d'années", en:"≈ 4.2 million years", ar:"≈ 4,2 مليون سنة"},
+  "61-145":{fr:"≈ 17,7 ans", en:"≈ 17.7 years", ar:"≈ 17,7 سنة"},
   "53-131":{fr:"≈ 8 jours", en:"≈ 8 days", ar:"≈ 8 أيام"},
-  "85-210":{fr:"≈ 8,1 heures", en:"≈ 8.1 hours", ar:"≈ 8.1 ساعة"},
+  "85-210":{fr:"≈ 8,1 heures", en:"≈ 8.1 hours", ar:"≈ 8,1 ساعة"},
   "87-223":{fr:"≈ 22 minutes", en:"≈ 22 minutes", ar:"≈ 22 دقيقة"},
-  "89-227":{fr:"≈ 21,8 ans", en:"≈ 21.8 years", ar:"≈ 21.8 سنة"},
+  "89-227":{fr:"≈ 21,8 ans", en:"≈ 21.8 years", ar:"≈ 21,8 سنة"},
   "91-231":{fr:"≈ 32 800 ans", en:"≈ 32,800 years", ar:"≈ 32800 سنة"},
-  "93-237":{fr:"≈ 2,14 millions d'années", en:"≈ 2.14 million years", ar:"≈ 2.14 مليون سنة"},
+  "93-237":{fr:"≈ 2,14 millions d'années", en:"≈ 2.14 million years", ar:"≈ 2,14 مليون سنة"},
   "94-244":{fr:"≈ 80 millions d'années", en:"≈ 80 million years", ar:"≈ 80 مليون سنة"},
   "95-243":{fr:"≈ 7 370 ans", en:"≈ 7,370 years", ar:"≈ 7370 سنة"},
-  "96-247":{fr:"≈ 15,6 millions d'années", en:"≈ 15.6 million years", ar:"≈ 15.6 مليون سنة"},
+  "96-247":{fr:"≈ 15,6 millions d'années", en:"≈ 15.6 million years", ar:"≈ 15,6 مليون سنة"},
   "97-247":{fr:"≈ 1 380 ans", en:"≈ 1,380 years", ar:"≈ 1380 سنة"},
   "98-251":{fr:"≈ 900 ans", en:"≈ 900 years", ar:"≈ 900 سنة"},
   "100-257":{fr:"≈ 100 jours", en:"≈ 100 days", ar:"≈ 100 يوم"},
   "55-137":{fr:"≈ 30 ans", en:"≈ 30 years", ar:"≈ 30 سنة"},
   "84-210":{fr:"≈ 138 jours", en:"≈ 138 days", ar:"≈ 138 يومًا"},
-  "86-222":{fr:"≈ 3,8 jours", en:"≈ 3.8 days", ar:"≈ 3.8 يوم"},
+  "86-222":{fr:"≈ 3,8 jours", en:"≈ 3.8 days", ar:"≈ 3,8 يوم"},
   "88-226":{fr:"≈ 1\u00a0600 ans", en:"≈ 1,600 years", ar:"≈ 1600 سنة"},
   "90-232":{fr:"≈ 14 milliards d'années", en:"≈ 14 billion years", ar:"≈ 14 مليار سنة"},
   "92-235":{fr:"≈ 704 millions d'années", en:"≈ 704 million years", ar:"≈ 704 مليون سنة"},
-  "92-238":{fr:"≈ 4,47 milliards d'années", en:"≈ 4.47 billion years", ar:"≈ 4.47 مليار سنة"},
+  "92-238":{fr:"≈ 4,47 milliards d'années", en:"≈ 4.47 billion years", ar:"≈ 4,47 مليار سنة"},
   "94-239":{fr:"≈ 24\u00a0100 ans", en:"≈ 24,100 years", ar:"≈ 24100 سنة"},
   "95-241":{fr:"≈ 432 ans", en:"≈ 432 years", ar:"≈ 432 سنة"},
 };
@@ -3881,9 +4007,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "122";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "126";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.23";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.27";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -7319,10 +7445,10 @@ function MetabolismLab({ L, lang, init, onNav }) {
 // Énergies moyennes de liaison (kJ/mol) et réactions : [liaisons rompues], [liaisons formées], ΔH tabulé
 const TH_BE = { "C–H": 413, "O=O": 498, "C=O": 799, "O–H": 463, "H–H": 436, "Cl–Cl": 243, "H–Cl": 431, "N≡N": 945, "N–H": 391 };
 const TH_RX = {
-  ch4: { eq: "CH₄ + 2 O₂ → CO₂ + 2 H₂O (gaz)", br: [["C–H", 4], ["O=O", 2]], fo: [["C=O", 2], ["O–H", 4]], exp: -802 },
+  ch4: { eq: "CH₄ + 2 O₂ → CO₂ + 2 H₂O(g)", br: [["C–H", 4], ["O=O", 2]], fo: [["C=O", 2], ["O–H", 4]], exp: -802 },
   hcl: { eq: "H₂ + Cl₂ → 2 HCl", br: [["H–H", 1], ["Cl–Cl", 1]], fo: [["H–Cl", 2]], exp: -185 },
   nh3: { eq: "N₂ + 3 H₂ → 2 NH₃", br: [["N≡N", 1], ["H–H", 3]], fo: [["N–H", 6]], exp: -92 },
-  h2o: { eq: "2 H₂ + O₂ → 2 H₂O (gaz)", br: [["H–H", 2], ["O=O", 1]], fo: [["O–H", 4]], exp: -484 },
+  h2o: { eq: "2 H₂ + O₂ → 2 H₂O(g)", br: [["H–H", 2], ["O=O", 1]], fo: [["O–H", 4]], exp: -484 },
 };
 // ΔH (kJ/mol) et ΔS (J/(mol·K)) standard
 const TH_G = { melt: [6.01, 22.0], boil: [40.7, 109.0], nh3: [-92.2, -198.7], caco3: [178.3, 160.6], diam: [-1.9, 3.3], glu: [-2803, 259] };
@@ -8904,7 +9030,7 @@ const SR_RX = {
   ch4: { eq: "CH₄ + 2 O₂ → CO₂ + 2 H₂O", dH: -890, m: 80.04, ign: 35, speed: 1.6, col: ["#9df0c5", "#ff6b6b"], prod: "#8d9bb8", fx: "flame", T: 1950 },
   na: { eq: "2 Na + 2 H₂O → 2 NaOH + H₂", dH: -368, m: 82.0, ign: 0, speed: 0.6, col: ["#c9d3ea", "#6FD3E8"], prod: "#ffd27a", fx: "fizz", T: 400 },
   therm: { eq: "Fe₂O₃ + 2 Al → Al₂O₃ + 2 Fe", dH: -852, m: 213.6, ign: 70, speed: 0.9, col: ["#b5502e", "#c9d3ea"], prod: "#ffb02e", fx: "glow", T: 2500 },
-  cold: { eq: "NH₄NO₃ (solide) → NH₄⁺ + NO₃⁻ (dans l'eau)", dH: 25.7, m: 80.04, ign: 0, speed: 0.8, col: ["#ffffff", "#6FD3E8"], prod: "#9fd8ff", fx: "frost", T: -10 },
+  cold: { eq: "NH₄NO₃(s) → NH₄⁺(aq) + NO₃⁻(aq)", dH: 25.7, m: 80.04, ign: 0, speed: 0.8, col: ["#ffffff", "#6FD3E8"], prod: "#9fd8ff", fx: "frost", T: -10 },
 };
 // Énergie libérée par kilogramme (MJ/kg), ordres de grandeur
 const SR_E = [["liion", 0.9], ["therm", 4], ["glu", 15.6], ["wood", 16], ["ch4", 55.5], ["h2", 142], ["fis", 8.2e7], ["fus", 3.4e8]];
@@ -8988,7 +9114,7 @@ function SrShow({ X, lang, onNav }) {
   return (<>
     <p className="cq-lab-intro">{X.intro}</p>
     <div className="cq-rx-row cq-wi-btns">{Object.keys(SR_RX).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (r === k ? " on" : "")} aria-pressed={r === k} onClick={() => setR(k)}>{X.rx[k]}</button>)}</div>
-    <p className="cq-mr-eq" dir="ltr" style={{ textAlign: "center" }}>{R.eq} · ΔH = {R.dH > 0 ? "+" : "−"}{Math.abs(R.dH)} kJ</p>
+    <p className="cq-mr-eq" dir="ltr" style={{ textAlign: "center" }}>{R.eq} · ΔH = {R.dH > 0 ? "+" : "−"}{nf(Math.abs(R.dH), Number.isInteger(R.dH) ? 0 : 1)} kJ</p>
     <canvas ref={cv} className="cq-kn-cv" role="img" aria-label={X.rx[r]} />
     <div className="cq-sr-meter" dir="ltr"><span>{exo ? "🔥" : "❄"}</span><i><em style={{ width: 100 * frac + "%", background: exo ? "linear-gradient(90deg,#ffb02e,#ff5a3a)" : "linear-gradient(90deg,#9fd8ff,#4f8cff)" }} /></i><b>{nf(Ef, Ef < 10 ? 1 : 0)} kJ</b></div>
     {R.ign > 0 ? <label className="cq-po-rot"><span>{X.spark}</span><input type="range" min="0" max="100" step="1" value={sp} onChange={(e) => { setSp(+e.target.value); if (st === "low") setSt("idle"); }} aria-label={X.spark} /><b dir="ltr">{sp} %</b></label> : <p className="cq-nz-txt">{X.noNeed}</p>}
@@ -9340,8 +9466,8 @@ const LW_MOLS = [
   { id: "n2", f: "N₂", lib: "n2", at: [["N", 130, 95], ["N", 210, 95]] },
   { id: "co2", f: "CO₂", lib: "co2", at: [["C", 170, 95], ["O", 85, 95], ["O", 255, 95]] },
   { id: "hcn", f: "HCN", at: [["C", 170, 95], ["H", 85, 95], ["N", 255, 95]] },
-  { id: "c2h4", f: "C₂H₄", lib: "ethene", at: [["C", 135, 95], ["C", 205, 95], ["H", 80, 45], ["H", 80, 145], ["H", 260, 45], ["H", 260, 145]] },
-  { id: "c2h2", f: "C₂H₂", lib: "ethyne", at: [["C", 140, 95], ["C", 200, 95], ["H", 70, 95], ["H", 270, 95]] },
+  { id: "c2h4", f: "C₂H₄", lib: "ethene", at: [["C", 130, 95], ["C", 210, 95], ["H", 55, 35], ["H", 55, 155], ["H", 285, 35], ["H", 285, 155]] },
+  { id: "c2h2", f: "C₂H₂", lib: "ethyne", at: [["C", 130, 95], ["C", 210, 95], ["H", 45, 95], ["H", 295, 95]] },
 ];
 const LW_TXT = {
   fr: { tab: "Liaisons", intro: "Chaque atome arrive avec ses électrons de valence. Les points dorés sont des électrons célibataires : touche un atome, puis un autre, pour qu'ils mettent chacun un électron en commun. Cela forme un doublet liant. Touche une liaison pour la retirer.",
@@ -12336,6 +12462,10 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.27", { fr: "Affichage classe et petits écrans : l'en-tête ne se chevauche plus (le choix de la langue passe à la ligne s'il manque de place), le bouton « Quitter l'affichage classe » ne recouvre plus le contenu, les curseurs gardent leur valeur visible, les étiquettes de la vue 3D ne s'empilent plus (celles qui seraient cachées derrière une plus proche s'effacent). L'outil de contrôle vérifie désormais aussi les textes qui se chevauchent, en affichage classe et avec un texte agrandi.", en: "Classroom display and small screens: the header no longer overlaps (the language choice moves to a new line when space is short), the “Exit classroom display” button no longer covers the content, sliders keep their value visible, labels in the 3D view no longer pile up (those hidden behind a nearer one fade out). The checking tool now also detects overlapping text, in classroom display and with enlarged text.", ar: "عرض القسم والشاشات الصغيرة: لم يعد الرأس يتداخل (ينتقل اختيار اللغة إلى سطر جديد عند ضيق المساحة)، ولم يعد زرّ «الخروج من عرض القسم» يغطّي المحتوى، وتبقى قيم المنزلقات ظاهرة، ولم تعد تسميات العرض ثلاثي الأبعاد تتراكم (تختفي التي تقع خلف تسمية أقرب). وصارت أداة الفحص تكشف أيضًا النصوص المتداخلة، في عرض القسم ومع تكبير النص." }],
+  ["0.99.26", { fr: "Données des 118 fiches vérifiées contre des références (NIST, UICPA, base « mendeleev », Wikipédia) : masses volumiques des gaz désormais exactes (l'hydrogène affichait 0 g/L), carbone et arsenic : sublimation signalée, 15 énergies d'ionisation mises à jour (valeurs du NIST), francium et éléments superlourds : les valeurs jamais mesurées sont marquées « estimé ». Masses atomiques, températures, électronégativités, configurations électroniques, abondances isotopiques et demi-vies : conformes.", en: "Data on all 118 cards checked against references (NIST, IUPAC, the “mendeleev” database, Wikipedia): gas densities now exact (hydrogen showed 0 g/L), carbon and arsenic: sublimation indicated, 15 ionisation energies updated (NIST values), francium and superheavy elements: values never measured are marked “estimated”. Atomic masses, temperatures, electronegativities, electron configurations, isotopic abundances and half-lives: confirmed.", ar: "تمّ التحقّق من بيانات البطاقات الـ118 بمقارنتها بمراجع (NIST، الاتحاد الدولي للكيمياء البحتة والتطبيقية، قاعدة «mendeleev»، ويكيبيديا): كثافات الغازات صارت دقيقة (كان الهيدروجين يظهر 0 غ/ل)، والكربون والزرنيخ: أُشير إلى التسامي، وتحديث 15 طاقة تأيّن (قيم NIST)، والفرانسيوم والعناصر فائقة الثقل: القيم التي لم تُقَس قطّ موسومة بـ«تقديري». الكتل الذرية ودرجات الحرارة والكهرسلبية والتوزيعات الإلكترونية والوفرة النظيرية وأعمار النصف: مطابقة." }],
+  ["0.99.25", { fr: "En arabe, les noms des découvreurs des éléments et des savants du parcours des modèles s'écrivent désormais en écriture arabe, avec l'orthographe des articles de Wikipédia en arabe quand ils existent.", en: "In Arabic, the names of the discoverers of the elements and of the scientists in the models journey are now written in Arabic script, using the spelling of the Arabic Wikipedia articles where they exist.", ar: "صارت أسماء مكتشفي العناصر وعلماء مسار النماذج تُكتب بالحروف العربية عند اختيار اللغة العربية، بالكتابة المعتمدة في مقالات ويكيبيديا العربية حيثما وُجدت." }],
+  ["0.99.24", { fr: "Découvertes des éléments vérifiées une à une : 70 fiches corrigées (orthographe des noms : Ramsay, Priestley, Humphry Davy, Kirchhoff, Tennant, Perey… ; dates et attributions : néodyme 1885, yttrium 1794, béryllium par Vauquelin, platine par Antonio de Ulloa, éléments superlourds attribués aux laboratoires reconnus par l'UICPA — GSI Darmstadt, JINR Dubna, RIKEN). Affichage classe : le tableau périodique tient désormais entièrement à l'écran, et sur téléphone l'affichage n'est plus écrasé. Pack de froid : équation écrite avec la notation internationale (s), (aq). Contrôle étendu à chaque bouton de chaque écran.", en: "Element discoveries checked one by one: 70 entries corrected (spelling of names: Ramsay, Priestley, Humphry Davy, Kirchhoff, Tennant, Perey…; dates and credits: neodymium 1885, yttrium 1794, beryllium by Vauquelin, platinum by Antonio de Ulloa, superheavy elements credited to the laboratories recognised by IUPAC — GSI Darmstadt, JINR Dubna, RIKEN). Classroom display: the periodic table now fits entirely on screen, and on phones the display is no longer squeezed. Cold pack: equation written in international notation (s), (aq). Checks extended to every button of every screen.", ar: "تمّ التحقّق من اكتشافات العناصر واحدًا واحدًا: تصحيح 70 بطاقة (كتابة الأسماء: رامزي، بريستلي، همفري ديفي، كيرشوف، تينانت، بيري… والتواريخ والنسبة: النيوديميوم 1885، الإتريوم 1794، البيريليوم لفوكلان، البلاتين لأنطونيو دي أولوا، والعناصر فائقة الثقل منسوبة إلى المختبرات التي اعتمدها الاتحاد الدولي للكيمياء البحتة والتطبيقية — GSI دارمشتات، JINR دوبنا، RIKEN). عرض القسم: صار الجدول الدوري يظهر كاملًا على الشاشة، ولم يعد العرض مضغوطًا على الهاتف. كيس التبريد: كُتبت المعادلة بالترميز الدولي (s) و(aq). امتدّ الفحص إلى كلّ زرّ في كلّ شاشة." }],
   ["0.99.23", { fr: "Nouvelle animation d'ouverture : lever de soleil sur l'horizon, cadre tracé à la lumière, molécules aux coins, puis la fiole et le nom (2,5 s). En thème clair, l'emblème prend sa version claire : verre bleu, liquide doré. Contrôle complet de la mise en page (chaque écran, 3 langues, 2 thèmes, 3 tailles d'écran) et corrections : étapes des parcours lisibles en entier, compteurs du noyau, onglets du Labo sur tablette, boutons plus faciles à toucher, accord arabe au-delà de dix électrons.", en: "New opening animation: sunrise over the horizon, a frame drawn in light, molecules in the corners, then the flask and the name (2.5 s). In light theme, the emblem uses its light version: blue glass, golden liquid. Full layout check (every screen, 3 languages, 2 themes, 3 screen sizes) and fixes: journey steps now readable in full, nucleus counters, Lab tabs on tablets, easier-to-tap buttons, correct Arabic agreement beyond ten electrons.", ar: "حركة افتتاحية جديدة: شروق الشمس على الأفق، إطار يُرسَم بالضوء، جزيئات في الزوايا، ثم الدورق والاسم (2,5 ثانية). في السمة الفاتحة يأخذ الشعار نسخته الفاتحة: زجاج أزرق وسائل ذهبي. فحص شامل للتخطيط (كل شاشة، 3 لغات، سمتان، 3 أحجام شاشة) مع تصحيحات: مراحل المسارات مقروءة كاملة، عدّادات النواة، تبويبات المختبر على الأجهزة اللوحية، أزرار أسهل لمسًا، والتمييز الصحيح في العربية لما فوق عشرة إلكترونات." }],
   ["0.99.22", { fr: "Atelier des molécules : nouvel exercice « Trouve les carbones asymétriques ». Une molécule est tirée au hasard, en formule développée ; touche chaque carbone lié à quatre groupes différents, ou « Aucun », puis vérifie. Huit molécules chirales rejoignent la bibliothèque : acide lactique, butan-2-ol, 2-bromobutane, 2-chlorobutane, glycéraldéhyde, sérine, acide malique et 3-méthylhexane.", en: "Molecule workshop: new exercise “Find the asymmetric carbons”. A molecule is drawn at random, as a full structural formula; tap each carbon bonded to four different groups, or “None”, then check. Eight chiral molecules join the library: lactic acid, butan-2-ol, 2-bromobutane, 2-chlorobutane, glyceraldehyde, serine, malic acid and 3-methylhexane.", ar: "ورشة الجزيئات: تمرين جديد «ابحث عن ذرّات الكربون اللاتماثلية». يُختار جزيء عشوائيًّا بصيغته المفصّلة؛ المس كلّ ذرّة كربون مرتبطة بأربع مجموعات مختلفة، أو «لا يوجد»، ثم تحقّق. وتنضمّ إلى المكتبة ثمانية جزيئات كيرالية: حمض اللبنيك، والبيوتان-2-أول، و2-بروموبيوتان، و2-كلوروبيوتان، والغليسرالدهيد، والسيرين، وحمض التفاح، و3-ميثيل هكسان." }],
   ["0.99.21", { fr: "Atelier des molécules : deux analyses de plus. « VSEPR et hybridation » écrit sous chaque atome central sa notation AXₙEₘ et son hybridation (sp, sp², sp³…). « Carbones asymétriques » entoure les carbones liés à quatre groupes différents (C*) et indique le nombre maximal de stéréo-isomères : un dans l'alanine, deux dans la vitamine C, quatre dans le glucose.", en: "Molecule workshop: two more analyses. “VSEPR and hybridisation” writes under each central atom its AXₙEₘ notation and hybridisation (sp, sp², sp³…). “Asymmetric carbons” circles carbons bonded to four different groups (C*) and gives the maximum number of stereoisomers: one in alanine, two in vitamin C, four in glucose.", ar: "ورشة الجزيئات: تحليلان إضافيان. «VSEPR والتهجين» يكتب تحت كلّ ذرّة مركزية رمزها AXₙEₘ وتهجينها (sp، sp²، sp³…). «ذرّات الكربون اللاتماثلية» يحيط بذرّات الكربون المرتبطة بأربع مجموعات مختلفة (C*) ويعطي العدد الأقصى للمتصاوغات الفراغية: واحدة في الألانين، واثنتان في فيتامين C، وأربع في الغلوكوز." }],
@@ -12694,27 +12824,27 @@ function BohrLab({ L, lang }) {
 }
 /* ===================== Le parcours des modèles de l'atome ===================== */
 const MJ = [
-  { k: "dalton", y: "1808", who: "John Dalton", m: null, z: null,
+  { k: "dalton", y: "1808", who: "John Dalton", whoAr: "جون دالتون", m: null, z: null,
     fr: { idea: "Les atomes sont de petites sphères pleines et indivisibles ; chaque élément a ses propres atomes, de masse définie.", ex: "Les lois de la chimie : les éléments se combinent toujours dans les mêmes proportions de masse (eau : 8 g d'oxygène pour 1 g d'hydrogène).", lim: "Il ne dit rien de l'intérieur de l'atome. La découverte d'une particule plus petite, l'électron, montre que l'atome n'est pas indivisible.", q: "Quelle découverte montre que l'atome de Dalton est incomplet ?", o: ["Des particules négatives sortent de toute matière (l'électron)", "Les gaz se dilatent quand on les chauffe", "Les métaux conduisent l'électricité"] },
     en: { idea: "Atoms are tiny solid, indivisible spheres; each element has its own atoms, with a definite mass.", ex: "The laws of chemistry: elements always combine in the same mass proportions (water: 8 g of oxygen for 1 g of hydrogen).", lim: "It says nothing about the inside of the atom. The discovery of a smaller particle, the electron, shows that the atom is not indivisible.", q: "Which discovery shows that Dalton's atom is incomplete?", o: ["Negative particles come out of all matter (the electron)", "Gases expand when heated", "Metals conduct electricity"] },
     ar: { idea: "الذرّات كرات صغيرة مصمتة لا تتجزّأ، ولكل عنصر ذرّاته ذات الكتلة المحدّدة.", ex: "قوانين الكيمياء: تتّحد العناصر دائمًا بالنسب الكتلية نفسها (الماء: 8 g أكسجين لكل 1 g هيدروجين).", lim: "لا يقول شيئًا عن داخل الذرّة. واكتشاف جسيم أصغر، الإلكترون، يبيّن أن الذرّة ليست غير قابلة للتجزئة.", q: "أي اكتشاف يبيّن أن ذرّة دالتون ناقصة؟", o: ["جسيمات سالبة تخرج من كل مادة (الإلكترون)", "تتمدّد الغازات حين تُسخَّن", "توصل الفلزات الكهرباء"] } },
-  { k: "thomson", y: "1904", who: "J. J. Thomson", m: "thomson", z: 6,
+  { k: "thomson", y: "1904", who: "J. J. Thomson", whoAr: "جوزيف جون طومسون", m: "thomson", z: 6,
     fr: { idea: "L'atome est une sphère de charge positive dans laquelle sont incrustés les électrons négatifs (le « pudding aux raisins »).", ex: "L'existence des électrons (découverts en 1897) et la neutralité de l'atome.", lim: "Dans l'expérience de la feuille d'or, quelques particules alpha rebondissent : impossible si la charge positive est diluée.", q: "Quelle expérience a réfuté ce modèle ?", o: ["La déviation des particules alpha par une feuille d'or", "La décomposition de la lumière par un prisme", "La pesée des gaz"] },
     en: { idea: "The atom is a sphere of positive charge with negative electrons embedded in it (the “plum pudding”).", ex: "The existence of electrons (discovered in 1897) and the neutrality of the atom.", lim: "In the gold-foil experiment a few alpha particles bounce back: impossible if the positive charge is diluted.", q: "Which experiment refuted this model?", o: ["The scattering of alpha particles by a gold foil", "Splitting light with a prism", "Weighing gases"] },
     ar: { idea: "الذرّة كرة من الشحنة الموجبة تنغرس فيها الإلكترونات السالبة («كعكة الزبيب»).", ex: "وجود الإلكترونات (المكتشفة سنة 1897) وتعادل الذرّة.", lim: "في تجربة صفيحة الذهب ترتدّ بعض جسيمات ألفا: وهذا مستحيل إن كانت الشحنة الموجبة مخفّفة.", q: "أي تجربة دحضت هذا النموذج؟", o: ["انحراف جسيمات ألفا بصفيحة ذهب", "تحليل الضوء بموشور", "وزن الغازات"] } },
-  { k: "rutherford", y: "1911", who: "Ernest Rutherford", m: "rutherford", z: 6,
+  { k: "rutherford", y: "1911", who: "Ernest Rutherford", whoAr: "إرنست رذرفورد", m: "rutherford", z: 6,
     fr: { idea: "Un noyau minuscule, positif et très lourd au centre ; les électrons tournent autour ; l'atome est presque vide.", ex: "Les rebonds rares mais violents des particules alpha (enquête de Rutherford).", lim: "Selon la physique classique, un électron qui tourne doit rayonner et tomber sur le noyau ; et le modèle n'explique pas les raies des spectres.", q: "Quel problème ce modèle ne résout-il pas ?", o: ["La stabilité de l'atome et les raies des spectres", "L'existence du noyau", "La neutralité de l'atome"] },
     en: { idea: "A tiny, positive and very heavy nucleus at the centre; electrons orbit it; the atom is almost empty.", ex: "The rare but violent rebounds of alpha particles (Rutherford investigation).", lim: "According to classical physics, an orbiting electron should radiate and fall into the nucleus; and the model does not explain spectral lines.", q: "Which problem does this model not solve?", o: ["The stability of the atom and the lines in spectra", "The existence of the nucleus", "The neutrality of the atom"] },
     ar: { idea: "نواة صغيرة جدًّا وموجبة وثقيلة في المركز، تدور حولها الإلكترونات، والذرّة شبه فارغة.", ex: "الارتدادات النادرة والعنيفة لجسيمات ألفا (تحقيق رذرفورد).", lim: "وفق الفيزياء الكلاسيكية يجب أن يشعّ الإلكترون الدائر ويسقط على النواة، ولا يفسّر النموذج خطوط الأطياف.", q: "أي مشكلة لا يحلّها هذا النموذج؟", o: ["استقرار الذرّة وخطوط الأطياف", "وجود النواة", "تعادل الذرّة"] } },
-  { k: "bohr", y: "1913", who: "Niels Bohr", m: "bohr", z: 1,
+  { k: "bohr", y: "1913", who: "Niels Bohr", whoAr: "نيلز بور", m: "bohr", z: 1,
     fr: { idea: "Les électrons ne peuvent occuper que certaines orbites, d'énergies bien précises ; ils émettent ou absorbent de la lumière en sautant d'une orbite à l'autre.", ex: "Le spectre de l'hydrogène, raie par raie (enquête de Bohr), et la stabilité de l'atome.", lim: "Il ne marche bien que pour l'hydrogène ; il n'explique pas la structure fine des raies ni les atomes à plusieurs électrons.", q: "Pour quel atome ce modèle donne-t-il des résultats exacts ?", o: ["L'hydrogène", "L'uranium", "Tous les atomes"] },
     en: { idea: "Electrons can only occupy certain orbits with precise energies; they emit or absorb light by jumping between orbits.", ex: "The hydrogen spectrum, line by line (Bohr investigation), and the stability of the atom.", lim: "It only works well for hydrogen; it explains neither the fine structure of the lines nor atoms with several electrons.", q: "For which atom does this model give exact results?", o: ["Hydrogen", "Uranium", "All atoms"] },
     ar: { idea: "لا يمكن للإلكترونات أن تشغل إلا مدارات ذات طاقات محدّدة، وتُصدر الضوء أو تمتصّه بالقفز من مدار إلى آخر.", ex: "طيف الهيدروجين خطًّا خطًّا (تحقيق بور) واستقرار الذرّة.", lim: "لا ينجح جيّدًا إلا مع الهيدروجين، ولا يفسّر البنية الدقيقة للخطوط ولا الذرّات ذات الإلكترونات المتعدّدة.", q: "لأي ذرّة يعطي هذا النموذج نتائج دقيقة؟", o: ["الهيدروجين", "اليورانيوم", "كل الذرّات"] } },
-  { k: "sommerfeld", y: "1916", who: "Arnold Sommerfeld", m: "sommerfeld", z: 1,
+  { k: "sommerfeld", y: "1916", who: "Arnold Sommerfeld", whoAr: "أرنولد زومرفلد", m: "sommerfeld", z: 1,
     fr: { idea: "Bohr perfectionné : les orbites peuvent être des ellipses, d'où de nouveaux nombres pour décrire l'électron.", ex: "Une partie de la structure fine des raies : une même raie est en réalité faite de plusieurs raies très proches.", lim: "Il garde l'image d'une petite bille sur une trajectoire précise, que la mécanique quantique va abandonner.", q: "Comment la science a-t-elle avancé ici ?", o: ["En perfectionnant un modèle existant", "En revenant au modèle de Dalton", "En abandonnant toute notion d'énergie"] },
     en: { idea: "Bohr refined: orbits can be ellipses, which brings new numbers to describe the electron.", ex: "Part of the fine structure of the lines: one line is in fact several very close lines.", lim: "It keeps the picture of a small ball on a precise path, which quantum mechanics will drop.", q: "How did science move forward here?", o: ["By refining an existing model", "By going back to Dalton's model", "By dropping any idea of energy"] },
     ar: { idea: "تحسين لنموذج بور: يمكن أن تكون المدارات إهليلجية، ومن ثَمّ أعداد جديدة لوصف الإلكترون.", ex: "جزء من البنية الدقيقة للخطوط: الخط الواحد هو في الحقيقة عدة خطوط متقاربة جدًّا.", lim: "يحتفظ بصورة كرية صغيرة على مسار محدّد، وهي صورة ستتخلّى عنها ميكانيكا الكم.", q: "كيف تقدّم العلم هنا؟", o: ["بتحسين نموذج موجود", "بالعودة إلى نموذج دالتون", "بالتخلّي عن كل مفهوم للطاقة"] } },
-  { k: "quantum", y: "1926", who: "Schrödinger, Heisenberg, Born", m: "quantum", z: 1,
+  { k: "quantum", y: "1926", who: "Schrödinger, Heisenberg, Born", whoAr: "شرودنغر، هايزنبرغ، بورن", m: "quantum", z: 1,
     fr: { idea: "On ne peut pas suivre l'électron sur une trajectoire : on décrit seulement où il a des chances de se trouver. Plus le nuage est dense, plus la probabilité de présence est grande.", ex: "Tous les atomes, les liaisons chimiques, la forme des molécules, les propriétés du tableau périodique.", lim: "C'est le modèle actuel. Ses images (nuages, orbitales) restent des représentations : personne ne « voit » un électron ainsi.", q: "Que représente le nuage autour du noyau ?", o: ["La probabilité de trouver l'électron à chaque endroit", "La trajectoire exacte de l'électron", "La forme réelle et dure de l'atome"] },
     en: { idea: "The electron cannot be followed along a path: we only describe where it is likely to be. The denser the cloud, the higher the probability of finding it there.", ex: "All atoms, chemical bonds, the shape of molecules, the properties of the periodic table.", lim: "This is today's model. Its pictures (clouds, orbitals) are still representations: nobody “sees” an electron like that.", q: "What does the cloud around the nucleus represent?", o: ["The probability of finding the electron at each place", "The exact path of the electron", "The real, hard shape of the atom"] },
     ar: { idea: "لا يمكن تتبّع الإلكترون على مسار: نصف فقط أين يُحتمَل وجوده. وكلما كانت السحابة أكثف كان احتمال الوجود أكبر.", ex: "كل الذرّات، والروابط الكيميائية، وأشكال الجزيئات، وخصائص الجدول الدوري.", lim: "إنه النموذج الحالي. وصوره (السحب والمَدارات) تبقى تمثيلات: لا أحد «يرى» الإلكترون هكذا.", q: "ماذا تمثّل السحابة حول النواة؟", o: ["احتمال وجود الإلكترون في كل موضع", "المسار الدقيق للإلكترون", "الشكل الحقيقي الصلب للذرّة"] } },
@@ -12734,7 +12864,7 @@ function ModelsJourney({ L, lang, onModel }) {
         ))}
       </div>
       <div className="cq-so-row">
-        <p className="cq-mol-name"><span dir="ltr">{s.y}</span> · {s.who}</p>
+        <p className="cq-mol-name"><span dir="ltr">{s.y}</span> · {lang === "ar" && s.whoAr ? s.whoAr : s.who}</p>
         {s.k === "dalton" ? (
           <svg viewBox="0 0 340 90" className="cq-bc-svg" role="img" aria-label="Dalton">
             <defs><radialGradient id="mj-d" cx="35%" cy="30%"><stop offset="0" stopColor="#f3f6fc" /><stop offset="1" stopColor="#5a6478" /></radialGradient></defs>
@@ -15749,9 +15879,9 @@ export default function ChemistryQuest() {
   const dec = (x) => (lang === "en" ? String(x) : String(x).replace(".", ","));   // virgule décimale en français et en arabe
   const fmtT = (v) => (v === null ? "—" : `${dec(v)} °C`);
   const fmtDens = (v) =>
-    v === null ? "—" : state === "gaz" ? `${dec((v * 1000).toFixed(2))} g/L` : `${dec(v)} g/cm³`;
+    v === null ? "—" : state === "gaz" ? `${dec(+(v * 1000).toPrecision(3))} g/L (0 °C)` : `${dec(v)} g/cm³`;
   const fmtEN = (v) => (v === null ? "—" : dec(v));
-  const whoDisp = who === "Connu depuis l'Antiquité" ? L.antiquity : who;
+  const whoDisp = who === "Connu depuis l'Antiquité" ? L.antiquity : lang === "ar" && ELDISC_AR[Z] ? ELDISC_AR[Z] : who;
   const discovery =
     dy === null ? (whoDisp || "—") : `${dy}${whoDisp ? " · " + whoDisp : ""}`;
 
@@ -15936,6 +16066,7 @@ export default function ChemistryQuest() {
           <div className="cq-eyebrow">{L.eyebrow}</div>
           <h1 className="cq-title" aria-label="Chemistry Quest"><svg className="cq-wm" viewBox={CQ_WORDMARK_VB} aria-hidden="true" dangerouslySetInnerHTML={{ __html: CQ_WORDMARK }} /></h1>
         </div>
+        <div className="cq-head-ctl">
         <div className="cq-lang" role="group" aria-label="Language">
           <button className={"cq-lang-btn" + (lang === "fr" ? " on" : "")}
                   onClick={() => pickLang("fr")}>FR</button>
@@ -15946,6 +16077,7 @@ export default function ChemistryQuest() {
         </div>
         <button type="button" className="cq-lang-btn cq-theme-btn" onClick={() => { thApply(nextTheme); setTheme(nextTheme); }}
                 title={(THM_TXT[lang] || THM_TXT.fr)[theme]} aria-label={(THM_TXT[lang] || THM_TXT.fr)[theme] + " → " + (THM_TXT[lang] || THM_TXT.fr)[nextTheme]}>{THM_ICON[theme]}</button>
+        </div>
       </header>
 
       <p className="cq-lede">{L.lede}</p>
@@ -16248,17 +16380,17 @@ export default function ChemistryQuest() {
           </div>
           <div className="cq-tile">
             <span className="cq-tile-lab">{L.melting}</span>
-            <span className="cq-tile-val">{fmtT(mp)}</span>
+            <span className="cq-tile-val">{mp !== null && ESTIM[Z] && ESTIM[Z].includes("m") ? <>≈ {fmtT(mp)} <small className="cq-tile-note">({ESTIM_TXT[lang] || ESTIM_TXT.fr})</small></> : fmtT(mp)}{SUBLIM[Z] && mp !== null && <small className="cq-tile-note"> {(SUBLIM_TXT[lang] || SUBLIM_TXT.fr).press}</small>}</span>
           </div>
           <div className="cq-tile">
-            <span className="cq-tile-lab">{L.boiling}</span>
+            <span className="cq-tile-lab">{SUBLIM[Z] ? (SUBLIM_TXT[lang] || SUBLIM_TXT.fr).sub : L.boiling}</span>
             <span className="cq-tile-val">{fmtT(bp)}</span>
           </div>
           <div className="cq-tile">
             <span className="cq-tile-lab">{L.density}</span>
-            <span className="cq-tile-val">{fmtDens(dens)}</span>
+            <span className="cq-tile-val">{dens !== null && ESTIM[Z] && ESTIM[Z].includes("d") ? <>≈ {fmtDens(dens)} <small className="cq-tile-note">({ESTIM_TXT[lang] || ESTIM_TXT.fr})</small></> : fmtDens(dens)}</span>
           </div>
-          {IE1[Z - 1] != null && <div className="cq-tile" title="PubChem (NIST)">
+          {IE1[Z - 1] != null && <div className="cq-tile" title="NIST ASD">
             <span className="cq-tile-lab">{(PT_TXT[lang] || PT_TXT.fr).props.ie}</span>
             <span className="cq-tile-val">{(lang === "en" ? String(IE1[Z - 1]) : String(IE1[Z - 1]).replace(".", ","))} eV</span>
           </div>}
@@ -16710,7 +16842,7 @@ const CSS = `
 .cq-id-sym{font-family:'Cormorant Garamond',serif;font-weight:700;
   font-size:52px;line-height:.9;color:var(--cc);
   text-shadow:0 0 22px var(--cc);
-  text-shadow:0 0 22px color-mix(in srgb,var(--cc) 45%,transparent);min-width:64px;}
+  text-shadow:0 0 22px color-mix(in srgb,var(--cc) 45%,transparent);min-width:64px;flex:none;}
 .cq-id-main{flex:1;}
 .cq-id-name{font-family:'Cormorant Garamond',serif;font-size:26px;
   font-weight:600;line-height:1;color:#fff;margin-bottom:7px;}
@@ -16852,6 +16984,7 @@ const CSS = `
 .cq-tile-lab{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;
   color:var(--gold);margin-bottom:3px;}
 .cq-tile-val{font-family:'Space Mono',monospace;font-size:15px;color:#eaf0fb;}
+.cq-tile-note{font-family:'Space Grotesk',sans-serif;font-size:11px;color:var(--muted);}
 .cq-disc{display:flex;flex-direction:column;gap:3px;margin-top:11px;
   padding-top:11px;border-top:1px solid #ffffff0d;font-size:13.5px;color:#cfe0ff;}
 
@@ -16874,7 +17007,7 @@ const CSS = `
 .cq-ctrl-lab{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);}
 .cq-neutron-val{font-family:'Space Mono',monospace;font-size:17px;min-width:30px;
   text-align:center;color:#cfe0ff;}
-.cq-reset{margin-left:auto;background:none;border:none;color:var(--gold);
+.cq-reset{margin-inline-start:auto;min-height:28px;padding:4px 6px;background:none;border:none;color:var(--gold);
   font-size:12px;cursor:pointer;text-decoration:underline;font-family:inherit;}
 .cq-slider-wrap{display:flex;align-items:center;gap:11px;margin-top:4px;}
 .cq-slider{flex:1;-webkit-appearance:none;appearance:none;height:28px;border-radius:4px;
@@ -16915,7 +17048,7 @@ const CSS = `
 .cq-dz-colh{grid-column:1/-1;font-size:12px;color:#E8C778;text-align:center;}
 .cq-dz-p{display:flex;flex-direction:column;align-items:center;padding:6px 2px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff1a;min-width:0;text-align:center;}
 .cq-dz-col.c0 .cq-dz-p{border-color:#b28cff55;}.cq-dz-col.c1 .cq-dz-p{border-color:#5fd39b55;}.cq-dz-col.c2 .cq-dz-p{border-color:#ffb86b55;}
-.cq-dz-sym{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:#fff;line-height:1.1;}
+.cq-dz-sym{font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;color:#fff;line-height:1.25;}
 .cq-dz-nm{font-size:10px;line-height:1.2;color:#c9d3ea;max-width:100%;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word;}
 .cq-dz-v{font-family:'Space Mono',monospace;font-size:9px;color:#9fb0d0;}
 .cq-dz-tbl{overflow-x:auto;}.cq-dz-tbl table{width:100%;border-collapse:collapse;font-size:12px;}
@@ -16924,11 +17057,13 @@ const CSS = `
 @media (max-width:560px){.cq-dz-sm{grid-template-columns:1fr;}.cq-dz-col.c2{grid-template-columns:repeat(3,minmax(0,1fr));}}
 @media (prefers-reduced-motion:reduce){.cq-dz-art,.cq-dz-glu path,.cq-dz-sea>g{animation:none!important;transition:none!important;}}
 /* affichage classe (vidéoprojecteur) */
-html.cq-class .cq-root{zoom:1.25;}
+/* l'agrandissement n'a de sens que sur un grand écran projeté ; sur téléphone il écrasait la mise en page */
+@media (min-width:900px){html.cq-class .cq-root{zoom:1.25;}}
+html.cq-class .cq-root{padding-top:44px;}
 html.cq-class .cq-actions,html.cq-class .cq-lede,html.cq-class .cq-support,html.cq-class .cq-contact,html.cq-class .cq-footer,html.cq-class .cq-carnet,html.cq-class .cq-sp-hint,html.cq-class .cq-resume{display:none!important;}
 html.cq-class .cq-root{--muted:#cbd7ec;}
 html.cq-class.cq-light .cq-root{--muted:#2c3a57;}
-.cq-class-exit{position:fixed;top:8px;inset-inline-end:8px;z-index:60;padding:6px 12px;border-radius:999px;font:500 12px 'Space Grotesk',sans-serif;cursor:pointer;color:#E8C778;background:#0b1430e6;border:1px solid #E8C77866;}
+.cq-class-exit{position:absolute;top:8px;inset-inline-end:8px;z-index:60;padding:6px 12px;border-radius:999px;font:500 12px 'Space Grotesk',sans-serif;cursor:pointer;color:#E8C778;background:#0b1430e6;border:1px solid #E8C77866;}
 /* défi grand écran */
 .cq-cqz-open{width:100%;margin:10px 0 4px;border-color:#E8C77866!important;}
 .cq-cqz-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px;}
@@ -17097,11 +17232,14 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 }
 
 /* bascule de langue */
-.cq-head-txt{flex:1;min-width:0;}
+.cq-head-txt{flex:1 1 120px;min-width:120px;}
+/* sur un écran étroit (ou agrandi), le sélecteur de langue passe à la ligne au lieu d'écraser le titre */
+.cq-header{flex-wrap:wrap;row-gap:8px;}
+.cq-head-ctl{display:flex;align-items:center;gap:13px;flex:none;margin-inline-start:auto;}
 .cq-theme-btn{flex:none;min-height:28px;background:#ffffff0d;border:1px solid #ffffff1a;font-size:15px;line-height:1;min-width:34px;}
 .cq-lang{display:flex;gap:4px;flex:none;background:#ffffff0d;border:1px solid #ffffff1a;
   border-radius:10px;padding:3px;}
-.cq-lang-btn{padding:5px 9px;border-radius:7px;font-family:'Space Grotesk',sans-serif;
+.cq-lang-btn{min-width:28px;padding:5px 9px;border-radius:7px;font-family:'Space Grotesk',sans-serif;
   font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--muted);cursor:pointer;
   background:transparent;border:none;transition:all .15s;}
 .cq-lang-btn.on{color:#1a1304;background:linear-gradient(135deg,#E8C778,#d8b15a);
@@ -17722,11 +17860,12 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-vs-step b{font-family:'Space Mono',monospace;font-size:20px;color:#E8C778;min-width:22px;text-align:center;}
 .cq-vs-step .cq-anim-btn{min-width:40px;font-size:18px;padding:4px 10px;}
 .cq-po-svg{touch-action:pan-y;}
-.cq-po-rot{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:12.5px;color:#c9d3ea;}
-.cq-po-rot input{flex:1;accent-color:#E8C778;}
+.cq-po-rot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:6px 0;font-size:12.5px;color:#c9d3ea;}
+.cq-po-rot>span{flex:0 1 auto;min-width:0;}
+.cq-po-rot input{flex:1 1 110px;min-width:90px;accent-color:#E8C778;}
 .cq-po-rot select{min-height:32px;padding:4px 8px;border-radius:8px;background:#0b1a40;color:#e8eefc;border:1px solid #ffffff2a;font:inherit;font-size:13px;}
 .cq-lw-mols .cq-orb-btn small{opacity:.65;font-size:10px;margin-inline-start:3px;}
-.cq-po-rot b{font-family:'Space Mono',monospace;font-size:12px;color:#E8C778;min-width:62px;text-align:end;}
+.cq-po-rot b{font-family:'Space Mono',monospace;font-size:12px;color:#E8C778;min-width:62px;text-align:end;margin-inline-start:auto;}
 .cq-fm-lon{color:#c9d3ea;background:#9fb1d11c;border:1px solid #9fb1d155;}
 .cq-fm-dip{color:#f2d14a;background:#f2d14a1c;border:1px solid #f2d14a55;}
 .cq-fm-hb{color:#6FD3E8;background:#6FD3E81c;border:1px solid #6FD3E866;}
@@ -17825,8 +17964,8 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-aa-leg{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:11.5px;color:#c9d3ea;margin-bottom:6px;}
 .cq-aa-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;}
 .cq-aa-loc{list-style:none;padding:0;margin:4px 0;display:grid;gap:4px;font-size:12.5px;}
-.cq-aa-loc li{display:flex;justify-content:space-between;gap:8px;padding:5px 8px;border-radius:8px;background:#ffffff08;color:#c9d3ea;}
-.cq-aa-loc b{font-family:'Space Mono',monospace;font-size:11.5px;white-space:nowrap;color:#fff;}
+.cq-aa-loc li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 8px;padding:5px 8px;border-radius:8px;background:#ffffff08;color:#c9d3ea;}
+.cq-aa-loc b{font-family:'Space Mono',monospace;font-size:11.5px;color:#fff;margin-inline-start:auto;text-align:end;}
 .cq-aa-lev{padding-inline-start:20px;display:grid;gap:8px;}
 .cq-aa-lev li{color:#c9d3ea;font-size:13.5px;line-height:1.45;}.cq-aa-lev b{display:block;color:#E8C778;}
 .cq-aa-new{animation:cqAaNew .8s ease-out;}
@@ -17903,10 +18042,10 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-gw-row{display:grid;grid-template-columns:22px minmax(104px,1.3fr) 2fr 58px;align-items:center;gap:8px;padding:4px 6px;border-radius:8px;background:transparent;border:1px solid transparent;color:inherit;font:inherit;font-size:13px;text-align:start;cursor:pointer;}
 .cq-gw-row.on,.cq-gw-row:hover{background:#ffffff0d;border-color:#E8C77855;}
 .cq-gw-oth{cursor:default;opacity:.75;}
-.cq-gw-oth .cq-gw-name{white-space:normal;}
+.cq-gw-oth .cq-gw-name{white-space:normal;display:block;-webkit-line-clamp:unset;}
 .cq-gw-town{pointer-events:none;}.cq-gw-town circle{fill:#fff;}.cq-gw-town text{fill:#fff;font-family:'Space Grotesk',sans-serif;paint-order:stroke;stroke:#0a1734;stroke-width:.35px;}
 .cq-gw-n{color:var(--muted,#aab4cc);font-size:11.5px;}
-.cq-gw-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.cq-gw-name{overflow:hidden;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word;}
 .cq-gw-bar{height:10px;background:#ffffff0a;border-radius:5px;overflow:hidden;}
 .cq-gw-bar i{display:block;height:100%;border-radius:5px;}
 .cq-gw-v{text-align:end;font-family:'Space Mono',monospace;font-size:12px;}
@@ -17996,7 +18135,7 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-m3-bond{stroke:#aab6cf;stroke-width:3.2;stroke-linecap:round;}
 .cq-m3-lbl{fill:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:11px;text-anchor:middle;pointer-events:none;}
 .cq-mol-info{margin-top:10px;}
-.cq-mol-name{margin:0 0 6px;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:#fff;}
+.cq-mol-name{margin:0 0 6px;font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:#fff;overflow-wrap:anywhere;hyphens:auto;}
 .cq-mol-tiles{display:flex;flex-wrap:wrap;gap:8px;}
 .cq-mol-tiles span{display:flex;flex-direction:column;padding:7px 11px;border-radius:10px;background:#ffffff08;border:1px solid #ffffff14;}
 .cq-mol-tiles b{font-family:'Space Mono',monospace;font-size:16px;color:#E8C778;}

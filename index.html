@@ -234,7 +234,7 @@
   /* Chargement : app.js (avec le français) et, pour l'anglais ou l'arabe, le paquet de textes de la langue,
      téléchargés en parallèle et exécutés dans l'ordre. CQV est mis à jour par la construction (build.mjs). */
   (function () {
-    var CQV = "122";
+    var CQV = "126";
     var l = "fr";
     try { var q = (location.search.match(/[?&]l=(fr|en|ar)/) || [])[1]; var st = JSON.parse(localStorage.getItem("cq:v1") || "{}").lang;
       var nl = (navigator.language || "fr").slice(0, 2).toLowerCase();
