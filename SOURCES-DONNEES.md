@@ -61,6 +61,32 @@ Fichier `_source/data/extended.js` ; scripts de vérification livrés dans `audi
 - **Énergies d'ionisation successives** : NIST ASD (via mendeleev), comparées à PeriodicTableJSON ; éléments 1 à 36, au plus 8 valeurs ; une valeur n'est retenue que si les deux concordent à 0,5 % près.
 - **Charge nucléaire effective** : calculée (règles de Slater, 1930), non stockée.
 
+## Points triples et critiques (0.99.28-dev.7, vérifiés le 8 décembre 2026)
+
+Fichier `_source/data/phase.js`, 11 corps simples. Sources comparées : bibliothèque « chemicals » 1.5.2 (C. Bell, licence MIT ; pour les fluides, valeurs des équations d'état de référence du NIST), page Wikipédia « Triple point » et page « Critical points of the elements (data page) » (valeurs du CRC Handbook of Chemistry and Physics). Concordance à 1 % près pour l'azote, l'oxygène, l'argon, le krypton, le xénon ; hydrogène « normal » (13,957 K) ; points de désaccord conservés et affichés : pression critique du néon (2,66 ou 2,76 MPa), pression du point triple du mercure (1,65 × 10⁻⁴ ou 2,67 × 10⁻⁴ Pa) et sa pression critique (172 ou 161 MPa). Pression du point triple de l'arsenic, de l'iode et du radon : une seule source. La bibliothèque « chemicals » donne pour le soufre et le phosphore des points triples manifestement erronés (187,6 K et 139,4 K) : ces éléments ne sont pas retenus. Hélium exclu : pas de point triple solide-liquide-gaz.
+
+## Voyage historique (0.99.28-dev.8, vérifié le 8 décembre 2026)
+
+Les textes des jalons et les valeurs prédites sont dans `chemistry-quest.jsx` (`HI_MS`, `HI_SRC` et `MEN_T`). Chaque jalon affiche ses sources.
+
+| Jalon | Fait retenu | Sources |
+|---|---|---|
+| 1669 | Brand, phosphore, premier découvreur connu d'un élément | Wikipedia « History of the periodic table » |
+| 1789 | Lavoisier : 33 substances simples, dont 23 éléments au sens actuel | Traité élémentaire de chimie (Gutenberg n° 52489) ; table traduite (Le Moyne College) |
+| 1829 | Triades de Döbereiner | RSC « Table formation » ; RSC 2019 |
+| 1858 | Cannizzaro : ensemble cohérent de masses atomiques | RSC 2019 |
+| 1862 | Vis tellurique, un tour = 16 unités | RSC « Table formation » |
+| 1863–1866 | Newlands, loi des octaves | RSC 2019 ; Britannica |
+| 1869–1871 | Tableau ; cases vides ; prédictions détaillées de 1871 (44, 68, 72) ; inversion Te/I | Lente 2019 ; Foundations of Chemistry 2018 ; Purdue |
+| 1875 | Lecoq de Boisbaudran : gallium par spectroscopie, isolé la même année | Britannica ; Linda Hall Library |
+| 1879 | Nilson : scandium ; Cleve reconnaît l'éka-bore et prévient Mendeleïev | Wikipedia « Mendeleev's predicted elements » |
+| 1886 | Winkler : germanium ; mesures publiées en 1887 | Wikipedia « Germanium » (J. prakt. Chem. 36, 1887) |
+| 1894–1898 | Argon (1894), hélium (1895), néon, krypton, xénon (1898) | Davies, Science Progress 2012 ; Science History Institute |
+| 1913 | Moseley : spectres X, numéro atomique ; Co (27) avant Ni (28) | Linda Hall Library ; NIST |
+| 2016 | UICPA, 28 novembre : Nh, Mc, Ts, Og | IUPAC ; Pure Appl. Chem. 88 (2016) 1225 |
+
+Points non retenus faute de source vérifiée : l'histoire de la masse volumique du gallium corrigée sur l'indication de Mendeleïev ; la masse volumique prédite pour l'éka-bore. Les masses volumiques prédites pour l'éka-aluminium (6,0) et l'éka-silicium (5,5) sont de seconde main et restent à confirmer sur l'article de 1871.
+
 ## Journal des modifications des données
 
 Les données des éléments sont dans `_source/data/elements.js`. Le test `tests/data.test.mjs` en calcule l'empreinte : il échoue dès qu'une valeur change. Chaque modification doit être consignée ici (date, élément, propriété, ancienne et nouvelle valeur, source), puis l'empreinte mise à jour dans le test.

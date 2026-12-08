@@ -11,7 +11,7 @@ import jsx from "acorn-jsx";
 import * as walk from "acorn-walk";
 
 const SHARED_MOD = /^\.\/(data|engines)\//;
-export const BOUNDARY = ["LabPanel", "MoleculeLab", "WhatsNew", "ClassQuiz", "StudioPanel", "CarnetPanel"];   // composants chargés à la demande
+export const BOUNDARY = ["LabPanel", "MoleculeLab", "WhatsNewList", "ClassQuiz", "StudioPanel", "CarnetPanel"];   // composants chargés à la demande
 
 const Parser = acorn.Parser.extend(jsx());
 const base = { ...walk.base };

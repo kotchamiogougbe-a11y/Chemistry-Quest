@@ -6,3 +6,5 @@ export * from "./nuclear.js";
 export * from "./kinetics.js";
 export * from "./scale.js";
 export * from "./slater.js";
+export * from "./phase.js";
+export * from "./atomScene.js";

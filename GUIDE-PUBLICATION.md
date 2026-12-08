@@ -45,6 +45,77 @@ Ensuite, à chaque livraison dev : remplacer le contenu de `Chemistry-Quest-beta
 
 Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (calculs scientifiques comparés aux valeurs de référence du NIST et du CODATA), puis les contrôles de mise en page et de fonctionnement hors connexion.
 
+## Nouveautés de la version 0.99.28-dev.9 — « scène atomique, étape 2.1 : fondation » (version de test)
+
+- **Aucun changement visible : c'est voulu.** Les calculs de dessin de l'atome sont sortis du gros bloc d'affichage (`AtomView`) et regroupés dans un module testé, `engines/atomScene.js`. Ces calculs couvrent :
+  - les rayons des couches ;
+  - les orbites de chaque modèle ;
+  - la sphère de Thomson ;
+  - la place des électrons ;
+  - l'empilement des protons et des neutrons.
+- Ce module précise que rayons, inclinaisons et vitesses sont des conventions de dessin. Seuls les nombres d'électrons et de nucléons sont réels.
+- **Preuve que rien n'a changé.** Nouvel outil `audit/atombase.js` : 10 cas (dont des ions et un isotope), × 7 modèles, × français et arabe, soit 140 vues. L'outil enregistre l'image, le dessin complet et les légendes de chaque vue. `audit/atomcmp.py` compare ensuite avant et après : 420 fichiers, 0 différence.
+  - Seule exception : la position des électrons du modèle quantique, tirée au hasard à chaque image, n'est pas comparée.
+  - Pour vérifier que la comparaison est fiable, deux captures de la version 0.99.28-dev.8 ont été comparées entre elles : 0 différence.
+- 7 tests ajoutés (77 au total). Ils vérifient notamment que chaque électron est dessiné une fois et une seule dans tous les modèles. Ils vérifient aussi que l'orbite de Bohr porte le vrai nombre d'électrons de la couche (fer : 2, 8, 14, 2), que l'ellipse de Sommerfeld respecte b/a = (l+1)/n, et que le noyau contient Z protons.
+- Tous les audits habituels : 0 problème.
+  - Un audit des tendances s'est bloqué une fois (arabe, 360 px) pendant l'exécution groupée. Relancé seul, il passe : c'est un raté de l'outil, pas de l'application.
+
+## Nouveautés de la version 0.99.28-dev.8 — « voyage historique et laboratoire de Mendeleïev » (version de test)
+
+- Labo, nouvel onglet 📜 **Histoire** :
+  - **Frise des découvertes** : 13 jalons, de Brand (1669) aux noms de 2016. Chaque jalon a un texte court, les éléments concernés en couleur sur un petit tableau, et ses sources (liens). Le curseur d'année montre combien d'éléments étaient connus.
+  - Les comptes viennent des dates de découverte des fiches. Ils sont présentés comme tels : une date de découverte est souvent discutée.
+  - Les triades de Döbereiner sont recalculées avec les masses actuelles (signalé comme tel). Les inversions tellure/iode et cobalt/nickel sont calculées à partir des masses des fiches.
+  - **Prédire comme Mendeleïev** : pour l'éka-aluminium, l'éka-silicium et l'éka-bore, l'élève coche les voisins connus en 1871. Les voisins découverts après 1871 sont grisés. L'application fait la moyenne de leurs masses et masses volumiques, puis la compare à la prédiction de 1871 et à la valeur actuelle.
+  - La moyenne est présentée comme un modèle d'école, pas comme le calcul de Mendeleïev.
+- Règle suivie : aucune citation, motivation ou circonstance n'est ajoutée au-delà des sources. Rien n'a été ajouté que les sources ne disent pas.
+  - Exemple : la correction par Mendeleïev de la masse volumique du gallium mesurée par Lecoq de Boisbaudran est souvent racontée, mais aucune source vérifiée ne la confirmait. Elle n'est pas dans l'application.
+- Valeurs prédites :
+  - Masses 44, 68, 72 : tableau de 1871, d'après Lente, ChemTexts 2019, et Foundations of Chemistry 2018.
+  - Masses volumiques 6,0 (éka-Al) et 5,5 (éka-Si) : tableaux de Wikipédia, donc de seconde main ; c'est indiqué à l'écran.
+  - Mesure de Winkler (1887) pour le germanium : 5,35 g/cm³.
+  - Masse volumique de l'éka-bore : aucune valeur vérifiée, affichée « pas de valeur vérifiée ».
+- Contrôles : 5 tests ajoutés (70 au total), pour la cohérence entre les dates du texte et celles des fiches. Nouvel outil `audit/hiaudit.js` : chaque jalon, le curseur et les trois cibles ; 0 problème en français, anglais et arabe, de 320 à 1280 px.
+- Performance (`audit/perf.js`, téléphone simulé). Le 8 décembre, la machine de test était plus lente que lors de la mesure de dev.6, donc les deux versions ont été remesurées le même jour :
+
+  | Mesure | 0.99.27 (stable) | 0.99.28-dev.8 |
+  | --- | --- | --- |
+  | Premier chargement, réseau 4G lente | 11,2 s | 7,7 s |
+  | Changement de mode du tableau | 144 ms | 175 ms |
+  | Ouverture du Labo | 1,36 s | 1,49 s |
+
+  Le changement de mode a varié de 166 à 222 ms d'une exécution à l'autre sur cette machine. L'écart avec la version stable est donc à revérifier sur un vrai téléphone. Le module Histoire est dans le fichier des laboratoires et ne pèse pas sur le premier chargement.
+
+## Nouveautés de la version 0.99.28-dev.7 — « diagrammes de phases » (version de test)
+
+- **Module « Phases »** dans le Labo (Phase 3, laboratoire thermique) : diagramme pression–température de 11 corps simples (hydrogène, azote, oxygène, néon, argon, arsenic, krypton, iode, xénon, mercure, radon). On choisit la température et la pression au curseur ou en touchant le diagramme ; l'état (solide, liquide, gaz, fluide supercritique) s'affiche.
+  - Les points marqués sont mesurés : point triple, point critique, fusion et ébullition (ou sublimation) sous 1 atm. Les courbes qui les relient sont calculées (loi de Clausius-Clapeyron) et présentées comme un schéma ; les parties approchées sont en pointillés.
+  - Explication à trois niveaux (collège, lycée, supérieur) ; notes propres à l'iode (il fond sous 1 atm), à l'arsenic (il se sublime : point triple à 3,6 MPa), au mercure et au néon (valeurs divergentes entre sources), et à l'hélium (absent : il n'a pas de point triple solide-liquide-gaz).
+- **Tableau périodique**, mode « État physique » : lien « Et si la pression change ? » vers ce module.
+- Moteur `engines/phase.js` et 7 tests (65 au total) : les courbes passent exactement par les points mesurés ; l'azote est liquide à −196 °C sous 1 atm ; l'iode fond sous 1 atm mais se sublime sous 10 kPa ; l'arsenic n'est jamais liquide sous 1 atm ; l'argon est supercritique à 200 K et 6 MPa.
+- Cache : `chemistry-quest-v133`.
+
+## Nouveautés de la version 0.99.28-dev.6 — « comparateur complété, mesure de performance » (version de test)
+
+- **Comparateur** : troisième vue « Courbe selon Z » (la propriété pour les éléments 1 à 86, les éléments choisis mis en évidence) ; **note** saisie par l'utilisateur, affichée sur le graphique et incluse dans les exports ; **export SVG** en plus du PNG ; chaque image exportée porte une ligne de crédit (Chemistry Quest, adresse, date).
+- **Fiche d'élément** : bouton « Comparer avec d'autres éléments », qui ouvre le comparateur avec l'élément et son voisin du dessous dans le même groupe.
+- **Démarrage allégé** : le bouton « Nouveautés » du pied de page suffisait à télécharger tous les laboratoires (≈ 940 Ko) dès l'ouverture de l'application. Seule la liste des nouveautés est maintenant chargée, au moment où on l'ouvre. Données téléchargées au démarrage : 1 885 Ko → 948 Ko. Les laboratoires restent disponibles hors connexion (la copie hors connexion les télécharge en arrière-plan).
+- **Tableau périodique** : la valeur et le statut de chaque case sont calculés une fois par propriété, et non plus à chaque affichage.
+- **Mesure de performance** sur un téléphone d'entrée de gamme simulé (`audit/perf.js` : processeur ralenti 6 fois, écran 360 px, réseau 4G lente à 1,6 Mbit/s, sans la copie hors connexion ; médiane de 3 essais). Ce n'est pas une mesure sur un vrai appareil.
+
+| Mesure | 0.99.27 (stable) | 0.99.28-dev.6 |
+| --- | --- | --- |
+| Premier chargement, réseau 4G lente | 10,4 s | 6,5 s |
+| Changement de mode du tableau périodique | 87 ms | 88 ms |
+| Mode « État physique » | 116 ms | 135 ms |
+| Images par seconde, écran d'accueil | 60 | 60 |
+| Ouverture du Labo (réseau rapide) | 0,95 s | 0,94 s |
+| Module Tendances / Comparer | — | 0,41 s / 0,62 s |
+
+  Mesures sans compression : GitHub Pages compresse les fichiers, le chargement réel sera plus court.
+- Cache : `chemistry-quest-v132`.
+
 ## Nouveautés de la version 0.99.28-dev.5 — « comparateur » (version de test)
 
 - **Module « Comparer »** dans le Labo : de 2 à 4 éléments (exemples prêts : groupe 1, halogènes, période 3, groupe 14).

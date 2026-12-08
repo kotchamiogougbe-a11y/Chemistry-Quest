@@ -4,8 +4,9 @@ import PROT from "./proteins.json";   // protéines réelles (Protein Data Bank,
 import WORLD from "./world110.json";   // carte du monde (Natural Earth 1:110m, domaine public), projection Natural Earth, générée par scratch/geo/gen.mjs
 import { ELDATA, IE1, RVDW, ESTIM, SUBLIM, dataStatus, NO_STD_W } from "./data/elements.js";
 import { valueMeta, successiveIE } from "./data/metadata.js";
-import { EA, EA_S, RCOV } from "./data/extended.js";   // affinité électronique, rayon covalent (vérifiés le 8 décembre 2026)   // fiche de métadonnées par valeur (origine, confiance, conditions, source, historique)   // données des éléments et leur statut (mesuré, estimé, prédit, modèle)
-import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
+import { EA, EA_S, RCOV } from "./data/extended.js";
+import { PHASE } from "./data/phase.js";   // points triples et critiques (vérifiés le 8 décembre 2026)   // affinité électronique, rayon covalent (vérifiés le 8 décembre 2026)   // fiche de métadonnées par valeur (origine, confiance, conditions, source, historique)   // données des éléments et leur statut (mesuré, estimé, prédit, modèle)
+import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
 
 /* =========================================================================
    CHEMISTRY QUEST — Le Constructeur d'Atomes (Module 1 · Royaume de la Matière)
@@ -399,6 +400,15 @@ const META_TXT = {
     rev: "قيست بتصوير سرعة الإلكترونات: قد يستلزم اكتشاف عام 2025 مراجعتها.", ien: "طاقات التأيّن المتتالية (NIST؛ —: المرجعان مختلفان)" },
 };
 const META_PROPS = ["mass", "en", "melt", "boil", "dens", "ie", "ea", "rcov", "rad", "year"];
+function WhatsNew({ L, lang }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="cq-fb">
+      <button type="button" className="cq-fb-btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>✨ {L.wnBtn}</button>
+      {open && <WhatsNewList L={L} lang={lang} />}
+    </div>
+  );
+}
 function SheetMeta({ Z, lang }) {
   const T = META_TXT[lang] || META_TXT.fr, P = (PT_TXT[lang] || PT_TXT.fr).props, l3 = (o) => (o ? o[lang] || o.fr : null);
   const num = (v) => (v == null ? T.none : typeof v === "number" ? (lang === "en" ? String(+v.toPrecision(6)) : String(+v.toPrecision(6)).replace(".", ",")) : String(v));
@@ -890,6 +900,7 @@ const NENV_TXT = {
   en: { btn: "Nucleus envelope", note: "This coloured disc is not a real part of the atom: it only marks where the nucleus is, and its colour recalls the element's family. The real nucleus has no envelope: it is made only of protons and neutrons packed together. Its radius is about 1.2 × A^(1/3) femtometres (A = number of nucleons)." },
   ar: { btn: "غلاف النواة", note: "هذا القرص الملوّن ليس جزءًا حقيقيًّا من الذرّة: إنه يشير فقط إلى موضع النواة، ولونه يذكّر بعائلة العنصر. ليس للنواة الحقيقية غلاف: فهي تتكوّن فقط من بروتونات ونيوترونات متراصّة. يبلغ نصف قطرها نحو 1,2 × A^(1/3) فمتومتر (A = عدد النوكليونات)." },
 };
+const subColorOf = (l) => SUB[l].c;   // couleur de dessin d'une sous-couche (s, p, d, f)
 function AtomView({ Z, neutrons, charge = 0, color, lang }) {
   const L = I18N[lang];
   const protons = Z;
@@ -925,114 +936,14 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
   const cloud = useMemo(() => (model === "orbital" ? orbitalCloud(orbN, orbL, curM, 2400) : null), [model, orbN, orbL, curM]);
   const orbRefs = useRef([]);
   // Rayon de chaque COUCHE n (modèles de Bohr, Sommerfeld, quantique)
-  const shellR = useMemo(() => {
-    const ns = [...new Set(subs.map((s) => s.n))].sort((a, b) => a - b);
-    const map = {};
-    ns.forEach((n, i) => { map[n] = ns.length > 1 ? 64 + (i * 148) / (ns.length - 1) : 110; });
-    return map;
-  }, [subs]);
+  const shellR = useMemo(() => shellRadii(subs), [subs]);
   // Modèle de Thomson : sphère positive, électrons rangés en anneaux à l'intérieur
-  const thomson = useMemo(() => {
-    const caps = [1, 6, 12, 18, 24, 30, 36, 42];
-    const rings = [];
-    let left = totalE;
-    for (let k = 0; left > 0 && k < caps.length; k++) { const c = Math.min(caps[k], left); rings.push(c); left -= c; }
-    const Rp = 95 + 70 * Math.min(1, Z / 60);
-    const pts = [];
-    rings.forEach((c, k) => {
-      const rk = rings.length === 1 ? 0 : (Rp * 0.86 * k) / (rings.length - 0.5);
-      for (let j = 0; j < c; j++) {
-        const a = (2 * Math.PI * j) / c + k * 0.3;
-        pts.push({ x: rk * Math.cos(a), y: rk * Math.sin(a) });
-      }
-    });
-    let plus = "";
-    const golden = Math.PI * (3 - Math.sqrt(5));
-    for (let k = 0; k < 26; k++) {
-      const r = Rp * 0.9 * Math.sqrt((k + 0.5) / 26), a = k * golden;
-      const x = r * Math.cos(a), y = r * Math.sin(a);
-      plus += `M${(x - 3).toFixed(1)} ${y.toFixed(1)}h6M${x.toFixed(1)} ${(y - 3).toFixed(1)}v6`;
-    }
-    return { Rp, pts, plus };
-  }, [totalE, Z]);
+  const thomson = useMemo(() => thomsonLayout(totalE, Z), [totalE, Z]);
 
   // Orbites selon le modèle choisi (a = demi-grand axe, b = demi-petit axe, c = décalage du foyer)
-  const orbits = useMemo(() => {
-    if (!subs.length) return [];
-    if (model === "bohr") {
-      const ns = [...new Set(subs.map((s) => s.n))].sort((a, b) => a - b);
-      return ns.map((n, i) => {
-        const R = shellR[n];
-        return { count: subs.filter((s) => s.n === n).reduce((t, s) => t + s.count, 0), n, l: 0,
-                 a: R, b: R, c: 0, sinAx: 0, cosAx: 1, ay0: 0, ay: 0, flat: true,
-                 espeed: 0.7 / (1 + i * 0.45), color: "#9AD8FF", path: true };
-      });
-    }
-    if (model === "sommerfeld") {
-      return subs.map((s, i) => {
-        // excentricité de Sommerfeld : b/a = k/n avec k = l + 1 ; le point le plus éloigné reste près de la couche
-        const kn = (s.l + 1) / s.n, e = Math.sqrt(Math.max(0, 1 - kn * kn));
-        const a = shellR[s.n] / (1 + 0.85 * e), b = a * kn, ax = 1.18 - Math.min(i, 7) * 0.05;
-        return { count: s.count, n: s.n, l: s.l, a, b, c: a * e,
-                 sinAx: Math.sin(ax), cosAx: Math.cos(ax), ay0: i * 0.9, ay: 0.05 + (i % 4) * 0.02,
-                 espeed: 0.6 / (1 + i * 0.16), color: SUB[s.l].c, path: true };
-      });
-    }
-    if (model === "rutherford") {
-      const arr = [];
-      for (let e = 0; e < totalE; e++) {
-        const a = 72 + 140 * ((e * 0.6180339887 + 0.1) % 1), ax = (e * 2.3999) % Math.PI;
-        arr.push({ count: 1, n: 0, l: 0, a, b: a, c: 0, sinAx: Math.sin(ax), cosAx: Math.cos(ax),
-                   ay0: e * 1.7, ay: 0.06, espeed: 0.45 + ((e * 0.37) % 1) * 0.5,
-                   color: "#BFE6FF", path: totalE <= 40 });
-      }
-      return arr;
-    }
-    if (model !== "edu") return []; // Thomson, quantique et orbitales : pas d'orbites
-    // Vue pédagogique : un anneau par SOUS-COUCHE (s, p, d, f), regroupés par couche et espacés
-    const big = 26, small = 12;     // grand écart entre couches, petit entre sous-couches
-    let raw = 0, prevN = subs[0].n;
-    const r0 = subs.map((s, i) => {
-      if (i > 0) raw += (s.n !== prevN ? big : small);
-      prevN = s.n;
-      return raw;
-    });
-    const inner = 64, budget = 212; // anneau interne toujours hors du noyau
-    const spread = Math.max(1, r0[r0.length - 1]);
-    const scale = Math.min(1, (budget - inner) / spread);
-    return subs.map((s, i) => {
-      const R = inner + r0[i] * scale;
-      const ax = 1.18 - Math.min(i, 7) * 0.05; // inclinaison du plan
-      return {
-        count: s.count, n: s.n, l: s.l, a: R, b: R, c: 0,
-        sinAx: Math.sin(ax), cosAx: Math.cos(ax),
-        ay0: i * 0.7, ay: 0.14 + (i % 5) * 0.03,
-        espeed: 0.6 / (1 + i * 0.16), color: SUB[s.l].c, path: true,
-      };
-    });
-  }, [subs, model, shellR, totalE]);
+  const orbits = useMemo(() => orbitsFor(model, subs, shellR, totalE, subColorOf), [subs, model, shellR, totalE]);
 
-  const electronsMeta = useMemo(() => {
-    const list = [];
-    if (model === "orbital") return list;   // le nuage de l'orbitale remplace les électrons
-    if (model === "thomson") {
-      thomson.pts.forEach((p) => list.push({ kind: "th", n: 0, x0: p.x, y0: p.y, color: "#8FD0FF" }));
-      return list;
-    }
-    if (model === "quantum") {
-      subs.forEach((s) => {
-        for (let j = 0; j < s.count; j++) list.push({ kind: "q", n: s.n, R: shellR[s.n], color: SUB[s.l].c, qx: 0, qy: 0, qz: 0 });
-      });
-      return list;
-    }
-    orbits.forEach((o, oi) => {
-      for (let j = 0; j < o.count; j++) {
-        list.push({ kind: "o", oi, n: o.n, color: o.color,
-                    base: (j / o.count) * Math.PI * 2 + (model === "rutherford" ? oi * 2.1 : 0), speed: o.espeed });
-      }
-    });
-    return list;
-  }, [orbits, model, thomson, subs, shellR]);
+  const electronsMeta = useMemo(() => electronLayout(model, { orbits, thomson, subs, shellR, subColor: subColorOf }), [orbits, model, thomson, subs, shellR]);
   const haloColors = useMemo(() => [...new Set(electronsMeta.map((m) => m.color))], [electronsMeta]);
   const shellList = useMemo(() => Object.keys(shellR).map(Number).sort((a, b) => a - b), [shellR]);
 
@@ -1066,26 +977,7 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
   const focal = 440; // perspective compacte → noyau structuré et contenu
 
   // Nucléons remplissant le VOLUME d'une sphère (cœur compact), pas seulement la surface
-  const nucleus = useMemo(() => {
-    const total = protons + neutrons;
-    // noyau compact : nucléons serrés (compacité ≈ 0,62), comme dans un vrai noyau, au lieu d'une boule clairsemée
-    const pk = Math.max(0.6, Math.cbrt(total / 0.62) - 0.55), target = Math.min(46, 12 + Math.cbrt(total) * 6.5);
-    const dotR = clamp(target / pk, 2.2, 9), sphereR = Math.max(dotR * 0.6, dotR * pk);
-    const pts = [];
-    let pc = 0;
-    for (let k = 0; k < total; k++) {
-      const rr = Math.cbrt((k + 0.5) / total);          // densité uniforme dans le volume
-      // direction : suite R2 (faible écart), indépendante du rayon → boule pleine et régulière
-      const y = 1 - 2 * ((0.5 + k * 0.7548776662) % 1);
-      const s = Math.sqrt(Math.max(0, 1 - y * y));
-      const phi = 2 * Math.PI * ((0.5 + k * 0.5698402910) % 1);
-      const want = Math.round(((k + 1) * protons) / total);
-      const isProton = want > pc;
-      if (isProton) pc++;
-      pts.push({ x: rr * s * Math.cos(phi), y: rr * y, z: rr * s * Math.sin(phi), p: isProton });
-    }
-    return { pts, sphereR, dotR, coreR: sphereR * (focal / (focal - sphereR)) + dotR * 1.6 + 3 };
-  }, [protons, neutrons]);
+  const nucleus = useMemo(() => nucleusPacking(protons, neutrons, focal), [protons, neutrons]);
 
   // Molette = zoom (écouteur natif non passif)
   useEffect(() => {
@@ -1855,7 +1747,7 @@ const PT_TXT = {
   fr: { prop: "Colorer selon :", props: { fam: "Familles", block: "Blocs s, p, d, f", mass: "Masse atomique", shells: "Couches électroniques occupées", en: "Électronégativité (Pauling)", ie: "Énergie de première ionisation", ea: "Affinité électronique", rcov: "Rayon covalent", rad: "Rayon atomique (van der Waals)", dens: "Masse volumique", melt: "Température de fusion", boil: "Température d'ébullition", state: "État physique", radio: "Radioactivité", year: "Année de découverte" },
     na: "pas de valeur", stAt: "État à {t} (sous 1 atm)", st: { s: "solide", l: "liquide", g: "gaz", u: "inconnu" }, yrAt: "Éléments connus en {y}", anti: "connu depuis l'Antiquité", logN: "échelle logarithmique",
     src: "Valeurs des fiches de l'application. La disponibilité des données est évaluée élément par élément : une case hachurée n'a pas de valeur ; une case à bord pointillé marquée ≈ a une valeur estimée ou prédite, laissée hors de l'échelle de couleurs sauf si tu l'y inclus.",
-    incl: "Inclure les valeurs estimées, prédites ou contestées", vals: "Afficher les valeurs", est: "valeur estimée, prédite ou contestée (≈)", unitL: "Unité :", tIn: "Température", pre: "Repères :", preK: ["zéro absolu", "glace fondante", "pièce", "eau bouillante"],
+    incl: "Inclure les valeurs estimées, prédites ou contestées", phLink: "Et si la pression change ? Diagrammes de phases", vals: "Afficher les valeurs", est: "valeur estimée, prédite ou contestée (≈)", unitL: "Unité :", tIn: "Température", pre: "Repères :", preK: ["zéro absolu", "glace fondante", "pièce", "eau bouillante"],
     stCnt: "{n}, dont {e} d'après une valeur estimée", stTag: { s: "S", l: "L", g: "G", u: "?" }, radio: { st: "au moins un isotope stable", ra: "tous les isotopes radioactifs" }, shellsN: "{n} couches",
     shellsNote: "Couches occupées dans l'état fondamental de l'atome neutre (configuration électronique). En général égal à la période ; exception : le palladium (4d¹⁰ 5s⁰) n'occupe que 4 couches mais se trouve en période 5. Au-delà de Z = 103, configurations prédites par le calcul.",
     eaNote: "Affinité électronique en phase gazeuse. Case hachurée : pas d'anion stable (affinité négative : gaz nobles, béryllium, azote, magnésium…) ou aucune donnée. ≈ : valeur estimée, prédite, ou mesure récente contestée.", rcovNote: "Rayon covalent de liaison simple (Cordero et al., 2008). Le néon, l'hélium, l'argon et le francium n'ont pas de composé permettant une mesure : valeurs estimées.", unb: "pas d'anion stable (affinité négative)",
@@ -1865,7 +1757,7 @@ const PT_TXT = {
   en: { prop: "Colour by:", props: { fam: "Families", block: "s, p, d, f blocks", mass: "Atomic mass", shells: "Occupied electron shells", en: "Electronegativity (Pauling)", ie: "First ionisation energy", ea: "Electron affinity", rcov: "Covalent radius", rad: "Atomic radius (van der Waals)", dens: "Density", melt: "Melting point", boil: "Boiling point", state: "State of matter", radio: "Radioactivity", year: "Year of discovery" },
     na: "no value", stAt: "State at {t} (at 1 atm)", st: { s: "solid", l: "liquid", g: "gas", u: "unknown" }, yrAt: "Elements known in {y}", anti: "known since Antiquity", logN: "logarithmic scale",
     src: "Values from the app's element sheets. Data availability is assessed element by element: a hatched cell has no value; a cell with a dotted border marked ≈ has an estimated or predicted value, kept out of the colour scale unless you include it.",
-    incl: "Include estimated, predicted or disputed values", vals: "Show values", est: "estimated, predicted or disputed value (≈)", unitL: "Unit:", tIn: "Temperature", pre: "Landmarks:", preK: ["absolute zero", "melting ice", "room", "boiling water"],
+    incl: "Include estimated, predicted or disputed values", phLink: "What if the pressure changes? Phase diagrams", vals: "Show values", est: "estimated, predicted or disputed value (≈)", unitL: "Unit:", tIn: "Temperature", pre: "Landmarks:", preK: ["absolute zero", "melting ice", "room", "boiling water"],
     stCnt: "{n}, {e} of them from an estimated value", stTag: { s: "S", l: "L", g: "G", u: "?" }, radio: { st: "at least one stable isotope", ra: "all isotopes radioactive" }, shellsN: "{n} shells",
     shellsNote: "Shells occupied in the ground state of the neutral atom (electron configuration). Usually equal to the period; exception: palladium (4d¹⁰ 5s⁰) occupies only 4 shells but sits in period 5. Beyond Z = 103, configurations are predicted by calculation.",
     eaNote: "Gas-phase electron affinity. Hatched cell: no stable anion (negative affinity: noble gases, beryllium, nitrogen, magnesium…) or no data. ≈: estimated or predicted value, or disputed recent measurement.", rcovNote: "Single-bond covalent radius (Cordero et al., 2008). Neon, helium, argon and francium have no compound allowing a measurement: estimated values.", unb: "no stable anion (negative affinity)",
@@ -1875,7 +1767,7 @@ const PT_TXT = {
   ar: { prop: "التلوين حسب:", props: { fam: "العائلات", block: "الفئات s وp وd وf", mass: "الكتلة الذرّية", shells: "الطبقات الإلكترونية المشغولة", en: "الكهرسلبية (بولنغ)", ie: "طاقة التأيّن الأولى", ea: "الألفة الإلكترونية", rcov: "نصف القطر التساهمي", rad: "نصف القطر الذرّي (فان دير فالس)", dens: "الكتلة الحجمية", melt: "درجة الانصهار", boil: "درجة الغليان", state: "الحالة الفيزيائية", radio: "النشاط الإشعاعي", year: "سنة الاكتشاف" },
     na: "لا قيمة", stAt: "الحالة عند {t} (تحت 1 ضغط جوي)", st: { s: "صلب", l: "سائل", g: "غاز", u: "غير معروف" }, yrAt: "العناصر المعروفة سنة {y}", anti: "معروفة منذ العصور القديمة", logN: "سلّم لوغاريتمي",
     src: "قيم من بطاقات العناصر في التطبيق. يُقيَّم توفّر البيانات عنصرًا عنصرًا: الخانة المخطّطة لا قيمة لها؛ والخانة ذات الإطار المنقّط والمعلَّمة بـ ≈ قيمتها تقديرية أو متنبَّأ بها، وتبقى خارج سلّم الألوان ما لم تُدرِجها.",
-    incl: "إدراج القيم التقديرية والمتنبَّأ بها والمتنازَع فيها", vals: "إظهار القيم", est: "قيمة تقديرية أو متنبَّأ بها أو متنازَع فيها (≈)", unitL: "الوحدة:", tIn: "درجة الحرارة", pre: "معالم:", preK: ["الصفر المطلق", "انصهار الجليد", "حرارة الغرفة", "غليان الماء"],
+    incl: "إدراج القيم التقديرية والمتنبَّأ بها والمتنازَع فيها", phLink: "وماذا لو تغيّر الضغط؟ مخطّطات الأطوار", vals: "إظهار القيم", est: "قيمة تقديرية أو متنبَّأ بها أو متنازَع فيها (≈)", unitL: "الوحدة:", tIn: "درجة الحرارة", pre: "معالم:", preK: ["الصفر المطلق", "انصهار الجليد", "حرارة الغرفة", "غليان الماء"],
     stCnt: "{n}، منها {e} وفق قيمة تقديرية", stTag: { s: "ص", l: "س", g: "غ", u: "؟" }, radio: { st: "نظير مستقرّ واحد على الأقل", ra: "كل النظائر مشعّة" }, shellsN: "{n} طبقات",
     shellsNote: "الطبقات المشغولة في الحالة الأساسية للذرّة المتعادلة (التوزيع الإلكتروني). تساوي الدورة عادةً؛ باستثناء البلاديوم (4d¹⁰ 5s⁰) الذي لا يشغل إلا 4 طبقات مع أنه في الدورة 5. بعد Z = 103 التوزيعات متنبَّأ بها بالحساب.",
     eaNote: "الألفة الإلكترونية في الطور الغازي. الخانة المخطّطة: لا أيون سالب مستقرّ (ألفة سالبة: الغازات النبيلة، البيريليوم، النيتروجين، المغنيسيوم…) أو لا بيانات. ≈: قيمة تقديرية أو متنبَّأ بها، أو قياس حديث متنازَع فيه.", rcovNote: "نصف القطر التساهمي للرابطة الأحادية (Cordero وآخرون، 2008). النيون والهيليوم والأرغون والفرانسيوم ليست لها مركّبات تتيح القياس: قيم تقديرية.", unb: "لا أيون سالب مستقرّ (ألفة سالبة)",
@@ -1918,7 +1810,7 @@ PT.H = PT.lab + 9 * PT.cell + PT.sp + 10 * PT.gap + 2 * PT.pad;
 const ptRow = (r) => (r <= 7 ? r + 1 : r + 2);
 // centre d'une case (coordonnées du tableau non zoomé), pour recentrer et pour la mini-carte
 const ptCenter = (z) => { const p = gridPos(z), r = ptRow(p.r), st = PT.pad + PT.lab + PT.gap; const y = r <= 9 ? st + (r - 2) * (PT.cell + PT.gap) : st + 7 * (PT.cell + PT.gap) + PT.sp + PT.gap + (r - 10) * (PT.cell + PT.gap); return { x: PT.pad + PT.lab + PT.gap + (p.c - 1) * (PT.cell + PT.gap) + PT.cell / 2, y: y + PT.cell / 2 }; };
-function PeriodicTable({ Z, onPick, lang }) {
+function PeriodicTable({ Z, onPick, lang, onNav }) {
   const T = PT_TXT[lang] || PT_TXT.fr;
   const outer = useRef(null), inner = useRef(null), vrect = useRef(null);
   const V = useRef({ s: 1, s0: 1, tx: 0, ty: 0, wv: 0, hv: 0, ptrs: new Map(), pinch: null, drag: null, moved: false, lastTap: 0 });
@@ -1927,8 +1819,11 @@ function PeriodicTable({ Z, onPick, lang }) {
   const [prop, setProp] = useState("fam"), [tC, setTC] = useState(25), [yr, setYr] = useState(2026);
   const [incl, setIncl] = useState(false), [vals, setVals] = useState(false), [tu, setTu] = useState("C");
   // échelle de couleurs : valeurs mesurées (et modèles) seulement, sauf si l'utilisateur inclut estimations et prédictions
+  // valeur et statut de chaque case, calculés une fois par propriété (et non à chaque rendu de case)
+  const cellData = useMemo(() => (PT_PROPS[prop] ? ELEMENTS.map((_, i) => ({ v: ptVal(i + 1, prop), st: ptSt(i + 1, prop) })) : null), [prop]);
+  const hasEst = !!cellData && cellData.some((c) => c.v != null && ptEst(c.st));
   const range = useMemo(() => { if (!PT_PROPS[prop]) return null;
-    return makeScale(ELEMENTS.map((_, i) => { const z = i + 1, v = ptVal(z, prop); return v != null && (incl || !ptEst(ptSt(z, prop))) ? v : null; }), { log: !!PT_PROPS[prop].log }); }, [prop, incl]);
+    return makeScale(cellData.map((c) => (c.v != null && (incl || !ptEst(c.st)) ? c.v : null)), { log: !!PT_PROPS[prop].log }); }, [prop, incl, cellData]);
   const tShow = (c) => { const v = tu === "K" ? cToK(c) : tu === "F" ? cToF(c) : c, r = Math.round(v * 100) / 100; return (lang === "en" ? String(r) : String(r).replace(".", ",")) + (tu === "K" ? " K" : " °" + tu); };
   const tFrom = (x) => (tu === "K" ? kToC(x) : tu === "F" ? fToC(x) : x);
   const tTo = (c) => Math.round((tu === "K" ? cToK(c) : tu === "F" ? cToF(c) : c) * 100) / 100;
@@ -1938,8 +1833,8 @@ function PeriodicTable({ Z, onPick, lang }) {
     if (prop === "block") { const b = blockOf(z); return { c: PT_BLOCK_C[b], dark: b === "p", tag: b }; }
     if (prop === "radio") { const r = isRadio(z) ? "ra" : "st"; return { c: PT_RADIO_C[r], dark: true, tag: r === "ra" ? "☢" : "" }; }
     if (!range) return { c: CATS[catOf(z)].c };
-    const v = ptVal(z, prop); if (v == null) return prop === "year" ? { c: "#c9a44c", dark: true } : { c: "#2a3350", na: true };
-    const est = ptEst(ptSt(z, prop)); if (est && !incl) return { c: "#3a4468", est: true };
+    const { v, st } = cellData[z - 1]; if (v == null) return prop === "year" ? { c: "#c9a44c", dark: true } : { c: "#2a3350", na: true };
+    const est = ptEst(st); if (est && !incl) return { c: "#3a4468", est: true };
     const t = range.t(v); return { c: viridis(t), dark: t > 0.62, est };
   };
   // valeur courte affichée dans la case (option « Afficher les valeurs ») : 3 chiffres significatifs, sans unité
@@ -2034,7 +1929,7 @@ function PeriodicTable({ Z, onPick, lang }) {
         <select id="cq-pt-prop" value={prop} onChange={(e) => setProp(e.target.value)}>{Object.entries(T.props).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
       {range && <div className="cq-pt-opts">
         <label className="cq-pt-chk"><input type="checkbox" checked={vals} onChange={(e) => setVals(e.target.checked)} /> {T.vals}</label>
-        {ELEMENTS.some((_, i) => ptVal(i + 1, prop) != null && ptEst(ptSt(i + 1, prop))) && <label className="cq-pt-chk"><input type="checkbox" checked={incl} onChange={(e) => setIncl(e.target.checked)} /> {T.incl}</label>}
+        {hasEst && <label className="cq-pt-chk"><input type="checkbox" checked={incl} onChange={(e) => setIncl(e.target.checked)} /> {T.incl}</label>}
       </div>}
       {prop === "state" && <div className="cq-pt-slider">
         <div className="cq-pt-trow"><label htmlFor="cq-pt-t">{T.stAt.split("{t}")[0]}<bdi dir="ltr">{tShow(tC)}</bdi>{T.stAt.split("{t}")[1]}</label>
@@ -2042,6 +1937,7 @@ function PeriodicTable({ Z, onPick, lang }) {
         <input id="cq-pt-t" dir="ltr" type="range" min="-273.15" max="4000" step="0.05" value={tC} onChange={(e) => setTC(+e.target.value)} />
         <div className="cq-pt-trow"><label className="cq-pt-tin">{T.tIn} <input type="number" inputMode="decimal" step="any" value={tTo(tC)} min={tTo(-273.15)} max={tTo(4000)} onChange={(e) => { const x = parseFloat(e.target.value); if (Number.isFinite(x)) setTC(Math.max(-273.15, Math.min(4000, tFrom(x)))); }} dir="ltr" /> <span dir="ltr">{tu === "K" ? "K" : "°" + tu}</span></label></div>
         <div className="cq-legend"><span className="cq-orb-lab">{T.pre}</span>{[-273.15, 0, 25, 100].map((c, i) => <button key={c} type="button" className={"cq-leg-item" + (tC === c ? " on" : "")} aria-pressed={tC === c} onClick={() => setTC(c)}>{T.preK[i]}</button>)}</div>
+        {onNav && <p className="cq-pt-note"><button type="button" className="cq-link-chip" onClick={() => onNav({ space: "labo", lab: { which: "phase" } })}>🌡 {T.phLink}</button></p>}
         <div className="cq-legend">{["s", "l", "g", "u"].map((k) => { const zs = ELEMENTS.map((_, i) => i + 1).filter((z) => ptState(z, tC) === k), e = zs.filter((z) => ptStateEst(z, tC)).length;
           return <span key={k} className="cq-leg-item"><i style={{ background: PT_STATE_C[k] }} /><b className="cq-leg-tag">{T.stTag[k]}</b> {T.st[k]} ({e ? T.stCnt.replace("{n}", zs.length).replace("{e}", e) : zs.length})</span>; })}</div></div>}
       {prop === "block" && <div className="cq-pt-scale"><div className="cq-legend">{["s", "p", "d", "f"].map((b) => <span key={b} className="cq-leg-item"><i style={{ background: PT_BLOCK_C[b] }} /><b dir="ltr">{b}</b> ({ELEMENTS.filter((_, i) => blockOf(i + 1) === b).length})</span>)}</div><p className="cq-pt-note">{T.blockNote}</p></div>}
@@ -2051,7 +1947,7 @@ function PeriodicTable({ Z, onPick, lang }) {
         <div className="cq-pt-grad" style={{ background: `linear-gradient(90deg,${[0, 0.25, 0.5, 0.75, 1].map(viridis).join(",")})` }} />
         <div className="cq-pt-ends" dir="ltr"><span>{(+range.lo.toPrecision(3)).toString().replace(".", lang === "en" ? "." : ",")} {PT_PROPS[prop].unit}</span>{PT_PROPS[prop].log && <em>{T.logN}</em>}<span>{(+range.hi.toPrecision(4)).toString().replace(".", lang === "en" ? "." : ",")} {PT_PROPS[prop].unit}</span></div>
         <div className="cq-legend"><span className="cq-leg-item"><i className={prop === "year" ? "" : "cq-leg-na"} style={prop === "year" ? { background: "#c9a44c" } : undefined} />{prop === "year" ? T.anti : T.na}</span>
-          {ELEMENTS.some((_, i) => ptVal(i + 1, prop) != null && ptEst(ptSt(i + 1, prop))) && <span className="cq-leg-item"><i className="cq-leg-est" />{T.est}</span>}</div>
+          {hasEst && <span className="cq-leg-item"><i className="cq-leg-est" />{T.est}</span>}</div>
         {PT_PROPS[prop].note && <p className="cq-pt-note">{T[PT_PROPS[prop].note]}</p>}
         {!PT_PROPS[prop].own && <p className="cq-pt-note">{PT_PROPS[prop].pc ? T.srcPc : T.src}</p>}
       </div>}
@@ -3960,9 +3856,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "131";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "135";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.28-dev.5";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.28-dev.9";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -12499,17 +12395,13 @@ const CHANGELOG = [
   ["44", { fr: "Quatre espaces et passerelles entre les notions.", en: "Four spaces and links between ideas.", ar: "أربعة فضاءات وجسور بين المفاهيم." }],
   ["43", { fr: "Constructeur de noyaux, fusion avec barrière et effet tunnel.", en: "Nucleus builder, fusion with barrier and tunnelling.", ar: "مُنشئ الأنوية، واندماج بحاجز ونفق كمومي." }],
 ];
-function WhatsNew({ L, lang }) {
-  const [open, setOpen] = useState(false);
+/* Le bouton « Nouveautés » reste dans le cœur ; la liste (le journal, volumineux) n'est chargée qu'à l'ouverture.
+   Avant 0.99.28-dev.6, le bouton seul suffisait à télécharger tous les laboratoires (≈ 940 Ko) dès le démarrage. */
+function WhatsNewList({ L, lang }) {
   return (
-    <div className="cq-fb">
-      <button type="button" className="cq-fb-btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>✨ {L.wnBtn}</button>
-      {open && (
-        <div className="cq-fb-box">
-          <p>{L.wnIntro}</p>
-          <ul className="cq-wn">{CHANGELOG.map(([v, t]) => <li key={v}><b dir="ltr">v{semver(v)}</b> {t[lang] || t.fr}</li>)}</ul>
-        </div>
-      )}
+    <div className="cq-fb-box">
+      <p>{L.wnIntro}</p>
+      <ul className="cq-wn">{CHANGELOG.map(([v, t]) => <li key={v}><b dir="ltr">v{semver(v)}</b> {t[lang] || t.fr}</li>)}</ul>
     </div>
   );
 }
@@ -14011,26 +13903,26 @@ const cmpSt = (z, p) => (p === "zeff" ? (isConfigPredicted(z) ? "p" : "m") : ptS
 const cmpUnit = (p) => (p === "zeff" ? "" : (PT_PROPS[p] && PT_PROPS[p].unit) || "");
 const CMP_PRESETS = [[3, 11, 19, 37], [9, 17, 35, 53], [11, 12, 13, 14], [6, 14, 32, 50]];
 const CMP_TXT = {
-  fr: { tab: "Comparer", intro: "Choisis de 2 à 4 éléments et compare leurs propriétés : tableau, histogramme, nuage de points. Chaque valeur garde son statut (≈ : estimée, prédite ou contestée).",
+  fr: { tab: "Comparer", cmpWith: "Comparer avec d'autres éléments", intro: "Choisis de 2 à 4 éléments et compare leurs propriétés : tableau, histogramme, nuage de points. Chaque valeur garde son statut (≈ : estimée, prédite ou contestée).",
     el: "Élément", add: "Ajouter un élément", rm: "Retirer", presets: "Exemples :", pre: ["Groupe 1", "Halogènes", "Période 3", "Groupe 14"],
     prop: "Propriété", val: "Valeur", hi: "plus grande valeur", lo: "plus petite valeur", extra: { zeff: "Charge effective Z* (Slater)", shells: "Couches occupées", cfg: "Configuration électronique", pos: "Groupe · période", block: "Bloc" },
-    bar: "Histogramme", scat: "Nuage de points", x: "Axe horizontal", y: "Axe vertical", all: "Tous les éléments en arrière-plan", none: "—", unb: "pas d'anion stable",
+    bar: "Histogramme", line: "Courbe selon Z", scat: "Nuage de points", note: "Note (apparaît sur le graphique exporté)", notePh: "Ex. : le rayon diminue le long de la période", svg: "Graphique (SVG)", zAx: "numéro atomique Z", sel: "éléments choisis", x: "Axe horizontal", y: "Axe vertical", all: "Tous les éléments en arrière-plan", none: "—", unb: "pas d'anion stable",
     same: { group: "Ces éléments sont dans le même groupe ({g}).", period: "Ces éléments sont dans la même période ({p}).", mixed: "Ces éléments n'appartiennent ni au même groupe ni à la même période : la comparaison mêle plusieurs effets, à interpréter avec prudence." },
     trendOk: "Tendance générale pour cette propriété : elle {d} {w}. Ici, elle est respectée.", trendKo: "Tendance générale pour cette propriété : elle {d} {w}. Ici, exception : {x}. Le module « Tendances » l'explique.", noTrend: "Pas de tendance générale établie pour cette propriété dans ce sens.",
     rank: "Classement : {r}.", exp: "Exporter", csv: "Tableau (CSV)", json: "Données et sources (JSON)", png: "Graphique (PNG)", done: "Fichier prêt.",
     gpN: "groupe {g}", ppN: "période {p}", fBlock: "bloc f", sample: "Valeurs de l'application, avec leur statut ; détails et sources : fiche de chaque élément, « D'où viennent ces valeurs ? »." },
-  en: { tab: "Compare", intro: "Pick 2 to 4 elements and compare their properties: table, bar chart, scatter plot. Each value keeps its status (≈: estimated, predicted or disputed).",
+  en: { tab: "Compare", cmpWith: "Compare with other elements", intro: "Pick 2 to 4 elements and compare their properties: table, bar chart, scatter plot. Each value keeps its status (≈: estimated, predicted or disputed).",
     el: "Element", add: "Add an element", rm: "Remove", presets: "Examples:", pre: ["Group 1", "Halogens", "Period 3", "Group 14"],
     prop: "Property", val: "Value", hi: "highest value", lo: "lowest value", extra: { zeff: "Effective charge Z* (Slater)", shells: "Occupied shells", cfg: "Electron configuration", pos: "Group · period", block: "Block" },
-    bar: "Bar chart", scat: "Scatter plot", x: "Horizontal axis", y: "Vertical axis", all: "All elements in the background", none: "—", unb: "no stable anion",
+    bar: "Bar chart", line: "Curve against Z", scat: "Scatter plot", note: "Note (shown on the exported chart)", notePh: "E.g.: the radius decreases along the period", svg: "Chart (SVG)", zAx: "atomic number Z", sel: "chosen elements", x: "Horizontal axis", y: "Vertical axis", all: "All elements in the background", none: "—", unb: "no stable anion",
     same: { group: "These elements are in the same group ({g}).", period: "These elements are in the same period ({p}).", mixed: "These elements are neither in the same group nor in the same period: the comparison mixes several effects and should be read with care." },
     trendOk: "General trend for this property: it {d} {w}. Here it holds.", trendKo: "General trend for this property: it {d} {w}. Here, exception: {x}. The “Trends” module explains it.", noTrend: "No established general trend for this property in this direction.",
     rank: "Ranking: {r}.", exp: "Export", csv: "Table (CSV)", json: "Data and sources (JSON)", png: "Chart (PNG)", done: "File ready.",
     gpN: "group {g}", ppN: "period {p}", fBlock: "f block", sample: "Values from the app, with their status; details and sources: each element's sheet, “Where do these values come from?”." },
-  ar: { tab: "المقارنة", intro: "اختر من عنصرين إلى أربعة عناصر وقارن خصائصها: جدول، مدرّج تكراري، سحابة نقاط. تحتفظ كل قيمة بحالتها (≈: تقديرية أو متنبَّأ بها أو متنازَع فيها).",
+  ar: { tab: "المقارنة", cmpWith: "قارن بعناصر أخرى", intro: "اختر من عنصرين إلى أربعة عناصر وقارن خصائصها: جدول، مدرّج تكراري، سحابة نقاط. تحتفظ كل قيمة بحالتها (≈: تقديرية أو متنبَّأ بها أو متنازَع فيها).",
     el: "العنصر", add: "إضافة عنصر", rm: "إزالة", presets: "أمثلة:", pre: ["المجموعة 1", "الهالوجينات", "الدورة 3", "المجموعة 14"],
     prop: "الخاصية", val: "القيمة", hi: "أكبر قيمة", lo: "أصغر قيمة", extra: { zeff: "الشحنة الفعّالة ⁦Z*⁩ (سلاتر)", shells: "الطبقات المشغولة", cfg: "التوزيع الإلكتروني", pos: "المجموعة · الدورة", block: "الفئة" },
-    bar: "مدرّج تكراري", scat: "سحابة نقاط", x: "المحور الأفقي", y: "المحور العمودي", all: "كل العناصر في الخلفية", none: "—", unb: "لا أيون سالب مستقرّ",
+    bar: "مدرّج تكراري", line: "منحنى حسب Z", scat: "سحابة نقاط", note: "ملاحظة (تظهر على الرسم المصدَّر)", notePh: "مثال: يتناقص نصف القطر على طول الدورة", svg: "الرسم (SVG)", zAx: "العدد الذرّي Z", sel: "العناصر المختارة", x: "المحور الأفقي", y: "المحور العمودي", all: "كل العناصر في الخلفية", none: "—", unb: "لا أيون سالب مستقرّ",
     same: { group: "هذه العناصر في المجموعة نفسها ({g}).", period: "هذه العناصر في الدورة نفسها ({p}).", mixed: "هذه العناصر ليست في المجموعة نفسها ولا في الدورة نفسها: تخلط المقارنة عدّة آثار، فينبغي تفسيرها بحذر." },
     trendOk: "التدرّج العام لهذه الخاصية: {d} {w}. وهنا هو محترَم.", trendKo: "التدرّج العام لهذه الخاصية: {d} {w}. وهنا استثناء: {x}. ووحدة «التدرّجات» تشرحه.", noTrend: "لا تدرّج عام ثابت لهذه الخاصية في هذا الاتجاه.",
     rank: "الترتيب: {r}.", exp: "تصدير", csv: "الجدول (CSV)", json: "البيانات والمصادر (JSON)", png: "الرسم (PNG)", done: "الملف جاهز.",
@@ -14038,9 +13930,9 @@ const CMP_TXT = {
 };
 const CMP_C = ["#5fb4ff", "#ffc94d", "#ff8a5c", "#7ee0a1"];   // couleurs des éléments choisis (bleu, or, orange, vert), doublées par l'ordre et l'étiquette
 
-function CompareLab({ lang }) {
+function CompareLab({ lang, init }) {
   const T = CMP_TXT[lang] || CMP_TXT.fr, PT = PT_TXT[lang] || PT_TXT.fr, TR = TR_TXT[lang] || TR_TXT.fr, ST = STATUS_TXT[lang] || STATUS_TXT.fr;
-  const [els, setEls] = useState([11, 17]), [bp, setBp] = useState("ie"), [view, setView] = useState("bar"), [px, setPx] = useState("rcov"), [py, setPy] = useState("ie"), [bg, setBg] = useState(true), [msg, setMsg] = useState("");
+  const [els, setEls] = useState(() => { const z = init && init.els && init.els[0]; if (!z) return [11, 17]; const p = gridPos(z), nb = p && p.r <= 6 ? ELEMENTS.findIndex((_, k) => { const q = gridPos(k + 1); return q && q.c === p.c && q.r === p.r + 1; }) + 1 : 0; return [z, nb > 0 ? nb : z === 1 ? 2 : z - 1]; }), [bp, setBp] = useState("ie"), [view, setView] = useState("bar"), [px, setPx] = useState("rcov"), [py, setPy] = useState("ie"), [bg, setBg] = useState(true), [msg, setMsg] = useState(""), [note, setNote] = useState("");
   const svgRef = useRef(null);
   const lab = (p) => T.extra[p] || PT.props[p] || p;
   const SUPM = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
@@ -14061,12 +13953,15 @@ function CompareLab({ lang }) {
   };
   const ranked = [...els].filter((z) => cmpVal(z, bp) != null).sort((a, b) => cmpVal(b, bp) - cmpVal(a, bp));
   // ---- histogramme ----
-  const W = 480, H = 260, x0 = 52, x1 = W - 14, y0 = 26, y1 = H - 40;
+  const W = 480, H0 = 260, NH = note.trim() ? 24 : 0, H = H0 + NH, x0 = 52, x1 = W - 14, y0 = 26, y1 = H0 - 40;
   const barVals = els.map((z) => cmpVal(z, bp)), have = barVals.filter((v) => v != null);
   const bmax = have.length ? Math.max(0, ...have) : 1, bmin = have.length ? Math.min(0, ...have) : 0;
   const bticks = niceTicks(bmin, bmax || 1, 4), btop = Math.max(bmax, bticks.at(-1) || 1);
   const BY = (v) => y1 - ((v - bmin) / ((btop - bmin) || 1)) * (y1 - y0);
   const bw = Math.min(70, ((x1 - x0) / els.length) * 0.6), BX = (i) => x0 + ((i + 0.5) * (x1 - x0)) / els.length;
+  // ---- courbe selon Z (éléments 1 à 86 ayant une valeur) ----
+  const lz = ELEMENTS.map((_, i) => i + 1).filter((z) => z <= 86 && cmpVal(z, bp) != null), ls = makeScale(lz.map((z) => cmpVal(z, bp)), { log: bp === "dens" });
+  const LX = (z) => x0 + ((z - 1) / 85) * (x1 - x0), LY = (v) => y1 - ls.t(v) * (y1 - y0);
   // ---- nuage ----
   const pool = (bg ? ELEMENTS.map((_, i) => i + 1) : els).filter((z) => cmpVal(z, px) != null && cmpVal(z, py) != null);
   const sx = makeScale(pool.map((z) => cmpVal(z, px)), { log: px === "dens" }), sy = makeScale(pool.map((z) => cmpVal(z, py)), { log: py === "dens" });
@@ -14083,15 +13978,20 @@ function CompareLab({ lang }) {
     save(new Blob(["﻿" + [head, ...rows].map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }), base + ".csv");
   };
   const toJson = () => {
-    const o = { app: "Chemistry Quest", version: APP_SEMVER, exported: new Date().toISOString(), statusCodes: { m: "measured", e: "estimated", p: "predicted", c: "contested", o: "model/calculated" },
+    const o = { app: "Chemistry Quest", version: APP_SEMVER, exported: new Date().toISOString(), note: note.trim() || undefined, statusCodes: { m: "measured", e: "estimated", p: "predicted", c: "contested", o: "model/calculated" },
       elements: els.map((z) => ({ Z: z, symbol: sym(z), name: NM(z, lang), configuration: cfgStr(z), zeffSlater: +trZeff(z).toFixed(2),
         values: Object.fromEntries(["mass", "en", "melt", "boil", "dens", "ie", "ea", "rcov", "rad", "year"].map((p) => [p, valueMeta(z, p)])) })) };
     save(new Blob([JSON.stringify(o, null, 1)], { type: "application/json" }), base + ".json");
   };
+  // l'image exportée reçoit une ligne de crédit (application, adresse, date) sous le graphique
+  const FH = 18, exportXml = () => { const svg = svgRef.current; if (!svg) return null;
+    const xml = new XMLSerializer().serializeToString(svg), H2 = H + FH, credit = "Chemistry Quest · chimie.kotchami.com · " + new Date().toISOString().slice(0, 10);
+    return xml.replace(`viewBox="0 0 ${W} ${H}"`, `viewBox="0 0 ${W} ${H2}"`).replace(`height="${H}"`, `height="${H2}"`).replace(/<\/svg>$/, `<rect x="0" y="${H}" width="${W}" height="${FH}" fill="${fill}"/><text x="${W - 8}" y="${H + 13}" fill="${quiet}" font-size="10" text-anchor="end" font-family="${font}">${credit}</text></svg>`); };
+  const chartName = () => base + "-" + (view === "scat" ? px + "-" + py : view + "-" + bp);
+  const toSvg = () => { const x = exportXml(); if (x) save(new Blob([x], { type: "image/svg+xml" }), chartName() + ".svg"); };
   const toPng = () => {
-    const svg = svgRef.current; if (!svg) return;
-    const xml = new XMLSerializer().serializeToString(svg), img = new Image(), k = 2;
-    img.onload = () => { const c = document.createElement("canvas"); c.width = W * k; c.height = H * k; const g = c.getContext("2d"); g.fillStyle = fill; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => b && save(b, base + "-" + (view === "bar" ? bp : px + "-" + py) + ".png"), "image/png"); };
+    const xml = exportXml(); if (!xml) return; const img = new Image(), k = 2, H2 = H + FH;
+    img.onload = () => { const c = document.createElement("canvas"); c.width = W * k; c.height = H2 * k; const g = c.getContext("2d"); g.fillStyle = fill; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => b && save(b, chartName() + ".png"), "image/png"); };
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
   };
   const T2 = (x, y, t, o = {}) => <text x={x} y={y} fill={o.fill || quiet} fontSize={o.size || 12} fontWeight={o.w || 400} textAnchor={o.a || "middle"} fontFamily={font}>{t}</text>;
@@ -14118,13 +14018,13 @@ function CompareLab({ lang }) {
         </table>
       </div>
       <p className="cq-pt-note">▲ {T.hi} · ▼ {T.lo} · {T.sample}</p>
-      <div className="cq-legend" role="group">{["bar", "scat"].map((k) => <button key={k} type="button" className={"cq-leg-item" + (view === k ? " on" : "")} aria-pressed={view === k} onClick={() => setView(k)}>{T[k]}</button>)}</div>
-      {view === "bar" ? <div className="cq-tr-ctl"><label className="cq-orb-lab" htmlFor="cq-cmp-bp">{T.prop}</label><select id="cq-cmp-bp" value={bp} onChange={(e) => setBp(e.target.value)}>{CMP_NUM.map((p) => <option key={p} value={p}>{lab(p)}</option>)}</select></div>
+      <div className="cq-legend" role="group">{["bar", "line", "scat"].map((k) => <button key={k} type="button" className={"cq-leg-item" + (view === k ? " on" : "")} aria-pressed={view === k} onClick={() => setView(k)}>{T[k]}</button>)}</div>
+      {view !== "scat" ? <div className="cq-tr-ctl"><label className="cq-orb-lab" htmlFor="cq-cmp-bp">{T.prop}</label><select id="cq-cmp-bp" value={bp} onChange={(e) => setBp(e.target.value)}>{CMP_NUM.map((p) => <option key={p} value={p}>{lab(p)}</option>)}</select></div>
         : <div className="cq-tr-ctl"><label className="cq-orb-lab" htmlFor="cq-cmp-x">{T.x}</label><select id="cq-cmp-x" value={px} onChange={(e) => setPx(e.target.value)}>{CMP_NUM.map((p) => <option key={p} value={p}>{lab(p)}</option>)}</select>
             <label className="cq-orb-lab" htmlFor="cq-cmp-y">{T.y}</label><select id="cq-cmp-y" value={py} onChange={(e) => setPy(e.target.value)}>{CMP_NUM.map((p) => <option key={p} value={p}>{lab(p)}</option>)}</select>
             <label className="cq-pt-chk"><input type="checkbox" checked={bg} onChange={(e) => setBg(e.target.checked)} /> {T.all}</label></div>}
       <div className="cq-tr-chart">
-        <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={view === "bar" ? lab(bp) : lab(py) + " / " + lab(px)} dir="ltr" style={{ width: "100%", height: "auto" }}>
+        <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={view !== "scat" ? lab(bp) : lab(py) + " / " + lab(px)} dir="ltr" style={{ width: "100%", height: "auto", direction: "ltr" }}>
           <rect x="0" y="0" width={W} height={H} fill={fill} />
           {view === "bar" ? <>
             {T2(x0 - 6, 14, cmpUnit(bp), { a: "end" })}
@@ -14133,27 +14033,370 @@ function CompareLab({ lang }) {
               return <g key={i}>{v != null ? <rect x={BX(i) - bw / 2} y={Math.min(BY(v), BY(0))} width={bw} height={Math.max(1, Math.abs(BY(0) - BY(v)))} rx="4" fill={est ? fill : CMP_C[i]} stroke={CMP_C[i]} strokeWidth="2" strokeDasharray={est ? "5 3" : undefined} />
                 : T2(BX(i), y1 - 6, T.none)}
                 {v != null && T2(BX(i), Math.min(BY(v), BY(0)) - 6, (est ? "≈ " : "") + fmt(v), { fill: ink, size: 12, w: 600 })}
-                {T2(BX(i), H - 18, sym(z), { fill: ink, size: 14, w: 700 })}</g>; })}
-          </> : sx && sy ? <>
+                {T2(BX(i), H0 - 18, sym(z), { fill: ink, size: 14, w: 700 })}</g>; })}
+          </> : view === "line" ? (ls ? <>
+            {T2(x0 - 6, 14, cmpUnit(bp), { a: "end" })}
+            {(ls.log ? ls.ticks() : niceTicks(ls.lo, ls.hi, 4)).map((t) => <g key={"ly" + t}><line x1={x0} x2={x1} y1={LY(t)} y2={LY(t)} stroke={grid} />{T2(x0 - 6, LY(t) + 4, fmt(t), { a: "end", size: 11 })}</g>)}
+            {[1, 10, 20, 30, 40, 50, 60, 70, 80].map((z) => <g key={"lx" + z}><line y1={y0} y2={y1} x1={LX(z)} x2={LX(z)} stroke={grid} />{T2(LX(z), y1 + 14, String(z), { size: 11 })}</g>)}
+            {T2((x0 + x1) / 2, H0 - 6, T.zAx, { fill: ink, size: 12 })}
+            <polyline points={lz.map((z) => LX(z) + "," + LY(cmpVal(z, bp))).join(" ")} fill="none" stroke="#8fa3c8" strokeWidth="1.5" strokeOpacity="0.8" />
+            {lz.filter((z) => ptEst(cmpSt(z, bp))).map((z) => <circle key={"le" + z} cx={LX(z)} cy={LY(cmpVal(z, bp))} r="2.5" fill={fill} stroke="#8fa3c8" strokeWidth="1.2" />)}
+            {els.map((z, i) => { const v = cmpVal(z, bp); if (v == null || z > 86) return null;
+              return <g key={"lsel" + i}><circle cx={LX(z)} cy={LY(v)} r="6" fill={CMP_C[i]} stroke={fill} strokeWidth="1.5" />{T2(LX(z), LY(v) - 10, sym(z), { fill: CMP_C[i], size: 13, w: 700 })}</g>; })}
+          </> : T2(W / 2, H0 / 2, T.none)) : sx && sy ? <>
             {(sy.log ? sy.ticks() : niceTicks(sy.lo, sy.hi, 4)).map((t) => <g key={"y" + t}><line x1={x0} x2={x1} y1={SY(t)} y2={SY(t)} stroke={grid} />{T2(x0 - 6, SY(t) + 4, fmt(t), { a: "end", size: 11 })}</g>)}
             {(sx.log ? sx.ticks() : niceTicks(sx.lo, sx.hi, 4)).map((t) => <g key={"x" + t}><line y1={y0} y2={y1} x1={SX(t)} x2={SX(t)} stroke={grid} />{T2(SX(t), y1 + 14, fmt(t), { size: 11 })}</g>)}
-            {T2((x0 + x1) / 2, H - 6, lab(px) + (cmpUnit(px) ? " (" + cmpUnit(px) + ")" : ""), { fill: ink, size: 12 })}
+            {T2((x0 + x1) / 2, H0 - 6, lab(px) + (cmpUnit(px) ? " (" + cmpUnit(px) + ")" : ""), { fill: ink, size: 12 })}
             {T2(W / 2, 14, lab(py) + (cmpUnit(py) ? " (" + cmpUnit(py) + ")" : "") + " ↑", { fill: ink, size: 12 })}
             {pool.filter((z) => !els.includes(z)).map((z) => <circle key={z} cx={SX(cmpVal(z, px))} cy={SY(cmpVal(z, py))} r="3" fill="#8fa3c8" fillOpacity="0.45" />)}
             {els.map((z, i) => { const vx = cmpVal(z, px), vy = cmpVal(z, py); if (vx == null || vy == null) return null; const est = ptEst(cmpSt(z, px)) || ptEst(cmpSt(z, py));
               return <g key={"s" + i}><circle cx={SX(vx)} cy={SY(vy)} r="7" fill={est ? fill : CMP_C[i]} stroke={CMP_C[i]} strokeWidth="2.5" />{T2(SX(vx) + 10, SY(vy) - 8, sym(z), { fill: CMP_C[i], size: 13, w: 700, a: "start" })}</g>; })}
-          </> : T2(W / 2, H / 2, T.none)}
+          </> : T2(W / 2, H0 / 2, T.none)}
+          {NH > 0 && T2(W / 2, H0 + 16, "✎ " + note.trim(), { fill: ink, size: 12 })}
         </svg>
       </div>
       {view === "bar" && <div className="cq-tr-why">
         <p>{(sameG ? T.same.group.replace("{g}", pos[0].g) : sameP ? T.same.period.replace("{p}", pos[0].p) : T.same.mixed)} {trendLine()}</p>
         {ranked.length > 1 && <p dir="auto">{T.rank.replace("{r}", ranked.map((z) => sym(z) + " (" + fmt(cmpVal(z, bp)) + ")").join(" > "))}</p>}
       </div>}
+      <label className="cq-cmp-note">{T.note}<input type="text" maxLength={90} value={note} placeholder={T.notePh} onChange={(e) => setNote(e.target.value)} dir="auto" /></label>
       <div className="cq-legend"><span className="cq-orb-lab">{T.exp} :</span>
         <button type="button" className="cq-leg-item" onClick={toCsv}>{T.csv}</button>
         <button type="button" className="cq-leg-item" onClick={toJson}>{T.json}</button>
         <button type="button" className="cq-leg-item" onClick={toPng}>{T.png}</button>
+        <button type="button" className="cq-leg-item" onClick={toSvg}>{T.svg}</button>
         {msg && <span className="cq-pt-note" role="status">{msg}</span>}</div>
+    </div>
+  );
+}
+
+/* ===== Laboratoire thermique : diagrammes de phases (Periodic Explorer, phase 3) =====
+   Points mesurés (triple, critique, fusion et ébullition sous 1 atm) ; courbes interpolées entre eux, présentées comme un schéma.
+   Données : data/phase.js ; calcul : engines/phase.js. */
+const PH_LIST = [1, 7, 8, 10, 18, 33, 36, 53, 54, 80, 86];
+const PH_C = { s: "#7f93b8", l: "#2f9bff", g: "#ffc94d", sc: "#c17cf0" };
+const PH_TXT = {
+  fr: { tab: "Phases", intro: "Selon la température ET la pression, un corps simple est solide, liquide ou gazeux. Choisis un élément, puis déplace le point : le diagramme indique son état. Les points marqués sont mesurés ; les courbes qui les relient sont tracées par le calcul (schéma).",
+    el: "Corps simple", T: "Température", P: "Pression", st: { s: "solide", l: "liquide", g: "gaz", sc: "fluide supercritique" }, here: "À ce point : {s}.",
+    tp: "point triple", cp: "point critique", mp: "fusion sous 1 atm", bp: "ébullition sous 1 atm", sp: "sublimation sous 1 atm", atm: "1 atm",
+    meas: "points mesurés", interp: "courbe interpolée entre deux points mesurés", approx: "approximation (pente empruntée, ou prolongement au-delà des mesures)",
+    simp: "Simplification : seules les positions des points marqués sont des mesures. Entre eux, les courbes suivent la loi de Clausius-Clapeyron (ln P proportionnel à 1/T) ; la courbe de sublimation est tracée avec la pente de la vaporisation (sa vraie pente est un peu plus forte), sauf pour l'arsenic dont la sublimation sous 1 atm est mesurée. La courbe de fusion est tracée verticale : sa pente réelle, très faible, ne peut pas être tirée des températures arrondies des fiches.",
+    lvl: "Niveau", lvls: { col: "Collège", lyc: "Lycée", sup: "Supérieur" },
+    W: { col: "Chaque ligne sépare deux états. Sur une ligne, les deux états coexistent : c'est là que la glace fond ou que l'eau bout. Au point triple, solide, liquide et gaz coexistent. Au-delà du point critique, on ne distingue plus le liquide du gaz.",
+      lyc: "Une température de fusion ou d'ébullition n'a de sens qu'à une pression donnée : on cite en général celle sous 1 atm. Sous une pression plus faible que celle du point triple, le solide passe directement à l'état gazeux : c'est la sublimation. Plus la pression est basse, plus l'ébullition se fait à basse température.",
+      sup: "Les courbes d'équilibre vérifient la relation de Clapeyron dP/dT = ΔH / (T ΔV). Pour l'équilibre liquide-vapeur, en assimilant la vapeur à un gaz parfait, on obtient ln P ≈ −ΔH_vap / (R T) + constante, d'où les droites en ln P et 1/T utilisées ici. Au point critique, ΔH_vap s'annule et la courbe s'arrête." },
+    notes: { 1: "Hydrogène « normal » (mélange d'ortho- et de para-hydrogène à l'équilibre à température ambiante).", 33: "Le point triple de l'arsenic est à 3,6 MPa, au-dessus de 1 atm : sous la pression atmosphérique, l'arsenic n'a pas d'état liquide, il se sublime vers 614 °C. Sa pression critique n'est pas connue : la courbe de vaporisation, tracée avec la pente de la sublimation (approximation), s'arrête à la température critique.", 53: "Le point triple de l'iode (12 kPa) est sous 1 atm : à la pression atmosphérique, l'iode fond à 113,7 °C. On dit souvent qu'il se sublime parce que sa vapeur, violette, est abondante bien avant la fusion.", 80: "Les deux sources diffèrent pour la pression du point triple du mercure (1,65 × 10⁻⁴ ou 2,67 × 10⁻⁴ Pa) et sa pression critique (172 ou 161 MPa) : valeurs incertaines.", 10: "Les deux sources diffèrent de 4 % sur la pression critique du néon (2,66 ou 2,76 MPa).", n2: "La pression du point triple ne figure que dans une des deux sources : confiance moyenne.", he: "L'hélium n'apparaît pas : il n'a pas de point triple solide-liquide-gaz ; il ne devient solide que sous une forte pression, même au zéro absolu." } },
+  en: { tab: "Phases", intro: "Depending on temperature AND pressure, an element is solid, liquid or gas. Pick an element, then move the point: the diagram shows its state. The marked points are measured; the curves joining them are calculated (a sketch).",
+    el: "Element", T: "Temperature", P: "Pressure", st: { s: "solid", l: "liquid", g: "gas", sc: "supercritical fluid" }, here: "At this point: {s}.",
+    tp: "triple point", cp: "critical point", mp: "melting at 1 atm", bp: "boiling at 1 atm", sp: "sublimation at 1 atm", atm: "1 atm",
+    meas: "measured points", interp: "curve interpolated between two measured points", approx: "approximation (borrowed slope, or extension beyond measurements)",
+    simp: "Simplification: only the positions of the marked points are measurements. Between them, the curves follow the Clausius-Clapeyron law (ln P proportional to 1/T); the sublimation curve uses the vaporisation slope (its true slope is a little steeper), except for arsenic, whose sublimation at 1 atm is measured. The melting curve is drawn vertical: its real, very small slope cannot be derived from the rounded temperatures of the element sheets.",
+    lvl: "Level", lvls: { col: "Middle school", lyc: "High school", sup: "University" },
+    W: { col: "Each line separates two states. On a line, both states coexist: that is where ice melts or water boils. At the triple point, solid, liquid and gas coexist. Beyond the critical point, liquid and gas can no longer be told apart.",
+      lyc: "A melting or boiling point only makes sense at a given pressure: the one usually quoted is at 1 atm. Below the triple-point pressure, the solid turns straight into gas: this is sublimation. The lower the pressure, the lower the boiling temperature.",
+      sup: "The equilibrium curves obey the Clapeyron relation dP/dT = ΔH / (T ΔV). For liquid–vapour equilibrium, treating the vapour as an ideal gas gives ln P ≈ −ΔH_vap / (R T) + constant, hence the straight lines in ln P and 1/T used here. At the critical point ΔH_vap vanishes and the curve ends." },
+    notes: { 1: "“Normal” hydrogen (ortho/para mixture at room-temperature equilibrium).", 33: "Arsenic's triple point is at 3.6 MPa, above 1 atm: at atmospheric pressure arsenic has no liquid state, it sublimes at about 614 °C. Its critical pressure is unknown: the vaporisation curve, drawn with the sublimation slope (approximation), stops at the critical temperature.", 53: "Iodine's triple point (12 kPa) is below 1 atm: at atmospheric pressure iodine melts at 113.7 °C. It is often said to sublime because its violet vapour is abundant well before melting.", 80: "The two sources differ for mercury's triple-point pressure (1.65 × 10⁻⁴ or 2.67 × 10⁻⁴ Pa) and its critical pressure (172 or 161 MPa): uncertain values.", 10: "The two sources differ by 4% on neon's critical pressure (2.66 or 2.76 MPa).", n2: "The triple-point pressure appears in only one of the two sources: medium confidence.", he: "Helium does not appear: it has no solid–liquid–gas triple point; it only becomes solid under high pressure, even at absolute zero." } },
+  ar: { tab: "الأطوار", intro: "بحسب درجة الحرارة والضغط معًا، يكون الجسم البسيط صلبًا أو سائلًا أو غازًا. اختر عنصرًا ثم حرّك النقطة: يبيّن المخطّط حالته. النقاط المعلَّمة مَقيسة؛ والمنحنيات التي تصل بينها مرسومة بالحساب (مخطّط تقريبي).",
+    el: "الجسم البسيط", T: "درجة الحرارة", P: "الضغط", st: { s: "صلب", l: "سائل", g: "غاز", sc: "مائع فوق حرج" }, here: "عند هذه النقطة: {s}.",
+    tp: "النقطة الثلاثية", cp: "النقطة الحرجة", mp: "الانصهار تحت 1 ضغط جوي", bp: "الغليان تحت 1 ضغط جوي", sp: "التسامي تحت 1 ضغط جوي", atm: "1 ضغط جوي",
+    meas: "نقاط مَقيسة", interp: "منحنى محسوب بالاستكمال بين نقطتين مَقيستين", approx: "تقريب (ميل مستعار أو تمديد خارج القياسات)",
+    simp: "تبسيط: مواضع النقاط المعلَّمة وحدها قياسات. وبينها تتبع المنحنيات قانون كلاوزيوس-كلابيرون (⁦ln P⁩ متناسب مع ⁦1/T⁩)؛ ويُرسم منحنى التسامي بميل التبخّر (ميله الحقيقي أشدّ قليلًا)، إلا للزرنيخ الذي قيس تساميه تحت 1 ضغط جوي. ويُرسم منحنى الانصهار عموديًّا: فميله الحقيقي، الضعيف جدًّا، لا يمكن استنتاجه من درجات الحرارة المقرَّبة في البطاقات.",
+    lvl: "المستوى", lvls: { col: "الإعدادي", lyc: "الثانوي", sup: "العالي" },
+    W: { col: "كل خطّ يفصل بين حالتين. وعلى الخطّ تتعايش الحالتان: هناك يذوب الجليد أو يغلي الماء. وفي النقطة الثلاثية يتعايش الصلب والسائل والغاز. وبعد النقطة الحرجة لا يعود السائل يتميّز من الغاز.",
+      lyc: "لا معنى لدرجة الانصهار أو الغليان إلا عند ضغط معيّن: والمعتاد ذكرها تحت 1 ضغط جوي. وتحت ضغط النقطة الثلاثية يتحوّل الصلب مباشرة إلى غاز: وهذا هو التسامي. وكلما انخفض الضغط انخفضت درجة الغليان.",
+      sup: "تخضع منحنيات التوازن لعلاقة كلابيرون ⁦dP/dT = ΔH / (T ΔV)⁩. ولتوازن السائل والبخار، بمعاملة البخار كغاز مثالي، نحصل على ⁦ln P ≈ −ΔH_vap / (R T) + ثابت⁩، ومن هنا الخطوط المستقيمة بدلالة ⁦ln P⁩ و⁦1/T⁩ المستعملة هنا. وعند النقطة الحرجة تنعدم ⁦ΔH_vap⁩ وينتهي المنحنى." },
+    notes: { 1: "الهيدروجين «العادي» (خليط الأورثو والبارا في توازن حرارة الغرفة).", 33: "النقطة الثلاثية للزرنيخ عند 3,6 MPa، فوق 1 ضغط جوي: فتحت الضغط الجوي لا حالة سائلة للزرنيخ، بل يتسامى نحو 614 °C. وضغطه الحرج غير معروف: فمنحنى التبخّر، المرسوم بميل التسامي (تقريب)، ينتهي عند درجة الحرارة الحرجة.", 53: "النقطة الثلاثية لليود (12 kPa) تحت 1 ضغط جوي: فتحت الضغط الجوي ينصهر اليود عند 113,7 °C. ويُقال كثيرًا إنه يتسامى لأن بخاره البنفسجي وفير قبل الانصهار بكثير.", 80: "يختلف المرجعان في ضغط النقطة الثلاثية للزئبق (1,65 × 10⁻⁴ أو 2,67 × 10⁻⁴ Pa) وفي ضغطه الحرج (172 أو 161 MPa): قيم غير مؤكَّدة.", 10: "يختلف المرجعان بنسبة 4 % في الضغط الحرج للنيون (2,66 أو 2,76 MPa).", n2: "ضغط النقطة الثلاثية لا يرد إلا في أحد المرجعين: ثقة متوسّطة.", he: "الهيليوم غير مذكور: ليست له نقطة ثلاثية صلب-سائل-غاز؛ ولا يصير صلبًا إلا تحت ضغط مرتفع، حتى عند الصفر المطلق." } },
+};
+const phFmtP = (P, lang) => { const n = (x, d) => { const t = String(+x.toPrecision(d)); return lang === "en" ? t : t.replace(".", ","); };
+  if (P >= 1e6) return n(P / 1e6, 3) + " MPa"; if (P >= 1e3) return n(P / 1e3, 3) + " kPa"; if (P >= 0.1) return n(P, 3) + " Pa";
+  const e = Math.floor(Math.log10(P)), m = P / 10 ** e; return n(m, 2) + " × 10" + String(e).split("").map((c) => (c === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c])).join("") + " Pa"; };
+
+function PhaseLab({ lang }) {
+  const T = PH_TXT[lang] || PH_TXT.fr;
+  const [z, setZ] = useState(7), [lvl, setLvl] = useState("lyc"), [tu, setTu] = useState("C");
+  const d = PHASE[z], row = ELDATA[z - 1], sub = !!SUBLIM[z];
+  const Tm = row[1] == null || sub ? null : row[1] + 273.15, Tb = row[2] == null || sub ? null : row[2] + 273.15;
+  const Ts = sub && row[2] != null ? row[2] + 273.15 : null;
+  const M = useMemo(() => phaseModel({ ...d, Tb, Ts }), [z]);
+  const T0 = d.Tt * 0.8, T1 = (d.Tc || d.Tt) * 1.25;
+  const lo = Math.max(1e-7, Math.min(d.Pt, M.ps(T0)) / 3), hi = (d.Pc || d.Pt * 50) * 6;
+  const L0 = Math.floor(Math.log10(lo)), L1 = Math.ceil(Math.log10(hi));
+  const [pt, setPt] = useState(null);
+  const cur = pt && pt.z === z ? pt : { z, T: Tb ? Tb : d.Tt * 1.1, lp: Math.log10(ATM) };
+  const setCur = (o) => setPt({ ...cur, ...o, z });
+  const W = 480, H = 320, x0 = 58, x1 = W - 14, y0 = 14, y1 = H - 42;
+  const X = (t) => x0 + ((t - T0) / (T1 - T0)) * (x1 - x0), Y = (p) => y1 - ((Math.log10(p) - L0) / (L1 - L0)) * (y1 - y0);
+  const st = M.state(cur.T, 10 ** cur.lp);
+  // régions : grille d'états
+  const NX = 60, NY = 40, cells = [];
+  for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) { const t = T0 + ((i + 0.5) * (T1 - T0)) / NX, p = 10 ** (L0 + ((j + 0.5) * (L1 - L0)) / NY); cells.push([i, j, M.state(t, p)]); }
+  const cw = (x1 - x0) / NX, ch = (y1 - y0) / NY;
+  // étiquette de chaque région : la case la plus éloignée de toute autre région (transformée de distance sur la grille)
+  const cen = {}; { const S = (i, j) => cells[i * NY + j][2], D = new Array(NX * NY).fill(1e9), q = [];
+    for (let i = 0; i < NX; i++) for (let j = 0; j < NY; j++) { const s0 = S(i, j); if (i === 0 || j === 0 || i === NX - 1 || j === NY - 1 || [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => { const u = i + a, v = j + b; return u >= 0 && v >= 0 && u < NX && v < NY && S(u, v) !== s0; })) { D[i * NY + j] = 0; q.push(i * NY + j); } }
+    for (let h = 0; h < q.length; h++) { const k = q[h], i = (k / NY) | 0, j = k % NY; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const u = i + a, v = j + b; if (u < 0 || v < 0 || u >= NX || v >= NY) continue; const m = u * NY + v; if (S(u, v) === S(i, j) && D[m] > D[k] + 1) { D[m] = D[k] + 1; q.push(m); } } }
+    for (let k = 0; k < NX * NY; k++) { const s0 = cells[k][2]; if (!cen[s0] || D[k] > cen[s0][2]) cen[s0] = [cells[k][0], cells[k][1], D[k]]; } }
+  const path = (f, a, b, n = 80) => { const out = []; for (let k = 0; k <= n; k++) { const t = a + ((b - a) * k) / n, p = f(t); if (p > 0 && isFinite(p)) out.push(X(t).toFixed(1) + "," + Y(Math.min(Math.max(p, 10 ** L0), 10 ** L1)).toFixed(1)); } return out.join(" "); };
+  const fus = (p) => X(M.tf(p));
+  const tShow = (t) => { const v = tu === "K" ? t : t - 273.15, r = Math.round(v * 10) / 10; return (lang === "en" ? String(r) : String(r).replace(".", ",")) + (tu === "K" ? " K" : " °C"); };
+  const ink = "#e6ecf8", quiet = "#9fb0d0", font = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+  const Tx = (x, y, s, o = {}) => <text x={x} y={y} fill={o.fill || quiet} fontSize={o.size || 11} fontWeight={o.w || 400} textAnchor={o.a || "middle"} fontFamily={font}>{s}</text>;
+  const ticksT = niceTicks(tu === "K" ? T0 : T0 - 273.15, tu === "K" ? T1 : T1 - 273.15, 5);
+  const marks = [[d.Tt, d.Pt, T.tp], d.Pc != null ? [d.Tc, d.Pc, T.cp] : null, Tm ? [Tm, ATM, T.mp] : null, Tb ? [Tb, ATM, T.bp] : null, sub && row[2] != null ? [row[2] + 273.15, ATM, T.sp] : null].filter(Boolean);
+  return (
+    <div className="cq-ph">
+      <p className="cq-lab-intro">{T.intro}</p>
+      <div className="cq-legend" role="group" aria-label={T.el}>{PH_LIST.map((k) => <button key={k} type="button" className={"cq-leg-item" + (z === k ? " on" : "")} aria-pressed={z === k} onClick={() => setZ(k)}>{ELEMENTS[k - 1][0]} · {NM(k, lang)}</button>)}</div>
+      <div className="cq-tr-chart">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={T.tab + " " + NM(z, lang)} dir="ltr" style={{ width: "100%", height: "auto", direction: "ltr" }}
+             onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(), sx = ((e.clientX - r.left) / r.width) * W, sy = ((e.clientY - r.top) / r.height) * H;
+               if (sx < x0 || sx > x1 || sy < y0 || sy > y1) return; setCur({ T: T0 + ((sx - x0) / (x1 - x0)) * (T1 - T0), lp: L0 + ((y1 - sy) / (y1 - y0)) * (L1 - L0) }); }}>
+          <rect x="0" y="0" width={W} height={H} fill="#0b1430" />
+          {cells.map(([i, j, s]) => <rect key={i + "-" + j} x={x0 + i * cw} y={y1 - (j + 1) * ch} width={cw + 0.5} height={ch + 0.5} fill={PH_C[s]} fillOpacity="0.16" />)}
+          {Array.from({ length: L1 - L0 + 1 }, (_, k) => L0 + k).filter((e, k, a) => a.length < 10 || k % 2 === 0).map((e) => <g key={"p" + e}><line x1={x0} x2={x1} y1={Y(10 ** e)} y2={Y(10 ** e)} stroke="#ffffff14" />{Tx(x0 - 6, Y(10 ** e) + 4, "10" + String(e).split("").map((c) => (c === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c])).join(""), { a: "end" })}</g>)}
+          {ticksT.map((t) => { const k = tu === "K" ? t : t + 273.15; return k >= T0 && k <= T1 ? <g key={"t" + t}><line y1={y0} y2={y1} x1={X(k)} x2={X(k)} stroke="#ffffff14" />{Tx(X(k), y1 + 14, String(t).replace(".", lang === "en" ? "." : ","))}</g> : null; })}
+          {Tx((x0 + x1) / 2, H - 8, T.T + " (" + (tu === "K" ? "K" : "°C") + ")", { fill: ink, size: 12 })}
+          {Tx(6, y0 + 4, "Pa", { a: "start" })}
+          <line x1={x0} x2={x1} y1={Y(ATM)} y2={Y(ATM)} stroke="#ffffff55" strokeDasharray="2 4" />{Tx(x1 - 2, Y(ATM) - 4, T.atm, { a: "end", fill: ink })}
+          <polyline points={path(M.ps, T0, d.Tt)} fill="none" stroke="#e6ecf8" strokeWidth="1.6" strokeDasharray="5 4" />
+          <polyline points={path(M.pv, d.Tt, d.Tc || T1)} fill="none" stroke="#e6ecf8" strokeWidth="2" strokeDasharray={M.approxV ? "5 4" : undefined} />
+          {Tm && d.Pt < ATM && <line x1={fus()} y1={Y(d.Pt)} x2={fus()} y2={Y(ATM)} stroke="#e6ecf8" strokeWidth="2" />}
+          <line x1={fus()} y1={Y(Tm && d.Pt < ATM ? ATM : d.Pt)} x2={fus()} y2={Y(10 ** L1)} stroke="#e6ecf8" strokeWidth="1.6" strokeDasharray="5 4" />
+          {Object.entries(cen).map(([s, [a, b, dd]]) => dd >= 2 ? <g key={"c" + s}>{Tx(x0 + (a + 0.5) * cw, y1 - (b + 0.5) * ch + 4, T.st[s], { fill: ink, size: 13, w: 700 })}</g> : null)}
+          {marks.map(([t, p, lab], i) => <g key={"m" + i}><circle cx={X(t)} cy={Y(p)} r="5" fill="#ffffff" stroke="#0b1430" strokeWidth="1.5" /></g>)}
+          <circle cx={X(cur.T)} cy={Y(10 ** cur.lp)} r="8" fill={PH_C[st]} stroke="#ffffff" strokeWidth="2.5" />
+        </svg>
+      </div>
+      <ul className="cq-ph-marks">{marks.map(([t, p, lab], i) => <li key={i}><i aria-hidden="true">●</i> {lab} : <span dir="ltr">{tShow(t)} · {phFmtP(p, lang)}</span></li>)}</ul>
+      <p className="cq-pt-note">● {T.meas} · — {T.interp} · - - {T.approx}</p>
+      <div className="cq-pt-slider">
+        <div className="cq-pt-trow"><label htmlFor="cq-ph-t">{T.T} : <bdi dir="ltr">{tShow(cur.T)}</bdi></label>
+          <span className="cq-pt-units" role="group">{["C", "K"].map((u) => <button key={u} type="button" className={"cq-leg-item" + (tu === u ? " on" : "")} aria-pressed={tu === u} onClick={() => setTu(u)} dir="ltr">{u === "K" ? "K" : "°C"}</button>)}</span></div>
+        <input id="cq-ph-t" dir="ltr" type="range" min={T0} max={T1} step={(T1 - T0) / 400} value={cur.T} onChange={(e) => setCur({ T: +e.target.value })} />
+        <label htmlFor="cq-ph-p">{T.P} : <bdi dir="ltr">{phFmtP(10 ** cur.lp, lang)}</bdi></label>
+        <input id="cq-ph-p" dir="ltr" type="range" min={L0} max={L1} step="0.01" value={cur.lp} onChange={(e) => setCur({ lp: +e.target.value })} />
+      </div>
+      <p className="cq-ph-state" role="status"><i style={{ background: PH_C[st] }} aria-hidden="true" /><b>{T.here.replace("{s}", T.st[st])}</b></p>
+      {(T.notes[z] || d.n2) && <p className="cq-pt-note">{[T.notes[z], d.n2 ? T.notes.n2 : null].filter(Boolean).join(" ")}</p>}
+      <div className="cq-tr-why">
+        <div className="cq-tr-whyh"><b>{T.tp} · {T.cp}</b>
+          <span className="cq-legend" role="group" aria-label={T.lvl}>{["col", "lyc", "sup"].map((k) => <button key={k} type="button" className={"cq-leg-item" + (lvl === k ? " on" : "")} aria-pressed={lvl === k} onClick={() => setLvl(k)}>{T.lvls[k]}</button>)}</span></div>
+        <p>{T.W[lvl]}</p>
+      </div>
+      <p className="cq-pt-note">{T.simp} {T.notes.he}</p>
+    </div>
+  );
+}
+
+/* ===== Voyage historique et laboratoire de Mendeleïev (Periodic Explorer, phase 3) =====
+   Chaque jalon cite ses sources (vérifiées en décembre 2026). Aucune citation, motivation ou circonstance
+   n'est ajoutée au-delà de ce que disent ces sources. Les comptes d'éléments connus viennent des dates de
+   découverte des fiches (ELDATA, colonne 6 ; null = connu depuis l'Antiquité). */
+const HI_SRC = {
+  hist: ["Wikipedia, « History of the periodic table »", "https://en.wikipedia.org/wiki/History_of_the_periodic_table"],
+  lavG: ["Lavoisier, Traité élémentaire de chimie (1789), Project Gutenberg", "https://www.gutenberg.org/ebooks/52489"],
+  lavT: ["Lavoisier, Table of simple substances (Engl. transl. 1790), Le Moyne College", "https://web.lemoyne.edu/GIUNTA/lavtable.html"],
+  rscA: ["Royal Society of Chemistry, « Table formation »", "https://periodic-table.rsc.org/about"],
+  rscN: ["Royal Society of Chemistry, « Finding the periodic table » (2019)", "https://www.rsc.org/news/2019/january/finding-the-periodic-table"],
+  brit: ["Britannica, « When was the periodic table invented? »", "https://www.britannica.com/story/when-was-the-periodic-table-invented"],
+  fch: ["Foundations of Chemistry (2018), doi:10.1007/s10698-018-9312-0", "https://link.springer.com/article/10.1007/s10698-018-9312-0"],
+  lente: ["G. Lente, ChemTexts 5:17 (2019), doi:10.1007/s40828-019-0092-5", "https://link.springer.com/article/10.1007/s40828-019-0092-5"],
+  purdue: ["Purdue University, « Dmitri Ivanovitch Mendeleeff »", "https://chemed.chem.purdue.edu/genchem/history/mendeleeff.html"],
+  lecoq: ["Britannica, « Paul-Émile Lecoq de Boisbaudran »", "https://www.britannica.com/biography/Paul-Emile-Lecoq-de-Boisbaudran"],
+  lecoqL: ["Linda Hall Library, « Paul Emile Lecoq de Boisbaudran »", "https://www.lindahall.org/about/news/scientist-of-the-day/paul-emile-lecoq-de-boisbaudran/"],
+  pred: ["Wikipedia, « Mendeleev's predicted elements »", "https://en.wikipedia.org/wiki/Mendeleev%27s_predicted_elements"],
+  ge: ["Wikipedia, « Germanium » (C. Winkler, J. prakt. Chem. 36, 1887)", "https://en.wikipedia.org/wiki/Germanium"],
+  ramD: ["A. G. Davies, Science Progress 95 (2012), doi:10.3184/003685012X13307058213813", "https://pmc.ncbi.nlm.nih.gov/articles/PMC10365523"],
+  ramS: ["Science History Institute, « William Ramsay »", "https://www.sciencehistory.org/education/scientific-biographies/william-ramsay/"],
+  mosL: ["Linda Hall Library, « Henry Moseley »", "https://www.lindahall.org/about/news/scientist-of-the-day/henry-moseley"],
+  mosN: ["NIST, « Henry Moseley and the Periodic Table of the Elements »", "https://www.nist.gov/node/1838906"],
+  iupac: ["IUPAC, 28 Nov. 2016; Pure Appl. Chem. 88 (2016) 1225, doi:10.1515/pac-2016-0501", "https://iupac.org/iupac-announces-the-names-of-the-elements-113-115-117-and-118/"],
+};
+const HI_MS = [
+  { y: 1669, k: "brand", els: [15], src: ["hist"] },
+  { y: 1789, k: "lav", els: [], src: ["lavG", "lavT"] },
+  { y: 1829, k: "dob", els: [3, 11, 19, 20, 38, 56, 17, 35, 53], tri: true, src: ["rscA", "rscN"] },
+  { y: 1858, k: "can", els: [], src: ["rscN"] },
+  { y: 1862, k: "cha", els: [], src: ["rscA", "rscN"] },
+  { y: 1864, to: 1866, lab: "1863–1866", k: "newl", els: [], src: ["rscN", "brit"] },
+  { y: 1869, to: 1871, lab: "1869–1871", k: "men", els: [52, 53], inv: [52, 53], mlab: true, src: ["fch", "lente", "purdue"] },
+  { y: 1875, k: "ga", els: [31], src: ["lecoq", "lecoqL"] },
+  { y: 1879, k: "sc", els: [21], src: ["pred"] },
+  { y: 1886, k: "ge", els: [32], src: ["ge"] },
+  { y: 1894, to: 1898, lab: "1894–1898", k: "ng", els: [18, 2, 10, 36, 54], src: ["ramD", "ramS"] },
+  { y: 1913, k: "mos", els: [27, 28], inv: [27, 28], src: ["mosL", "mosN"] },
+  { y: 2016, k: "iupac", els: [113, 115, 117, 118], src: ["iupac"] },
+];
+const HI_TRI = [[3, 11, 19], [20, 38, 56], [17, 35, 53]];
+/* Prédictions de 1871. Masses : « – = 44 », « – = 68 », « – = 72 » (Lente 2019 ; Foundations of Chemistry 2018).
+   Masses volumiques prédites : tableaux de Wikipédia (seconde main) ; pour le germanium, valeur mesurée par Winkler (1887). */
+const MEN_T = [
+  { z: 31, eka: "Al", pm: 68, pd: 6.0, nb: [13, 49, 30, 32], src: ["lente", "pred"] },
+  { z: 32, eka: "Si", pm: 72, pd: 5.5, hd: 5.35, nb: [14, 50, 31, 33], src: ["lente", "pred", "ge"] },
+  { z: 21, eka: "B", pm: 44, pd: null, nb: [20, 22, 39], src: ["lente", "fch"] },
+];
+const MEN_YEAR = 1871;
+const HI_TXT = {
+  fr: { tab: "Histoire", vT: "Frise des découvertes", vM: "Prédire comme Mendeleïev",
+    intro: "Comment est-on passé de quelques métaux connus depuis l'Antiquité aux 118 éléments ? Fais glisser l'année ou choisis un jalon : le petit tableau montre les éléments dont la découverte est datée à cette année-là au plus tard.",
+    year: "Année", known: "{n} éléments connus sur 118", ant: "dont {a} connus depuis l'Antiquité",
+    cnt: "Compte établi avec les dates de découverte des fiches. Une date de découverte est souvent discutée (première observation, isolement, reconnaissance comme élément) : les savants de l'époque n'en reconnaissaient pas toujours autant.",
+    leg: { k: "connu", u: "pas encore connu", h: "concerné par ce jalon" }, src: "Sources", toLab: "Essayer de prédire comme lui →",
+    tri: "Vérification avec les masses actuelles (pas celles de 1829) :", triL: "moyenne de {a} et {c} : {m} · masse de {b} : {v}",
+    invT: "Inversion : {a} ({ma}) est placé avant {b} ({mb}), alors que {b} est plus léger.",
+    M: {
+      brand: "Hennig Brand obtient le phosphore. C'est le premier élément dont la découverte est attribuée à une personne connue ; les éléments plus anciens (or, cuivre, soufre…) sont connus depuis l'Antiquité.",
+      lav: "Dans son Traité élémentaire de chimie, Antoine Lavoisier dresse une liste de 33 « substances simples » : celles qu'on ne sait pas décomposer. On y trouve la lumière et le calorique, et des « terres » comme la chaux, qui se sont révélées être des composés. 23 de ces substances sont des éléments au sens actuel.",
+      dob: "Johann Döbereiner remarque des « triades » d'éléments semblables, comme lithium, sodium, potassium : la masse atomique de l'élément du milieu est proche de la moyenne des deux autres.",
+      can: "Stanislao Cannizzaro établit un ensemble cohérent de masses atomiques. Des masses fiables sont nécessaires pour ranger les éléments dans l'ordre.",
+      cha: "Le géologue Alexandre-Émile Béguyer de Chancourtois enroule la liste des éléments, rangés par masse, en hélice sur un cylindre : la « vis tellurique ». Un tour correspond à 16 unités de masse.",
+      newl: "Dans une série d'articles, John Newlands range les éléments par masse et remarque que les propriétés se ressemblent tous les huit éléments. Par analogie avec la gamme musicale, il parle de « loi des octaves ».",
+      men: "Dmitri Mendeleïev publie en 1869 un tableau rangé par masse atomique, où les éléments semblables se retrouvent alignés. Il y laisse des cases vides. Dans son grand article de 1871, il décrit en détail les propriétés attendues de trois éléments inconnus : l'éka-bore (masse 44), l'éka-aluminium (68) et l'éka-silicium (72). Il accepte aussi des inversions de l'ordre des masses pour respecter les familles.",
+      ga: "Paul-Émile Lecoq de Boisbaudran détecte un nouvel élément par spectroscopie, puis l'isole la même année : le gallium. Il a les propriétés prévues pour l'éka-aluminium ; c'est le premier des éléments prédits par Mendeleïev à être trouvé.",
+      sc: "Lars Fredrik Nilson isole l'oxyde d'un nouvel élément, le scandium. Per Teodor Cleve reconnaît qu'il correspond à l'éka-bore et en informe Mendeleïev.",
+      ge: "Clemens Winkler isole le germanium. Les propriétés qu'il mesure, publiées en 1887, correspondent à celles prévues pour l'éka-silicium.",
+      ng: "Lord Rayleigh et William Ramsay annoncent l'argon (1894). Ramsay trouve ensuite l'hélium (1895), puis le néon, le krypton et le xénon (1898). Ces gaz forment une colonne entière qui n'était pas prévue dans le tableau.",
+      mos: "Henry Moseley mesure les spectres de rayons X des éléments : leur fréquence suit le rang de l'élément, le numéro atomique Z, et non sa masse. Le numéro atomique prend un sens physique : le nombre de charges positives du noyau.",
+      iupac: "Le 28 novembre 2016, l'UICPA approuve les noms nihonium, moscovium, tennessine et oganesson. Les 118 cases des sept périodes ont désormais un nom." },
+    m: { intro: "En 1871, Mendeleïev a décrit trois éléments encore inconnus à partir de leurs voisins dans son tableau. À ton tour : choisis les voisins connus en 1871, et l'application fait la moyenne de leurs masses atomiques et de leurs masses volumiques.",
+      eka: "éka-{s}", nb: "Voisins utilisés", pos: { up: "au-dessus", dn: "en dessous", lf: "à gauche", rt: "à droite" }, unk: "inconnu en 1871",
+      none: "Choisis au moins un voisin.", col: ["", "Ta moyenne", "Mendeleïev (1871)", "Valeur actuelle"], mass: "Masse atomique", dens: "Masse volumique (g/cm³)",
+      np: "pas de valeur vérifiée", gap: "écart à la valeur actuelle", hist: "Winkler a mesuré {v} g/cm³ en 1887.",
+      simp: "Modèle d'école : Mendeleïev ne faisait pas une simple moyenne. Il combinait les éléments de la même famille et les voisins de la même ligne, avec les masses de son époque, et raisonnait aussi sur les composés (oxydes, chlorures). Ici, la moyenne utilise les valeurs actuelles des voisins. Les masses prédites viennent de son tableau de 1871 ; les masses volumiques prédites sont citées de seconde main (tableaux de Wikipédia), à confirmer sur le texte de 1871.",
+      try: "Compare les voisins de la même colonne et ceux de la même ligne : lesquels donnent la meilleure estimation ?" } },
+  en: { tab: "History", vT: "Discovery timeline", vM: "Predict like Mendeleev",
+    intro: "How did we go from a few metals known since antiquity to 118 elements? Slide the year or pick a milestone: the small table shows the elements whose discovery is dated that year or earlier.",
+    year: "Year", known: "{n} elements known out of 118", ant: "including {a} known since antiquity",
+    cnt: "Count based on the discovery dates on the element cards. A discovery date is often debated (first observation, isolation, recognition as an element): scientists at the time did not always recognise as many.",
+    leg: { k: "known", u: "not yet known", h: "part of this milestone" }, src: "Sources", toLab: "Try predicting like him →",
+    tri: "Check with today's masses (not those of 1829):", triL: "mean of {a} and {c}: {m} · mass of {b}: {v}",
+    invT: "Inversion: {a} ({ma}) is placed before {b} ({mb}), although {b} is lighter.",
+    M: {
+      brand: "Hennig Brand obtains phosphorus. It is the first element whose discovery is credited to a known person; older elements (gold, copper, sulfur…) have been known since antiquity.",
+      lav: "In his Traité élémentaire de chimie, Antoine Lavoisier lists 33 “simple substances”: those that cannot be broken down. The list includes light and caloric, and “earths” such as lime, which turned out to be compounds. 23 of these substances are elements in today's sense.",
+      dob: "Johann Döbereiner notices “triads” of similar elements, such as lithium, sodium, potassium: the atomic mass of the middle element is close to the mean of the other two.",
+      can: "Stanislao Cannizzaro establishes a consistent set of atomic masses. Reliable masses are needed to put the elements in order.",
+      cha: "The geologist Alexandre-Émile Béguyer de Chancourtois winds the list of elements, ordered by mass, in a spiral around a cylinder: the “telluric screw”. One turn corresponds to 16 mass units.",
+      newl: "In a series of papers, John Newlands orders the elements by mass and notices that properties recur every eighth element. By analogy with the musical scale, he calls it the “law of octaves”.",
+      men: "Dmitri Mendeleev publishes in 1869 a table ordered by atomic mass, in which similar elements line up. He leaves empty boxes in it. In his major 1871 paper, he describes in detail the expected properties of three unknown elements: eka-boron (mass 44), eka-aluminium (68) and eka-silicon (72). He also accepts inversions of the mass order to keep the families together.",
+      ga: "Paul-Émile Lecoq de Boisbaudran detects a new element by spectroscopy, then isolates it the same year: gallium. It has the properties predicted for eka-aluminium; it is the first of Mendeleev's predicted elements to be found.",
+      sc: "Lars Fredrik Nilson isolates the oxide of a new element, scandium. Per Teodor Cleve recognises that it matches eka-boron and informs Mendeleev.",
+      ge: "Clemens Winkler isolates germanium. The properties he measures, published in 1887, match those predicted for eka-silicon.",
+      ng: "Lord Rayleigh and William Ramsay announce argon (1894). Ramsay then finds helium (1895), then neon, krypton and xenon (1898). These gases form a whole column that the table had not foreseen.",
+      mos: "Henry Moseley measures the X-ray spectra of the elements: their frequency follows the element's rank, the atomic number Z, not its mass. The atomic number gains a physical meaning: the number of positive charges in the nucleus.",
+      iupac: "On 28 November 2016, IUPAC approves the names nihonium, moscovium, tennessine and oganesson. All 118 boxes of the seven periods now have a name." },
+    m: { intro: "In 1871, Mendeleev described three still-unknown elements from their neighbours in his table. Your turn: pick the neighbours known in 1871, and the app averages their atomic masses and densities.",
+      eka: "eka-{s}", nb: "Neighbours used", pos: { up: "above", dn: "below", lf: "left", rt: "right" }, unk: "unknown in 1871",
+      none: "Pick at least one neighbour.", col: ["", "Your mean", "Mendeleev (1871)", "Today's value"], mass: "Atomic mass", dens: "Density (g/cm³)",
+      np: "no verified value", gap: "gap to today's value", hist: "Winkler measured {v} g/cm³ in 1887.",
+      simp: "Classroom model: Mendeleev did not simply take a mean. He combined elements of the same family with neighbours in the same row, using the masses of his time, and also reasoned about compounds (oxides, chlorides). Here the mean uses today's values for the neighbours. The predicted masses come from his 1871 table; the predicted densities are quoted second-hand (Wikipedia tables), to be confirmed against the 1871 text.",
+      try: "Compare the neighbours in the same column with those in the same row: which give the better estimate?" } },
+  ar: { tab: "التاريخ", vT: "خطّ زمني للاكتشافات", vM: "تنبّأ مثل مندلييف",
+    intro: "كيف انتقلنا من بضعة فلزات معروفة منذ العصور القديمة إلى 118 عنصرًا؟ حرّك السنة أو اختر محطّة: يُظهر الجدول الصغير العناصر التي يعود تاريخ اكتشافها إلى تلك السنة أو قبلها.",
+    year: "السنة", known: "{n} عنصرًا معروفًا من أصل 118", ant: "منها {a} معروفة منذ العصور القديمة",
+    cnt: "العدّ مبنيّ على تواريخ الاكتشاف في بطاقات العناصر. وتاريخ الاكتشاف كثيرًا ما يكون موضع نقاش (أول ملاحظة، أو العزل، أو الاعتراف به عنصرًا): ولم يكن علماء ذلك العصر يعترفون دائمًا بهذا العدد.",
+    leg: { k: "معروف", u: "غير معروف بعد", h: "معنيّ بهذه المحطّة" }, src: "المصادر", toLab: "جرّب التنبّؤ مثله ←",
+    tri: "تحقّق بالكتل الحالية (لا بكتل سنة 1829):", triL: "متوسّط {a} و{c}: {m} · كتلة {b}: {v}",
+    invT: "انعكاس: وُضع {a} ‏({ma}) قبل {b} ‏({mb})، مع أن {b} أخفّ.",
+    M: {
+      brand: "يحصل هينيغ براند على الفوسفور. وهو أول عنصر يُنسب اكتشافه إلى شخص معروف؛ أما العناصر الأقدم (الذهب والنحاس والكبريت…) فمعروفة منذ العصور القديمة.",
+      lav: "في كتابه «المقالة الأولية في الكيمياء» يضع أنطوان لافوازييه قائمة من 33 «مادة بسيطة»: وهي التي لا نعرف كيف نفكّكها. وفيها الضوء و«الحراري»، و«أتربة» مثل الجير تبيّن أنها مركّبات. و23 من هذه المواد عناصر بالمعنى الحالي.",
+      dob: "يلاحظ يوهان دوبرينر «ثلاثيات» من العناصر المتشابهة، مثل الليثيوم والصوديوم والبوتاسيوم: الكتلة الذرية للعنصر الأوسط قريبة من متوسّط العنصرين الآخرين.",
+      can: "يضع ستانيسلاو كانيتسارو مجموعة متّسقة من الكتل الذرية. والكتل الموثوقة ضرورية لترتيب العناصر.",
+      cha: "يلفّ الجيولوجي ألكسندر-إميل بيغيه دو شانكورتوا قائمة العناصر، مرتّبة بحسب الكتلة، لولبيًّا حول أسطوانة: «اللولب الأرضي». وتقابل اللفّةُ الواحدة 16 وحدة كتلة.",
+      newl: "في سلسلة من المقالات يرتّب جون نيولاندز العناصر بحسب الكتلة، ويلاحظ أن الخصائص تتشابه كل ثمانية عناصر. وقياسًا على السلّم الموسيقي يسمّي ذلك «قانون الثُّمانيات».",
+      men: "ينشر دميتري مندلييف سنة 1869 جدولًا مرتّبًا بحسب الكتلة الذرية، تصطفّ فيه العناصر المتشابهة. ويترك فيه خانات فارغة. وفي مقالته الكبرى سنة 1871 يصف بالتفصيل الخصائص المتوقّعة لثلاثة عناصر مجهولة: إيكا-بور (الكتلة 44) وإيكا-ألومنيوم (68) وإيكا-سيليكون (72). ويقبل أيضًا انعكاسات في ترتيب الكتل حفاظًا على العائلات.",
+      ga: "يكشف بول-إيميل ليكوك دو بوابدرون عنصرًا جديدًا بالمطيافية، ثم يعزله في السنة نفسها: الغاليوم. وله الخصائص المتوقّعة لإيكا-ألومنيوم؛ وهو أول العناصر التي تنبّأ بها مندلييف اكتشافًا.",
+      sc: "يعزل لارس فريدريك نيلسون أكسيد عنصر جديد، السكانديوم. ويتعرّف بير تيودور كليفه على تطابقه مع إيكا-بور ويُعلم مندلييف بذلك.",
+      ge: "يعزل كليمنس فنكلر الجرمانيوم. والخصائص التي قاسها، ونُشرت سنة 1887، تطابق الخصائص المتوقّعة لإيكا-سيليكون.",
+      ng: "يعلن اللورد رايلي ووليام رامزي اكتشاف الأرغون (1894). ثم يجد رامزي الهيليوم (1895)، ثم النيون والكريبتون والزينون (1898). وتشكّل هذه الغازات عمودًا كاملًا لم يكن الجدول يتوقّعه.",
+      mos: "يقيس هنري موزلي أطياف الأشعة السينية للعناصر: يتبع ترددها رتبةَ العنصر، أي العدد الذري Z، لا كتلته. فيكتسب العدد الذري معنى فيزيائيًّا: عدد الشحنات الموجبة في النواة.",
+      iupac: "في 28 نوفمبر 2016 يعتمد الاتحاد الدولي للكيمياء البحتة والتطبيقية أسماء النيهونيوم والموسكوفيوم والتينيسين والأوغانيسون. فصار لكل الخانات الـ118 في الدورات السبع اسم." },
+    m: { intro: "سنة 1871 وصف مندلييف ثلاثة عناصر لم تكن معروفة بعد انطلاقًا من جيرانها في جدوله. دورك الآن: اختر الجيران المعروفين سنة 1871، ويحسب التطبيق متوسّط كتلها الذرية وكثافاتها.",
+      eka: "إيكا-{s}", nb: "الجيران المستعملون", pos: { up: "فوقه", dn: "تحته", lf: "على يساره", rt: "على يمينه" }, unk: "غير معروف سنة 1871",
+      none: "اختر جارًا واحدًا على الأقل.", col: ["", "متوسّطك", "مندلييف (1871)", "القيمة الحالية"], mass: "الكتلة الذرية", dens: "الكثافة (g/cm³)",
+      np: "لا قيمة موثّقة", gap: "الفرق عن القيمة الحالية", hist: "قاس فنكلر ⁦{v}⁩ g/cm³ سنة 1887.",
+      simp: "نموذج تعليمي: لم يكن مندلييف يأخذ متوسّطًا بسيطًا. بل كان يجمع بين عناصر العائلة نفسها وجيران السطر نفسه، بكتل عصره، ويستدلّ أيضًا بالمركّبات (الأكاسيد والكلوريدات). وهنا يستعمل المتوسّط القيم الحالية للجيران. والكتل المتوقّعة مأخوذة من جدوله لسنة 1871؛ أما الكثافات المتوقّعة فمنقولة بواسطة (جداول ويكيبيديا)، وينبغي تأكيدها من نصّ 1871.",
+      try: "قارن جيران العمود نفسه بجيران السطر نفسه: أيّهم يعطي تقديرًا أفضل؟" } },
+};
+const hiNum = (x, d, lang) => { const t = (+x).toFixed(d); return lang === "en" ? t : t.replace(".", ","); };
+const hiKnown = (z, Y) => { const y = ELDATA[z - 1][6]; return y == null || y <= Y; };
+
+const HiSrc = ({ T, list }) => <div className="cq-hi-src"><p className="cq-nrg-src">{T.src} :</p><ul>{list.map((s) => <li key={s} lang="en" dir="ltr"><a href={HI_SRC[s][1]} target="_blank" rel="noopener noreferrer">{HI_SRC[s][0]}</a></li>)}</ul></div>;
+function HistLab({ lang }) {
+  const T = HI_TXT[lang] || HI_TXT.fr;
+  const [view, setView] = useState("t");
+  const [Y, setY] = useState(1869);
+  const ms = HI_MS.reduce((a, m) => (m.y <= Y ? m : a), null);
+  const hi = new Set(ms ? ms.els : []);
+  const n = ELDATA.filter((_, k) => hiKnown(k + 1, Y)).length, nAnt = ELDATA.filter((r) => r[6] == null).length;
+  const mass = (z) => ELDATA[z - 1][0];
+  const nm = (z) => (lang === "ar" ? NM(z, lang) : NM(z, lang).toLowerCase());   // nom commun au milieu d'une phrase
+  return (
+    <div className="cq-hi">
+      <div className="cq-legend" role="tablist" aria-label={T.tab}>
+        {[["t", T.vT], ["m", T.vM]].map(([k, l]) => <button key={k} type="button" role="tab" aria-selected={view === k} className={"cq-leg-item" + (view === k ? " on" : "")} onClick={() => setView(k)}>{l}</button>)}
+      </div>
+      {view === "m" ? <MendeleevLab lang={lang} /> : <>
+        <p className="cq-lab-intro">{T.intro}</p>
+        <div className="cq-hi-ms" role="group" aria-label={T.year}>{HI_MS.map((m) => <button key={m.y} type="button" className={"cq-leg-item" + (ms === m ? " on" : "")} aria-pressed={ms === m} onClick={() => setY(m.to || m.y)} dir="ltr">{m.lab || m.y}</button>)}</div>
+        <div className="cq-pt-slider">
+          <label htmlFor="cq-hi-y">{T.year} : <bdi dir="ltr"><b>{Y}</b></bdi></label>
+          <input id="cq-hi-y" dir="ltr" type="range" min="1650" max="2020" step="1" value={Y} onChange={(e) => setY(+e.target.value)} />
+        </div>
+        <p className="cq-hi-count" role="status"><b>{T.known.replace("{n}", n)}</b> · {T.ant.replace("{a}", nAnt)}</p>
+        <div className="cq-hi-grid" dir="ltr" aria-hidden="true">
+          {ELDATA.map((_, k) => { const z = k + 1, p = gridPos(z), row = p.r <= 7 ? p.r : p.r + 1, kn = hiKnown(z, Y);
+            return <span key={z} style={{ gridRow: row, gridColumn: p.c }} className={"cq-hi-cell" + (kn ? " k" : "") + (hi.has(z) ? " h" : "")}>{ELEMENTS[k][0]}</span>; })}
+        </div>
+        <p className="cq-hi-leg"><span><i className="cq-hi-cell k" /> {T.leg.k}</span><span><i className="cq-hi-cell" /> {T.leg.u}</span><span><i className="cq-hi-cell k h" /> {T.leg.h}</span></p>
+        {ms && <div className="cq-tr-why cq-hi-card" aria-live="polite">
+          <div className="cq-tr-whyh"><b dir="ltr">{ms.lab || ms.y}</b></div>
+          <p>{T.M[ms.k]}</p>
+          {ms.tri && <><p className="cq-pt-note">{T.tri}</p><ul className="cq-ph-marks">{HI_TRI.map(([a, b, c]) => <li key={b}>{T.triL.replace("{a}", nm(a)).replace("{c}", nm(c)).replace("{b}", nm(b)).replace("{m}", hiNum((mass(a) + mass(c)) / 2, 2, lang)).replace("{v}", hiNum(mass(b), 2, lang))}</li>)}</ul></>}
+          {ms.inv && <p className="cq-pt-note">{T.invT.replace("{a}", nm(ms.inv[0])).replace(/\{b\}/g, nm(ms.inv[1])).replace("{ma}", hiNum(mass(ms.inv[0]), 3, lang)).replace("{mb}", hiNum(mass(ms.inv[1]), 3, lang))}</p>}
+          {ms.mlab && <p><button type="button" className="cq-link-chip" onClick={() => setView("m")}>{T.toLab}</button></p>}
+          <HiSrc T={T} list={ms.src} />
+        </div>}
+        <p className="cq-pt-note">{T.cnt}</p>
+      </>}
+    </div>
+  );
+}
+
+function MendeleevLab({ lang }) {
+  const T = HI_TXT[lang] || HI_TXT.fr, M = T.m;
+  const [ti, setTi] = useState(0);
+  const t = MEN_T[ti], p0 = gridPos(t.z);
+  const role = (z) => { const p = gridPos(z); return p.c === p0.c ? (p.r < p0.r ? "up" : "dn") : p.c < p0.c ? "lf" : "rt"; };
+  const avail = t.nb.filter((z) => hiKnown(z, MEN_YEAR));
+  const [sel, setSel] = useState(null);
+  const on = sel && sel.ti === ti ? sel.zs : avail;
+  const tog = (z) => setSel({ ti, zs: on.includes(z) ? on.filter((x) => x !== z) : [...on, z] });
+  const avg = (f) => (on.length ? on.reduce((s, z) => s + f(z), 0) / on.length : null);
+  const em = avg((z) => ELDATA[z - 1][0]), ed = avg((z) => ELDATA[z - 1][3]);
+  const real = ELDATA[t.z - 1];
+  const gap = (v, r) => (v == null ? "" : (v >= r ? "+" : "−") + hiNum(Math.abs((100 * (v - r)) / r), 1, lang) + " %");
+  const cell = (v, r, d) => v == null ? <td className="cq-hi-na">{M.np}</td> : <td><b dir="ltr">{hiNum(v, d, lang)}</b> <small dir="ltr" title={M.gap}>({gap(v, r)})</small></td>;
+  return (
+    <div className="cq-hi-men">
+      <p className="cq-lab-intro">{M.intro}</p>
+      <div className="cq-legend" role="group">{MEN_T.map((x, i) => <button key={x.z} type="button" className={"cq-leg-item" + (ti === i ? " on" : "")} aria-pressed={ti === i} onClick={() => setTi(i)}>{M.eka.replace("{s}", NM(x.eka === "Al" ? 13 : x.eka === "Si" ? 14 : 5, lang).toLowerCase())}</button>)}</div>
+      <fieldset className="cq-hi-nb"><legend>{M.nb}</legend>
+        {t.nb.map((z) => { const ok = hiKnown(z, MEN_YEAR); return <label key={z} className={ok ? "" : "off"}>
+          <input type="checkbox" disabled={!ok} checked={ok && on.includes(z)} onChange={() => tog(z)} /> <b>{SY(z)}</b> {NM(z, lang)} <small>({M.pos[role(z)]}{ok ? "" : " · " + M.unk})</small></label>; })}
+      </fieldset>
+      {!on.length ? <p className="cq-pt-note">{M.none}</p> :
+      <div className="cq-cmp-wrap"><table className="cq-cmp-tab cq-hi-tab">
+        <thead><tr>{M.col.map((c, i) => <th key={i} scope="col">{c}{i === 3 && <small>{NM(t.z, lang)}</small>}</th>)}</tr></thead>
+        <tbody>
+          <tr><th scope="row">{M.mass}</th>{cell(em, real[0], 1)}{cell(t.pm, real[0], 0)}<td><b dir="ltr">{hiNum(real[0], 3, lang)}</b></td></tr>
+          <tr><th scope="row">{M.dens}</th>{cell(ed, real[3], 2)}{cell(t.pd, real[3], 1)}<td><b dir="ltr">{hiNum(real[3], 3, lang)}</b></td></tr>
+        </tbody></table></div>}
+      {t.hd && <p className="cq-pt-note">{M.hist.replace("{v}", hiNum(t.hd, 2, lang))}</p>}
+      <p className="cq-pt-note">{M.try}</p>
+      <p className="cq-pt-note">{M.simp}</p>
+      <HiSrc T={T} list={t.src} />
     </div>
   );
 }
@@ -14334,8 +14577,8 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
   return (
     <section className="cq-lab" ref={panelRef} aria-labelledby="cq-lab-h">
       <div className="cq-lab-head">
-        <h2 id="cq-lab-h" className="cq-lab-h">{which === "atom" ? L.labTitle : which === "table" ? L.labTitle2 : which === "chem" ? L.ceTitle : which === "inv" ? L.invTitle : which === "path" ? (PATH_TXT[lang] || PATH_TXT.fr).tab : which === "zoom" ? (DZ_TXT[lang] || DZ_TXT.fr).tab : which === "spec" ? (SPC_TXT[lang] || SPC_TXT.fr).tab : which === "trend" ? (TR_TXT[lang] || TR_TXT.fr).tab : which === "cmp" ? (CMP_TXT[lang] || CMP_TXT.fr).tab : L.labTitle3}</h2>
-        {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && <span className="cq-lab-prog" dir="ltr">{nDone} / {LABX.length} ★</span>}
+        <h2 id="cq-lab-h" className="cq-lab-h">{which === "atom" ? L.labTitle : which === "table" ? L.labTitle2 : which === "chem" ? L.ceTitle : which === "inv" ? L.invTitle : which === "path" ? (PATH_TXT[lang] || PATH_TXT.fr).tab : which === "zoom" ? (DZ_TXT[lang] || DZ_TXT.fr).tab : which === "spec" ? (SPC_TXT[lang] || SPC_TXT.fr).tab : which === "trend" ? (TR_TXT[lang] || TR_TXT.fr).tab : which === "cmp" ? (CMP_TXT[lang] || CMP_TXT.fr).tab : which === "phase" ? (PH_TXT[lang] || PH_TXT.fr).tab : which === "hist" ? (HI_TXT[lang] || HI_TXT.fr).tab : L.labTitle3}</h2>
+        {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && which !== "phase" && which !== "hist" && <span className="cq-lab-prog" dir="ltr">{nDone} / {LABX.length} ★</span>}
       </div>
       <div className="cq-lab-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={which === "path"} className={"cq-lab-tab" + (which === "path" ? " on" : "")}
@@ -14356,6 +14599,10 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
                 onClick={() => { setWhich("trend"); setCur(null); }}>📈 {(TR_TXT[lang] || TR_TXT.fr).tab}</button>
         <button type="button" role="tab" aria-selected={which === "cmp"} className={"cq-lab-tab" + (which === "cmp" ? " on" : "")}
                 onClick={() => { setWhich("cmp"); setCur(null); }}>⚖ {(CMP_TXT[lang] || CMP_TXT.fr).tab}</button>
+        <button type="button" role="tab" aria-selected={which === "phase"} className={"cq-lab-tab" + (which === "phase" ? " on" : "")}
+                onClick={() => { setWhich("phase"); setCur(null); }}>🌡 {(PH_TXT[lang] || PH_TXT.fr).tab}</button>
+        <button type="button" role="tab" aria-selected={which === "hist"} className={"cq-lab-tab" + (which === "hist" ? " on" : "")}
+                onClick={() => { setWhich("hist"); setCur(null); }}>📜 {(HI_TXT[lang] || HI_TXT.fr).tab}</button>
         <button type="button" role="tab" aria-selected={which === "chem"} className={"cq-lab-tab" + (which === "chem" ? " on" : "")}
                 onClick={() => { setWhich("chem"); setCur(null); }}>⚗ {L.labChem}</button>
       </div>
@@ -14365,11 +14612,13 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
       {which === "zoom" && <DeepZoom lang={lang} />}
       {which === "spec" && <SpectraLab lang={lang} />}
       {which === "trend" && <TrendsLab lang={lang} />}
-      {which === "cmp" && <CompareLab lang={lang} />}
+      {which === "phase" && <PhaseLab lang={lang} />}
+      {which === "hist" && <HistLab lang={lang} />}
+      {which === "cmp" && <CompareLab lang={lang} init={init && init.which === "cmp" ? init : null} key={init && init.which === "cmp" ? "cmp" + (init.els || []).join("-") : "cmp"} />}
       {which === "nuc" && <ReactorBench L={L} lang={lang} onLoad={onLoad} init={init} onBuild={onBuild} />}
-      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && <div className="cq-lab-bar"><i style={{ width: `${(100 * nDone) / LABX.length}%` }} /></div>}
+      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && which !== "phase" && which !== "hist" && <div className="cq-lab-bar"><i style={{ width: `${(100 * nDone) / LABX.length}%` }} /></div>}
 
-      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && !act && (
+      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && which !== "phase" && which !== "hist" && !act && (
         <>
           <p className="cq-lab-intro">{which === "atom" ? L.labIntro : L.labIntro2}</p>
           <ol className="cq-lab-list">
@@ -14386,7 +14635,7 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
         </>
       )}
 
-      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && act && (
+      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && which !== "phase" && which !== "hist" && act && (
         <div className="cq-lab-act">
           <button type="button" className="cq-lab-back" onClick={() => setCur(null)}>{lang === "ar" ? "→" : "←"} {L.labList}</button>
           <h3 className="cq-lab-t"><span dir="ltr">{cur + 1}.</span> {T.title}</h3>
@@ -16698,6 +16947,7 @@ export default function ChemistryQuest() {
         </div>
         <p className="cq-sheet-status">{(STATUS_TXT[lang] || STATUS_TXT.fr).legend}</p>
         <SheetMeta Z={Z} lang={lang} />
+        {mode === "explore" && <div className="cq-rx-row"><button type="button" className="cq-link-chip" onClick={() => go({ space: "labo", lab: { which: "cmp", els: [Z] } })}>⚖ {(CMP_TXT[lang] || CMP_TXT.fr).cmpWith}</button></div>}
         <div className="cq-disc">
           <span className="cq-info-lab">{L.discovery}</span>
           <span>{discovery}</span>
@@ -16824,7 +17074,7 @@ export default function ChemistryQuest() {
           jump(z);
           // sur téléphone, le tableau est sous l'atome : on remonte vers l'atome choisi pour qu'il soit visible
           if (window.innerWidth < 900) setTimeout(() => { const el = document.querySelector(".cq-cols"); if (el) el.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }, 30);
-        }} lang={lang} />
+        }} lang={lang} onNav={go} />
       </section>
 
       {/* SOUTIEN (absent de la version Play Store) */}
@@ -17481,7 +17731,37 @@ html.cq-class.cq-light .cq-root{--muted:#2c3a57;}
 .cq-cmp-tab td{white-space:nowrap;}
 .cq-cmp-cfg{white-space:normal!important;min-width:110px;}
 .cq-cmp-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;}
+.cq-cmp-note{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted);margin:8px 0;}
+.cq-cmp-note input{min-height:32px;font:inherit;font-size:13.5px;padding:4px 8px;border-radius:8px;border:1px solid #ffffff2a;background:#0e1838;color:#e6ecf8;max-width:100%;}
 .cq-cmp-hi{color:#7ee0a1;}.cq-cmp-lo{color:#ff8a5c;}
+.cq-hi-ms{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;}
+.cq-hi-count{font-size:14px;margin:6px 0;}
+.cq-hi-grid{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,auto) 6px repeat(2,auto);gap:2px;max-width:640px;margin:6px 0;}
+.cq-hi-cell{display:flex;align-items:center;justify-content:center;aspect-ratio:1;font-size:clamp(7px,1.6vw,11px);border-radius:3px;border:1px dashed #ffffff26;color:#ffffff40;line-height:1;overflow:hidden;}
+.cq-hi-cell.k{background:#2f6fd9;border:1px solid #5fb4ff;color:#fff;}
+.cq-hi-cell.h{background:#ffc94d;border-color:#ffe39a;color:#1a1200;font-weight:700;}
+.cq-hi-grid .cq-hi-cell:not(.k).h{background:transparent;border:1.5px solid #ffc94d;color:#ffc94d;}
+.cq-hi-leg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted);margin:4px 0 8px;}
+.cq-hi-leg span{display:inline-flex;align-items:center;gap:5px;}
+.cq-hi-leg i{display:inline-block;width:12px;height:12px;aspect-ratio:auto;}
+.cq-hi-src ul{list-style:none;margin:0 0 6px;padding:0;display:grid;gap:6px;font-size:11.5px;}
+.cq-hi-src li{display:block;text-align:start;}
+.cq-hi-src a{color:#9fd0ff;display:inline-block;padding:5px 0;overflow-wrap:anywhere;}
+.cq-hi-nb{border:1px solid #ffffff1a;border-radius:10px;padding:6px 10px;margin:8px 0;display:grid;gap:6px;}
+.cq-hi-nb legend{font-size:12.5px;color:var(--muted);padding:0 4px;}
+.cq-hi-nb label{display:flex;align-items:center;gap:6px;min-height:32px;font-size:14px;}
+.cq-hi-nb label.off{opacity:.55;}
+.cq-hi-nb input{width:18px;height:18px;}
+.cq-hi-tab th,.cq-hi-tab td{white-space:normal!important;min-width:0!important;overflow-wrap:anywhere;hyphens:auto;}
+.cq-hi-tab thead th{font-size:11.5px;}
+.cq-hi-tab th small{display:block;font-weight:400;color:var(--muted);}
+.cq-hi-tab td small{color:var(--muted);display:block;}
+.cq-hi-tab{min-width:0!important;width:100%;table-layout:fixed;}
+.cq-hi-na{color:var(--muted);font-style:italic;white-space:normal!important;}
+.cq-ph-marks{list-style:none;margin:6px 0;padding:0;font-size:12.5px;display:grid;gap:2px;}
+.cq-ph-marks i{font-style:normal;color:#fff;}
+.cq-ph-state{display:flex;align-items:center;gap:8px;font-size:15px;margin:8px 0;}
+.cq-ph-state>i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;flex:none;}
 .cq-tr-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 8px;}
 .cq-tr-ctl select{max-width:100%;min-height:30px;font:inherit;font-size:14px;}
 .cq-tr-rule{margin:8px 0 4px;font-size:13.5px;}
