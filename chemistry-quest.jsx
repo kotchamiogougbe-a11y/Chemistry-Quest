@@ -5,8 +5,10 @@ import WORLD from "./world110.json";   // carte du monde (Natural Earth 1:110m, 
 import { ELDATA, IE1, RVDW, ESTIM, SUBLIM, dataStatus, NO_STD_W } from "./data/elements.js";
 import { valueMeta, successiveIE } from "./data/metadata.js";
 import { EA, EA_S, RCOV } from "./data/extended.js";
+import { H_STRONG } from "./data/hlines.js";
+import { HE2_STRONG } from "./data/helines.js";   // raies fortes de He⁺ (NIST, vérifiées le 8 décembre 2026)   // raies fortes de l'hydrogène, toutes séries (NIST, vérifiées le 8 décembre 2026)
 import { PHASE } from "./data/phase.js";   // points triples et critiques (vérifiés le 8 décembre 2026)   // affinité électronique, rayon covalent (vérifiés le 8 décembre 2026)   // fiche de métadonnées par valeur (origine, confiance, conditions, source, historique)   // données des éléments et leur statut (mesuré, estimé, prédit, modèle)
-import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
+import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking, staticScene, lerpScene, ATOM_PALETTES, PALETTE_ORDER, MP_U, MN_U, ME_U, MP_MEV, MN_MEV, ME_MEV, hydrogenLines, matchMeasured, seriesLimit, seriesName, quantumFit, levelPopulationRatio, NUC_MASS_ME, photonWavelength, SALT_ZOOM, ZOOM_SRC, ZOOM_EXP_MIN, ZOOM_EXP_MAX, fitRatio, landmarksAt, focusLandmark, siLength } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
 
 /* =========================================================================
    CHEMISTRY QUEST — Le Constructeur d'Atomes (Module 1 · Royaume de la Matière)
@@ -845,6 +847,59 @@ const LAST_MODEL = { v: "edu", speed: 1 }; // garde le modèle et la vitesse d'u
 const ATOM_LAYERS = (() => { const d = { p: true, n: true, e: true, o: true, c: true };
   try { const s = JSON.parse(localStorage.getItem("cq:layers") || "null"); if (s && typeof s === "object") for (const k in d) if (typeof s[k] === "boolean") d[k] = s[k]; } catch (er) {}
   return d; })();
+// Étape 2.3 : fiches des particules (masses et charges : CODATA 2022 ; textes sur les quarks repris des Échelles)
+const PK_TXT = {
+  fr: { goTrip: "Voyager à l'intérieur de cet atome", goIn: "Voir sa structure interne", goSm: "Le modèle standard des particules", pick: "Fiche d'une particule", tip: "Touche un proton, un neutron ou un électron de l'atome, ou choisis ici :", close: "Fermer la fiche",
+    p: "Proton", n: "Neutron", e: "Électron", charge: "Charge", mass: "Masse", comp: "Constitution", here: "Dans cet atome",
+    qP: "+1 e (+1,602 176 634 × 10⁻¹⁹ C)", qN: "0 (neutre)", qE: "−1 e (−1,602 176 634 × 10⁻¹⁹ C)",
+    rel: "{r} fois la masse de l'électron",
+    cP: "Trois quarks de valence : deux up et un down (uud), liés par l'interaction forte que transmettent les gluons. Ces trois quarks ne font qu'environ 1 % de sa masse : le reste vient de l'énergie des gluons et du mouvement des quarks.",
+    cN: "Trois quarks de valence : un up et deux down (udd), liés par l'interaction forte que transmettent les gluons.",
+    cE: "Particule élémentaire : aucune structure interne n'est connue.",
+    hP: "Cet atome a {c} : ce nombre, le numéro atomique Z, définit l'élément.", hN: "Ce noyau a {c}. Ce nombre peut varier entre atomes d'un même élément : ce sont les isotopes.",
+    nP: ["proton", "protons"], nN: ["neutron", "neutrons"], nE: ["électron", "électrons"],
+    eSub: "Dans ce décompte, il appartient à la sous-couche {s} (couche {K}, n = {n}), qui contient {c}.",
+    eShell: "Dans ce modèle, il est sur la couche {K} (n = {n}), qui porte {c}.",
+    eRuth: "Dans le modèle de Rutherford, les électrons tournent autour du noyau, sans couches.",
+    eTh: "Dans le modèle de Thomson, les électrons sont incrustés dans une sphère de charge positive : il n'y a pas de noyau.",
+    eOut: "C'est la couche la plus externe de l'atome.",
+    same: "Les particules d'une même sorte sont indiscernables : cette fiche décrit une place dans le décompte, pas une particule qu'on pourrait suivre. Leur position sur le dessin est une convention.",
+    src: "Masses et charge : CODATA 2022 (NIST)." },
+  en: { goTrip: "Travel inside this atom", goIn: "See its internal structure", goSm: "The Standard Model of particles", pick: "Particle card", tip: "Tap a proton, a neutron or an electron in the atom, or choose here:", close: "Close the card",
+    p: "Proton", n: "Neutron", e: "Electron", charge: "Charge", mass: "Mass", comp: "Make-up", here: "In this atom",
+    qP: "+1 e (+1.602 176 634 × 10⁻¹⁹ C)", qN: "0 (neutral)", qE: "−1 e (−1.602 176 634 × 10⁻¹⁹ C)",
+    rel: "{r} times the electron's mass",
+    cP: "Three valence quarks: two up and one down (uud), bound by the strong interaction carried by gluons. These three quarks make up only about 1% of its mass: the rest comes from the energy of the gluons and the motion of the quarks.",
+    cN: "Three valence quarks: one up and two down (udd), bound by the strong interaction carried by gluons.",
+    cE: "Elementary particle: no internal structure is known.",
+    hP: "This atom has {c}: this number, the atomic number Z, defines the element.", hN: "This nucleus has {c}. This number can vary between atoms of the same element: these are isotopes.",
+    nP: ["proton", "protons"], nN: ["neutron", "neutrons"], nE: ["electron", "electrons"],
+    eSub: "In this count, it belongs to the {s} subshell (shell {K}, n = {n}), which holds {c}.",
+    eShell: "In this model, it is on shell {K} (n = {n}), which holds {c}.",
+    eRuth: "In Rutherford's model, the electrons orbit the nucleus, with no shells.",
+    eTh: "In Thomson's model, the electrons are embedded in a sphere of positive charge: there is no nucleus.",
+    eOut: "It is the outermost shell of the atom.",
+    same: "Particles of the same kind are indistinguishable: this card describes a place in the count, not a particle you could follow. Their position in the drawing is a convention.",
+    src: "Masses and charge: CODATA 2022 (NIST)." },
+  ar: { goTrip: "رحلة إلى داخل هذه الذرّة", goIn: "عرض بنيته الداخلية", goSm: "النموذج المعياري للجسيمات", pick: "بطاقة جسيم", tip: "المس بروتونًا أو نيوترونًا أو إلكترونًا في الذرّة، أو اختر هنا:", close: "إغلاق البطاقة",
+    p: "بروتون", n: "نيوترون", e: "إلكترون", charge: "الشحنة", mass: "الكتلة", comp: "التركيب", here: "في هذه الذرّة",
+    qP: "⁦+1 e (+1,602 176 634 × 10⁻¹⁹ C)⁩", qN: "0 (متعادل)", qE: "⁦−1 e (−1,602 176 634 × 10⁻¹⁹ C)⁩",
+    rel: "{r} ضعف كتلة الإلكترون",
+    cP: "ثلاثة كواركات تكافؤ: اثنان علويّان وواحد سفلي (uud)، تربطها التآثرات القوية التي تنقلها الغلوونات. ولا تمثّل هذه الكواركات الثلاثة إلا نحو 1 % من كتلته: والباقي يأتي من طاقة الغلوونات وحركة الكواركات.",
+    cN: "ثلاثة كواركات تكافؤ: واحد علوي واثنان سفليّان (udd)، تربطها التآثرات القوية التي تنقلها الغلوونات.",
+    cE: "جسيم أوّلي: لا تُعرف له بنية داخلية.",
+    hP: "عدد البروتونات في هذه الذرّة: {c}. وهذا العدد، أي العدد الذري Z، هو الذي يحدّد العنصر.", hN: "عدد النيوترونات في هذه النواة: {c}. وقد يختلف هذا العدد بين ذرّات العنصر نفسه: وهي النظائر.",
+    nP: null, nN: null, nE: null,
+    eSub: "في هذا العدّ ينتمي إلى تحت الطبقة {s} (الطبقة {K}، ⁦n = {n}⁩)، وعدد إلكتروناتها: {c}.",
+    eShell: "في هذا النموذج يقع على الطبقة {K} (⁦n = {n}⁩)، وعدد إلكتروناتها: {c}.",
+    eRuth: "في نموذج رذرفورد تدور الإلكترونات حول النواة من غير طبقات.",
+    eTh: "في نموذج طومسون تكون الإلكترونات مغروسة في كرة ذات شحنة موجبة: ولا توجد نواة.",
+    eOut: "وهي الطبقة الخارجية للذرّة.",
+    same: "الجسيمات من النوع نفسه لا يمكن تمييز بعضها من بعض: تصف هذه البطاقة موضعًا في العدّ، لا جسيمًا يمكن تتبّعه. وموضعها في الرسم اصطلاحي.",
+    src: "الكتل والشحنة: CODATA 2022 (NIST)." },
+};
+const pkNum = (x, d, lang) => { const s = (+x).toFixed(d); return lang === "en" ? s : s.replace(".", ","); };
+const pkCount = (c, forms, lang) => (forms ? `${c} ${c > 1 ? forms[1] : forms[0]}` : String(c));
 const LAYER_TXT = {
   fr: { lab: "Afficher", p: "Protons", n: "Neutrons", e: "Électrons", o: "Orbites", c: "Nuages", all: "Tout afficher",
     oEdu: "Les anneaux servent à compter les électrons par sous-couche : ce ne sont pas des trajectoires réelles.",
@@ -918,8 +973,142 @@ const NENV_TXT = {
   en: { btn: "Nucleus envelope", note: "This coloured disc is not a real part of the atom: it only marks where the nucleus is, and its colour recalls the element's family. The real nucleus has no envelope: it is made only of protons and neutrons packed together. Its radius is about 1.2 × A^(1/3) femtometres (A = number of nucleons)." },
   ar: { btn: "غلاف النواة", note: "هذا القرص الملوّن ليس جزءًا حقيقيًّا من الذرّة: إنه يشير فقط إلى موضع النواة، ولونه يذكّر بعائلة العنصر. ليس للنواة الحقيقية غلاف: فهي تتكوّن فقط من بروتونات ونيوترونات متراصّة. يبلغ نصف قطرها نحو 1,2 × A^(1/3) فمتومتر (A = عدد النوكليونات)." },
 };
-const subColorOf = (l) => SUB[l].c;   // couleur de dessin d'une sous-couche (s, p, d, f)
-function AtomView({ Z, neutrons, charge = 0, color, lang }) {
+// Phase 3, étape 4 : dans l'atome animé (modèle de Bohr), faire sauter l'électron d'un atome ou ion à un seul électron
+const BJ_TXT = {
+  fr: { h: "Faire sauter l'électron", intro: "Choisis le niveau de l'électron. En descendant, il émet un photon ; pour monter, il faut lui apporter exactement la bonne énergie.",
+    lvl: "Niveau", now: "Niveau {n} : énergie {e} eV · rayon de l'orbite de Bohr {r} pm", down: "De {a} à {b} : l'électron émet un photon de {e} eV, de longueur d'onde {l} nm (dans le vide).",
+    up: "De {a} à {b} : il faut apporter exactement {e} eV, par exemple un photon de {l} nm (dans le vide).", vis: "lumière visible", uv: "ultraviolet (invisible)", ir: "infrarouge (invisible)",
+    scale: "Rayons des orbites dessinés à l'échelle (ils croissent comme n²) ; le noyau, lui, n'est pas à l'échelle : il serait des dizaines de milliers de fois plus petit. L'énergie et le rayon sont ceux du modèle de Bohr, avec la masse du noyau.",
+    many: "Le modèle de Bohr ne donne les bonnes énergies que pour un seul électron : l'hydrogène et les ions comme He⁺ ou Li²⁺. Cet atome a {n} électrons qui se repoussent : ses niveaux réels sont différents. Pour essayer les sauts, choisis l'hydrogène, ou un ion qui n'a gardé qu'un électron.",
+    none: "Cet ion n'a plus d'électron : il n'y a rien à faire sauter.", note: "Les orbites restent un modèle historique : l'électron ne suit pas de trajectoire définie." },
+  en: { h: "Make the electron jump", intro: "Choose the electron's level. Going down, it emits a photon; to go up, it must be given exactly the right energy.",
+    lvl: "Level", now: "Level {n}: energy {e} eV · Bohr orbit radius {r} pm", down: "From {a} to {b}: the electron emits a photon of {e} eV, wavelength {l} nm (in vacuum).",
+    up: "From {a} to {b}: exactly {e} eV must be supplied, for example by a photon of {l} nm (in vacuum).", vis: "visible light", uv: "ultraviolet (invisible)", ir: "infrared (invisible)",
+    scale: "Orbit radii drawn to scale (they grow like n²); the nucleus is not to scale: it would be tens of thousands of times smaller. Energy and radius are those of the Bohr model, with the mass of the nucleus.",
+    many: "The Bohr model gives the right energies only for a single electron: hydrogen and ions such as He⁺ or Li²⁺. This atom has {n} electrons that repel each other: its real levels are different. To try the jumps, choose hydrogen, or an ion that has kept only one electron.",
+    none: "This ion has no electron left: there is nothing to make jump.", note: "The orbits remain a historical model: the electron does not follow a definite path." },
+  ar: { h: "اجعل الإلكترون يقفز", intro: "اختر مستوى الإلكترون. عند النزول يُصدر فوتونًا؛ وللصعود يجب أن يُعطى الطاقة المناسبة تمامًا.",
+    lvl: "المستوى", now: "المستوى {n}: الطاقة {e} eV · نصف قطر مدار بور {r} pm", down: "من {a} إلى {b}: يُصدر الإلكترون فوتونًا طاقته {e} eV وطول موجته {l} nm (في الفراغ).",
+    up: "من {a} إلى {b}: يجب تقديم {e} eV تمامًا، مثلًا بفوتون طول موجته {l} nm (في الفراغ).", vis: "ضوء مرئي", uv: "فوق بنفسجي (غير مرئي)", ir: "تحت أحمر (غير مرئي)",
+    scale: "أنصاف أقطار المدارات مرسومة بمقياس صحيح (تزداد مثل n²)؛ أما النواة فليست بالمقياس: فهي أصغر بعشرات آلاف المرّات. والطاقة ونصف القطر هما طاقة نموذج بور ونصف قطره، مع مراعاة كتلة النواة.",
+    many: "لا يعطي نموذج بور الطاقات الصحيحة إلا لإلكترون واحد: الهيدروجين والأيونات مثل ⁦He⁺⁩ أو ⁦Li²⁺⁩. ولهذه الذرّة {n} إلكترونات يتنافر بعضها مع بعض: فمستوياتها الحقيقية مختلفة. ولتجربة القفزات، اختر الهيدروجين، أو أيونًا لم يبق له إلا إلكترون واحد.",
+    none: "لم يبق لهذا الأيون أيّ إلكترون: فلا شيء يقفز.", note: "تبقى المدارات نموذجًا تاريخيًّا: الإلكترون لا يتبع مسارًا محدّدًا." },
+};
+const BJ_MAX = 5;
+function BohrJump({ Z, neutrons, totalE, lang }) {
+  const T = BJ_TXT[lang] || BJ_TXT.fr;
+  const [n, setN] = useState(1), [last, setLast] = useState(null);
+  if (totalE !== 1) return <div className="cq-bj"><h4 className="cq-bc-h">{T.h}</h4><p className="cq-nz-txt">{totalE === 0 ? T.none : T.many.replace("{n}", totalE)}</p></div>;
+  const mMe = (Z * MP_U + neutrons * MN_U) / ME_U;   // masse du noyau ≈ somme des nucléons (l'énergie de liaison change μ de moins de 10⁻⁶)
+  const E = (k) => bohrEnergy(k, Z, mMe), rPm = (k) => (A0_PM * k * k) / Z * (1 + 1 / mMe);
+  const num = (x, d) => (lang === "en" ? x.toFixed(d) : x.toFixed(d).replace(".", ",")).replace("-", "−");
+  const go = (k) => { if (k === n) return; setLast({ a: n, b: k, dE: Math.abs(E(k) - E(n)), l: photonWavelength(E(k) - E(n)) }); setN(k); };
+  const region = (l) => (l < 380 ? "uv" : l > 750 ? "ir" : "vis");
+  const R = (k) => 8 + (k * k * 82) / (BJ_MAX * BJ_MAX);
+  return <div className="cq-bj">
+    <h4 className="cq-bc-h">{T.h}</h4>
+    <p className="cq-nz-txt">{T.intro}</p>
+    <div className="cq-bj-row">
+      <svg viewBox="-100 -100 200 200" className="cq-bj-svg cq-dark" dir="ltr" role="img" aria-label={T.now.replace("{n}", n).replace("{e}", num(E(n), 3)).replace("{r}", num(rPm(n), 1))}>
+        {Array.from({ length: BJ_MAX }, (_, i) => i + 1).map((k) => <circle key={k} r={R(k)} fill="none" stroke={k === n ? "#9AD8FF" : "#9fb0c8"} strokeOpacity={k === n ? 0.9 : 0.3} strokeWidth={k === n ? 1.4 : 0.8} />)}
+        <circle r="4" fill="#E85A47" />
+        <circle cx={R(n)} cy="0" r="3.6" fill="#BFE6FF" className="cq-bj-e" />
+        {last && last.b < last.a && <g key={last.a + "-" + last.b + "-" + n} className="cq-bj-ph"><path d={`M${R(n) + 6} 0 q 6 -6 12 0 t 12 0 t 12 0`} stroke={region(last.l) === "vis" ? spcRGB(last.l) : region(last.l) === "uv" ? "#B79CFF" : "#FF8A65"} strokeWidth="2" fill="none" /></g>}
+      </svg>
+      <div className="cq-bj-lv" role="group" aria-label={T.lvl}>{Array.from({ length: BJ_MAX }, (_, i) => BJ_MAX - i).map((k) =>
+        <button key={k} type="button" className={"cq-sub-chip cq-env-btn" + (k === n ? " on" : "")} aria-pressed={k === n} onClick={() => go(k)}>n = {k} · <bdi dir="ltr">{num(E(k), 2)} eV</bdi></button>)}</div>
+    </div>
+    <p className="cq-nz-txt" aria-live="polite">{T.now.replace("{n}", n).replace("{e}", num(E(n), 3)).replace("{r}", num(rPm(n), 1))}</p>
+    {last && <p className="cq-nz-txt" aria-live="polite">{(last.b < last.a ? T.down : T.up).replace("{a}", last.a).replace("{b}", last.b).replace("{e}", num(last.dE, 3)).replace("{l}", num(last.l, 2))}
+      {" "}<span className="cq-spc-dot" style={{ background: region(last.l) === "vis" ? spcRGB(last.l) : "#555" }} /> {T[region(last.l)]}</p>}
+    <p className="cq-pt-note">{T.scale}</p>
+    <p className="cq-real-note">{T.note}</p>
+  </div>;
+}
+
+// Étape 2.5 : deux modèles côte à côte (images fixes calculées par engines/atomScene.js) et transition dessinée
+const MC_TXT = {
+  fr: { open: "Comparer deux modèles", a: "Modèle A", b: "Modèle B", trans: "Transition de A vers B", play: "Lancer la transition", stop: "Arrêter",
+    note: "Transition dessinée pour aider à comparer les deux images : un atome ne passe pas d'un modèle à l'autre. Les électrons sont associés dans l'ordre du décompte, des plus proches du noyau aux plus éloignés.",
+    fixed: "Images fixes, vues de face. Pour le modèle quantique, les positions sont un exemple parmi d'autres ; le nuage est réduit pour tenir dans le cadre.",
+    orb: "Le modèle « Orbitales » montre une seule orbitale à la fois : il n'est pas proposé ici." },
+  en: { open: "Compare two models", a: "Model A", b: "Model B", trans: "Transition from A to B", play: "Play the transition", stop: "Stop",
+    note: "A drawn transition to help compare the two pictures: an atom does not change from one model to the other. Electrons are paired in counting order, from closest to the nucleus to farthest.",
+    fixed: "Still pictures, front view. For the quantum model, the positions are one example among others; the cloud is scaled down to fit the frame.",
+    orb: "The “Orbitals” model shows a single orbital at a time: it is not offered here." },
+  ar: { open: "مقارنة نموذجين", a: "النموذج أ", b: "النموذج ب", trans: "الانتقال من أ إلى ب", play: "تشغيل الانتقال", stop: "إيقاف",
+    note: "انتقال مرسوم للمساعدة على مقارنة الصورتين: الذرّة لا تنتقل من نموذج إلى آخر. والإلكترونات مقرونة بترتيب العدّ، من الأقرب إلى النواة إلى الأبعد.",
+    fixed: "صور ثابتة من الأمام. وفي النموذج الكمّي، المواضع مثال من بين أمثلة أخرى؛ وقد صُغّرت السحابة لتتّسع في الإطار.",
+    orb: "نموذج «المدارات الذرية» يعرض مدارًا واحدًا في كل مرة: لذلك لا يُقترح هنا." },
+};
+const MC_MODELS = MODEL_ORDER.filter((m) => m !== "orbital");
+function McLayer({ s, op, nucOp, uid }) {
+  if (op <= 0.001 && nucOp <= 0.001) return null;
+  return <g>
+    {s.sphere && <g opacity={op}><circle r={s.sphere.r} fill="#C2564A" fillOpacity="0.32" stroke="#F3A08F55" strokeWidth="1.2" />
+      <path d={s.sphere.plus} stroke="#FFD2C6" strokeOpacity="0.55" strokeWidth="1.4" strokeLinecap="round" fill="none" /></g>}
+    {s.clouds.map((r, i) => <circle key={"c" + i} r={r} fill="none" stroke="#6FD3E8" strokeOpacity={0.14 * op} strokeWidth={Math.max(8, r * 0.35)} />)}
+    {s.paths.map((p, i) => <path key={"p" + i} d={p.d} fill="none" stroke={p.color} strokeOpacity={p.op * op} strokeWidth="1.3" />)}
+    {nucOp > 0.001 && <g opacity={nucOp}>{s.nucleus.map((q, i) => <circle key={i} cx={q.x.toFixed(1)} cy={q.y.toFixed(1)} r={q.r.toFixed(1)} fill={`url(#${uid}-${q.p ? "p" : "n"})`} stroke="#0008" strokeWidth=".4" />)}</g>}
+  </g>;
+}
+function McSvg({ uid, PAL, label, children }) {
+  return <svg viewBox="-250 -250 500 500" className="cq-mc-svg" role="img" aria-label={label}>
+    <defs>{[["p", PAL.p], ["n", PAL.n]].map(([k, c]) => <radialGradient key={k} id={`${uid}-${k}`} cx="36%" cy="32%" r="72%"><stop offset="0%" stopColor={c.l} /><stop offset="42%" stopColor={c.m} /><stop offset="100%" stopColor={c.d} /></radialGradient>)}</defs>
+    {children}
+  </svg>;
+}
+function ModelCompare({ subs, totalE, Z, protons, neutrons, PAL, lang, L, model }) {
+  const T = MC_TXT[lang] || MC_TXT.fr;
+  const [a, setA] = useState(MC_MODELS.includes(model) ? model : "bohr");
+  const [b, setB] = useState(a === "quantum" ? "bohr" : "quantum");
+  const [t, setT] = useState(0), [play, setPlay] = useState(false);
+  const reduce = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const args = { subs, totalE, Z, protons, neutrons, subColor: (l) => PAL.sub[l], colors: PAL };
+  const A = useMemo(() => staticScene(a, args), [a, subs, totalE, Z, protons, neutrons, PAL]);
+  const B = useMemo(() => staticScene(b, args), [b, subs, totalE, Z, protons, neutrons, PAL]);
+  const mix = useMemo(() => lerpScene(A, B, t), [A, B, t]);
+  useEffect(() => { if (!play) return; let raf, t0 = null;
+    const f = (ts) => { if (t0 == null) t0 = ts; const x = Math.min(1, (ts - t0) / 2400); setT(x); if (x < 1) raf = requestAnimationFrame(f); else setPlay(false); };
+    raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf); }, [play]);
+  const name = (m) => L[MODEL_KEYS[m][0]];
+  const els = (list, op) => list.map((e, i) => <circle key={"e" + i} cx={e.x.toFixed(1)} cy={e.y.toFixed(1)} r={e.r.toFixed(1)} fill={e.color} fillOpacity={(e.op == null ? 1 : e.op) * (op == null ? 1 : op)} />);
+  const sel = (lab, v, set, id) => <label className="cq-mc-sel" htmlFor={id}><span>{lab}</span>
+    <select id={id} value={v} onChange={(e) => { set(e.target.value); setT(0); setPlay(false); }}>{MC_MODELS.map((m) => <option key={m} value={m}>{name(m)}</option>)}</select></label>;
+  return <div className="cq-mc">
+    <div className="cq-mc-pair">
+      <figure>{sel(T.a, a, setA, "cq-mc-a")}<McSvg uid="mca" PAL={PAL} label={name(a)}><McLayer s={A} op={1} nucOp={1} uid="mca" />{els(A.electrons)}</McSvg></figure>
+      <figure>{sel(T.b, b, setB, "cq-mc-b")}<McSvg uid="mcb" PAL={PAL} label={name(b)}><McLayer s={B} op={1} nucOp={1} uid="mcb" />{els(B.electrons)}</McSvg></figure>
+    </div>
+    <p className="cq-pt-note">{T.fixed}</p>
+    <p className="cq-model-cap"><b>{name(a)}</b> — {L[MODEL_KEYS[a][1]]}</p>
+    <p className="cq-model-cap"><b>{name(b)}</b> — {L[MODEL_KEYS[b][1]]}</p>
+    <div className="cq-mc-trans">
+      <McSvg uid="mct" PAL={PAL} label={`${T.trans} : ${Math.round(t * 100)} %`}>
+        {mix.layers.map((l, i) => <McLayer key={i} s={l.s} op={l.op} nucOp={l.nucOp} uid="mct" />)}{els(mix.electrons)}
+      </McSvg>
+      <div className="cq-pt-slider">
+        <label htmlFor="cq-mc-t">{T.trans} : <bdi dir="ltr"><b>{name(a)} → {name(b)}</b></bdi></label>
+        <input id="cq-mc-t" dir="ltr" type="range" min="0" max="1" step="0.01" value={t} onChange={(e) => { setPlay(false); setT(+e.target.value); }} />
+      </div>
+      {!reduce && <button type="button" className="cq-sub-chip cq-env-btn" onClick={() => { if (play) setPlay(false); else { setT(0); setPlay(true); } }}>{play ? "⏸ " + T.stop : "▶ " + T.play}</button>}
+      <p className="cq-real-note">{T.note}</p>
+      <p className="cq-pt-note">{T.orb}</p>
+    </div>
+  </div>;
+}
+
+// Étape 2.4 : palette de la scène atomique (gardée sur l'appareil)
+const ATOM_PAL = { v: (() => { try { const v = localStorage.getItem("cq:palette"); return ATOM_PALETTES[v] ? v : "classic"; } catch (er) { return "classic"; } })() };
+const PAL_TXT = {
+  fr: { lab: "Couleurs", classic: "Classiques", cvd: "Daltonisme", contrast: "Contraste élevé",
+    cvdNote: "Palette choisie pour rester distinguable dans les trois formes principales de daltonisme. Vérifiée par simulation (modèle de Machado et al., 2009) ; elle n'a pas encore été testée avec des élèves concernés." },
+  en: { lab: "Colours", classic: "Classic", cvd: "Colour-blind", contrast: "High contrast",
+    cvdNote: "Palette chosen to stay distinguishable in the three main forms of colour blindness. Checked by simulation (Machado et al., 2009 model); it has not yet been tested with students who are colour-blind." },
+  ar: { lab: "الألوان", classic: "الأصلية", cvd: "عمى الألوان", contrast: "تباين عالٍ",
+    cvdNote: "لوحة مختارة لتبقى مميَّزة في الأشكال الرئيسية الثلاثة لعمى الألوان. جرى التحقق منها بالمحاكاة (نموذج ماتشادو وزملائه، 2009)؛ ولم تُجرَّب بعد مع تلاميذ مصابين بعمى الألوان." },
+};
+function AtomView({ Z, neutrons, charge = 0, color, lang, onNav }) {
   const L = I18N[lang];
   const protons = Z;
   const [target, setTarget] = useState("orbits"); // 'orbits' | 'nucleus'
@@ -928,6 +1117,30 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
   const [env, setEnv] = useState(NUC_ENV.v), NE = NENV_TXT[lang] || NENV_TXT.fr;
   const [lay, setLay] = useState({ ...ATOM_LAYERS }), LT = LAYER_TXT[lang] || LAYER_TXT.fr;
   const layRef = useRef(lay); layRef.current = lay;
+  const [palK, setPalK] = useState(ATOM_PAL.v), PAL = ATOM_PALETTES[palK], PT2 = PAL_TXT[lang] || PAL_TXT.fr;
+  const choosePal = (k) => { ATOM_PAL.v = k; setPalK(k); try { localStorage.setItem("cq:palette", k); } catch (er) {} view.current.touched = performance.now(); };
+  const [mcOpen, setMcOpen] = useState(false);
+  const PK = PK_TXT[lang] || PK_TXT.fr;
+  const [pick, setPick] = useState(null);           // { k: "p" | "n" | "e", i }
+  const pickedEl = useRef(null), tapRef = useRef(null);
+  useEffect(() => setPick(null), [Z, neutrons, charge, model]);
+  useEffect(() => {   // mise en évidence de la particule choisie (la classe suit l'élément même quand la boucle le déplace)
+    if (pickedEl.current) pickedEl.current.classList.remove("cq-picked");
+    const el = !pick ? null : pick.k === "e" ? nodeRefs.current[pick.i] : nucleusRefs.current[pick.i];
+    if (el) el.classList.add("cq-picked"); pickedEl.current = el || null; view.current.touched = performance.now();
+  }, [pick]);
+  const pickFirst = (k) => {   // choix au clavier ou par bouton : le premier de la sorte (pour l'électron : la couche externe)
+    if (k === "e") { let best = -1; electronsMeta.forEach((m, i) => { if (best < 0 || m.n > electronsMeta[best].n) best = i; }); if (best >= 0) setPick({ k, i: best }); return; }
+    const i = nucleus.pts.findIndex((q) => q.p === (k === "p")); if (i >= 0) setPick({ k, i });
+  };
+  const pickAt = (x, y) => {   // particule la plus proche du point touché (cible élargie à 16 px pour le doigt)
+    let best = null, bd = 16;
+    const test = (el, k, i) => { if (!el || el.style.display === "none") return; const r = el.getBoundingClientRect(); if (!r.width) return;
+      const d = Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y) - r.width / 2; if (d < bd) { bd = d; best = { k, i }; } };
+    if (layRef.current.e) electronsMeta.forEach((_, i) => test(nodeRefs.current[i], "e", i));
+    if (model !== "thomson" && model !== "orbital") nucleus.pts.forEach((q, i) => { if (layRef.current[q.p ? "p" : "n"]) test(nucleusRefs.current[i], q.p ? "p" : "n", i); });
+    if (best) setPick(best);
+  };
   const setLayer = (k, v) => { setLay((o) => { const nx = { ...o, [k]: v }; Object.assign(ATOM_LAYERS, nx);
     try { localStorage.setItem("cq:layers", JSON.stringify(nx)); } catch (er) {} return nx; }); };
   // électrons de la couche externe mis en valeur (lu par la boucle d'animation via valRef)
@@ -963,9 +1176,9 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
   const thomson = useMemo(() => thomsonLayout(totalE, Z), [totalE, Z]);
 
   // Orbites selon le modèle choisi (a = demi-grand axe, b = demi-petit axe, c = décalage du foyer)
-  const orbits = useMemo(() => orbitsFor(model, subs, shellR, totalE, subColorOf), [subs, model, shellR, totalE]);
+  const orbits = useMemo(() => orbitsFor(model, subs, shellR, totalE, (l) => PAL.sub[l], PAL), [subs, model, shellR, totalE, PAL]);
 
-  const electronsMeta = useMemo(() => electronLayout(model, { orbits, thomson, subs, shellR, subColor: subColorOf }), [orbits, model, thomson, subs, shellR]);
+  const electronsMeta = useMemo(() => electronLayout(model, { orbits, thomson, subs, shellR, subColor: (l) => PAL.sub[l], colors: PAL }), [orbits, model, thomson, subs, shellR, PAL]);
   const haloColors = useMemo(() => [...new Set(electronsMeta.map((m) => m.color))], [electronsMeta]);
   const shellList = useMemo(() => Object.keys(shellR).map(Number).sort((a, b) => a - b), [shellR]);
 
@@ -1422,7 +1635,9 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
     v.touched = performance.now();
     if (pointers.current.size === 1) {
       v.dragging = true; v.lx = e.clientX; v.ly = e.clientY;
+      tapRef.current = { x: e.clientX, y: e.clientY, t: performance.now() };
     } else if (pointers.current.size === 2) {
+      tapRef.current = null;
       v.dragging = false;
       const [a, b] = [...pointers.current.values()];
       v.pinchD = Math.hypot(a.x - b.x, a.y - b.y);
@@ -1449,6 +1664,8 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
     }
   };
   const onPointerUp = (e) => {
+    const tp = tapRef.current; tapRef.current = null;
+    if (tp && e.type === "pointerup" && pointers.current.size === 1 && Math.hypot(e.clientX - tp.x, e.clientY - tp.y) < 8 && performance.now() - tp.t < 450) pickAt(e.clientX, e.clientY);
     pointers.current.delete(e.pointerId);
     const v = view.current;
     if (pointers.current.size === 0) { v.dragging = false; v.pinchD = 0; }
@@ -1500,7 +1717,7 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
             <g className="cq-clouds">
               <defs>
                 {shellList.map((n) => {
-                  const rc = Math.min(shellR[n] * 1.4, 246), pk = (shellR[n] / rc) * 100;
+                  const qf = quantumFit(shellR), rc = Math.min(shellR[n] * qf * 1.4, 246), pk = ((shellR[n] * qf) / rc) * 100;
                   return (
                     <radialGradient key={n} id={`qc-${Z}-${n}`} gradientUnits="userSpaceOnUse" cx="0" cy="0" r={rc}>
                       <stop offset="0%" stopColor="#6FD3E8" stopOpacity="0" />
@@ -1512,7 +1729,7 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
                 })}
               </defs>
               {shellList.map((n) => (
-                <circle key={n} cx="0" cy="0" r={Math.min(shellR[n] * 1.4, 246)} fill={`url(#qc-${Z}-${n})`} />
+                <circle key={n} cx="0" cy="0" r={Math.min(shellR[n] * quantumFit(shellR) * 1.4, 246)} fill={`url(#qc-${Z}-${n})`} />
               ))}
             </g>
           )}
@@ -1528,7 +1745,7 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
           )}
           {/* Bohr : nom des couches K, L, M… */}
           {model === "bohr" && (
-            <g className="cq-shell-lbl" aria-hidden="true">
+            <g className="cq-shell-lbl" aria-hidden="true" style={palK === "classic" ? undefined : { fill: PAL.shell }}>
               {shellList.map((n) => (
                 <text key={n} x={shellR[n] * 0.707 + 5} y={-shellR[n] * 0.707 - 5}>{"KLMNOPQ"[n - 1]}</text>
               ))}
@@ -1570,14 +1787,14 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
               </radialGradient>
               {/* nucléons en relief : reflet lumineux en haut à gauche, ombre en bas à droite */}
               <radialGradient id="cq-gp" cx="36%" cy="32%" r="72%">
-                <stop offset="0%" stopColor="#FFC2B6" />
-                <stop offset="42%" stopColor="#E85A47" />
-                <stop offset="100%" stopColor="#7A2014" />
+                <stop offset="0%" stopColor={PAL.p.l} />
+                <stop offset="42%" stopColor={PAL.p.m} />
+                <stop offset="100%" stopColor={PAL.p.d} />
               </radialGradient>
               <radialGradient id="cq-gn" cx="36%" cy="32%" r="72%">
-                <stop offset="0%" stopColor="#EEF3FB" />
-                <stop offset="42%" stopColor="#8C9AB4" />
-                <stop offset="100%" stopColor="#36425A" />
+                <stop offset="0%" stopColor={PAL.n.l} />
+                <stop offset="42%" stopColor={PAL.n.m} />
+                <stop offset="100%" stopColor={PAL.n.d} />
               </radialGradient>
               {/* lueur du noyau : dégradé (équivalent visuel de l'ancien flou, sans filtre coûteux) */}
               <radialGradient id={`glow-${Z}`}>
@@ -1642,6 +1859,51 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
         </>;
       })()}
 
+      <div className="cq-sub-legend cq-layers cq-pal" role="group" aria-label={PT2.lab}>
+        <span className="cq-sub-lab">{PT2.lab}</span>
+        {PALETTE_ORDER.map((k) => <button key={k} type="button" aria-pressed={palK === k} className={"cq-sub-chip cq-env-btn" + (palK === k ? " on" : "")} onClick={() => choosePal(k)}>
+          <span className="cq-pal-sw" aria-hidden="true">{[ATOM_PALETTES[k].p.m, ATOM_PALETTES[k].n.m, ATOM_PALETTES[k].sub[0], ATOM_PALETTES[k].sub[1]].map((c, i) => <i key={i} style={{ background: c }} />)}</span>{PT2[k]}</button>)}
+      </div>
+      {palK === "cvd" && <p className="cq-real-note">{PT2.cvdNote}</p>}
+      {(() => {   // fiche de la particule choisie
+        const hasNucM = model !== "thomson" && model !== "orbital";
+        const ks = [...(hasNucM && lay.p ? ["p"] : []), ...(hasNucM && lay.n && neutrons > 0 ? ["n"] : []), ...(model !== "orbital" && lay.e && totalE > 0 ? ["e"] : [])];
+        if (!ks.length) return null;
+        let body = null;
+        if (pick) {
+          const k = pick.k, KL = "KLMNOPQ";
+          const q = k === "p" ? PK.qP : k === "n" ? PK.qN : PK.qE;
+          const mu = k === "p" ? MP_U : k === "n" ? MN_U : ME_U, mev = k === "p" ? MP_MEV : k === "n" ? MN_MEV : ME_MEV;
+          const massTxt = k === "e" ? `${pkNum(ME_U * 1e4, 5, lang)} × 10⁻⁴ u = ${pkNum(mev, 6, lang)} MeV/c²` : `${pkNum(mu, 6, lang)} u = ${pkNum(mev, 3, lang)} MeV/c²`;
+          let here = "";
+          if (k === "p") here = PK.hP.replace("{c}", pkCount(protons, PK.nP, lang));
+          else if (k === "n") here = PK.hN.replace("{c}", pkCount(neutrons, PK.nN, lang));
+          else { const m = electronsMeta[pick.i] || {};
+            if (model === "thomson") here = PK.eTh; else if (model === "rutherford") here = PK.eRuth;
+            else if (model === "bohr") { const c = subs.filter((s) => s.n === m.n).reduce((a2, s) => a2 + s.count, 0); here = PK.eShell.replace("{K}", KL[m.n - 1]).replace("{n}", m.n).replace("{c}", pkCount(c, PK.nE, lang)); }
+            else { const s = subs.find((x) => x.n === m.n && x.l === m.l); here = PK.eSub.replace("{s}", `${m.n}${SUB_LETTER[m.l]}`).replace("{K}", KL[m.n - 1]).replace("{n}", m.n).replace("{c}", pkCount(s ? s.count : 0, PK.nE, lang)); }
+            if (m.n && m.n === nMax && model !== "thomson" && model !== "rutherford") here += " " + PK.eOut; }
+          body = <div className="cq-pk-card" role="region" aria-live="polite" aria-label={PK[k]}>
+            <div className="cq-pk-head"><i className="cq-pk-dot" style={{ background: k === "p" ? PAL.p.m : k === "n" ? PAL.n.m : (electronsMeta[pick.i] || {}).color || PAL.shell }} aria-hidden="true" /><b>{PK[k]}</b>
+              <button type="button" className="cq-pk-x" aria-label={PK.close} onClick={() => setPick(null)}>×</button></div>
+            <dl className="cq-pk-dl">
+              <dt>{PK.charge}</dt><dd><bdi dir="ltr">{q}</bdi></dd>
+              <dt>{PK.mass}</dt><dd><bdi dir="ltr">{massTxt}</bdi>{k !== "e" && <small> · {PK.rel.replace("{r}", pkNum(mu / ME_U, 1, lang))}</small>}</dd>
+              <dt>{PK.comp}</dt><dd>{k === "p" ? PK.cP : k === "n" ? PK.cN : PK.cE}</dd>
+              <dt>{PK.here}</dt><dd>{here}</dd>
+            </dl>
+            {onNav && <p><button type="button" className="cq-link-chip" onClick={() => onNav(k === "e" ? { space: "labo", lab: { which: "zoom", sm: true } } : { space: "labo", lab: { which: "zoom", lvl: "quarks", nk: k } })}>{k === "e" ? "⚛ " + PK.goSm : "🔬 " + PK.goIn}</button></p>}
+            <p className="cq-pt-note">{PK.same}</p>
+            <p className="cq-nrg-src">{PK.src}</p>
+          </div>;
+        }
+        return <div className="cq-pk">
+          <div className="cq-sub-legend" role="group" aria-label={PK.pick}><span className="cq-sub-lab">{PK.pick}</span>
+            {ks.map((k) => <button key={k} type="button" className={"cq-sub-chip cq-env-btn" + (pick && pick.k === k ? " on" : "")} aria-pressed={!!pick && pick.k === k} onClick={() => (pick && pick.k === k ? setPick(null) : pickFirst(k))}>{PK[k]}</button>)}</div>
+          {!pick && <p className="cq-pt-note cq-pk-tip">{PK.tip}</p>}
+          {body}
+        </div>;
+      })()}
       {model === "orbital" && (
         <div className="cq-orb-pick">
           <div className="cq-orb-row" role="group" aria-label={L.orbSub}>
@@ -1689,6 +1951,12 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
       <p className="cq-model-cap" aria-live="polite">
         <b>{L[MODEL_KEYS[model][0]]}</b> — {L[MODEL_KEYS[model][1]]}
       </p>
+      {onNav && <p className="cq-trip"><button type="button" className="cq-link-chip" onClick={() => onNav({ space: "labo", lab: { which: "zoom", from: "atom", z: Z, n: neutrons, q: charge } })}>🔭 {(PK_TXT[lang] || PK_TXT.fr).goTrip}</button></p>}
+      {model === "bohr" && <BohrJump key={`${Z}-${neutrons}-${charge}`} Z={Z} neutrons={neutrons} totalE={totalE} lang={lang} />}
+      <details className="cq-mc-box" onToggle={(e) => setMcOpen(e.currentTarget.open)}>
+        <summary>⇄ {(MC_TXT[lang] || MC_TXT.fr).open}</summary>
+        {mcOpen && <ModelCompare subs={subs} totalE={totalE} Z={Z} protons={protons} neutrons={neutrons} PAL={PAL} lang={lang} L={L} model={model} />}
+      </details>
 
       <div className="cq-anim-row">
         <button type="button" className="cq-anim-btn" aria-pressed={speed === 0}
@@ -1736,8 +2004,8 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
 
       {model !== "thomson" && model !== "orbital" && <div className="cq-sub-legend">
         <span className="cq-sub-lab">{L.nucleus}</span>
-        <span className="cq-sub-chip"><i style={{ background: "#E85A47" }} />{L.protons} ({protons})</span>
-        <span className="cq-sub-chip"><i style={{ background: "#8C9AB4" }} />{L.neutrons} ({neutrons})</span>
+        <span className="cq-sub-chip"><i style={{ background: PAL.p.m }} />{L.protons} ({protons})</span>
+        <span className="cq-sub-chip"><i style={{ background: PAL.n.m }} />{L.neutrons} ({neutrons})</span>
         <button type="button" role="switch" aria-checked={env} className={"cq-sub-chip cq-env-btn" + (env ? " on" : "")} onClick={() => { NUC_ENV.v = !env; setEnv(!env); }}>{env ? "☑" : "☐"} {NE.btn}</button>
       </div>}
       {env && model !== "thomson" && model !== "orbital" && <p className="cq-real-note">{NE.note}</p>}
@@ -1753,7 +2021,7 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
         <span className="cq-sub-lab">{L.subshells}</span>
         {[...new Set(subs.map((o) => o.l))].sort().map((l) => (
           <span key={l} className="cq-sub-chip">
-            <i style={{ background: SUB[l].c }} />{SUB[l].k}
+            <i style={{ background: PAL.sub[l] }} />{SUB[l].k}
           </span>
         ))}
       </div>}
@@ -1762,7 +2030,7 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
         <span className="cq-sub-lab">{L.shells}</span>
         {shellList.map((n) => (
           <span key={n} className="cq-sub-chip" dir="ltr">
-            <i style={{ background: "#9AD8FF" }} />{"KLMNOPQ"[n - 1]} (n = {n}) : {subs.filter((s) => s.n === n).reduce((t, s) => t + s.count, 0)}
+            <i style={{ background: PAL.shell }} />{"KLMNOPQ"[n - 1]} (n = {n}) : {subs.filter((s) => s.n === n).reduce((t, s) => t + s.count, 0)}
           </span>
         ))}
       </div>}
@@ -3892,9 +4160,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "136";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "146";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.28-dev.10";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.28-dev.20";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -13364,7 +13632,14 @@ const DZ_LEVELS = [
 ];
 const DZ_TXT = {
   fr: { tab: "Échelles", intro: "Un voyage en six étapes, d'un grain de sel jusqu'aux quarks. À chaque étape, on change d'échelle et l'on précise ce que l'on observe vraiment et ce qui relève d'un modèle.",
-    in: "Zoomer", nl: "noyau", out: "Reculer", size: "Taille", ratio: "{x} fois plus petit que l'étape précédente", tags: { obs: "Observé (mesures)", mod: "Modèle théorique", simp: "Dessin simplifié" },
+    in: "Zoomer", nl: "noyau", out: "Reculer", size: "Taille", ratio: "{x} fois plus petit que l'étape précédente", tags: { obs: "Observé (mesures)", mod: "Modèle théorique", simp: "Dessin simplifié", est: "Estimation (formule)" },
+    introEl: "Un voyage depuis l'atome affiché jusqu'aux quarks. À chaque étape, on change d'échelle et l'on précise ce qui est mesuré, ce qui est estimé et ce qui relève d'un modèle.",
+    src: "Départ du voyage", salt: "Un grain de sel", fromEl: "L'atome affiché : {x}",
+    atomN: "L'atome de {x}", atomD: "Environ {d} pm de diamètre. Un atome n'a pas de bord net : on prend ici le rayon de van der Waals ({r} pm), déduit de la distance entre atomes voisins non liés.", atomIon: "La taille donnée est celle de l'atome neutre ; un ion est plus petit (cation) ou plus grand (anion).", atomNo: "Nos données n'ont pas de rayon de van der Waals pour cet élément : sa taille n'est pas affichée.",
+    nucN: "Le noyau de {x} {a}", nucD: "{p} et {n}. Rayon estimé par la formule R ≈ 1,2 × A^(1/3) fm : environ {r} fm, soit {d} fm de diamètre. C'est une moyenne : les rayons mesurés des noyaux s'en écartent, parfois de plus de 0,1 fm.", nucRatio: "L'atome est environ {k} fois plus large que son noyau.", h1: "Le noyau de l'hydrogène 1 est un seul proton : le voyage passe directement au proton.",
+    srcEl: "Rayon de van der Waals : PubChem (fiche de l'élément) ; rayon du noyau : formule empirique R ≈ r₀ A^(1/3) avec r₀ ≈ 1,2 fm (OpenStax, College Physics, chapitre 31 ; Royer, arXiv:0804.1873) ; proton : rayon de charge mesuré, 0,84 fm.",
+    nkP: "Proton (uud)", nkN: "Neutron (udd)", qsum: "Charge : {s} = {t}", fromAtom: "Tu viens de l'atome : voici l'intérieur de ce nucléon.", fromE: "L'électron est une particule élémentaire : on ne lui connaît aucune structure interne. Il se trouve dans la colonne des leptons du modèle standard.",
+    neutron: ["Un neutron", "Sans charge électrique, et un peu plus lourd que le proton (939,6 contre 938,3 MeV/c²). Il contient trois quarks de valence : un quark up et deux quarks down (udd). Sa taille est comparable à celle du proton."],
     adv: "Niveau avancé : gluons et mer de quarks", sm: "Le modèle standard des particules", anti: "Afficher l'antimatière", forces: "Les interactions fondamentales",
     cols: ["Quarks", "Leptons", "Bosons"], mass: "masse", charge: "charge", spin: "spin", note: "Masses : Particle Data Group (2024), arrondies. Les quarks et l'électron n'ont pas de structure interne connue : ce sont des particules élémentaires. La gravitation ne fait pas partie du modèle standard.",
     L: {
@@ -13379,7 +13654,14 @@ const DZ_TXT = {
     F: [["Forte", "gluons", "lie les quarks dans les protons et les neutrons ; son effet résiduel tient le noyau", "1"], ["Électromagnétique", "photon", "lie les électrons aux noyaux et les atomes entre eux : toute la chimie", "1/137"], ["Faible", "bosons W et Z", "radioactivité bêta : transforme un neutron en proton", "≈ 10⁻⁶"], ["Gravitation", "(non incluse dans le modèle standard)", "domine aux grandes échelles, négligeable entre particules", "≈ 10⁻³⁹"]],
     fh: ["Interaction", "Messager", "Rôle", "Intensité relative (ordre de grandeur)"] },
   en: { tab: "Scales", intro: "A six-step journey from a grain of salt down to quarks. At each step the scale changes, and we say what is really observed and what belongs to a model.",
-    in: "Zoom in", nl: "nucleus", out: "Zoom out", size: "Size", ratio: "{x} times smaller than the previous step", tags: { obs: "Observed (measurements)", mod: "Theoretical model", simp: "Simplified drawing" },
+    in: "Zoom in", nl: "nucleus", out: "Zoom out", size: "Size", ratio: "{x} times smaller than the previous step", tags: { obs: "Observed (measurements)", mod: "Theoretical model", simp: "Simplified drawing", est: "Estimate (formula)" },
+    introEl: "A journey from the displayed atom down to the quarks. At each step the scale changes, and we say what is measured, what is estimated and what belongs to a model.",
+    src: "Start of the journey", salt: "A grain of salt", fromEl: "The displayed atom: {x}",
+    atomN: "The {x} atom", atomD: "About {d} pm across. An atom has no sharp edge: here we use the van der Waals radius ({r} pm), deduced from the distance between neighbouring non-bonded atoms.", atomIon: "The size given is that of the neutral atom; an ion is smaller (cation) or larger (anion).", atomNo: "Our data have no van der Waals radius for this element: its size is not shown.",
+    nucN: "The {x}-{a} nucleus", nucD: "{p} and {n}. Radius estimated with the formula R ≈ 1.2 × A^(1/3) fm: about {r} fm, i.e. {d} fm across. It is an average: measured nuclear radii differ from it, sometimes by more than 0.1 fm.", nucRatio: "The atom is about {k} times wider than its nucleus.", h1: "The hydrogen-1 nucleus is a single proton: the journey goes straight to the proton.",
+    srcEl: "Van der Waals radius: PubChem (element card); nuclear radius: empirical formula R ≈ r₀ A^(1/3) with r₀ ≈ 1.2 fm (OpenStax, College Physics, chapter 31; Royer, arXiv:0804.1873); proton: measured charge radius, 0.84 fm.",
+    nkP: "Proton (uud)", nkN: "Neutron (udd)", qsum: "Charge: {s} = {t}", fromAtom: "You came from the atom: here is the inside of this nucleon.", fromE: "The electron is an elementary particle: no internal structure is known. It sits in the leptons column of the Standard Model.",
+    neutron: ["A neutron", "No electric charge, and slightly heavier than the proton (939.6 vs 938.3 MeV/c²). It contains three valence quarks: one up quark and two down quarks (udd). Its size is comparable to the proton's."],
     adv: "Advanced level: gluons and the quark sea", sm: "The Standard Model of particles", anti: "Show antimatter", forces: "The fundamental interactions",
     cols: ["Quarks", "Leptons", "Bosons"], mass: "mass", charge: "charge", spin: "spin", note: "Masses: Particle Data Group (2024), rounded. Quarks and the electron have no known inner structure: they are elementary particles. Gravity is not part of the Standard Model.",
     L: {
@@ -13394,7 +13676,14 @@ const DZ_TXT = {
     F: [["Strong", "gluons", "binds quarks inside protons and neutrons; its residual effect holds the nucleus together", "1"], ["Electromagnetic", "photon", "binds electrons to nuclei and atoms to each other: all of chemistry", "1/137"], ["Weak", "W and Z bosons", "beta radioactivity: turns a neutron into a proton", "≈ 10⁻⁶"], ["Gravity", "(not included in the Standard Model)", "dominates at large scales, negligible between particles", "≈ 10⁻³⁹"]],
     fh: ["Interaction", "Carrier", "Role", "Relative strength (order of magnitude)"] },
   ar: { tab: "المقاييس", intro: "رحلة من ست مراحل، من حبّة ملح حتى الكواركات. في كل مرحلة يتغيّر المقياس، ونوضّح ما نرصده فعلًا وما ينتمي إلى نموذج.",
-    in: "تكبير", nl: "النواة", out: "تراجع", size: "الحجم", ratio: "أصغر بـ {x} مرّة من المرحلة السابقة", tags: { obs: "مرصود (قياسات)", mod: "نموذج نظري", simp: "رسم مبسّط" },
+    in: "تكبير", nl: "النواة", out: "تراجع", size: "الحجم", ratio: "أصغر بـ {x} مرّة من المرحلة السابقة", tags: { obs: "مرصود (قياسات)", mod: "نموذج نظري", simp: "رسم مبسّط", est: "تقدير (صيغة)" },
+    introEl: "رحلة من الذرّة المعروضة حتى الكواركات. في كل مرحلة يتغيّر المقياس، ونبيّن ما هو مقيس وما هو مقدَّر وما ينتمي إلى نموذج.",
+    src: "نقطة انطلاق الرحلة", salt: "حبّة ملح", fromEl: "الذرّة المعروضة: {x}",
+    atomN: "ذرّة {x}", atomD: "قطرها نحو {d} pm. ليس للذرّة حدّ واضح: نأخذ هنا نصف قطر فان دير فالس ({r} pm)، المستنتَج من المسافة بين ذرّات متجاورة غير مترابطة.", atomIon: "الحجم المعطى هو حجم الذرّة المتعادلة؛ والأيون أصغر (كاتيون) أو أكبر (أنيون).", atomNo: "لا تتضمّن بياناتنا نصف قطر فان دير فالس لهذا العنصر: فلا يُعرض حجمه.",
+    nucN: "نواة {x} {a}", nucD: "{p} و{n}. نصف القطر مقدَّر بالصيغة ⁦R ≈ 1,2 × A^(1/3)⁩ fm: نحو {r} fm، أي قطر {d} fm. وهو متوسّط: إذ تختلف أنصاف أقطار الأنوية المقيسة عنه، أحيانًا بأكثر من 0,1 fm.", nucRatio: "الذرّة أعرض من نواتها بنحو {k} مرّة.", h1: "نواة الهيدروجين 1 بروتون واحد: فتنتقل الرحلة مباشرة إلى البروتون.",
+    srcEl: "نصف قطر فان دير فالس: PubChem (بطاقة العنصر)؛ نصف قطر النواة: الصيغة التجريبية ⁦R ≈ r₀ A^(1/3)⁩ مع ⁦r₀ ≈ 1,2⁩ fm (OpenStax، College Physics، الفصل 31؛ Royer، arXiv:0804.1873)؛ البروتون: نصف قطر الشحنة المقيس 0,84 fm.",
+    nkP: "بروتون (uud)", nkN: "نيوترون (udd)", qsum: "الشحنة: ⁦{s} = {t}⁩", fromAtom: "جئت من الذرّة: هذا داخل هذا النوكليون.", fromE: "الإلكترون جسيم أوّلي: لا تُعرف له بنية داخلية. ويقع في عمود اللبتونات من النموذج المعياري.",
+    neutron: ["نيوترون", "بلا شحنة كهربائية، وأثقل قليلًا من البروتون (939,6 مقابل 938,3 MeV/c²). ويحتوي على ثلاثة كواركات تكافؤ: كوارك علوي واحد وكواركان سفليّان (udd). وحجمه قريب من حجم البروتون."],
     adv: "مستوى متقدّم: الغليونات وبحر الكواركات", sm: "النموذج المعياري للجسيمات", anti: "إظهار المادّة المضادّة", forces: "التفاعلات الأساسية",
     cols: ["الكواركات", "اللبتونات", "البوزونات"], mass: "الكتلة", charge: "الشحنة", spin: "اللفّ", note: "الكتل: Particle Data Group (2024)، مقرّبة. ليس للكواركات والإلكترون بنية داخلية معروفة: إنها جسيمات أولية. الجاذبية ليست جزءًا من النموذج المعياري.",
     L: {
@@ -13418,10 +13707,17 @@ const DZ_SM = [
   ["g", "g", "0", 0, "1", 2, 0], ["ph", "γ", "0", 0, "1", 2, 1], ["Z", "Z", "91,2 GeV", 0, "1", 2, 2], ["W", "W", "80,4 GeV", 3, "1", 2, 3], ["H", "H", "125 GeV", 0, "0", 2, 4],
 ];
 const dzQ = (q3, anti) => { const q = anti ? -q3 : q3; if (!q) return "0"; const s = q > 0 ? "+" : "−", a = Math.abs(q); return s + (a % 3 === 0 ? a / 3 : a + "/3"); };
+const dzSig2 = (x) => { if (!(x > 0)) return x; const p = 10 ** (Math.floor(Math.log10(x)) - 1); return Math.round(x / p) * p; };   // 2 chiffres significatifs pour une estimation
 const dzPow = (x, lang, lim) => { const e = Math.floor(Math.log10(x)), m = x / Math.pow(10, e); const sup = String(e).replace("-", "⁻").split("").map((c) => (c === "⁻" ? c : SUPDIG[+c])).join(""); const mm = m >= 9.95 ? "1" : (Math.round(m * 10) / 10).toString().replace(".", lang === "en" ? "." : ","); return (lim ? "< " : "") + (lim && mm === "1" ? "" : mm + " × ") + "10" + sup; };
 // petites illustrations (pas à l'échelle entre elles : chaque étape a sa barre d'échelle)
-function DzArt({ k, adv, nl }) {
+function DzArt({ k, adv, nl, nk = "p", z = 17, n = 18 }) {
   const W = 300, H = 220, cx = 150, cy = 110;
+  if (k === "atom") k = "ion";   // même nuage électronique, noyau ponctuel à cette échelle
+  if (k === "nuc") { const { pts } = nucleusPacking(z, n, 440); const S = 74;   // vrais nombres de protons et de neutrons
+    return (<svg viewBox={`0 0 ${W} ${H}`} className="cq-dz-art" aria-hidden="true"><defs>
+      <radialGradient id="dzP2" cx=".35" cy=".3"><stop offset="0" stopColor="#ffb3a8" /><stop offset="1" stopColor="#c0392b" /></radialGradient>
+      <radialGradient id="dzN2" cx=".35" cy=".3"><stop offset="0" stopColor="#d8e2f2" /><stop offset="1" stopColor="#5d6f8f" /></radialGradient></defs>
+      {pts.slice().sort((a, b) => a.z - b.z).map((o, m) => <circle key={m} cx={cx + o.x * S} cy={cy + o.y * S} r={Math.max(3, Math.min(16, 64 / Math.cbrt(pts.length))) * (0.85 + 0.15 * o.z)} fill={o.p ? "url(#dzP2)" : "url(#dzN2)"} />)}</svg>); }
   if (k === "grain") return (<svg viewBox={`0 0 ${W} ${H}`} className="cq-dz-art" aria-hidden="true">
     <polygon points="150,40 230,80 150,120 70,80" fill="#eef3fb" /><polygon points="70,80 150,120 150,200 70,160" fill="#c9d3e6" /><polygon points="230,80 150,120 150,200 230,160" fill="#a9b6cf" />
     <polygon points="150,40 230,80 150,120 70,80" fill="none" stroke="#ffffff" strokeOpacity=".7" /></svg>);
@@ -13443,7 +13739,7 @@ function DzArt({ k, adv, nl }) {
       <radialGradient id="dzN" cx=".35" cy=".3"><stop offset="0" stopColor="#d8e2f2" /><stop offset="1" stopColor="#5d6f8f" /></radialGradient></defs>
       {out.map((o, n) => <circle key={n} cx={cx + o.x * 62} cy={cy + o.y * 62} r={15 * (0.85 + 0.15 * o.z)} fill={o.p ? "url(#dzP)" : "url(#dzN)"} />)}</svg>); }
   // proton (et quarks) : sphère, trois quarks de valence aux trois « couleurs », gluons ondulés ; mer de paires en mode avancé
-  const q = [[cx - 38, cy + 26, "#ff5a5a", "u"], [cx + 40, cy + 22, "#4fd18b", "u"], [cx + 2, cy - 42, "#5a8dff", "d"]];
+  const q = [[cx - 38, cy + 26, "#ff5a5a", "u"], [cx + 40, cy + 22, "#4fd18b", nk === "n" ? "d" : "u"], [cx + 2, cy - 42, "#5a8dff", "d"]];   // proton uud, neutron udd
   const wave = (a, b, n) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = Math.hypot(dx, dy), ux = dx / L, uy = dy / L; let d = `M${a[0]} ${a[1]}`; for (let i = 1; i <= n; i++) { const t = i / n, s = i % 2 ? 7 : -7; d += ` Q${a[0] + dx * (t - 0.5 / n) - uy * s} ${a[1] + dy * (t - 0.5 / n) + ux * s} ${a[0] + dx * t} ${a[1] + dy * t}`; } return d; };
   const sea = [[118, 70], [190, 92], [104, 140], [176, 150], [150, 108], [210, 132], [92, 104]];
   return (<svg viewBox={`0 0 ${W} ${H}`} className="cq-dz-art" aria-hidden="true"><defs>
@@ -13453,31 +13749,136 @@ function DzArt({ k, adv, nl }) {
     {k === "quarks" && adv && <g className="cq-dz-sea">{sea.map(([x, y], n) => <g key={n} style={{ animationDelay: (n * 0.37) + "s" }}><circle cx={x} cy={y} r="4.5" fill="#ffffff" fillOpacity=".75" /><circle cx={x + 9} cy={y + 4} r="4.5" fill="none" stroke="#ffffff" strokeOpacity=".75" /><path d={wave([x + 2, y - 8], [x + 16, y - 14], 3)} stroke="#ffd166" strokeOpacity=".6" fill="none" /></g>)}</g>}
     {q.map(([x, y, c, f], n) => <g key={n}><circle cx={x} cy={y} r={k === "quarks" ? 13 : 9} fill={c} /><text x={x} y={y + 4} textAnchor="middle" fontSize="12" fontWeight="700" fill="#0b1430">{f}</text></g>)}</svg>);
 }
-function DeepZoom({ lang }) {
+// Atomic Journey, étape 3 : zoom continu par puissances de dix (moteur réutilisable engines/zoom.js)
+const ZM_TXT = {
+  fr: { view: "Zoom continu", steps: "Étapes", intro: "Fais glisser le curseur : l'image couvre d'abord 1 mètre, puis 10 fois moins à chaque graduation, jusqu'à 10⁻¹⁸ mètre. On suit un grain de sel jusqu'aux quarks ; d'autres objets apparaissent à la même échelle pour comparer.",
+    width: "Largeur de l'image", in: "Zoomer ×10", out: "Reculer ×10", play: "Voyage automatique", stop: "Arrêter", here: "À cette échelle", cmp: "pour comparer (pas dans le grain de sel)", src: "Sources",
+    st: { obs: "mesuré", est: "estimé (formule)", ord: "ordre de grandeur (varie)", lim: "limite : plus petit que", def: "longueur définie" },
+    NS: { metre: "1 m", hair: "cheveu", rbc: "globule rouge", bact: "bactérie", light: "λ visible", virus: "virus", dna: "ADN", water: "H₂O" },
+    N: { metre: "Un mètre", hair: "Épaisseur d'un cheveu", grain: "Le grain de sel", rbc: "Un globule rouge", bact: "Une bactérie (E. coli)", light: "Longueur d'onde de la lumière visible", virus: "Un virus", dna: "Largeur de la double hélice d'ADN", cell: "Le motif du cristal de sel (maille)", ion: "Un ion chlorure Cl⁻", water: "Une molécule d'eau", nucleus: "Le noyau de chlore 35", proton: "Un proton", quark: "Un quark" },
+    F: { grain: "Un petit cube de chlorure de sodium, visible à l'œil nu.", cell: "Ions Na⁺ et Cl⁻ alternés ; le motif se répète tous les 564 pm.", ion: "Un nuage d'électrons autour d'un noyau minuscule : à cette échelle, le noyau est invisible.", nucleus: "17 protons et 18 neutrons, environ 45 000 fois plus petit que l'atome. Taille estimée par une formule.", proton: "Trois quarks de valence (uud) liés par les gluons.", quark: "Aucune taille n'a été mesurée : on sait seulement qu'un quark est plus petit que 10⁻¹⁸ m. Le point dessiné n'est pas sa taille." },
+    lim: "Au-delà de 10⁻¹⁸ m, aucune mesure ne permet aujourd'hui de dire s'il existe une structure plus petite : le voyage s'arrête là." },
+  en: { view: "Continuous zoom", steps: "Steps", intro: "Slide the cursor: the picture first covers 1 metre, then 10 times less at each tick, down to 10⁻¹⁸ metre. We follow a grain of salt down to the quarks; other objects appear at the same scale for comparison.",
+    width: "Picture width", in: "Zoom in ×10", out: "Zoom out ×10", play: "Automatic journey", stop: "Stop", here: "At this scale", cmp: "for comparison (not inside the salt grain)", src: "Sources",
+    st: { obs: "measured", est: "estimated (formula)", ord: "order of magnitude (varies)", lim: "limit: smaller than", def: "defined length" },
+    NS: { metre: "1 m", hair: "hair", rbc: "red cell", bact: "bacterium", light: "visible λ", virus: "virus", dna: "DNA", water: "H₂O" },
+    N: { metre: "One metre", hair: "Thickness of a hair", grain: "The grain of salt", rbc: "A red blood cell", bact: "A bacterium (E. coli)", light: "Wavelength of visible light", virus: "A virus", dna: "Width of the DNA double helix", cell: "The pattern of the salt crystal (unit cell)", ion: "A chloride ion Cl⁻", water: "A water molecule", nucleus: "The chlorine-35 nucleus", proton: "A proton", quark: "A quark" },
+    F: { grain: "A small cube of sodium chloride, visible to the naked eye.", cell: "Alternating Na⁺ and Cl⁻ ions; the pattern repeats every 564 pm.", ion: "A cloud of electrons around a tiny nucleus: at this scale the nucleus is invisible.", nucleus: "17 protons and 18 neutrons, about 45,000 times smaller than the atom. Size estimated with a formula.", proton: "Three valence quarks (uud) bound by gluons.", quark: "No size has been measured: we only know that a quark is smaller than 10⁻¹⁸ m. The dot drawn is not its size." },
+    lim: "Below 10⁻¹⁸ m, no measurement today can tell whether a smaller structure exists: the journey stops here." },
+  ar: { view: "تكبير متواصل", steps: "المراحل", intro: "حرّك المؤشّر: تغطّي الصورة أوّلًا مترًا واحدًا، ثم أقلّ بعشر مرّات عند كل تدريجة، حتى ⁦10⁻¹⁸⁩ متر. نتتبّع حبّة ملح حتى الكواركات؛ وتظهر أجسام أخرى بالمقياس نفسه للمقارنة.",
+    width: "عرض الصورة", in: "تكبير ×10", out: "تصغير ×10", play: "رحلة تلقائية", stop: "إيقاف", here: "بهذا المقياس", cmp: "للمقارنة (ليست داخل حبّة الملح)", src: "المصادر",
+    st: { obs: "مقيس", est: "مقدَّر (صيغة)", ord: "رتبة مقدار (يتغيّر)", lim: "حدّ: أصغر من", def: "طول معرَّف" },
+    NS: { metre: "1 m", hair: "شعرة", rbc: "كرية حمراء", bact: "بكتيريا", light: "λ مرئي", virus: "فيروس", dna: "DNA", water: "H₂O" },
+    N: { metre: "متر واحد", hair: "سُمك شعرة", grain: "حبّة الملح", rbc: "كرية دم حمراء", bact: "بكتيريا (E. coli)", light: "طول موجة الضوء المرئي", virus: "فيروس", dna: "عرض اللولب المزدوج للحمض النووي", cell: "نمط بلّورة الملح (الخلية البلّورية)", ion: "أيون كلوريد ⁦Cl⁻⁩", water: "جزيء ماء", nucleus: "نواة الكلور 35", proton: "بروتون", quark: "كوارك" },
+    F: { grain: "مكعّب صغير من كلوريد الصوديوم، يُرى بالعين المجرّدة.", cell: "أيونات ⁦Na⁺⁩ و⁦Cl⁻⁩ متناوبة؛ يتكرّر النمط كل 564 pm.", ion: "سحابة إلكترونات حول نواة صغيرة جدًّا: بهذا المقياس لا تُرى النواة.", nucleus: "17 بروتونًا و18 نيوترونًا، أصغر من الذرّة بنحو 45 000 مرّة. الحجم مقدَّر بصيغة.", proton: "ثلاثة كواركات تكافؤ (uud) تربطها الغلوونات.", quark: "لم يُقَس أيّ حجم: نعرف فقط أن الكوارك أصغر من ⁦10⁻¹⁸⁩ m. والنقطة المرسومة ليست حجمه." },
+    lim: "تحت ⁦10⁻¹⁸⁩ m لا يسمح أيّ قياس اليوم بمعرفة ما إذا كانت هناك بنية أصغر: فتتوقّف الرحلة هنا." },
+};
+function ZoomPowers({ lang }) {
+  const T = ZM_TXT[lang] || ZM_TXT.fr;
+  const [e, setE] = useState(-3.3), [play, setPlay] = useState(false);
+  const reduce = typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  useEffect(() => { if (!play) return; let raf, last = null;
+    const f = (ts) => { if (last == null) last = ts; const dt = (ts - last) / 1000; last = ts;
+      setE((x) => { const y = Math.max(ZOOM_EXP_MIN, x - dt * 0.9); if (y <= ZOOM_EXP_MIN) setPlay(false); return y; }); raf = requestAnimationFrame(f); };
+    raf = requestAnimationFrame(f); return () => cancelAnimationFrame(raf); }, [play]);
+  const num = (x, d) => (lang === "en" ? x.toFixed(d) : x.toFixed(d).replace(".", ","));
+  const fmtLen = (m) => { const [v, u] = siLength(m); return `${num(v, v < 10 ? 2 : v < 100 ? 1 : 0)} ${u}`; };
+  const vis = landmarksAt(SALT_ZOOM, e, 0.01, 2.5), focus = focusLandmark(SALT_ZOOM, e);
+  const S = 280, px = (size) => fitRatio(size, e) * S;   // taille à l'écran (unités du dessin)
+  const op = (size) => { const f = fitRatio(size, e); return f > 6 ? 0 : f > 2 ? (6 - f) / 4 : f < 0.004 ? 0 : 1; };
+  const chain = SALT_ZOOM.filter((l) => l.chain), cmps = SALT_ZOOM.filter((l) => !l.chain && fitRatio(l.size, e) >= 0.02 && fitRatio(l.size, e) <= 0.9);
+  const shape = (l) => { const d = Math.max(px(l.size), l.id === "quark" ? 3 : 0), o = op(l.size); if (o <= 0 && l.id !== "quark") return null;
+    if (l.id === "grain") return <rect key={l.id} x={-d / 2} y={-d / 2} width={d} height={d} fill="#e9eef8" fillOpacity={0.9 * o} stroke="#fff" strokeOpacity={o} />;
+    if (l.id === "cell") { const q = d / 2, rCl = d * (181 / 564), rNa = d * (102 / 564);   // face de la maille : Cl⁻ aux coins et au centre (ion suivi), Na⁺ au milieu des arêtes ; rayons ioniques à l'échelle
+      return <g key={l.id} opacity={o}><rect x={-q} y={-q} width={d} height={d} fill="none" stroke="#9fb0c8" strokeDasharray="4 3" />
+      {[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([a, b], k) => <circle key={"c" + k} cx={a * q} cy={b * q} r={rCl} fill="#4fc36d" fillOpacity=".55" />)}
+      {[[0, -1], [0, 1], [-1, 0], [1, 0]].map(([a, b], k) => <circle key={"n" + k} cx={a * q} cy={b * q} r={rNa} fill="#9a73e0" fillOpacity=".7" />)}</g>; }
+    if (l.id === "ion") return <circle key={l.id} r={d / 2} fill="url(#zmCloud)" opacity={o} />;
+    if (l.id === "nucleus") return <circle key={l.id} r={Math.max(d / 2, 0.6)} fill="#d9604f" opacity={o} />;
+    if (l.id === "proton") return <circle key={l.id} r={Math.max(d / 2, 0.5)} fill="#8a6bff" fillOpacity=".55" stroke="#b8a4ff" opacity={o} />;
+    if (l.id === "quark") return e < -17.2 ? <circle key={l.id} r="2.2" fill="#ff5a5a" /> : null;
+    return null; };
+  return <div className="cq-zm">
+    <p className="cq-nz-txt">{T.intro}</p>
+    <svg viewBox="-150 -150 300 300" className="cq-zm-svg cq-dark" dir="ltr" role="img" aria-label={`${T.width} : ${fmtLen(10 ** e)}`}>
+      <defs><radialGradient id="zmCloud"><stop offset="0" stopColor="#7fd3ff" stopOpacity=".9" /><stop offset=".5" stopColor="#3a8dff" stopOpacity=".35" /><stop offset="1" stopColor="#2f6fd6" stopOpacity="0" /></radialGradient></defs>
+      {chain.map(shape)}
+      {(() => { let x0 = -140; return cmps.map((l) => { const d = Math.max(px(l.size), 2), x = x0 + d / 2; x0 += d + 26; if (x0 > 170) return null;
+        return <g key={l.id}><circle cx={x} cy={140 - d / 2 - 12} r={d / 2} fill="none" stroke="#ffd166" strokeDasharray="3 2" /><text x={x} y="146" textAnchor="middle" className="cq-zm-ax cq-zm-cmp">{T.NS[l.id]}</text></g>; }); })()}
+      <rect x="-146" y="-147" width="92" height="25" rx="5" fill="#05070dcc" />
+      <line x1="-140" x2={-140 + S / 10} y1="-140" y2="-140" stroke="#fff" strokeWidth="2" /><text x="-140" y="-128" className="cq-zm-ax">{fmtLen(10 ** e / 10)}</text>
+    </svg>
+    <div className="cq-pt-slider">
+      <label htmlFor="cq-zm-e">{T.width} : <bdi dir="ltr"><b>{fmtLen(10 ** e)}</b> (10<sup>{num(e, 1).replace("-", "−")}</sup> m)</bdi></label>
+      <input id="cq-zm-e" dir="ltr" type="range" min={ZOOM_EXP_MIN} max={ZOOM_EXP_MAX} step="0.01" value={-e + ZOOM_EXP_MIN + ZOOM_EXP_MAX} onChange={(ev) => { setPlay(false); setE(-(+ev.target.value) + ZOOM_EXP_MIN + ZOOM_EXP_MAX); }} />
+    </div>
+    <div className="cq-rx-row">
+      <button type="button" className="cq-anim-btn" disabled={e >= ZOOM_EXP_MAX} onClick={() => { setPlay(false); setE(Math.min(ZOOM_EXP_MAX, e + 1)); }}>{T.out}</button>
+      <button type="button" className="cq-anim-btn" disabled={e <= ZOOM_EXP_MIN} onClick={() => { setPlay(false); setE(Math.max(ZOOM_EXP_MIN, e - 1)); }}>{T.in}</button>
+      {!reduce && <button type="button" className="cq-anim-btn" onClick={() => { if (play) setPlay(false); else { if (e <= ZOOM_EXP_MIN + 0.01) setE(0); setPlay(true); } }}>{play ? "⏸ " + T.stop : "▶ " + T.play}</button>}
+    </div>
+    {focus && <div className="cq-tr-why"><p className="cq-mol-name">{T.N[focus.id]}</p><p className="cq-nz-txt">{T.F[focus.id]}</p></div>}
+    {e <= ZOOM_EXP_MIN + 0.3 && <p className="cq-real-note">{T.lim}</p>}
+    <h4 className="cq-bc-h">{T.here}</h4>
+    <ul className="cq-zm-list">{vis.map((l) => <li key={l.id}><b>{T.N[l.id]}</b>{!l.chain && <small> · {T.cmp}</small>}<br />
+      <bdi dir="ltr">{l.status === "lim" ? "< " : l.range ? "" : "≈ "}{l.range ? `${fmtLen(l.range[0])} – ${fmtLen(l.range[1])}` : fmtLen(l.size)}</bdi> <span className={"cq-dz-tag " + ({ obs: "obs", est: "est", ord: "simp", lim: "mod", def: "obs" })[l.status]}>{T.st[l.status]}</span></li>)}</ul>
+    <details className="cq-zm-src"><summary>{T.src}</summary><ul>{Object.entries(ZOOM_SRC).map(([k, v]) => <li key={k} lang="fr">{v}</li>)}</ul></details>
+  </div>;
+}
+
+function DeepZoom({ lang, init, cur }) {
   const T = DZ_TXT[lang] || DZ_TXT.fr;
-  const [i, setI] = useState(0), [anim, setAnim] = useState(""), [adv, setAdv] = useState(false), [anti, setAnti] = useState(false);
-  const go = (j) => { if (j < 0 || j >= DZ_LEVELS.length || j === i) return; setAnim(j > i ? "in" : "out"); setTimeout(() => { setI(j); setAnim(j > i ? "in2" : "out2"); setTimeout(() => setAnim(""), 380); }, 320); };
-  const Lv = DZ_LEVELS[i], [name, desc] = T.L[Lv.k], prev = i ? DZ_LEVELS[i - 1].size / Lv.size : 0;
+  const el = init && init.z ? { Z: init.z, N: init.n != null ? init.n : ELEMENTS[init.z - 1][2] - init.z, q: init.q || 0 } : cur && cur.Z ? cur : null;
+  const [src, setSrc] = useState(init && init.from === "atom" && el ? "atom" : "salt");
+  const [view, setView] = useState(init && init.view === "zoom" ? "zoom" : "steps");
+  const levels = useMemo(() => {   // voyage depuis l'élément affiché : atome → noyau (sauf ¹H) → nucléon → quarks
+    if (src !== "atom" || !el) return DZ_LEVELS.map((x) => ({ ...x, name: T.L[x.k][0], desc: T.L[x.k][1] }));
+    const nm = lang === "ar" ? NM(el.Z, lang) : NM(el.Z, lang).toLowerCase(), A = el.Z + el.N, r = RVDW[el.Z - 1], num = (x, d) => (lang === "en" ? x.toFixed(d) : x.toFixed(d).replace(".", ","));
+    const L = [];
+    L.push({ k: "atom", size: r ? 2 * r * 1e-12 : null, tag: "obs", name: T.atomN.replace("{x}", nm), desc: (r ? T.atomD.replace("{d}", 2 * r).replace("{r}", r) : T.atomNo) + (el.q ? " " + T.atomIon : "") });
+    if (A > 1) { const R = 1.2 * Math.cbrt(A), cnt = (c, s, p) => (lang === "ar" ? `${c} ${p}` : `${c} ${c > 1 ? p : s}`);
+      L.push({ k: "nuc", size: 2 * R * 1e-15, tag: "est", name: T.nucN.replace("{x}", nm).replace("{a}", A),
+        desc: T.nucD.replace("{p}", cnt(el.Z, "proton", lang === "ar" ? "بروتونًا" : "protons")).replace("{n}", cnt(el.N, "neutron", lang === "ar" ? "نيوترونًا" : "neutrons")).replace("{r}", num(R, 1)).replace("{d}", num(2 * R, 1)) + (r ? " " + T.nucRatio.replace("{k}", dzSig2((r * 1000) / R).toLocaleString(lang === "en" ? "en-US" : "fr-FR")) : "") }); }
+    for (const x of DZ_LEVELS.filter((x) => x.k === "proton" || x.k === "quarks")) L.push({ ...x, name: T.L[x.k][0], desc: (x.k === "proton" && A === 1 ? T.h1 + " " : "") + T.L[x.k][1] });
+    return L; }, [src, lang, el && el.Z, el && el.N, el && el.q]);
+  const startI = init && init.lvl ? Math.max(0, levels.findIndex((x) => x.k === init.lvl)) : 0;
+  const [nk, setNk] = useState(init && init.nk === "n" ? "n" : "p"), smRef = useRef(null);
+  useEffect(() => { if (!(init && init.sm)) return; const id = setTimeout(() => { if (smRef.current) smRef.current.scrollIntoView({ block: "start", behavior: "smooth" }); }, 450); return () => clearTimeout(id); }, []);   // après le défilement vers le haut du Labo
+  const [i, setI] = useState(startI), [anim, setAnim] = useState(""), [adv, setAdv] = useState(false), [anti, setAnti] = useState(false);
+  const go = (j) => { if (j < 0 || j >= levels.length || j === i) return; setAnim(j > i ? "in" : "out"); setTimeout(() => { setI(j); setAnim(j > i ? "in2" : "out2"); setTimeout(() => setAnim(""), 380); }, 320); };
+  const Lv = levels[Math.min(i, levels.length - 1)], [name, desc] = Lv.k === "proton" && nk === "n" ? T.neutron : [Lv.name, Lv.desc], pv = i ? levels[i - 1] : null, prev = pv && pv.size && Lv.size ? pv.size / Lv.size : 0;
   const fmtR = (x) => { if (x < 10) return (Math.round(x * 10) / 10).toString().replace(".", lang === "en" ? "." : ","); const e = Math.floor(Math.log10(x)), m = Math.round(x / Math.pow(10, e)); return x < 1e5 ? Math.round(x).toLocaleString(lang === "ar" ? "ar" : lang === "en" ? "en" : "fr-FR") : m + " × 10" + String(e).split("").map((c) => SUPDIG[+c]).join(""); };
+  const ZT = ZM_TXT[lang] || ZM_TXT.fr;
+  if (view === "zoom") return <div className="cq-ti cq-dz">
+    <div className="cq-legend" role="tablist">{["steps", "zoom"].map((v) => <button key={v} type="button" role="tab" aria-selected={view === v} className={"cq-leg-item" + (view === v ? " on" : "")} onClick={() => setView(v)}>{v === "zoom" ? ZT.view : ZT.steps}</button>)}</div>
+    <ZoomPowers lang={lang} /></div>;
   return (
     <div className="cq-ti cq-dz">
-      <p className="cq-lab-intro">{T.intro}</p>
+      <div className="cq-legend" role="tablist">{["steps", "zoom"].map((v) => <button key={v} type="button" role="tab" aria-selected={view === v} className={"cq-leg-item" + (view === v ? " on" : "")} onClick={() => setView(v)}>{v === "zoom" ? ZT.view : ZT.steps}</button>)}</div>
+      <p className="cq-lab-intro">{src === "atom" ? T.introEl : T.intro}</p>
+      {el && <div className="cq-legend" role="group" aria-label={T.src}><span className="cq-sub-lab">{T.src}</span>
+        {["salt", "atom"].map((s) => <button key={s} type="button" className={"cq-leg-item" + (src === s ? " on" : "")} aria-pressed={src === s} onClick={() => { setSrc(s); setI(0); }}>{s === "salt" ? T.salt : T.fromEl.replace("{x}", SY(el.Z) + (el.Z + el.N > 1 ? " " + (el.Z + el.N) : ""))}</button>)}</div>}
       <div className="cq-mj-line" role="tablist" dir="ltr">
-        {DZ_LEVELS.map((x, k) => <button key={x.k} type="button" role="tab" aria-selected={k === i} className={"cq-mj-dot" + (k === i ? " on" : "")} onClick={() => go(k)}><b>{k + 1}</b><span>{T.L[x.k][0]}</span></button>)}
+        {levels.map((x, k) => <button key={x.k} type="button" role="tab" aria-selected={k === i} className={"cq-mj-dot" + (k === i ? " on" : "")} onClick={() => go(k)}><b>{k + 1}</b><span>{x.name}</span></button>)}
       </div>
       <div className={"cq-dz-stage cq-dark " + anim} onDoubleClick={() => go(i + 1)}>
-        <DzArt k={Lv.k} adv={adv} nl={T.nl} />
-        <div className="cq-dz-scale"><b>{T.size} <bdi dir="ltr">{Lv.lim ? "" : "≈ "}{dzPow(Lv.size, lang, Lv.lim)}</bdi> {lang === "ar" ? "م" : "m"}</b></div>
+        <DzArt k={Lv.k} adv={adv} nl={T.nl} nk={nk} z={el ? el.Z : 17} n={el ? el.N : 18} />
+        {Lv.size != null && <div className="cq-dz-scale"><b>{T.size} <bdi dir="ltr">{Lv.lim ? "" : "≈ "}{dzPow(Lv.size, lang, Lv.lim)}</bdi> {lang === "ar" ? "م" : "m"}</b></div>}
       </div>
       <div className="cq-rx-row">
         <button type="button" className="cq-anim-btn" disabled={i === 0} onClick={() => go(i - 1)}>{lang === "ar" ? "⟶" : "⟵"} {T.out}</button>
-        <button type="button" className="cq-anim-btn" disabled={i === DZ_LEVELS.length - 1} onClick={() => go(i + 1)}>{T.in} {lang === "ar" ? "⟵" : "⟶"}</button>
+        <button type="button" className="cq-anim-btn" disabled={i === levels.length - 1} onClick={() => go(i + 1)}>{T.in} {lang === "ar" ? "⟵" : "⟶"}</button>
       </div>
       <p className="cq-mol-name">{name}</p>
-      <p className="cq-dz-tags"><span className={"cq-dz-tag " + Lv.tag}>{T.tags[Lv.tag]}</span><span className="cq-dz-tag simp">{T.tags.simp}</span>{prev > 0 && !Lv.lim && <span className="cq-orb-lab">{T.ratio.replace("{x}", fmtR(prev))}</span>}</p>
+      <p className="cq-dz-tags"><span className={"cq-dz-tag " + Lv.tag}>{T.tags[Lv.tag]}</span><span className="cq-dz-tag simp">{T.tags.simp}</span>{prev > 0 && !Lv.lim && <span className="cq-orb-lab">{T.ratio.replace("{x}", fmtR(Lv.tag === "est" || (pv && pv.tag === "est") ? dzSig2(prev) : prev))}</span>}</p>
+      {init && init.lvl && i === startI && <p className="cq-real-note">{T.fromAtom}</p>}
+      {(Lv.k === "proton" || Lv.k === "quarks") && <><div className="cq-legend" role="group">{["p", "n"].map((x) => <button key={x} type="button" className={"cq-leg-item" + (nk === x ? " on" : "")} aria-pressed={nk === x} onClick={() => setNk(x)}>{x === "p" ? T.nkP : T.nkN}</button>)}</div>
+        <p className="cq-pt-note"><bdi dir="ltr">{T.qsum.replace("{s}", nk === "p" ? "+2/3 + 2/3 − 1/3" : "+2/3 − 1/3 − 1/3").replace("{t}", nk === "p" ? "+1" : "0")}</bdi></p></>}
       <p className="cq-nz-txt">{desc}</p>
+      {src === "atom" && <p className="cq-nrg-src">{T.srcEl}</p>}
       {Lv.k === "quarks" && <div className="cq-rx-row"><button type="button" role="switch" aria-checked={adv} className={"cq-orb-btn" + (adv ? " on" : "")} onClick={() => setAdv(!adv)}>{adv ? "☑" : "☐"} {T.adv}</button></div>}
-      <h4 className="cq-bc-h">{T.sm}</h4>
+      <h4 className="cq-bc-h" ref={smRef}>{T.sm}</h4>
+      {init && init.sm && <p className="cq-real-note">{T.fromE}</p>}
       <div className="cq-rx-row"><button type="button" role="switch" aria-checked={anti} className={"cq-orb-btn" + (anti ? " on" : "")} onClick={() => setAnti(!anti)}>{anti ? "☑" : "☐"} {T.anti}</button></div>
       <div className="cq-dz-sm" dir="ltr">
         {[0, 1, 2].map((c) => <div key={c} className={"cq-dz-col c" + c}><b className="cq-dz-colh">{T.cols[c]}</b>
@@ -14437,6 +14838,161 @@ function MendeleevLab({ lang }) {
   );
 }
 
+// Phase 3, étape 1 : toutes les séries de l'hydrogène, calculées puis comparées aux raies mesurées (NIST), dans le même milieu
+const HS_TXT = {
+  fr: { hIon: "Séries de l'ion {s}", introIon: "Chaque série regroupe les raies qui arrivent sur le même niveau. Échelle logarithmique : chaque graduation multiplie la longueur d'onde par 10.", ion: "Atome ou ion", toLvl: "arrivée au niveau {n}", ionNote: "Ion à un seul électron : le modèle de Bohr s'applique encore, avec des énergies multipliées par Z² = {z2}. Les raies sont donc environ {z2} fois plus courtes en longueur d'onde (à la masse du noyau près).",
+    whyIon: "Ici l'écart va de 9 à 55 ppm, plus que pour l'hydrogène : la structure fine, que le modèle de Bohr néglige, augmente comme Z². Comme pour l'hydrogène, la comparaison se fait dans le même milieu que la mesure (vide sous 200 nm, air au-dessus).", noMeas: "Aucune raie de Li²⁺ dans les tableaux du NIST utilisés ici : seules les valeurs calculées sont montrées.",
+    pick: "Histoire. En 1896, Edward Pickering publie des raies inconnues dans le spectre de l'étoile ζ de la Poupe ; Williamina Fleming les avait mesurées. Il les attribue à l'hydrogène. En 1912, Alfred Fowler obtient des raies semblables dans un tube contenant de l'hydrogène et de l'hélium. En 1913, Niels Bohr montre qu'elles viennent de l'hélium ionisé He⁺ : ce sont des raies qui arrivent au niveau 4.",
+    twin: "Coïncidence calculée : He⁺ 6 → 4 donne {a} nm, presque la raie Hα de l'hydrogène (3 → 2 : {b} nm). Avec Z = 2, un niveau n = 2k a la même énergie, au facteur près, qu'un niveau k de l'hydrogène. Le petit écart vient de la masse du noyau d'hélium, plus lourd.",
+    pickSrc: "Sources de l'histoire : AIP, « Williamina Fleming and the peculiar spectrum of ζ Puppis » ; AIP, « The He⁺ spectrum as proving ground » ; arXiv:2402.14734.", srcHe: "Mesures de He⁺ : NIST, Handbook of Basic Atomic Spectroscopic Data, « Strong Lines of Helium », lignes He II (38 raies, toutes associées à une transition).",
+    mass: "Masse du noyau : hélium 4 (particule α), CODATA 2022 ; lithium 7, NIST (masse atomique moins 3 électrons).", h: "Toutes les séries de l'hydrogène", intro: "Chaque série regroupe les raies qui arrivent sur le même niveau. Seule la série de Balmer est visible ; les autres sont dans l'ultraviolet ou l'infrarouge. Échelle logarithmique : chaque graduation multiplie la longueur d'onde par 10.",
+    uv: "UV", vis: "visible", ir: "infrarouge", lim: "limite de la série (n → ∞)", tr: "Transition", cv: "Calcul (vide)", ca: "Calcul (air)", me: "Mesure NIST", gap: "Écart",
+    air: "air", vac: "vide", none: "pas de raie forte dans le tableau du NIST", arrive: "arrivée au niveau {n}",
+    why: "Le calcul (modèle de Bohr avec la masse réduite) s'écarte des mesures d'environ 3 à 13 millionièmes (ppm). Le modèle de Bohr néglige la structure fine (effets de la relativité et du spin de l'électron) et des effets encore plus petits, comme le déplacement de Lamb. La comparaison se fait dans le même milieu que la mesure : vide sous 200 nm, air au-dessus.",
+    src: "Mesures : NIST, Handbook of Basic Atomic Spectroscopic Data, « Strong Lines of Hydrogen » (30 raies, toutes associées à une transition)." },
+  en: { hIon: "Series of the {s} ion", introIon: "Each series groups the lines that end on the same level. Logarithmic scale: each tick multiplies the wavelength by 10.", ion: "Atom or ion", toLvl: "ending on level {n}", ionNote: "Ion with a single electron: the Bohr model still applies, with energies multiplied by Z² = {z2}. The lines are therefore about {z2} times shorter in wavelength (up to the mass of the nucleus).",
+    whyIon: "Here the gap ranges from 9 to 55 ppm, more than for hydrogen: fine structure, which the Bohr model neglects, grows like Z². As for hydrogen, the comparison is made in the same medium as the measurement (vacuum below 200 nm, air above).", noMeas: "No Li²⁺ line in the NIST tables used here: only calculated values are shown.",
+    pick: "History. In 1896, Edward Pickering published unknown lines in the spectrum of the star ζ Puppis; Williamina Fleming had measured them. He attributed them to hydrogen. In 1912, Alfred Fowler obtained similar lines in a tube containing hydrogen and helium. In 1913, Niels Bohr showed that they come from ionised helium He⁺: they are lines ending on level 4.",
+    twin: "Calculated coincidence: He⁺ 6 → 4 gives {a} nm, almost hydrogen's Hα line (3 → 2: {b} nm). With Z = 2, a level n = 2k has the same energy, up to a factor, as level k of hydrogen. The small gap comes from the heavier helium nucleus.",
+    pickSrc: "Sources for the history: AIP, “Williamina Fleming and the peculiar spectrum of ζ Puppis”; AIP, “The He⁺ spectrum as proving ground”; arXiv:2402.14734.", srcHe: "He⁺ measurements: NIST, Handbook of Basic Atomic Spectroscopic Data, “Strong Lines of Helium”, He II lines (38 lines, each matched to a transition).",
+    mass: "Nuclear mass: helium 4 (α particle), CODATA 2022; lithium 7, NIST (atomic mass minus 3 electrons).", h: "All the hydrogen series", intro: "Each series groups the lines that end on the same level. Only the Balmer series is visible; the others are in the ultraviolet or the infrared. Logarithmic scale: each tick multiplies the wavelength by 10.",
+    uv: "UV", vis: "visible", ir: "infrared", lim: "series limit (n → ∞)", tr: "Transition", cv: "Calculated (vacuum)", ca: "Calculated (air)", me: "NIST measurement", gap: "Gap",
+    air: "air", vac: "vacuum", none: "no strong line in the NIST table", arrive: "ending on level {n}",
+    why: "The calculation (Bohr model with reduced mass) differs from the measurements by about 3 to 13 parts per million (ppm). The Bohr model neglects fine structure (effects of relativity and of the electron's spin) and even smaller effects such as the Lamb shift. The comparison is made in the same medium as the measurement: vacuum below 200 nm, air above.",
+    src: "Measurements: NIST, Handbook of Basic Atomic Spectroscopic Data, “Strong Lines of Hydrogen” (30 lines, each matched to a transition)." },
+  ar: { hIon: "سلاسل الأيون {s}", introIon: "تضمّ كل سلسلة الخطوط التي تنتهي عند المستوى نفسه. سلّم لوغاريتمي: كل تدريجة تضرب طول الموجة في 10.", ion: "ذرّة أو أيون", toLvl: "الوصول إلى المستوى {n}", ionNote: "أيون بإلكترون واحد: يبقى نموذج بور صالحًا، مع طاقات مضروبة في ⁦Z² = {z2}⁩. فتكون أطوال موجات الخطوط أقصر بنحو {z2} مرّات (مع مراعاة كتلة النواة).",
+    whyIon: "هنا يتراوح الفرق بين 9 و55 ppm، وهو أكبر منه في الهيدروجين: فالبنية الدقيقة التي يُهملها نموذج بور تزداد مثل Z². وكما في الهيدروجين، تجري المقارنة في الوسط نفسه الذي جرى فيه القياس (الفراغ تحت 200 nm، والهواء فوقها).", noMeas: "لا يوجد أيّ خطّ لـ ⁦Li²⁺⁩ في جداول NIST المستعملة هنا: تُعرض القيم المحسوبة فقط.",
+    pick: "تاريخ. في سنة 1896 نشر إدوارد بيكرينغ خطوطًا مجهولة في طيف النجم زيتا الكوثل؛ وكانت ويليامينا فليمنغ قد قاستها. فنسبها إلى الهيدروجين. وفي سنة 1912 حصل ألفريد فاولر على خطوط مشابهة في أنبوب يحتوي على الهيدروجين والهيليوم. وفي سنة 1913 بيّن نيلز بور أنها تأتي من الهيليوم المتأيّن ⁦He⁺⁩: وهي خطوط تنتهي عند المستوى 4.",
+    twin: "تطابق محسوب: الانتقال ⁦He⁺ 6 → 4⁩ يعطي {a} nm، أي خطّ Hα للهيدروجين تقريبًا (⁦3 → 2⁩: {b} nm). فمع ⁦Z = 2⁩، للمستوى ⁦n = 2k⁩ طاقة المستوى k للهيدروجين نفسها تقريبًا. والفرق الصغير يأتي من نواة الهيليوم الأثقل.",
+    pickSrc: "مصادر التاريخ: AIP، «Williamina Fleming and the peculiar spectrum of ζ Puppis»؛ AIP، «The He⁺ spectrum as proving ground»؛ arXiv:2402.14734.", srcHe: "قياسات ⁦He⁺⁩: NIST، Handbook of Basic Atomic Spectroscopic Data، «Strong Lines of Helium»، خطوط He II (38 خطًّا، كلّها مقرونة بانتقال).",
+    mass: "كتلة النواة: الهيليوم 4 (جسيم ألفا)، CODATA 2022؛ الليثيوم 7، NIST (الكتلة الذرية ناقص 3 إلكترونات).", h: "كل سلاسل الهيدروجين", intro: "تضمّ كل سلسلة الخطوط التي تنتهي عند المستوى نفسه. سلسلة بالمر وحدها مرئية؛ والباقي في الأشعة فوق البنفسجية أو تحت الحمراء. سلّم لوغاريتمي: كل تدريجة تضرب طول الموجة في 10.",
+    uv: "فوق البنفسجي", vis: "مرئي", ir: "تحت الأحمر", lim: "حدّ السلسلة (⁦n → ∞⁩)", tr: "الانتقال", cv: "محسوب (فراغ)", ca: "محسوب (هواء)", me: "قياس NIST", gap: "الفرق",
+    air: "هواء", vac: "فراغ", none: "لا خطّ قويّ في جدول NIST", arrive: "الوصول إلى المستوى {n}",
+    why: "يختلف الحساب (نموذج بور مع الكتلة المختزلة) عن القياسات بنحو 3 إلى 13 جزءًا من المليون (ppm). فنموذج بور يُهمل البنية الدقيقة (آثار النسبية ولفّ الإلكترون) وآثارًا أصغر منها، مثل إزاحة لامب. وتجري المقارنة في الوسط نفسه الذي جرى فيه القياس: الفراغ تحت 200 nm، والهواء فوقها.",
+    src: "القياسات: NIST، Handbook of Basic Atomic Spectroscopic Data، «Strong Lines of Hydrogen» (30 خطًّا، كلّها مقرونة بانتقال)." },
+};
+const HS_SERIES = [1, 2, 3, 4, 5, 6], HS_COL = ["", "#B79CFF", "#E8C778", "#FF8A65", "#E57373", "#C07070", "#A06060"];
+const HS_IONS = { 1: { sym: "H", strong: H_STRONG }, 2: { sym: "He⁺", strong: HE2_STRONG }, 3: { sym: "Li²⁺", strong: null } };
+const hsScale = (lo, hi) => (nm) => 52 + ((Math.log10(nm) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo))) * 302;
+function HSeries({ lang }) {
+  const T = HS_TXT[lang] || HS_TXT.fr;
+  const [sel, setSel] = useState(2), [Zi, setZi] = useState(1);
+  const ion = HS_IONS[Zi], mMe = NUC_MASS_ME[Zi], lim = (low) => seriesLimit(low, Zi, mMe);
+  const lines = useMemo(() => { const ls = hydrogenLines(HS_SERIES, 9, Zi, mMe);
+    return ion.strong ? matchMeasured(ls, ion.strong) : ls.map((l) => ({ ...l, meas: null, medium: l.air != null ? "air" : "vac", comps: [] })); }, [Zi]);
+  const lo = 0.85 * lim(1), hi = 1.15 * Math.max(...lines.map((l) => l.vac)), hsX = hsScale(lo, hi);
+  const sName = (low) => (Zi === 1 ? seriesName(low) : T.toLvl.replace("{n}", low) + (Zi === 2 && low === 4 ? " · Pickering" : ""));
+  const lab = (low) => (Zi === 1 ? seriesName(low) : `→ ${low}`);
+  const decades = [10, 100, 1000, 10000].filter((w) => w > lo && w < hi);
+  const num = (x, d) => (x == null ? "—" : (lang === "en" ? x.toFixed(d) : x.toFixed(d).replace(".", ",")));
+  const lane = (low) => 22 + (low - 1) * 17;
+  return <div className="cq-hs">
+    <h4 className="cq-bc-h">{Zi === 1 ? T.h : <>{T.hIon.split("{s}")[0]}<bdi dir="ltr">{ion.sym}</bdi>{T.hIon.split("{s}")[1]}</>}</h4>
+    <p className="cq-nz-txt">{Zi === 1 ? T.intro : T.introIon}</p>
+    <div className="cq-legend" role="group" aria-label={T.ion}>{[1, 2, 3].map((z) => <button key={z} type="button" className={"cq-leg-item" + (Zi === z ? " on" : "")} aria-pressed={Zi === z} onClick={() => setZi(z)}><bdi dir="ltr">{HS_IONS[z].sym}</bdi>&nbsp;(Z = {z})</button>)}</div>
+    {Zi > 1 && <p className="cq-nz-txt">{T.ionNote.replace(/\{z2\}/g, Zi * Zi)}</p>}
+    <svg viewBox="0 0 360 140" className="cq-hs-svg cq-dark" dir="ltr" role="img" aria-label={T.h}>
+      <defs><linearGradient id="cq-hs-vis" x1="0" x2="1">{[380, 440, 490, 530, 580, 620, 700, 750].map((w) => <stop key={w} offset={`${((hsX(w) - hsX(380)) / (hsX(750) - hsX(380))) * 100}%`} stopColor={spcRGB(w)} stopOpacity=".35" />)}</linearGradient></defs>
+      <rect x={hsX(lo)} y="8" width={Math.max(0, hsX(380) - hsX(lo))} height="112" fill="#7B61FF" fillOpacity=".08" />
+      <rect x={hsX(380)} y="8" width={hsX(750) - hsX(380)} height="112" fill="url(#cq-hs-vis)" />
+      <rect x={hsX(750)} y="8" width={Math.max(0, hsX(hi) - hsX(750))} height="112" fill="#FF6B4A" fillOpacity=".06" />
+      <text x={(hsX(lo) + hsX(380)) / 2} y="17" className="cq-hs-reg">{T.uv}</text>
+      <text x={(hsX(380) + hsX(750)) / 2} y="17" className="cq-hs-reg">{T.vis}</text>
+      {hi > 900 && <text x={(hsX(750) + hsX(hi)) / 2} y="17" className="cq-hs-reg">{T.ir}</text>}
+      {HS_SERIES.map((low) => <g key={low} opacity={sel === low ? 1 : 0.45} className="cq-hs-lane" onClick={() => setSel(low)}>
+        <text x="49" y={lane(low) + 9} className="cq-hs-name" textAnchor="end">{lab(low)}</text>
+        <line x1={hsX(lim(low))} x2={hsX(lim(low))} y1={lane(low) + 1} y2={lane(low) + 13} stroke={HS_COL[low]} strokeDasharray="2 2" />
+        {lines.filter((l) => l.low === low).map((l) => { const v = l.vac > 380 && l.vac < 750;
+          return <line key={l.up} x1={hsX(l.vac)} x2={hsX(l.vac)} y1={lane(low)} y2={lane(low) + 14} stroke={v ? spcRGB(l.air || l.vac) : HS_COL[low]} strokeWidth={l.meas ? 2 : 1.2} strokeOpacity={l.meas ? 1 : 0.55} />; })}
+      </g>)}
+      {decades.map((w) => <g key={w}><line x1={hsX(w)} x2={hsX(w)} y1="122" y2="126" stroke="#9fb0c8" /><text x={hsX(w)} y="136" className="cq-hs-ax" textAnchor="middle">{w >= 1000 ? `${w / 1000} µm` : `${w} nm`}</text></g>)}
+    </svg>
+    <div className="cq-legend" role="group" aria-label={T.h}>{HS_SERIES.map((low) => <button key={low} type="button" className={"cq-leg-item" + (sel === low ? " on" : "")} aria-pressed={sel === low} onClick={() => setSel(low)}>
+      <i style={{ background: HS_COL[low] }} />{Zi === 1 ? seriesName(low) : `n = ${low}`}</button>)}</div>
+    <p className="cq-pt-note">{sName(sel)} · {Zi === 1 ? T.arrive.replace("{n}", sel) + " · " : ""}{T.lim} : <bdi dir="ltr">{num(lim(sel), 2)} nm</bdi> ({T.vac})</p>
+    <div className="cq-dz-tbl" tabIndex={0} role="group" aria-label={sName(sel)}><table className="cq-hs-tab"><thead><tr><th scope="col">{T.tr}</th><th scope="col">{T.cv}</th><th scope="col">{T.ca}</th><th scope="col">{T.me}</th><th scope="col">{T.gap}</th></tr></thead>
+      <tbody>{lines.filter((l) => l.low === sel).map((l) => <tr key={l.up}><td dir="ltr">{l.up} → {l.low}</td><td dir="ltr">{num(l.vac, 3)} nm</td><td dir="ltr">{l.air != null ? num(l.air, 3) + " nm" : "—"}</td>
+        <td dir="ltr">{l.meas ? `${num(l.meas, 3)} nm (${l.medium === "air" ? T.air : T.vac})` : <span className="cq-hi-na">{T.none}</span>}</td><td dir="ltr">{l.meas ? `${num(l.rel * 1e6, 1)} ppm` : "—"}</td></tr>)}</tbody></table></div>
+    {Zi === 3 && <p className="cq-pt-note">{T.noMeas}</p>}
+    {Zi === 1 && <p className="cq-nrg-src">{T.why}</p>}
+    {Zi === 2 && <p className="cq-nrg-src">{T.whyIon}</p>}
+    {Zi === 2 && (() => { const a = lines.find((l) => l.up === 6 && l.low === 4), b = hydrogenLines([2], 3)[0];
+      return <><p className="cq-nz-txt">{T.twin.replace("{a}", num(a.air, 2)).replace("{b}", num(b.air, 2))}</p><p className="cq-nz-txt">{T.pick}</p><p className="cq-nrg-src">{T.pickSrc}</p></>; })()}
+    <p className="cq-nrg-src">{Zi === 1 ? T.src : Zi === 2 ? T.srcHe : ""}</p>
+    {Zi > 1 && <p className="cq-nrg-src">{T.mass}</p>}
+  </div>;
+}
+
+// Phase 3, étape 2 : émission et absorption de l'hydrogène (raies mesurées du NIST ; populations par la loi de Boltzmann)
+const HA_TXT = {
+  fr: { h: "Émission et absorption", intro: "Un gaz chaud et excité émet des raies brillantes. Éclairé par une lumière qui contient toutes les couleurs, un gaz absorbe les longueurs d'onde qui font monter ses atomes depuis le niveau où ils se trouvent. Ce sont les mêmes longueurs d'onde que certaines raies d'émission, mais pas forcément toutes.",
+    uv: "Ultraviolet (Lyman)", vis: "Visible (Balmer)", em: "Émission : gaz chaud excité", cold: "Absorption : gaz froid (300 K)", warm: "Absorption : gaz à {t} K",
+    temp: "Température du gaz", ratio: "Atomes au niveau 2 pour un atome au niveau 1 : {r}",
+    uvNote: "Lumière ultraviolette, invisible : représentée ici en violet.",
+    whyCold: "Gaz froid : presque tous les atomes sont au niveau 1. Ils n'absorbent que les raies qui partent du niveau 1 : la série de Lyman, dans l'ultraviolet. Dans le visible, aucune raie sombre n'apparaît.",
+    whyWarm: "Pour absorber une raie de Balmer, un atome doit déjà être au niveau 2. Il faut donc un gaz très chaud, comme l'atmosphère des étoiles chaudes. Même là, la fraction d'atomes au niveau 2 reste petite ; mais la lumière traverse une énorme quantité de gaz, et cela suffit à creuser les raies de Balmer.",
+    simp: "Calcul par la loi de Boltzmann pour les atomes neutres seulement : il ne tient pas compte de l'ionisation (à haute température, une grande partie de l'hydrogène perd son électron) ni de la forme réelle des raies. L'assombrissement des raies dessinées est indicatif.",
+    src: "Positions des raies : NIST, « Strong Lines of Hydrogen » (Lyman dans le vide, Balmer dans l'air)." },
+  en: { h: "Emission and absorption", intro: "A hot, excited gas emits bright lines. Lit by light containing all colours, a gas absorbs the wavelengths that raise its atoms from the level they are on. These are the same wavelengths as some emission lines, but not necessarily all of them.",
+    uv: "Ultraviolet (Lyman)", vis: "Visible (Balmer)", em: "Emission: hot excited gas", cold: "Absorption: cold gas (300 K)", warm: "Absorption: gas at {t} K",
+    temp: "Gas temperature", ratio: "Atoms on level 2 per atom on level 1: {r}",
+    uvNote: "Ultraviolet light, invisible: shown here in violet.",
+    whyCold: "Cold gas: almost all atoms are on level 1. They absorb only the lines that start from level 1: the Lyman series, in the ultraviolet. In the visible range, no dark line appears.",
+    whyWarm: "To absorb a Balmer line, an atom must already be on level 2. This requires a very hot gas, such as the atmosphere of hot stars. Even there, the fraction of atoms on level 2 stays small; but light crosses a huge amount of gas, and that is enough to carve the Balmer lines.",
+    simp: "Calculated with Boltzmann's law for neutral atoms only: it ignores ionisation (at high temperature, much of the hydrogen loses its electron) and the real shape of the lines. The darkening of the drawn lines is indicative.",
+    src: "Line positions: NIST, “Strong Lines of Hydrogen” (Lyman in vacuum, Balmer in air)." },
+  ar: { h: "الإصدار والامتصاص", intro: "يُصدر الغاز الساخن المُثار خطوطًا لامعة. وإذا أُضيء بضوء يحتوي كل الألوان، يمتصّ الغاز أطوال الموجات التي ترفع ذرّاته من المستوى الذي توجد فيه. وهي أطوال موجات بعض خطوط الإصدار نفسها، لا كلّها بالضرورة.",
+    uv: "فوق البنفسجي (لايمان)", vis: "المرئي (بالمر)", em: "الإصدار: غاز ساخن مُثار", cold: "الامتصاص: غاز بارد (300 K)", warm: "الامتصاص: غاز عند {t} K",
+    temp: "درجة حرارة الغاز", ratio: "عدد الذرّات في المستوى 2 لكل ذرّة في المستوى 1: {r}",
+    uvNote: "ضوء فوق بنفسجي غير مرئي: مُمثَّل هنا بالبنفسجي.",
+    whyCold: "غاز بارد: كلّ الذرّات تقريبًا في المستوى 1. فلا تمتصّ إلا الخطوط التي تنطلق من المستوى 1: سلسلة لايمان، في الأشعة فوق البنفسجية. وفي المجال المرئي لا يظهر أيّ خطّ داكن.",
+    whyWarm: "لكي تمتصّ ذرّةٌ خطًّا من خطوط بالمر، يجب أن تكون أصلًا في المستوى 2. فيلزم غاز شديد الحرارة، مثل أجواء النجوم الحارّة. وحتى هناك تبقى نسبة الذرّات في المستوى 2 صغيرة؛ لكن الضوء يعبر كمّيةً هائلة من الغاز، وهذا يكفي لحفر خطوط بالمر.",
+    simp: "حساب بقانون بولتزمان للذرّات المتعادلة فقط: لا يأخذ في الحسبان التأيّن (في درجات الحرارة العالية يفقد جزء كبير من الهيدروجين إلكترونه) ولا الشكل الحقيقي للخطوط. ودرجة إعتام الخطوط المرسومة تقريبية.",
+    src: "مواضع الخطوط: NIST، «Strong Lines of Hydrogen» (لايمان في الفراغ، وبالمر في الهواء)." },
+};
+const haLines = (rng) => { const ls = rng === "uv" ? H_STRONG.vac : H_STRONG.air.filter(([a]) => a > 3800 && a < 7000);
+  const m = new Map(); for (const [a, i] of ls) { const k = Math.round(a / 2); const o = m.get(k); if (!o || i > o[1]) m.set(k, [a / 10, i]); } return [...m.values()]; };
+const haSci = (r, lang) => { if (r < 1e-99) return lang === "en" ? "less than 10⁻⁹⁹" : lang === "ar" ? "أقلّ من ⁦10⁻⁹⁹⁩" : "moins de 10⁻⁹⁹";
+  const e = Math.floor(Math.log10(r)), m = r / 10 ** e, sup = String(e).replace("-", "⁻").replace(/\d/g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
+  const ms = (lang === "en" ? m.toFixed(1) : m.toFixed(1).replace(".", ","));
+  return e >= -2 ? (lang === "en" ? r.toFixed(3) : r.toFixed(3).replace(".", ",")) : `${ms} × 10${sup}`; };
+function HAbsorb({ lang }) {
+  const T = HA_TXT[lang] || HA_TXT.fr;
+  const [rng, setRng] = useState("vis"), [lt, setLt] = useState(Math.log10(10000));
+  const temp = Math.round(10 ** lt / 100) * 100, ratio = levelPopulationRatio(2, temp);
+  const lines = haLines(rng), lo = rng === "uv" ? 90 : 380, hi = rng === "uv" ? 125 : 700, X = (nm) => 4 + ((nm - lo) / (hi - lo)) * 332;
+  const depthWarm = rng === "uv" ? 1 : Math.min(1, Math.max(0, (Math.log10(Math.max(ratio, 1e-300)) + 10) / 6));
+  const strip = (kind, depth) => { const id = `ha-${kind}-${rng}`;
+    return <svg viewBox="0 0 340 26" className="cq-ha-strip" dir="ltr" aria-hidden="true">
+      <defs><linearGradient id={id} x1="0" x2="1">{rng === "uv" ? <><stop offset="0" stopColor="#3b2d6b" /><stop offset="1" stopColor="#5b4a8a" /></> : [380, 430, 480, 520, 570, 610, 650, 700].map((w) => <stop key={w} offset={(w - 380) / 320} stopColor={spcRGB(w)} />)}</linearGradient></defs>
+      <rect x="4" y="2" width="332" height="22" rx="3" fill={kind === "em" ? "#05070d" : `url(#${id})`} />
+      {lines.map(([w]) => kind === "em"
+        ? <rect key={w} x={X(w) - 1} y="2" width="2.2" height="22" fill={rng === "uv" ? "#B79CFF" : spcRGB(w)} />
+        : depth > 0.01 && <rect key={w} x={X(w) - 1.2} y="2" width="2.6" height="22" fill="#000" fillOpacity={depth} />)}
+    </svg>; };
+  return <div className="cq-ha">
+    <h4 className="cq-bc-h">{T.h}</h4>
+    <p className="cq-nz-txt">{T.intro}</p>
+    <div className="cq-legend" role="group" aria-label={T.h}>{["vis", "uv"].map((k) => <button key={k} type="button" className={"cq-leg-item" + (rng === k ? " on" : "")} aria-pressed={rng === k} onClick={() => setRng(k)}>{T[k]}</button>)}</div>
+    <div className="cq-spc-box cq-dark">
+      <p className="cq-spc-lab">{T.em}</p>{strip("em", 1)}
+      <p className="cq-spc-lab">{T.cold}</p>{strip("cold", rng === "uv" ? 1 : 0)}
+      <p className="cq-spc-lab">{T.warm.replace("{t}", temp.toLocaleString(lang === "en" ? "en-US" : "fr-FR"))}</p>{strip("warm", depthWarm)}
+      <div className="cq-ha-ax" dir="ltr"><span>{lo} nm</span><span>{hi} nm</span></div>
+    </div>
+    {rng === "uv" && <p className="cq-pt-note">{T.uvNote}</p>}
+    <div className="cq-pt-slider">
+      <label htmlFor="cq-ha-t">{T.temp} : <bdi dir="ltr"><b>{temp.toLocaleString(lang === "en" ? "en-US" : "fr-FR")} K</b></bdi></label>
+      <input id="cq-ha-t" dir="ltr" type="range" min={Math.log10(300)} max={Math.log10(30000)} step="any" value={lt} onChange={(e) => setLt(+e.target.value)} />
+    </div>
+    <p className="cq-nz-txt" aria-live="polite">{T.ratio.replace("{r}", "")}<bdi dir="ltr"><b>{haSci(ratio, lang)}</b></bdi></p>
+    <p className="cq-nz-txt">{T.whyCold}</p>
+    <p className="cq-nz-txt">{T.whyWarm}</p>
+    <p className="cq-real-note">{T.simp}</p>
+    <p className="cq-nrg-src">{T.src}</p>
+  </div>;
+}
+
 function SpectraLab({ lang }) {
   const T = SPC_TXT[lang] || SPC_TXT.fr;
   const [z, setZ] = useState(1), [pick, setPick] = useState(null), [quiz, setQuiz] = useState(null), [score, setScore] = useState([0, 0]);
@@ -14474,6 +15030,8 @@ function SpectraLab({ lang }) {
           <tbody>{balmer.map((b) => <tr key={b.n}><td dir="ltr">{b.n} → 2 <span className="cq-spc-dot" style={{ background: spcRGB(b.meas) }} /></td><td dir="ltr">{spcNum(b.calc, lang, 2)} nm</td><td dir="ltr">{spcNum(b.meas, lang, 2)} nm</td></tr>)}</tbody></table></div>
         <p className="cq-nrg-src">{T.diff}</p>
       </div>}
+      {z === 1 && <HSeries lang={lang} />}
+      {z === 1 && <HAbsorb lang={lang} />}
       <p className="cq-nrg-src">{T.src}</p>
       <h4 className="cq-bc-h">🔎 {T.quiz}</h4>
       {!quiz ? <button type="button" className="cq-lab-go" onClick={newQuiz}>{T.quiz}</button> : <>
@@ -14645,7 +15203,7 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
       {which === "path" && <PathLab lang={lang} onNav={onNav} init={init && init.which === "path" ? init.pid : null} />}
       {which === "chem" && <ChemLab L={L} lang={lang} onMol={onMol} onNav={onNav} init={init && init.which === "chem" ? init : null} />}
       {which === "inv" && <InvPanel L={L} lang={lang} onModel={onModel} />}
-      {which === "zoom" && <DeepZoom lang={lang} />}
+      {which === "zoom" && <DeepZoom lang={lang} cur={state && state.Z ? { Z: state.Z, N: state.N, q: state.q } : null} init={init && init.which === "zoom" ? init : null} key={init && init.which === "zoom" ? "dz" + (init.lvl || "") + (init.nk || "") + (init.sm ? "sm" : "") + (init.from || "") + (init.z || "") : "dz"} />}
       {which === "spec" && <SpectraLab lang={lang} />}
       {which === "trend" && <TrendsLab lang={lang} />}
       {which === "phase" && <PhaseLab lang={lang} />}
@@ -16832,7 +17390,7 @@ export default function ChemistryQuest() {
       <div className="cq-left">
       {/* SCÈNE PRINCIPALE */}
       <div className="cq-stage">
-        <AtomView key={Z} Z={Z} neutrons={neutrons} charge={charge} color={color} lang={lang} />
+        <AtomView key={Z} Z={Z} neutrons={neutrons} charge={charge} color={color} lang={lang} onNav={go} />
 
         <div className="cq-id" style={{ "--cc": color , "--cc-t": thc(color)}}>
           <div className="cq-id-sym" dir="ltr">{sym}{charge !== 0 && <sup className="cq-id-charge">{chargeStr(charge)}</sup>}</div>
@@ -17410,6 +17968,54 @@ const CSS = `
 .cq-nucleus-glow{pointer-events:none;}
 .cq-hide-p .cq-proton,.cq-hide-n .cq-neutron,.cq-hide-e .cq-electron,.cq-hide-e .cq-ehalo,.cq-hide-o .cq-orbit,.cq-hide-o .cq-shell-lbl,.cq-hide-c .cq-clouds,.cq-hide-c .cq-orb>path{display:none!important;}
 .cq-layers .cq-env-btn{min-height:32px;font-size:13px;}
+.cq-pk .cq-env-btn{min-height:32px;font-size:13px;}
+.cq-pk-tip{margin:0 2px 6px;}
+.cq-pk-card{border:1px solid #ffffff22;border-radius:12px;padding:10px 12px;margin:4px 2px 10px;background:#ffffff08;}
+.cq-pk-head{display:flex;align-items:center;gap:8px;font-size:15px;}
+.cq-pk-x{margin-inline-start:auto;min-width:36px;min-height:36px;border-radius:50%;border:1px solid #ffffff33;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;}
+.cq-pk-dot{display:inline-block;width:14px;height:14px;border-radius:50%;}
+.cq-zm-svg{width:100%;max-width:420px;height:auto;display:block;margin:6px auto;border-radius:14px;background:radial-gradient(circle at 50% 50%,#16244f,#070d22 80%);}
+.cq-zm-ax.cq-zm-cmp{fill:#ffd166;font-size:8.5px;}
+.cq-zm-ax{font-size:9px;fill:#cbd7ec;font-family:'Space Grotesk',sans-serif;}
+.cq-zm-list{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:8px;font-size:13.5px;}
+.cq-zm-list small{color:var(--muted);}
+.cq-zm-src{font-size:12px;color:var(--muted);margin:6px 0;}.cq-zm-src summary{cursor:pointer;min-height:32px;display:flex;align-items:center;}
+.cq-trip{margin:2px 2px 8px;}
+.cq-bj{margin:4px 2px 12px;border:1px solid #ffffff1f;border-radius:12px;padding:2px 10px 6px;}
+.cq-bj-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;}
+.cq-bj-svg{width:100%;max-width:220px;height:auto;display:block;border-radius:12px;background:radial-gradient(circle at 50% 50%,#16244f,#070d22 80%);}
+.cq-bj-lv{display:flex;flex-direction:column;gap:4px;}
+.cq-bj-lv .cq-env-btn{font-size:12.5px;min-height:34px;justify-content:flex-start;background:transparent;border:1px solid #ffffff2e;color:inherit;border-radius:9px;padding:4px 10px;}
+.cq-bj-lv .cq-env-btn.on{border-color:var(--gold-bright);color:var(--gold-bright);background:#ffffff0d;}
+.cq-bj-ph{animation:cq-bj-ph 1.2s ease-out forwards;}
+@keyframes cq-bj-ph{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(40px)}}
+@media (prefers-reduced-motion:reduce){.cq-bj-ph{animation:none;}}
+.cq-mc-box{margin:4px 2px 12px;border:1px solid #ffffff1f;border-radius:12px;padding:0 10px;}
+.cq-mc-box>summary{cursor:pointer;min-height:40px;display:flex;align-items:center;font-size:14px;font-weight:500;color:var(--gold);}
+.cq-mc-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.cq-mc-pair figure{margin:0;min-width:0;}
+.cq-mc-svg{width:100%;height:auto;display:block;background:radial-gradient(circle at 50% 45%,#16244f,#070d22 78%);border-radius:14px;}
+.cq-mc-trans .cq-mc-svg{max-width:340px;margin:6px auto;}
+.cq-mc-sel{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--muted);margin-bottom:4px;}
+.cq-mc-sel select{min-height:36px;font-size:13px;max-width:100%;}
+.cq-mc-trans{border-top:1px solid #ffffff14;margin-top:6px;padding-top:6px;}
+.cq-mc-trans .cq-env-btn{font-size:13px;min-height:36px;margin:2px 0 6px;}
+.cq-mc-trans .cq-pt-slider label{font-size:13px;}
+.cq-hs-svg{width:100%;max-width:560px;height:auto;display:block;border-radius:12px;margin:6px 0;}
+.cq-hs-reg{font-size:8px;fill:#cbd7ec;text-anchor:middle;font-family:'Space Grotesk',sans-serif;}
+.cq-hs-name{font-size:7.5px;fill:#cbd7ec;font-family:'Space Grotesk',sans-serif;}
+.cq-hs-ax{font-size:8px;fill:#9fb0c8;font-family:'Space Grotesk',sans-serif;}
+.cq-hs-lane{cursor:pointer;}
+.cq-ha-strip{width:100%;height:auto;display:block;margin:2px 0 6px;}
+.cq-ha-ax{display:flex;justify-content:space-between;font-size:11px;color:#9fb0c8;padding:0 4px;}
+.cq-hs-tab td,.cq-hs-tab th{white-space:nowrap;font-size:12.5px;}
+.cq-pal-sw{display:inline-flex;gap:2px;margin-inline-end:6px;}.cq-pal-sw i{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.cq-pk-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;margin:8px 0;font-size:13.5px;line-height:1.45;}
+.cq-pk-dl dt{color:var(--muted);font-size:12px;padding-top:1px;}
+.cq-pk-dl dd{margin:0;}
+.cq-pk-dl small{color:var(--muted);}
+@media (max-width:380px){.cq-pk-dl{grid-template-columns:1fr;gap:2px;}.cq-pk-dl dd{margin-bottom:6px;}}
+.cq-atom .cq-picked{stroke:#FFE39A!important;stroke-width:2.2!important;paint-order:stroke;}
 .cq-layers{margin-top:6px;}
 .cq-orb-warn{margin-top:2px;}
 .cq-proton{fill:#E85A47;fill:url(#cq-gp);stroke:#3a0f08;stroke-width:.4;}
@@ -17633,7 +18239,7 @@ const CSS = `
 .cq-dz-scale{position:absolute;inset-inline-start:10px;bottom:8px;font-family:'Space Mono',monospace;font-size:11px;color:#E8C778;background:#0008;padding:2px 8px;border-radius:8px;}
 .cq-dz-tags{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0;}
 .cq-dz-tag{font-size:11px;padding:2px 8px;border-radius:99px;border:1px solid;}
-.cq-dz-tag.obs{color:#5fd39b;border-color:#5fd39b66;}.cq-dz-tag.mod{color:#8fb6ff;border-color:#8fb6ff66;}.cq-dz-tag.simp{color:#ffb86b;border-color:#ffb86b66;}
+.cq-dz-tag.obs{color:#5fd39b;border-color:#5fd39b66;}.cq-dz-tag.mod{color:#8fb6ff;border-color:#8fb6ff66;}.cq-dz-tag.simp{color:#ffb86b;border-color:#ffb86b66;}.cq-dz-tag.est{color:#e7c35a;border-color:#e7c35a66;}
 .cq-dz-glu path{stroke-dasharray:5 3;animation:cqdzGlu 1.2s linear infinite;}
 @keyframes cqdzGlu{to{stroke-dashoffset:-16}}
 .cq-dz-sea>g{animation:cqdzSea 2.6s ease-in-out infinite;}
@@ -18204,6 +18810,7 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-lab-tabs{display:flex;gap:6px;margin:10px 0 10px;}
 @media (max-width:1000px){.cq-lab-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));}.cq-lab-tabs .cq-lab-tab{min-width:0;}}
 @media (max-width:520px){.cq-lab-tabs{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (min-width:1001px){.cq-lab-tabs{flex-wrap:wrap;}.cq-lab-tabs .cq-lab-tab{flex:1 1 150px;}}   /* 13 onglets : passage à la ligne plutôt que des mots coupés */
 .cq-lab-tab{flex:1;padding:8px 6px;border-radius:10px;cursor:pointer;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;
   color:#c9d3ea;background:#ffffff08;border:1px solid #ffffff1a;}
 .cq-lab-tab span{font-family:'Space Mono',monospace;font-size:11px;opacity:.8;margin-inline-start:4px;}

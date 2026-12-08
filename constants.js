@@ -12,3 +12,16 @@ export const MP_ME = 1836.15267343;       // rapport masse du proton / masse de 
 export const A0_PM = 52.917721090;        // rayon de Bohr a0, pm
 export const U_MEV = 931.49410242;        // énergie de masse d'une unité de masse atomique, MeV
 export const MEV_J = 1.602176634e-13;     // 1 MeV en joules (exact)
+
+// Particules (étape 2.3, fiches du proton, du neutron et de l'électron). Source : CODATA 2022 (NIST),
+// reprises par le Particle Data Group, « Physical constants » (RPP 2025). Masses au repos.
+export const MP_U = 1.0072764665789;      // masse du proton, u
+export const MN_U = 1.00866491606;        // masse du neutron, u
+export const ME_U = 5.485799090441e-4;    // masse de l'électron, u
+export const MP_MEV = 938.27208943;       // énergie de masse du proton, MeV
+export const MN_MEV = 939.56542194;       // énergie de masse du neutron, MeV
+export const ME_MEV = 0.51099895069;      // énergie de masse de l'électron, MeV
+
+// Constante de Boltzmann (SI 2019, exacte) : 1,380 649 × 10⁻²³ J/K ; en eV/K = k / e = 8,617 333 262… × 10⁻⁵
+export const K_B = 1.380649e-23;
+export const K_B_EV = K_B / E_CHARGE;

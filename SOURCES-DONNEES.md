@@ -65,6 +65,21 @@ Fichier `_source/data/extended.js` ; scripts de vérification livrés dans `audi
 
 Fichier `_source/data/phase.js`, 11 corps simples. Sources comparées : bibliothèque « chemicals » 1.5.2 (C. Bell, licence MIT ; pour les fluides, valeurs des équations d'état de référence du NIST), page Wikipédia « Triple point » et page « Critical points of the elements (data page) » (valeurs du CRC Handbook of Chemistry and Physics). Concordance à 1 % près pour l'azote, l'oxygène, l'argon, le krypton, le xénon ; hydrogène « normal » (13,957 K) ; points de désaccord conservés et affichés : pression critique du néon (2,66 ou 2,76 MPa), pression du point triple du mercure (1,65 × 10⁻⁴ ou 2,67 × 10⁻⁴ Pa) et sa pression critique (172 ou 161 MPa). Pression du point triple de l'arsenic, de l'iode et du radon : une seule source. La bibliothèque « chemicals » donne pour le soufre et le phosphore des points triples manifestement erronés (187,6 K et 139,4 K) : ces éléments ne sont pas retenus. Hélium exclu : pas de point triple solide-liquide-gaz.
 
+## Ions à un seul électron (0.99.28-dev.16)
+
+- Raies de He⁺ : NIST, Handbook of Basic Atomic Spectroscopic Data, « Strong Lines of Helium », lignes He II, https://physics.nist.gov/PhysRefData/Handbook/Tables/heliumtable2.htm (38 raies ; références GM65 et MK00b ; consulté le 8 décembre 2026).
+- Masse de la particule α : CODATA 2022 (Mohr et al., Rev. Mod. Phys. 97, 025002, 2025), mα/mₑ = 7294,299 541 71.
+- Masse atomique du lithium 7 : 7,016 003 4366(45) u, NIST, Atomic Weights and Isotopic Compositions.
+- Histoire de la série de Pickering : AIP, « Williamina Fleming and the peculiar spectrum of ζ Puppis » (https://www.aip.org/spectrum-zeta-puppis) ; AIP, « The He⁺ spectrum as proving ground » (https://www.aip.org/he-spectrum-as-proving-ground) ; arXiv:2402.14734.
+
+## Raies de l'hydrogène, toutes séries (0.99.28-dev.14)
+
+NIST, Handbook of Basic Atomic Spectroscopic Data (J. E. Sansonetti, W. C. Martin), « Strong Lines of Hydrogen », https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm, consulté le 8 décembre 2026. 30 raies : 8 dans le vide (Lyman), 22 dans l'air (Balmer à Humphreys). Références citées par le NIST : MK00a (Mohr et Kotochigova, 2000) et RCWM80 (Reader, Corliss, Wiese, Martin, 1980).
+
+## Particules (0.99.28-dev.11)
+
+Masses au repos du proton, du neutron et de l'électron (en u et en MeV/c²) : CODATA 2022, NIST, reprises par le Particle Data Group, « Physical constants », Review of Particle Physics 2025 (https://pdg.lbl.gov/2025/reviews/rpp2025-rev-phys-constants.pdf). Charge élémentaire : valeur exacte du SI (2019).
+
 ## Voyage historique (0.99.28-dev.8, vérifié le 8 décembre 2026)
 
 Les textes des jalons et les valeurs prédites sont dans `chemistry-quest.jsx` (`HI_MS`, `HI_SRC` et `MEN_T`). Chaque jalon affiche ses sources.

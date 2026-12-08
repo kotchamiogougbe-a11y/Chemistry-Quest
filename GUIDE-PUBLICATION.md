@@ -45,6 +45,184 @@ Ensuite, à chaque livraison dev : remplacer le contenu de `Chemistry-Quest-beta
 
 Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (calculs scientifiques comparés aux valeurs de référence du NIST et du CODATA), puis les contrôles de mise en page et de fonctionnement hors connexion.
 
+## Nouveautés de la version 0.99.28-dev.20 — « Atomic Journey, étape 3 : zoom continu par puissances de dix » (version de test)
+
+- Labo → Échelles : deux vues, **Étapes** (le voyage existant) et **Zoom continu**.
+- **Zoom continu** :
+  - un curseur fait passer la largeur de l'image de **1 m à 10⁻¹⁸ m** ;
+  - des boutons reculent ou zooment de ×10 ;
+  - un « voyage automatique » va jusqu'au bout. Il est absent si l'appareil demande de réduire les animations ; le curseur reste.
+  - Une barre d'échelle indique un dixième de la largeur de l'image.
+- On suit le **grain de sel** (choix validé) : grain, maille du cristal, ion Cl⁻, noyau de chlore 35, proton, quark.
+  - Sur la face de la maille, les ions sont dessinés à l'échelle (Cl⁻ 181 pm, Na⁺ 102 pm, rayons ioniques de Shannon, Acta Cryst. A32, 1976, coordinence 6 ; arête 564 pm), et l'ion suivi est celui du centre. Contrôle : 2 × (102 + 181) = 566 pm, cohérent avec l'arête mesurée de 564 pm.
+  - Le repère qui remplit le mieux l'image est décrit sous le dessin.
+- **Objets de comparaison**, en pointillés jaunes, avec la mention « pas dans le grain de sel » : épaisseur d'un cheveu, globule rouge, bactérie, longueur d'onde visible, virus, ADN, molécule d'eau.
+- Chaque taille porte son **statut** : mesuré, estimé (formule), ordre de grandeur (taille variable), limite ou longueur définie. Les tailles variables sont données en fourchette (cheveu 50 à 100 µm, virus 20 à 300 nm…).
+- Au bout du voyage, l'écran dit qu'aucune mesure ne permet aujourd'hui de savoir s'il existe une structure plus petite que 10⁻¹⁸ m. Le point qui représente le quark n'est pas sa taille, et c'est écrit.
+- **Sources** (volet « Sources ») :
+  - BioNumbers ID 108239 (globule rouge, 7,7 µm) ;
+  - Wikipédia « Ordres de grandeur de longueur » (cheveu, virus) ;
+  - Futura Sciences (E. coli, 1 à 2 µm) ;
+  - Kartable (ADN 2 à 3 nm, eau 0,3 nm) ;
+  - OpenStax (r₀ = 1,2 fm) ;
+  - valeurs déjà sourcées du voyage par étapes.
+  - Sources secondaires (Kartable, Futura Sciences) : à remplacer par des sources primaires si vous le souhaitez.
+- **Module réutilisable** `engines/zoom.js`, indépendant de l'affichage et de Chemistry Quest : il ne connaît que des longueurs en mètres et des repères (taille, fourchette, statut, source). Il peut servir à Physics Quest, Mathematics Quest, Infinitia…
+- 4 tests ajoutés (114 au total). Nouvel outil `audit/zmaudit.js` : 19 décades, repère suivi attendu à 6 échelles, limite à 10⁻¹⁸ m, boutons, voyage automatique jusqu'au bout.
+- **La phase Atomic Journey est terminée** (étapes 1 à 3).
+
+## Nouveautés de la version 0.99.28-dev.19 — « Atomic Journey, étape 2 : le voyage part de l'élément affiché » (version de test)
+
+- Sous l'atome, un lien **🔭 Voyager à l'intérieur de cet atome** ouvre le voyage des Échelles en partant de l'élément, de l'isotope ou de l'ion affiché. Dans le Labo, un choix « Départ du voyage » permet aussi de passer du grain de sel à l'atome affiché.
+- Les étapes sont l'atome, son noyau, un nucléon (proton ou neutron) et les quarks.
+  - Pour l'hydrogène 1, l'étape du noyau est sautée : son noyau est un seul proton, et c'est écrit.
+- **Tailles et leur statut** :
+  - **Atome** : diamètre = 2 × rayon de van der Waals de la fiche (PubChem), marqué « Observé (mesures) ». L'écran rappelle qu'un atome n'a pas de bord net. Pour un ion, il précise que la taille donnée est celle de l'atome neutre.
+  - Sans rayon dans nos données (Z ≥ 100), aucune taille n'est affichée et c'est écrit.
+  - **Noyau** : rayon R ≈ 1,2 × A^(1/3) fm, marqué « **Estimation (formule)** ». L'écran précise que c'est une moyenne et que les rayons mesurés s'en écartent. Sources : OpenStax, College Physics, ch. 31 (r₀ = 1,2 fm) ; G. Royer, arXiv:0804.1873 (ajustement sur les rayons mesurés et écarts entre noyaux).
+  - Le dessin du noyau montre le vrai nombre de protons et de neutrons de l'isotope (par exemple 56 pour le fer 56).
+  - Les rapports qui reposent sur une estimation sont arrondis à deux chiffres (« environ 42 000 fois »), pour ne pas laisser croire à une précision qui n'existe pas.
+  - **Nucléon et quarks** : les étapes et les textes déjà vérifiés.
+- Le voyage du grain de sel reste inchangé.
+- 3 tests ajoutés (110 au total). L'outil `audit/dzaudit.js` couvre maintenant le voyage depuis le fer 56, l'hydrogène 1, l'oganesson (sans rayon) et l'ion Na⁺ : nombre d'étapes, nom du noyau, nombre de nucléons dessinés et retour au grain de sel.
+
+## Nouveautés de la version 0.99.28-dev.18 — « Atomic Journey, étape 1 : de la particule à sa structure interne » (version de test)
+
+- **Depuis l'atome** : la fiche d'un proton ou d'un neutron (toucher une particule ou bouton « Fiche d'une particule ») a un bouton **🔬 Voir sa structure interne**. Il ouvre le Labo « Échelles » directement au niveau des quarks, avec le bon nucléon : proton uud ou neutron udd. Une phrase rappelle d'où l'on vient.
+- La fiche de l'électron a un bouton **⚛ Le modèle standard des particules**. Il ouvre la même page sur le tableau du modèle standard, avec la mention : « L'électron est une particule élémentaire : on ne lui connaît aucune structure interne. » Rien n'est inventé à l'intérieur de l'électron, conformément au cahier des charges.
+- **Le neutron entre dans le voyage** : aux niveaux 5 (nucléon) et 6 (quarks), on choisit « Proton (uud) » ou « Neutron (udd) ». Le dessin change de quarks.
+  - La somme des charges est affichée : +2/3 + 2/3 − 1/3 = +1 pour le proton ; +2/3 − 1/3 − 1/3 = 0 pour le neutron.
+  - Le texte du neutron reprend des valeurs déjà sourcées dans l'application : masses 939,6 et 938,3 MeV/c² (CODATA 2022). Sa taille est dite « comparable à celle du proton », sans chiffre non vérifié.
+- Le voyage ouvert seul commence toujours au grain de sel (vérifié).
+- **Défaut existant corrigé** : sur grand écran (plus de 1000 px), les 13 onglets du Labo tenaient sur une seule ligne et un mot dépassait de son bouton (« Investigations », en anglais). Ils passent maintenant à la ligne.
+- Nouvel outil `audit/dzaudit.js` : arrivée au bon niveau et au bon nucléon, quarks dessinés (u, u, d ou u, d, d), modèle standard visible à l'écran, voyage seul.
+
+## Nouveautés de la version 0.99.28-dev.17 — « Bohr et spectres, étape 4 : faire sauter l'électron dans l'atome » (version de test)
+
+- Dans l'atome animé, en **modèle de Bohr**, un panneau **Faire sauter l'électron** apparaît.
+  - Pour un atome ou un ion à **un seul électron** (H, deutérium, He⁺, Li²⁺…), l'élève choisit le niveau, de n = 1 à 5. Chaque bouton indique l'énergie du niveau.
+  - En descendant, l'électron émet un photon : son énergie, sa longueur d'onde (dans le vide) et son domaine (visible avec sa couleur, ultraviolet ou infrarouge, invisibles) s'affichent.
+  - En montant, l'écran indique l'énergie qu'il faut apporter exactement.
+  - Le rayon de l'orbite de Bohr est donné en pm. Les orbites du petit schéma sont à l'échelle (elles croissent comme n²) ; le noyau ne l'est pas, et c'est écrit.
+- Pour un atome à **plusieurs électrons**, pas de sauts : un message explique que le modèle de Bohr ne donne les bonnes énergies que pour un seul électron, et propose l'hydrogène ou un ion à un électron. Pour un ion sans électron (H⁺), le panneau le dit.
+- **Masse du noyau** = somme des masses des nucléons (CODATA 2022). L'effet isotopique apparaît donc de lui-même : Hα du deutérium est plus courte d'environ 0,18 nm que celle de l'hydrogène (656,29 nm contre 656,47 nm dans le vide ; test).
+- Rappel permanent : les orbites restent un modèle historique, l'électron ne suit pas de trajectoire définie.
+- 1 test ajouté (107 au total). Nouvel outil `audit/bjaudit.js` : H, D, He⁺, Li²⁺ (sauts et valeurs), He neutre et fer (message), H⁺ (aucun électron).
+- **La phase « Bohr et spectres » est terminée** (étapes 1 à 4).
+
+## Nouveautés de la version 0.99.28-dev.16 — « Bohr et spectres, étape 3 : ions à un seul électron » (version de test)
+
+- La partie « Toutes les séries » du Labo Spectres (hydrogène) propose maintenant trois choix : **H (Z = 1)**, **He⁺ (Z = 2)** et **Li²⁺ (Z = 3)**.
+  - Pour les ions, l'écran explique que le modèle de Bohr s'applique encore à un atome à un seul électron, avec des énergies multipliées par Z².
+  - L'axe s'adapte : les raies de He⁺ et de Li²⁺ descendent loin dans l'ultraviolet.
+- **Masse du noyau** prise en compte (masse réduite) :
+  - hélium 4 : particule α, mα/mₑ = 7294,299 541 71 (CODATA 2022) ;
+  - lithium 7 : masse atomique 7,016 003 4366 u (NIST) moins trois électrons ; l'énergie de liaison des électrons, environ 2 × 10⁻⁷ u, est négligée.
+- **He⁺** : les 38 raies « He II » du tableau « Strong Lines of Helium » du NIST sont copiées dans `data/helines.js` avec leurs références (GM65 : Garcia et Mack, 1965 ; MK00b : Mohr et Kotochigova, 2000). Elles sont toutes associées à une transition, chacune une seule fois (test).
+  - Écart calcul–mesure : 9 à 55 ppm, plus que pour l'hydrogène. L'écran l'explique : la structure fine, que Bohr néglige, augmente comme Z².
+- **Li²⁺** : aucune raie dans les tableaux du NIST utilisés. Seules les valeurs calculées sont montrées, et c'est écrit.
+- **Coïncidence calculée** : He⁺ 6 → 4 (656,02 nm) tombe presque sur Hα (656,29 nm, calcul dans l'air). L'écart relatif d'environ 4 × 10⁻⁴ vient seulement des masses des noyaux (test).
+- **Rappel historique, sourcé** :
+  - 1896 : raies inconnues dans l'étoile ζ de la Poupe, publiées par Pickering et mesurées par Williamina Fleming, attribuées à l'hydrogène ;
+  - 1912 : raies semblables obtenues par Fowler dans un tube hydrogène-hélium ;
+  - 1913 : Bohr les attribue à He⁺.
+  - Sources : deux pages de l'American Institute of Physics et l'article arXiv:2402.14734. Les détails que je n'ai pas pu vérifier (discussions entre Bohr et Fowler) ne sont pas repris.
+- 5 tests ajoutés (106 au total). L'outil `audit/hsaudit.js` couvre maintenant les trois choix (lignes du tableau, mesures présentes pour He⁺ et absentes pour Li²⁺).
+
+## Nouveautés de la version 0.99.28-dev.15 — « Bohr et spectres, étape 2 : émission et absorption » (version de test)
+
+- Labo → Spectres → Hydrogène : nouvelle partie **Émission et absorption**. Trois bandes côte à côte, au choix dans le visible (Balmer) ou dans l'ultraviolet (Lyman) :
+  - **émission** d'un gaz chaud excité : raies brillantes ;
+  - **absorption par un gaz froid (300 K)** : raies sombres de Lyman seulement, dans l'ultraviolet ; **aucune** raie sombre dans le visible ;
+  - **absorption par un gaz à la température choisie** (curseur de 300 K à 30 000 K) : les raies de Balmer se creusent quand des atomes occupent le niveau 2.
+- L'écran explique pourquoi : un gaz n'absorbe que les longueurs d'onde qui font monter ses atomes depuis le niveau où ils se trouvent. Il est donc faux de dire « l'absorption, ce sont les mêmes raies en noir ».
+- **Calcul** : rapport des atomes au niveau 2 et au niveau 1 par la loi de Boltzmann (poids statistiques g = 2n², constante de Boltzmann exacte du SI). Par exemple, environ 3 × 10⁻⁵ à 10 000 K, et moins de 10⁻¹⁵⁰ à 300 K.
+- **Simplifications annoncées à l'écran** :
+  - atomes neutres seulement, sans l'ionisation (équation de Saha), qui devient importante à haute température ;
+  - pas de forme réelle des raies ;
+  - l'assombrissement dessiné est indicatif.
+  - La lumière ultraviolette, invisible, est représentée en violet, et c'est écrit.
+- **Positions des raies** : les mesures du NIST déjà vérifiées en dev.14 (Lyman dans le vide, Balmer dans l'air).
+- 4 tests ajoutés (101 au total) : constante de Boltzmann, gaz froid, valeur à 10 000 K, croissance vers g₂/g₁ = 4. Nouvel outil `audit/haaudit.js` ; il vérifie notamment qu'il n'y a aucune raie sombre dans le visible pour le gaz froid, et 7 raies de Lyman dans l'ultraviolet.
+
+## Nouveautés de la version 0.99.28-dev.14 — « Bohr et spectres, étape 1 : toutes les séries de l'hydrogène » (version de test)
+
+- Labo → Spectres → Hydrogène : nouvelle partie **Toutes les séries de l'hydrogène**.
+  - Un axe en échelle logarithmique, de 85 nm à 14 µm, avec les zones ultraviolet, visible et infrarouge.
+  - Les six séries : Lyman, Balmer, Paschen, Brackett, Pfund et Humphreys, avec la limite de chaque série (n → ∞) en pointillé.
+  - Pour la série choisie, un tableau donne, pour chaque transition jusqu'à n = 9 : le calcul dans le vide, le calcul dans l'air (au-dessus de 200 nm), la mesure du NIST et l'écart en millionièmes (ppm).
+- **Données** : les 30 raies du tableau « Strong Lines of Hydrogen » du NIST (Handbook of Basic Atomic Spectroscopic Data), copiées dans `data/hlines.js` avec leur référence d'origine (MK00a ou RCWM80).
+  - Toutes sont associées automatiquement à une transition, chacune une seule fois (test).
+  - Quand une raie a plusieurs composantes fines (Lyman α, Balmer α et β), la mesure retenue est leur moyenne pondérée par l'intensité.
+- **Comparaison honnête** : le calcul est comparé à la mesure **dans le même milieu** (vide sous 200 nm, air au-dessus). L'écart restant, de 3 à 13 ppm, est expliqué à l'écran : le modèle de Bohr néglige la structure fine (relativité, spin de l'électron) et des effets plus petits comme le déplacement de Lamb.
+  - Le tableau Balmer déjà présent plus haut compare toujours le calcul (vide) à la mesure (air) et l'explique ; il n'a pas été modifié.
+- **Cadrage du modèle quantique corrigé** (validé le 8 décembre). Dans l'atome animé, le nuage quantique est réduit juste assez pour que la couche la plus externe tienne dans le cadre (`quantumFit`, test ajouté).
+  - Les éléments à une seule couche (H, He) ne changent pas.
+  - Le dessin de référence du modèle quantique change pour 16 des 20 vues ; les autres modèles restent identiques.
+- 6 tests ajoutés (97 au total). Nouvel outil `audit/hsaudit.js`.
+
+## Nouveautés de la version 0.99.28-dev.13 — « scène atomique, étape 2.5 : comparer deux modèles » (version de test)
+
+- Sous la description du modèle, un volet **⇄ Comparer deux modèles** s'ouvre à la demande. Il n'est construit qu'à l'ouverture : rien de plus à calculer tant qu'il reste fermé.
+  - **Deux images côte à côte** du même atome (même élément, même ion ou isotope), dans deux modèles au choix : vue pédagogique, Thomson, Rutherford, Bohr, Sommerfeld, quantique. Chaque image est suivie de la description de son modèle.
+  - Le modèle « Orbitales » n'est pas proposé, car il montre une seule orbitale à la fois ; l'application le dit.
+  - **Transition de A vers B**, par un curseur ou un bouton « Lancer la transition » (2,4 s). Le bouton est absent si l'appareil demande de réduire les animations ; le curseur reste disponible.
+  - Les électrons sont associés dans l'ordre du décompte, des plus proches du noyau aux plus éloignés. Le noyau s'efface ou apparaît quand l'un des modèles est celui de Thomson.
+  - Une phrase toujours visible précise que la transition est dessinée pour comparer : **un atome ne passe pas d'un modèle à l'autre**.
+- Les images sont **fixes et calculées** par le même module que l'atome animé (`engines/atomScene.js` : `staticScene`, `lerpScene`) : même géométrie, à un instant fixe, vue de face.
+  - Pour le modèle quantique, les positions tirées au hasard sont remplacées par une suite fixe, présentée comme un exemple parmi d'autres.
+  - Le nuage quantique est réduit juste assez pour tenir dans le cadre, et l'application le signale.
+- **Défaut existant repéré, non corrigé.** Dans l'atome animé, avec le modèle quantique, les électrons les plus éloignés (jusqu'à 1,45 fois le rayon de la couche) peuvent sortir du cadre et être coupés. Le corriger changerait le dessin de référence ; je le signale plutôt que de le modifier sans votre accord.
+- 4 tests ajoutés (91 au total) :
+  - chaque image dessine tous les électrons, et le noyau sauf chez Thomson ;
+  - les images sont identiques d'un appel à l'autre ;
+  - la transition vaut A à 0, B à 1 et le milieu à 0,5 ;
+  - le noyau s'efface vers Thomson.
+- Nouvel outil `audit/mcaudit.js` : les 30 paires de modèles, la transition à 0, 0,5 et 1, l'animation jusqu'au bout, et l'affichage dans les 3 langues.
+- Performance (téléphone simulé, le même jour que la version stable) : premier chargement 6,7 s contre 10,9 s ; 60 images par seconde dans les deux cas. Ouverture des modules du Labo : même constat qu'en dev.12 (Spectres environ 0,68 s contre 0,36 s, travail du processeur principal non augmenté). Reste à vérifier sur un vrai téléphone.
+
+## Nouveautés de la version 0.99.28-dev.12 — « scène atomique, étape 2.4 : palettes de couleurs » (version de test)
+
+- Sous l'atome, une rangée **Couleurs** propose trois palettes prêtes. Le choix est gardé sur l'appareil.
+  - **Classiques** : les couleurs habituelles, inchangées et choisies par défaut. Le dessin est identique aux vues de référence.
+  - **Daltonisme** : d'après la palette d'Okabe et Ito (B. Wong, Nature Methods 8, 441, 2011). Proton vermillon, neutron gris clair (ils diffèrent aussi par la clarté, donc restent lisibles en noir et blanc), sous-couches jaune, bleu ciel, pourpre et blanc.
+  - **Contraste élevé** : couleurs vives et neutron presque blanc, pour un projecteur ou un écran en plein soleil.
+- La palette s'applique aux protons et neutrons (dégradé en relief : reflet, ton moyen, ombre), aux électrons et orbites de tous les modèles, aux lettres des couches, aux pastilles des légendes et à celle de la fiche de particule.
+- **Vérification des couleurs** (nouveau module `engines/palettes.js`, 7 tests ; 87 au total) :
+  - contraste d'au moins 3:1 avec la partie la plus claire du fond de l'atome (critère WCAG 2.1 pour les éléments graphiques) ;
+  - écart de couleur entre proton et neutron d'au moins 40 (ΔE*ab), en vision normale et dans trois simulations de daltonisme (protanopie, deutéranopie, tritanopie ; modèle de Machado, Oliveira et Fernandes, 2009, matrices vérifiées sur la page des auteurs) ;
+  - écart d'au moins 15 entre les quatre couleurs de sous-couches, et d'au moins 20 pour la palette Daltonisme.
+  - Le contrôle a fait changer une couleur : le vert des sous-couches d du Contraste élevé se confondait avec le bleu en tritanopie simulée. Il a été remplacé par un vert d'eau.
+- **Limite.** Ce sont des simulations : la palette Daltonisme n'a pas encore été essayée avec des élèves daltoniens. L'application le dit sous la palette.
+- Les nucléons avaient déjà un relief (reflet et ombre). Il est gardé tel quel et suit maintenant la palette ; aucun effet coûteux (filtre, flou) n'a été ajouté.
+- Nouvel outil `audit/palaudit.js` : pour chaque palette et chaque modèle, il vérifie les couleurs réellement affichées des nucléons, des électrons et des légendes, et que le choix est gardé après rechargement.
+- **Performance (point à surveiller).** Sur le téléphone simulé :
+  - Premier chargement : 6,8 s contre 10,9 s pour la version stable ; 60 images par seconde dans les deux cas.
+  - Ouverture des modules du Labo : depuis dev.10, deux modules s'ouvrent plus lentement **à l'horloge**, un autre plus vite. Tendances : environ 0,55 s contre 0,3 s. Spectres : environ 0,65 s contre 0,25 s. Comparer : environ 0,3 s contre 0,7 s.
+  - Les fichiers des laboratoires sont pourtant identiques entre dev.9 et dev.10.
+  - Une mesure du travail du processeur principal (script, mise en page, styles) montre qu'il n'a **pas** augmenté (par exemple, Spectres : 217 ms contre 263 ms).
+  - Hypothèse : la page est plus haute d'environ 500 px (nouvelles rangées sous l'atome), ce qui change le travail de dessin hors du processeur principal. Cette hypothèse n'est pas démontrée. À vérifier sur un vrai téléphone ; si l'écart s'y confirme, la piste est de ne dessiner ces rangées qu'à l'approche de l'écran.
+
+## Nouveautés de la version 0.99.28-dev.11 — « scène atomique, étape 2.3 : fiches des particules » (version de test)
+
+- **Toucher une particule** de l'atome (proton, neutron ou électron) ouvre sa fiche. Une rangée « Fiche d'une particule » permet aussi de la choisir sans viser, au clavier ou sur un petit écran. Pour l'électron, ce choix prend un électron de la couche externe.
+  - La zone de toucher est élargie à 16 px autour de chaque particule.
+  - Faire tourner l'atome en glissant n'ouvre pas de fiche.
+  - La particule choisie est entourée en doré.
+- **Contenu de la fiche** :
+  - **charge** ;
+  - **masse**, en u et en MeV/c², avec le rapport à la masse de l'électron pour les nucléons ;
+  - **constitution** : quarks uud pour le proton, udd pour le neutron, particule élémentaire pour l'électron. La phrase sur le 1 % de la masse vient du texte déjà présent dans les Échelles.
+  - **dans cet atome** : nombre de protons, qui définit l'élément ; nombre de neutrons, qui varie selon l'isotope ; pour un électron, la sous-couche ou la couche où il est compté, selon le modèle.
+- **Honnêteté du modèle.** Chaque fiche rappelle que les particules d'une même sorte sont indiscernables : la fiche décrit une place dans le décompte, pas une particule qu'on pourrait suivre. Elle rappelle aussi que leur position sur le dessin est une convention.
+  - Dans les modèles de Thomson et de Rutherford, la fiche de l'électron explique qu'il n'y a pas de couches (et, pour Thomson, pas de noyau).
+  - Aucun nombre quantique individuel n'est attribué à un électron.
+- **Données** : masses CODATA 2022 (NIST), vérifiées sur la publication du Particle Data Group (RPP 2025). Elles sont ajoutées à `engines/constants.js` sans modifier les constantes existantes (CODATA 2018).
+  - 3 tests vérifient leur cohérence : masse × 931,494 MeV/u = énergie de masse ; rapport proton/électron ; écart neutron − proton ≈ 1,293 MeV. Total : 80 tests.
+- Sans particule choisie, le dessin reste identique aux vues de référence (balisage inchangé).
+- Nouvel outil `audit/pkaudit.js` : boutons, toucher direct, glisser sans choisir, une seule particule en évidence, fermeture, affichage en 3 langues.
+- Performance (téléphone simulé, mesurée le même jour que la version stable) : premier chargement 6,5 s contre 10,8 s, 60 images par seconde dans les deux cas, changement de mode du tableau 124 ms contre 134 ms, ouverture du Labo 0,94 s contre 1,23 s.
+
 ## Nouveautés de la version 0.99.28-dev.10 — « scène atomique, étape 2.2 : parties à afficher ou masquer » (version de test)
 
 - Sous l'atome, une rangée **Afficher** permet de montrer ou cacher séparément les **protons**, les **neutrons**, les **électrons**, les **orbites** et les **nuages** de probabilité. Un bouton « Tout afficher » rétablit tout.

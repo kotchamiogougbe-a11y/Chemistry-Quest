@@ -56,3 +56,12 @@ test("Thomson : électrons à l'intérieur de la sphère positive", () => {
   for (const e of [1, 8, 50, 118]) { const t = thomsonLayout(e, e);
     for (const p of t.pts) assert.ok(Math.hypot(p.x, p.y) < t.Rp); }
 });
+
+test("modèle quantique : le nuage tient dans le cadre (rayon tiré maximal ≤ 235)", async () => {
+  const { quantumFit } = await import("../engines/atomScene.js");
+  for (const e of [1, 10, 26, 54, 118]) { const ORD = [[1,0],[2,0],[2,1],[3,0],[3,1],[4,0],[3,2],[4,1],[5,0],[4,2],[5,1],[6,0],[4,3],[5,2],[6,1],[7,0],[5,3],[6,2],[7,1]];
+    let left = e; const subs = []; for (const [n, l] of ORD) { if (left <= 0) break; const c = Math.min(2 * (2 * l + 1), left); subs.push({ n, l, count: c }); left -= c; }
+    subs.sort((a, b) => a.n - b.n || a.l - b.l); const sh = shellRadii(subs), k = quantumFit(sh);
+    const els = electronLayout("quantum", { orbits: [], thomson: null, subs, shellR: sh, subColor: () => "#fff" });
+    for (const m of els) assert.ok(m.R * 1.45 <= 235 + 1e-9, `Z=${e}`); assert.ok(k > 0 && k <= 1); }
+});

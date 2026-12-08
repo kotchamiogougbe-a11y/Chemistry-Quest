@@ -8,3 +8,5 @@ export * from "./scale.js";
 export * from "./slater.js";
 export * from "./phase.js";
 export * from "./atomScene.js";
+export * from "./palettes.js";
+export * from "./zoom.js";

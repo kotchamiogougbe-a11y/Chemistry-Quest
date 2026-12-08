@@ -5,7 +5,7 @@
    - mécanique quantique (Schrödinger, 1926) : fonctions d'onde ψ = R_nl(r)·Y_lm, qui donnent les mêmes énergies
      et, en plus, la probabilité de présence de l'électron.
    Unités : énergies en eV, longueurs d'onde en nm, distances en rayons de Bohr a0 (sauf mention). */
-import { HC_EV_NM, RY_EV, MP_ME } from "./constants.js";
+import { HC_EV_NM, RY_EV, MP_ME, K_B_EV, ME_U } from "./constants.js";
 
 /* Correction de masse réduite : le noyau n'est pas infiniment lourd. Pour l'hydrogène, μ/m_e = 1/(1 + m_e/m_p).
    Bohr l'a lui-même introduite dès 1914 (spectre de He⁺). nucleusMassMe = masse du noyau en masses d'électron. */
@@ -110,3 +110,39 @@ export function sampleOrbitalCloud(n, l, angular, count, seed) {
 
 /** ψ réelle = R(r)·P_l^m(cos θ)·cos(mφ), non normalisée (pour les nuages 3D et les coupes). */
 export const realPsi = (n, l, m, x, y, z) => { const r = Math.hypot(x, y, z) || 1e-9; return radialShape(n, l, r) * legendre(l, m, z / r) * Math.cos(m * Math.atan2(y, x)); };
+
+/* ===== Phase 3, étape 1 : toutes les séries de l'hydrogène =====
+   Raies calculées (Bohr avec masse réduite, vide) et, au-dessus de 200 nm, converties dans l'air pour être comparées
+   aux mesures publiées dans l'air. La comparaison se fait toujours dans le même milieu que la mesure. */
+export function hydrogenLines(lows = [1, 2, 3, 4, 5, 6], nUpMax = 9, Z = 1, massMe = MP_ME) {
+  const out = [];
+  for (const low of lows) for (let up = low + 1; up <= nUpMax; up++) {
+    const vac = transitionWavelength(up, low, Z, massMe);
+    out.push({ low, up, vac, air: vac > 200 ? vacuumToAir(vac) : null, E: bohrEnergy(up, Z, massMe) - bohrEnergy(low, Z, massMe) });
+  }
+  return out;
+}
+/** Limite de la série (n → ∞) arrivant au niveau low, dans le vide (nm). */
+export const seriesLimit = (low, Z = 1, massMe = MP_ME) => photonWavelength(bohrEnergy(low, Z, massMe));
+/* Associe à chaque raie calculée les composantes mesurées (en Å) situées à moins de tol (écart relatif), dans le même milieu.
+   Mesure retenue : moyenne des composantes pondérée par leur intensité. */
+export function matchMeasured(lines, strong, tol = 1e-3) {
+  return lines.map((l) => {
+    const ref = l.air != null ? l.air : l.vac, list = l.air != null ? strong.air : strong.vac;
+    const comps = list.filter(([a]) => Math.abs(a / 10 - ref) / ref < tol);
+    if (!comps.length) return { ...l, meas: null, medium: l.air != null ? "air" : "vac", comps: [] };
+    const w = comps.reduce((t, c) => t + c[1], 0), meas = comps.reduce((t, c) => t + (c[0] / 10) * c[1], 0) / w;
+    return { ...l, meas, medium: l.air != null ? "air" : "vac", comps, rel: (ref - meas) / meas };
+  });
+}
+
+/* ===== Phase 3, étape 2 : absorption et émission =====
+   Rapport des populations N(n) / N(1) des atomes d'hydrogène NEUTRES à l'équilibre thermique (loi de Boltzmann),
+   poids statistiques g_n = 2n². Simplification assumée : l'ionisation (équation de Saha) n'est pas prise en compte. */
+export const levelPopulationRatio = (n, T, Z = 1) => (n * n) * Math.exp(-(bohrEnergy(n, Z) - bohrEnergy(1, Z)) / (K_B_EV * T));
+
+/* ===== Phase 3, étape 3 : ions à un seul électron =====
+   Masse du noyau en masses d'électron. Hélium 4 : particule α, mα/me = 7294,299 541 71 (CODATA 2022).
+   Lithium 7 : masse atomique 7,016 003 4366 u (NIST, Atomic Weights and Isotopic Compositions) moins 3 électrons ;
+   l'énergie de liaison des électrons (environ 200 eV, soit 2 × 10⁻⁷ u) est négligée. */
+export const NUC_MASS_ME = { 1: MP_ME, 2: 7294.29954171, 3: (7.0160034366 - 3 * ME_U) / ME_U };
