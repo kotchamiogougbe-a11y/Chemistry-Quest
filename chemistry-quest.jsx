@@ -4160,9 +4160,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "146";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "147";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.28-dev.20";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.28-dev.21";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -13988,12 +13988,15 @@ const ST_KEY = "cq:seqs";
 const ST_TXT = {
   fr: { btn: "Séquence", title: "Studio enseignant", intro: "Prépare une séquence d'écrans pour ton cours : va sur l'écran voulu (un élément, un modèle d'atome, une enquête, un défi…), puis touche « Ajouter l'écran actuel ». En classe, déroule-la avec « suivant » ; une télécommande de présentation fonctionne aussi (touches page suivante et page précédente).",
     name: "Nom de la séquence", newSeq: "Nouvelle séquence", del: "Supprimer cette séquence", add: "Ajouter l'écran actuel", note: "Consigne (facultative)", play: "Lancer", link: "Copier le lien", copied: "Lien copié : ouvre-le sur l'ordinateur de la classe.", shareT: "Séquence Chemistry Quest",
+    emptyHint: "Pour lancer la séquence, ajoute d'abord au moins un écran : ferme le studio (✕), va sur l'écran voulu (un élément, un modèle, une enquête…), rouvre le studio 🎬 et touche « Ajouter l'écran actuel ». Recommence pour chaque écran.",
     empty: "Aucun écran pour l'instant.", up: "Monter", down: "Descendre", remove: "Retirer", close: "Fermer", imported: "Séquence reçue par lien :", untitled: "Ma séquence", stop: "Terminer", prev: "Précédent", next: "Suivant", nSteps: "{n} écrans" },
   en: { btn: "Sequence", title: "Teacher studio", intro: "Prepare a sequence of screens for your lesson: go to the screen you want (an element, an atomic model, an investigation, a challenge…), then tap “Add current screen”. In class, step through it with “next”; a presentation clicker works too (page down and page up keys).",
     name: "Sequence name", newSeq: "New sequence", del: "Delete this sequence", add: "Add current screen", note: "Instruction (optional)", play: "Start", link: "Copy link", copied: "Link copied: open it on the classroom computer.", shareT: "Chemistry Quest sequence",
+    emptyHint: "To play the sequence, first add at least one screen: close the studio (✕), go to the screen you want (an element, a model, an investigation…), reopen the studio 🎬 and tap “Add the current screen”. Repeat for each screen.",
     empty: "No screens yet.", up: "Move up", down: "Move down", remove: "Remove", close: "Close", imported: "Sequence received by link:", untitled: "My sequence", stop: "Finish", prev: "Previous", next: "Next", nSteps: "{n} screens" },
   ar: { btn: "تسلسل", title: "استوديو المعلّم", intro: "حضّر تسلسلًا من الشاشات لدرسك: اذهب إلى الشاشة المطلوبة (عنصر، نموذج ذرّي، تحقيق، تحدٍّ…) ثم المس «أضف الشاشة الحالية». في القسم، اعرضه بزرّ «التالي»؛ ويعمل أيضًا جهاز التحكّم في العروض (مفتاحا الصفحة التالية والسابقة).",
     name: "اسم التسلسل", newSeq: "تسلسل جديد", del: "احذف هذا التسلسل", add: "أضف الشاشة الحالية", note: "التعليمة (اختيارية)", play: "ابدأ", link: "انسخ الرابط", copied: "نُسخ الرابط: افتحه على حاسوب القسم.", shareT: "تسلسل Chemistry Quest",
+    emptyHint: "لتشغيل السلسلة، أضف أوّلًا شاشة واحدة على الأقل: أغلق الاستوديو (✕)، واذهب إلى الشاشة المطلوبة (عنصر، نموذج، تحقيق…)، ثم أعد فتح الاستوديو 🎬 والمس «إضافة الشاشة الحالية». وكرّر ذلك لكل شاشة.",
     empty: "لا توجد شاشات بعد.", up: "إلى الأعلى", down: "إلى الأسفل", remove: "أزل", close: "أغلق", imported: "تسلسل وصل عبر رابط:", untitled: "تسلسلي", stop: "إنهاء", prev: "السابق", next: "التالي", nSteps: "{n} شاشات" },
 };
 function StPlayer({ lang, play, onGo, onStop }) {
@@ -14068,6 +14071,7 @@ function StudioPanel({ lang, current, onPlay, onClose, incoming }) {
           <button type="button" className="cq-act" disabled={!seq.steps.length} onClick={link}>🔗 {T.link}</button>
           <button type="button" className="cq-anim-btn" onClick={delSeq}>🗑 {T.del}</button>
         </div>
+        {!seq.steps.length && <p className="cq-st-hint" role="status">💡 {T.emptyHint}</p>}
         {msg && <p className="cq-st-msg" role="status">{msg}</p>}
       </div>
     </div>);
@@ -18620,6 +18624,8 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-au-sw b{font-size:12px;padding:3px 10px;border-radius:999px;background:#ffffff14;color:#9aa6bf;}
 .cq-au-sw.on b{background:#E8C778;color:#1b1f2e;}
 .cq-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin:2px 2px 12px;position:relative;z-index:2;}
+.cq-act:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.5);box-shadow:none;}
+.cq-st-hint{font-size:13px;line-height:1.5;margin:8px 2px 0;padding:8px 10px;border-radius:10px;background:#ffd16614;border:1px solid #ffd16655;}
 .cq-act{flex:1 1 auto;justify-content:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 17px;border-radius:12px;
   font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:600;cursor:pointer;color:var(--gold-bright);
   background:#ffffff0d;border:1px solid #d8b15a44;transition:background .15s,transform .15s,filter .15s;

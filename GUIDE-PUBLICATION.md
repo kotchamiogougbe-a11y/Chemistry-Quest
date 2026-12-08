@@ -45,6 +45,15 @@ Ensuite, à chaque livraison dev : remplacer le contenu de `Chemistry-Quest-beta
 
 Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (calculs scientifiques comparés aux valeurs de référence du NIST et du CODATA), puis les contrôles de mise en page et de fonctionnement hors connexion.
 
+## Nouveautés de la version 0.99.28-dev.21 — correction : Studio enseignant (version de test)
+
+- **Problème signalé le 8 décembre** : dans le Studio enseignant, « Lancer » ne faisait rien. Cause : la séquence ne contenait encore aucun écran, et le bouton était bien désactivé, mais **il gardait son aspect actif** (aucun style pour l'état désactivé). Rien n'indiquait non plus quoi faire. Le lancement lui-même fonctionne dès qu'un écran est ajouté (vérifié sur la version stable 0.99.27 et sur la version de test).
+- **Correction** :
+  - un bouton désactivé apparaît maintenant grisé, dans tout le site ;
+  - quand la séquence est vide, une consigne explique la marche à suivre : fermer le studio, aller sur l'écran voulu, rouvrir le studio 🎬, toucher « Ajouter l'écran actuel », et recommencer pour chaque écran. Elle disparaît dès le premier écran ajouté.
+- Nouvel outil `audit/staudit.js` : séquence vide (bouton grisé et consigne), ajout d'un écran, lancement, dans les 3 langues.
+- **À noter** : la version publiée (0.99.27) a le même défaut d'affichage. La correction l'atteindra avec la prochaine publication validée.
+
 ## Nouveautés de la version 0.99.28-dev.20 — « Atomic Journey, étape 3 : zoom continu par puissances de dix » (version de test)
 
 - Labo → Échelles : deux vues, **Étapes** (le voyage existant) et **Zoom continu**.
