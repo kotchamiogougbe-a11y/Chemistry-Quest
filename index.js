@@ -1,0 +1,8 @@
+/* Couche « moteurs scientifiques » : calculs purs, testés (voir tests/), sans aucun affichage.
+   Les composants de l'application importent d'ici ; ils ne refont jamais un calcul à leur façon. */
+export * from "./constants.js";
+export * from "./hydrogen.js";
+export * from "./nuclear.js";
+export * from "./kinetics.js";
+export * from "./scale.js";
+export * from "./slater.js";

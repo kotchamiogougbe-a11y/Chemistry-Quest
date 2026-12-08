@@ -2,6 +2,10 @@ import React, { useState, useMemo, useRef, useEffect } from "react";
 import qrcode from "qrcode-generator";
 import PROT from "./proteins.json";   // protéines réelles (Protein Data Bank, CC0), générées par scratch/pdb/gen.py
 import WORLD from "./world110.json";   // carte du monde (Natural Earth 1:110m, domaine public), projection Natural Earth, générée par scratch/geo/gen.mjs
+import { ELDATA, IE1, RVDW, ESTIM, SUBLIM, dataStatus, NO_STD_W } from "./data/elements.js";
+import { valueMeta, successiveIE } from "./data/metadata.js";
+import { EA, EA_S, RCOV } from "./data/extended.js";   // affinité électronique, rayon covalent (vérifiés le 8 décembre 2026)   // fiche de métadonnées par valeur (origine, confiance, conditions, source, historique)   // données des éléments et leur statut (mesuré, estimé, prédit, modèle)
+import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
 
 /* =========================================================================
    CHEMISTRY QUEST — Le Constructeur d'Atomes (Module 1 · Royaume de la Matière)
@@ -365,138 +369,67 @@ const ELDISC_AR = {
   117: "المعهد المشترك للبحوث النووية، دوبنا، ومختبرا لورنس ليفرمور وأوك ريدج (يوري أوغانيسيان وآخرون)",
   118: "المعهد المشترك للبحوث النووية، دوبنا، ومختبر لورنس ليفرمور (يوري أوغانيسيان وآخرون)",
 };
-// Éléments qui se subliment à pression atmosphérique : la « température d'ébullition » affichée est celle de sublimation.
-// Arsenic : la fusion (817 °C) n'a lieu que sous pression (≈ 36 atm).
-const SUBLIM = { 6: 1, 33: 1 };
-// Valeurs jamais mesurées sur un échantillon visible (prédictions théoriques ou extrapolations) : affichées « ≈ … (estimé) ».
-// m = température de fusion, d = masse volumique.
-const ESTIM = { 85: "md", 88: "d", 99: "d", 100: "md", 101: "md", 102: "md", 103: "md", 104: "d", 105: "d", 106: "d", 107: "d", 108: "d", 109: "d", 110: "d", 111: "d", 112: "d", 113: "d", 114: "d", 115: "d", 116: "d", 117: "d", 118: "d" };
-const ESTIM_TXT = { fr: "estimé", en: "estimated", ar: "تقديري" };
+const STATUS_TXT = {
+  fr: { e: "estimé", p: "prédit", o: "modèle", legend: "Sauf mention, les valeurs sont mesurées. « estimé » : valeur approchée, faute de mesure fiable ; « prédit » : obtenu par un calcul théorique, jamais mesuré ; « modèle » : grandeur définie par un modèle (échelle de Pauling ; rayon de van der Waals, déduit des distances entre atomes ou calculé)." },
+  en: { e: "estimated", p: "predicted", o: "model", legend: "Unless noted, values are measured. “estimated”: approximate value, for lack of a reliable measurement; “predicted”: obtained by theoretical calculation, never measured; “model”: quantity defined by a model (Pauling scale; van der Waals radius, deduced from distances between atoms or calculated)." },
+  ar: { e: "تقديري", p: "متنبَّأ به", o: "نموذج", legend: "ما لم يُذكر غير ذلك، فالقيم مَقيسة. «تقديري»: قيمة تقريبية لعدم وجود قياس موثوق؛ «متنبَّأ به»: ناتج عن حساب نظري ولم يُقَس قط؛ «نموذج»: مقدار يحدّده نموذج (سلّم بولنغ؛ نصف قطر فان دير فالس، المستنتَج من المسافات بين الذرّات أو المحسوب)." },
+};
+// valeur + mention de statut (rien pour une valeur mesurée) ; « ≈ » devant une valeur estimée ou prédite
+const withStatus = (Z, field, txt, lang) => { const st = dataStatus(Z, field); if (st === "m" || txt == null) return txt; const T = STATUS_TXT[lang] || STATUS_TXT.fr;
+  return <>{st === "o" ? "" : "≈ "}{txt} <small className="cq-tile-note">({T[st]})</small></>; };
+/* « D'où viennent ces valeurs ? » : la fiche de métadonnées de chaque valeur de l'élément, repliée par défaut. */
+const META_TXT = {
+  fr: { title: "D'où viennent ces valeurs ?", origin: "Origine", conf: "Confiance", cond: "Conditions", method: "Méthode", src: "Source", hist: "Historique", unc: "Incertitude", nr: "non renseignée par la source utilisée", uncExc: "sauf pour l'affinité électronique, dont l'incertitude publiée est indiquée.", seen: "consultée le",
+    o: { experimental: "expérimentale", calculated: "calculée", estimated: "estimée", predicted: "prédite", unknown: "inconnue", contested: "contestée", documented: "documentaire" },
+    c: { high: "élevée", medium: "moyenne", low: "faible" },
+    why: { gaz: "densité des gaz corrigée en 0.99.26 (valeur à 0 °C et 1 atm)", sublim: "sublimation prise en compte en 0.99.26", ra: "valeur révisée en 0.99.26", fr: "valeur retirée en 0.99.26 : aucune mesure fiable", year: "date corrigée en 0.99.24", added: "valeur ajoutée après la version 0.99.3" },
+    none: "aucune valeur", confRule: "Confiance élevée : valeur mesurée (ou calculée à partir de mesures) et vérifiée sur au moins deux sources ; moyenne : une seule source, ou méthode de mesure en cours de révision ; faible : estimation, prédiction ou valeur contestée.",
+    rev: "Mesure par imagerie de vitesse des électrons : une découverte de 2025 pourrait obliger à la réviser.", ien: "Énergies d'ionisation successives (NIST ; — : sources divergentes)" },
+  en: { title: "Where do these values come from?", origin: "Origin", conf: "Confidence", cond: "Conditions", method: "Method", src: "Source", hist: "History", unc: "Uncertainty", nr: "not given by the source used", uncExc: "except for electron affinity, whose published uncertainty is shown.", seen: "accessed",
+    o: { experimental: "experimental", calculated: "calculated", estimated: "estimated", predicted: "predicted", unknown: "unknown", contested: "contested", documented: "documentary" },
+    c: { high: "high", medium: "medium", low: "low" },
+    why: { gaz: "gas density corrected in 0.99.26 (value at 0 °C and 1 atm)", sublim: "sublimation taken into account in 0.99.26", ra: "value revised in 0.99.26", fr: "value removed in 0.99.26: no reliable measurement", year: "date corrected in 0.99.24", added: "value added after version 0.99.3" },
+    none: "no value", confRule: "High confidence: measured value (or calculated from measurements) checked against at least two sources; medium: a single source, or a measurement method under revision; low: estimate, prediction or disputed value.",
+    rev: "Measured by electron velocity-map imaging: a 2025 finding may require it to be revised.", ien: "Successive ionisation energies (NIST; —: sources disagree)" },
+  ar: { title: "من أين تأتي هذه القيم؟", origin: "المصدر النوعي", conf: "الثقة", cond: "الشروط", method: "الطريقة", src: "المرجع", hist: "السجلّ", unc: "الارتياب", nr: "لم يذكره المرجع المستخدَم", uncExc: "باستثناء الألفة الإلكترونية التي يُذكر ارتيابها المنشور.", seen: "اطُّلع عليه في",
+    o: { experimental: "تجريبية", calculated: "محسوبة", estimated: "تقديرية", predicted: "متنبَّأ بها", unknown: "مجهولة", contested: "متنازَع فيها", documented: "وثائقية" },
+    c: { high: "عالية", medium: "متوسّطة", low: "ضعيفة" },
+    why: { gaz: "صُحّحت كثافة الغازات في 0.99.26 (القيمة عند 0 °C و1 ضغط جوي)", sublim: "أُخذ التسامي في الحسبان في 0.99.26", ra: "رُوجعت القيمة في 0.99.26", fr: "حُذفت القيمة في 0.99.26: لا قياس موثوق", year: "صُحّح التاريخ في 0.99.24", added: "أُضيفت القيمة بعد الإصدار 0.99.3" },
+    none: "لا قيمة", confRule: "ثقة عالية: قيمة مَقيسة (أو محسوبة من قياسات) ومتحقَّق منها في مرجعين على الأقل؛ متوسّطة: مرجع واحد، أو طريقة قياس قيد المراجعة؛ ضعيفة: تقدير أو تنبّؤ أو قيمة متنازَع فيها.",
+    rev: "قيست بتصوير سرعة الإلكترونات: قد يستلزم اكتشاف عام 2025 مراجعتها.", ien: "طاقات التأيّن المتتالية (NIST؛ —: المرجعان مختلفان)" },
+};
+const META_PROPS = ["mass", "en", "melt", "boil", "dens", "ie", "ea", "rcov", "rad", "year"];
+function SheetMeta({ Z, lang }) {
+  const T = META_TXT[lang] || META_TXT.fr, P = (PT_TXT[lang] || PT_TXT.fr).props, l3 = (o) => (o ? o[lang] || o.fr : null);
+  const num = (v) => (v == null ? T.none : typeof v === "number" ? (lang === "en" ? String(+v.toPrecision(6)) : String(+v.toPrecision(6)).replace(".", ",")) : String(v));
+  return (
+    <details className="cq-meta">
+      <summary>{T.title}</summary>
+      {META_PROPS.map((p) => { const m = valueMeta(Z, p); if (!m) return null;
+        return (
+          <div key={p} className="cq-meta-item">
+            <div className="cq-meta-head"><b>{p === "mass" && NO_STD_W(Z) ? (MASS_TXT[lang] || MASS_TXT.fr).num : P[p]}</b> <span dir="ltr">{m.value == null ? T.none : (p === "mass" && NO_STD_W(Z) ? "[" + m.value + "]" : num(m.value)) + (m.value != null && m.unit ? " " + m.unit : "")}</span></div>
+            <p className="cq-meta-def">{l3(m.def)}</p>
+            <p><i>{T.origin} :</i> {T.o[m.origin]}{m.confidence && <> · <i>{T.conf} :</i> {T.c[m.confidence]}</>}</p>
+            {m.unbound && <p>{(PT_TXT[lang] || PT_TXT.fr).unb}</p>}
+            {m.uncertainty != null && <p><i>{T.unc} :</i> <span dir="ltr">± {num(m.uncertainty)} {m.unit}</span></p>}
+            {m.revision && <p>{T.rev}</p>}
+            {p === "ie" && successiveIE(Z).some((x) => x != null) && <p><i>{T.ien} :</i> <span dir="ltr">{successiveIE(Z).map((x) => (x == null ? "—" : num(+x.toPrecision(5)))).join(" ; ")} eV</span></p>}
+            {m.cond && <p><i>{T.cond} :</i> {l3(m.cond)}</p>}
+            <p><i>{T.method} :</i> {l3(m.method)}</p>
+            <p><i>{T.src} :</i> {(() => { const nm = typeof m.source.name === "string" ? <span lang="en" dir="ltr">{m.source.name}</span> : l3(m.source.name);
+              return m.source.url ? <a href={m.source.url} target="_blank" rel="noopener noreferrer">{nm}</a> : nm; })()} <span className="cq-meta-date">({T.seen} <span dir="ltr">{m.source.accessed}</span>)</span></p>
+            {m.history.map((h, i) => <p key={i}><i>{T.hist} :</i> <span dir="ltr">{num(h.from)} → {num(h.to)}</span> ({T.why[h.why]})</p>)}
+          </div>); })}
+      <p className="cq-meta-rule">{T.confRule} {T.unc} : {T.nr}, {T.uncExc}</p>
+    </details>
+  );
+}
 const SUBLIM_TXT = {
   fr: { sub: "Sublimation (1 atm)", press: "(sous pression)" },
   en: { sub: "Sublimation (1 atm)", press: "(under pressure)" },
   ar: { sub: "التسامي (1 ضغط جوي)", press: "(تحت الضغط)" },
 };
-const ELDATA = [
-  [1.008,-259.2,-252.9,8.988e-05,2.2,"gaz",1766,"Henry Cavendish"],
-  [4.003,null,-268.9,0.0001786,null,"gaz",1895,"William Ramsay, Per Teodor Cleve, Nils Abraham Langlet"],
-  [6.94,180.5,1342.0,0.534,0.98,"solide",1817,"Johan August Arfwedson"],
-  [9.012,1287.0,2468.0,1.85,1.57,"solide",1798,"Louis-Nicolas Vauquelin"],
-  [10.81,2077.0,4000.0,2.34,2.04,"solide",1808,"Humphry Davy, Joseph Louis Gay-Lussac, Louis Jacques Thénard"],
-  [12.011,null,3642.0,2.2,2.55,"solide",null,"Connu depuis l'Antiquité"],
-  [14.007,-210.0,-195.8,0.0012506,3.04,"gaz",1772,"Daniel Rutherford"],
-  [15.999,-218.8,-183.0,0.001429,3.44,"gaz",1774,"Joseph Priestley, Carl Wilhelm Scheele"],
-  [18.998,-219.7,-188.1,0.001696,3.98,"gaz",1886,"Henri Moissan"],
-  [20.18,-248.6,-246.0,0.0009002,null,"gaz",1898,"William Ramsay, Morris William Travers"],
-  [22.99,97.8,882.9,0.97,0.93,"solide",1807,"Humphry Davy"],
-  [24.305,650.0,1090.0,1.74,1.31,"solide",1808,"Humphry Davy"],
-  [26.982,660.3,2519.0,2.7,1.61,"solide",1825,"Hans Christian Ørsted"],
-  [28.085,1414.0,3265.0,2.33,1.9,"solide",1824,"Jöns Berzelius"],
-  [30.974,44.15,280.5,1.823,2.19,"solide",1669,"Hennig Brand"],   // phosphore blanc (CRC Handbook)
-  [32.06,115.21,444.6,2.07,2.58,"solide",null,"Connu depuis l'Antiquité"],
-  [35.45,-101.5,-34.0,0.003214,3.16,"gaz",1774,"Carl Wilhelm Scheele"],
-  [39.948,-189.3,-185.8,0.001784,null,"gaz",1894,"Lord Rayleigh, William Ramsay"],
-  [39.098,63.5,759.0,0.89,0.82,"solide",1807,"Humphry Davy"],
-  [40.078,842.0,1484.0,1.54,1.0,"solide",1808,"Humphry Davy"],
-  [44.956,1541.0,2836.0,2.99,1.36,"solide",1879,"Lars Fredrik Nilson"],
-  [47.867,1670.0,3287.0,4.506,1.54,"solide",1791,"William Gregor"],
-  [50.941,1910.0,3407.0,6.0,1.63,"solide",1830,"Nils Gabriel Sefström"],
-  [51.996,1907.0,2671.0,7.15,1.66,"solide",1797,"Louis-Nicolas Vauquelin"],
-  [54.938,1246.0,2061.0,7.3,1.55,"solide",1774,"Johan Gottlieb Gahn"],
-  [55.845,1538.0,2861.0,7.87,1.83,"solide",null,"Connu depuis l'Antiquité"],
-  [58.933,1495.0,2927.0,8.86,1.88,"solide",1735,"Georg Brandt"],
-  [58.693,1455.0,2913.0,8.9,1.91,"solide",1751,"Axel Cronstedt"],
-  [63.546,1084.6,2560.0,8.96,1.9,"solide",null,"Connu depuis l'Antiquité"],
-  [65.38,419.5,907.0,7.134,1.65,"solide",null,"Connu depuis l'Antiquité"],
-  [69.723,29.8,2229.0,5.91,1.81,"solide",1875,"Paul Émile Lecoq de Boisbaudran"],
-  [72.63,938.3,2833.0,5.323,2.01,"solide",1886,"Clemens Winkler"],
-  [74.922,817.0,614.0,5.75,2.18,"solide",null,"Connu depuis l'Antiquité"],
-  [78.971,221,685.0,4.809,2.55,"solide",1817,"Jöns Jacob Berzelius, Johan Gottlieb Gahn"],
-  [79.904,-7.2,58.8,3.103,2.96,"liquide",1826,"Antoine Jérôme Balard"],
-  [83.798,-157.4,-153.4,0.003749,null,"gaz",1898,"William Ramsay, Morris William Travers"],
-  [85.468,39.3,688.0,1.53,0.82,"solide",1861,"Robert Bunsen, Gustav Kirchhoff"],
-  [87.62,777.0,1377.0,2.64,0.95,"solide",1790,"Adair Crawford"],
-  [88.906,1522.0,3345.0,4.47,1.22,"solide",1794,"Johan Gadolin"],
-  [91.224,1854.0,4406.0,6.52,1.33,"solide",1789,"Martin Klaproth"],
-  [92.906,2477.0,4741.0,8.57,1.6,"solide",1801,"Charles Hatchett"],
-  [95.95,2622.0,4639.0,10.2,2.16,"solide",1778,"Carl Wilhelm Scheele"],
-  [97.907,2157.0,4262.0,11.0,2.1,"solide",1937,"Carlo Perrier, Emilio Segrè"],
-  [101.07,2333.0,4147.0,12.1,2.2,"solide",1844,"Karl Ernst Claus"],
-  [102.906,1963.0,3695.0,12.4,2.28,"solide",1803,"William Wollaston"],
-  [106.42,1554.8,2963.0,12.0,2.2,"solide",1803,"William Wollaston"],
-  [107.868,961.8,2162.0,10.5,1.93,"solide",null,"Connu depuis l'Antiquité"],
-  [112.414,321.1,767.0,8.69,1.69,"solide",1817,"Friedrich Stromeyer"],
-  [114.818,156.6,2027.0,7.31,1.78,"solide",1863,"Ferdinand Reich, Hieronymus Theodor Richter"],
-  [118.71,231.93,2586.0,7.287,1.96,"solide",null,"Connu depuis l'Antiquité"],
-  [121.76,630.6,1587.0,6.68,2.05,"solide",null,"Connu depuis l'Antiquité"],
-  [127.6,449.5,988.0,6.232,2.1,"solide",1782,"Franz Müller von Reichenstein"],
-  [126.904,113.7,184.4,4.933,2.66,"solide",1811,"Bernard Courtois"],
-  [131.293,-111.8,-108.1,0.005894,2.6,"gaz",1898,"William Ramsay, Morris William Travers"],
-  [132.905,28.5,671.0,1.873,0.79,"solide",1860,"Robert Bunsen, Gustav Kirchhoff"],
-  [137.327,727.0,1845.0,3.62,0.89,"solide",1808,"Humphry Davy"],
-  [138.905,920.0,3464.0,6.15,1.1,"solide",1839,"Carl Mosander"],
-  [140.116,799.0,3443.0,6.77,1.12,"solide",1803,"Wilhelm Hisinger, Jöns Jacob Berzelius, Martin Heinrich Klaproth"],
-  [140.908,931.0,3520.0,6.773,1.13,"solide",1885,"Carl Auer von Welsbach"],
-  [144.242,1016.0,3074.0,7.01,1.14,"solide",1885,"Carl Auer von Welsbach"],
-  [144.913,1042.0,null,7.26,null,"solide",1945,"J.A. Marinsky, L.E. Glendenin, C.D. Coryell"],
-  [150.36,1072.0,1794.0,7.52,1.17,"solide",1879,"Paul Émile Lecoq de Boisbaudran"],
-  [151.964,822.0,1529.0,5.24,null,"solide",1901,"Eugène Demarçay"],
-  [157.25,1313.0,3273.0,7.9,1.2,"solide",1880,"Jean de Marignac"],
-  [158.925,1359.0,3230.0,8.23,null,"solide",1843,"Carl Mosander"],
-  [162.5,1412.0,2567.0,8.55,1.22,"solide",1886,"Paul Émile Lecoq de Boisbaudran"],
-  [164.93,1472.0,2700.0,8.8,1.23,"solide",1878,"J.L. Soret"],
-  [167.259,1529.0,2868.0,9.07,1.24,"solide",1843,"Carl Mosander"],
-  [168.934,1545.0,1950.0,9.321,1.25,"solide",1879,"Per Theodor Cleve"],
-  [173.045,824.0,1196.0,6.9,null,"solide",1878,"Jean de Marignac"],
-  [174.967,1663.0,3402.0,9.84,1.0,"solide",1907,"Georges Urbain"],
-  [178.49,2233.0,4600.0,13.3,1.3,"solide",1923,"Dirk Coster, Georg von Hevesy"],
-  [180.948,3017.0,5455.0,16.4,1.5,"solide",1802,"Anders Ekeberg"],
-  [183.84,3414.0,5555.0,19.3,1.7,"solide",1783,"Juan José Elhuyar, Fausto Elhuyar"],
-  [186.207,3185.0,5590.0,20.8,1.9,"solide",1925,"Walter Noddack, Ida Tacke, Otto Berg"],
-  [190.23,3033.0,5008.0,22.587,2.2,"solide",1803,"Smithson Tennant"],
-  [192.217,2446.0,4428.0,22.562,2.2,"solide",1803,"Smithson Tennant, Hippolyte-Victor Collet-Descotils"],
-  [195.084,1768.2,3825.0,21.5,2.2,"solide",1748,"Antonio de Ulloa"],
-  [196.967,1064.2,2836.0,19.3,2.4,"solide",null,"Connu depuis l'Antiquité"],
-  [200.592,-38.8,356.6,13.534,1.9,"liquide",null,"Connu depuis l'Antiquité"],
-  [204.38,304.0,1473.0,11.8,1.8,"solide",1861,"Sir William Crookes"],
-  [207.2,327.5,1749.0,11.3,1.8,"solide",null,"Connu depuis l'Antiquité"],
-  [208.98,271.4,1564.0,9.79,1.9,"solide",null,"Connu depuis l'Antiquité"],
-  [209.0,254.0,962.0,9.2,2.0,"solide",1898,"Pierre Curie, Marie Curie"],
-  [210.0,302.0,null,7.0,2.2,"solide",1940,"Dale R. Corson, Kenneth R. MacKenzie, Emilio Segrè"],
-  [222.0,-71.0,-61.7,0.00973,null,"gaz",1899,"Ernest Rutherford, Robert B. Owens"],
-  [223.0,null,null,null,0.7,"?",1939,"Marguerite Perey"],
-  [226.0,696.0,null,5.5,0.9,"solide",1898,"Pierre Curie, Marie Curie"],
-  [227.0,1050.0,3200.0,10.0,1.1,"solide",1899,"André Debierne"],
-  [232.038,1750.0,4785.0,11.7,1.3,"solide",1828,"Jöns Berzelius"],
-  [231.036,1572.0,null,15.4,1.5,"solide",1913,"Kasimir Fajans, Oswald Helmuth Göhring"],
-  [238.029,1135.0,4131.0,19.1,1.7,"solide",1789,"Martin Klaproth"],
-  [237.0,644.0,null,20.2,1.3,"solide",1940,"Edwin McMillan, Philip Abelson"],
-  [244.0,640.0,3228.0,19.7,1.3,"solide",1940,"Glenn T. Seaborg, Arthur C. Wahl, Joseph W. Kennedy, Edwin McMillan"],
-  [243.0,1176.0,null,12.0,null,"solide",1944,"Glenn T. Seaborg, Ralph A. James, Leon O. Morgan, Albert Ghiorso"],
-  [247.0,1345.0,null,13.51,null,"solide",1944,"Glenn T. Seaborg, Ralph A. James, Albert Ghiorso"],
-  [247.0,986.0,null,14.78,null,"solide",1949,"Glenn T. Seaborg, Stanley G. Thompson, Albert Ghiorso"],
-  [251.0,900.0,null,15.1,null,"solide",1950,"Glenn T. Seaborg, Stanley G. Thompson, Albert Ghiorso, Kenneth Street Jr."],
-  [252.0,860.0,null,8.84,null,"solide",1952,"Albert Ghiorso et al. (Argonne, Los Alamos, Berkeley)"],
-  [257.0,1527.0,null,9.7,null,"solide",1953,"Albert Ghiorso et al. (Argonne, Los Alamos, Berkeley)"],
-  [258.0,827.0,null,10.3,null,"solide",1955,"Albert Ghiorso, Bernard G. Harvey, Gregory R. Choppin, Stanley G. Thompson, Glenn T. Seaborg"],
-  [259.0,827.0,null,9.9,null,"solide",1965,"JINR Dubna (E. D. Donets et al.)"],
-  [262.0,1627.0,null,15.6,null,"solide",1961,"Albert Ghiorso, Torbjørn Sikkeland, Almon E. Larsh, Robert M. Latimer"],
-  [267.0,null,null,23.3,null,"?",1969,"Berkeley (A. Ghiorso et al.), JINR Dubna (I. Zvara et al.)"],
-  [268.0,null,null,29.3,null,"?",1970,"Berkeley (A. Ghiorso et al.), JINR Dubna (V. A. Druin et al.)"],
-  [271.0,null,null,35.0,null,"?",1974,"Berkeley (A. Ghiorso et al.)"],
-  [274.0,null,null,37.1,null,"?",1981,"GSI Darmstadt (G. Münzenberg et al.)"],
-  [269.0,null,null,40.7,null,"?",1984,"GSI Darmstadt (G. Münzenberg, P. Armbruster et al.)"],
-  [276.0,null,null,37.4,null,"?",1982,"GSI Darmstadt (G. Münzenberg, P. Armbruster et al.)"],
-  [281.0,null,null,34.8,null,"?",1994,"GSI Darmstadt (S. Hofmann et al.)"],
-  [281.0,null,null,28.7,null,"?",1994,"GSI Darmstadt (S. Hofmann et al.)"],
-  [285.0,null,null,14.0,null,"?",1996,"GSI Darmstadt (S. Hofmann et al.)"],
-  [286.0,null,null,16.0,null,"?",2004,"RIKEN Wakō (K. Morita et al.)"],
-  [289.0,null,null,9.928,null,"?",1999,"JINR Dubna, LLNL (Y. Oganessian et al.)"],
-  [288.0,null,null,13.5,null,"?",2003,"JINR Dubna, LLNL, ORNL (Y. Oganessian et al.)"],
-  [293.0,null,null,12.9,null,"?",2000,"JINR Dubna, LLNL (Y. Oganessian et al.)"],
-  [294.0,null,null,7.2,null,"?",2010,"JINR Dubna, LLNL, ORNL (Y. Oganessian et al.)"],
-  [294.0,null,null,7.0,null,"?",2002,"JINR Dubna, LLNL (Y. Oganessian et al.)"]
-];
 
 /* shellsFor() est défini plus bas : il dérive de subshellsFor() (source unique de vérité). */
 
@@ -891,46 +824,11 @@ const ORBS = {
       { id: "fx", t: ["f", "x(x²−3y²)"], f: (x, y) => x * (x * x - 3 * y * y) },
       { id: "fy", t: ["f", "y(3x²−y²)"], f: (x, y) => y * (3 * x * x - y * y) }],
 };
-function laguerre(k, a, x) {          // polynôme de Laguerre associé L_k^a(x)
-  if (k === 0) return 1;
-  let l0 = 1, l1 = 1 + a - x;
-  for (let i = 1; i < k; i++) { const l2 = ((2 * i + 1 + a - x) * l1 - (i + a) * l0) / (i + 1); l0 = l1; l1 = l2; }
-  return l1;
-}
-const radialR = (n, l, r) => Math.pow((2 * r) / n, l) * Math.exp(-r / n) * laguerre(n - l - 1, 2 * l + 1, (2 * r) / n);
 const ORB_CACHE = {};
+// nuage de l'orbitale (n, l, forme mi) : calcul dans engines/hydrogen.js (sampleOrbitalCloud), mis en cache
 function orbitalCloud(n, l, mi, count) {
   const key = `${n}-${l}-${mi}-${count}`;
-  if (ORB_CACHE[key]) return ORB_CACHE[key];
-  let seed = 1234567 + n * 101 + l * 17 + mi * 7;      // tirage reproductible (pas de scintillement)
-  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
-  // loi radiale P(r) = r² R², tabulée puis inversée
-  const rmax = 2.6 * n * n + 12, G = 900, cdf = new Float64Array(G + 1);
-  for (let i = 1; i <= G; i++) { const r = (i / G) * rmax, R = radialR(n, l, r); cdf[i] = cdf[i - 1] + r * r * R * R; }
-  const tot = cdf[G];
-  const drawR = () => {
-    const u = rnd() * tot; let lo = 0, hi = G;
-    while (hi - lo > 1) { const m = (lo + hi) >> 1; if (cdf[m] < u) lo = m; else hi = m; }
-    return ((lo + rnd()) / G) * rmax;
-  };
-  let r95 = rmax;
-  for (let i = 1; i <= G; i++) if (cdf[i] >= 0.95 * tot) { r95 = (i / G) * rmax; break; }
-  const fn = ORBS[l][mi].f;
-  let amax = 0;                                      // maximum de |Y|² sur la sphère (pour le tirage par rejet)
-  for (let i = 0; i < 4000; i++) {
-    const u = 2 * rnd() - 1, ph = 2 * Math.PI * rnd(), q = Math.sqrt(1 - u * u);
-    const a = fn(q * Math.cos(ph), q * Math.sin(ph), u); amax = Math.max(amax, a * a);
-  }
-  const pts = new Float32Array(count * 4);
-  for (let k = 0; k < count; ) {
-    const u = 2 * rnd() - 1, ph = 2 * Math.PI * rnd(), q = Math.sqrt(1 - u * u);
-    const x = q * Math.cos(ph), y = q * Math.sin(ph), z = u, a = fn(x, y, z);
-    if (rnd() * amax * 1.02 > a * a) continue;
-    const r = drawR(), sg = Math.sign(a * radialR(n, l, r)) || 1;
-    pts[k * 4] = x * r; pts[k * 4 + 1] = y * r; pts[k * 4 + 2] = z * r; pts[k * 4 + 3] = sg;
-    k++;
-  }
-  return (ORB_CACHE[key] = { pts, scale: 175 / r95 });
+  return ORB_CACHE[key] || (ORB_CACHE[key] = sampleOrbitalCloud(n, l, ORBS[l][mi].f, count, 1234567 + n * 101 + l * 17 + mi * 7));
 }
 const LAST_MODEL = { v: "edu", speed: 1 }; // garde le modèle et la vitesse d'un élément à l'autre
 
@@ -1952,40 +1850,68 @@ const MASS_TXT = {
   en: { num: "Mass number [reference isotope]", why: "No stable isotope, so no standard atomic mass: the mass number of the reference isotope is given." },
   ar: { num: "العدد الكتلي [النظير المرجعي]", why: "لا يوجد نظير مستقرّ، فلا كتلة ذرّية قياسية: يُعطى العدد الكتلي للنظير المرجعي." },
 };
-const NO_STD_W = (z) => z === 43 || z === 61 || (z >= 84 && z <= 89) || z >= 93;
 const massTxt = (z, lang) => { const m = ELDATA[z - 1][0]; if (NO_STD_W(z)) return "[" + Math.round(m) + "]"; const t = m < 10 ? m.toFixed(3) : m < 100 ? m.toFixed(2) : m.toFixed(1); return lang === "en" ? t : t.replace(".", ","); };
 const PT_TXT = {
-  fr: { prop: "Colorer selon :", props: { fam: "Familles", en: "Électronégativité (Pauling)", ie: "Énergie de première ionisation", rad: "Rayon atomique (van der Waals)", dens: "Masse volumique", melt: "Température de fusion", boil: "Température d'ébullition", year: "Année de découverte", state: "État physique" },
-    na: "pas de valeur mesurée", stAt: "État à {t} °C (sous 1 bar)", st: { s: "solide", l: "liquide", g: "gaz", u: "inconnu" }, yrAt: "Éléments connus en {y}", anti: "connu depuis l'Antiquité", logN: "échelle logarithmique",
-    src: "Valeurs des fiches de l'application. Au-delà de Z = 100, les propriétés n'ont pas été mesurées : ces cases restent grises.", srcPc: "Source : PubChem (NIH), valeurs de l'énergie d'ionisation issues du NIST ; rayon de van der Waals, mesuré entre atomes non liés.",
+  fr: { prop: "Colorer selon :", props: { fam: "Familles", block: "Blocs s, p, d, f", mass: "Masse atomique", shells: "Couches électroniques occupées", en: "Électronégativité (Pauling)", ie: "Énergie de première ionisation", ea: "Affinité électronique", rcov: "Rayon covalent", rad: "Rayon atomique (van der Waals)", dens: "Masse volumique", melt: "Température de fusion", boil: "Température d'ébullition", state: "État physique", radio: "Radioactivité", year: "Année de découverte" },
+    na: "pas de valeur", stAt: "État à {t} (sous 1 atm)", st: { s: "solide", l: "liquide", g: "gaz", u: "inconnu" }, yrAt: "Éléments connus en {y}", anti: "connu depuis l'Antiquité", logN: "échelle logarithmique",
+    src: "Valeurs des fiches de l'application. La disponibilité des données est évaluée élément par élément : une case hachurée n'a pas de valeur ; une case à bord pointillé marquée ≈ a une valeur estimée ou prédite, laissée hors de l'échelle de couleurs sauf si tu l'y inclus.",
+    incl: "Inclure les valeurs estimées, prédites ou contestées", vals: "Afficher les valeurs", est: "valeur estimée, prédite ou contestée (≈)", unitL: "Unité :", tIn: "Température", pre: "Repères :", preK: ["zéro absolu", "glace fondante", "pièce", "eau bouillante"],
+    stCnt: "{n}, dont {e} d'après une valeur estimée", stTag: { s: "S", l: "L", g: "G", u: "?" }, radio: { st: "au moins un isotope stable", ra: "tous les isotopes radioactifs" }, shellsN: "{n} couches",
+    shellsNote: "Couches occupées dans l'état fondamental de l'atome neutre (configuration électronique). En général égal à la période ; exception : le palladium (4d¹⁰ 5s⁰) n'occupe que 4 couches mais se trouve en période 5. Au-delà de Z = 103, configurations prédites par le calcul.",
+    eaNote: "Affinité électronique en phase gazeuse. Case hachurée : pas d'anion stable (affinité négative : gaz nobles, béryllium, azote, magnésium…) ou aucune donnée. ≈ : valeur estimée, prédite, ou mesure récente contestée.", rcovNote: "Rayon covalent de liaison simple (Cordero et al., 2008). Le néon, l'hélium, l'argon et le francium n'ont pas de composé permettant une mesure : valeurs estimées.", unb: "pas d'anion stable (affinité négative)",
+    massNote: "Masses atomiques standard (IUPAC/CIAAW). Les éléments sans isotope stable n'ont pas de masse atomique standard : leur case reste hachurée.", blockNote: "Bloc = type de la dernière sous-couche remplie selon la règle de Klechkowski (s, p, d ou f).", radioNote: "Le technétium (43) et le prométhium (61) sont les seuls éléments plus légers que le plomb sans isotope stable.", srcPc: "Source : PubChem (NIH), valeurs de l'énergie d'ionisation issues du NIST ; rayon de van der Waals, déduit des distances entre atomes non liés ou, pour certains éléments, calculé.",
     fit: "Vue d'ensemble", zin: "Zoomer", zout: "Dézoomer", help: "Pince à deux doigts ou touche deux fois pour zoomer ; fais glisser pour te déplacer.", fam: "Familles :", blk: "Blocs :", grp: "Groupe", per: "Période",
     noStd: "[ ] : élément sans isotope stable. Le nombre entre crochets est le nombre de masse de son isotope de référence, pas une masse atomique.", mini: "Mini-carte : touche pour aller à cet endroit" },
-  en: { prop: "Colour by:", props: { fam: "Families", en: "Electronegativity (Pauling)", ie: "First ionisation energy", rad: "Atomic radius (van der Waals)", dens: "Density", melt: "Melting point", boil: "Boiling point", year: "Year of discovery", state: "State of matter" },
-    na: "no measured value", stAt: "State at {t} °C (at 1 bar)", st: { s: "solid", l: "liquid", g: "gas", u: "unknown" }, yrAt: "Elements known in {y}", anti: "known since Antiquity", logN: "logarithmic scale",
-    src: "Values from the app's element sheets. Beyond Z = 100, properties have not been measured: those cells stay grey.", srcPc: "Source: PubChem (NIH), ionisation energies from NIST; van der Waals radius, measured between non-bonded atoms.",
+  en: { prop: "Colour by:", props: { fam: "Families", block: "s, p, d, f blocks", mass: "Atomic mass", shells: "Occupied electron shells", en: "Electronegativity (Pauling)", ie: "First ionisation energy", ea: "Electron affinity", rcov: "Covalent radius", rad: "Atomic radius (van der Waals)", dens: "Density", melt: "Melting point", boil: "Boiling point", state: "State of matter", radio: "Radioactivity", year: "Year of discovery" },
+    na: "no value", stAt: "State at {t} (at 1 atm)", st: { s: "solid", l: "liquid", g: "gas", u: "unknown" }, yrAt: "Elements known in {y}", anti: "known since Antiquity", logN: "logarithmic scale",
+    src: "Values from the app's element sheets. Data availability is assessed element by element: a hatched cell has no value; a cell with a dotted border marked ≈ has an estimated or predicted value, kept out of the colour scale unless you include it.",
+    incl: "Include estimated, predicted or disputed values", vals: "Show values", est: "estimated, predicted or disputed value (≈)", unitL: "Unit:", tIn: "Temperature", pre: "Landmarks:", preK: ["absolute zero", "melting ice", "room", "boiling water"],
+    stCnt: "{n}, {e} of them from an estimated value", stTag: { s: "S", l: "L", g: "G", u: "?" }, radio: { st: "at least one stable isotope", ra: "all isotopes radioactive" }, shellsN: "{n} shells",
+    shellsNote: "Shells occupied in the ground state of the neutral atom (electron configuration). Usually equal to the period; exception: palladium (4d¹⁰ 5s⁰) occupies only 4 shells but sits in period 5. Beyond Z = 103, configurations are predicted by calculation.",
+    eaNote: "Gas-phase electron affinity. Hatched cell: no stable anion (negative affinity: noble gases, beryllium, nitrogen, magnesium…) or no data. ≈: estimated or predicted value, or disputed recent measurement.", rcovNote: "Single-bond covalent radius (Cordero et al., 2008). Neon, helium, argon and francium have no compound allowing a measurement: estimated values.", unb: "no stable anion (negative affinity)",
+    massNote: "Standard atomic weights (IUPAC/CIAAW). Elements with no stable isotope have no standard atomic weight: their cell stays hatched.", blockNote: "Block = type of the last subshell filled according to the Madelung (Klechkowski) rule (s, p, d or f).", radioNote: "Technetium (43) and promethium (61) are the only elements lighter than lead with no stable isotope.", srcPc: "Source: PubChem (NIH), ionisation energies from NIST; van der Waals radius, deduced from distances between non-bonded atoms or, for some elements, calculated.",
     fit: "Whole table", zin: "Zoom in", zout: "Zoom out", help: "Pinch with two fingers or double-tap to zoom; drag to move around.", fam: "Families:", blk: "Blocks:", grp: "Group", per: "Period",
     noStd: "[ ]: element with no stable isotope. The number in brackets is the mass number of its reference isotope, not an atomic mass.", mini: "Mini-map: tap to go there" },
-  ar: { prop: "التلوين حسب:", props: { fam: "العائلات", en: "الكهرسلبية (بولنغ)", ie: "طاقة التأيّن الأولى", rad: "نصف القطر الذرّي (فان دير فالس)", dens: "الكتلة الحجمية", melt: "درجة الانصهار", boil: "درجة الغليان", year: "سنة الاكتشاف", state: "الحالة الفيزيائية" },
-    na: "لا قيمة مقيسة", stAt: "الحالة عند {t} °C (تحت 1 bar)", st: { s: "صلب", l: "سائل", g: "غاز", u: "غير معروف" }, yrAt: "العناصر المعروفة سنة {y}", anti: "معروفة منذ العصور القديمة", logN: "سلّم لوغاريتمي",
-    src: "قيم من بطاقات العناصر في التطبيق. بعد Z = 100 لم تُقَس الخصائص: تبقى هذه الخانات رمادية.", srcPc: "المصدر: PubChem (NIH)، وقيم طاقة التأيّن من NIST؛ نصف قطر فان دير فالس، يُقاس بين ذرّات غير مترابطة.",
+  ar: { prop: "التلوين حسب:", props: { fam: "العائلات", block: "الفئات s وp وd وf", mass: "الكتلة الذرّية", shells: "الطبقات الإلكترونية المشغولة", en: "الكهرسلبية (بولنغ)", ie: "طاقة التأيّن الأولى", ea: "الألفة الإلكترونية", rcov: "نصف القطر التساهمي", rad: "نصف القطر الذرّي (فان دير فالس)", dens: "الكتلة الحجمية", melt: "درجة الانصهار", boil: "درجة الغليان", state: "الحالة الفيزيائية", radio: "النشاط الإشعاعي", year: "سنة الاكتشاف" },
+    na: "لا قيمة", stAt: "الحالة عند {t} (تحت 1 ضغط جوي)", st: { s: "صلب", l: "سائل", g: "غاز", u: "غير معروف" }, yrAt: "العناصر المعروفة سنة {y}", anti: "معروفة منذ العصور القديمة", logN: "سلّم لوغاريتمي",
+    src: "قيم من بطاقات العناصر في التطبيق. يُقيَّم توفّر البيانات عنصرًا عنصرًا: الخانة المخطّطة لا قيمة لها؛ والخانة ذات الإطار المنقّط والمعلَّمة بـ ≈ قيمتها تقديرية أو متنبَّأ بها، وتبقى خارج سلّم الألوان ما لم تُدرِجها.",
+    incl: "إدراج القيم التقديرية والمتنبَّأ بها والمتنازَع فيها", vals: "إظهار القيم", est: "قيمة تقديرية أو متنبَّأ بها أو متنازَع فيها (≈)", unitL: "الوحدة:", tIn: "درجة الحرارة", pre: "معالم:", preK: ["الصفر المطلق", "انصهار الجليد", "حرارة الغرفة", "غليان الماء"],
+    stCnt: "{n}، منها {e} وفق قيمة تقديرية", stTag: { s: "ص", l: "س", g: "غ", u: "؟" }, radio: { st: "نظير مستقرّ واحد على الأقل", ra: "كل النظائر مشعّة" }, shellsN: "{n} طبقات",
+    shellsNote: "الطبقات المشغولة في الحالة الأساسية للذرّة المتعادلة (التوزيع الإلكتروني). تساوي الدورة عادةً؛ باستثناء البلاديوم (4d¹⁰ 5s⁰) الذي لا يشغل إلا 4 طبقات مع أنه في الدورة 5. بعد Z = 103 التوزيعات متنبَّأ بها بالحساب.",
+    eaNote: "الألفة الإلكترونية في الطور الغازي. الخانة المخطّطة: لا أيون سالب مستقرّ (ألفة سالبة: الغازات النبيلة، البيريليوم، النيتروجين، المغنيسيوم…) أو لا بيانات. ≈: قيمة تقديرية أو متنبَّأ بها، أو قياس حديث متنازَع فيه.", rcovNote: "نصف القطر التساهمي للرابطة الأحادية (Cordero وآخرون، 2008). النيون والهيليوم والأرغون والفرانسيوم ليست لها مركّبات تتيح القياس: قيم تقديرية.", unb: "لا أيون سالب مستقرّ (ألفة سالبة)",
+    massNote: "الكتل الذرّية القياسية (IUPAC/CIAAW). العناصر التي لا نظير مستقرًّا لها ليست لها كتلة ذرّية قياسية: تبقى خانتها مخطّطة.", blockNote: "الفئة = نوع آخر طبقة فرعية تُملأ وفق قاعدة كليتشكوفسكي (s أو p أو d أو f).", radioNote: "التكنيتيوم (43) والبروميثيوم (61) هما العنصران الوحيدان الأخفّ من الرصاص بلا نظير مستقرّ.", srcPc: "المصدر: PubChem (NIH)، وقيم طاقة التأيّن من NIST؛ نصف قطر فان دير فالس، يُستنتَج من المسافات بين ذرّات غير مترابطة أو يُحسَب لبعض العناصر.",
     fit: "الجدول كاملًا", zin: "تكبير", zout: "تصغير", help: "قرّب بإصبعين أو المس مرّتين للتكبير؛ اسحب للتنقّل.", fam: "العائلات:", blk: "الفئات:", grp: "المجموعة", per: "الدورة",
     noStd: "[ ]: عنصر بلا نظير مستقرّ. العدد بين المعقوفين هو العدد الكتلي لنظيره المرجعي، وليس كتلة ذرّية.", mini: "خريطة مصغّرة: المس للانتقال إلى هذا الموضع" },
 };
-// Données PubChem Periodic Table (NIH, domaine public), récupérées le 25 sept. 2023 (paquet periodic-table-data 1.1.1, licence MIT) :
-// énergie de première ionisation (eV, valeurs NIST) et rayon de van der Waals (pm). null : pas de valeur.
-// Énergies de première ionisation (eV) : NIST Atomic Spectra Database (valeurs vérifiées en décembre 2026).
-const IE1 = [13.598,24.587,5.392,9.323,8.298,11.26,14.534,13.618,17.423,21.565,5.139,7.646,5.986,8.152,10.487,10.36,12.968,15.76,4.341,6.113,6.561,6.828,6.746,6.767,7.434,7.902,7.881,7.64,7.726,9.394,5.999,7.9,9.815,9.752,11.814,14,4.177,5.695,6.217,6.634,6.759,7.092,7.119,7.361,7.459,8.337,7.576,8.994,5.786,7.344,8.64,9.01,10.451,12.13,3.894,5.212,5.577,5.539,5.464,5.525,5.582,5.644,5.67,6.15,5.864,5.939,6.022,6.108,6.184,6.254,5.426,6.825,7.55,7.864,7.834,8.438,8.967,9,9.226,10.438,6.108,7.417,7.289,8.417,9.318,10.745,4.073,5.279,5.38,6.307,5.89,6.194,6.266,6.026,5.993,6.02,6.198,6.3,6.368,6.5,6.58,6.65,4.96,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null];
-const RVDW = [120,140,182,153,192,170,155,152,135,154,227,173,184,210,180,180,175,188,275,231,211,187,179,189,197,194,192,163,140,139,187,211,185,190,183,202,303,249,219,186,207,209,209,207,195,202,172,158,193,217,206,206,198,216,343,268,240,235,239,229,236,229,233,237,221,229,216,235,227,242,221,212,217,210,217,216,202,209,166,209,196,202,207,197,202,220,348,283,260,237,243,240,221,243,244,245,244,245,245,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null];
-// Tendances : couleurs calculées à partir des valeurs des fiches (ELDATA) ; au-delà de Z = 100, valeurs non mesurées non affichées
-const PT_PROPS = { ie: { arr: () => IE1, unit: "eV" }, rad: { arr: () => RVDW, unit: "pm" }, en: { k: 4, unit: "" }, dens: { k: 3, unit: "g/cm³", log: true }, melt: { k: 1, unit: "°C" }, boil: { k: 2, unit: "°C" }, year: { k: 6, unit: "" } };
-const ptVal = (z, p) => { const D = PT_PROPS[p]; if (D.arr) { const a = D.arr()[z - 1]; return a == null ? null : a; } const v = ELDATA[z - 1][D.k]; if (v == null || (p !== "year" && p !== "en" && z > 100)) return null; return p === "dens" ? Math.max(v, 0.00009) : v; };
-const VIR = [[68, 1, 84], [59, 82, 139], [33, 145, 140], [94, 201, 98], [253, 231, 37]];
-const viridis = (t) => { t = Math.max(0, Math.min(1, t)) * 4; const i = Math.min(3, Math.floor(t)), f = t - i, a = VIR[i], b = VIR[i + 1]; return `rgb(${a.map((x, k) => Math.round(x + (b[k] - x) * f)).join(",")})`; };
+/* Registre des propriétés du tableau périodique : chaque mode de coloration déclare d'où vient sa valeur (val),
+   son unité, son échelle (log) et le statut de chaque valeur, élément par élément (st : "m" mesuré, "e" estimé,
+   "p" prédit, "o" modèle). Ajouter une propriété = ajouter une entrée ici, avec des données sourcées. */
+const shellsOf = (z) => Math.max(...subshellsFor(z).filter((x) => x.count > 0).map((x) => x.n));
+const PT_PROPS = {
+  mass: { val: (z) => (NO_STD_W(z) ? null : ELDATA[z - 1][0]), unit: "u", st: () => "m", note: "massNote" },
+  shells: { val: shellsOf, unit: "", st: (z) => (isConfigPredicted(z) ? "p" : "m"), discrete: true, note: "shellsNote" },
+  en: { val: (z) => ELDATA[z - 1][4], unit: "", st: (z) => dataStatus(z, "en") },
+  ie: { val: (z) => IE1[z - 1], unit: "eV", st: () => "m", pc: true },
+  rad: { val: (z) => RVDW[z - 1], unit: "pm", st: (z) => dataStatus(z, "rad"), pc: true },
+  rcov: { val: (z) => RCOV[z - 1], unit: "pm", st: (z) => dataStatus(z, "rcov"), note: "rcovNote", own: true },
+  ea: { val: (z) => EA[z - 1], unit: "eV", st: (z) => dataStatus(z, "ea"), note: "eaNote", own: true },
+  dens: { val: (z) => { const v = ELDATA[z - 1][3]; return v == null ? null : Math.max(v, 0.00009); }, unit: "g/cm³", log: true, st: (z) => dataStatus(z, "dens") },
+  melt: { val: (z) => ELDATA[z - 1][1], unit: "°C", st: (z) => dataStatus(z, "melt") },
+  boil: { val: (z) => ELDATA[z - 1][2], unit: "°C", st: () => "m" },
+  year: { val: (z) => ELDATA[z - 1][6], unit: "", st: () => "m" },
+};
+const ptVal = (z, p) => { const D = PT_PROPS[p]; if (!D) return null; const v = D.val(z); return v == null ? null : v; };
+const ptSt = (z, p) => (PT_PROPS[p] ? PT_PROPS[p].st(z) : "m");
+const ptEst = (st) => st === "e" || st === "p" || st === "c";
 const PT_STATE_C = { s: "#7f93b8", l: "#2f9bff", g: "#ffc94d", u: "#2a3350" };
+const PT_BLOCK_C = { s: "#e8655a", p: "#f2b519", d: "#3fa7f5", f: "#9b7bf0" }, PT_RADIO_C = { st: "#5fbf8f", ra: "#c9a44c" };
 // sous 1 bar : He reste liquide jusqu'au zéro absolu ; un élément sans fusion connue mais avec un point de sublimation (C) passe du solide au gaz ;
-// Fr : ni fusion ni ébullition mesurées → état inconnu
-const ptState = (z, t) => { const [, m, b] = ELDATA[z - 1]; if (z > 100) return "u"; if (b != null && t >= b) return "g";
+// Fr : ni fusion ni ébullition mesurées → état inconnu. Aucun état n'est attribué sans donnée : sans température de fusion
+// ni d'ébullition, l'état reste « inconnu » (éléments 104 et au-delà, francium).
+const ptState = (z, t) => { const [, m, b] = ELDATA[z - 1]; if (b != null && t >= b) return "g";
   if (m != null) return t < m ? "s" : b != null ? "l" : "u"; if (b == null) return "u"; return z === 2 ? "l" : "s"; };
+// l'état repose-t-il sur une valeur estimée (température de fusion estimée) ?
+const ptStateEst = (z, t) => { const k = ptState(z, t); if (k === "u" || k === "g") return false; return ptEst(dataStatus(z, "melt")); };
 const PT = { cell: 46, gap: 4, lab: 20, sp: 14, pad: 2 };
 PT.W = PT.lab + 18 * PT.cell + 18 * PT.gap + 2 * PT.pad;
 PT.H = PT.lab + 9 * PT.cell + PT.sp + 10 * PT.gap + 2 * PT.pad;
@@ -1999,17 +1925,28 @@ function PeriodicTable({ Z, onPick, lang }) {
   const [lvl, setLvl] = useState(2), [zoomed, setZoomed] = useState(false);
   const [fam, setFam] = useState(null), [blk, setBlk] = useState(null);
   const [prop, setProp] = useState("fam"), [tC, setTC] = useState(25), [yr, setYr] = useState(2026);
-  const range = useMemo(() => { if (!PT_PROPS[prop]) return null; const v = ELEMENTS.map((_, i) => ptVal(i + 1, prop)).filter((x) => x != null), f = PT_PROPS[prop].log ? Math.log10 : (x) => x;
-    return { lo: Math.min(...v), hi: Math.max(...v), f, t: (x) => (f(x) - f(Math.min(...v))) / ((f(Math.max(...v)) - f(Math.min(...v))) || 1) }; }, [prop]);
+  const [incl, setIncl] = useState(false), [vals, setVals] = useState(false), [tu, setTu] = useState("C");
+  // échelle de couleurs : valeurs mesurées (et modèles) seulement, sauf si l'utilisateur inclut estimations et prédictions
+  const range = useMemo(() => { if (!PT_PROPS[prop]) return null;
+    return makeScale(ELEMENTS.map((_, i) => { const z = i + 1, v = ptVal(z, prop); return v != null && (incl || !ptEst(ptSt(z, prop))) ? v : null; }), { log: !!PT_PROPS[prop].log }); }, [prop, incl]);
+  const tShow = (c) => { const v = tu === "K" ? cToK(c) : tu === "F" ? cToF(c) : c, r = Math.round(v * 100) / 100; return (lang === "en" ? String(r) : String(r).replace(".", ",")) + (tu === "K" ? " K" : " °" + tu); };
+  const tFrom = (x) => (tu === "K" ? kToC(x) : tu === "F" ? fToC(x) : x);
+  const tTo = (c) => Math.round((tu === "K" ? cToK(c) : tu === "F" ? cToF(c) : c) * 100) / 100;
   // couleur (et couleur du texte) d'une case selon le mode choisi
   const paint = (z) => {
-    if (prop === "state") { const st = ptState(z, tC); return { c: PT_STATE_C[st], dark: st === "g", na: st === "u" }; }
+    if (prop === "state") { const st = ptState(z, tC); return { c: PT_STATE_C[st], dark: st === "g", na: st === "u", est: ptStateEst(z, tC), tag: T.stTag[st] }; }
+    if (prop === "block") { const b = blockOf(z); return { c: PT_BLOCK_C[b], dark: b === "p", tag: b }; }
+    if (prop === "radio") { const r = isRadio(z) ? "ra" : "st"; return { c: PT_RADIO_C[r], dark: true, tag: r === "ra" ? "☢" : "" }; }
     if (!range) return { c: CATS[catOf(z)].c };
     const v = ptVal(z, prop); if (v == null) return prop === "year" ? { c: "#c9a44c", dark: true } : { c: "#2a3350", na: true };
-    const t = range.t(v); return { c: viridis(t), dark: t > 0.62 };
+    const est = ptEst(ptSt(z, prop)); if (est && !incl) return { c: "#3a4468", est: true };
+    const t = range.t(v); return { c: viridis(t), dark: t > 0.62, est };
   };
-  const fmtV = (z) => { if (!PT_PROPS[prop]) return ""; const v = ptVal(z, prop); if (v == null) return prop === "year" ? T.anti : T.na; const u = PT_PROPS[prop].unit;
-    const t = prop === "dens" && v < 0.01 ? v.toExponential(1) : prop === "year" ? String(v) : (+v.toPrecision(4)).toString(); return (lang === "en" ? t : t.replace(".", ",")) + (u ? " " + u : ""); };
+  // valeur courte affichée dans la case (option « Afficher les valeurs ») : 3 chiffres significatifs, sans unité
+  const shortV = (z) => { const v = ptVal(z, prop); if (v == null) return ""; const t = prop === "year" || prop === "shells" ? String(v) : v < 0.01 ? v.toExponential(0) : String(+v.toPrecision(3)); return (ptEst(ptSt(z, prop)) ? "≈" : "") + (lang === "en" ? t : t.replace(".", ",")); };
+  const fmtV = (z) => { if (!PT_PROPS[prop]) return ""; const v = ptVal(z, prop); if (v == null) return prop === "year" ? T.anti : prop === "ea" && EA_S[z - 1] === "u" ? T.unb : T.na; const u = PT_PROPS[prop].unit;
+    const t = prop === "dens" && v < 0.01 ? v.toExponential(1) : prop === "year" ? String(v) : (+v.toPrecision(4)).toString(), st = ptSt(z, prop);
+    return (st === "e" || st === "p" ? "≈ " : "") + (lang === "en" ? t : t.replace(".", ",")) + (u ? " " + u : "") + (st === "e" || st === "p" ? " (" + (STATUS_TXT[lang] || STATUS_TXT.fr)[st] + ")" : ""); };
   const maxH = () => { const fs = outer.current && outer.current.closest(".cq-fs-on"); return (window.innerHeight || 700) * (fs ? 0.8 : 0.62); };
   const apply = () => {
     const v = V.current, o = outer.current, i = inner.current; if (!o || !i) return;
@@ -2066,20 +2003,23 @@ function PeriodicTable({ Z, onPick, lang }) {
         <span className="cq-pt-help">{T.help}</span>
       </div>
       <div ref={outer} className={"cq-pt-view pt-l" + lvl + (zoomed ? " is-zoomed" : "")} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={up} onClickCapture={clickCap}>
-        <div ref={inner} className="cq-ptable" dir="ltr">
+        <div ref={inner} className={"cq-ptable" + (vals && range ? " cq-pt-vals" : "")} dir="ltr">
           {Array.from({ length: 18 }, (_, c) => <span key={"g" + c} className="cq-pt-lab" style={{ gridRow: 1, gridColumn: c + 2 }} title={T.grp + " " + (c + 1)}>{c + 1}</span>)}
           {Array.from({ length: 7 }, (_, r) => <span key={"p" + r} className="cq-pt-lab" style={{ gridRow: r + 2, gridColumn: 1 }} title={T.per + " " + (r + 1)}>{r + 1}</span>)}
           <span className="cq-pt-fref" style={{ gridRow: 7, gridColumn: 4 }} dir="ltr">57–71</span>
           <span className="cq-pt-fref" style={{ gridRow: 8, gridColumn: 4 }} dir="ltr">89–103</span>
           {ELEMENTS.map((el, i) => {
             const z = i + 1, pos = gridPos(z); if (!pos) return null;
-            const active = z === Z, mt = massTxt(z, lang), pc = paint(z), extra = prop === "fam" ? "" : " · " + (prop === "state" ? T.st[ptState(z, tC)] : fmtV(z));
+            const active = z === Z, mt = massTxt(z, lang), pc = paint(z), extra = prop === "fam" ? "" : " · " + (prop === "state" ? T.st[ptState(z, tC)] + (ptStateEst(z, tC) ? " (" + (STATUS_TXT[lang] || STATUS_TXT.fr).e + ")" : "") : prop === "block" ? T.blk + " " + blockOf(z) : prop === "radio" ? T.radio[isRadio(z) ? "ra" : "st"] : fmtV(z));
             return (
-              <button key={z} data-z={z} onClick={() => onPick(z)} className={"cq-cell" + (active ? " is-active" : "") + (dim(z) ? " is-dim" : "") + (prop !== "fam" ? " is-heat" : "") + (pc.dark ? " is-light" : "") + (pc.na ? " is-na" : "")}
+              <button key={z} data-z={z} onClick={() => onPick(z)} className={"cq-cell" + (active ? " is-active" : "") + (dim(z) ? " is-dim" : "") + (prop !== "fam" ? " is-heat" : "") + (pc.dark ? " is-light" : "") + (pc.na ? " is-na" : "") + (pc.est ? " is-est" : "")}
                       style={{ gridRow: ptRow(pos.r), gridColumn: pos.c + 1, "--cc": pc.c }}
                       title={`${NM(z, lang)} (Z=${z}) · ${mt}${NO_STD_W(z) ? "" : " u"}${extra}`} aria-label={`${z} ${mt} ${el[0]} ${NM(z, lang)}${extra}`} aria-pressed={active}>
                 <div className="cq-cell-head"><span className="cq-cell-z">{z}</span>{" "}<span className="cq-cell-mass">{mt}</span></div>{" "}
                 <span className="cq-cell-sym">{el[0]}</span>
+                {vals && range && <span className="cq-cell-val" dir="ltr">{shortV(z)}</span>}
+                {pc.tag && prop !== "radio" ? <span className="cq-cell-tag" aria-hidden="true">{(pc.est ? "≈" : "") + pc.tag}</span>
+                  : pc.est && !(vals && range) && <span className="cq-cell-est" aria-hidden="true">≈</span>}
                 {isRadio(z) && <span className="cq-cell-radio" aria-hidden="true">☢</span>}
               </button>
             );
@@ -2092,15 +2032,28 @@ function PeriodicTable({ Z, onPick, lang }) {
       </div>
       <div className="cq-pt-prop"><label className="cq-orb-lab" htmlFor="cq-pt-prop">{T.prop}</label>
         <select id="cq-pt-prop" value={prop} onChange={(e) => setProp(e.target.value)}>{Object.entries(T.props).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
-      {prop === "state" && <div className="cq-pt-slider"><label htmlFor="cq-pt-t">{T.stAt.replace("{t}", tC)}</label>
-        <input id="cq-pt-t" type="range" min="-273" max="4000" step="1" value={tC} onChange={(e) => setTC(+e.target.value)} />
-        <div className="cq-legend">{["s", "l", "g", "u"].map((k) => <span key={k} className="cq-leg-item"><i style={{ background: PT_STATE_C[k] }} />{T.st[k]} ({ELEMENTS.filter((_, i) => ptState(i + 1, tC) === k).length})</span>)}</div></div>}
+      {range && <div className="cq-pt-opts">
+        <label className="cq-pt-chk"><input type="checkbox" checked={vals} onChange={(e) => setVals(e.target.checked)} /> {T.vals}</label>
+        {ELEMENTS.some((_, i) => ptVal(i + 1, prop) != null && ptEst(ptSt(i + 1, prop))) && <label className="cq-pt-chk"><input type="checkbox" checked={incl} onChange={(e) => setIncl(e.target.checked)} /> {T.incl}</label>}
+      </div>}
+      {prop === "state" && <div className="cq-pt-slider">
+        <div className="cq-pt-trow"><label htmlFor="cq-pt-t">{T.stAt.split("{t}")[0]}<bdi dir="ltr">{tShow(tC)}</bdi>{T.stAt.split("{t}")[1]}</label>
+          <span className="cq-pt-units" role="group" aria-label={T.unitL}>{["C", "K", "F"].map((u) => <button key={u} type="button" className={"cq-leg-item" + (tu === u ? " on" : "")} aria-pressed={tu === u} onClick={() => setTu(u)} dir="ltr">{u === "K" ? "K" : "°" + u}</button>)}</span></div>
+        <input id="cq-pt-t" dir="ltr" type="range" min="-273.15" max="4000" step="0.05" value={tC} onChange={(e) => setTC(+e.target.value)} />
+        <div className="cq-pt-trow"><label className="cq-pt-tin">{T.tIn} <input type="number" inputMode="decimal" step="any" value={tTo(tC)} min={tTo(-273.15)} max={tTo(4000)} onChange={(e) => { const x = parseFloat(e.target.value); if (Number.isFinite(x)) setTC(Math.max(-273.15, Math.min(4000, tFrom(x)))); }} dir="ltr" /> <span dir="ltr">{tu === "K" ? "K" : "°" + tu}</span></label></div>
+        <div className="cq-legend"><span className="cq-orb-lab">{T.pre}</span>{[-273.15, 0, 25, 100].map((c, i) => <button key={c} type="button" className={"cq-leg-item" + (tC === c ? " on" : "")} aria-pressed={tC === c} onClick={() => setTC(c)}>{T.preK[i]}</button>)}</div>
+        <div className="cq-legend">{["s", "l", "g", "u"].map((k) => { const zs = ELEMENTS.map((_, i) => i + 1).filter((z) => ptState(z, tC) === k), e = zs.filter((z) => ptStateEst(z, tC)).length;
+          return <span key={k} className="cq-leg-item"><i style={{ background: PT_STATE_C[k] }} /><b className="cq-leg-tag">{T.stTag[k]}</b> {T.st[k]} ({e ? T.stCnt.replace("{n}", zs.length).replace("{e}", e) : zs.length})</span>; })}</div></div>}
+      {prop === "block" && <div className="cq-pt-scale"><div className="cq-legend">{["s", "p", "d", "f"].map((b) => <span key={b} className="cq-leg-item"><i style={{ background: PT_BLOCK_C[b] }} /><b dir="ltr">{b}</b> ({ELEMENTS.filter((_, i) => blockOf(i + 1) === b).length})</span>)}</div><p className="cq-pt-note">{T.blockNote}</p></div>}
+      {prop === "radio" && <div className="cq-pt-scale"><div className="cq-legend">{["st", "ra"].map((r) => <span key={r} className="cq-leg-item"><i style={{ background: PT_RADIO_C[r] }} />{r === "ra" ? "☢ " : ""}{T.radio[r]} ({ELEMENTS.filter((_, i) => isRadio(i + 1) === (r === "ra")).length})</span>)}</div><p className="cq-pt-note">{T.radioNote}</p></div>}
       {range && <div className="cq-pt-scale">
         {prop === "year" && <><label htmlFor="cq-pt-y">{T.yrAt.replace("{y}", yr)}</label><input id="cq-pt-y" type="range" min="1600" max="2026" step="1" value={yr} onChange={(e) => setYr(+e.target.value)} /></>}
         <div className="cq-pt-grad" style={{ background: `linear-gradient(90deg,${[0, 0.25, 0.5, 0.75, 1].map(viridis).join(",")})` }} />
         <div className="cq-pt-ends" dir="ltr"><span>{(+range.lo.toPrecision(3)).toString().replace(".", lang === "en" ? "." : ",")} {PT_PROPS[prop].unit}</span>{PT_PROPS[prop].log && <em>{T.logN}</em>}<span>{(+range.hi.toPrecision(4)).toString().replace(".", lang === "en" ? "." : ",")} {PT_PROPS[prop].unit}</span></div>
-        <div className="cq-legend"><span className="cq-leg-item"><i style={{ background: prop === "year" ? "#c9a44c" : "#2a3350" }} />{prop === "year" ? T.anti : T.na}</span></div>
-        <p className="cq-pt-note">{PT_PROPS[prop].arr ? T.srcPc : T.src}</p>
+        <div className="cq-legend"><span className="cq-leg-item"><i className={prop === "year" ? "" : "cq-leg-na"} style={prop === "year" ? { background: "#c9a44c" } : undefined} />{prop === "year" ? T.anti : T.na}</span>
+          {ELEMENTS.some((_, i) => ptVal(i + 1, prop) != null && ptEst(ptSt(i + 1, prop))) && <span className="cq-leg-item"><i className="cq-leg-est" />{T.est}</span>}</div>
+        {PT_PROPS[prop].note && <p className="cq-pt-note">{T[PT_PROPS[prop].note]}</p>}
+        {!PT_PROPS[prop].own && <p className="cq-pt-note">{PT_PROPS[prop].pc ? T.srcPc : T.src}</p>}
       </div>}
       {prop === "fam" && <div className="cq-legend">
         <span className="cq-orb-lab">{T.fam}</span>
@@ -4007,9 +3960,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "126";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "131";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.27";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.28-dev.5";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -5163,7 +5116,7 @@ function NucleusBuilder({ L, lang, onLoad, init, onReact }) {
     const tm = setTimeout(() => carnetAdd("nucs", { k: Z + "-" + N, z: Z, n: N, s: st.k }), 1500);
     return () => clearTimeout(tm);
   }, [Z, N, st.k]);
-  const B = st.B || 0, dm = B / 931.494;
+  const B = st.B || 0, dm = B / U_MEV;
   const mass = Z * M_P + N * M_N - dm;
   const fm = (x, d) => x.toFixed(d).replace(".", lang === "en" ? "." : ",");
   const sym = Z >= 1 ? ELEMENTS[Z - 1][0] : "n";
@@ -5613,7 +5566,7 @@ function ChainLab({ L, lang }) {
         <span><b>{shown}</b><i>{L.chGen}</i></span>
         <span><b>{big(last)}</b><i>{L.chFisGen}</i></span>
         <span><b>{big(totShown)}</b><i>{L.chFisTot}</i></span>
-        <span><b>{fmtBig(totShown * 200, lang)} MeV</b><i>{L.chEnergy} (≈ {fmtSci(totShown * 200 * 1.602e-13, lang)} J)</i></span>
+        <span><b>{fmtBig(totShown * 200, lang)} MeV</b><i>{L.chEnergy} (≈ {fmtSci(totShown * 200 * MEV_J, lang)} J)</i></span>
       </div>
       <div className="cq-rx-row">
         <button type="button" className="cq-anim-btn" disabled={!done} onClick={() => setGhosts((g) => [...g.slice(-2), { F: run.F, k: pr.k }])}>{L.chKeep}</button>
@@ -5867,7 +5820,7 @@ function ReactorBench({ L, lang, onLoad, init, onBuild }) {
       </div>
       {Q !== null && outIds.length > 0 && (
         <p className="cq-nrg-big" dir="ltr"><b>{measured ? "" : "≈ "}{Q >= 0 ? "+" : "−"}{fmtMeV(Math.abs(Q), lang)} MeV</b>
-          <span> · Δm = {(Math.abs(Q) / 931.494).toFixed(4).replace(".", lang === "en" ? "." : ",")} u</span></p>
+          <span> · Δm = {(Math.abs(Q) / U_MEV).toFixed(4).replace(".", lang === "en" ? "." : ",")} u</span></p>
       )}
       {Q !== null && outIds.length > 0 && <p className="cq-nz-txt">{Q >= 0 ? L.rxEmc2 : L.rxEmc2Endo}</p>}
       {hl && <p className="cq-nz-txt"><b>{L.halfLife || "Demi-vie"}{lang === "fr" ? " :" : ":"}</b> {tx(hl)}</p>}
@@ -6905,12 +6858,12 @@ function KnArrhenius({ T: X, lang }) {
 }
 function KnOrder({ T: X, lang }) {
   const [o, setO] = useState(1), [c0, setC0] = useState(1), [k, setK] = useState(0.1);
-  const conc = (t) => (o === 0 ? Math.max(0, c0 - k * t) : o === 1 ? c0 * Math.exp(-k * t) : c0 / (1 + k * c0 * t));
-  const half = o === 0 ? c0 / (2 * k) : o === 1 ? Math.LN2 / k : 1 / (k * c0);
+  const conc = (t) => concentration(o, c0, k, t);
+  const half = halfTime(o, c0, k);
   const tMax = 60, xs = (t) => 34 + (t / tMax) * 290, ys = (c) => 130 - (c / 2) * 115;
   const pts = Array.from({ length: 121 }, (_, i) => { const t = (i / 120) * tMax; return `${xs(t)},${ys(conc(t))}`; }).join(" ");
   const cl = lang === "fr" ? " :" : ":";
-  const v0 = o === 0 ? k : o === 1 ? k * c0 : k * c0 * c0;
+  const v0 = initialRate(o, c0, k);
   const law = o === 0 ? "v = k" : o === 1 ? "v = k·[A]" : "v = k·[A]²";
   const halves = []; if (o === 1) for (let i = 1; i <= 4; i++) if (half * i <= tMax) halves.push(half * i);
   return (<>
@@ -12697,8 +12650,8 @@ function RutherfordLab({ L, lang }) {
 }
 
 /* ===================== Enquête : pourquoi l'hydrogène n'émet-il que certaines couleurs ? (Bohr, 1913) ===================== */
-const BH_E = (n) => -13.6057 / (n * n);                     // niveaux d'énergie de l'hydrogène (eV)
-const BH_LAM = (a, b) => 1239.84 / Math.abs(BH_E(a) - BH_E(b));   // longueur d'onde du photon (nm)
+const BH_E = (n) => bohrEnergy(n);                 // niveaux d'énergie de l'hydrogène (eV), modèle de Bohr (engines/hydrogen.js)
+const BH_LAM = (a, b) => transitionWavelength(a, b);   // longueur d'onde du photon dans le vide (nm)
 const BALMER = [[3, 2], [4, 2], [5, 2], [6, 2]];
 function lamColor(l) {   // couleur approchée d'une lumière visible
   let r = 0, g = 0, b = 0;
@@ -13084,10 +13037,7 @@ function WhatIfLab({ L, lang }) {
 /* ===================== Orbitales de l'hydrogène : calcul exact de l'équation de Schrödinger ===================== */
 // ψnlm = Rnl(r)·Ylm(θ,φ). La densité |ψ|² des états (n, l, m) ne dépend pas de φ : une coupe dans un plan contenant l'axe z suffit.
 // Unités : rayon de Bohr a0 = 52,9 pm. Les constantes de normalisation se simplifient (on rapporte tout au maximum).
-const hLag = (k, a, x) => { if (k === 0) return 1; let p0 = 1, p1 = 1 + a - x; for (let j = 1; j < k; j++) { const p2 = ((2 * j + 1 + a - x) * p1 - (j + a) * p0) / (j + 1); p0 = p1; p1 = p2; } return p1; };
-const hLeg = (l, m, x) => { let pmm = 1; const sx = Math.sqrt(Math.max(0, 1 - x * x)); for (let i = 1; i <= m; i++) pmm *= -(2 * i - 1) * sx; if (l === m) return pmm;
-  let p1 = x * (2 * m + 1) * pmm; if (l === m + 1) return p1; let p0 = pmm; for (let ll = m + 2; ll <= l; ll++) { const p2 = ((2 * ll - 1) * x * p1 - (ll + m - 1) * p0) / (ll - m); p0 = p1; p1 = p2; } return p1; };
-const hR = (n, l, r) => { const rho = (2 * r) / n; return Math.exp(-rho / 2) * Math.pow(rho, l) * hLag(n - l - 1, 2 * l + 1, rho); };
+const hLeg = legendre, hR = radialShape;   // engines/hydrogen.js
 const HO_TXT = {
   fr: { tab: "Schrödinger", intro: "Les orbitales de l'atome d'hydrogène, calculées exactement à partir de l'équation de Schrödinger (1926). L'image montre où l'électron a des chances de se trouver : plus c'est clair, plus la probabilité est grande.",
     n: "Couche n", l: "Sous-couche l", m: "Nombre m", slice: "Coupe dans un plan qui contient l'axe z (la densité est la même tout autour de cet axe).", gamma: "Luminosité proportionnelle à la racine carrée de la densité, pour voir aussi les zones faibles.",
@@ -13115,7 +13065,7 @@ const HO_TXT = {
 const hoReal = (l, m) => (l === 0 ? "s" : l === 1 ? ["pz", "px"][m] : l === 2 ? ["dz²", "dxz", "dx²−y²"][m] : "f (m=" + m + ")");
 // tirage au sort de positions selon |ψ|², ψ réelle = R(r)·P_l^m(cos θ)·cos(mφ) ; renvoie positions (z vertical → y de la scène) et couleurs (signe)
 function hoSample(n, l, m, ext, N) {
-  const psi = (x, y, z) => { const r = Math.hypot(x, y, z) || 1e-9; return hR(n, l, r) * hLeg(l, m, z / r) * Math.cos(m * Math.atan2(y, x)); };
+  const psi = (x, y, z) => realPsi(n, l, m, x, y, z);
   let mx = 0; const G = 34; for (let i = 0; i < G; i++) for (let j = 0; j < G; j++) for (let k = 0; k < G; k++) { const v = psi(((i + 0.5) / G * 2 - 1) * ext, ((j + 0.5) / G * 2 - 1) * ext, ((k + 0.5) / G * 2 - 1) * ext); if (v * v > mx) mx = v * v; }
   mx *= 1.15; const pos = [], col = []; let tries = 0; const lim = N * 400;
   while (pos.length < N * 3 && tries < lim) { tries++; const x = (Math.random() * 2 - 1) * ext, y = (Math.random() * 2 - 1) * ext, z = (Math.random() * 2 - 1) * ext, v = psi(x, y, z);
@@ -13168,7 +13118,7 @@ function HydrogenOrbitals({ lang }) {
       </div>
       <p className="cq-nrg-src">{T.scale.replace("{w}", fmt(+(2 * ext).toFixed(0)))} · {T.unit}</p>
       <p className="cq-nz-txt">{T.nodes.replace("{r}", n - l - 1).replace("{a}", l)}</p>
-      <p className="cq-nz-txt" dir="auto">{T.energy.replace("{e}", "−" + fmt(+(13.6 / (n * n)).toFixed(2)))}</p>
+      <p className="cq-nz-txt" dir="auto">{T.energy.replace("{e}", "−" + fmt(+ionizationEnergy(n).toFixed(2)))}</p>
       <h4 className="cq-bc-h">{T.radial}</h4>
       <svg viewBox="0 0 320 130" className="cq-bc-svg" role="img" aria-label={T.radial}>
         <line x1="10" y1="110" x2="312" y2="110" stroke="#ffffff40" />
@@ -13176,7 +13126,7 @@ function HydrogenOrbitals({ lang }) {
         <line x1={10 + (rad.pk / rad.rm) * 300} x2={10 + (rad.pk / rad.rm) * 300} y1="14" y2="110" stroke="#6fe3ff" strokeDasharray="3 3" />
         <text x="10" y="125" fontSize="10" fill="#9fb0d6">0</text><text x="312" y="125" fontSize="10" fill="#9fb0d6" textAnchor="end">{rad.rm} a₀</text>
       </svg>
-      <p className="cq-nz-txt">{T.peak.replace("{r}", fmt(+rad.pk.toFixed(1))).replace("{pm}", Math.round(rad.pk * 52.9))}</p>
+      <p className="cq-nz-txt">{T.peak.replace("{r}", fmt(+rad.pk.toFixed(1))).replace("{pm}", Math.round(rad.pk * A0_PM))}</p>
       <p className="cq-nrg-src">{T.slice} {T.gamma}</p>
       <p className="cq-nrg-src">{T.approx}</p>
     </div>
@@ -13823,10 +13773,10 @@ const spcRGB = (nm) => { let r = 0, g = 0, b = 0;
   const f = nm < 420 ? 0.3 + 0.7 * (nm - 380) / 40 : nm > 700 ? 0.3 + 0.7 * (750 - nm) / 50 : 1;
   const c = (x) => Math.round(255 * Math.pow(Math.max(0, x * f), 0.8));
   return `rgb(${c(r)},${c(g)},${c(b)})`; };
-// hydrogène, modèle de Bohr : E_n = −E_i / n², avec E_i = 13,598433 eV (énergie d'ionisation mesurée, NIST) ; λ (vide) = hc / ΔE
-const SPC_EI = 13.598433, SPC_HC = 1239.841984;
+// hydrogène, modèle de Bohr avec masse réduite : E_n = −E_i / n² ; λ (vide) = hc / ΔE (engines/hydrogen.js)
+const SPC_EI = ionizationEnergy(1);
 const spcY = (n) => (n === 1 ? 160 : 10 + 110 * (1 / (n * n)) / (1 / 4));   // n = 1 en bas (axe coupé), n ≥ 2 à l'échelle
-const spcBohr = (n) => SPC_HC / (SPC_EI * (1 / 4 - 1 / (n * n)));   // nm, transition n → 2 (série de Balmer)
+const spcBohr = (n) => transitionWavelength(n, 2);   // nm, transition n → 2 (série de Balmer)
 const SPC_TXT = {
   fr: { tab: "Spectres", intro: "Chaque élément, chauffé ou traversé par une décharge électrique, émet de la lumière à des longueurs d'onde bien précises : ses raies. Cette « signature » permet de reconnaître un élément à distance, jusque dans les étoiles.",
     white: "Lumière blanche (spectre continu)", emis: "Spectre d'émission", lines: "raies visibles", strong: "Raie la plus intense", tap: "Touche une raie pour lire sa longueur d'onde.", wl: "Longueur d'onde", inten: "intensité relative",
@@ -13871,6 +13821,343 @@ function SpecStrip({ z, onPick, pick, h = 46, white }) {
       {ticks.map((t) => <g key={t}><line x1={x(t)} x2={x(t)} y1={h} y2={h + 4} stroke="#9fb0c8" /><text x={Math.min(W - 12, x(t))} y={h + 14} fontSize="10" fill="#9fb0c8" textAnchor="middle">{t}</text></g>)}
     </svg>);
 }
+/* ===== Module « Tendances périodiques » (Periodic Explorer, phase 2) =====
+   Une propriété, une période ou un groupe : graphique des valeurs, tendance générale expliquée à trois niveaux,
+   exceptions détectées automatiquement dans les données et expliquées quand l'explication est établie.
+   Les tendances sont présentées comme des tendances, jamais comme des lois sans exception. */
+const TR_PERIODS = { 2: [3, 4, 5, 6, 7, 8, 9, 10], 3: [11, 12, 13, 14, 15, 16, 17, 18], 4: [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36], 5: [37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54], 6: [55, 56, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86] };
+const TR_GROUPS = { 1: [3, 11, 19, 37, 55], 2: [4, 12, 20, 38, 56], 13: [5, 13, 31, 49, 81], 14: [6, 14, 32, 50, 82], 15: [7, 15, 33, 51, 83], 16: [8, 16, 34, 52, 84], 17: [9, 17, 35, 53, 85], 18: [2, 10, 18, 36, 54, 86] };
+const trZeff = (z) => slaterZeffOuter(z, subshellsFor(z));
+const TR_PROPS = {
+  rcov: { val: (z) => RCOV[z - 1], st: (z) => dataStatus(z, "rcov"), unit: "pm", dir: { period: -1, group: 1 } },
+  ie: { val: (z) => IE1[z - 1], st: () => "m", unit: "eV", dir: { period: 1, group: -1 } },
+  en: { val: (z) => ELDATA[z - 1][4], st: () => "m", unit: "", dir: { period: 1, group: -1 } },
+  ea: { val: (z) => EA[z - 1], st: (z) => dataStatus(z, "ea"), unit: "eV", dir: { period: 1, group: -1 } },
+  zeff: { val: trZeff, st: () => "m", unit: "", dir: { period: 1, group: 0 } },
+};
+// explications des exceptions, par paire d'éléments consécutifs « Z1-Z2 » ; une paire absente reçoit l'explication générique
+const TR_EXC = {
+  ie: { "4-5": "sp", "12-13": "sp", "20-31": "sp", "7-8": "pair", "15-16": "pair", "33-34": "pair", "82-83": "so", "13-31": "dc", "49-81": "dc", "50-82": "dc" },
+  en: { "13-31": "dc", "49-81": "dc", "14-32": "dc", "53-54": "ng" },
+  ea: { "3-5": "s2", "11-13": "s2", "19-20": "s2", "37-38": "s2", "55-56": "s2", "14-15": "half", "32-33": "half", "50-51": "half", "9-17": "small", "8-16": "small", "6-14": "small", "5-13": "small" },
+  rcov: { "9-10": "noise", "17-18": "noise", "33-34": "noise", "52-53": "noise", "53-54": "noise", "81-82": "noise", "82-83": "noise", "84-85": "noise" },
+};
+const TR_TXT = {
+  fr: { tab: "Tendances", intro: "Comment une propriété évolue-t-elle le long d'une période ou dans un groupe ? Et surtout : pourquoi ? Les tendances générales ont des exceptions, repérées ici directement dans les données.",
+    prop: "Propriété", props: { rcov: "Rayon covalent", ie: "Énergie de première ionisation", en: "Électronégativité (Pauling)", ea: "Affinité électronique", zeff: "Charge nucléaire effective Z* (Slater)" },
+    period: "Le long d'une période", group: "Dans un groupe", pN: "Période {n}", gN: "Groupe {n}", tm: "Inclure les métaux de transition", lvl: "Niveau", lvls: { col: "Collège", lyc: "Lycée", sup: "Supérieur" },
+    up: "augmente", down: "diminue", flat: "varie peu", rule: "Tendance générale : la propriété {d} {w}.", wP: "de gauche à droite", wG: "de haut en bas",
+    why: "Pourquoi ?", exc: "Exceptions observées dans les données", noExc: "Aucune exception dans cette série : la tendance est respectée d'un élément à l'autre.",
+    gap: "pas de valeur", est: "point creux : valeur estimée, prédite ou contestée", unb: "pas d'anion stable",
+    zNote: "Z* calculée par les règles de Slater (1930) pour l'électron le plus externe : approximation pédagogique. Au-delà de Z = 103, configurations prédites.",
+    src: { rcov: "Cordero et al., 2008", ie: "NIST ASD", en: "échelle de Pauling", ea: "compilation de mesures publiées (voir la fiche de chaque élément)", zeff: "calcul (règles de Slater)" },
+    E: { sp: "L'électron arraché n'est plus dans une sous-couche s pleine mais dans une sous-couche p : plus haute en énergie et mieux écrantée, elle le retient moins.",
+      pair: "Ici, le quatrième électron p s'apparie dans une case déjà occupée : la répulsion entre les deux électrons de la même case le rend plus facile à arracher. L'élément précédent a une sous-couche p à moitié remplie, un électron par case.",
+      so: "Effet relativiste : chez les atomes lourds, la sous-couche 6p se dédouble (couplage spin-orbite). Le troisième électron 6p du bismuth occupe le niveau le plus haut, plus facile à vider.",
+      dc: "Contraction d ou f : avant cet élément se sont remplies des sous-couches d (ou 4f), qui écrantent mal le noyau. L'électron externe est donc plus attiré que prévu ; chez les éléments de la période 6, la relativité renforce l'effet.",
+      ng: "Le xénon a une électronégativité déduite de ses rares composés (fluorures, oxydes) : les gaz nobles sortent du cadre habituel de cette tendance.",
+      s2: "Les éléments du groupe 2 ont une sous-couche s pleine : l'électron capté doit aller dans une sous-couche p, plus haute en énergie, et il est faiblement retenu. Le béryllium et le magnésium n'ont même pas d'anion stable ; le bore et l'aluminium, qui placent aussi l'électron en p, ont une affinité plus faible que le lithium et le sodium.",
+      half: "Cet élément a une sous-couche p à moitié remplie : l'électron capté doit s'apparier dans une case déjà occupée, ce qui coûte de l'énergie. C'est la même raison qui empêche l'azote de former un anion stable.",
+      small: "L'atome de la période 2 est si petit que l'électron capté y est fortement repoussé par les électrons déjà présents : l'élément de la période 3, plus grand, le retient mieux. C'est pourquoi le chlore a une affinité plus grande que le fluor.",
+      noise: "Écart de quelques picomètres à une dizaine : les rayons covalents sont des moyennes statistiques sur de nombreuses liaisons, avec une incertitude de plusieurs picomètres ; pour les gaz nobles et l'astate, les valeurs reposent sur de très rares composés, ou sont estimées.",
+      gen: "Écart à la tendance générale. Son explication fait intervenir des effets plus fins (répulsions entre électrons, sous-couche qui reçoit ou perd l'électron, relativité) et n'est pas détaillée ici." },
+    W: { period: { rcov: { col: "De gauche à droite, le noyau a plus de protons, mais les électrons restent sur la même couche : ils sont attirés plus fort et l'atome rétrécit.", lyc: "Le long d'une période, Z augmente d'une unité à chaque élément alors que les électrons ajoutés occupent la même couche, qui écrante mal : la charge nucléaire effective augmente et le nuage électronique se contracte.", sup: "Z* de valence croît d'environ 0,65 par élément dans les blocs s et p (règles de Slater), car un électron de la même couche n'écrante qu'environ 0,35 charge ; dans le modèle hydrogénoïde, le rayon varie comme n²/Z*." },
+        ie: { col: "De gauche à droite, les électrons sont de plus en plus attirés par le noyau : il faut plus d'énergie pour en arracher un.", lyc: "La charge nucléaire effective augmente et le rayon diminue le long de la période : l'électron externe est plus lié et l'énergie d'ionisation augmente, avec deux exceptions régulières liées aux sous-couches.", sup: "L'énergie d'un électron vaut à peu près −13,6 eV × (Z*/n*)² (approximation de Slater, grossière) : la hausse de Z* domine. Les ruptures marquent le passage de s à p et l'appariement du quatrième électron p." },
+        en: { col: "De gauche à droite, les atomes attirent de plus en plus les électrons des liaisons.", lyc: "L'électronégativité suit l'attraction du noyau sur les électrons de valence : elle augmente le long d'une période (charge effective plus grande, atome plus petit). Le fluor est le plus électronégatif.", sup: "Sur l'échelle de Pauling, l'électronégativité est déduite des énergies de liaison ; elle est corrélée à la moyenne de l'énergie d'ionisation et de l'affinité électronique (échelle de Mulliken), qui augmentent toutes deux le long d'une période." },
+        ea: { col: "De gauche à droite, les atomes captent en général plus facilement un électron supplémentaire, jusqu'aux halogènes ; les gaz nobles n'en captent pas.", lyc: "L'affinité électronique augmente globalement le long d'une période, car l'électron capté est plus attiré ; mais elle dépend beaucoup de la sous-couche qui le reçoit, d'où de nombreuses irrégularités. Les gaz nobles, à couche pleine, ne forment pas d'anion stable.", sup: "L'électron capté par un atome neutre ressent une faible charge effective : l'affinité, entre 0 et 3,6 eV, est très sensible à la corrélation électronique, à l'appariement et à la sous-couche occupée. La tendance n'est qu'indicative." },
+        zeff: { col: "C'est la force avec laquelle le noyau attire un électron externe, une fois retirée la gêne due aux autres électrons. Elle augmente de gauche à droite.", lyc: "Z* = Z − σ, où σ mesure l'écrantage par les autres électrons. Le long d'une période, Z augmente de 1 mais σ seulement de 0,35 : Z* augmente.", sup: "Valeurs des règles de Slater (1930), une approximation empirique ; les calculs de type Hartree-Fock (Clementi et Raimondi, 1963) donnent d'autres valeurs mais la même tendance le long d'une période." } },
+      group: { rcov: { col: "De haut en bas, les atomes ont de plus en plus de couches d'électrons : ils grossissent.", lyc: "En descendant un groupe, chaque élément a une couche occupée de plus, et la charge effective sur la couche externe varie peu : le rayon augmente.", sup: "n augmente d'une unité par période alors que Z* de valence reste presque constant : le rayon, en n²/Z*, croît. La croissance ralentit après les métaux de transition (contraction d) et les lanthanides (contraction des lanthanides)." },
+        ie: { col: "De haut en bas, l'électron externe est plus loin du noyau : il est plus facile à arracher.", lyc: "L'électron externe est sur une couche de plus en plus éloignée et mieux écrantée : l'énergie d'ionisation diminue en descendant un groupe.", sup: "La baisse vient de la croissance de n à Z* presque constant ; elle s'atténue, voire s'inverse, après les contractions d et f et sous l'effet de la relativité (stabilisation de 6s) : d'où les exceptions des groupes 13 et 14." },
+        en: { col: "De haut en bas, les atomes attirent moins les électrons des liaisons.", lyc: "L'électronégativité diminue en descendant un groupe : les électrons de valence sont plus loin du noyau et mieux écrantés.", sup: "Même origine que pour l'énergie d'ionisation ; les contractions d et f expliquent les remontées observées dans les groupes 13 et 14." },
+        ea: { col: "De haut en bas, l'affinité électronique a tendance à diminuer, mais avec beaucoup d'exceptions.", lyc: "En descendant un groupe, l'électron capté est plus loin du noyau, ce qui diminue l'affinité. Mais le deuxième élément du groupe (Al, Si, P, S, Cl) dépasse souvent le premier : les atomes de la période 2 sont si petits que l'électron capté y est repoussé par les autres électrons.", sup: "Dans la période 2, la forte densité électronique de la couche n = 2 augmente la répulsion et réduit l'affinité : d'où Cl > F, S > O, P > N. La tendance décroissante n'est nette qu'à partir de la période 3, et pas dans tous les groupes." },
+        zeff: { col: "De haut en bas, la force d'attraction effective sur l'électron externe change peu : c'est surtout la distance qui augmente.", lyc: "Selon les règles de Slater, Z* de l'électron externe reste presque constant en descendant un groupe (après la période 2) : la hausse de Z est compensée par l'écrantage des couches ajoutées.", sup: "Les règles de Slater donnent un Z* constant dans un groupe à partir de la période 3 : c'est une limite de cette approximation. Les calculs de Clementi et Raimondi (1963) montrent une hausse nette en descendant un groupe." } } } },
+  en: { tab: "Trends", intro: "How does a property change along a period or down a group? And above all: why? General trends have exceptions, spotted here directly in the data.",
+    prop: "Property", props: { rcov: "Covalent radius", ie: "First ionisation energy", en: "Electronegativity (Pauling)", ea: "Electron affinity", zeff: "Effective nuclear charge Z* (Slater)" },
+    period: "Along a period", group: "Down a group", pN: "Period {n}", gN: "Group {n}", tm: "Include transition metals", lvl: "Level", lvls: { col: "Middle school", lyc: "High school", sup: "University" },
+    up: "increases", down: "decreases", flat: "changes little", rule: "General trend: the property {d} {w}.", wP: "from left to right", wG: "from top to bottom",
+    why: "Why?", exc: "Exceptions found in the data", noExc: "No exception in this series: the trend holds from one element to the next.",
+    gap: "no value", est: "hollow point: estimated, predicted or disputed value", unb: "no stable anion",
+    zNote: "Z* calculated with Slater's rules (1930) for the outermost electron: a teaching approximation. Beyond Z = 103, predicted configurations.",
+    src: { rcov: "Cordero et al., 2008", ie: "NIST ASD", en: "Pauling scale", ea: "compilation of published measurements (see each element's sheet)", zeff: "calculation (Slater's rules)" },
+    E: { sp: "The electron removed moves from a full s subshell to a p subshell: higher in energy and better shielded, it gives up its electron more easily.",
+      pair: "Here the fourth p electron pairs up in an already occupied box: the repulsion between the two electrons of the same box makes it easier to remove. The previous element has a half-filled p subshell, one electron per box.",
+      so: "Relativistic effect: in heavy atoms the 6p subshell splits in two (spin-orbit coupling). Bismuth's third 6p electron sits in the higher level, which is easier to empty.",
+      dc: "d or f contraction: d (or 4f) subshells filled before this element, and they shield the nucleus poorly. The outer electron is therefore more attracted than expected; in period 6, relativity strengthens the effect.",
+      ng: "Xenon's electronegativity is deduced from its rare compounds (fluorides, oxides): noble gases fall outside the usual frame of this trend.",
+      s2: "Group 2 elements have a full s subshell: the captured electron must go into a p subshell, higher in energy, and it is weakly held. Beryllium and magnesium do not even have a stable anion; boron and aluminium, which also put the electron in p, have a lower affinity than lithium and sodium.",
+      half: "This element has a half-filled p subshell: the captured electron must pair up in an occupied box, which costs energy. The same reason prevents nitrogen from forming a stable anion.",
+      small: "The period-2 atom is so small that the captured electron is strongly repelled by the electrons already there: the larger period-3 element holds it better. That is why chlorine has a higher affinity than fluorine.",
+      noise: "A difference of a few to about ten picometres: covalent radii are statistical averages over many bonds, with an uncertainty of several picometres; for noble gases and astatine, the values rest on very rare compounds, or are estimated.",
+      gen: "A departure from the general trend. Its explanation involves finer effects (electron repulsion, the subshell that gains or loses the electron, relativity) and is not detailed here." },
+    W: { period: { rcov: { col: "From left to right, the nucleus has more protons but the electrons stay in the same shell: they are pulled harder and the atom shrinks.", lyc: "Along a period, Z grows by one at each element while the added electrons occupy the same shell, which shields poorly: the effective nuclear charge increases and the electron cloud contracts.", sup: "Valence Z* grows by about 0.65 per element in the s and p blocks (Slater's rules), because an electron of the same shell shields only about 0.35 of a charge; in the hydrogen-like model the radius varies as n²/Z*." },
+        ie: { col: "From left to right, the electrons are pulled more and more by the nucleus: more energy is needed to remove one.", lyc: "The effective nuclear charge increases and the radius decreases along the period: the outer electron is more tightly bound and the ionisation energy increases, with two regular exceptions linked to subshells.", sup: "An electron's energy is roughly −13.6 eV × (Z*/n*)² (Slater's crude approximation): the rise of Z* dominates. The breaks mark the change from s to p and the pairing of the fourth p electron." },
+        en: { col: "From left to right, atoms attract the electrons of bonds more and more.", lyc: "Electronegativity follows the pull of the nucleus on valence electrons: it increases along a period (larger effective charge, smaller atom). Fluorine is the most electronegative.", sup: "On the Pauling scale, electronegativity is deduced from bond energies; it correlates with the mean of the ionisation energy and the electron affinity (Mulliken scale), both of which increase along a period." },
+        ea: { col: "From left to right, atoms generally capture an extra electron more easily, up to the halogens; noble gases do not capture one.", lyc: "Electron affinity broadly increases along a period, because the captured electron is more attracted; but it depends strongly on the subshell that receives it, hence many irregularities. Noble gases, with a full shell, form no stable anion.", sup: "An electron captured by a neutral atom feels a small effective charge: the affinity, between 0 and 3.6 eV, is very sensitive to electron correlation, pairing and the subshell occupied. The trend is only indicative." },
+        zeff: { col: "It is how strongly the nucleus pulls an outer electron, once the hindrance of the other electrons is removed. It increases from left to right.", lyc: "Z* = Z − σ, where σ measures shielding by the other electrons. Along a period, Z grows by 1 but σ only by 0.35: Z* increases.", sup: "Values from Slater's rules (1930), an empirical approximation; Hartree-Fock-type calculations (Clementi and Raimondi, 1963) give other values but the same trend along a period." } },
+      group: { rcov: { col: "From top to bottom, atoms have more and more electron shells: they get bigger.", lyc: "Going down a group, each element has one more occupied shell, and the effective charge on the outer shell changes little: the radius increases.", sup: "n grows by one per period while valence Z* stays nearly constant: the radius, as n²/Z*, grows. The growth slows after the transition metals (d contraction) and the lanthanides (lanthanide contraction)." },
+        ie: { col: "From top to bottom, the outer electron is further from the nucleus: it is easier to remove.", lyc: "The outer electron is in a shell further and further away and better shielded: ionisation energy decreases down a group.", sup: "The fall comes from n growing at nearly constant Z*; it weakens, or even reverses, after the d and f contractions and through relativity (6s stabilisation): hence the exceptions in groups 13 and 14." },
+        en: { col: "From top to bottom, atoms attract the electrons of bonds less.", lyc: "Electronegativity decreases down a group: valence electrons are further from the nucleus and better shielded.", sup: "Same origin as for ionisation energy; the d and f contractions explain the rises seen in groups 13 and 14." },
+        ea: { col: "From top to bottom, electron affinity tends to decrease, but with many exceptions.", lyc: "Going down a group, the captured electron is further from the nucleus, which lowers the affinity. But the second element of the group (Al, Si, P, S, Cl) often exceeds the first: period-2 atoms are so small that the captured electron is repelled by the other electrons.", sup: "In period 2, the high electron density of the n = 2 shell raises the repulsion and lowers the affinity: hence Cl > F, S > O, P > N. The decreasing trend is clear only from period 3 on, and not in every group." },
+        zeff: { col: "From top to bottom, the effective pull on the outer electron changes little: it is mainly the distance that increases.", lyc: "According to Slater's rules, the outer electron's Z* stays nearly constant down a group (after period 2): the rise in Z is offset by the shielding of the added shells.", sup: "Slater's rules give a constant Z* down a group from period 3 on: this is a limit of the approximation. Clementi and Raimondi's calculations (1963) show a clear rise down a group." } } } },
+  ar: { tab: "التدرّجات", intro: "كيف تتغيّر خاصية على طول دورة أو داخل مجموعة؟ والأهمّ: لماذا؟ للتدرّجات العامة استثناءات، نرصدها هنا مباشرة في البيانات.",
+    prop: "الخاصية", props: { rcov: "نصف القطر التساهمي", ie: "طاقة التأيّن الأولى", en: "الكهرسلبية (بولنغ)", ea: "الألفة الإلكترونية", zeff: "الشحنة النووية الفعّالة ⁦Z*⁩ (سلاتر)" },
+    period: "على طول دورة", group: "داخل مجموعة", pN: "الدورة {n}", gN: "المجموعة {n}", tm: "إدراج الفلزات الانتقالية", lvl: "المستوى", lvls: { col: "الإعدادي", lyc: "الثانوي", sup: "العالي" },
+    up: "تزداد", down: "تتناقص", flat: "تتغيّر قليلًا", rule: "التدرّج العام: الخاصية {d} {w}.", wP: "من اليسار إلى اليمين في الجدول", wG: "من الأعلى إلى الأسفل",
+    why: "لماذا؟", exc: "استثناءات مرصودة في البيانات", noExc: "لا استثناء في هذه السلسلة: التدرّج محترَم من عنصر إلى آخر.",
+    gap: "لا قيمة", est: "نقطة مجوّفة: قيمة تقديرية أو متنبَّأ بها أو متنازَع فيها", unb: "لا أيون سالب مستقرّ",
+    zNote: "⁦Z*⁩ محسوبة بقواعد سلاتر (1930) للإلكترون الأبعد: تقريب تعليمي. بعد ⁦Z = 103⁩ التوزيعات متنبَّأ بها.",
+    src: { rcov: "Cordero وآخرون، 2008", ie: "NIST ASD", en: "سلّم بولنغ", ea: "تجميع لقياسات منشورة (انظر بطاقة كل عنصر)", zeff: "حساب (قواعد سلاتر)" },
+    E: { sp: "ينتقل الإلكترون المنتزَع من طبقة فرعية s ممتلئة إلى طبقة فرعية p: فهي أعلى طاقةً وأفضل حجبًا، فتتخلّى عن إلكترونها بسهولة أكبر.",
+      pair: "هنا يقترن الإلكترون p الرابع في خانة مشغولة: التنافر بين إلكتروني الخانة الواحدة يسهّل انتزاعه. أما العنصر السابق فطبقته الفرعية p نصف ممتلئة، إلكترون واحد في كل خانة.",
+      so: "أثر نسبوي: في الذرّات الثقيلة تنقسم الطبقة الفرعية 6p إلى مستويين (اقتران اللفّ المغزلي بالمدار). الإلكترون 6p الثالث في البزموت يشغل المستوى الأعلى، الأسهل إفراغًا.",
+      dc: "انكماش d أو f: قبل هذا العنصر امتلأت طبقات فرعية d (أو 4f) تحجب النواة حجبًا ضعيفًا. فيكون الإلكترون الخارجي أشدّ انجذابًا مما يُتوقَّع؛ وفي الدورة 6 تعزّز النسبية هذا الأثر.",
+      ng: "كهرسلبية الزينون مستنتَجة من مركّباته النادرة (فلوريدات، أكاسيد): الغازات النبيلة خارج الإطار المعتاد لهذا التدرّج.",
+      s2: "لعناصر المجموعة 2 طبقة فرعية s ممتلئة: فعلى الإلكترون الملتقَط أن يذهب إلى طبقة فرعية p أعلى طاقةً، فيكون ضعيف الارتباط. بل إن البيريليوم والمغنيسيوم لا أيون سالب مستقرّ لهما؛ والبورون والألومنيوم، اللذان يضعان الإلكترون في p أيضًا، ألفتهما أضعف من ألفة الليثيوم والصوديوم.",
+      half: "لهذا العنصر طبقة فرعية p نصف ممتلئة: على الإلكترون الملتقَط أن يقترن في خانة مشغولة، وهذا يكلّف طاقة. وللسبب نفسه لا يكوّن النيتروجين أيونًا سالبًا مستقرًّا.",
+      small: "ذرّة الدورة 2 صغيرة جدًّا فيتنافر الإلكترون الملتقَط بقوة مع الإلكترونات الموجودة: وعنصر الدورة 3، الأكبر، يمسكه أفضل. لهذا ألفة الكلور أكبر من ألفة الفلور.",
+      noise: "فرق من بضعة بيكومترات إلى نحو عشرة: أنصاف الأقطار التساهمية متوسّطات إحصائية على روابط كثيرة، بارتياب يبلغ عدّة بيكومترات؛ وللغازات النبيلة والأستاتين تستند القيم إلى مركّبات نادرة جدًّا أو هي تقديرية.",
+      gen: "انحراف عن التدرّج العام. تفسيره يستدعي آثارًا أدقّ (التنافر بين الإلكترونات، الطبقة الفرعية التي تكتسب الإلكترون أو تفقده، النسبية) ولا يُفصَّل هنا." },
+    W: { period: { rcov: { col: "من اليسار إلى اليمين يزداد عدد بروتونات النواة، لكن الإلكترونات تبقى في الطبقة نفسها: فتنجذب أكثر وتصغر الذرّة.", lyc: "على طول الدورة يزداد Z بواحد في كل عنصر، بينما تشغل الإلكترونات المضافة الطبقة نفسها، وهي ضعيفة الحجب: فتزداد الشحنة النووية الفعّالة وتنكمش السحابة الإلكترونية.", sup: "تزداد ⁦Z*⁩ للتكافؤ بنحو 0,65 لكل عنصر في الفئتين s وp (قواعد سلاتر)، لأن إلكترون الطبقة نفسها لا يحجب إلا نحو 0,35 من الشحنة؛ وفي النموذج الهيدروجيني يتغيّر نصف القطر مثل ⁦n²/Z*⁩." },
+        ie: { col: "من اليسار إلى اليمين تنجذب الإلكترونات إلى النواة أكثر فأكثر: فيلزم مزيد من الطاقة لانتزاع أحدها.", lyc: "تزداد الشحنة النووية الفعّالة ويصغر نصف القطر على طول الدورة: فيشتدّ ارتباط الإلكترون الخارجي وتزداد طاقة التأيّن، مع استثناءين منتظمين مرتبطين بالطبقات الفرعية.", sup: "طاقة الإلكترون تساوي تقريبًا ⁦−13,6 eV × (Z*/n*)²⁩ (تقريب سلاتر، وهو تقريب خشن): وارتفاع ⁦Z*⁩ هو الغالب. والانقطاعات تدلّ على الانتقال من s إلى p وعلى اقتران الإلكترون p الرابع." },
+        en: { col: "من اليسار إلى اليمين تجذب الذرّات إلكترونات الروابط أكثر فأكثر.", lyc: "تتبع الكهرسلبية جذب النواة لإلكترونات التكافؤ: فتزداد على طول الدورة (شحنة فعّالة أكبر، ذرّة أصغر). والفلور هو الأعلى كهرسلبية.", sup: "على سلّم بولنغ تُستنتَج الكهرسلبية من طاقات الروابط؛ وهي مرتبطة بمتوسّط طاقة التأيّن والألفة الإلكترونية (سلّم موليكن)، وكلتاهما تزداد على طول الدورة." },
+        ea: { col: "من اليسار إلى اليمين تلتقط الذرّات عمومًا إلكترونًا إضافيًّا بسهولة أكبر، حتى الهالوجينات؛ أما الغازات النبيلة فلا تلتقطه.", lyc: "تزداد الألفة الإلكترونية إجمالًا على طول الدورة لأن الإلكترون الملتقَط أشدّ انجذابًا؛ لكنها تتوقّف كثيرًا على الطبقة الفرعية التي تستقبله، ومن هنا كثرة الشذوذ. والغازات النبيلة، بطبقتها الممتلئة، لا تكوّن أيونًا سالبًا مستقرًّا.", sup: "الإلكترون الذي تلتقطه ذرّة متعادلة يشعر بشحنة فعّالة ضعيفة: فالألفة، بين 0 و3,6 eV، شديدة الحساسية للترابط الإلكتروني وللاقتران وللطبقة الفرعية المشغولة. والتدرّج إرشادي فقط." },
+        zeff: { col: "هي القوة التي تجذب بها النواة إلكترونًا خارجيًّا بعد طرح إعاقة الإلكترونات الأخرى. وتزداد من اليسار إلى اليمين.", lyc: "⁦Z* = Z − σ⁩، حيث σ تقيس الحجب بالإلكترونات الأخرى. على طول الدورة يزداد Z بواحد بينما لا يزداد σ إلا بـ 0,35: فتزداد ⁦Z*⁩.", sup: "قيم من قواعد سلاتر (1930)، وهي تقريب تجريبي؛ وحسابات هارتري-فوك (كليمنتي ورايموندي، 1963) تعطي قيمًا أخرى لكن التدرّج نفسه على طول الدورة." } },
+      group: { rcov: { col: "من الأعلى إلى الأسفل تزداد طبقات الإلكترونات في الذرّات: فتكبر.", lyc: "عند النزول في مجموعة يكون لكل عنصر طبقة مشغولة إضافية، ولا تتغيّر الشحنة الفعّالة على الطبقة الخارجية إلا قليلًا: فيزداد نصف القطر.", sup: "يزداد n بواحد في كل دورة بينما تبقى ⁦Z*⁩ للتكافؤ ثابتة تقريبًا: فيكبر نصف القطر، المتناسب مع ⁦n²/Z*⁩. ويتباطأ هذا الازدياد بعد الفلزات الانتقالية (انكماش d) واللانثانيدات (انكماش اللانثانيدات)." },
+        ie: { col: "من الأعلى إلى الأسفل يكون الإلكترون الخارجي أبعد عن النواة: فيسهل انتزاعه.", lyc: "الإلكترون الخارجي في طبقة أبعد فأبعد وأفضل حجبًا: فتتناقص طاقة التأيّن عند النزول في مجموعة.", sup: "ينتج الانخفاض عن ازدياد n مع ثبات ⁦Z*⁩ تقريبًا؛ ويضعف، بل ينعكس أحيانًا، بعد انكماشَي d وf وبتأثير النسبية (استقرار 6s): ومن هنا استثناءات المجموعتين 13 و14." },
+        en: { col: "من الأعلى إلى الأسفل تجذب الذرّات إلكترونات الروابط أقلّ.", lyc: "تتناقص الكهرسلبية عند النزول في مجموعة: فإلكترونات التكافؤ أبعد عن النواة وأفضل حجبًا.", sup: "الأصل نفسه كما في طاقة التأيّن؛ وانكماشا d وf يفسّران الارتفاعات المرصودة في المجموعتين 13 و14." },
+        ea: { col: "من الأعلى إلى الأسفل تميل الألفة الإلكترونية إلى التناقص، لكن مع استثناءات كثيرة.", lyc: "عند النزول في مجموعة يكون الإلكترون الملتقَط أبعد عن النواة، فتقلّ الألفة. لكن العنصر الثاني في المجموعة (Al، Si، P، S، Cl) يتجاوز الأول غالبًا: فذرّات الدورة 2 صغيرة جدًّا حتى إن الإلكترون الملتقَط يتنافر مع الإلكترونات الأخرى.", sup: "في الدورة 2 تزيد الكثافة الإلكترونية العالية للطبقة ⁦n = 2⁩ التنافرَ وتُنقص الألفة: ومن هنا ⁦Cl > F⁩ و⁦S > O⁩ و⁦P > N⁩. ولا يتّضح التناقص إلا ابتداءً من الدورة 3، وليس في كل المجموعات." },
+        zeff: { col: "من الأعلى إلى الأسفل لا تتغيّر قوة الجذب الفعّالة على الإلكترون الخارجي إلا قليلًا: المسافة هي التي تزداد أساسًا.", lyc: "وفق قواعد سلاتر تبقى ⁦Z*⁩ للإلكترون الخارجي ثابتة تقريبًا عند النزول في مجموعة (بعد الدورة 2): فازدياد Z يعوّضه حجب الطبقات المضافة.", sup: "تعطي قواعد سلاتر ⁦Z*⁩ ثابتة في المجموعة ابتداءً من الدورة 3: وهذا حدّ من حدود هذا التقريب. وحسابات كليمنتي ورايموندي (1963) تُظهر ارتفاعًا واضحًا عند النزول في مجموعة." } } } },
+};
+
+function TrendsLab({ lang }) {
+  const T = TR_TXT[lang] || TR_TXT.fr;
+  const [prop, setProp] = useState("ie"), [dir, setDir] = useState("period"), [pn, setPn] = useState(2), [gn, setGn] = useState(1), [tm, setTm] = useState(false), [lvl, setLvl] = useState("lyc"), [sel, setSel] = useState(null);
+  const P = TR_PROPS[prop];
+  const zs = dir === "period" ? (TR_PERIODS[pn] || []).filter((z) => tm || blockOf(z) !== "d") : TR_GROUPS[gn] || [];
+  const pts = zs.map((z) => ({ z, v: P.val(z), st: P.st(z) }));
+  const have = pts.filter((p) => p.v != null);
+  const sc = makeScale(have.map((p) => p.v));
+  const W = 480, H = 230, x0 = 44, x1 = W - 14, y0 = 26, y1 = H - 46;
+  const X = (i) => (zs.length < 2 ? (x0 + x1) / 2 : x0 + (i * (x1 - x0)) / (zs.length - 1));
+  const lo = sc ? sc.lo - (sc.hi - sc.lo) * 0.08 : 0, hi = sc ? sc.hi + (sc.hi - sc.lo) * 0.08 : 1;
+  const Y = (v) => y1 - ((v - lo) / ((hi - lo) || 1)) * (y1 - y0);
+  const ticks = sc ? niceTicks(lo, hi, 4) : [];
+  const fmt = (v) => { const t = String(+(+v).toPrecision(4)); return lang === "en" ? t : t.replace(".", ","); };
+  // exceptions : entre deux valeurs consécutives disponibles, sens opposé à la tendance générale
+  const d = P.dir[dir], exc = [];
+  for (let i = 1; i < have.length; i++) { const s = Math.sign(have[i].v - have[i - 1].v); if (d && s && s !== d) { const key = have[i - 1].z + "-" + have[i].z; exc.push({ a: have[i - 1], b: have[i], why: (TR_EXC[prop] || {})[key] || "gen" }); } }
+  const isExc = (a, b) => exc.some((e) => e.a.z === a && e.b.z === b);
+  const sym = (z) => ELEMENTS[z - 1][0];
+  const word = d > 0 ? T.up : d < 0 ? T.down : T.flat;
+  const opts = dir === "period" ? Object.keys(TR_PERIODS) : Object.keys(TR_GROUPS);
+  const cur = dir === "period" ? pn : gn;
+  const pick = sel != null ? pts.find((p) => p.z === sel) : null;
+  return (
+    <div className="cq-tr">
+      <p className="cq-lab-intro">{T.intro}</p>
+      <div className="cq-tr-ctl">
+        <label className="cq-orb-lab" htmlFor="cq-tr-prop">{T.prop}</label>
+        <select id="cq-tr-prop" value={prop} onChange={(e) => { setProp(e.target.value); setSel(null); }}>{Object.entries(T.props).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
+      </div>
+      <div className="cq-legend" role="group">
+        {["period", "group"].map((k) => <button key={k} type="button" className={"cq-leg-item" + (dir === k ? " on" : "")} aria-pressed={dir === k} onClick={() => { setDir(k); setSel(null); }}>{k === "period" ? "→ " : "↓ "}{T[k]}</button>)}
+      </div>
+      <div className="cq-legend" role="group">
+        {opts.map((k) => <button key={k} type="button" className={"cq-leg-item" + (String(cur) === k ? " on" : "")} aria-pressed={String(cur) === k} onClick={() => { (dir === "period" ? setPn : setGn)(+k); setSel(null); }}>{(dir === "period" ? T.pN : T.gN).replace("{n}", k)}</button>)}
+      </div>
+      {dir === "period" && pn >= 4 && <label className="cq-pt-chk"><input type="checkbox" checked={tm} onChange={(e) => setTm(e.target.checked)} /> {T.tm}</label>}
+      <p className="cq-tr-rule"><b>{T.rule.replace("{d}", word).replace("{w}", dir === "period" ? T.wP : T.wG)}</b></p>
+      <div className="cq-tr-chart">
+        <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={T.props[prop]} dir="ltr">
+          {ticks.map((t) => <g key={t}><line x1={x0} x2={x1} y1={Y(t)} y2={Y(t)} className="cq-tr-grid" /><text x={x0 - 6} y={Y(t) + 4} textAnchor="end" className="cq-tr-tick">{fmt(t)}</text></g>)}
+          {have.slice(1).map((p, i) => { const a = have[i], ia = zs.indexOf(a.z), ib = zs.indexOf(p.z), gap = ib - ia > 1;
+            return <line key={p.z} x1={X(ia)} y1={Y(a.v)} x2={X(ib)} y2={Y(p.v)} className={"cq-tr-seg" + (isExc(a.z, p.z) ? " exc" : "") + (gap ? " gap" : "")} />; })}
+          {pts.map((p, i) => <g key={p.z}>
+            {p.v != null ? <circle cx={X(i)} cy={Y(p.v)} r={sel === p.z ? 7 : 5} className={"cq-tr-pt" + (ptEst(p.st) ? " est" : "")} />
+              : <text x={X(i)} y={y1 - 2} textAnchor="middle" className="cq-tr-gap">×</text>}
+            <text x={X(i)} y={H - 22} textAnchor="middle" className="cq-tr-sym" style={zs.length > 10 ? { fontSize: 11 } : undefined}>{sym(p.z)}</text>
+            <rect x={X(i) - 12} y={y0 - 10} width="24" height={H - y0 - 4} fill="transparent" style={{ cursor: "pointer" }} onClick={() => setSel(sel === p.z ? null : p.z)}>
+              <title>{sym(p.z) + " : " + (p.v == null ? (prop === "ea" && EA_S[p.z - 1] === "u" ? T.unb : T.gap) : fmt(p.v) + (P.unit ? " " + P.unit : ""))}</title></rect>
+          </g>)}
+          {P.unit && <text x={x0 - 6} y={12} textAnchor="end" className="cq-tr-tick">{P.unit}</text>}
+        </svg>
+      </div>
+      {pick && <p className="cq-tr-pick" dir="auto"><b>{NM(pick.z, lang)}</b> ({sym(pick.z)}, Z = {pick.z}) : <span dir="ltr">{pick.v == null ? (prop === "ea" && EA_S[pick.z - 1] === "u" ? T.unb : T.gap) : fmt(pick.v) + (P.unit ? " " + P.unit : "")}</span>{ptEst(pick.st) ? " ≈" : ""}</p>}
+      <p className="cq-pt-note">{T.est} · × : {prop === "ea" ? T.unb + " / " + T.gap : T.gap} · {T.src[prop]}</p>
+      {prop === "zeff" && <p className="cq-pt-note">{T.zNote}</p>}
+      <div className="cq-tr-why">
+        <div className="cq-tr-whyh"><b>{T.why}</b>
+          <span className="cq-legend" role="group" aria-label={T.lvl}>{["col", "lyc", "sup"].map((k) => <button key={k} type="button" className={"cq-leg-item" + (lvl === k ? " on" : "")} aria-pressed={lvl === k} onClick={() => setLvl(k)}>{T.lvls[k]}</button>)}</span></div>
+        <p>{T.W[dir][prop][lvl]}</p>
+      </div>
+      <div className="cq-tr-exc">
+        <b>{T.exc}</b>
+        {exc.length ? <ol>{exc.map((e) => <li key={e.a.z + "-" + e.b.z}><b dir="ltr">{sym(e.a.z)} → {sym(e.b.z)}</b> <span dir="ltr">({fmt(e.a.v)} → {fmt(e.b.v)}{P.unit ? " " + P.unit : ""})</span> : {T.E[e.why]}</li>)}</ol> : <p>{T.noExc}</p>}
+      </div>
+    </div>
+  );
+}
+
+/* ===== Comparateur d'éléments (Periodic Explorer, phase 2) =====
+   2 à 4 éléments : tableau des propriétés avec leur statut, histogramme, nuage de points aux axes choisis,
+   lecture de la tendance quand les éléments sont dans un même groupe ou une même période, exports CSV, JSON (avec la
+   fiche de métadonnées de chaque valeur) et PNG. Les graphiques portent leurs couleurs en attributs : l'export PNG
+   reproduit exactement l'écran. */
+const SUPD = { 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+const cfgStr = (z) => subshellsFor(z).filter((s) => s.count > 0).map((s) => s.n + "spdf"[s.l] + String(s.count).split("").map((d) => SUPD[d]).join("")).join(" ");
+const CMP_NUM = ["mass", "en", "ie", "ea", "rcov", "rad", "melt", "boil", "dens", "zeff", "shells", "year"];
+const cmpVal = (z, p) => (p === "zeff" ? trZeff(z) : ptVal(z, p));
+const cmpSt = (z, p) => (p === "zeff" ? (isConfigPredicted(z) ? "p" : "m") : ptSt(z, p));
+const cmpUnit = (p) => (p === "zeff" ? "" : (PT_PROPS[p] && PT_PROPS[p].unit) || "");
+const CMP_PRESETS = [[3, 11, 19, 37], [9, 17, 35, 53], [11, 12, 13, 14], [6, 14, 32, 50]];
+const CMP_TXT = {
+  fr: { tab: "Comparer", intro: "Choisis de 2 à 4 éléments et compare leurs propriétés : tableau, histogramme, nuage de points. Chaque valeur garde son statut (≈ : estimée, prédite ou contestée).",
+    el: "Élément", add: "Ajouter un élément", rm: "Retirer", presets: "Exemples :", pre: ["Groupe 1", "Halogènes", "Période 3", "Groupe 14"],
+    prop: "Propriété", val: "Valeur", hi: "plus grande valeur", lo: "plus petite valeur", extra: { zeff: "Charge effective Z* (Slater)", shells: "Couches occupées", cfg: "Configuration électronique", pos: "Groupe · période", block: "Bloc" },
+    bar: "Histogramme", scat: "Nuage de points", x: "Axe horizontal", y: "Axe vertical", all: "Tous les éléments en arrière-plan", none: "—", unb: "pas d'anion stable",
+    same: { group: "Ces éléments sont dans le même groupe ({g}).", period: "Ces éléments sont dans la même période ({p}).", mixed: "Ces éléments n'appartiennent ni au même groupe ni à la même période : la comparaison mêle plusieurs effets, à interpréter avec prudence." },
+    trendOk: "Tendance générale pour cette propriété : elle {d} {w}. Ici, elle est respectée.", trendKo: "Tendance générale pour cette propriété : elle {d} {w}. Ici, exception : {x}. Le module « Tendances » l'explique.", noTrend: "Pas de tendance générale établie pour cette propriété dans ce sens.",
+    rank: "Classement : {r}.", exp: "Exporter", csv: "Tableau (CSV)", json: "Données et sources (JSON)", png: "Graphique (PNG)", done: "Fichier prêt.",
+    gpN: "groupe {g}", ppN: "période {p}", fBlock: "bloc f", sample: "Valeurs de l'application, avec leur statut ; détails et sources : fiche de chaque élément, « D'où viennent ces valeurs ? »." },
+  en: { tab: "Compare", intro: "Pick 2 to 4 elements and compare their properties: table, bar chart, scatter plot. Each value keeps its status (≈: estimated, predicted or disputed).",
+    el: "Element", add: "Add an element", rm: "Remove", presets: "Examples:", pre: ["Group 1", "Halogens", "Period 3", "Group 14"],
+    prop: "Property", val: "Value", hi: "highest value", lo: "lowest value", extra: { zeff: "Effective charge Z* (Slater)", shells: "Occupied shells", cfg: "Electron configuration", pos: "Group · period", block: "Block" },
+    bar: "Bar chart", scat: "Scatter plot", x: "Horizontal axis", y: "Vertical axis", all: "All elements in the background", none: "—", unb: "no stable anion",
+    same: { group: "These elements are in the same group ({g}).", period: "These elements are in the same period ({p}).", mixed: "These elements are neither in the same group nor in the same period: the comparison mixes several effects and should be read with care." },
+    trendOk: "General trend for this property: it {d} {w}. Here it holds.", trendKo: "General trend for this property: it {d} {w}. Here, exception: {x}. The “Trends” module explains it.", noTrend: "No established general trend for this property in this direction.",
+    rank: "Ranking: {r}.", exp: "Export", csv: "Table (CSV)", json: "Data and sources (JSON)", png: "Chart (PNG)", done: "File ready.",
+    gpN: "group {g}", ppN: "period {p}", fBlock: "f block", sample: "Values from the app, with their status; details and sources: each element's sheet, “Where do these values come from?”." },
+  ar: { tab: "المقارنة", intro: "اختر من عنصرين إلى أربعة عناصر وقارن خصائصها: جدول، مدرّج تكراري، سحابة نقاط. تحتفظ كل قيمة بحالتها (≈: تقديرية أو متنبَّأ بها أو متنازَع فيها).",
+    el: "العنصر", add: "إضافة عنصر", rm: "إزالة", presets: "أمثلة:", pre: ["المجموعة 1", "الهالوجينات", "الدورة 3", "المجموعة 14"],
+    prop: "الخاصية", val: "القيمة", hi: "أكبر قيمة", lo: "أصغر قيمة", extra: { zeff: "الشحنة الفعّالة ⁦Z*⁩ (سلاتر)", shells: "الطبقات المشغولة", cfg: "التوزيع الإلكتروني", pos: "المجموعة · الدورة", block: "الفئة" },
+    bar: "مدرّج تكراري", scat: "سحابة نقاط", x: "المحور الأفقي", y: "المحور العمودي", all: "كل العناصر في الخلفية", none: "—", unb: "لا أيون سالب مستقرّ",
+    same: { group: "هذه العناصر في المجموعة نفسها ({g}).", period: "هذه العناصر في الدورة نفسها ({p}).", mixed: "هذه العناصر ليست في المجموعة نفسها ولا في الدورة نفسها: تخلط المقارنة عدّة آثار، فينبغي تفسيرها بحذر." },
+    trendOk: "التدرّج العام لهذه الخاصية: {d} {w}. وهنا هو محترَم.", trendKo: "التدرّج العام لهذه الخاصية: {d} {w}. وهنا استثناء: {x}. ووحدة «التدرّجات» تشرحه.", noTrend: "لا تدرّج عام ثابت لهذه الخاصية في هذا الاتجاه.",
+    rank: "الترتيب: {r}.", exp: "تصدير", csv: "الجدول (CSV)", json: "البيانات والمصادر (JSON)", png: "الرسم (PNG)", done: "الملف جاهز.",
+    gpN: "المجموعة {g}", ppN: "الدورة {p}", fBlock: "الفئة f", sample: "قيم التطبيق مع حالتها؛ التفاصيل والمصادر: بطاقة كل عنصر، «من أين تأتي هذه القيم؟»." },
+};
+const CMP_C = ["#5fb4ff", "#ffc94d", "#ff8a5c", "#7ee0a1"];   // couleurs des éléments choisis (bleu, or, orange, vert), doublées par l'ordre et l'étiquette
+
+function CompareLab({ lang }) {
+  const T = CMP_TXT[lang] || CMP_TXT.fr, PT = PT_TXT[lang] || PT_TXT.fr, TR = TR_TXT[lang] || TR_TXT.fr, ST = STATUS_TXT[lang] || STATUS_TXT.fr;
+  const [els, setEls] = useState([11, 17]), [bp, setBp] = useState("ie"), [view, setView] = useState("bar"), [px, setPx] = useState("rcov"), [py, setPy] = useState("ie"), [bg, setBg] = useState(true), [msg, setMsg] = useState("");
+  const svgRef = useRef(null);
+  const lab = (p) => T.extra[p] || PT.props[p] || p;
+  const SUPM = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+  const fmt = (v) => { if (v == null) return T.none; let t; if (Math.abs(v) < 0.01 && v !== 0) { const [m, e] = v.toExponential(2).split("e"); t = m + " × 10" + String(+e).split("").map((c) => SUPM[c]).join(""); } else t = String(+(+v).toPrecision(5)); return lang === "en" ? t : t.replace(".", ","); };
+  const cell = (z, p) => { const v = cmpVal(z, p); if (v == null) return p === "ea" && EA_S[z - 1] === "u" ? T.unb : T.none; return (ptEst(cmpSt(z, p)) ? "≈ " : "") + fmt(v) + (cmpUnit(p) ? " " + cmpUnit(p) : ""); };
+  const setAt = (i, z) => setEls(els.map((x, k) => (k === i ? z : x)));
+  const sym = (z) => ELEMENTS[z - 1][0];
+  // tendance : même groupe ou même période ?
+  const pos = els.map((z) => ({ z, g: blockOf(z) === "f" ? null : gridPos(z).c, p: periodOf(z) }));
+  const sameG = pos.every((q) => q.g != null && q.g === pos[0].g), sameP = pos.every((q) => q.p === pos[0].p);
+  const trendLine = () => {
+    const P = TR_PROPS[bp]; if (!P || !(sameG || sameP)) return null;
+    const dirK = sameG ? "group" : "period", d = P.dir[dirK]; if (!d) return T.noTrend;
+    const order = [...els].sort((a, b) => (dirK === "group" ? periodOf(a) - periodOf(b) : gridPos(a).c - gridPos(b).c)).map((z) => ({ z, v: cmpVal(z, bp) })).filter((q) => q.v != null);
+    const bad = []; for (let i = 1; i < order.length; i++) { const s = Math.sign(order[i].v - order[i - 1].v); if (s && s !== d) bad.push(sym(order[i - 1].z) + " → " + sym(order[i].z)); }
+    const word = d > 0 ? TR.up : TR.down, w = dirK === "period" ? TR.wP : TR.wG;
+    return (bad.length ? T.trendKo.replace("{x}", bad.join(", ")) : T.trendOk).replace("{d}", word).replace("{w}", w);
+  };
+  const ranked = [...els].filter((z) => cmpVal(z, bp) != null).sort((a, b) => cmpVal(b, bp) - cmpVal(a, bp));
+  // ---- histogramme ----
+  const W = 480, H = 260, x0 = 52, x1 = W - 14, y0 = 26, y1 = H - 40;
+  const barVals = els.map((z) => cmpVal(z, bp)), have = barVals.filter((v) => v != null);
+  const bmax = have.length ? Math.max(0, ...have) : 1, bmin = have.length ? Math.min(0, ...have) : 0;
+  const bticks = niceTicks(bmin, bmax || 1, 4), btop = Math.max(bmax, bticks.at(-1) || 1);
+  const BY = (v) => y1 - ((v - bmin) / ((btop - bmin) || 1)) * (y1 - y0);
+  const bw = Math.min(70, ((x1 - x0) / els.length) * 0.6), BX = (i) => x0 + ((i + 0.5) * (x1 - x0)) / els.length;
+  // ---- nuage ----
+  const pool = (bg ? ELEMENTS.map((_, i) => i + 1) : els).filter((z) => cmpVal(z, px) != null && cmpVal(z, py) != null);
+  const sx = makeScale(pool.map((z) => cmpVal(z, px)), { log: px === "dens" }), sy = makeScale(pool.map((z) => cmpVal(z, py)), { log: py === "dens" });
+  const SX = (v) => x0 + sx.t(v) * (x1 - x0), SY = (v) => y1 - sy.t(v) * (y1 - y0);
+  const fill = "#0b1430", grid = "#ffffff22", ink = "#e6ecf8", quiet = "#9fb0d0", font = "system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif";
+  // ---- exports ----
+  const save = (blob, name) => { const u = URL.createObjectURL(blob), a = document.createElement("a"); a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000); setMsg(T.done); };
+  const base = "chemistry-quest-comparaison-" + els.map(sym).join("-");
+  const toCsv = () => {
+    const props = [...CMP_NUM];
+    const head = ["Z", "symbol", "name", ...props.flatMap((p) => [p + (cmpUnit(p) ? " (" + cmpUnit(p) + ")" : ""), p + " status"]), "configuration"];
+    const rows = els.map((z) => [z, sym(z), NM(z, lang), ...props.flatMap((p) => { const v = cmpVal(z, p); return [v == null ? "" : String(+(+v).toPrecision(8)), v == null ? (p === "ea" && EA_S[z - 1] === "u" ? "unbound" : "") : cmpSt(z, p)]; }), cfgStr(z)]);
+    const q = (x) => { const t = String(x); return /[",;\n]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t; };
+    save(new Blob(["﻿" + [head, ...rows].map((r) => r.map(q).join(",")).join("\r\n")], { type: "text/csv;charset=utf-8" }), base + ".csv");
+  };
+  const toJson = () => {
+    const o = { app: "Chemistry Quest", version: APP_SEMVER, exported: new Date().toISOString(), statusCodes: { m: "measured", e: "estimated", p: "predicted", c: "contested", o: "model/calculated" },
+      elements: els.map((z) => ({ Z: z, symbol: sym(z), name: NM(z, lang), configuration: cfgStr(z), zeffSlater: +trZeff(z).toFixed(2),
+        values: Object.fromEntries(["mass", "en", "melt", "boil", "dens", "ie", "ea", "rcov", "rad", "year"].map((p) => [p, valueMeta(z, p)])) })) };
+    save(new Blob([JSON.stringify(o, null, 1)], { type: "application/json" }), base + ".json");
+  };
+  const toPng = () => {
+    const svg = svgRef.current; if (!svg) return;
+    const xml = new XMLSerializer().serializeToString(svg), img = new Image(), k = 2;
+    img.onload = () => { const c = document.createElement("canvas"); c.width = W * k; c.height = H * k; const g = c.getContext("2d"); g.fillStyle = fill; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height); c.toBlob((b) => b && save(b, base + "-" + (view === "bar" ? bp : px + "-" + py) + ".png"), "image/png"); };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+  };
+  const T2 = (x, y, t, o = {}) => <text x={x} y={y} fill={o.fill || quiet} fontSize={o.size || 12} fontWeight={o.w || 400} textAnchor={o.a || "middle"} fontFamily={font}>{t}</text>;
+  return (
+    <div className="cq-cmp">
+      <p className="cq-lab-intro">{T.intro}</p>
+      <div className="cq-legend"><span className="cq-orb-lab">{T.presets}</span>{CMP_PRESETS.map((p, i) => <button key={i} type="button" className="cq-leg-item" onClick={() => setEls(p)}>{T.pre[i]}</button>)}</div>
+      <div className="cq-cmp-pick">
+        {els.map((z, i) => <span key={i} className="cq-cmp-slot"><i style={{ background: CMP_C[i] }} aria-hidden="true" />
+          <select aria-label={T.el + " " + (i + 1)} value={z} onChange={(e) => setAt(i, +e.target.value)}>{ELEMENTS.map((e, k) => <option key={k} value={k + 1}>{k + 1} · {e[0]} · {NM(k + 1, lang)}</option>)}</select>
+          {els.length > 2 && <button type="button" className="cq-cmp-x" aria-label={T.rm + " " + NM(z, lang)} onClick={() => setEls(els.filter((_, k) => k !== i))}>×</button>}</span>)}
+        {els.length < 4 && <button type="button" className="cq-leg-item" onClick={() => setEls([...els, els.includes(8) ? 26 : 8])}>+ {T.add}</button>}
+      </div>
+      <div className="cq-cmp-wrap">
+        <table className="cq-cmp-tab">
+          <thead><tr><th scope="col">{T.prop}</th>{els.map((z, i) => <th key={i} scope="col"><span className="cq-cmp-dot" style={{ background: CMP_C[i] }} />{sym(z)}</th>)}</tr></thead>
+          <tbody>
+            {CMP_NUM.map((p) => { const vs = els.map((z) => cmpVal(z, p)), ok = vs.filter((v) => v != null), mx = ok.length > 1 ? Math.max(...ok) : null, mn = ok.length > 1 ? Math.min(...ok) : null;
+              return <tr key={p}><th scope="row">{lab(p)}</th>{els.map((z, i) => <td key={i} dir="ltr">{cell(z, p)}{mx !== mn && vs[i] === mx && <span className="cq-cmp-hi" title={T.hi}> ▲</span>}{mx !== mn && vs[i] === mn && <span className="cq-cmp-lo" title={T.lo}> ▼</span>}</td>)}</tr>; })}
+            <tr><th scope="row">{T.extra.block}</th>{els.map((z, i) => <td key={i} dir="ltr">{blockOf(z)}</td>)}</tr>
+            <tr><th scope="row">{T.extra.pos}</th>{els.map((z, i) => <td key={i}>{blockOf(z) === "f" ? T.fBlock : T.gpN.replace("{g}", gridPos(z).c)} · {T.ppN.replace("{p}", periodOf(z))}</td>)}</tr>
+            <tr><th scope="row">{T.extra.cfg}</th>{els.map((z, i) => <td key={i} dir="ltr" className="cq-cmp-cfg">{cfgStr(z)}</td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+      <p className="cq-pt-note">▲ {T.hi} · ▼ {T.lo} · {T.sample}</p>
+      <div className="cq-legend" role="group">{["bar", "scat"].map((k) => <button key={k} type="button" className={"cq-leg-item" + (view === k ? " on" : "")} aria-pressed={view === k} onClick={() => setView(k)}>{T[k]}</button>)}</div>
+      {view === "bar" ? <div className="cq-tr-ctl"><label className="cq-orb-lab" htmlFor="cq-cmp-bp">{T.prop}</label><select id="cq-cmp-bp" value={bp} onChange={(e) => setBp(e.target.value)}>{CMP_NUM.map((p) => <option key={p} value={p}>{lab(p)}</option>)}</select></div>
+        : <div className="cq-tr-ctl"><label className="cq-orb-lab" htmlFor="cq-cmp-x">{T.x}</label><select id="cq-cmp-x" value={px} onChange={(e) => setPx(e.target.value)}>{CMP_NUM.map((p) => <option key={p} value={p}>{lab(p)}</option>)}</select>
+            <label className="cq-orb-lab" htmlFor="cq-cmp-y">{T.y}</label><select id="cq-cmp-y" value={py} onChange={(e) => setPy(e.target.value)}>{CMP_NUM.map((p) => <option key={p} value={p}>{lab(p)}</option>)}</select>
+            <label className="cq-pt-chk"><input type="checkbox" checked={bg} onChange={(e) => setBg(e.target.checked)} /> {T.all}</label></div>}
+      <div className="cq-tr-chart">
+        <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={view === "bar" ? lab(bp) : lab(py) + " / " + lab(px)} dir="ltr" style={{ width: "100%", height: "auto" }}>
+          <rect x="0" y="0" width={W} height={H} fill={fill} />
+          {view === "bar" ? <>
+            {T2(x0 - 6, 14, cmpUnit(bp), { a: "end" })}
+            {bticks.map((t) => <g key={t}><line x1={x0} x2={x1} y1={BY(t)} y2={BY(t)} stroke={grid} />{T2(x0 - 6, BY(t) + 4, fmt(t), { a: "end" })}</g>)}
+            {els.map((z, i) => { const v = barVals[i], est = v != null && ptEst(cmpSt(z, bp));
+              return <g key={i}>{v != null ? <rect x={BX(i) - bw / 2} y={Math.min(BY(v), BY(0))} width={bw} height={Math.max(1, Math.abs(BY(0) - BY(v)))} rx="4" fill={est ? fill : CMP_C[i]} stroke={CMP_C[i]} strokeWidth="2" strokeDasharray={est ? "5 3" : undefined} />
+                : T2(BX(i), y1 - 6, T.none)}
+                {v != null && T2(BX(i), Math.min(BY(v), BY(0)) - 6, (est ? "≈ " : "") + fmt(v), { fill: ink, size: 12, w: 600 })}
+                {T2(BX(i), H - 18, sym(z), { fill: ink, size: 14, w: 700 })}</g>; })}
+          </> : sx && sy ? <>
+            {(sy.log ? sy.ticks() : niceTicks(sy.lo, sy.hi, 4)).map((t) => <g key={"y" + t}><line x1={x0} x2={x1} y1={SY(t)} y2={SY(t)} stroke={grid} />{T2(x0 - 6, SY(t) + 4, fmt(t), { a: "end", size: 11 })}</g>)}
+            {(sx.log ? sx.ticks() : niceTicks(sx.lo, sx.hi, 4)).map((t) => <g key={"x" + t}><line y1={y0} y2={y1} x1={SX(t)} x2={SX(t)} stroke={grid} />{T2(SX(t), y1 + 14, fmt(t), { size: 11 })}</g>)}
+            {T2((x0 + x1) / 2, H - 6, lab(px) + (cmpUnit(px) ? " (" + cmpUnit(px) + ")" : ""), { fill: ink, size: 12 })}
+            {T2(W / 2, 14, lab(py) + (cmpUnit(py) ? " (" + cmpUnit(py) + ")" : "") + " ↑", { fill: ink, size: 12 })}
+            {pool.filter((z) => !els.includes(z)).map((z) => <circle key={z} cx={SX(cmpVal(z, px))} cy={SY(cmpVal(z, py))} r="3" fill="#8fa3c8" fillOpacity="0.45" />)}
+            {els.map((z, i) => { const vx = cmpVal(z, px), vy = cmpVal(z, py); if (vx == null || vy == null) return null; const est = ptEst(cmpSt(z, px)) || ptEst(cmpSt(z, py));
+              return <g key={"s" + i}><circle cx={SX(vx)} cy={SY(vy)} r="7" fill={est ? fill : CMP_C[i]} stroke={CMP_C[i]} strokeWidth="2.5" />{T2(SX(vx) + 10, SY(vy) - 8, sym(z), { fill: CMP_C[i], size: 13, w: 700, a: "start" })}</g>; })}
+          </> : T2(W / 2, H / 2, T.none)}
+        </svg>
+      </div>
+      {view === "bar" && <div className="cq-tr-why">
+        <p>{(sameG ? T.same.group.replace("{g}", pos[0].g) : sameP ? T.same.period.replace("{p}", pos[0].p) : T.same.mixed)} {trendLine()}</p>
+        {ranked.length > 1 && <p dir="auto">{T.rank.replace("{r}", ranked.map((z) => sym(z) + " (" + fmt(cmpVal(z, bp)) + ")").join(" > "))}</p>}
+      </div>}
+      <div className="cq-legend"><span className="cq-orb-lab">{T.exp} :</span>
+        <button type="button" className="cq-leg-item" onClick={toCsv}>{T.csv}</button>
+        <button type="button" className="cq-leg-item" onClick={toJson}>{T.json}</button>
+        <button type="button" className="cq-leg-item" onClick={toPng}>{T.png}</button>
+        {msg && <span className="cq-pt-note" role="status">{msg}</span>}</div>
+    </div>
+  );
+}
+
 function SpectraLab({ lang }) {
   const T = SPC_TXT[lang] || SPC_TXT.fr;
   const [z, setZ] = useState(1), [pick, setPick] = useState(null), [quiz, setQuiz] = useState(null), [score, setScore] = useState([0, 0]);
@@ -14047,8 +14334,8 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
   return (
     <section className="cq-lab" ref={panelRef} aria-labelledby="cq-lab-h">
       <div className="cq-lab-head">
-        <h2 id="cq-lab-h" className="cq-lab-h">{which === "atom" ? L.labTitle : which === "table" ? L.labTitle2 : which === "chem" ? L.ceTitle : which === "inv" ? L.invTitle : which === "path" ? (PATH_TXT[lang] || PATH_TXT.fr).tab : which === "zoom" ? (DZ_TXT[lang] || DZ_TXT.fr).tab : which === "spec" ? (SPC_TXT[lang] || SPC_TXT.fr).tab : L.labTitle3}</h2>
-        {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && <span className="cq-lab-prog" dir="ltr">{nDone} / {LABX.length} ★</span>}
+        <h2 id="cq-lab-h" className="cq-lab-h">{which === "atom" ? L.labTitle : which === "table" ? L.labTitle2 : which === "chem" ? L.ceTitle : which === "inv" ? L.invTitle : which === "path" ? (PATH_TXT[lang] || PATH_TXT.fr).tab : which === "zoom" ? (DZ_TXT[lang] || DZ_TXT.fr).tab : which === "spec" ? (SPC_TXT[lang] || SPC_TXT.fr).tab : which === "trend" ? (TR_TXT[lang] || TR_TXT.fr).tab : which === "cmp" ? (CMP_TXT[lang] || CMP_TXT.fr).tab : L.labTitle3}</h2>
+        {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && <span className="cq-lab-prog" dir="ltr">{nDone} / {LABX.length} ★</span>}
       </div>
       <div className="cq-lab-tabs" role="tablist">
         <button type="button" role="tab" aria-selected={which === "path"} className={"cq-lab-tab" + (which === "path" ? " on" : "")}
@@ -14065,6 +14352,10 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
                 onClick={() => { setWhich("zoom"); setCur(null); }}>🔭 {(DZ_TXT[lang] || DZ_TXT.fr).tab}</button>
         <button type="button" role="tab" aria-selected={which === "spec"} className={"cq-lab-tab" + (which === "spec" ? " on" : "")}
                 onClick={() => { setWhich("spec"); setCur(null); }}>🌈 {(SPC_TXT[lang] || SPC_TXT.fr).tab}</button>
+        <button type="button" role="tab" aria-selected={which === "trend"} className={"cq-lab-tab" + (which === "trend" ? " on" : "")}
+                onClick={() => { setWhich("trend"); setCur(null); }}>📈 {(TR_TXT[lang] || TR_TXT.fr).tab}</button>
+        <button type="button" role="tab" aria-selected={which === "cmp"} className={"cq-lab-tab" + (which === "cmp" ? " on" : "")}
+                onClick={() => { setWhich("cmp"); setCur(null); }}>⚖ {(CMP_TXT[lang] || CMP_TXT.fr).tab}</button>
         <button type="button" role="tab" aria-selected={which === "chem"} className={"cq-lab-tab" + (which === "chem" ? " on" : "")}
                 onClick={() => { setWhich("chem"); setCur(null); }}>⚗ {L.labChem}</button>
       </div>
@@ -14073,10 +14364,12 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
       {which === "inv" && <InvPanel L={L} lang={lang} onModel={onModel} />}
       {which === "zoom" && <DeepZoom lang={lang} />}
       {which === "spec" && <SpectraLab lang={lang} />}
+      {which === "trend" && <TrendsLab lang={lang} />}
+      {which === "cmp" && <CompareLab lang={lang} />}
       {which === "nuc" && <ReactorBench L={L} lang={lang} onLoad={onLoad} init={init} onBuild={onBuild} />}
-      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && <div className="cq-lab-bar"><i style={{ width: `${(100 * nDone) / LABX.length}%` }} /></div>}
+      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && <div className="cq-lab-bar"><i style={{ width: `${(100 * nDone) / LABX.length}%` }} /></div>}
 
-      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && !act && (
+      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && !act && (
         <>
           <p className="cq-lab-intro">{which === "atom" ? L.labIntro : L.labIntro2}</p>
           <ol className="cq-lab-list">
@@ -14093,7 +14386,7 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
         </>
       )}
 
-      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "zoom" && which !== "spec" && act && (
+      {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && act && (
         <div className="cq-lab-act">
           <button type="button" className="cq-lab-back" onClick={() => setCur(null)}>{lang === "ar" ? "→" : "←"} {L.labList}</button>
           <h3 className="cq-lab-t"><span dir="ltr">{cur + 1}.</span> {T.title}</h3>
@@ -16376,11 +16669,11 @@ export default function ChemistryQuest() {
           </div>
           <div className="cq-tile">
             <span className="cq-tile-lab">{L.electroneg}</span>
-            <span className="cq-tile-val">{fmtEN(en)}</span>
+            <span className="cq-tile-val">{en != null ? withStatus(Z, "en", fmtEN(en), lang) : fmtEN(en)}</span>
           </div>
           <div className="cq-tile">
             <span className="cq-tile-lab">{L.melting}</span>
-            <span className="cq-tile-val">{mp !== null && ESTIM[Z] && ESTIM[Z].includes("m") ? <>≈ {fmtT(mp)} <small className="cq-tile-note">({ESTIM_TXT[lang] || ESTIM_TXT.fr})</small></> : fmtT(mp)}{SUBLIM[Z] && mp !== null && <small className="cq-tile-note"> {(SUBLIM_TXT[lang] || SUBLIM_TXT.fr).press}</small>}</span>
+            <span className="cq-tile-val">{mp !== null ? withStatus(Z, "melt", fmtT(mp), lang) : fmtT(mp)}{SUBLIM[Z] && mp !== null && <small className="cq-tile-note"> {(SUBLIM_TXT[lang] || SUBLIM_TXT.fr).press}</small>}</span>
           </div>
           <div className="cq-tile">
             <span className="cq-tile-lab">{SUBLIM[Z] ? (SUBLIM_TXT[lang] || SUBLIM_TXT.fr).sub : L.boiling}</span>
@@ -16388,7 +16681,7 @@ export default function ChemistryQuest() {
           </div>
           <div className="cq-tile">
             <span className="cq-tile-lab">{L.density}</span>
-            <span className="cq-tile-val">{dens !== null && ESTIM[Z] && ESTIM[Z].includes("d") ? <>≈ {fmtDens(dens)} <small className="cq-tile-note">({ESTIM_TXT[lang] || ESTIM_TXT.fr})</small></> : fmtDens(dens)}</span>
+            <span className="cq-tile-val">{dens !== null ? withStatus(Z, "dens", fmtDens(dens), lang) : fmtDens(dens)}</span>
           </div>
           {IE1[Z - 1] != null && <div className="cq-tile" title="NIST ASD">
             <span className="cq-tile-lab">{(PT_TXT[lang] || PT_TXT.fr).props.ie}</span>
@@ -16396,13 +16689,15 @@ export default function ChemistryQuest() {
           </div>}
           {RVDW[Z - 1] != null && <div className="cq-tile" title="PubChem">
             <span className="cq-tile-lab">{(PT_TXT[lang] || PT_TXT.fr).props.rad}</span>
-            <span className="cq-tile-val">{RVDW[Z - 1]} pm</span>
+            <span className="cq-tile-val">{withStatus(Z, "rad", RVDW[Z - 1] + " pm", lang)}</span>
           </div>}
           <div className="cq-tile">
             <span className="cq-tile-lab">{L.family}</span>
             <span className="cq-tile-val" style={{ color }}>{catL(cat)}</span>
           </div>
         </div>
+        <p className="cq-sheet-status">{(STATUS_TXT[lang] || STATUS_TXT.fr).legend}</p>
+        <SheetMeta Z={Z} lang={lang} />
         <div className="cq-disc">
           <span className="cq-info-lab">{L.discovery}</span>
           <span>{discovery}</span>
@@ -16985,6 +17280,17 @@ const CSS = `
   color:var(--gold);margin-bottom:3px;}
 .cq-tile-val{font-family:'Space Mono',monospace;font-size:15px;color:#eaf0fb;}
 .cq-tile-note{font-family:'Space Grotesk',sans-serif;font-size:11px;color:var(--muted);}
+.cq-sheet-status{margin:10px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted);}
+.cq-meta{margin:8px 0 0;font-size:12px;line-height:1.45;color:var(--muted);}
+.cq-meta>summary{cursor:pointer;min-height:28px;display:flex;align-items:center;color:var(--ink);font-weight:600;}
+.cq-meta-item{border-top:1px solid #ffffff1a;padding:8px 0;}
+.cq-meta-item p{margin:2px 0;}
+.cq-meta-item i{font-style:normal;color:var(--ink);opacity:.85;}
+.cq-meta-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;color:var(--ink);}
+.cq-meta-def{font-style:italic;}
+.cq-meta a{color:var(--gold-bright);overflow-wrap:anywhere;display:inline-block;max-width:100%;min-height:24px;padding:3px 0;line-height:18px;vertical-align:top;}
+.cq-meta-date{display:inline-block;}
+.cq-meta-rule{margin:6px 0 0;font-size:11px;}
 .cq-disc{display:flex;flex-direction:column;gap:3px;margin-top:11px;
   padding-top:11px;border-top:1px solid #ffffff0d;font-size:13.5px;color:#cfe0ff;}
 
@@ -17148,8 +17454,60 @@ html.cq-class.cq-light .cq-root{--muted:#2c3a57;}
 .pt-l1 .cq-cell-sym{font-size:18px;}
 .cq-cell.is-dim{opacity:.18;filter:saturate(.3);}
 .cq-cell.is-heat{background:var(--cc);border-color:color-mix(in srgb,var(--cc) 70%,#fff);}
-.cq-cell.is-heat.is-light .cq-cell-sym,.cq-cell.is-heat.is-light .cq-cell-head{color:#0b1430;}
+.cq-cell.is-heat.is-light .cq-cell-sym,.cq-cell.is-heat.is-light .cq-cell-head,.cq-cell.is-heat.is-light .cq-cell-val{color:#0b1430;}
 .cq-cell.is-na{background:repeating-linear-gradient(45deg,#1b2442 0 4px,#232e52 4px 8px);border-color:#ffffff1c;}
+.cq-cell.is-est{border-style:dashed;border-color:#ffffffb0;}
+.cq-cell.is-est.is-light{border-color:#0b1430c0;}
+.cq-cell-est,.cq-cell-tag{position:absolute;bottom:2px;left:4px;font-size:9px;font-weight:700;line-height:1;color:inherit;opacity:.9;}
+.cq-cell.is-heat .cq-cell-est,.cq-cell.is-heat .cq-cell-tag{color:#fff;}
+.cq-cell.is-heat.is-light .cq-cell-est,.cq-cell.is-heat.is-light .cq-cell-tag{color:#0b1430;}
+.cq-pt-vals .cq-cell-mass{visibility:hidden;}
+.cq-cell-val{position:absolute;left:0;right:0;bottom:1px;text-align:center;font-size:8.5px;font-weight:700;line-height:1;white-space:nowrap;}
+.cq-pt-vals .cq-cell-sym{transform:translateY(-5px);}
+.cq-pt-vals .cq-cell-radio{display:none;}
+.cq-leg-item i.cq-leg-na{background:repeating-linear-gradient(45deg,#1b2442 0 2px,#3a4570 2px 4px);}
+.cq-leg-item i.cq-leg-est{background:#3a4468;border:1px dashed #ffffffb0;}
+.cq-leg-tag{font-size:10px;}
+.cq-cmp-pick{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px;align-items:center;}
+.cq-cmp-slot{display:inline-flex;align-items:center;gap:6px;max-width:100%;}
+.cq-cmp-slot>i{width:12px;height:12px;border-radius:50%;flex:none;}
+.cq-cmp-slot select{min-height:32px;max-width:min(230px,70vw);font:inherit;font-size:13.5px;}
+.cq-cmp-x{min-width:32px;min-height:32px;border-radius:8px;border:1px solid #ffffff2a;background:transparent;color:inherit;font-size:16px;cursor:pointer;}
+.cq-cmp-wrap{overflow-x:auto;margin:6px 0;}
+.cq-cmp-tab{border-collapse:collapse;font-size:12.5px;min-width:100%;}
+.cq-cmp-tab th,.cq-cmp-tab td{padding:6px 8px;border-bottom:1px solid #ffffff14;text-align:start;vertical-align:top;}
+.cq-cmp-tab thead th{white-space:nowrap;}
+.cq-cmp-tab tbody th{font-weight:500;color:var(--muted);min-width:110px;}
+.cq-cmp-tab td{white-space:nowrap;}
+.cq-cmp-cfg{white-space:normal!important;min-width:110px;}
+.cq-cmp-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;}
+.cq-cmp-hi{color:#7ee0a1;}.cq-cmp-lo{color:#ff8a5c;}
+.cq-tr-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:4px 0 8px;}
+.cq-tr-ctl select{max-width:100%;min-height:30px;font:inherit;font-size:14px;}
+.cq-tr-rule{margin:8px 0 4px;font-size:13.5px;}
+.cq-tr-chart{max-width:640px;background:#0b1430;border:1px solid #ffffff1a;border-radius:12px;padding:6px;margin:6px 0;}
+.cq-tr-chart svg{width:100%;height:auto;display:block;}
+.cq-tr-grid{stroke:#ffffff14;}
+.cq-tr-tick{fill:#9fb0d0;font-size:13px;}
+.cq-tr-sym{fill:#e6ecf8;font-size:14px;font-weight:600;}
+.cq-tr-seg{stroke:#5fb4ff;stroke-width:2;}
+.cq-tr-seg.gap{stroke-dasharray:4 4;opacity:.6;}
+.cq-tr-seg.exc{stroke:#ff8a5c;stroke-width:3;}
+.cq-tr-pt{fill:#5fb4ff;stroke:#0b1430;stroke-width:1.5;}
+.cq-tr-pt.est{fill:#0b1430;stroke:#5fb4ff;stroke-width:2;}
+.cq-tr-gap{fill:#9fb0d0;font-size:13px;}
+.cq-tr-pick{margin:4px 0;font-size:13px;}
+.cq-tr-why,.cq-tr-exc{margin:10px 0;padding:10px 12px;border:1px solid #ffffff1a;border-radius:12px;font-size:13px;line-height:1.5;}
+.cq-tr-whyh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:4px;}
+.cq-tr-exc ol{margin:6px 0 0;padding-inline-start:20px;}
+.cq-tr-exc li{margin:4px 0;}
+.cq-pt-opts{display:flex;flex-wrap:wrap;gap:6px 14px;margin:2px 0 6px;}
+.cq-pt-chk{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);min-height:26px;cursor:pointer;}
+.cq-pt-chk input{width:16px;height:16px;margin:0;}
+.cq-pt-trow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;}
+.cq-pt-units{display:inline-flex;gap:4px;}
+.cq-pt-tin{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);margin:4px 0;}
+.cq-pt-tin input{width:96px;background:#0e1838;color:#e6ecf8;border:1px solid #ffffff2a;border-radius:8px;padding:4px 6px;font:inherit;}
 .cq-pt-prop{display:flex;align-items:center;gap:8px;margin:10px 0 4px;flex-wrap:wrap;}
 .cq-pt-prop select{background:#0e1838;color:#e6ecf8;border:1px solid #ffffff2a;border-radius:8px;padding:6px 8px;font:inherit;}
 .cq-pt-slider,.cq-pt-scale{margin:6px 0;}

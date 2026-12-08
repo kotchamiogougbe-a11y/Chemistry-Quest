@@ -10,6 +10,7 @@ import * as acorn from "acorn";
 import jsx from "acorn-jsx";
 import * as walk from "acorn-walk";
 
+const SHARED_MOD = /^\.\/(data|engines)\//;
 export const BOUNDARY = ["LabPanel", "MoleculeLab", "WhatsNew", "ClassQuiz", "StudioPanel", "CarnetPanel"];   // composants chargés à la demande
 
 const Parser = acorn.Parser.extend(jsx());
@@ -31,6 +32,8 @@ export function split(srcFile, outDir) {
     const pat = (p) => { if (!p) return; if (p.type === "Identifier") names.push(p.name); else if (p.type === "ObjectPattern") p.properties.forEach((q) => pat(q.value || q.argument)); else if (p.type === "ArrayPattern") p.elements.forEach(pat); else if (p.type === "AssignmentPattern") pat(p.left); else if (p.type === "RestElement") pat(p.argument); };
     if (n.type === "FunctionDeclaration" || n.type === "ClassDeclaration") names.push(n.id.name);
     else if (n.type === "VariableDeclaration") n.declarations.forEach((d) => pat(d.id));
+    // modules locaux de données et de calcul (./data, ./engines) : chargés une seule fois, dans le cœur, puis partagés
+    else if (n.type === "ImportDeclaration" && SHARED_MOD.test(n.source.value)) n.specifiers.forEach((sp) => names.push(sp.local.name));
     const refs = new Set(), assigned = new Set();
     walk.full(n, (x) => {
       if (x.type === "Identifier" || x.type === "JSXIdentifier") refs.add(x.name);
@@ -98,7 +101,7 @@ ${BOUNDARY.map((b) => `const Lazy${b} = lazyLab("${b}");`).join("\n")}
 export const __CORE = { ${[...need].sort().join(", ")} };
 `;
   // laboratoires : imports d'origine (sauf react, relu sur le cœur), noms du cœur, déclarations
-  const imports = S.filter((s) => s.n.type === "ImportDeclaration").map((s) => src.slice(s.n.start, s.n.end)).join("\n");
+  const imports = S.filter((s) => s.n.type === "ImportDeclaration" && !SHARED_MOD.test(s.n.source.value)).map((s) => src.slice(s.n.start, s.n.end)).join("\n");
   let labsSrc = "// généré par split.mjs : ne pas modifier, modifier chemistry-quest.jsx\n" + imports.replace(/from\s+"\.\//g, 'from "../') + "\n";
   labsSrc += `import { ${[...need].sort().join(", ")} } from "cq-core";\n`;
   for (const i of cut(labs)) labsSrc += src.slice(S[i].n.start, S[i].n.end) + "\n";

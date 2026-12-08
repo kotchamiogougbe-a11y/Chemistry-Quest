@@ -31,3 +31,41 @@ Valeurs jamais mesurées sur un échantillon visible : température de fusion et
 ## Désaccords entre sources (non corrigés, dans la marge d'incertitude)
 - Demi-vie du protactinium-231 : 32 800 ans affiché ; les évaluations récentes vont de 32 570 à 32 760 ans.
 - Demi-vie de l'américium-243 : 7 370 ans affiché ; NUBASE 2020 donne 7 350 ans.
+
+## Constantes et calculs (à partir de 0.99.28-dev.1)
+
+Les calculs scientifiques sont regroupés dans `_source/engines/` et vérifiés par `_source/tests/engines.test.mjs` (`npm test`).
+
+- Constantes : CODATA 2018 (NIST) — h, c et e exacts depuis la redéfinition du SI (2019) ; énergie de Rydberg 13,605693122994 eV ; rapport m_p/m_e = 1836,15267343 ; u = 931,49410242 MeV ; a0 = 52,917721090 pm.
+- Valeurs de référence des tests : énergies d'ionisation de H (13,598434 eV) et He⁺ (54,417760 eV, *Handbook*), Lyman α (121,567 nm, vide) : NIST ASD ; raies de Balmer dans l'air : NIST, *Handbook of Basic Atomic Spectroscopic Data* (mêmes valeurs que le labo Spectres) ; raie D2 du sodium (589,1583 nm vide, 588,9950 nm air) : NIST.
+- Passage vide → air : formule de l'IAU (Morton 2000, d'après Ciddor 1996), celle qu'utilise le NIST.
+- Statut des données affichées : « mesuré » (sans mention), « estimé », « prédit » (Z ≥ 104), « modèle » (électronégativité de Pauling, rayon de van der Waals) — voir `dataStatus` dans `chemistry-quest.jsx`.
+
+## Fiche de métadonnées par valeur (validée le 7 décembre 2026)
+
+Fichier `_source/data/metadata.js`. Pour chaque propriété : unité, définition, conditions, méthode (en français, anglais et arabe), source avec date de consultation. Pour chaque valeur :
+
+- **origine** : expérimentale, calculée, estimée, prédite, inconnue, contestée ou documentaire ;
+- **confiance** (champ séparé) : élevée si la valeur est mesurée, ou calculée à partir de mesures, et vérifiée sur au moins deux sources ; moyenne si une seule source (rayon de van der Waals : PubChem seul) ; faible pour une estimation ou une prédiction ;
+- **incertitude** : vide tant que la source utilisée ne la fournit pas (aucune n'est inventée) ;
+- **historique** : modifications relevées entre la version 0.99.3, plus ancienne copie conservée, et 0.99.27, avec leur raison.
+
+Limite connue : pour la masse, la fusion, l'ébullition, la densité et l'électronégativité, la source d'origine de la table n'a pas été conservée ; la fiche indique donc la vérification faite (base mendeleev, qui cite le CRC Handbook, et PeriodicTableJSON) plutôt qu'une source primaire valeur par valeur.
+
+## Données étendues (0.99.28-dev.4, vérifiées le 8 décembre 2026)
+
+Fichier `_source/data/extended.js` ; scripts de vérification livrés dans `audit/data2/`.
+
+- **Affinité électronique** : compilation « Electron affinity (data page) » de Wikipédia (consultée le 8 décembre 2026 ; chaque valeur y renvoie à sa publication), comparée à mendeleev 1.4.0, PeriodicTableJSON et PubChem (paquet periodic-table-data 1.1.1). Une valeur est « mesurée et confirmée » si au moins une autre source concorde à 1 % près. Gallium (0,301 166 eV : Tang et al., J. Chem. Phys. 152, 114303, 2020 ; Gibson et al., Phys. Rev. A 100, 052512, 2019) et thallium (0,320 053 eV : Walter et al., Phys. Rev. A 101, 052511, 2020) vérifiés sur la publication primaire. Treize mesures récentes (Sc, Y, La, Ce, Pr, Nd, Gd, Tb, Dy, Lu, Ta, Th, U) ne sont confirmées par aucune autre source : statut « contestée ». Les valeurs marquées † dans la compilation (imagerie de vitesse) ont une confiance moyenne, une révision de cette méthode ayant été annoncée en 2025. Les affinités négatives ne sont pas affichées : l'élément est signalé « sans anion stable ».
+- **Rayon covalent** : Cordero et al., Dalton Trans. 2008, 2832–2838, transcrit par mendeleev 1.4.0 et periodictable 2.1.0 (92 valeurs identiques). Carbone : valeur sp³ (76 pm) ; Mn, Fe, Co : spin faible. He, Ne, Ar, Fr : estimées.
+- **Énergies d'ionisation successives** : NIST ASD (via mendeleev), comparées à PeriodicTableJSON ; éléments 1 à 36, au plus 8 valeurs ; une valeur n'est retenue que si les deux concordent à 0,5 % près.
+- **Charge nucléaire effective** : calculée (règles de Slater, 1930), non stockée.
+
+## Journal des modifications des données
+
+Les données des éléments sont dans `_source/data/elements.js`. Le test `tests/data.test.mjs` en calcule l'empreinte : il échoue dès qu'une valeur change. Chaque modification doit être consignée ici (date, élément, propriété, ancienne et nouvelle valeur, source), puis l'empreinte mise à jour dans le test.
+
+| Date | Version | Modification | Source |
+| --- | --- | --- | --- |
+| 2026-12-08 | 0.99.28-dev.4 | Ajout des données étendues (affinité électronique, rayon covalent, ionisations successives) dans `data/extended.js`, avec leur propre empreinte. | Voir « Données étendues » |
+| 2026-12-07 | 0.99.28-dev.2 | Données déplacées du fichier de l'application vers `data/elements.js`, sans aucun changement de valeur (empreinte de référence : `8972c2b4236ba0b5`). | — |

@@ -28,6 +28,73 @@ de soutien (Wave, NITA, AMANA) sont intégrés directement dans `app.js` — auc
 externe à gérer pour eux. Le QR code de partage est lui aussi généré **dans l'app**,
 sans aucun service externe : il fonctionne hors connexion.
 
+## Version stable et version de test (à partir de 0.99.28-dev)
+
+Deux paquets distincts, pour ne jamais publier une version instable :
+
+- **Version stable** (`chemistry-quest-app.zip`) : la seule qui va sur le dépôt `Chemistry-Quest` et donc sur https://chimie.kotchami.com/. Référence actuelle : **0.99.27**.
+- **Version de test** (`chemistry-quest-dev.zip`) : bandeau rose « DEV » en bas de l'écran, **pas de fichier `CNAME`** (elle ne peut pas prendre l'adresse publique), non référencée (`noindex`, `robots.txt` « Disallow »), cache hors connexion séparé, nom « Chemistry Quest DEV » si on l'installe.
+
+Mettre en ligne la version de test, une seule fois :
+
+1. Sur GitHub, créer un second dépôt, par exemple `Chemistry-Quest-beta` (public, ou privé avec un compte qui permet GitHub Pages).
+2. Y déposer le **contenu** du dossier `chemistry-quest-dev/` du zip dev, puis *Settings → Pages* : branche `main`, dossier racine.
+3. Facultatif : adresse `beta.chimie.kotchami.com`. Chez le gestionnaire du domaine, ajouter un enregistrement **CNAME** `beta.chimie` → `kotchamiogougbe-a11y.github.io`, puis indiquer cette adresse dans *Settings → Pages → Custom domain*. Sans cette étape, l'adresse de test est `kotchamiogougbe-a11y.github.io/Chemistry-Quest-beta/`.
+
+Ensuite, à chaque livraison dev : remplacer le contenu de `Chemistry-Quest-beta` par celui du nouveau zip dev. Le dépôt public n'est touché que lorsque tu valides une version, qui est alors livrée comme zip stable.
+
+Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (calculs scientifiques comparés aux valeurs de référence du NIST et du CODATA), puis les contrôles de mise en page et de fonctionnement hors connexion.
+
+## Nouveautés de la version 0.99.28-dev.5 — « comparateur » (version de test)
+
+- **Module « Comparer »** dans le Labo : de 2 à 4 éléments (exemples prêts : groupe 1, halogènes, période 3, groupe 14).
+  - Tableau de 15 propriétés, chaque valeur avec son statut (≈) ; ▲ et ▼ repèrent la plus grande et la plus petite valeur.
+  - Histogramme de la propriété choisie ; quand les éléments sont dans un même groupe ou une même période, le module dit si la tendance générale est respectée ou signale l'exception, et renvoie au module « Tendances ».
+  - Nuage de points : on choisit la propriété de chaque axe ; tous les éléments en arrière-plan, la sélection mise en évidence. Exemple : rayon covalent et énergie d'ionisation, deux grandeurs liées.
+  - Exports : tableau CSV (avec une colonne de statut par propriété, lisible dans Excel), données JSON avec la fiche de métadonnées complète de chaque valeur (source, origine, confiance, incertitude, historique), graphique PNG.
+- Les couleurs des éléments sont doublées par leur position et leur étiquette (aucune information par la couleur seule).
+- Cache : `chemistry-quest-v131`.
+
+## Nouveautés de la version 0.99.28-dev.4 — « nouvelles propriétés et module Tendances » (version de test)
+
+- **Affinité électronique** (nouveau mode du tableau et ligne de la fiche) : valeurs mesurées les plus récentes, avec leur incertitude publiée, comparées à trois autres sources. 55 valeurs mesurées et confirmées ; 13 mesures récentes non confirmées par une seconde source, marquées « contestées » ; 14 estimées, 7 prédites ; 20 éléments sans anion stable (gaz nobles, béryllium, azote, magnésium…), signalés comme tels au lieu d'une valeur négative. Gallium et thallium vérifiés sur la publication primaire (2019–2020).
+- **Rayon covalent** (Cordero et al., 2008) pour 96 éléments, transcrit par deux paquets indépendants ; hélium, néon, argon et francium marqués « estimés ».
+- **Énergies d'ionisation successives** (NIST) pour les éléments 1 à 36, jusqu'à la 8e ; une valeur n'est retenue que si deux sources concordent à 0,5 % près (238 valeurs).
+- **Module « Tendances »** dans le Labo : 5 propriétés (rayon covalent, ionisation, électronégativité, affinité électronique, charge effective de Slater), le long d'une période ou dans un groupe ; explication à trois niveaux (collège, lycée, supérieur) ; exceptions repérées automatiquement dans les données et expliquées quand l'explication est établie, sinon signalées comme telles.
+- **Charge nucléaire effective** : moteur des règles de Slater (`_source/engines/slater.js`), présenté comme une approximation.
+- 58 tests au total (nouveaux : règles de Slater sur des valeurs de manuel, cohérence des nouvelles données, ionisations successives toujours croissantes).
+- Cache : `chemistry-quest-v130`.
+
+## Nouveautés de la version 0.99.28-dev.3 — « fiche de métadonnées par valeur » (version de test)
+
+- **Fiche de métadonnées** (validée le 7 décembre 2026), dans `_source/data/metadata.js`, pour les 8 propriétés des fiches (masse, électronégativité, fusion, ébullition, masse volumique, ionisation, rayon, année) et les 118 éléments : unité, définition, conditions et méthode en 3 langues, source avec date, puis pour chaque valeur son origine (expérimentale, calculée, estimée, prédite, inconnue, contestée, documentaire), sa confiance et son historique. L'origine, la méthode et la confiance sont des champs séparés.
+- **Règle de confiance** : élevée pour une valeur mesurée (ou calculée à partir de mesures) vérifiée sur au moins deux sources ; moyenne pour une seule source ; faible pour une estimation ou une prédiction.
+- **Incertitudes** : laissées vides tant que la source utilisée ne les fournit pas ; aucune n'est inventée.
+- **Historique** : 35 modifications retrouvées automatiquement entre la version 0.99.3 (plus ancienne copie conservée) et 0.99.27, chacune avec sa raison.
+- **À l'écran** : sur chaque fiche d'élément, un panneau replié « D'où viennent ces valeurs ? » présente tout cela, avec des liens vers les sources officielles.
+- 6 nouveaux tests (44 au total) : chaque valeur a une origine et une confiance valides, aucune incertitude n'est remplie sans source, chaque entrée de l'historique aboutit à la valeur actuelle.
+- Cache : `chemistry-quest-v129`.
+
+## Nouveautés de la version 0.99.28-dev.2 — « Periodic Explorer, fondations » (version de test)
+
+- **Données séparées du code** : les données des éléments sont dans `_source/data/elements.js` (avant : mêlées aux 18 000 lignes de l'application). Un test calcule leur empreinte : toute modification d'une valeur le fait échouer tant qu'elle n'est pas documentée dans `SOURCES-DONNEES.md`.
+- **Registre des propriétés** du tableau périodique : chaque mode de coloration déclare sa valeur, son unité, son échelle et le statut de chaque valeur, élément par élément.
+- **Correction** : le tableau n'affirme plus qu'« au-delà de Z = 100, les propriétés n'ont pas été mesurées ». La disponibilité est évaluée élément par élément ; les valeurs estimées ou prédites sont marquées ≈ avec un bord pointillé et restent hors de l'échelle de couleurs, sauf si l'utilisateur les inclut.
+- **Nouveaux modes** : masse atomique, blocs s/p/d/f, couches électroniques occupées (avec l'exception du palladium expliquée), radioactivité.
+- **Accessibilité** : l'information ne passe plus seulement par la couleur (lettres S/L/G/? pour les états, ≈ pour les estimations, motif hachuré pour l'absence de valeur) ; option « Afficher les valeurs » dans les cases.
+- **État physique** : degrés Celsius, kelvins ou Fahrenheit ; saisie précise ; repères (zéro absolu, glace fondante, pièce, eau bouillante) ; « sous 1 atm » au lieu de « 1 bar » ; aucun état attribué sans donnée ; le compteur indique combien d'états reposent sur une valeur estimée. En arabe, le curseur va désormais dans le bon sens.
+- **Moteur d'échelles** testé (`_source/engines/scale.js`) : échelles linéaires et logarithmiques, graduations, palette viridis, contraste, conversions de température. 38 tests au total.
+- Cache : `chemistry-quest-v128`.
+
+## Nouveautés de la version 0.99.28-dev.1 — « Phase 0 : socle » (version de test)
+
+- **Moteurs scientifiques** : les calculs de l'atome d'hydrogène (niveaux d'énergie, longueurs d'onde, orbitales), du noyau et de la cinétique sont regroupés dans `_source/engines/`, et les laboratoires utilisent tous les mêmes fonctions. Avant, trois laboratoires refaisaient les mêmes calculs chacun avec ses constantes (13,6057 eV ; 13,598433 eV ; 13,6 eV).
+- **24 tests de calcul** (`_source/tests/`) : raies de Balmer comparées aux mesures du NIST (écart inférieur à 0,01 %), énergies d'ionisation de H et He⁺, normalisation des orbitales, etc.
+- **Statut des données** sur la fiche des éléments et dans le tableau périodique : « estimé », « prédit » (éléments 104 et au-delà), « modèle » (électronégativité, rayon de van der Waals), avec une légende ; sans mention, la valeur est mesurée.
+- Correction : le rayon de van der Waals n'est plus présenté comme « mesuré » (il est déduit des distances entre atomes, ou calculé pour certains éléments).
+- Modèle de Bohr : la colonne « calculé (Bohr) » du labo Spectres montre maintenant ce que prédit vraiment le modèle de Bohr, avec la masse du noyau prise en compte (masse réduite, introduite par Bohr dès 1914). L'ancienne valeur partait de l'énergie d'ionisation mesurée, qui contient déjà de petites corrections inconnues de Bohr. Effet visible : Hα à 656,47 nm au lieu de 656,46 nm ; l'écart avec la mesure (656,28 nm dans l'air) reste dû presque entièrement à l'air.
+- Cache : `chemistry-quest-v127` (version dev : `chemistry-quest-dev-v127`).
+
 ## Nouveautés de la version 0.99.22 — « exercice de chiralité »
 
 - Exercice « Trouve les carbones asymétriques » ; 8 molécules chirales ajoutées (25 molécules de référence vérifiées).
