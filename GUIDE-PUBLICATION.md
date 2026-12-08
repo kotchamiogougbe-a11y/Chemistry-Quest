@@ -45,6 +45,19 @@ Ensuite, à chaque livraison dev : remplacer le contenu de `Chemistry-Quest-beta
 
 Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (calculs scientifiques comparés aux valeurs de référence du NIST et du CODATA), puis les contrôles de mise en page et de fonctionnement hors connexion.
 
+## Nouveautés de la version 0.99.28-dev.10 — « scène atomique, étape 2.2 : parties à afficher ou masquer » (version de test)
+
+- Sous l'atome, une rangée **Afficher** permet de montrer ou cacher séparément les **protons**, les **neutrons**, les **électrons**, les **orbites** et les **nuages** de probabilité. Un bouton « Tout afficher » rétablit tout.
+  - Seuls les boutons utiles au modèle choisi apparaissent. Par exemple, il n'y a pas de bouton Orbites pour Thomson ni pour le nuage quantique, ni de bouton Neutrons pour l'hydrogène 1, qui n'a pas de neutron.
+  - Quand une sorte de nucléon est masquée, ses quarks le sont aussi (vue rapprochée).
+  - Le choix est gardé d'un élément à l'autre et sur l'appareil (stockage local seulement, rien n'est envoyé).
+- **Mention permanente sur les orbites.** Tant que des orbites sont affichées, une phrase courte reste visible sous l'atome :
+  - vue pédagogique : « Les anneaux servent à compter les électrons par sous-couche : ce ne sont pas des trajectoires réelles » ;
+  - modèles historiques (Rutherford, Bohr, Sommerfeld) : « Orbites du modèle historique : on sait aujourd'hui qu'un électron ne suit pas de trajectoire définie ».
+- Aucune fonction supprimée. Avec tout affiché, le dessin de l'atome est **identique** à dev.9 : le balisage des 140 vues de référence est inchangé, seules les légendes s'ajoutent.
+- Nouvel outil `audit/layaudit.js` : pour chaque modèle, il vérifie que chaque bouton rend vraiment invisible sa partie, et seulement elle, que « Tout afficher » rétablit tout, et que le choix est gardé après rechargement. Testé en 3 langues, de 360 à 1280 px, sur l'hydrogène, le carbone, l'oxygène, le fer, l'uranium et l'oganesson.
+- Performance (téléphone simulé, mesurée le même jour que la version stable) : premier chargement 6,8 s contre 11,1 s, écran d'accueil à 60 images par seconde dans les deux versions, changement de mode du tableau 148 ms contre 144 ms. Ces mesures varient d'une exécution à l'autre sur la machine de test.
+
 ## Nouveautés de la version 0.99.28-dev.9 — « scène atomique, étape 2.1 : fondation » (version de test)
 
 - **Aucun changement visible : c'est voulu.** Les calculs de dessin de l'atome sont sortis du gros bloc d'affichage (`AtomView`) et regroupés dans un module testé, `engines/atomScene.js`. Ces calculs couvrent :

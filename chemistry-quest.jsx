@@ -841,6 +841,24 @@ function orbitalCloud(n, l, mi, count) {
   return ORB_CACHE[key] || (ORB_CACHE[key] = sampleOrbitalCloud(n, l, ORBS[l][mi].f, count, 1234567 + n * 101 + l * 17 + mi * 7));
 }
 const LAST_MODEL = { v: "edu", speed: 1 }; // garde le modèle et la vitesse d'un élément à l'autre
+// Étape 2.2 : parties de l'atome affichées ou masquées indépendamment (gardé d'un élément à l'autre et sur l'appareil)
+const ATOM_LAYERS = (() => { const d = { p: true, n: true, e: true, o: true, c: true };
+  try { const s = JSON.parse(localStorage.getItem("cq:layers") || "null"); if (s && typeof s === "object") for (const k in d) if (typeof s[k] === "boolean") d[k] = s[k]; } catch (er) {}
+  return d; })();
+const LAYER_TXT = {
+  fr: { lab: "Afficher", p: "Protons", n: "Neutrons", e: "Électrons", o: "Orbites", c: "Nuages", all: "Tout afficher",
+    oEdu: "Les anneaux servent à compter les électrons par sous-couche : ce ne sont pas des trajectoires réelles.",
+    oHist: "Orbites du modèle historique : on sait aujourd'hui qu'un électron ne suit pas de trajectoire définie.",
+    hidden: "{x} masqués : touche le bouton pour les réafficher." },
+  en: { lab: "Show", p: "Protons", n: "Neutrons", e: "Electrons", o: "Orbits", c: "Clouds", all: "Show all",
+    oEdu: "The rings help count the electrons in each subshell: they are not real paths.",
+    oHist: "Orbits of the historical model: we now know that an electron does not follow a definite path.",
+    hidden: "{x} hidden: tap the button to show them again." },
+  ar: { lab: "إظهار", p: "البروتونات", n: "النيوترونات", e: "الإلكترونات", o: "المدارات", c: "السُّحب", all: "إظهار الكل",
+    oEdu: "الحلقات أداة لعدّ الإلكترونات في كل تحت طبقة: وليست مسارات حقيقية.",
+    oHist: "مدارات النموذج التاريخي: نعلم اليوم أن الإلكترون لا يتبع مسارًا محدّدًا.",
+    hidden: "{x} مخفيّة: المس الزر لإظهارها من جديد." },
+};
 
 /* Enregistrer l'atome en image PNG (pour une fiche, un cours, un exposé) : les styles calculés sont
    recopiés dans une copie du dessin, puis le dessin est peint sur un canevas 1200 × 1200. */
@@ -908,6 +926,10 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
   // Modèle de l'atome : vue pédagogique (par défaut) ou un modèle historique
   const [model, setModel] = useState(LAST_MODEL.v); // edu | thomson | rutherford | bohr | sommerfeld | quantum
   const [env, setEnv] = useState(NUC_ENV.v), NE = NENV_TXT[lang] || NENV_TXT.fr;
+  const [lay, setLay] = useState({ ...ATOM_LAYERS }), LT = LAYER_TXT[lang] || LAYER_TXT.fr;
+  const layRef = useRef(lay); layRef.current = lay;
+  const setLayer = (k, v) => { setLay((o) => { const nx = { ...o, [k]: v }; Object.assign(ATOM_LAYERS, nx);
+    try { localStorage.setItem("cq:layers", JSON.stringify(nx)); } catch (er) {} return nx; }); };
   // électrons de la couche externe mis en valeur (lu par la boucle d'animation via valRef)
   const [showVal, setShowVal] = useState(false);
   const valRef = useRef(false);
@@ -1302,6 +1324,7 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
           const sx = sxA[i], sy = syA[i], rr = rrA[i], depth = dpA[i];
           if (cull && (Math.abs(sx) - rr > lim || Math.abs(sy) - rr > lim)) continue;
           const isP = pts[i].p;
+          if (!(isP ? layRef.current.p : layRef.current.n)) continue;   // nucléon masqué : pas de quarks
           const qop = qo(0.55 + depth * 0.45), lop = qo(0.7 + depth * 0.3);
           const qr = (rr * 0.36).toFixed(1), fs = (rr * 0.05).toFixed(3); // étiquette : police fixe (10) mise à l'échelle
           for (let q = 0; q < 3; q++) {
@@ -1452,7 +1475,7 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
           </button>
         ))}
       </div>
-      <svg ref={svgRef} viewBox="-250 -250 500 500" className="cq-atom cq-dark" role="img"
+      <svg ref={svgRef} viewBox="-250 -250 500 500" className={"cq-atom cq-dark" + ["p", "n", "e", "o", "c"].filter((k) => !lay[k]).map((k) => " cq-hide-" + k).join("")} role="img"
            aria-label={`${NM(Z, lang)}${chargeStr(charge) ? " " + chargeStr(charge) : ""} — ${protons}p / ${neutrons}n / ${Z - charge}e`}
            onPointerDown={onPointerDown} onPointerMove={onPointerMove}
            onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
@@ -1605,6 +1628,19 @@ function AtomView({ Z, neutrons, charge = 0, color, lang }) {
         </g>
       </svg>
       <div className="cq-nrg-pop" ref={nrgRef} aria-live="polite" dir="ltr" />
+      {(() => {   // parties affichables pour ce modèle
+        const hasNucM = model !== "thomson" && model !== "orbital", hasOrb = orbits.some((o) => o.path);
+        const ks = [...(hasNucM ? (neutrons > 0 ? ["p", "n"] : ["p"]) : []), ...(model !== "orbital" && totalE > 0 ? ["e"] : []), ...(hasOrb ? ["o"] : []), ...(model === "quantum" || model === "orbital" ? ["c"] : [])];
+        const off = ks.filter((k) => !lay[k]);
+        return <>
+          <div className="cq-sub-legend cq-layers" role="group" aria-label={LT.lab}>
+            <span className="cq-sub-lab">{LT.lab}</span>
+            {ks.map((k) => <button key={k} type="button" role="switch" aria-checked={lay[k]} className={"cq-sub-chip cq-env-btn" + (lay[k] ? " on" : "")} onClick={() => { setLayer(k, !lay[k]); view.current.touched = performance.now(); }}>{lay[k] ? "☑" : "☐"} {LT[k]}</button>)}
+            {off.length > 1 && <button type="button" className="cq-sub-chip cq-env-btn" onClick={() => ks.forEach((k) => setLayer(k, true))}>{LT.all}</button>}
+          </div>
+          {hasOrb && lay.o && <p className="cq-real-note cq-orb-warn">{model === "edu" ? LT.oEdu : LT.oHist}</p>}
+        </>;
+      })()}
 
       {model === "orbital" && (
         <div className="cq-orb-pick">
@@ -3856,9 +3892,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "135";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "136";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.28-dev.9";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.28-dev.10";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -17372,6 +17408,10 @@ const CSS = `
 .cq-quark-note{font-size:11px;color:var(--muted);font-style:italic;}
 .cq-nucleus{} /* battement appliqué par attribut transform, centré sur l'origine (0,0) */
 .cq-nucleus-glow{pointer-events:none;}
+.cq-hide-p .cq-proton,.cq-hide-n .cq-neutron,.cq-hide-e .cq-electron,.cq-hide-e .cq-ehalo,.cq-hide-o .cq-orbit,.cq-hide-o .cq-shell-lbl,.cq-hide-c .cq-clouds,.cq-hide-c .cq-orb>path{display:none!important;}
+.cq-layers .cq-env-btn{min-height:32px;font-size:13px;}
+.cq-layers{margin-top:6px;}
+.cq-orb-warn{margin-top:2px;}
 .cq-proton{fill:#E85A47;fill:url(#cq-gp);stroke:#3a0f08;stroke-width:.4;}
 .cq-neutron{fill:#8C9AB4;fill:url(#cq-gn);stroke:#1a2536;stroke-width:.4;}
 .cq-quark-u{fill:#F2A65A;stroke:#5a2a0a;stroke-width:.3;}

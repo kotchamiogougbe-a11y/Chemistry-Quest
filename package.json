@@ -1,6 +1,6 @@
 {
   "name": "chemistry-quest",
-  "version": "0.99.28-dev.9",
+  "version": "0.99.28-dev.10",
   "private": true,
   "type": "module",
   "description": "Chemistry Quest — KOTCHAMI : tableau périodique interactif, atome 3D et défis (FR / EN / AR).",
