@@ -1,12 +1,11 @@
 {
   "name": "chemistry-quest",
-  "version": "0.99.28-dev.21",
+  "version": "0.99.22",
   "private": true,
   "type": "module",
   "description": "Chemistry Quest — KOTCHAMI : tableau périodique interactif, atome 3D et défis (FR / EN / AR).",
   "scripts": {
-    "build": "node build.mjs",
-    "test": "node --test tests/*.test.mjs"
+    "build": "node build.mjs"
   },
   "dependencies": {
     "qrcode-generator": "1.4.4",
