@@ -1631,3 +1631,29 @@ Note : Wikipédia en arabe n'est pas toujours cohérente d'un article à l'autre
 - L'atome sélectionné montre ses points d'attache : des « + » dorés autour de lui (liaisons libres) ou un cercle pointillé sur chaque hydrogène remplaçable ; une ligne dit combien il y en a.
 - En mode « je place chaque atome », un groupe (–CH₃, –OH…) remplace un hydrogène de l'atome choisi ; on peut aussi toucher directement l'hydrogène à remplacer.
 - « Vérification à plusieurs niveaux » : valence, électrons (appariés ou non), charge, octet, fragilité, identité (répertoriée ou non). Ces niveaux appliquent les règles du modèle de l'application et le disent à l'écran.
+
+## Dictionnaire et fiches de savoir (version 0.99.29-dev.8)
+
+- 📖 dans l'en-tête ouvre le dictionnaire par-dessus l'écran en cours : rien n'est perdu à la fermeture. On y cherche une notion, on choisit le niveau d'explication, on passe d'une notion liée à l'autre (← Retour), on ouvre l'atelier correspondant.
+- La recherche (🔍) trouve aussi les notions ; dans le constructeur, les niveaux de vérification et la famille de la molécule ont un lien 📖 vers leur fiche.
+- Les fiches sont des données, dans _source/knowledge/chimie-fondamentaux.json (60 notions). Chaque fiche a son statut, sa version, son historique et ses relectures. Pour enregistrer une relecture : ajouter dans « reviews » une entrée { by, date, version, scope, status } et mettre le même « status » à la fiche ; le contrôle automatique (npm test) refuse un statut de relecture sans relecture enregistrée.
+- Niveaux rédigés pour l'instant : Découverte et Lycée. Les autres niveaux affichent le plus proche, en le disant.
+
+## Biochimie dans le constructeur (version 0.99.29-dev.9)
+
+- La bibliothèque contient maintenant les 20 acides aminés standard (forme neutre).
+- « ⚗ Liaisons du vivant » (dès qu'il y a au moins deux espèces) : on choisit la liaison (peptidique ou ester), l'espèce A qui apporte –COOH et l'espèce B qui apporte –NH₂ ou –OH, puis « Former la liaison ». La nouvelle molécule apparaît avec l'eau libérée, qui reste dans l'espace : le bilan est affiché et rien ne disparaît. On peut recommencer pour allonger une chaîne, et ↶ annule.
+- Les liaisons glycosidique et phosphodiester sont annoncées mais pas encore actives : l'écran explique ce qui manque.
+- Recherche : « Ajouter un méthyle » (ou –OH, –NH₂…) propose l'action ; le constructeur s'ouvre et le groupe se pose sur l'atome que l'on touche.
+
+## Profils d'expérience et récompenses (version 0.99.29-dev.10)
+
+- Bouton « 🎛 Profil » parmi les actions : Scientifique (sobre, sans récompense), Pédagogique (par défaut, comme avant), Quest (avec des gemmes de savoir), Enseignant (sans récompense, avec la vue classe et le studio). Immersive est annoncé comme une application à part.
+- La case « Récompenses facultatives » l'emporte sur le profil. Désactivées, les récompenses ne s'affichent plus, mais les progrès restent enregistrés.
+- Gemmes : une par palier d'exploit atteint. Elles ne récompensent jamais le temps passé ni les clics, ne s'achètent pas et ne bloquent rien.
+
+## Liaison glycosidique (version 0.99.29-dev.11)
+
+- Bibliothèque : glucose et fructose sous forme cyclique, maltose (ou cellobiose) et saccharose.
+- « ⚗ Liaisons du vivant » › glycosidique : l'espèce A apporte son –OH anomérique, l'espèce B un –OH (par défaut celui du carbone 4, ou le carbone anomérique du fructose ; on peut toucher un autre –OH sur le dessin avant de former la liaison). Deux glucoses donnent le maltose ou le cellobiose, glucose + fructose donne le saccharose, avec l'eau libérée.
+- Limite affichée à l'écran : la stéréochimie (α/β, glucose/galactose/mannose) n'est pas représentée dans les dessins.

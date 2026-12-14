@@ -14,3 +14,5 @@ export * from "./exploits.js";
 export * from "./camera.js";
 export * from "./search.js";
 export * from "./molgraph.js";
+export * from "./knowledge.js";
+export * from "./profiles.js";

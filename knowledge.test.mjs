@@ -1,0 +1,31 @@
+import test from "node:test"; import assert from "node:assert/strict"; import { readFileSync } from "node:fs";
+import { validateFiche, validatePack, ficheText, availableLevels, ficheSearchEntries, buildIndex, search, KE_LEVELS } from "../engines/index.js";
+const pack = JSON.parse(readFileSync(new URL("../knowledge/chimie-fondamentaux.json", import.meta.url)));
+// liste validée le 14 décembre 2026 (Consolidation 003, premier lot de 60 notions)
+const VALIDATED = ["matter", "pure-substance", "mixture", "chemical-species", "chemical-element", "atom", "molecule", "ion", "cation", "anion", "isotope", "nuclide", "nucleus", "proton", "neutron", "electron", "nucleon", "quark", "elementary-particle", "subatomic-particle", "atomic-number", "mass-number", "electron-configuration", "valence", "electronegativity", "chemical-bond", "covalent-bond", "ionic-bond", "metallic-bond", "hydrogen-bond", "polarity", "mole", "avogadro-constant", "molar-mass", "amount-of-substance", "solution", "solvent", "solute", "dissolution", "concentration", "solubility", "saturation", "ph", "acid", "base", "chemical-reaction", "reactant", "product", "catalyst", "chemical-equilibrium", "oxidation", "reduction", "hydrocarbon", "functional-group", "isomerism", "carbohydrate", "protide", "protein", "lipid", "polymer"].map((x) => "chem." + x);
+test("le paquet contient exactement les 60 notions validées", () => {
+  assert.equal(pack.fiches.length, 60); assert.deepEqual(new Set(pack.fiches.map((f) => f.id)), new Set(VALIDATED)); });
+test("contrôle automatique : aucune erreur, aucun cycle de prérequis", () => { assert.deepEqual(validatePack(pack), []); });
+test("chaque fiche : découverte et lycée rédigés dans les trois langues", () => {
+  for (const f of pack.fiches) for (const l of ["fr", "en", "ar"]) assert.deepEqual(availableLevels(f, l), ["decouverte", "lycee"], f.id + " " + l); });
+test("un statut de relecture sans relecture enregistrée est refusé", () => {
+  const f = structuredClone(pack.fiches[0]); f.status = "relu-sci"; assert.ok(validateFiche(f, new Set(VALIDATED)).some((m) => /sans relecture/.test(m)));
+  f.reviews = [{ by: "K. Ogougbe", date: "2026-12-20", version: f.version, scope: "niveau lycée, fr", status: "relu-sci" }]; assert.deepEqual(validateFiche(f, new Set(VALIDATED)), []); });
+test("erreurs détectées : lien vers une fiche inconnue, niveau inconnu, cycle", () => {
+  const f = structuredClone(pack.fiches[0]); f.related = ["chem.nimporte-quoi"]; f.levels.maternelle = { fr: "x" };
+  const e = validateFiche(f, new Set(VALIDATED)); assert.ok(e.some((m) => /fiche inconnue/.test(m)) && e.some((m) => /niveau inconnu/.test(m)));
+  const p = structuredClone(pack); p.fiches.find((x) => x.id === "chem.matter").prerequisites = ["chem.atom"]; assert.ok(validatePack(p).some((x) => /cycle/.test(x.msg))); });
+test("repli honnête : niveau le plus proche, puis autre langue, toujours signalé", () => {
+  const f = pack.fiches.find((x) => x.id === "chem.mole");
+  assert.deepEqual([ficheText(f, "fr", "lycee").level, ficheText(f, "fr", "lycee").levelFallback], ["lycee", false]);
+  const u = ficheText(f, "fr", "universite"); assert.equal(u.level, "lycee"); assert.equal(u.levelFallback, true);
+  const c = ficheText(f, "fr", "college"); assert.ok(["decouverte", "lycee"].includes(c.level) && c.levelFallback);
+  const g = structuredClone(f); g.levels.lycee.ar = null; g.levels.decouverte.ar = null; const a = ficheText(g, "ar", "lycee"); assert.equal(a.langFallback, true); assert.equal(a.lang, "fr");
+  assert.equal(KE_LEVELS.length, 6); });
+test("recherche : termes et synonymes dans les trois langues", () => {
+  const ix = buildIndex(ficheSearchEntries(pack));
+  assert.equal(search(ix, "quantité de matière", "fr")[0].e.id, "chem.amount-of-substance");
+  assert.equal(search(ix, "nombre d'Avogadro", "fr")[0].e.id, "chem.avogadro-constant");
+  assert.equal(search(ix, "pH", "fr")[0].e.id, "chem.ph");
+  assert.equal(search(ix, "isomer", "en")[0].e.id, "chem.isomerism");
+  assert.equal(search(ix, "بروتين", "ar")[0].e.id, "chem.protein"); });

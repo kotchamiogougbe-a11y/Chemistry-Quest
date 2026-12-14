@@ -11,7 +11,7 @@ import jsx from "acorn-jsx";
 import * as walk from "acorn-walk";
 
 const SHARED_MOD = /^\.\/(data|engines)\//;
-export const BOUNDARY = ["LabPanel", "MoleculeLab", "WhatsNewList", "ClassQuiz", "StudioPanel", "CarnetPanel", "PassportPanel", "SearchPanel"];   // composants chargés à la demande
+export const BOUNDARY = ["LabPanel", "MoleculeLab", "WhatsNewList", "ClassQuiz", "StudioPanel", "CarnetPanel", "PassportPanel", "SearchPanel", "LexiconPanel"];   // composants chargés à la demande
 export const LAB_EXPORTS = ["exIds"];   // fonctions des laboratoires que le cœur lit sur window.__cqLabs, une fois le module chargé (jamais par leur nom)
 
 const Parser = acorn.Parser.extend(jsx());

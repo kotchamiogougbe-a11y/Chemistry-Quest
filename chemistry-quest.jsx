@@ -2,6 +2,7 @@ import React, { useState, useMemo, useRef, useEffect } from "react";
 import qrcode from "qrcode-generator";
 import PROT from "./proteins.json";   // protéines réelles (Protein Data Bank, CC0), générées par scratch/pdb/gen.py
 import WORLD from "./world110.json";
+import KNOW from "./knowledge/chimie-fondamentaux.json";   // fiches de savoir (KOTCHAMI KNOWLEDGE ENGINE 001), contrôlées par tests/knowledge.test.mjs
 import TOWNS from "./world_towns.json";   // capitales et grandes villes : Natural Earth 1:10m Populated Places v5.1.2 (domaine public), générées par scratch/geo/towns.mjs   // carte du monde (Natural Earth 1:110m, domaine public), projection Natural Earth, générée par scratch/geo/gen.mjs
 import { ELDATA, IE1, RVDW, ESTIM, SUBLIM, dataStatus, NO_STD_W } from "./data/elements.js";
 import { valueMeta, successiveIE } from "./data/metadata.js";
@@ -9,7 +10,7 @@ import { EA, EA_S, RCOV } from "./data/extended.js";
 import { H_STRONG } from "./data/hlines.js";
 import { HE2_STRONG } from "./data/helines.js";   // raies fortes de He⁺ (NIST, vérifiées le 8 décembre 2026)   // raies fortes de l'hydrogène, toutes séries (NIST, vérifiées le 8 décembre 2026)
 import { PHASE } from "./data/phase.js";   // points triples et critiques (vérifiés le 8 décembre 2026)   // affinité électronique, rayon covalent (vérifiés le 8 décembre 2026)   // fiche de métadonnées par valeur (origine, confiance, conditions, source, historique)   // données des éléments et leur statut (mesuré, estimé, prédit, modèle)
-import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking, staticScene, lerpScene, ATOM_PALETTES, PALETTE_ORDER, MP_U, MN_U, ME_U, MP_MEV, MN_MEV, ME_MEV, hydrogenLines, matchMeasured, seriesLimit, seriesName, quantumFit, levelPopulationRatio, NUC_MASS_ME, photonWavelength, SALT_ZOOM, ZOOM_SRC, ZOOM_EXP_MIN, ZOOM_EXP_MAX, fitRatio, landmarksAt, focusLandmark, siLength, camOf, camVB, camZoom, camPan, camScreenToSvg, camUnitsPerPx, camLevel, camFit, pathBox, pathMainBox, buildIndex, search as kSearch, findMentions, molComponents, molComponentOf, molSub, molRemove, molMerge, molDuplicate, molInventory, MOL_MAX_ATOMS, parseFormulaAll, hillOf, exploitMetrics, computeExploits, exploitUpdate, EXPLOIT_FAMS } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
+import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking, staticScene, lerpScene, ATOM_PALETTES, PALETTE_ORDER, MP_U, MN_U, ME_U, MP_MEV, MN_MEV, ME_MEV, hydrogenLines, matchMeasured, seriesLimit, seriesName, quantumFit, levelPopulationRatio, NUC_MASS_ME, photonWavelength, SALT_ZOOM, ZOOM_SRC, ZOOM_EXP_MIN, ZOOM_EXP_MAX, fitRatio, landmarksAt, focusLandmark, siLength, camOf, camVB, camZoom, camPan, camScreenToSvg, camUnitsPerPx, camLevel, PROFILES, profileOf, rewardsOn, gemsOn, gemsFrom, camFit, pathBox, pathMainBox, buildIndex, normText, ficheText, ficheTerm, availableLevels, loc as keLoc, ficheSearchEntries, KE_LEVELS, search as kSearch, findMentions, molComponents, molComponentOf, molSub, molRemove, molMerge, molDuplicate, molInventory, MOL_MAX_ATOMS, parseFormulaAll, hillOf, exploitMetrics, computeExploits, exploitUpdate, EXPLOIT_FAMS } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
 
 /* =========================================================================
    CHEMISTRY QUEST — Le Constructeur d'Atomes (Module 1 · Royaume de la Matière)
@@ -4174,9 +4175,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "159";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "163";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.29-dev.7";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.29-dev.11";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -5165,7 +5166,7 @@ const CARNET_KEY = "cq:carnet";
 function carnetLoad() { try { const c = JSON.parse(localStorage.getItem(CARNET_KEY)); if (c && c.mols && c.nucs) return c; } catch (e) {} return { mols: [], nucs: [] }; }
 function carnetAdd(kind, entry) {
   const c = carnetLoad();
-  if (c[kind].some((x) => x.k === entry.k)) return false;
+  if (c[kind].some((x) => x.k === entry.k && (!x.k2 || !entry.k2 || x.k2 === entry.k2))) return false;
   c[kind].unshift(entry); c[kind] = c[kind].slice(0, 300);
   try { localStorage.setItem(CARNET_KEY, JSON.stringify(c)); } catch (e) {}
   try { window.dispatchEvent(new CustomEvent("cq:carnet", { detail: entry.k })); } catch (e) {}
@@ -8767,19 +8768,20 @@ function BackupPanel({ lang, onClose }) {
 const KS_TXT = {
   fr: { btn: "Rechercher", title: "Rechercher dans Chemistry Quest", ph: "Élément, molécule, formule, atelier…", hint: "Exemples : fer, Fe3+, H2O, C6H12O6, titrage, Niger, uranium au Niger, comparer deux éléments.",
     none: "Aucun résultat.", recent: "Recherches récentes", clear: "Effacer l'historique", close: "Fermer", local: "Tout est cherché sur cet appareil, même hors connexion ; rien n'est envoyé.",
-    types: { element: "Élément", ion: "Ion", molecule: "Molécule", place: "Atelier", tool: "Outil", def: "Définition", country: "Pays", geo: "Carte des ressources" }, countrySub: "ouvrir la carte mondiale des ressources minérales", geoSub: "{e}, {c} : carte mondiale, pays sélectionné", approx: "orthographe approchée",
+    types: { element: "Élément", ion: "Ion", molecule: "Molécule", place: "Atelier", tool: "Outil", def: "Définition", notion: "Notion", action: "Action", country: "Pays", geo: "Carte des ressources" }, countrySub: "ouvrir la carte mondiale des ressources minérales", actSub: "le constructeur s'ouvre ; touche ensuite l'atome qui recevra le groupe", geoSub: "{e}, {c} : carte mondiale, pays sélectionné", approx: "orthographe approchée",
     fNo: "Formule reconnue : {f}. Aucune espèce de la bibliothèque ne lui correspond pour l'instant.", ionOf: "ion de l'élément {e}", n: "{n} résultat(s)" },
   en: { btn: "Search", title: "Search Chemistry Quest", ph: "Element, molecule, formula, workshop…", hint: "Examples: iron, Fe3+, H2O, C6H12O6, titration, Niger, uranium in Niger, compare two elements.",
     none: "No results.", recent: "Recent searches", clear: "Clear history", close: "Close", local: "Everything is searched on this device, even offline; nothing is sent.",
-    types: { element: "Element", ion: "Ion", molecule: "Molecule", place: "Workshop", tool: "Tool", def: "Definition", country: "Country", geo: "Resource map" }, countrySub: "open the world map of mineral resources", geoSub: "{e} in {c}: world map, country selected", approx: "close spelling",
+    types: { element: "Element", ion: "Ion", molecule: "Molecule", place: "Workshop", tool: "Tool", def: "Definition", notion: "Concept", action: "Action", country: "Country", geo: "Resource map" }, countrySub: "open the world map of mineral resources", actSub: "the builder opens; then tap the atom that will receive the group", geoSub: "{e} in {c}: world map, country selected", approx: "close spelling",
     fNo: "Formula recognised: {f}. No species in the library matches it yet.", ionOf: "ion of {e}", n: "{n} result(s)" },
   ar: { btn: "بحث", title: "البحث في Chemistry Quest", ph: "عنصر، جزيء، صيغة، ورشة…", hint: "أمثلة: حديد، Fe3+، H2O، C6H12O6، معايرة، النيجر، اليورانيوم في النيجر.",
     none: "لا توجد نتائج.", recent: "عمليات البحث الأخيرة", clear: "مسح السجلّ", close: "إغلاق", local: "يجري كل البحث على هذا الجهاز، حتى دون اتصال؛ لا يُرسل شيء.",
-    types: { element: "عنصر", ion: "أيون", molecule: "جزيء", place: "ورشة", tool: "أداة", def: "تعريف", country: "دولة", geo: "خريطة الموارد" }, countrySub: "فتح خريطة العالم للموارد المعدنية", geoSub: "{e} في {c}: خريطة العالم، الدولة محدّدة", approx: "تهجئة قريبة",
+    types: { element: "عنصر", ion: "أيون", molecule: "جزيء", place: "ورشة", tool: "أداة", def: "تعريف", notion: "مفهوم", action: "إجراء", country: "دولة", geo: "خريطة الموارد" }, countrySub: "فتح خريطة العالم للموارد المعدنية", actSub: "تُفتح ورشة البناء؛ ثم المس الذرّة التي ستستقبل المجموعة", geoSub: "{e} في {c}: خريطة العالم، الدولة محدّدة", approx: "تهجئة قريبة",
     fNo: "صيغة معروفة: {f}. لا يوجد في المكتبة نوع كيميائي يطابقها حاليًا.", ionOf: "أيون العنصر {e}", n: "{n} نتيجة" },
 };
 // registre des destinations : chaque atelier déclare son identifiant, où il mène et ses mots-clés (FR, EN ; l'arabe utilise l'intitulé)
 const KS_KW = {
+  profile: ["profil|récompenses|désactiver les récompenses|gemmes|mode quest|mode scientifique|mode enseignant|enseignant", "profile|rewards|turn off rewards|gems|quest mode|teacher mode|teacher", "الملف|المكافآت|تعطيل المكافآت|جواهر|المعلّم"],
   path: ["parcours guidé|questions", "guided path"], atom: ["activités de l'atome|isotopes|ions|identité", "atom activities|isotopes|ions"],
   table: ["classification|familles|périodes|Mendeleïev", "classification|families|periods"], chem: ["expériences de chimie", "chemistry experiments"],
   inv: ["Rutherford|Bohr|Geiger|Marsden|histoire de l'atome|vide dans la matière", "Rutherford|Bohr|history of the atom|empty space"],
@@ -8818,7 +8820,9 @@ function ksEntries(lang3) {   // lang3(lng) : textes de l'interface dans la lang
   for (let z = 1; z <= 118; z++) { const c = CATS[catOf(z)];
     out.push({ type: "element", id: z, z, sym: ELEMENTS[z - 1][0], label: L3((l) => NM(z, l)), kw: { fr: [c.l], en: [c.le], ar: [c.la] } }); }
   for (const e of Object.values(MOLLIB)) out.push({ type: "molecule", id: e.id, hill: hillOf(molCounts(e.m), molCharge(e.m)), f: e.f || molFormula(e.m), label: { fr: e.n.fr, en: e.n.en, ar: e.n.ar }, kw: {} });
-  for (const d of DEFINITIONS) out.push({ type: "def", id: d.id, label: { ...d.term }, kw: {}, def: d.def });
+  const known = new Set(KNOW.fiches.map((f) => normText(f.terms.fr)));
+  for (const d of DEFINITIONS) if (!known.has(normText(d.term.fr))) out.push({ type: "def", id: d.id, label: { ...d.term }, kw: {}, def: d.def });
+  for (const e of ficheSearchEntries(KNOW)) out.push(e);
   const place = (id, label, nav) => out.push({ type: "place", id, label, kw: ksKw(id), nav });
   place("explore", L3((l) => t(l).explore), { space: "explore" }); place("mol", L3((l) => t(l).spBuild), { space: "mol" });
   place("labo", L3((l) => t(l).spExp), { space: "labo" }); place("defi", L3((l) => t(l).spDefi), { space: "defi" });
@@ -8826,17 +8830,115 @@ function ksEntries(lang3) {   // lang3(lng) : textes de l'interface dans la lang
   for (const g of CHEM_GROUPS) for (const k of g[2]) place(k, L3((l) => chemLabLabels(t(l), l)[k].replace(/^\S+\s/, "")), { space: "labo", lab: { which: "chem", chem: k } });
   const tool = (id, label) => out.push({ type: "tool", id, label, kw: ksKw(id) });
   tool("passport", L3((l) => (EX_TXT[l] || EX_TXT.fr).title)); tool("backup", L3((l) => (BK_TXT[l] || BK_TXT.fr).btn)); tool("share", L3((l) => t(l).share));
-  tool("studio", L3((l) => (ST_TXT[l] || ST_TXT.fr).btn)); tool("defs", L3((l) => t(l).defsTitle));
+  tool("profile", L3((l) => (PF_TXT[l] || PF_TXT.fr).title)); tool("studio", L3((l) => (ST_TXT[l] || ST_TXT.fr).btn)); tool("defs", L3((l) => t(l).defsTitle));
   for (const c of WORLD.c) if (c[0]) out.push({ type: "country", id: c[0], label: { fr: c[1], en: c[2], ar: c[3] }, kw: { fr: ["pays"], en: ["country"], ar: ["دولة", "بلد"] } });
   return out;
 }
+/* ===================== Dictionnaire interactif (KOTCHAMI KNOWLEDGE ENGINE 001) : ouvert par-dessus l'écran en cours, sans perdre le contexte ===================== */
+const LX_TXT = {
+  fr: { btn: "Dictionnaire", title: "Dictionnaire de Chemistry Quest", ph: "Chercher une notion…", n: "{n} notions", back: "← Retour", close: "Fermer", level: "Niveau d'explication", notYet: "pas encore rédigé",
+    fbLevel: "Ce niveau n'est pas encore rédigé : voici le niveau « {l} ».", fbLang: "Cette fiche n'est pas encore disponible dans cette langue : texte affiché en {l}.",
+    pre: "À connaître avant", rel: "Notions liées", go: "Ouvrir l'atelier", status: "Statut", version: "Version", hist: "Historique", rev: "Relectures", noRev: "Aucune relecture humaine enregistrée pour l'instant.",
+    src: "Sources de vérification", srcNote: "Ces références servent à vérifier ; le texte des fiches est une rédaction originale.", syn: "Autres noms", cur: "Programmes nationaux : non renseignés ici (le contenu de la fiche est universel).", none: "Aucune notion trouvée.", open: "📖 Ouvrir le dictionnaire de chimie", see: "Voir la fiche",
+    lv: { decouverte: "Découverte", college: "Collège", lycee: "Lycée", universite: "Université", enseignant: "Enseignant", exploration: "Exploration avancée" },
+    st: { brouillon: "Brouillon", "verif-auto": "Vérification automatisée effectuée", relecture: "En cours de relecture humaine", "relu-sci": "Relu scientifiquement", "relu-peda": "Relu pédagogiquement", "valide-specialiste": "Validé par un spécialiste compétent", "a-actualiser": "À actualiser" },
+    stNote: { "verif-auto": "Format, liens et sources contrôlés automatiquement ; le contenu n'a pas encore été relu par une personne." },
+    dom: { matiere: "Matière", atome: "Atome", noyau: "Noyau", particules: "Particules", electrons: "Électrons", liaison: "Liaisons", quantite: "Quantité de matière", solutions: "Solutions", "acides-bases": "Acides et bases", reactions: "Réactions", redox: "Oxydoréduction", organique: "Chimie organique", vivant: "Chimie du vivant" } },
+  en: { btn: "Dictionary", title: "Chemistry Quest dictionary", ph: "Search for a concept…", n: "{n} concepts", back: "← Back", close: "Close", level: "Explanation level", notYet: "not written yet",
+    fbLevel: "This level is not written yet: here is the “{l}” level.", fbLang: "This entry is not yet available in this language: text shown in {l}.",
+    pre: "Know first", rel: "Related concepts", go: "Open the workshop", status: "Status", version: "Version", hist: "History", rev: "Reviews", noRev: "No human review recorded yet.",
+    src: "Sources for checking", srcNote: "These references are for checking; the text of the entries is original writing.", syn: "Other names", cur: "National curricula: not given here (the entry's content is universal).", none: "No concept found.", open: "📖 Open the chemistry dictionary", see: "See the entry",
+    lv: { decouverte: "Discovery", college: "Middle school", lycee: "High school", universite: "University", enseignant: "Teacher", exploration: "Advanced exploration" },
+    st: { brouillon: "Draft", "verif-auto": "Automated check passed", relecture: "Human review in progress", "relu-sci": "Scientifically reviewed", "relu-peda": "Pedagogically reviewed", "valide-specialiste": "Validated by a qualified specialist", "a-actualiser": "Needs updating" },
+    stNote: { "verif-auto": "Format, links and sources checked automatically; the content has not yet been reviewed by a person." },
+    dom: { matiere: "Matter", atome: "Atom", noyau: "Nucleus", particules: "Particles", electrons: "Electrons", liaison: "Bonds", quantite: "Amount of substance", solutions: "Solutions", "acides-bases": "Acids and bases", reactions: "Reactions", redox: "Redox", organique: "Organic chemistry", vivant: "Chemistry of life" } },
+  ar: { btn: "القاموس", title: "قاموس Chemistry Quest", ph: "ابحث عن مفهوم…", n: "{n} مفهومًا", back: "→ رجوع", close: "إغلاق", level: "مستوى الشرح", notYet: "لم يُكتب بعد",
+    fbLevel: "هذا المستوى لم يُكتب بعد: إليك مستوى «{l}».", fbLang: "هذه البطاقة غير متوفّرة بعد بهذه اللغة: النص معروض بـ{l}.",
+    pre: "يُستحسن معرفته قبلُ", rel: "مفاهيم مرتبطة", go: "فتح الورشة", status: "الحالة", version: "الإصدار", hist: "السجلّ", rev: "المراجعات", noRev: "لا توجد مراجعة بشرية مسجّلة حتى الآن.",
+    src: "مصادر للتحقّق", srcNote: "تُستعمل هذه المراجع للتحقّق؛ أما نصّ البطاقات فتأليف أصلي.", syn: "أسماء أخرى", cur: "المناهج الوطنية: غير مذكورة هنا (محتوى البطاقة عام).", none: "لم يُعثر على أيّ مفهوم.", open: "📖 فتح قاموس الكيمياء", see: "عرض البطاقة",
+    lv: { decouverte: "اكتشاف", college: "المتوسّط", lycee: "الثانوي", universite: "الجامعة", enseignant: "المعلّم", exploration: "استكشاف متقدّم" },
+    st: { brouillon: "مسوّدة", "verif-auto": "أُجري التحقّق الآلي", relecture: "قيد المراجعة البشرية", "relu-sci": "رُوجع علميًّا", "relu-peda": "رُوجع تربويًّا", "valide-specialiste": "صادق عليه مختصّ مؤهّل", "a-actualiser": "تحتاج إلى تحديث" },
+    stNote: { "verif-auto": "فُحص الشكل والروابط والمصادر آليًّا؛ ولم يراجع أيّ شخص المحتوى بعد." },
+    dom: { matiere: "المادة", atome: "الذرّة", noyau: "النواة", particules: "الجسيمات", electrons: "الإلكترونات", liaison: "الروابط", quantite: "كمّية المادة", solutions: "المحاليل", "acides-bases": "الأحماض والقواعد", reactions: "التفاعلات", redox: "الأكسدة والإرجاع", organique: "الكيمياء العضوية", vivant: "كيمياء الحياة" } },
+};
+const LX_LANG = { fr: "français", en: "English", ar: "العربية" };
+const LX_LEVEL_KEY = "cq:lex:level";
+const LX_BY_ID = new Map(KNOW.fiches.map((f) => [f.id, f]));
+// ouvrir une fiche depuis n'importe quel atelier, sans quitter l'écran en cours
+const cqLex = (id) => { try { window.dispatchEvent(new CustomEvent("cq:lex", { detail: { id: id || null } })); } catch (e) {} };
+function LexLink({ id, lang, children }) {
+  const f = LX_BY_ID.get(id); if (!f) return children || null; const T = LX_TXT[lang] || LX_TXT.fr;
+  return <button type="button" className="cq-lex-link" onClick={(e) => { e.stopPropagation(); cqLex(id); }} title={T.see + " : " + ficheTerm(f, lang)} aria-label={T.see + " : " + ficheTerm(f, lang)}>{children || ficheTerm(f, lang)}<span aria-hidden="true"> 📖</span></button>;
+}
+// texte arabe : chaque passage en écriture latine (formule, symbole, unité) est isolé, pour garder son ordre de lecture
+const LX_LTR = /([A-Za-z0-9(\[][A-Za-z0-9_()\[\]=+\-−×/·.,'⁰-⁹₀-₉⁺⁻²³¹ᴬ ]*[A-Za-z0-9)\]⁰-⁹₀-₉⁺⁻²³¹])/g;
+const lxBidi = (t, lang) => (lang !== "ar" ? t : t.split(LX_LTR).map((x, i) => (i % 2 ? <bdi key={i} dir="ltr">{x}</bdi> : x)));
+const lxNav = (a) => (a === "explore" ? { space: "explore" } : a === "mol" ? { space: "mol" } : a.startsWith("labo:") ? { space: "labo", lab: { which: a.slice(5) } } : { space: "labo", lab: { which: "chem", chem: a.slice(5) } });
+function LexiconPanel({ lang, L3T, init, onClose, onNav }) {
+  const T = LX_TXT[lang] || LX_TXT.fr, L = L3T(lang), inp = useRef(null);
+  const [stack, setStack] = useState(init ? [init] : []), [q, setQ] = useState("");
+  const [lv, setLv] = useState(() => { try { const v = localStorage.getItem(LX_LEVEL_KEY); return KE_LEVELS.includes(v) ? v : "decouverte"; } catch (e) { return "decouverte"; } });
+  const pickLv = (v) => { setLv(v); try { localStorage.setItem(LX_LEVEL_KEY, v); } catch (e) {} };
+  const ix = useMemo(() => buildIndex(ficheSearchEntries(KNOW)), []);
+  const cur = stack.length ? LX_BY_ID.get(stack[stack.length - 1]) : null;
+  const open = (id) => { if (LX_BY_ID.has(id)) setStack((s) => [...s, id]); };
+  useEffect(() => { const k = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
+  useEffect(() => { if (!cur) setTimeout(() => inp.current && inp.current.focus(), 30); }, [cur]);
+  const list = useMemo(() => (q.trim() ? kSearch(ix, q, lang, { limit: 60 }).map((r) => LX_BY_ID.get(r.e.id)).filter(Boolean) : KNOW.fiches), [q, lang]);
+  const doms = [...new Set(list.map((f) => f.domain))];
+  const atLab = (a) => a === "explore" ? "⚛ " + L.explore : a === "mol" ? "⬡ " + L.spBuild : a.startsWith("labo:") ? labTitleOf(L, lang, a.slice(5)) : chemLabLabels(L, lang)[a.slice(5)] || a;
+  const chip = (id) => { const f = LX_BY_ID.get(id); return f ? <button key={id} type="button" className="cq-link-chip" onClick={() => open(id)}>{ficheTerm(f, lang)}</button> : null; };
+  let body;
+  if (cur) {
+    const t = ficheText(cur, lang, lv), av = availableLevels(cur, lang), syn = (cur.synonyms && cur.synonyms[lang]) || [];
+    body = <div className="cq-lx-fiche">
+      <h3 className="cq-lx-term">{ficheTerm(cur, lang)}</h3>
+      {syn.length > 0 && <p className="cq-nrg-src">{T.syn}{lang === "fr" ? " : " : ": "}{syn.join(" · ")}</p>}
+      <div className="cq-rx-row cq-lx-lv" role="radiogroup" aria-label={T.level}>{KE_LEVELS.map((k) => { const has = av.includes(k);
+        return <button key={k} type="button" role="radio" aria-checked={lv === k} className={"cq-orb-btn" + (lv === k ? " on" : "") + (has ? "" : " cq-lx-empty")} onClick={() => pickLv(k)} title={has ? T.lv[k] : T.lv[k] + " — " + T.notYet}>{T.lv[k]}{has ? "" : " ·"}</button>; })}</div>
+      {t && (t.langFallback || t.levelFallback) && <p className="cq-lx-fb">{t.langFallback ? T.fbLang.replace("{l}", LX_LANG[t.lang]) : T.fbLevel.replace("{l}", T.lv[t.level])}</p>}
+      {t && <p className="cq-lx-text" dir={t.lang === "ar" ? "rtl" : "ltr"} lang={t.lang}>{lxBidi(t.text, t.lang)}</p>}
+      {(cur.prerequisites || []).length > 0 && <><p className="cq-orb-lab">{T.pre}</p><div className="cq-rx-row">{cur.prerequisites.map(chip)}</div></>}
+      {(cur.related || []).length > 0 && <><p className="cq-orb-lab">{T.rel}</p><div className="cq-rx-row">{cur.related.map(chip)}</div></>}
+      {(cur.ateliers || []).length > 0 && <><p className="cq-orb-lab">{T.go}</p><div className="cq-rx-row">{cur.ateliers.map((a) => <button key={a} type="button" className="cq-link-chip" onClick={() => onNav(lxNav(a))}>{atLab(a)} →</button>)}</div></>}
+      <details className="cq-lx-meta"><summary><span className={"cq-lx-st st-" + cur.status}>{T.st[cur.status] || cur.status}</span> · {T.version} {cur.version}</summary>
+        {T.stNote[cur.status] && <p className="cq-nrg-src">{T.stNote[cur.status]}</p>}
+        <p className="cq-orb-lab">{T.rev}</p>{(cur.reviews || []).length ? <ul>{cur.reviews.map((r, i) => <li key={i}>{r.date} · {r.by} · {T.st[r.status] || r.status} · v{r.version} · {keLoc(r.scope, lang)}</li>)}</ul> : <p className="cq-nrg-src">{T.noRev}</p>}
+        <p className="cq-orb-lab">{T.hist}</p><ul>{cur.history.map((h, i) => <li key={i}>{h.date} · {h.by} · v{h.version} · {keLoc(h.change, lang)} ({keLoc(h.scope, lang)})</li>)}</ul>
+        <p className="cq-orb-lab">{T.src}</p><ul>{cur.sources.map((x, i) => typeof x.ref === "string" ? <li key={i} dir="ltr" lang="en">{x.ref}</li> : <li key={i}>{keLoc(x.ref, lang)}</li>)}</ul><p className="cq-nrg-src">{T.srcNote}</p>
+        <p className="cq-nrg-src">{T.cur}</p></details>
+    </div>;
+  } else body = <>
+    <div className="cq-sr-bar"><span aria-hidden="true">📖</span><input ref={inp} className="cq-sr-in cq-lx-in" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={T.ph} aria-label={T.ph} autoComplete="off" spellCheck="false" /></div>
+    <p className="cq-sr-n" aria-live="polite">{list.length ? T.n.replace("{n}", list.length) : T.none}</p>
+    <div className="cq-lx-list">{doms.map((d) => <div key={d}><p className="cq-orb-lab">{T.dom[d] || d}</p><div className="cq-rx-row">{list.filter((f) => f.domain === d).map((f) => chip(f.id))}</div></div>)}</div>
+  </>;
+  return (
+    <div className="cq-modal cq-sr-modal" onClick={onClose}>
+      <div className="cq-modal-card cq-sr-card cq-lx-card" role="dialog" aria-modal="true" aria-label={T.title} onClick={(e) => e.stopPropagation()}>
+        <div className="cq-lx-head">{stack.length > 0 ? <button type="button" className="cq-link-chip" onClick={() => setStack((s) => s.slice(0, -1))}>{T.back}</button> : <b>{T.title}</b>}
+          <button type="button" className="cq-anim-btn" onClick={onClose} aria-label={T.close}>✕</button></div>
+        {body}
+      </div>
+    </div>
+  );
+}
 const KS_RECENT = "cq:search:recent";
 const ksRecent = () => { try { const a = JSON.parse(localStorage.getItem(KS_RECENT) || "[]"); return Array.isArray(a) ? a.filter((x) => typeof x === "string").slice(0, 8) : []; } catch (e) { return []; } };
-const KS_ICON = { element: "⚛", ion: "±", molecule: "⬡", place: "🧪", tool: "🛠", def: "📖", country: "🌍", geo: "🗺" };
-const KS_ORDER = { geo: -1, ion: 0, element: 1, molecule: 2, country: 2.5, place: 3, tool: 4, def: 5 };
+const KS_ICON = { element: "⚛", ion: "±", molecule: "⬡", place: "🧪", tool: "🛠", def: "📖", notion: "📖", country: "🌍", geo: "🗺", action: "✚" };
+const KS_ORDER = { action: -2, geo: -1, ion: 0, element: 1, molecule: 2, notion: 2.2, country: 2.5, place: 3, tool: 4, def: 5 };
 // « Uranium au Niger » : un élément de la carte des ressources et un pays dans la même requête
 const KS_GEO_EL = () => GW_Z.map((z) => ({ id: z, names: [NM(z, "fr"), NM(z, "en"), NM(z, "ar")] }));
 const KS_GEO_CO = () => WORLD.c.filter((c) => c[0]).map((c) => ({ id: c[0], names: [c[1], c[2], c[3]] }));
+// intention « ajouter un méthyle » (fr/en/ar) : verbe d'ajout + nom de groupe → action dans le constructeur
+const KS_VERB = new Set(["ajouter", "ajoute", "ajoutez", "greffer", "greffe", "add", "graft", "attach", "اضافه", "اضف", "اضافة"]);
+const KS_FRAGW = [["CH3", /^(methyle?s?|methyl|methyls|ميثيل|الميثيل)$/], ["OH", /^(hydroxyle?|hydroxyl|هيدروكسيل|الهيدروكسيل)$/], ["NH2", /^(amine|amino|aminos?|امين|الامين|امينو)$/],
+  ["Cl", /^(chlore|chloro|chlorine|كلور|الكلور)$/], ["CHO", /^(aldehyde|formyle?|formyl|الدهيد|ألدهيد)$/], ["COOH", /^(carboxyle?|carboxyl|كربوكسيل|الكربوكسيل)$/], ["Ph", /^(phenyle?|phenyl|فينيل|الفينيل)$/]];
+function ksIntent(q) {
+  const w = normText(q).split(" ").filter(Boolean); if (w.length < 2 || !KS_VERB.has(w[0])) return null;
+  for (const t of w.slice(1).reverse()) for (const [k, re] of KS_FRAGW) if (re.test(t)) return k;
+  return null;
+}
 const geoNav = (sub) => ({ space: "labo", lab: { which: "chem", chem: "geo", sub: { ...sub, fit: 1 } } });
 function SearchPanel({ lang, L3T, onClose, onNav, onTool }) {
   const T = KS_TXT[lang] || KS_TXT.fr, inp = useRef(null);
@@ -8850,6 +8952,8 @@ function SearchPanel({ lang, L3T, onClose, onNav, onTool }) {
     // ion monoatomique (« Fe3+ », « Cl- ») : ouvre l'atome avec cette charge, si elle est possible pour l'élément
     for (const f of fs) { const ks = Object.keys(f.counts); if (ks.length === 1 && f.counts[ks[0]] === 1 && f.charge) { const z = ELEMENTS.findIndex((e) => e[0] === ks[0]) + 1, b = chargeBounds(z);
       if (z && f.charge >= b.min && f.charge <= b.max) { list.unshift({ e: { type: "ion", id: f.pretty, z, q: f.charge, label: { fr: f.pretty, en: f.pretty, ar: f.pretty } }, score: 101, why: "formula" }); break; } } }
+    { const k = ksIntent(q), f = k && MOL_FRAGS.find((x) => x[0] === k);
+      if (f) list.unshift({ e: { type: "action", id: "graft:" + k, frag: k, label: { fr: "Ajouter " + f[1] + " dans le constructeur", en: "Add " + f[1] + " in the builder", ar: "إضافة " + f[1] + " في ورشة البناء" } }, score: 103, why: "intent" }); }
     { const me = findMentions(q, GEO.el), mc = findMentions(q, GEO.co);
       if (me.length && mc.length) { const z = me[0].id, a2 = mc[0].id, c = WORLD.c.find((x) => x[0] === a2);
         list.unshift({ e: { type: "geo", id: z + "@" + a2, z, a2, label: { fr: NM(z, "fr") + " · " + c[1], en: NM(z, "en") + " · " + c[2], ar: NM(z, "ar") + " · " + c[3] } }, score: 102, why: "mention" }); } }
@@ -8862,11 +8966,15 @@ function SearchPanel({ lang, L3T, onClose, onNav, onTool }) {
   const open = (r) => { remember(); const e = r.e;
     if (e.type === "element") onNav({ space: "explore", z: e.z }); else if (e.type === "ion") onNav({ space: "explore", z: e.z, q: e.q });
     else if (e.type === "molecule") onNav({ space: "mol", mol: e.id }); else if (e.type === "place") onNav(e.nav); else if (e.type === "tool") onTool(e.id);
+    else if (e.type === "notion") { onClose(); cqLex(e.id); }
+    else if (e.type === "action") onNav({ space: "mol", mol: { graft: e.frag } });
     else if (e.type === "country") onNav(geoNav({ sel: e.id })); else if (e.type === "geo") onNav(geoNav({ z: e.z, sel: e.a2 })); };
   const name = (e) => e.label[lang] || e.label.fr || e.label.en;
   const sub = (r) => { const e = r.e;
     if (e.type === "element") return "Z = " + e.z + " · " + e.sym + " · " + (CATS[catOf(e.z)][lang === "en" ? "le" : lang === "ar" ? "la" : "l"]);
     if (e.type === "ion") return T.ionOf.replace("{e}", NM(e.z, lang));
+    if (e.type === "action") return T.actSub;
+    if (e.type === "notion") { const f = LX_BY_ID.get(e.id), t = f && ficheText(f, lang, "decouverte"); return t ? t.text : ""; }
     if (e.type === "country") return T.countrySub;
     if (e.type === "geo") { const c = WORLD.c.find((x) => x[0] === e.a2); return T.geoSub.replace("{e}", NM(e.z, lang)).replace("{c}", c ? c[lang === "en" ? 2 : lang === "ar" ? 3 : 1] : e.a2); }
     if (e.type === "molecule") return e.f; if (e.type === "def") return e.def[lang] || e.def.fr; return ""; };
@@ -8967,6 +9075,54 @@ const EX_NAV = { table: { space: "explore" }, journey: { space: "labo", lab: { w
 const exIds = (lang) => ({ balmer: EX_BALMER, labAtom: LAB.map((a) => a.id), labTable: LAB_TABLE.map((a) => a.id), molCh: MOL_CHALLENGES.map((c) => c.id), challenges: cqzList(lang).map((c) => c.id),
   paths: Object.fromEntries(Object.values(PATHS).map((p) => [p.key, p.steps.map((s) => s.k)])) });
 const exGet = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
+/* ===================== Profils d'expérience et récompenses facultatives (option D) ===================== */
+const PF_KEY = "cq:profile", RW_KEY = "cq:rewards";
+const pfGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const pfNow = () => { const p = profileOf(pfGet(PF_KEY)), r = pfGet(RW_KEY); return { profile: p, rewards: rewardsOn(p, r), gems: gemsOn(p, r) }; };
+const pfSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} try { window.dispatchEvent(new CustomEvent("cq:profile")); } catch (e) {} };
+function usePf() { const [v, setV] = useState(pfNow); useEffect(() => { const h = () => setV(pfNow()); window.addEventListener("cq:profile", h); return () => window.removeEventListener("cq:profile", h); }, []); return v; }
+const PF_TXT = {
+  fr: { btn: "Profil", title: "Profil d'expérience", intro: "Le même contenu scientifique pour tous ; seuls la présentation et les éléments ludiques changent. Tout reste sur cet appareil.",
+    p: { science: ["🔬 Scientifique", "Interface sobre : recherche, expériences et outils, sans message de récompense."], pedago: ["🎓 Pédagogique", "Progression, exercices, passeport scientifique et messages discrets de palier."],
+      quest: ["💎 Quest", "En plus : des gemmes de savoir, une par palier de compréhension atteint, rangées dans ta collection."], teacher: ["🧑‍🏫 Enseignant", "Récompenses désactivées par défaut, accès direct aux outils de classe."],
+      immersive: ["🎮 Immersive", "Chemistry Quest Immersive sera une application à part, en préparation : rien à choisir ici pour l'instant."] },
+    rw: "Récompenses facultatives (messages de palier, passeport, gemmes)", rwNote: "Désactivées, elles ne s'affichent plus ; tes progrès restent enregistrés et reviennent si tu les réactives.",
+    eth: "Les récompenses ne valorisent que la compréhension, l'exploration et les défis réussis : jamais le temps passé ni les clics, aucune pénalité d'absence, aucun classement, rien à acheter.",
+    tools: "Outils de classe", cls: "Vue classe (projection)", studio: "Studio de démonstration", close: "Fermer", on: "choisi", na: "bientôt",
+    gems: "💎 {n} gemmes de savoir", gemsNote: "Une gemme par palier atteint. Elles ne s'achètent pas, ne s'échangent pas et ne bloquent l'accès à aucun contenu.", gemToast: " · +1 💎" },
+  en: { btn: "Profile", title: "Experience profile", intro: "The same science content for everyone; only the presentation and the game elements change. Everything stays on this device.",
+    p: { science: ["🔬 Scientific", "Plain interface: search, experiments and tools, with no reward messages."], pedago: ["🎓 Learning", "Progress, exercises, science passport and discreet milestone messages."],
+      quest: ["💎 Quest", "Plus: knowledge gems, one for each understanding milestone reached, kept in your collection."], teacher: ["🧑‍🏫 Teacher", "Rewards off by default, direct access to classroom tools."],
+      immersive: ["🎮 Immersive", "Chemistry Quest Immersive will be a separate app, in preparation: nothing to choose here for now."] },
+    rw: "Optional rewards (milestone messages, passport, gems)", rwNote: "When off, they are no longer shown; your progress stays recorded and returns if you turn them back on.",
+    eth: "Rewards only value understanding, exploration and challenges solved: never time spent or clicks, no penalty for absence, no ranking, nothing to buy.",
+    tools: "Classroom tools", cls: "Class view (projection)", studio: "Demonstration studio", close: "Close", on: "selected", na: "coming",
+    gems: "💎 {n} knowledge gems", gemsNote: "One gem per milestone reached. They cannot be bought or traded and never block access to any content.", gemToast: " · +1 💎" },
+  ar: { btn: "الملف", title: "ملف التجربة", intro: "المحتوى العلمي نفسه للجميع؛ ولا يتغيّر إلا العرض والعناصر الترفيهية. ويبقى كل شيء على هذا الجهاز.",
+    p: { science: ["🔬 علمي", "واجهة بسيطة: بحث وتجارب وأدوات، دون رسائل مكافأة."], pedago: ["🎓 تعليمي", "تقدّم وتمارين وجواز علمي ورسائل مراحل خفيفة."],
+      quest: ["💎 Quest", "إضافةً إلى ذلك: جواهر المعرفة، واحدة لكل مرحلة فهم تبلغها، محفوظة في مجموعتك."], teacher: ["🧑‍🏫 المعلّم", "المكافآت معطّلة افتراضيًّا، ووصول مباشر إلى أدوات القسم."],
+      immersive: ["🎮 الانغماسي", "سيكون Chemistry Quest Immersive تطبيقًا مستقلًّا قيد الإعداد: لا شيء للاختيار هنا حاليًّا."] },
+    rw: "المكافآت الاختيارية (رسائل المراحل، الجواز، الجواهر)", rwNote: "عند تعطيلها لا تُعرض؛ ويبقى تقدّمك مسجّلًا ويعود إذا أعدت تفعيلها.",
+    eth: "لا تكافئ المكافآت إلا الفهم والاستكشاف والتحدّيات المحلولة: لا الوقت المستغرق ولا النقرات، ولا عقوبة على الغياب، ولا ترتيب، ولا شيء للشراء.",
+    tools: "أدوات القسم", cls: "عرض القسم (الإسقاط)", studio: "استوديو العرض", close: "إغلاق", on: "مختار", na: "قريبًا",
+    gems: "💎 {n} جوهرة معرفة", gemsNote: "جوهرة لكل مرحلة محقّقة. لا تُشترى ولا تُتبادل ولا تمنع الوصول إلى أيّ محتوى.", gemToast: " · ‎+1 💎" },
+};
+function ProfilePanel({ lang, onClose, onClass, onStudio }) {
+  const T = PF_TXT[lang] || PF_TXT.fr, pf = usePf();
+  useEffect(() => { const k = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
+  return <div className="cq-modal" onClick={onClose}>
+    <div className="cq-modal-card cq-pf-card" role="dialog" aria-modal="true" aria-label={T.title} onClick={(e) => e.stopPropagation()}>
+      <div className="cq-au-head"><b>🎛 {T.title}</b><button type="button" className="cq-anim-btn" onClick={onClose} aria-label={T.close}>✕</button></div>
+      <p className="cq-nz-txt">{T.intro}</p>
+      <div className="cq-pf-list" role="radiogroup" aria-label={T.title}>{PROFILES.map((p) => { const on = pf.profile === p.id, [t, d] = T.p[p.id];
+        return <button key={p.id} type="button" role="radio" aria-checked={on} disabled={!p.available} className={"cq-pf-opt" + (on ? " on" : "")} onClick={() => { pfSet(PF_KEY, p.id); pfSet(RW_KEY, null); }}>
+          <b>{t}{on ? " · " + T.on : !p.available ? " · " + T.na : ""}</b><span>{d}</span></button>; })}</div>
+      <label className="cq-ex-opt cq-pf-rw"><input type="checkbox" checked={pf.rewards} onChange={(e) => pfSet(RW_KEY, e.target.checked ? "on" : "off")} /> {T.rw}</label>
+      <p className="cq-nrg-src">{T.rwNote}</p><p className="cq-nrg-src">{T.eth}</p>
+      {pf.profile === "teacher" && <><p className="cq-orb-lab">{T.tools}</p><div className="cq-rx-row">
+        <button type="button" className="cq-orb-btn" onClick={() => { onClose(); onClass(); }}>{T.cls}</button><button type="button" className="cq-orb-btn" onClick={() => { onClose(); onStudio(); }}>{T.studio}</button></div></>}
+    </div></div>;
+}
 const EX_SEEN = "cq:ex:seen", EX_TOAST = "cq:ex:toast";
 const exToastOn = () => { try { return localStorage.getItem(EX_TOAST) !== "off"; } catch (e) { return true; } };
 /* Message discret quand un palier est atteint (désactivable dans le passeport). Les listes du Labo ne sont lues
@@ -8979,7 +9135,7 @@ function ExToast({ lang, onOpen }) {
       const M = window.__cqLabs, ids = { balmer: EX_BALMER, ...(M && M.exIds ? M.exIds(lang) : {}) };
       const r = exploitUpdate(exGet(EX_SEEN), computeExploits(exploitMetrics(exGet, ids)));
       try { localStorage.setItem(EX_SEEN, JSON.stringify(r.seen)); } catch (e) {}
-      if (r.gained.length && exToastOn()) { setQ((o) => [...o, ...r.gained].slice(-4)); cqSfx("milestone"); }
+      if (r.gained.length && exToastOn() && pfNow().rewards) { setQ((o) => [...o, ...r.gained].slice(-4)); cqSfx("milestone"); }
     }, 400); };
     run();
     const ev = ["cq:ex", "cq:carnet", "cq:labs"]; ev.forEach((x) => window.addEventListener(x, run));
@@ -8988,7 +9144,7 @@ function ExToast({ lang, onOpen }) {
   useEffect(() => { if (!q.length) return; const t = setTimeout(() => setQ((o) => o.slice(1)), 3200); return () => clearTimeout(t); }, [q]);
   if (!q.length) return null;
   const T = EX_TXT[lang] || EX_TXT.fr, g = q[0], X = T.ex[g.id];
-  return <div className="cq-ex-toast" role="status" aria-live="polite"><span>🏅 {T.toast.replace("{t}", X ? X.t : g.id).replace("{x}", g.tier)}</span>
+  return <div className="cq-ex-toast" role="status" aria-live="polite"><span>🏅 {T.toast.replace("{t}", X ? X.t : g.id).replace("{x}", g.tier)}{pfNow().gems ? (PF_TXT[lang] || PF_TXT.fr).gemToast : ""}</span>
     <button type="button" className="cq-anim-btn" onClick={() => { setQ([]); onOpen(); }}>{T.see}</button></div>;
 }
 function PassportPanel({ lang, onClose, onNav }) {
@@ -9003,6 +9159,7 @@ function PassportPanel({ lang, onClose, onNav }) {
         <div className="cq-au-head"><b>🏅 {T.title}</b><button type="button" className="cq-anim-btn" onClick={onClose} aria-label={T.close}>✕</button></div>
         <p className="cq-nz-txt">{T.intro}</p>
         <p className="cq-ex-sum"><b>{T.sum.replace("{a}", num(got)).replace("{b}", num(totTiers))}</b></p>
+        {pfNow().gems && <div className="cq-pf-gems"><b>{(PF_TXT[lang] || PF_TXT.fr).gems.replace("{n}", gemsFrom(list))}</b><p className="cq-nrg-src">{(PF_TXT[lang] || PF_TXT.fr).gemsNote}</p></div>}
         {EXPLOIT_FAMS.map((f) => (
           <section key={f} className="cq-ex-fam" aria-label={T.fam[f]}>
             <h3 className="cq-ex-famh">{T.fam[f]}</h3>
@@ -15839,6 +15996,19 @@ function molKey(m) {
   }
   return (z ? "" : "•") + molFormula(m) + "|" + inv.sort().join("") + "|" + n;
 }
+// Empreinte complète (affinement de Weisfeiler-Lehman jusqu'à stabilité, sans troncature) : distingue des isomères que molKey,
+// plus rapide mais simplifiée, peut confondre (par exemple le dipeptide Gly-Ala et la glutamine, tous deux C₅H₁₀N₂O₃).
+function molKey2(m) {
+  const z = molNorm(m); if (z && z !== m) return molKey2(z);
+  const n = m.atoms.length, nb = m.atoms.map((_, i) => molNb(m, i));
+  let lab = m.atoms.map((a, i) => `${a.el}${a.q ? "q" + a.q : ""}h${molHimp(m, i)}${z ? "" : "r" + molFreeV(m, i)}`), classes = new Set(lab).size, sig = lab;
+  for (let it = 0; it < Math.min(n + 1, 60); it++) {
+    sig = lab.map((v, i) => v + "(" + nb[i].map((x) => x.o + ":" + lab[x.j]).sort().join(",") + ")");
+    const uniq = [...new Set(sig)].sort(); const next = sig.map((v) => String(uniq.indexOf(v)));
+    if (uniq.length === classes && it > 0) break; classes = uniq.length; lab = next;
+  }
+  return molFormula(m) + "|" + [...sig].sort().join(";");
+}
 // Cycles (petits) : recherche des cycles simples jusqu'à 8 atomes
 function molRings(m) {
   const n = m.atoms.length, adj = m.atoms.map((_, i) => molNb(m, i).map((x) => x.j)), rings = [], seen = new Set();
@@ -16115,10 +16285,55 @@ const MOLLIB = (() => {
   def("methylhexane3", "3-méthylhexane", "3-methylhexane", "3-ميثيل هكسان", [["C", 0, 0], ["C", 0.87, 0.5], ["C", 1.74, 0], ["C", 2.61, 0.5], ["C", 3.48, 0], ["C", 4.35, 0.5], ["C", 1.74, -1]], [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [2, 6]]);
   def("glycine", "glycine (acide aminé)", "glycine (amino acid)", "الغلايسين (حمض أميني)", [["N", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["O", 1.74, 1], ["O", 2.61, -0.5]], [[0, 1], [1, 2], [2, 3, 2], [2, 4]]);
   def("alanine", "alanine (acide aminé)", "alanine (amino acid)", "الألانين (حمض أميني)", [["N", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["O", 1.74, 1], ["O", 2.61, -0.5], ["C", 0.87, -1.5]], [[0, 1], [1, 2], [2, 3, 2], [2, 4], [1, 5]]);
-  Object.values(L).forEach((e) => { e.key = molKey(e.m); });
+  // les 17 autres acides aminés standard, forme neutre (non zwitterionique), comme la glycine : squelette N–Cα–C(=O)OH (atomes 0 à 4), chaîne latérale sur Cα (atome 1)
+  // structures de référence des manuels de biochimie ; masses vérifiées par audit/bioaudit.js contre le tableau AA (masse molaire de chaque acide aminé)
+  // noms repris du tableau AA_N (écrits ici : les textes anglais et arabes sont chargés à part, après la bibliothèque)
+  const AAN = { V: ["valine", "valine", "فالين"], L: ["leucine", "leucine", "ليوسين"], I: ["isoleucine", "isoleucine", "إيزوليوسين"], P: ["proline", "proline", "برولين"], F: ["phénylalanine", "phenylalanine", "فينيل ألانين"], W: ["tryptophane", "tryptophan", "تريبتوفان"], M: ["méthionine", "methionine", "ميثيونين"], T: ["thréonine", "threonine", "ثريونين"], C: ["cystéine", "cysteine", "سيستئين"], N: ["asparagine", "asparagine", "أسباراجين"], Q: ["glutamine", "glutamine", "غلوتامين"], Y: ["tyrosine", "tyrosine", "تيروزين"], D: ["acide aspartique", "aspartic acid", "حمض الأسبارتيك"], E: ["acide glutamique", "glutamic acid", "حمض الغلوتاميك"], K: ["lysine", "lysine", "ليسين"], R: ["arginine", "arginine", "أرجينين"], H: ["histidine", "histidine", "هيستيدين"] };
+  const aa = (id, c, sa, sb) => def(id, AAN[c][0] + " (acide aminé)", AAN[c][1] + " (amino acid)", AAN[c][2] + " (حمض أميني)",
+    [["N", 0, 0], ["C", 0.87, -0.5], ["C", 1.74, 0], ["O", 1.74, 1], ["O", 2.61, -0.5], ...sa], [[0, 1], [1, 2], [2, 3, 2], [2, 4], ...sb]);
+  aa("valine", "V", [["C", 0.87, -1.5], ["C", 0, -2], ["C", 1.74, -2]], [[1, 5], [5, 6], [5, 7]]);
+  aa("leucine", "L", [["C", 0.87, -1.5], ["C", 0.87, -2.5], ["C", 0, -3], ["C", 1.74, -3]], [[1, 5], [5, 6], [6, 7], [6, 8]]);
+  aa("isoleucine", "I", [["C", 0.87, -1.5], ["C", 1.74, -2], ["C", 0, -2], ["C", 1.74, -3]], [[1, 5], [5, 6], [5, 7], [6, 8]]);
+  aa("proline", "P", [["C", 0.87, -1.5], ["C", 0, -2], ["C", -0.5, -1]], [[1, 5], [5, 6], [6, 7], [7, 0]]);
+  aa("phenylalanine", "F", [["C", 0.87, -1.5], ["C", 0.87, -2.5], ["C", 1.74, -3], ["C", 1.74, -4], ["C", 0.87, -4.5], ["C", 0, -4], ["C", 0, -3]], [[1, 5], [5, 6], [6, 7, 2], [7, 8], [8, 9, 2], [9, 10], [10, 11, 2], [11, 6]]);
+  aa("tryptophan", "W", [["C", 0.87, -1.5], ["C", 0.87, -2.5], ["C", 0, -3], ["N", 0.3, -3.9], ["C", 1.3, -3.9], ["C", 1.6, -3], ["C", 2.6, -2.8], ["C", 3.3, -3.5], ["C", 3.1, -4.5], ["C", 2.1, -4.7]],
+    [[1, 5], [5, 6], [6, 7, 2], [7, 8], [8, 9], [9, 10, 2], [10, 6], [10, 11], [11, 12, 2], [12, 13], [13, 14, 2], [14, 9]]);
+  aa("methionine", "M", [["C", 0.87, -1.5], ["C", 1.74, -2], ["S", 1.74, -3], ["C", 2.61, -3.5]], [[1, 5], [5, 6], [6, 7], [7, 8]]);
+  aa("threonine", "T", [["C", 0.87, -1.5], ["O", 0, -2], ["C", 1.74, -2]], [[1, 5], [5, 6], [5, 7]]);
+  aa("cysteine", "C", [["C", 0.87, -1.5], ["S", 0.87, -2.5]], [[1, 5], [5, 6]]);
+  aa("asparagine", "N", [["C", 0.87, -1.5], ["C", 1.74, -2], ["O", 1.74, -3], ["N", 2.61, -1.5]], [[1, 5], [5, 6], [6, 7, 2], [6, 8]]);
+  aa("glutamine", "Q", [["C", 0.87, -1.5], ["C", 1.74, -2], ["C", 1.74, -3], ["O", 0.87, -3.5], ["N", 2.61, -3.5]], [[1, 5], [5, 6], [6, 7], [7, 8, 2], [7, 9]]);
+  aa("tyrosine", "Y", [["C", 0.87, -1.5], ["C", 0.87, -2.5], ["C", 1.74, -3], ["C", 1.74, -4], ["C", 0.87, -4.5], ["C", 0, -4], ["C", 0, -3], ["O", 0.87, -5.5]], [[1, 5], [5, 6], [6, 7, 2], [7, 8], [8, 9, 2], [9, 10], [10, 11, 2], [11, 6], [9, 12]]);
+  aa("aspartic", "D", [["C", 0.87, -1.5], ["C", 1.74, -2], ["O", 1.74, -3], ["O", 2.61, -1.5]], [[1, 5], [5, 6], [6, 7, 2], [6, 8]]);
+  aa("glutamic", "E", [["C", 0.87, -1.5], ["C", 1.74, -2], ["C", 1.74, -3], ["O", 0.87, -3.5], ["O", 2.61, -3.5]], [[1, 5], [5, 6], [6, 7], [7, 8, 2], [7, 9]]);
+  aa("lysine", "K", [["C", 0.87, -1.5], ["C", 1.74, -2], ["C", 1.74, -3], ["C", 2.61, -3.5], ["N", 2.61, -4.5]], [[1, 5], [5, 6], [6, 7], [7, 8], [8, 9]]);
+  aa("arginine", "R", [["C", 0.87, -1.5], ["C", 1.74, -2], ["C", 1.74, -3], ["N", 2.61, -3.5], ["C", 2.61, -4.5], ["N", 1.74, -5], ["N", 3.48, -5]], [[1, 5], [5, 6], [6, 7], [7, 8], [8, 9], [9, 10, 2], [9, 11]]);
+  aa("histidine", "H", [["C", 0.87, -1.5], ["C", 0.87, -2.5], ["N", 0, -3], ["C", 0.3, -3.9], ["N", 1.3, -3.9], ["C", 1.6, -3]], [[1, 5], [5, 6], [6, 7], [7, 8, 2], [8, 9], [9, 10], [10, 6, 2]]);
+  // oses sous forme cyclique (carbone anomérique porteur d'un –OH) et deux diholosides ; la stéréochimie (α/β, glucose/galactose/mannose) n'est pas représentée
+  const G6 = [["O", 0.87, -0.5], ["C", 0.87, 0.5], ["C", 0, 1], ["C", -0.87, 0.5], ["C", -0.87, -0.5], ["C", 0, -1]], G6b = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [5, 0]];
+  def("glcp", "glucose (forme cyclique, pyranose)", "glucose (cyclic pyranose form)", "الغلوكوز (الشكل الحلقي، بيرانوز)",
+    [...G6, ["O", 1.74, 1], ["O", 0, 2], ["O", -1.74, 1], ["O", -1.74, -1], ["C", 0, -2], ["O", 0.87, -2.5]], [...G6b, [1, 6], [2, 7], [3, 8], [4, 9], [5, 10], [10, 11]]);
+  def("fruf", "fructose (forme cyclique, furanose)", "fructose (cyclic furanose form)", "الفركتوز (الشكل الحلقي، فورانوز)",
+    [["O", 0, -1], ["C", 0.95, -0.31], ["C", 0.59, 0.81], ["C", -0.59, 0.81], ["C", -0.95, -0.31], ["O", 1.95, 0], ["C", 1.5, -1.3], ["O", 2.4, -1.8], ["O", 1.1, 1.7], ["O", -1.1, 1.7], ["C", -1.95, 0], ["O", -2.8, -0.5]],
+    [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [1, 5], [1, 6], [6, 7], [2, 8], [3, 9], [4, 10], [10, 11]]);
+  def("maltose", "maltose ou cellobiose (glucose 1→4 glucose)", "maltose or cellobiose (glucose 1→4 glucose)", "المالتوز أو السيلوبيوز (غلوكوز 1←4 غلوكوز)",
+    [...G6, ["O", 1.74, 1], ["O", 0, 2], ["O", -1.74, 1], ["O", -1.74, -1], ["C", 0, -2], ["O", 0.87, -2.5],
+      ["O", 4.34, 0.5], ["C", 4.34, 1.5], ["C", 3.47, 2], ["C", 2.6, 1.5], ["C", 2.6, 0.5], ["C", 3.47, 0], ["O", 5.21, 2], ["O", 3.47, 3], ["O", 2.0, 2.3], ["C", 3.47, -1], ["O", 4.34, -1.5]],
+    [...G6b, [1, 6], [2, 7], [3, 8], [4, 9], [5, 10], [10, 11], [6, 16], [12, 13], [13, 14], [14, 15], [15, 16], [16, 17], [17, 12], [13, 18], [14, 19], [15, 20], [17, 21], [21, 22]]);
+  def("sucrose", "saccharose (glucose 1→2 fructose)", "sucrose (glucose 1→2 fructose)", "السكروز (غلوكوز 1←2 فركتوز)",
+    [...G6, ["O", 1.74, 1], ["O", 0, 2], ["O", -1.74, 1], ["O", -1.74, -1], ["C", 0, -2], ["O", 0.87, -2.5],
+      ["O", 3.55, 0.81], ["C", 2.6, 1.5], ["C", 2.96, 2.62], ["C", 4.14, 2.62], ["C", 4.5, 1.5], ["C", 2.9, 0.55], ["O", 3.0, -0.45], ["O", 2.4, 3.4], ["O", 4.7, 3.4], ["C", 5.5, 1.3], ["O", 6.2, 2.0]],
+    [...G6b, [1, 6], [2, 7], [3, 8], [4, 9], [5, 10], [10, 11], [6, 13], [12, 13], [13, 14], [14, 15], [15, 16], [16, 12], [13, 17], [17, 18], [14, 19], [15, 20], [16, 21], [21, 22]]);
+  // remarques affichées avec la molécule reconnue : ce que le dessin ne dit pas
+  const note = (id, fr, en, ar) => { L[id].note = [fr, en, ar]; };
+  const NOSTEREO = ["La stéréochimie n'est pas représentée : ce dessin a la même constitution que le galactose ou le mannose.", "Stereochemistry is not shown: this drawing has the same constitution as galactose or mannose.", "الكيمياء الفراغية غير ممثّلة: لهذا الرسم البنية نفسها للغالاكتوز أو المانوز."];
+  note("glucose", ...NOSTEREO); note("glcp", ...NOSTEREO);
+  note("maltose", "Liaison 1→4 entre deux glucoses : maltose si elle est α, cellobiose si elle est β ; l'anomérie n'est pas représentée ici.", "1→4 bond between two glucoses: maltose if it is α, cellobiose if it is β; anomers are not shown here.", "رابطة 1←4 بين غلوكوزين: مالتوز إن كانت α، وسيلوبيوز إن كانت β؛ والأنوميرية غير ممثّلة هنا.");
+  note("sucrose", "Dans le saccharose, la liaison relie les deux carbones anomériques (α-glucose, β-fructose) : il n'en reste aucun de libre.", "In sucrose, the bond joins the two anomeric carbons (α-glucose, β-fructose): none is left free.", "في السكروز، تربط الرابطة الكربونين الأنوميريين (α-غلوكوز، β-فركتوز): فلا يبقى أيّ منهما حرًّا.");
+  Object.values(L).forEach((e) => { e.key = molKey(e.m); e.key2 = molKey2(e.m); });
   return L;
 })();
-const molFind = (m) => { const k = molKey(m); return Object.values(MOLLIB).find((e) => e.key === k) || null; };
+const molFind = (m) => { const k = molKey(m); let k2 = null; return Object.values(MOLLIB).find((e) => e.key === k && e.key2 === (k2 = k2 || molKey2(m))) || null; };
 const molClone = (m) => { const n = { atoms: m.atoms.map((a) => ({ ...a })), bonds: m.bonds.map((b) => ({ ...b })) }; if (m.free) n.free = true; return n; };
 // rend explicites les hydrogènes (implicites, ou les liaisons libres) des atomes donnés ; renvoie les indices des H ajoutés
 function molAddH(n, idx) {
@@ -16991,6 +17206,13 @@ const P3_TXT = {
   fr: { multi: "Sélection multiple", all: "Tout sélectionner", none: "Aucune", nSel: "{n} espèce(s) sélectionnée(s)", dupN: "⧉ Dupliquer la sélection", remN: "− Retirer la sélection",
     ports: "Points d'attache libres sur l'atome sélectionné : {n}", portsH: "Points d'attache sur l'atome sélectionné : {n} hydrogène(s) remplaçable(s)", port0: "Aucun point d'attache libre sur cet atome : choisis-en un autre.",
     sub: "✓ Groupe {x} greffé à la place d'un hydrogène de {y}.",
+    bioT: "Liaisons du vivant (mode réaction : condensation)", bioKind: "Liaison à former", pep: "peptidique (–CO–NH–)", est: "ester (–CO–O–)", pde: "phosphodiester",
+    bioA: "Espèce A (apporte –COOH)", bioB: "Espèce B (apporte {g})", gB_pep: "–NH₂ ou –NH–", gB_est: "–OH d'un alcool", gB_gly: "un –OH", bioA_gly: "Espèce A (apporte son –OH anomérique)", gly: "glycosidique (C–O–C)",
+    glyNote: "Le –OH de B est celui du carbone 4 (liaison 1→4) ou, pour un cétose comme le fructose, celui du carbone anomérique ; pour en choisir un autre, touche ce –OH sur le dessin avant de former la liaison. L'anomérie α/β n'est pas représentée.", bioGo: "Former la liaison (libère H₂O)",
+    bioNote: "Deux espèces côte à côte ne réagissent pas d'elles-mêmes : ici, tu demandes explicitement une condensation. Les atomes sont conservés : l'eau libérée reste dans l'espace.",
+    bioSoon: { pde: "à venir : il faut les nucléotides (phosphate, sucre et base) dans la bibliothèque." },
+    bioOk: "✓ Liaison {k} formée : {a} + {b} → {p} + H₂O", bioNo: { noAcid: "L'espèce A n'a pas de groupe –COOH libre.", noAmine: "L'espèce B n'a pas de groupe –NH₂ ou –NH– libre (une amide ne réagit pas ainsi).", noAlcohol: "L'espèce B n'a pas de groupe –OH d'alcool libre.", noAnomeric: "L'espèce A n'est pas un ose cyclique avec un –OH anomérique libre (choisis par exemple le glucose sous forme cyclique).", same: "Choisis deux espèces différentes." },
+    armed: "Groupe {x} prêt : touche sur le dessin l'atome qui le recevra.", armed0: "Groupe {x} prêt : choisis d'abord une molécule dans la bibliothèque, puis touche l'atome qui le recevra.", armedNo: "Annuler",
     vT: "Vérification à plusieurs niveaux (espèce sélectionnée)", v1: "Valence", v2: "Électrons", v3: "Charge", v4: "Octet", v5: "Fragilité", v6: "Identité",
     v1ok: "chaque atome a le bon nombre de liaisons", v1bad: "valence dépassée sur au moins un atome", v1b: "{n} liaison(s) encore libre(s) : construction inachevée",
     v2ok: "{n} électrons de valence, tous appariés", v2odd: "{n} électrons de valence : nombre impair, un électron non apparié (radical)",
@@ -17001,6 +17223,13 @@ const P3_TXT = {
   en: { multi: "Multiple selection", all: "Select all", none: "None", nSel: "{n} species selected", dupN: "⧉ Duplicate selection", remN: "− Remove selection",
     ports: "Free attachment points on the selected atom: {n}", portsH: "Attachment points on the selected atom: {n} replaceable hydrogen(s)", port0: "No free attachment point on this atom: choose another one.",
     sub: "✓ Group {x} grafted in place of a hydrogen of {y}.",
+    bioT: "Bonds of life (reaction mode: condensation)", bioKind: "Bond to form", pep: "peptide (–CO–NH–)", est: "ester (–CO–O–)", pde: "phosphodiester",
+    bioA: "Species A (provides –COOH)", bioB: "Species B (provides {g})", gB_pep: "–NH₂ or –NH–", gB_est: "an alcohol –OH", gB_gly: "an –OH", bioA_gly: "Species A (provides its anomeric –OH)", gly: "glycosidic (C–O–C)",
+    glyNote: "B's –OH is the one on carbon 4 (1→4 bond) or, for a ketose such as fructose, the anomeric one; to choose another, tap that –OH on the drawing before forming the bond. α/β anomers are not shown.", bioGo: "Form the bond (releases H₂O)",
+    bioNote: "Two species side by side do not react on their own: here you explicitly ask for a condensation. Atoms are conserved: the water released stays in the workspace.",
+    bioSoon: { pde: "coming later: it needs nucleotides (phosphate, sugar and base) in the library." },
+    bioOk: "✓ {k} bond formed: {a} + {b} → {p} + H₂O", bioNo: { noAcid: "Species A has no free –COOH group.", noAmine: "Species B has no free –NH₂ or –NH– group (an amide does not react this way).", noAlcohol: "Species B has no free alcohol –OH group.", noAnomeric: "Species A is not a cyclic sugar with a free anomeric –OH (choose for example cyclic glucose).", same: "Choose two different species." },
+    armed: "Group {x} ready: tap the atom on the drawing that will receive it.", armed0: "Group {x} ready: first choose a molecule from the library, then tap the atom that will receive it.", armedNo: "Cancel",
     vT: "Multilevel check (selected species)", v1: "Valence", v2: "Electrons", v3: "Charge", v4: "Octet", v5: "Fragility", v6: "Identity",
     v1ok: "every atom has the right number of bonds", v1bad: "valence exceeded on at least one atom", v1b: "{n} bond(s) still free: construction unfinished",
     v2ok: "{n} valence electrons, all paired", v2odd: "{n} valence electrons: odd number, one unpaired electron (radical)",
@@ -17011,6 +17240,13 @@ const P3_TXT = {
   ar: { multi: "تحديد متعدّد", all: "تحديد الكل", none: "لا شيء", nSel: "{n} نوع محدّد", dupN: "⧉ مضاعفة التحديد", remN: "− إزالة التحديد",
     ports: "نقاط الارتباط الحرّة على الذرّة المحدّدة: {n}", portsH: "نقاط الارتباط على الذرّة المحدّدة: {n} هيدروجين قابل للاستبدال", port0: "لا توجد نقطة ارتباط حرّة على هذه الذرّة: اختر ذرّة أخرى.",
     sub: "✓ طُعّمت المجموعة {x} مكان هيدروجين من {y}.",
+    bioT: "روابط الحياة (نمط التفاعل: التكثيف)", bioKind: "الرابطة المراد تكوينها", pep: "ببتيدية (–CO–NH–)", est: "إسترية (–CO–O–)", pde: "فوسفاتية ثنائية الإستر",
+    bioA: "النوع A (يقدّم –COOH)", bioB: "النوع B (يقدّم {g})", gB_pep: "–NH₂ أو –NH–", gB_est: "–OH كحولي", gB_gly: "مجموعة –OH", bioA_gly: "النوع A (يقدّم –OH الأنوميري)", gly: "غليكوزيدية (C–O–C)",
+    glyNote: "مجموعة –OH في B هي التي على الكربون 4 (رابطة 1←4)، أو التي على الكربون الأنوميري في سكّر كيتوني مثل الفركتوز؛ ولاختيار غيرها، المسها على الرسم قبل تكوين الرابطة. والأنوميرية α/β غير ممثّلة.", bioGo: "تكوين الرابطة (يتحرّر H₂O)",
+    bioNote: "النوعان المتجاوران لا يتفاعلان من تلقاء نفسيهما: هنا تطلب صراحةً تكثيفًا. والذرّات محفوظة: الماء المتحرّر يبقى في مساحة العمل.",
+    bioSoon: { pde: "لاحقًا: تلزم النيوكليوتيدات (فوسفات وسكّر وقاعدة) في المكتبة." },
+    bioOk: "✓ تكوّنت الرابطة {k}: {a} + {b} ← {p} + H₂O", bioNo: { noAcid: "النوع A لا يملك مجموعة –COOH حرّة.", noAmine: "النوع B لا يملك مجموعة –NH₂ أو –NH– حرّة (الأميد لا يتفاعل هكذا).", noAlcohol: "النوع B لا يملك مجموعة –OH كحولية حرّة.", noAnomeric: "النوع A ليس سكّرًا حلقيًّا ذا –OH أنوميري حرّ (اختر مثلًا الغلوكوز بشكله الحلقي).", same: "اختر نوعين مختلفين." },
+    armed: "المجموعة {x} جاهزة: المس على الرسم الذرّة التي ستستقبلها.", armed0: "المجموعة {x} جاهزة: اختر أوّلًا جزيئًا من المكتبة، ثم المس الذرّة التي ستستقبلها.", armedNo: "إلغاء",
     vT: "تحقّق على عدّة مستويات (النوع المحدّد)", v1: "التكافؤ", v2: "الإلكترونات", v3: "الشحنة", v4: "الثمانية", v5: "الهشاشة", v6: "الهوية",
     v1ok: "لكل ذرّة العدد الصحيح من الروابط", v1bad: "تجاوز التكافؤ في ذرّة واحدة على الأقل", v1b: "{n} رابطة ما زالت حرّة: البناء غير مكتمل",
     v2ok: "{n} إلكترون تكافؤ، كلها مزدوجة", v2odd: "{n} إلكترون تكافؤ: عدد فردي، إلكترون غير مزدوج (جذر حرّ)",
@@ -17019,6 +17255,72 @@ const P3_TXT = {
     v6ok: "مُدرج في المكتبة مع مصادره", v6hyp: "غير مُدرج: صالح وفق القواعد، ويبقى وجوده للتحقّق في المراجع",
     vNote: "تطبّق هذه المستويات قواعد نموذج التطبيق (التكافؤ، الثمانية، زوجية الإلكترونات)؛ ولا تحلّ محلّ التجربة ولا المراجع." },
 };
+/* ===================== Liaisons du vivant : condensation (mode réaction, bilan conservé) =====================
+   Liaison peptidique : –COOH (espèce A) + H–N< (espèce B) → –CO–N< + H₂O. Liaison ester : –COOH (A) + H–O–C (B, alcool) → –CO–O–C + H₂O.
+   L'eau libérée devient une espèce à part dans l'espace : aucun atome n'est supprimé en silence. Les groupes α (acides aminés) sont choisis en priorité. */
+const molHcount = (m, i) => molHimp(m, i) + molNb(m, i).filter((x) => m.atoms[x.j].el === "H").length;
+const molHeavyNb = (m, i) => molNb(m, i).filter((x) => m.atoms[x.j].el !== "H");
+// groupes carboxyle d'une espèce : [C, O hydroxyle]
+function molCarboxyls(m, comp) {
+  const out = [];
+  for (const c of comp) { if (m.atoms[c].el !== "C") continue; const nb = molNb(m, c);
+    const oD = nb.find((x) => x.o === 2 && m.atoms[x.j].el === "O"), oH = nb.find((x) => x.o === 1 && m.atoms[x.j].el === "O" && molHeavyNb(m, x.j).length === 1 && molHcount(m, x.j) === 1 && !m.atoms[x.j].q);
+    if (oD && oH) out.push([c, oH.j]); }
+  return out;
+}
+const molIsAlpha = (m, c, el) => molNb(m, c).some((x) => m.atoms[x.j].el === "C" && molNb(m, x.j).some((y) => m.atoms[y.j].el === el && y.o === 1 && y.j !== c));
+// ose cyclique : cycle de 5 ou 6 atomes contenant un seul oxygène ; carbone anomérique = carbone du cycle voisin de cet O et porteur d'un –OH
+const molOH = (m, c) => { const x = molNb(m, c).find((y) => y.o === 1 && m.atoms[y.j].el === "O" && !m.atoms[y.j].q && molHeavyNb(m, y.j).length === 1 && molHcount(m, y.j) === 1); return x ? x.j : null; };
+function molSugarRing(m, comp) {
+  const inC = new Set(comp);
+  for (const r of molRings(m)) { if (!r.every((i) => inC.has(i)) || (r.length !== 5 && r.length !== 6)) continue; const os = r.filter((i) => m.atoms[i].el === "O"); if (os.length !== 1 || r.some((i) => !["C", "O"].includes(m.atoms[i].el))) continue;
+    const o = os[0], k = r.indexOf(o), n = r.length, ord = [...r.slice(k), ...r.slice(0, k)];   // ordre du cycle à partir de l'oxygène
+    for (const dir of [1, -1]) { const c1 = ord[(n + dir) % n]; if (molOH(m, c1) !== null) { const walk = []; for (let t = 1; t < n; t++) walk.push(ord[(n + dir * t) % n]); return { o, c1, walk }; } } }
+  return null;
+}
+function molCondenseSites(m, ca, cb, kind, pickB) {
+  if (kind === "gly") {
+    const ra = molSugarRing(m, ca); if (!ra) return { why: "noAnomeric" };
+    let ob = null;
+    if (pickB !== null && pickB !== undefined && cb.includes(pickB)) ob = m.atoms[pickB].el === "O" ? (molOH(m, molHeavyNb(m, pickB)[0] ? molHeavyNb(m, pickB)[0].j : -1) === pickB ? pickB : null) : molOH(m, pickB);
+    if (ob === null) { const rb = molSugarRing(m, cb);
+      // par défaut : le carbone anomérique d'un cétose (fructose → saccharose), sinon le –OH du carbone 4 (glucose → liaison 1→4), sinon le premier –OH d'alcool
+      if (rb && molHcount(m, rb.c1) === 0) ob = molOH(m, rb.c1); else if (rb && rb.walk.length >= 4) ob = molOH(m, rb.walk[3]);
+      if (ob === null) ob = cb.find((i) => m.atoms[i].el === "O" && molOH(m, molHeavyNb(m, i)[0] ? molHeavyNb(m, i)[0].j : -1) === i && !molNb(m, molHeavyNb(m, i)[0].j).some((y) => y.o === 2)) ?? null; }
+    if (ob === null) return { why: "noAlcohol" };
+    return { acid: [ra.c1, molOH(m, ra.c1)], nuc: ob };
+  }
+  const acids = molCarboxyls(m, ca); if (!acids.length) return { why: "noAcid" };
+  const acid = acids.find(([c]) => molIsAlpha(m, c, "N")) || acids[0];
+  let nuc = null;
+  if (kind === "pep") { const ns = cb.filter((i) => m.atoms[i].el === "N" && !m.atoms[i].q && molHcount(m, i) >= 1 && !molNb(m, i).some((x) => x.o > 1) && !molHeavyNb(m, i).some((x) => molCarboxyls(m, [x.j]).length || molNb(m, x.j).some((y) => y.o === 2 && m.atoms[y.j].el === "O")));
+    if (!ns.length) return { why: "noAmine" }; nuc = ns.find((i) => molHeavyNb(m, i).some((x) => molCarboxyls(m, [...molNb(m, x.j).map((y) => y.j)]).length)) ?? ns[0]; }
+  else { const os = cb.filter((i) => m.atoms[i].el === "O" && !m.atoms[i].q && molHcount(m, i) === 1 && molHeavyNb(m, i).length === 1 && m.atoms[molHeavyNb(m, i)[0].j].el === "C" && !molNb(m, molHeavyNb(m, i)[0].j).some((y) => y.o === 2));
+    if (!os.length) return { why: "noAlcohol" }; nuc = os[0]; }
+  return { acid, nuc };
+}
+function molCondense(m, ca, cb, kind, pickB) {
+  if (ca[0] === cb[0]) return { why: "same" };
+  const st = molCondenseSites(m, ca, cb, kind, pickB); if (!st.acid) return st;
+  const [c, oh] = st.acid, x = st.nuc, n = molClone(m), del = [];
+  // l'espèce B vient se placer à la place du –OH retiré
+  const dx = n.atoms[oh].x - n.atoms[x].x, dy = n.atoms[oh].y - n.atoms[x].y; for (const i of cb) { n.atoms[i].x += dx; n.atoms[i].y += dy; }
+  // puis on l'écarte de A, dans la direction de la liaison, tant que des atomes se chevauchent (le dessin reste lisible)
+  { const cx = ca.reduce((t, i) => t + n.atoms[i].x, 0) / ca.length, cy = ca.reduce((t, i) => t + n.atoms[i].y, 0) / ca.length;
+    let ux = n.atoms[oh].x - cx, uy = n.atoms[oh].y - cy; const L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
+    const near = () => cb.some((i) => ca.some((j) => j !== oh && Math.hypot(n.atoms[i].x - n.atoms[j].x, n.atoms[i].y - n.atoms[j].y) < 0.85));
+    for (let k = 0; k < 12 && near(); k++) for (const i of cb) { n.atoms[i].x += ux * 0.4; n.atoms[i].y += uy * 0.4; } }
+  if (n.free) { for (const y of molNb(n, oh)) if (n.atoms[y.j].el === "H") del.push(y.j); const h = molNb(n, x).find((y) => n.atoms[y.j].el === "H"); if (h) del.push(h.j); }
+  del.push(oh); n.bonds.push({ a: c, b: x, o: 1 });
+  // l'eau libérée : une espèce à part, sous la nouvelle molécule
+  const ys = [...ca, ...cb].map((i) => n.atoms[i].y), wx = n.atoms[c].x, wy = Math.max(...ys) + 1.6;
+  n.atoms.push({ el: "O", x: wx, y: wy }); const w = n.atoms.length - 1;
+  if (n.free) { n.atoms.push({ el: "H", x: wx - 0.75, y: wy + 0.5 }, { el: "H", x: wx + 0.75, y: wy + 0.5 }); n.bonds.push({ a: w, b: w + 1, o: 1 }, { a: w, b: w + 2, o: 1 }); }
+  for (const i of del.sort((a, b) => b - a)) molRemoveAtom(n, i);
+  return { m: n };
+}
+// fiche du dictionnaire liée à chaque niveau de vérification (valence, électrons, charge, octet, fragilité, identité)
+const VAL_LEX = ["chem.valence", "chem.electron-configuration", "chem.ion", "chem.covalent-bond", "chem.chemical-bond", "chem.chemical-species"];
 // vérification à plusieurs niveaux d'une espèce (calcul pur) : [niveau, état "ok" | "warn" | "bad" | "info" | "wait", texte]
 function molValidate(m, found, flags, T) {
   const n = m.atoms.length; if (!n) return [];
@@ -17084,7 +17386,20 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   };
   const doSwap = () => { setTool("swap"); if (anchor === null || !m.atoms[anchor]) { say(MT.pick); return; } if (m.atoms[anchor].el === el) { say(MT.same.replace("{x}", el)); return; } const n = molClone(m); const was = n.atoms[anchor].el; n.atoms[anchor].el = el; setM(n); say(MT.swapped.replace("{x}", was).replace("{y}", el)); };
   const doErase = () => { setTool("erase"); if (anchor === null || !m.atoms[anchor]) { say(MT.pick); return; } const n = molClone(m); const was = n.atoms[anchor].el; molRemoveAtom(n, anchor); setM(n); setAnchor(null); say(MT.erased.replace("{x}", was)); };
-  const onPick = (i, why) => { setAnchor(i); setMsg(why === "full" ? (MR_TXT[lang] || MR_TXT.fr).full : null); };
+  // condensation : type de liaison, espèces A et B (repérées par leur premier atome)
+  const [bioK, setBioK] = useState("pep"), [bioA, setBioA] = useState(null), [bioB, setBioB] = useState(null);
+  const spName = (c) => { const sub = molSub(m, c), f = !(sub.free && molNorm(sub) === null) ? molFind(sub) : null; return f ? f.n[lang] || f.n.fr : molFormula(sub); };
+  const doBio = () => { const A = comps.find((c) => c[0] === bioA), B = comps.find((c) => c[0] === bioB);
+    if (!A || !B || A === B) { say(PT.bioNo.same); return; }
+    const r = molCondense(m, A, B, bioK, anchor); if (!r.m) { say(PT.bioNo[r.why] || PT.bioNo.same); return; }
+    const na = spName(A), nb = spName(B); setM(r.m); setBioA(null); setBioB(null);
+    // la nouvelle espèce : celle qui contient l'ancien carbone du carboxyle (indices décalés par les suppressions : on reprend la plus grande espèce non-eau)
+    const cs = molComponents(r.m).filter((c) => !(c.length <= 3 && c.every((i) => ["O", "H"].includes(r.m.atoms[i].el)))), big = cs.sort((p, q) => q.length - p.length)[0];
+    setAnchor(big ? big[0] : null); say(PT.bioOk.replace("{k}", PT[bioK].split(" ")[0]).replace("{a}", na).replace("{b}", nb).replace("{p}", big ? molFormula(molSub(r.m, big)) : "?")); };
+  // « Ajouter un méthyle » depuis la recherche : le groupe attend l'atome qui le recevra
+  const [armed, setArmed] = useState(() => (init && init.graft ? MOL_FRAGS.find((f) => f[0] === init.graft) || null : null));
+  const onPick = (i, why) => { if (armed && i !== null && m.atoms[i]) { const f = armed; setArmed(null); setAnchor(i); graft(f, i); return; }
+    setAnchor(i); setMsg(why === "full" ? (MR_TXT[lang] || MR_TXT.fr).full : null); };
   const pick3D = (i) => {   // en 3D : toucher un atome le sélectionne ; outil « Lier » : deux atomes
     if (i === null || i === undefined) return;
     if (tool === "bond") {
@@ -17095,10 +17410,10 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
     }
     setAnchor(i); setMsg(null);
   };
-  const graft = (f) => {
-    if (anchor === null || !m.atoms[anchor]) { say(MT.noSel); return; }
+  const graft = (f, at0 = anchor) => {
+    if (at0 === null || !m.atoms[at0]) { say(MT.noSel); return; }
     // point d'attache : une liaison libre, sinon un hydrogène de l'atome (ou l'hydrogène touché) que le groupe remplace
-    let at = anchor, hRem = null;
+    let at = at0, hRem = null;
     if (m.atoms[at].el === "H") { const nb = molNb(m, at); if (nb.length === 1 && nb[0].o === 1) { hRem = at; at = nb[0].j; } }
     else if (molCap(m, at) < 1) { const h = molNb(m, at).find((x) => x.o === 1 && m.atoms[x.j].el === "H" && molNb(m, x.j).length === 1); if (h) hRem = h.j; }
     if (hRem === null && molCap(m, at) < 1) { say(MT.full); return; }
@@ -17123,8 +17438,8 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const dupMany = () => { let w = m, k = 0; for (const c of selComps) { const r = molDuplicate(w, c); if (r.refused) { say(WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", selComps.length - k)); break; } w = r.m; k++; }
     if (k) { setM(w); setMsel([]); say(WT.dupd); } };
   const remMany = () => { const idx = selComps.flat(); if (!idx.length) return; setM(molRemove(m, idx)); setAnchor(null); setMsel([]); say(WT.remd); };
-  const inv = useMemo(() => molInventory(m, (sub) => molKey(sub)).map((g) => { const f = g.sub.atoms.length && !(g.sub.free && molNorm(g.sub) === null) ? molFind(g.sub) : null;
-    return { ...g, name: f ? f.n[lang] || f.n.fr : null, f: (f && f.f) || molFormula(g.sub) }; }), [m, lang]);
+  const inv = useMemo(() => molInventory(m, (sub) => molKey(sub) + "|" + molKey2(sub)).map((g) => { const bld = g.sub.free && molNorm(g.sub) === null, f = g.sub.atoms.length && !bld ? molFind(g.sub) : null;
+    return { ...g, bld, name: f ? f.n[lang] || f.n.fr : null, f: (f && f.f) || molFormula(g.sub) }; }), [m, lang]);
   const insertLib = (id) => {
     const a = loadLib(id), base = ins === "replace" || !m.atoms.length ? (m.free ? { atoms: [], bonds: [], free: true } : { atoms: [], bonds: [] }) : m;
     const r = molMerge(base, a, nIns); if (r.m.atoms.length === base.atoms.length) { say(WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", r.refused)); return; }
@@ -17165,7 +17480,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const fixable = m.atoms.length > 0;
   useEffect(() => {   // toute molécule valide construite rejoint le carnet (après un court temps de stabilité)
     if (over || building || mF.atoms.length < 1 || mF.bonds.length < mF.atoms.length - 1) return;
-    const tm = setTimeout(() => carnetAdd("mols", { k: molKey(mF), f: molFormula(mF), lib: found ? found.id : null, m: { atoms: mA.atoms.map((a) => ({ el: a.el, x: +a.x.toFixed(2), y: +a.y.toFixed(2) })), bonds: mA.bonds } }), 1500);
+    const tm = setTimeout(() => carnetAdd("mols", { k: molKey(mF), k2: molKey2(mF), f: molFormula(mF), lib: found ? found.id : null, m: { atoms: mA.atoms.map((a) => ({ el: a.el, x: +a.x.toFixed(2), y: +a.y.toFixed(2) })), bonds: mA.bonds } }), 1500);
     return () => clearTimeout(tm);
   }, [mF, over, found]);
   return (
@@ -17194,6 +17509,8 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
         </div>
       )}
 
+      {armed && <div className="cq-mol-armed" role="status"><span>{(m.atoms.length ? PT.armed : PT.armed0).replace("{x}", armed[1])}</span>
+        <button type="button" className="cq-orb-btn" onClick={() => setArmed(null)}>{PT.armedNo}</button></div>}
       {/* bibliothèque : ajouter (par défaut, l'espace est gardé) ou remplacer tout, avec un nombre d'exemplaires */}
       <div className="cq-rx-row cq-ws-ins" role="group" aria-label={WT.ins}><span className="cq-orb-lab">{WT.ins}</span>
         {[["add", WT.insAdd], ["replace", WT.insRep]].map(([k, lab]) => <button key={k} type="button" className={"cq-orb-btn" + (ins === k ? " on" : "")} aria-pressed={ins === k} onClick={() => setIns(k)}>{lab}</button>)}
@@ -17229,16 +17546,26 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
         <span className="cq-orb-lab">{WT.species} · {comps.length}</span>
         {multi && <label className="cq-ws-multi"><input type="checkbox" checked={multiSel} onChange={(e) => { setMultiSel(e.target.checked); setMsel([]); }} /> {PT.multi}</label>}
         {multiSel ? <><div className="cq-rx-row" role="group" aria-label={PT.multi}>{comps.map((c, k) => { const on = msel.includes(c[0]), sub = molSub(m, c), f = !(sub.free && molNorm(sub) === null) ? molFind(sub) : null;
-            return <button key={c[0]} type="button" className={"cq-link-chip" + (on ? " on" : "")} aria-pressed={on} onClick={() => toggleSp(c)}>{on ? "☑" : "☐"} {k + 1}. {f ? f.n[lang] || f.n.fr : WT.building} <span dir="ltr">{(f && f.f) || molFormula(sub)}</span></button>; })}</div>
+            return <button key={c[0]} type="button" className={"cq-link-chip" + (on ? " on" : "")} aria-pressed={on} onClick={() => toggleSp(c)}>{on ? "☑" : "☐"} {k + 1}. {f ? f.n[lang] || f.n.fr : sub.free && molNorm(sub) === null ? WT.building : ""} <span dir="ltr">{(f && f.f) || molFormula(sub)}</span></button>; })}</div>
           <div className="cq-rx-row"><button type="button" className="cq-orb-btn" onClick={() => setMsel(comps.map((c) => c[0]))}>{PT.all}</button><button type="button" className="cq-orb-btn" disabled={!msel.length} onClick={() => setMsel([])}>{PT.none}</button>
             <button type="button" className="cq-orb-btn" disabled={!selComps.length} onClick={dupMany}>{PT.dupN}</button><button type="button" className="cq-orb-btn" disabled={!selComps.length || selComps.length === comps.length} onClick={remMany}>{PT.remN}</button>
             <span className="cq-nrg-src" aria-live="polite">{PT.nSel.replace("{n}", selComps.length)}</span></div></>
         : <><div className="cq-rx-row">{inv.map((g) => { const on = g.comps.some((c) => c[0] === comps[fi][0]);
           return <button key={g.key} type="button" className={"cq-link-chip" + (on ? " on" : "")} aria-pressed={on} onClick={() => { const c = g.comps.find((x) => x[0] !== comps[fi][0]) || g.comps[0]; setAnchor(c[0]); setMsg(null); }}>
-            {g.comps.length > 1 ? <b dir="ltr">{g.comps.length} × </b> : null}{g.name || WT.building} <span dir="ltr">{g.f}</span></button>; })}</div>
+            {g.comps.length > 1 ? <b dir="ltr">{g.comps.length} × </b> : null}{g.name || (g.bld ? WT.building : "")} <span dir="ltr">{g.f}</span></button>; })}</div>
         <div className="cq-rx-row"><button type="button" className="cq-orb-btn" onClick={dupSel}>{WT.dup}</button>{multi && <button type="button" className="cq-orb-btn" onClick={remSel}>{WT.rem}</button>}
           <span className="cq-nrg-src">{WT.sel} : {(inv.find((g) => g.comps.some((c) => c[0] === comps[fi][0])) || {}).name || molFormula(mF)}</span></div></>}
         {multi && <p className="cq-nrg-src">{WT.note}</p>}</div>}
+      {multi && <details className="cq-mol-bio"><summary>⚗ {PT.bioT}</summary>
+        <div className="cq-rx-row" role="radiogroup" aria-label={PT.bioKind}><span className="cq-orb-lab">{PT.bioKind}</span>
+          {["pep", "est", "gly"].map((k) => <button key={k} type="button" role="radio" aria-checked={bioK === k} className={"cq-orb-btn" + (bioK === k ? " on" : "")} onClick={() => setBioK(k)}>{PT[k]}</button>)}
+          {["pde"].map((k) => <button key={k} type="button" className="cq-orb-btn" disabled title={PT.bioSoon[k]}>{PT[k]}</button>)}</div>
+        <p className="cq-nrg-src">{PT.pde} · {PT.bioSoon.pde}</p>
+        {bioK === "gly" && <p className="cq-nrg-src">{PT.glyNote}</p>}
+        {[["A", bioK === "gly" ? PT.bioA_gly : PT.bioA, bioA, setBioA], ["B", PT.bioB.replace("{g}", PT["gB_" + bioK]), bioB, setBioB]].map(([k, lab, v, set]) => <div key={k} className="cq-rx-row cq-bio-pick" role="radiogroup" aria-label={lab}>
+          <span className="cq-orb-lab">{lab}</span>{comps.map((c, i) => <button key={c[0]} type="button" role="radio" aria-checked={v === c[0]} className={"cq-link-chip" + (v === c[0] ? " on" : "")} onClick={() => set(c[0])}>{i + 1}. {spName(c)}</button>)}</div>)}
+        <button type="button" className="cq-lab-go" disabled={bioA === null || bioB === null} onClick={doBio}>{PT.bioGo}</button>
+        <p className="cq-nrg-src">{PT.bioNote}</p></details>}
       <div className="cq-rx-row cq-mol-mode" role="radiogroup" aria-label={FT.mode}><span className="cq-orb-lab">{FT.mode}</span>
         {[[false, FT.auto], [true, FT.free]].map(([fr, lab]) => <button key={lab} type="button" role="radio" aria-checked={!!m.free === fr} className={"cq-orb-btn" + (!!m.free === fr ? " on" : "")} onClick={() => setMode(fr)}>{lab}</button>)}
         {m.free && nFree > 0 && <button type="button" className="cq-link-chip" onClick={fillH}>{FT.fill}</button>}
@@ -17290,7 +17617,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
       {showOx && (view === "2d" || view === "lewis" || view === "dev") && m.atoms.length > 0 && !over && (() => { const T = MOX_TXT[lang] || MOX_TXT.fr, ox = molOx(m), hs = m.atoms.reduce((t, a, i) => t + molHimp(m, i), 0), sum = ox.reduce((t, x) => t + x, 0) + hs, q = m.atoms.reduce((t, a) => t + (a.q || 0), 0);
         return <p className="cq-nrg-src">{T.how}{hs ? " " + T.hImp : ""} <b dir="ltr">Σ = {sum > 0 ? "+" + sum : sum < 0 ? "−" + -sum : "0"}</b> {sum === q ? "✓ " + T.ok : "✗"}</p>; })()}
       {view === "2d" || view === "lewis" || view === "dev" || over || !fixable || !m.atoms.length
-        ? <MolEditor m={m} setM={setM} setLive={setMraw} tool={tool} el={el} bo={bo} lewis={view === "lewis" ? true : view === "dev" ? "dev" : false} anchor={anchor} ports={ports} onPick={onPick} fresh={fresh} ox={showOx && m.atoms.length && !over ? molOx(m) : null} vs={showVs && m.atoms.length && !over ? molVsepr(m) : null} chi={showChi && m.atoms.length && !over ? molChiral(m) : null}
+        ? <MolEditor m={m} setM={setM} setLive={setMraw} tool={armed ? "pick" : tool} el={el} bo={bo} lewis={view === "lewis" ? true : view === "dev" ? "dev" : false} anchor={anchor} ports={armed ? null : ports} onPick={onPick} fresh={fresh} ox={showOx && m.atoms.length && !over ? molOx(m) : null} vs={showVs && m.atoms.length && !over ? molVsepr(m) : null} chi={showChi && m.atoms.length && !over ? molChiral(m) : null}
                      onAdded={(x, y, o) => { if (o < bo) say(FT.reduced.replace("{k}", FT.bos[o - 1])); }} />
         : view === "topo" ? <MolTopo m={m} label={RT.topo} />
         : view === "cram" ? <MolCram m={m} label={RT.cram} />
@@ -17319,17 +17646,18 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
             <>
               {multi && <p className="cq-nrg-src">{WT.focus.replace("{i}", fi + 1).replace("{n}", comps.length)}</p>}
               <p className="cq-mol-name">{found ? (found.n[lang] || found.n.fr) : L.molUnknown}</p>
+              {found && found.note && <p className="cq-nrg-src cq-mol-note">{found.note[lang === "en" ? 1 : lang === "ar" ? 2 : 0]}</p>}
               <p className={"cq-mol-status " + (found ? "ok" : "hyp")}>{found ? "✓ " + L.molStKnown : "◐ " + L.molStHyp}</p>
               {flags.map((k) => <p key={k} className="cq-mol-flag">⚠ {L["molFl_" + k]}</p>)}
               <details className="cq-mol-val" open><summary>{PT.vT}</summary>
-                <ul>{molValidate(mF, found, flags, PT).map(([k, st, t]) => <li key={k} className={"st-" + st}><b>{{ ok: "✓", warn: "⚠", bad: "✗", info: "○", wait: "◐" }[st]} {k}</b> {t}</li>)}</ul>
+                <ul>{molValidate(mF, found, flags, PT).map(([k, st, t], i) => <li key={k} className={"st-" + st}><b>{{ ok: "✓", warn: "⚠", bad: "✗", info: "○", wait: "◐" }[st]} {k}</b> {t}{VAL_LEX[i] && <> <LexLink id={VAL_LEX[i]} lang={lang}>{" "}</LexLink></>}</li>)}</ul>
                 <p className="cq-nrg-src">{PT.vNote}</p></details>
               <div className="cq-mol-tiles" dir="ltr">
                 <span><b>{(found && found.f) || molFormula(mF)}</b><i>{L.molFormula}</i></span>
                 <span><b>{molMass(mF).toLocaleString(loc, { maximumFractionDigits: 2 })}</b><i>g/mol</i></span>
                 {dbe !== null && ana.fam !== "inorganic" && <span><b>{dbe}</b><i>{L.molDBE}</i></span>}
               </div>
-              {ana.fam && <p className="cq-nz-txt"><b>{L.molFamily}{lang === "fr" ? " :" : ":"}</b> {L["fam_" + ana.fam]}{ana.alcClass ? ` (${L["alc" + ana.alcClass]})` : ""}</p>}
+              {ana.fam && <p className="cq-nz-txt"><LexLink id="chem.functional-group" lang={lang}>{" "}</LexLink> <b>{L.molFamily}{lang === "fr" ? " :" : ":"}</b> {L["fam_" + ana.fam]}{ana.alcClass ? ` (${L["alc" + ana.alcClass]})` : ""}</p>}
               {ana.groups.length > 0 && <p className="cq-nz-txt"><b>{L.molGroups}{lang === "fr" ? " :" : ":"}</b> {ana.groups.map((k) => L["fam_" + k]).join(" · ")}</p>}
               {shapes.length > 0 && shapes.length <= 4 && (
                 <ul className="cq-mol-shapes">
@@ -17485,6 +17813,7 @@ export default function ChemistryQuest() {
 
   // Fenêtre « Partager / Installer »
   const [panel, setPanel] = useState(null);                // null | "share" | "install"
+  const pf = usePf(), [pfOpen, setPfOpen] = useState(false);
   const [soundOpen, setSoundOpen] = useState(false), [auOn, setAuOn] = useState(() => { const q = AU.prefs(); return q.music || q.sfx; });
   useEffect(() => {   // musique choisie lors d'une visite précédente : elle ne démarre qu'au premier geste (règle des navigateurs)
     const h = (e) => { const q = e.detail; setAuOn(q.music || q.sfx); }; window.addEventListener("cq:audio", h);
@@ -17492,7 +17821,8 @@ export default function ChemistryQuest() {
     return () => { window.removeEventListener("cq:audio", h); window.removeEventListener("pointerdown", g); };
   }, []);
   useEffect(() => { if (mode !== "labo") cqCtx(mode); if (mode === "mol" || mode === "nuc") cqLast({ space: mode }, L.spBuild, lang); if (mode !== "explore" && resume) setResume(null); }, [mode]);
-  const [bkOpen, setBkOpen] = useState(false), [exOpen, setExOpen] = useState(false), [srOpen, setSrOpen] = useState(false);
+  const [bkOpen, setBkOpen] = useState(false), [exOpen, setExOpen] = useState(false), [srOpen, setSrOpen] = useState(false), [lxOpen, setLxOpen] = useState(null);
+  useEffect(() => { const h = (e) => setLxOpen({ id: (e.detail && e.detail.id) || null, k: Date.now() }); window.addEventListener("cq:lex", h); return () => window.removeEventListener("cq:lex", h); }, []);
   // recherche universelle : Ctrl + K (ou Cmd + K), ou « / » hors d'un champ de saisie
   useEffect(() => { const k = (e) => { const tg = e.target, typing = tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName));
     if (((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) || (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey)) { e.preventDefault(); setSrOpen(true); } };
@@ -17760,6 +18090,7 @@ export default function ChemistryQuest() {
           <h1 className="cq-title" aria-label="Chemistry Quest"><svg className="cq-wm" viewBox={CQ_WORDMARK_VB} aria-hidden="true" dangerouslySetInnerHTML={{ __html: CQ_WORDMARK }} /></h1>
         </div>
         <div className="cq-head-ctl">
+        <button type="button" className="cq-lang-btn cq-lx-btn" onClick={() => cqLex(null)} aria-haspopup="dialog" aria-label={(LX_TXT[lang] || LX_TXT.fr).btn} title={(LX_TXT[lang] || LX_TXT.fr).btn}>📖</button>
         <button type="button" className="cq-lang-btn cq-sr-btn" onClick={() => setSrOpen(true)} aria-haspopup="dialog" aria-label={(KS_TXT[lang] || KS_TXT.fr).title + " (Ctrl + K)"} title={(KS_TXT[lang] || KS_TXT.fr).title + " (Ctrl + K)"}>🔍</button>
         <div className="cq-lang" role="group" aria-label="Language">
           <button className={"cq-lang-btn" + (lang === "fr" ? " on" : "")}
@@ -17789,8 +18120,11 @@ export default function ChemistryQuest() {
         <button className="cq-act" onClick={() => setBkOpen(true)} aria-haspopup="dialog">
           <span aria-hidden="true">💾</span><span>{(BK_TXT[lang] || BK_TXT.fr).btn}</span>
         </button>
-        <button className="cq-act" onClick={() => setExOpen(true)} aria-haspopup="dialog">
+        {pf.rewards && <button className="cq-act" onClick={() => setExOpen(true)} aria-haspopup="dialog">
           <span aria-hidden="true">🏅</span><span>{(EX_TXT[lang] || EX_TXT.fr).btn}</span>
+        </button>}
+        <button className="cq-act cq-pf-btn" onClick={() => setPfOpen(true)} aria-haspopup="dialog">
+          <span aria-hidden="true">🎛</span><span>{(PF_TXT[lang] || PF_TXT.fr).btn} · {(PF_TXT[lang] || PF_TXT.fr).p[pf.profile][0].replace(/^\S+\s/, "")}</span>
         </button>
         <button className={"cq-act" + (auOn ? " cq-act-on" : "")} onClick={() => setSoundOpen(true)} aria-haspopup="dialog">
           <span aria-hidden="true">{auOn ? "🎵" : "🔇"}</span><span>{(AU_TXT[lang] || AU_TXT.fr).btn}</span>
@@ -17808,10 +18142,12 @@ export default function ChemistryQuest() {
       {classView && <button type="button" className="cq-class-exit" onClick={toggleClass}>✕ {(CLS_TXT[lang] || CLS_TXT.fr).off}</button>}
       {soundOpen && <SoundPanel lang={lang} onClose={() => setSoundOpen(false)} />}
       {bkOpen && <BackupPanel lang={lang} onClose={() => setBkOpen(false)} />}
+      {pfOpen && <ProfilePanel lang={lang} onClose={() => setPfOpen(false)} onClass={() => { if (!classView) toggleClass(); }} onStudio={() => setStOpen(true)} />}
       {exOpen && <PassportPanel lang={lang} onClose={() => setExOpen(false)} onNav={(t) => { setExOpen(false); if (t.model) { LAST_MODEL.v = t.model; go(t); setTimeout(() => { try { window.dispatchEvent(new CustomEvent("cq:model", { detail: t.model })); } catch (e) {} }, 60); } else go(t); }} />}
       {!play && !classView && <ExToast lang={lang} onOpen={() => setExOpen(true)} />}
+      {lxOpen && <LexiconPanel key={lxOpen.k} lang={lang} L3T={(l) => I18N[l] || I18N.fr} init={lxOpen.id} onClose={() => setLxOpen(null)} onNav={(t) => { setLxOpen(null); go(t); }} />}
       {srOpen && <SearchPanel lang={lang} L3T={(l) => I18N[l] || I18N.fr} onClose={() => setSrOpen(false)} onNav={(t) => { setSrOpen(false); go(t); }}
-        onTool={(id) => { setSrOpen(false); if (id === "passport") setExOpen(true); else if (id === "backup") setBkOpen(true); else if (id === "share") openPanel("share"); else if (id === "studio") setStOpen(true);
+        onTool={(id) => { setSrOpen(false); if (id === "profile") setPfOpen(true); else if (id === "passport") setExOpen(true); else if (id === "backup") setBkOpen(true); else if (id === "share") openPanel("share"); else if (id === "studio") setStOpen(true);
           else if (id === "defs") { setShowDefs(true); scrollTo(".cq-defs", "start"); } }} />}
       {resume && <div className="cq-resume" role="region" aria-label={(RS_TXT[lang] || RS_TXT.fr).resume}>
         <span>↩ {(RS_TXT[lang] || RS_TXT.fr).resume}{resume.lang === lang && resume.label ? <>{lang === "fr" ? " : " : ": "}<b>{resume.label}</b></> : null}</span>
@@ -18220,6 +18556,7 @@ export default function ChemistryQuest() {
               ))}
             </div>
             <p className="cq-defs-note">{L.defsNote}</p>
+            <button type="button" className="cq-link-chip cq-lx-open" onClick={() => cqLex(null)}>{(LX_TXT[lang] || LX_TXT.fr).open}</button>
           </>
         )}
       </section>
@@ -19185,12 +19522,23 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-act-on{border-color:#E8C77888!important;}
 .cq-au-card{max-width:460px;}
 .cq-ex-card{max-width:560px;}
+.cq-pf-card{max-width:560px;}.cq-pf-list{display:grid;gap:8px;margin:10px 0;}.cq-pf-opt{display:grid;gap:2px;text-align:start;padding:10px 12px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff08;color:inherit;font:inherit;cursor:pointer;min-height:44px;}
+.cq-pf-opt.on{border-color:#E8C778;background:#E8C77818;}.cq-pf-opt:disabled{opacity:.55;cursor:default;}.cq-pf-opt span{font-size:.9em;opacity:.85;}.cq-pf-rw{margin-top:6px;}
+.cq-pf-gems{border:1px dashed #E8C778;border-radius:12px;padding:8px 10px;margin:8px 0;}
 .cq-ws-species{border:1px solid #ffffff1f;border-radius:12px;padding:8px 10px;margin:6px 0;}
 .cq-ws-species .cq-link-chip.on{border-color:#E8C778;background:#ffffff12;}
 .cq-ws-qty{display:inline-flex;gap:6px;align-items:center;}
 .cq-ws-qty select{min-height:36px;border-radius:9px;}
 .cq-ws-clr{border-color:#ff8a65!important;color:#ffb199!important;}
-.cq-sr-btn{font-size:15px;}
+.cq-sr-btn,.cq-lx-btn{font-size:15px;}
+.cq-lx-card{max-width:620px;}.cq-lx-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;}
+.cq-lx-term{font-family:'Cormorant Garamond',serif;font-size:1.7em;margin:4px 0;}.cq-lx-text{font-size:1.02em;line-height:1.6;margin:10px 0;}
+.cq-lx-text bdi{white-space:nowrap;}
+.cq-lx-fb{font-size:.9em;opacity:.85;font-style:italic;margin:6px 0;}.cq-lx-lv .cq-orb-btn{min-height:36px;}.cq-lx-empty{opacity:.55;}
+.cq-lx-list{max-height:60vh;overflow:auto;}.cq-lx-meta{margin-top:12px;border-top:1px solid #ffffff1f;padding-top:8px;font-size:.92em;}.cq-lx-meta summary{cursor:pointer;}
+.cq-lx-meta ul{margin:4px 0 8px;padding-inline-start:18px;}.cq-lx-st{font-weight:600;}.cq-lx-st.st-verif-auto,.cq-lx-st.st-brouillon,.cq-lx-st.st-relecture{color:#9fc3ff;}.cq-lx-st.st-relu-sci,.cq-lx-st.st-relu-peda,.cq-lx-st.st-valide-specialiste{color:#7be0a0;}
+.cq-lex-link{background:none;border:0;color:inherit;padding:2px 4px;cursor:pointer;font:inherit;min-height:28px;min-width:28px;}.cq-lex-link:hover{text-decoration:underline;}
+.cq-lx-open{margin-top:8px;}
 .cq-modal.cq-sr-modal{align-items:flex-start;}
 .cq-sr-card{max-width:640px;width:100%;margin-top:max(4vh,10px);padding-top:10px;}
 .cq-sr-bar{display:flex;align-items:center;gap:8px;border-bottom:1px solid #ffffff1f;padding-bottom:8px;}
@@ -19734,7 +20082,7 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-mj-line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:8px 0;position:relative;}
 .cq-mj-dot{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;border-radius:10px;cursor:pointer;background:#ffffff08;border:1px solid #ffffff18;color:#c9d3ea;font-family:'Space Grotesk',sans-serif;min-width:0;}
 .cq-mj-dot b{font-family:'Space Mono',monospace;font-size:12px;color:#E8C778;}
-.cq-mj-dot span{font-size:10.5px;line-height:1.2;max-width:100%;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word;}
+.cq-mj-dot span{font-size:10.5px;line-height:1.2;max-width:100%;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:break-word;}
 @media (max-width:560px){.cq-mj-line{grid-template-columns:repeat(3,minmax(0,1fr));}.cq-mj-dot{padding:6px 4px;}}
 .cq-mj-dot.on{background:#E8C77826;border-color:#E8C778;color:#fff;}
 .cq-mj-dot.ok{box-shadow:inset 0 -3px 0 #5fd39b;}
@@ -19784,6 +20132,8 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-mol-val{margin:8px 0;border:1px solid #ffffff1f;border-radius:12px;padding:6px 10px;}.cq-mol-val summary{cursor:pointer;font-weight:600;}
 .cq-mol-val ul{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px;}.cq-mol-val li{font-size:.92em;line-height:1.4;}
 .cq-mol-val .st-ok b{color:#7be0a0;}.cq-mol-val .st-warn b{color:#ffcf70;}.cq-mol-val .st-bad b{color:#ff8a80;}.cq-mol-val .st-wait b{color:#9fc3ff;}
+.cq-mol-bio{margin:8px 0;border:1px solid #ffffff1f;border-radius:12px;padding:6px 10px;}.cq-mol-bio summary{cursor:pointer;font-weight:600;}.cq-bio-pick .cq-link-chip.on{border-color:#E8C778;background:#ffffff12;}
+.cq-mol-armed{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px dashed #E8C778;border-radius:12px;padding:8px 10px;margin:6px 0;color:#E8C778;}
 .cq-ws-multi{display:inline-flex;gap:6px;align-items:center;margin-inline-start:10px;min-height:36px;}
 .cq-med-anchor{fill:none;stroke:#E8C778;stroke-width:2;stroke-dasharray:4 3;animation:cqAnc 6s linear infinite;}
 @keyframes cqAnc{to{stroke-dashoffset:-60;}}

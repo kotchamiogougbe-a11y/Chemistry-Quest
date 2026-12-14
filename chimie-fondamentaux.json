@@ -1,0 +1,4350 @@
+{
+ "schema": "kotchami.knowledge/1",
+ "pack": "chimie-fondamentaux",
+ "version": "0.1.0",
+ "updated": "2026-12-14",
+ "levels": [
+  "decouverte",
+  "college",
+  "lycee",
+  "universite",
+  "enseignant",
+  "exploration"
+ ],
+ "fiches": [
+  {
+   "id": "chem.matter",
+   "schema": 1,
+   "domain": "matiere",
+   "scope": "universel",
+   "terms": {
+    "fr": "Matière",
+    "en": "Matter",
+    "ar": "المادة"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Tout ce qui a une masse et occupe de la place : l'air, l'eau, les roches, ton corps.",
+     "en": "Everything that has mass and takes up space: air, water, rocks, your body.",
+     "ar": "كل ما له كتلة ويشغل حيّزًا: الهواء والماء والصخور وجسمك."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Ce qui possède une masse et un volume. À l'échelle microscopique, la matière ordinaire est faite d'atomes, eux-mêmes constitués de protons, de neutrons et d'électrons.",
+     "en": "Anything that has mass and volume. At the microscopic scale, ordinary matter is made of atoms, which are themselves built from protons, neutrons and electrons.",
+     "ar": "كل ما له كتلة وحجم. وعلى المستوى المجهري تتكوّن المادة العادية من ذرّات، تتكوّن هي نفسها من بروتونات ونيوترونات وإلكترونات."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [],
+   "related": [
+    "chem.atom",
+    "chem.pure-substance",
+    "chem.mixture"
+   ],
+   "ateliers": [
+    "explore"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.pure-substance",
+   "schema": 1,
+   "domain": "matiere",
+   "scope": "universel",
+   "terms": {
+    "fr": "Corps pur",
+    "en": "Pure substance",
+    "ar": "مادة نقية"
+   },
+   "synonyms": {
+    "fr": [
+     "substance pure"
+    ],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une matière faite d'une seule sorte de constituant, comme l'eau distillée ou le fer.",
+     "en": "Matter made of only one kind of constituent, such as distilled water or iron.",
+     "ar": "مادة مكوّنة من نوع واحد فقط من المكوّنات، مثل الماء المقطّر أو الحديد."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Matière constituée d'une seule espèce chimique. Un corps pur a des propriétés caractéristiques fixes (température de fusion, masse volumique…). Il peut être simple (un seul élément, comme O₂) ou composé (plusieurs éléments, comme H₂O).",
+     "en": "Matter made of a single chemical species. A pure substance has fixed characteristic properties (melting point, density…). It can be an element (one element only, such as O₂) or a compound (several elements, such as H₂O).",
+     "ar": "مادة تتكوّن من نوع كيميائي واحد. وللمادة النقية خواص مميِّزة ثابتة (درجة الانصهار، الكتلة الحجمية…). وقد تكون بسيطة (عنصر واحد مثل O₂) أو مركّبة (عدّة عناصر مثل H₂O)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.matter",
+    "chem.chemical-species"
+   ],
+   "related": [
+    "chem.mixture",
+    "chem.chemical-element"
+   ],
+   "ateliers": [],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.mixture",
+   "schema": 1,
+   "domain": "matiere",
+   "scope": "universel",
+   "terms": {
+    "fr": "Mélange",
+    "en": "Mixture",
+    "ar": "خليط"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": [
+     "مزيج"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Plusieurs matières mêlées ensemble, comme l'eau salée ou l'air.",
+     "en": "Several kinds of matter mixed together, such as salt water or air.",
+     "ar": "عدّة مواد ممزوجة معًا، مثل الماء المالح أو الهواء."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Matière qui contient au moins deux espèces chimiques. Un mélange est homogène si l'on ne distingue pas ses constituants (eau salée, air), hétérogène sinon (eau et huile). Ses constituants peuvent être séparés par des moyens physiques (décantation, filtration, distillation).",
+     "en": "Matter containing at least two chemical species. A mixture is homogeneous when its components cannot be told apart (salt water, air), heterogeneous otherwise (water and oil). Its components can be separated by physical means (settling, filtration, distillation).",
+     "ar": "مادة تحتوي على نوعين كيميائيين على الأقل. يكون الخليط متجانسًا إذا تعذّر تمييز مكوّناته (الماء المالح، الهواء)، وغير متجانس في الحالة المعاكسة (الماء والزيت). ويمكن فصل مكوّناته بوسائل فيزيائية (الترسيب، الترشيح، التقطير)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.matter",
+    "chem.chemical-species"
+   ],
+   "related": [
+    "chem.pure-substance",
+    "chem.solution"
+   ],
+   "ateliers": [
+    "mol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.chemical-species",
+   "schema": 1,
+   "domain": "matiere",
+   "scope": "universel",
+   "terms": {
+    "fr": "Espèce chimique",
+    "en": "Chemical species",
+    "ar": "نوع كيميائي"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une sorte bien précise de matière, faite de particules toutes identiques, par exemple l'eau ou le sel.",
+     "en": "One precise kind of matter made of identical particles, for example water or salt.",
+     "ar": "نوع محدّد من المادة يتكوّن من جسيمات متطابقة، مثل الماء أو الملح."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Ensemble d'entités chimiques identiques (atomes, molécules ou ions de même nature). Une espèce chimique est désignée par un nom et une formule, par exemple l'eau H₂O ou l'ion sodium Na⁺.",
+     "en": "A set of identical chemical entities (atoms, molecules or ions of the same kind). A chemical species is identified by a name and a formula, for example water H₂O or the sodium ion Na⁺.",
+     "ar": "مجموعة من الكيانات الكيميائية المتطابقة (ذرّات أو جزيئات أو أيونات من النوع نفسه). ويُشار إلى النوع الكيميائي باسم وصيغة، مثل الماء H₂O أو أيون الصوديوم Na⁺."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.matter"
+   ],
+   "related": [
+    "chem.molecule",
+    "chem.ion",
+    "chem.atom",
+    "chem.pure-substance"
+   ],
+   "ateliers": [
+    "mol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.chemical-element",
+   "schema": 1,
+   "domain": "atome",
+   "scope": "universel",
+   "terms": {
+    "fr": "Élément chimique",
+    "en": "Chemical element",
+    "ar": "عنصر كيميائي"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une famille d'atomes qui ont tous le même nombre de protons. Il en existe 118 connus, rangés dans le tableau périodique.",
+     "en": "A family of atoms that all have the same number of protons. 118 are known, arranged in the periodic table.",
+     "ar": "عائلة من الذرّات لها جميعًا العدد نفسه من البروتونات. يُعرف منها 118 عنصرًا مرتّبة في الجدول الدوري."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Ensemble des atomes et des ions qui ont le même numéro atomique Z, c'est-à-dire le même nombre de protons dans le noyau. L'élément se conserve au cours d'une réaction chimique. Il est représenté par un symbole (C, Fe, Na…).",
+     "en": "The set of atoms and ions that share the same atomic number Z, that is the same number of protons in the nucleus. The element is conserved during a chemical reaction. It is represented by a symbol (C, Fe, Na…).",
+     "ar": "مجموعة الذرّات والأيونات التي لها العدد الذرّي Z نفسه، أي العدد نفسه من البروتونات في النواة. ويُحفظ العنصر أثناء التفاعل الكيميائي، ويُرمز إليه برمز (C، Fe، Na…)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.atom",
+    "chem.proton",
+    "chem.atomic-number"
+   ],
+   "related": [
+    "chem.isotope",
+    "chem.pure-substance"
+   ],
+   "ateliers": [
+    "labo:table",
+    "explore"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.atom",
+   "schema": 1,
+   "domain": "atome",
+   "scope": "universel",
+   "terms": {
+    "fr": "Atome",
+    "en": "Atom",
+    "ar": "ذرّة"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Un tout petit grain de matière, bien trop petit pour être vu à l'œil nu. Il a un noyau au centre et des électrons autour.",
+     "en": "A tiny grain of matter, far too small to be seen with the naked eye. It has a nucleus at the centre and electrons around it.",
+     "ar": "حبيبة صغيرة جدًّا من المادة، أصغر بكثير من أن تُرى بالعين المجرّدة. لها نواة في المركز وإلكترونات حولها."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Plus petite entité d'un élément chimique. Un atome est formé d'un noyau (protons et neutrons) et d'électrons ; il est électriquement neutre, car il contient autant d'électrons que de protons. Son rayon est de l'ordre de 10⁻¹⁰ m, celui du noyau de l'ordre de 10⁻¹⁵ m.",
+     "en": "The smallest entity of a chemical element. An atom is made of a nucleus (protons and neutrons) and electrons; it is electrically neutral because it contains as many electrons as protons. Its radius is about 10⁻¹⁰ m, that of the nucleus about 10⁻¹⁵ m.",
+     "ar": "أصغر كيان لعنصر كيميائي. تتكوّن الذرّة من نواة (بروتونات ونيوترونات) ومن إلكترونات؛ وهي متعادلة كهربائيًّا لأنها تحتوي على عدد من الإلكترونات يساوي عدد البروتونات. نصف قطرها من رتبة 10⁻¹⁰ م، ونصف قطر النواة من رتبة 10⁻¹⁵ م."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.matter"
+   ],
+   "related": [
+    "chem.nucleus",
+    "chem.electron",
+    "chem.ion",
+    "chem.molecule"
+   ],
+   "ateliers": [
+    "explore",
+    "labo:atom"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.molecule",
+   "schema": 1,
+   "domain": "atome",
+   "scope": "universel",
+   "terms": {
+    "fr": "Molécule",
+    "en": "Molecule",
+    "ar": "جزيء"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Un petit groupe d'atomes accrochés ensemble. Une molécule d'eau, par exemple, a un atome d'oxygène et deux atomes d'hydrogène.",
+     "en": "A small group of atoms joined together. A water molecule, for example, has one oxygen atom and two hydrogen atoms.",
+     "ar": "مجموعة صغيرة من الذرّات المرتبطة معًا. فجزيء الماء مثلًا فيه ذرّة أكسجين وذرّتا هيدروجين."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Entité électriquement neutre formée d'au moins deux atomes unis par des liaisons covalentes. Sa formule brute indique le nombre d'atomes de chaque élément (H₂O, CO₂, C₆H₁₂O₆).",
+     "en": "An electrically neutral entity made of at least two atoms joined by covalent bonds. Its molecular formula gives the number of atoms of each element (H₂O, CO₂, C₆H₁₂O₆).",
+     "ar": "كيان متعادل كهربائيًّا يتكوّن من ذرّتين على الأقل ترتبطان بروابط تساهمية. وتبيّن صيغته الجزيئية عدد ذرّات كل عنصر (H₂O، CO₂، C₆H₁₂O₆)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.atom",
+    "chem.covalent-bond"
+   ],
+   "related": [
+    "chem.ion",
+    "chem.chemical-species"
+   ],
+   "ateliers": [
+    "mol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.ion",
+   "schema": 1,
+   "domain": "atome",
+   "scope": "universel",
+   "terms": {
+    "fr": "Ion",
+    "en": "Ion",
+    "ar": "أيون"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": [
+     "شاردة"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Un atome (ou un groupe d'atomes) qui a gagné ou perdu des électrons : il porte alors une charge électrique.",
+     "en": "An atom (or group of atoms) that has gained or lost electrons, so it carries an electric charge.",
+     "ar": "ذرّة (أو مجموعة ذرّات) اكتسبت إلكترونات أو فقدتها، فصارت تحمل شحنة كهربائية."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Atome ou groupe d'atomes portant une charge électrique, parce que le nombre d'électrons diffère du nombre de protons. Un ion positif est un cation (Na⁺), un ion négatif un anion (Cl⁻, SO₄²⁻).",
+     "en": "An atom or group of atoms carrying an electric charge because the number of electrons differs from the number of protons. A positive ion is a cation (Na⁺), a negative ion an anion (Cl⁻, SO₄²⁻).",
+     "ar": "ذرّة أو مجموعة ذرّات تحمل شحنة كهربائية لأن عدد الإلكترونات يختلف عن عدد البروتونات. الأيون الموجب كاتيون (Na⁺)، والأيون السالب أنيون (Cl⁻، SO₄²⁻)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.atom",
+    "chem.electron"
+   ],
+   "related": [
+    "chem.cation",
+    "chem.anion",
+    "chem.ionic-bond"
+   ],
+   "ateliers": [
+    "explore"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.cation",
+   "schema": 1,
+   "domain": "atome",
+   "scope": "universel",
+   "terms": {
+    "fr": "Cation",
+    "en": "Cation",
+    "ar": "كاتيون"
+   },
+   "synonyms": {
+    "fr": [
+     "ion positif"
+    ],
+    "en": [
+     "positive ion"
+    ],
+    "ar": [
+     "أيون موجب"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Un ion chargé positivement : il a perdu un ou plusieurs électrons.",
+     "en": "A positively charged ion: it has lost one or more electrons.",
+     "ar": "أيون موجب الشحنة: فقد إلكترونًا أو أكثر."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Ion de charge positive : il possède moins d'électrons que de protons. Les métaux forment surtout des cations (Na⁺, Ca²⁺, Fe³⁺). Lors d'une électrolyse, les cations migrent vers la cathode.",
+     "en": "A positively charged ion: it has fewer electrons than protons. Metals mostly form cations (Na⁺, Ca²⁺, Fe³⁺). During electrolysis, cations move towards the cathode.",
+     "ar": "أيون موجب الشحنة: عدد إلكتروناته أقل من عدد بروتوناته. وتكوّن الفلزات غالبًا كاتيونات (Na⁺، Ca²⁺، Fe³⁺). وأثناء التحليل الكهربائي تتّجه الكاتيونات نحو المهبط."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.ion"
+   ],
+   "related": [
+    "chem.anion",
+    "chem.ionic-bond"
+   ],
+   "ateliers": [],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.anion",
+   "schema": 1,
+   "domain": "atome",
+   "scope": "universel",
+   "terms": {
+    "fr": "Anion",
+    "en": "Anion",
+    "ar": "أنيون"
+   },
+   "synonyms": {
+    "fr": [
+     "ion négatif"
+    ],
+    "en": [
+     "negative ion"
+    ],
+    "ar": [
+     "أيون سالب"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Un ion chargé négativement : il a gagné un ou plusieurs électrons.",
+     "en": "A negatively charged ion: it has gained one or more electrons.",
+     "ar": "أيون سالب الشحنة: اكتسب إلكترونًا أو أكثر."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Ion de charge négative : il possède plus d'électrons que de protons. Exemples : chlorure Cl⁻, hydroxyde HO⁻, sulfate SO₄²⁻. Lors d'une électrolyse, les anions migrent vers l'anode.",
+     "en": "A negatively charged ion: it has more electrons than protons. Examples: chloride Cl⁻, hydroxide HO⁻, sulfate SO₄²⁻. During electrolysis, anions move towards the anode.",
+     "ar": "أيون سالب الشحنة: عدد إلكتروناته أكبر من عدد بروتوناته. أمثلة: الكلوريد Cl⁻، الهيدروكسيد HO⁻، الكبريتات SO₄²⁻. وأثناء التحليل الكهربائي تتّجه الأنيونات نحو المصعد."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.ion"
+   ],
+   "related": [
+    "chem.cation",
+    "chem.ionic-bond"
+   ],
+   "ateliers": [],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.isotope",
+   "schema": 1,
+   "domain": "noyau",
+   "scope": "universel",
+   "terms": {
+    "fr": "Isotope",
+    "en": "Isotope",
+    "ar": "نظير"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Des atomes d'un même élément qui n'ont pas le même nombre de neutrons. Ils ont presque les mêmes réactions chimiques, mais pas la même masse.",
+     "en": "Atoms of the same element with different numbers of neutrons. They react almost the same way chemically, but do not have the same mass.",
+     "ar": "ذرّات للعنصر نفسه تختلف في عدد النيوترونات. تتفاعل كيميائيًّا بطريقة متقاربة جدًّا، لكن كتلتها ليست واحدة."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Nucléides de même numéro atomique Z mais de nombres de masse A différents, donc de nombres de neutrons différents. Exemples : carbone 12 et carbone 14 ; uranium 235 et uranium 238. Certains isotopes sont stables, d'autres radioactifs.",
+     "en": "Nuclides with the same atomic number Z but different mass numbers A, hence different numbers of neutrons. Examples: carbon-12 and carbon-14; uranium-235 and uranium-238. Some isotopes are stable, others radioactive.",
+     "ar": "نويدات لها العدد الذرّي Z نفسه وأعداد كتلية A مختلفة، أي أعداد نيوترونات مختلفة. أمثلة: الكربون 12 والكربون 14؛ اليورانيوم 235 واليورانيوم 238. بعض النظائر مستقرّ وبعضها مشعّ."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.atomic-number",
+    "chem.mass-number",
+    "chem.neutron"
+   ],
+   "related": [
+    "chem.nuclide",
+    "chem.chemical-element"
+   ],
+   "ateliers": [
+    "labo:nuc"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.nuclide",
+   "schema": 1,
+   "domain": "noyau",
+   "scope": "universel",
+   "terms": {
+    "fr": "Nucléide",
+    "en": "Nuclide",
+    "ar": "نويدة"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": [
+     "نوكليد"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une sorte précise de noyau atomique, avec un nombre exact de protons et de neutrons.",
+     "en": "One precise kind of atomic nucleus, with an exact number of protons and neutrons.",
+     "ar": "نوع محدّد من نوى الذرّات، له عدد دقيق من البروتونات والنيوترونات."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Espèce de noyau caractérisée par son nombre de protons Z et son nombre de neutrons N (donc son nombre de masse A = Z + N). On l'écrit ᴬ_Z X, par exemple ¹⁴₆C. Deux nucléides de même Z sont des isotopes.",
+     "en": "A kind of nucleus characterised by its number of protons Z and its number of neutrons N (hence its mass number A = Z + N). It is written ᴬ_Z X, for example ¹⁴₆C. Two nuclides with the same Z are isotopes.",
+     "ar": "نوع من النوى يتميّز بعدد بروتوناته Z وعدد نيوتروناته N (وبالتالي بعدده الكتلي A = Z + N). ويُكتب ᴬ_Z X، مثل ¹⁴₆C. والنويدتان اللتان لهما Z نفسه نظيران."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.nucleus",
+    "chem.atomic-number",
+    "chem.mass-number"
+   ],
+   "related": [
+    "chem.isotope"
+   ],
+   "ateliers": [
+    "labo:nuc"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.nucleus",
+   "schema": 1,
+   "domain": "noyau",
+   "scope": "universel",
+   "terms": {
+    "fr": "Noyau atomique",
+    "en": "Atomic nucleus",
+    "ar": "نواة الذرّة"
+   },
+   "synonyms": {
+    "fr": [
+     "noyau"
+    ],
+    "en": [
+     "nucleus"
+    ],
+    "ar": [
+     "النواة"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Le cœur de l'atome, minuscule et très lourd, fait de protons et de neutrons.",
+     "en": "The heart of the atom, tiny and very heavy, made of protons and neutrons.",
+     "ar": "قلب الذرّة، صغير جدًّا وثقيل جدًّا، ويتكوّن من بروتونات ونيوترونات."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Partie centrale de l'atome, formée de nucléons (protons et neutrons) liés par l'interaction forte. Il concentre presque toute la masse de l'atome dans un volume environ cent mille fois plus petit en rayon que l'atome.",
+     "en": "The central part of the atom, made of nucleons (protons and neutrons) bound by the strong interaction. It holds almost all of the atom's mass in a region whose radius is about one hundred thousand times smaller than the atom's.",
+     "ar": "الجزء المركزي من الذرّة، يتكوّن من نويّات (بروتونات ونيوترونات) يربطها التفاعل القوي. ويضمّ تقريبًا كل كتلة الذرّة في حيّز نصف قطره أصغر بنحو مئة ألف مرة من نصف قطر الذرّة."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.atom"
+   ],
+   "related": [
+    "chem.proton",
+    "chem.neutron",
+    "chem.nucleon"
+   ],
+   "ateliers": [
+    "labo:nuc",
+    "labo:zoom"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.proton",
+   "schema": 1,
+   "domain": "noyau",
+   "scope": "universel",
+   "terms": {
+    "fr": "Proton",
+    "en": "Proton",
+    "ar": "بروتون"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une particule du noyau, de charge positive. Le nombre de protons dit de quel élément il s'agit.",
+     "en": "A particle in the nucleus with a positive charge. The number of protons tells you which element it is.",
+     "ar": "جسيم في النواة شحنته موجبة. وعدد البروتونات يحدّد العنصر."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Nucléon de charge +e (e ≈ 1,602 × 10⁻¹⁹ C) et de masse ≈ 1,673 × 10⁻²⁷ kg. Le nombre de protons d'un noyau est le numéro atomique Z, qui définit l'élément. Le proton n'est pas une particule élémentaire : il est formé de quarks (deux quarks u et un quark d) liés par des gluons.",
+     "en": "A nucleon with charge +e (e ≈ 1.602 × 10⁻¹⁹ C) and mass ≈ 1.673 × 10⁻²⁷ kg. The number of protons in a nucleus is the atomic number Z, which defines the element. The proton is not an elementary particle: it is made of quarks (two u quarks and one d quark) bound by gluons.",
+     "ar": "نويّة شحنتها ‎+e (e ≈ 1,602 × 10⁻¹⁹ كولوم) وكتلتها ≈ 1,673 × 10⁻²⁷ كغ. وعدد بروتونات النواة هو العدد الذرّي Z الذي يحدّد العنصر. والبروتون ليس جسيمًا أوّليًّا: فهو يتكوّن من كواركات (كواركان u وكوارك d) تربطها الغلوونات."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.nucleus"
+   ],
+   "related": [
+    "chem.neutron",
+    "chem.nucleon",
+    "chem.quark",
+    "chem.atomic-number"
+   ],
+   "ateliers": [
+    "labo:zoom"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "CODATA 2018, recommended values of the fundamental physical constants (NIST)"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.neutron",
+   "schema": 1,
+   "domain": "noyau",
+   "scope": "universel",
+   "terms": {
+    "fr": "Neutron",
+    "en": "Neutron",
+    "ar": "نيوترون"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une particule du noyau sans charge électrique. Avec les protons, elle forme le noyau.",
+     "en": "A particle in the nucleus with no electric charge. Together with protons, it makes up the nucleus.",
+     "ar": "جسيم في النواة بلا شحنة كهربائية. ويكوّن مع البروتونات النواة."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Nucléon électriquement neutre, de masse ≈ 1,675 × 10⁻²⁷ kg, un peu supérieure à celle du proton. Le nombre de neutrons distingue les isotopes d'un même élément. Le neutron est formé de quarks (un quark u et deux quarks d). Hors d'un noyau, il se désintègre (demi-vie d'environ 10 minutes).",
+     "en": "An electrically neutral nucleon with mass ≈ 1.675 × 10⁻²⁷ kg, slightly more than the proton. The number of neutrons distinguishes the isotopes of an element. The neutron is made of quarks (one u quark and two d quarks). Outside a nucleus it decays (half-life of about 10 minutes).",
+     "ar": "نويّة متعادلة كهربائيًّا كتلتها ≈ 1,675 × 10⁻²⁷ كغ، أكبر قليلًا من كتلة البروتون. ويميّز عدد النيوترونات نظائر العنصر الواحد. يتكوّن النيوترون من كواركات (كوارك u وكواركان d). وخارج النواة يتفكّك (عمر النصف نحو 10 دقائق)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.nucleus"
+   ],
+   "related": [
+    "chem.proton",
+    "chem.nucleon",
+    "chem.isotope",
+    "chem.quark"
+   ],
+   "ateliers": [
+    "labo:zoom"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "CODATA 2018, recommended values of the fundamental physical constants (NIST)"
+    },
+    {
+     "ref": "Particle Data Group, Review of Particle Physics"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.electron",
+   "schema": 1,
+   "domain": "electrons",
+   "scope": "universel",
+   "terms": {
+    "fr": "Électron",
+    "en": "Electron",
+    "ar": "إلكترون"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une particule très légère, de charge négative, qui se trouve autour du noyau.",
+     "en": "A very light, negatively charged particle found around the nucleus.",
+     "ar": "جسيم خفيف جدًّا، سالب الشحنة، يوجد حول النواة."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Particule élémentaire de charge −e et de masse ≈ 9,109 × 10⁻³¹ kg, environ 1836 fois plus légère que le proton. La répartition des électrons dans l'atome (configuration électronique) détermine les propriétés chimiques. À ce jour, aucune structure interne de l'électron n'a été observée.",
+     "en": "An elementary particle with charge −e and mass ≈ 9.109 × 10⁻³¹ kg, about 1836 times lighter than the proton. The arrangement of electrons in the atom (electron configuration) determines chemical properties. To date, no internal structure of the electron has been observed.",
+     "ar": "جسيم أوّلي شحنته ‎−e وكتلته ≈ 9,109 × 10⁻³¹ كغ، أخفّ من البروتون بنحو 1836 مرة. ويحدّد توزّع الإلكترونات في الذرّة (التوزيع الإلكتروني) الخواص الكيميائية. ولم تُرصد حتى اليوم أيّ بنية داخلية للإلكترون."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.atom"
+   ],
+   "related": [
+    "chem.electron-configuration",
+    "chem.ion",
+    "chem.elementary-particle"
+   ],
+   "ateliers": [
+    "labo:atom"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "CODATA 2018, recommended values of the fundamental physical constants (NIST)"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.nucleon",
+   "schema": 1,
+   "domain": "noyau",
+   "scope": "universel",
+   "terms": {
+    "fr": "Nucléon",
+    "en": "Nucleon",
+    "ar": "نويّة"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": [
+     "نوكليون"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Le nom commun des protons et des neutrons, les particules du noyau.",
+     "en": "The shared name for protons and neutrons, the particles of the nucleus.",
+     "ar": "الاسم المشترك للبروتونات والنيوترونات، أي جسيمات النواة."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Nom générique des constituants du noyau : protons et neutrons. Le nombre de nucléons d'un noyau est son nombre de masse A. Les nucléons sont liés par l'interaction forte, qui l'emporte à très courte distance sur la répulsion électrique entre protons.",
+     "en": "Generic name for the constituents of the nucleus: protons and neutrons. The number of nucleons in a nucleus is its mass number A. Nucleons are bound by the strong interaction, which at very short distances outweighs the electric repulsion between protons.",
+     "ar": "اسم عام لمكوّنات النواة: البروتونات والنيوترونات. وعدد نويّات النواة هو عددها الكتلي A. وتترابط النويّات بالتفاعل القوي الذي يتغلّب، على مسافات قصيرة جدًّا، على التنافر الكهربائي بين البروتونات."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.proton",
+    "chem.neutron"
+   ],
+   "related": [
+    "chem.mass-number",
+    "chem.nucleus"
+   ],
+   "ateliers": [],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.quark",
+   "schema": 1,
+   "domain": "particules",
+   "scope": "universel",
+   "terms": {
+    "fr": "Quark",
+    "en": "Quark",
+    "ar": "كوارك"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une particule encore plus petite qui forme les protons et les neutrons. On ne la trouve jamais seule.",
+     "en": "An even smaller particle that makes up protons and neutrons. It is never found on its own.",
+     "ar": "جسيم أصغر يكوّن البروتونات والنيوترونات، ولا يوجد منفردًا أبدًا."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Particule élémentaire soumise à l'interaction forte. Il existe six saveurs (u, d, s, c, b, t) ; protons et neutrons sont formés de quarks u et d. Les quarks ont des charges fractionnaires (+2/3 e pour u, −1/3 e pour d) et ne sont jamais observés isolés (confinement). Aucune structure interne n'a été observée à ce jour.",
+     "en": "An elementary particle subject to the strong interaction. There are six flavours (u, d, s, c, b, t); protons and neutrons are made of u and d quarks. Quarks have fractional charges (+2/3 e for u, −1/3 e for d) and are never observed in isolation (confinement). No internal structure has been observed to date.",
+     "ar": "جسيم أوّلي يخضع للتفاعل القوي. توجد ست نكهات (u، d، s، c، b، t)، وتتكوّن البروتونات والنيوترونات من كواركات u وd. شحنات الكواركات كسرية (‎+2/3 e للكوارك u، و‎−1/3 e للكوارك d)، ولا تُرصد منفردة أبدًا (الحبس). ولم تُرصد لها بنية داخلية حتى اليوم."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.proton",
+    "chem.neutron"
+   ],
+   "related": [
+    "chem.elementary-particle",
+    "chem.subatomic-particle"
+   ],
+   "ateliers": [
+    "labo:zoom"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "Particle Data Group, Review of Particle Physics"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.elementary-particle",
+   "schema": 1,
+   "domain": "particules",
+   "scope": "universel",
+   "terms": {
+    "fr": "Particule élémentaire",
+    "en": "Elementary particle",
+    "ar": "جسيم أوّلي"
+   },
+   "synonyms": {
+    "fr": [
+     "particule fondamentale"
+    ],
+    "en": [
+     "fundamental particle"
+    ],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une particule dont on ne connaît aucune partie plus petite, comme l'électron.",
+     "en": "A particle with no known smaller parts, such as the electron.",
+     "ar": "جسيم لا يُعرف له أيّ جزء أصغر، مثل الإلكترون."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Particule qui, dans l'état actuel des connaissances (modèle standard), n'a pas de structure interne observée : quarks, leptons (dont l'électron et les neutrinos), bosons de jauge (dont le photon et les gluons) et boson de Higgs. Le proton et le neutron ne sont pas élémentaires.",
+     "en": "A particle that, as far as current knowledge goes (the Standard Model), has no observed internal structure: quarks, leptons (including the electron and neutrinos), gauge bosons (including the photon and gluons) and the Higgs boson. The proton and neutron are not elementary.",
+     "ar": "جسيم ليست له، وفق المعارف الحالية (النموذج القياسي)، بنية داخلية مرصودة: الكواركات، واللبتونات (ومنها الإلكترون والنيوترينوات)، وبوزونات القياس (ومنها الفوتون والغلوونات)، وبوزون هيغز. أما البروتون والنيوترون فليسا أوّليّين."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.subatomic-particle"
+   ],
+   "related": [
+    "chem.quark",
+    "chem.electron"
+   ],
+   "ateliers": [
+    "labo:zoom"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "Particle Data Group, Review of Particle Physics"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.subatomic-particle",
+   "schema": 1,
+   "domain": "particules",
+   "scope": "universel",
+   "terms": {
+    "fr": "Particule subatomique",
+    "en": "Subatomic particle",
+    "ar": "جسيم دون ذرّي"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Toute particule plus petite qu'un atome : protons, neutrons, électrons…",
+     "en": "Any particle smaller than an atom: protons, neutrons, electrons…",
+     "ar": "كل جسيم أصغر من الذرّة: البروتونات والنيوترونات والإلكترونات…"
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Toute particule de taille inférieure à celle de l'atome. Certaines sont composées (protons, neutrons, formés de quarks), d'autres sont élémentaires (électron, quarks, photon).",
+     "en": "Any particle smaller than an atom. Some are composite (protons and neutrons, made of quarks), others are elementary (electron, quarks, photon).",
+     "ar": "كل جسيم أصغر من الذرّة. بعضها مركّب (البروتونات والنيوترونات المكوّنة من كواركات)، وبعضها أوّلي (الإلكترون والكواركات والفوتون)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.atom"
+   ],
+   "related": [
+    "chem.elementary-particle",
+    "chem.nucleon"
+   ],
+   "ateliers": [
+    "labo:zoom"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.atomic-number",
+   "schema": 1,
+   "domain": "atome",
+   "scope": "universel",
+   "terms": {
+    "fr": "Numéro atomique",
+    "en": "Atomic number",
+    "ar": "العدد الذرّي"
+   },
+   "synonyms": {
+    "fr": [
+     "nombre de charge",
+     "Z"
+    ],
+    "en": [
+     "proton number",
+     "Z"
+    ],
+    "ar": [
+     "Z"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Le nombre de protons dans le noyau. Chaque élément a le sien : 1 pour l'hydrogène, 6 pour le carbone.",
+     "en": "The number of protons in the nucleus. Each element has its own: 1 for hydrogen, 6 for carbon.",
+     "ar": "عدد البروتونات في النواة. لكل عنصر عدده: 1 للهيدروجين و6 للكربون."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Nombre Z de protons du noyau. Il identifie l'élément chimique et fixe sa place dans le tableau périodique. Dans un atome neutre, il est aussi égal au nombre d'électrons.",
+     "en": "The number Z of protons in the nucleus. It identifies the chemical element and sets its place in the periodic table. In a neutral atom it also equals the number of electrons.",
+     "ar": "عدد البروتونات Z في النواة. يحدّد العنصر الكيميائي ومكانه في الجدول الدوري. وفي الذرّة المتعادلة يساوي أيضًا عدد الإلكترونات."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.proton"
+   ],
+   "related": [
+    "chem.mass-number",
+    "chem.chemical-element"
+   ],
+   "ateliers": [
+    "labo:table"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.mass-number",
+   "schema": 1,
+   "domain": "noyau",
+   "scope": "universel",
+   "terms": {
+    "fr": "Nombre de masse",
+    "en": "Mass number",
+    "ar": "العدد الكتلي"
+   },
+   "synonyms": {
+    "fr": [
+     "A"
+    ],
+    "en": [
+     "nucleon number",
+     "A"
+    ],
+    "ar": [
+     "A"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Le nombre total de protons et de neutrons dans le noyau.",
+     "en": "The total number of protons and neutrons in the nucleus.",
+     "ar": "العدد الكلّي للبروتونات والنيوترونات في النواة."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Nombre A de nucléons du noyau : A = Z + N, où N est le nombre de neutrons. Il est entier et ne doit pas être confondu avec la masse atomique, qui s'exprime en unités de masse et n'est pas entière.",
+     "en": "The number A of nucleons in the nucleus: A = Z + N, where N is the number of neutrons. It is a whole number and must not be confused with atomic mass, which is expressed in mass units and is not a whole number.",
+     "ar": "عدد النويّات A في النواة: A = Z + N، حيث N عدد النيوترونات. وهو عدد صحيح لا ينبغي الخلط بينه وبين الكتلة الذرّية التي تُقاس بوحدات الكتلة وليست عددًا صحيحًا."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.nucleon"
+   ],
+   "related": [
+    "chem.atomic-number",
+    "chem.isotope",
+    "chem.nuclide"
+   ],
+   "ateliers": [
+    "labo:nuc"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.electron-configuration",
+   "schema": 1,
+   "domain": "electrons",
+   "scope": "universel",
+   "terms": {
+    "fr": "Configuration électronique",
+    "en": "Electron configuration",
+    "ar": "التوزيع الإلكتروني"
+   },
+   "synonyms": {
+    "fr": [
+     "structure électronique"
+    ],
+    "en": [],
+    "ar": [
+     "البنية الإلكترونية"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "La façon dont les électrons d'un atome sont rangés en couches autour du noyau.",
+     "en": "The way an atom's electrons are arranged in shells around the nucleus.",
+     "ar": "الطريقة التي تترتّب بها إلكترونات الذرّة في طبقات حول النواة."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Répartition des électrons d'un atome ou d'un ion dans les sous-couches (1s, 2s, 2p, 3s…), écrite par exemple 1s² 2s² 2p⁴ pour l'oxygène. Les électrons de la dernière couche (électrons de valence) déterminent le comportement chimique. Le remplissage suit en général la règle de Klechkowski, avec des exceptions (Cr, Cu…).",
+     "en": "The distribution of an atom's or ion's electrons among subshells (1s, 2s, 2p, 3s…), written for example 1s² 2s² 2p⁴ for oxygen. The electrons of the outer shell (valence electrons) determine chemical behaviour. Filling generally follows the Madelung (aufbau) rule, with exceptions (Cr, Cu…).",
+     "ar": "توزّع إلكترونات الذرّة أو الأيون على الطبقات الفرعية (1s، 2s، 2p، 3s…)، ويُكتب مثلًا 1s² 2s² 2p⁴ للأكسجين. وتحدّد إلكترونات الطبقة الأخيرة (إلكترونات التكافؤ) السلوك الكيميائي. ويتبع الامتلاء عمومًا قاعدة مادلونغ (كليتشكوفسكي) مع استثناءات (Cr، Cu…)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.electron"
+   ],
+   "related": [
+    "chem.valence"
+   ],
+   "ateliers": [
+    "labo:atom",
+    "explore"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.valence",
+   "schema": 1,
+   "domain": "liaison",
+   "scope": "universel",
+   "terms": {
+    "fr": "Valence",
+    "en": "Valence",
+    "ar": "التكافؤ"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [
+     "valency"
+    ],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Le nombre de liaisons qu'un atome forme d'habitude : 1 pour l'hydrogène, 4 pour le carbone.",
+     "en": "The number of bonds an atom usually forms: 1 for hydrogen, 4 for carbon.",
+     "ar": "عدد الروابط التي تكوّنها الذرّة عادةً: 1 للهيدروجين و4 للكربون."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Nombre de liaisons covalentes qu'un atome forme dans ses composés usuels : H 1, O 2, N 3, C 4. Il découle du nombre d'électrons de valence et de la règle de l'octet (du duet pour H). Certains éléments ont plusieurs valences (S : 2, 4 ou 6).",
+     "en": "The number of covalent bonds an atom forms in its usual compounds: H 1, O 2, N 3, C 4. It follows from the number of valence electrons and the octet rule (duet for H). Some elements have several valences (S: 2, 4 or 6).",
+     "ar": "عدد الروابط التساهمية التي تكوّنها الذرّة في مركّباتها المعتادة: H ‏1، O ‏2، N ‏3، C ‏4. وهو ناتج عن عدد إلكترونات التكافؤ وقاعدة الثمانية (الثنائية للهيدروجين). ولبعض العناصر عدّة تكافؤات (S: 2 أو 4 أو 6)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.electron-configuration"
+   ],
+   "related": [
+    "chem.covalent-bond"
+   ],
+   "ateliers": [
+    "mol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.electronegativity",
+   "schema": 1,
+   "domain": "liaison",
+   "scope": "universel",
+   "terms": {
+    "fr": "Électronégativité",
+    "en": "Electronegativity",
+    "ar": "الكهروسلبية"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "La force avec laquelle un atome attire vers lui les électrons d'une liaison.",
+     "en": "How strongly an atom pulls the electrons of a bond towards itself.",
+     "ar": "مدى قوّة جذب الذرّة لإلكترونات الرابطة نحوها."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Capacité d'un atome à attirer vers lui les électrons d'une liaison. Sur l'échelle de Pauling, le fluor est le plus électronégatif (3,98) ; l'électronégativité augmente en général de gauche à droite et de bas en haut du tableau périodique. Une grande différence d'électronégativité rend une liaison polaire, voire ionique.",
+     "en": "The ability of an atom to attract the electrons of a bond towards itself. On the Pauling scale, fluorine is the most electronegative (3.98); electronegativity generally increases from left to right and from bottom to top of the periodic table. A large difference in electronegativity makes a bond polar, or even ionic.",
+     "ar": "قدرة الذرّة على جذب إلكترونات الرابطة نحوها. وعلى سلّم باولنغ يكون الفلور الأعلى كهروسلبية (3,98)؛ وتزداد الكهروسلبية عمومًا من اليسار إلى اليمين ومن الأسفل إلى الأعلى في الجدول الدوري. والفرق الكبير في الكهروسلبية يجعل الرابطة قطبية، بل أيونية."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.chemical-bond"
+   ],
+   "related": [
+    "chem.polarity",
+    "chem.ionic-bond"
+   ],
+   "ateliers": [
+    "labo:trend"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.chemical-bond",
+   "schema": 1,
+   "domain": "liaison",
+   "scope": "universel",
+   "terms": {
+    "fr": "Liaison chimique",
+    "en": "Chemical bond",
+    "ar": "الرابطة الكيميائية"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Ce qui retient les atomes ensemble dans une molécule ou un cristal.",
+     "en": "What holds atoms together in a molecule or a crystal.",
+     "ar": "ما يُمسك الذرّات معًا في جزيء أو بلّورة."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Interaction qui maintient des atomes ou des ions associés. Selon la façon dont les électrons sont partagés ou transférés, on distingue la liaison covalente, la liaison ionique et la liaison métallique. Former une liaison libère de l'énergie ; la rompre en demande.",
+     "en": "An interaction that keeps atoms or ions together. Depending on how electrons are shared or transferred, we distinguish covalent, ionic and metallic bonds. Forming a bond releases energy; breaking it requires energy.",
+     "ar": "تفاعل يُبقي الذرّات أو الأيونات مترابطة. وبحسب طريقة مشاركة الإلكترونات أو انتقالها نميّز الرابطة التساهمية والرابطة الأيونية والرابطة الفلزية. وتكوين الرابطة يحرّر طاقة، وكسرها يتطلّب طاقة."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.atom",
+    "chem.electron"
+   ],
+   "related": [
+    "chem.covalent-bond",
+    "chem.ionic-bond",
+    "chem.metallic-bond"
+   ],
+   "ateliers": [
+    "mol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.covalent-bond",
+   "schema": 1,
+   "domain": "liaison",
+   "scope": "universel",
+   "terms": {
+    "fr": "Liaison covalente",
+    "en": "Covalent bond",
+    "ar": "الرابطة التساهمية"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Deux atomes qui partagent des électrons pour rester accrochés.",
+     "en": "Two atoms sharing electrons to stay attached.",
+     "ar": "ذرّتان تتشاركان إلكترونات لتبقيا مرتبطتين."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Liaison formée par la mise en commun d'une paire d'électrons (ou de plusieurs : liaisons double et triple) entre deux atomes, le plus souvent des non-métaux. Elle est polarisée si les deux atomes ont des électronégativités différentes.",
+     "en": "A bond formed by sharing a pair of electrons (or several: double and triple bonds) between two atoms, most often non-metals. It is polar if the two atoms have different electronegativities.",
+     "ar": "رابطة تتكوّن بمشاركة زوج من الإلكترونات (أو أكثر: الروابط الثنائية والثلاثية) بين ذرّتين، غالبًا من اللافلزات. وتكون مستقطبة إذا اختلفت كهروسلبية الذرّتين."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.chemical-bond",
+    "chem.valence"
+   ],
+   "related": [
+    "chem.polarity",
+    "chem.molecule"
+   ],
+   "ateliers": [
+    "mol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.ionic-bond",
+   "schema": 1,
+   "domain": "liaison",
+   "scope": "universel",
+   "terms": {
+    "fr": "Liaison ionique",
+    "en": "Ionic bond",
+    "ar": "الرابطة الأيونية"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Un ion positif et un ion négatif qui s'attirent, comme dans le sel de cuisine.",
+     "en": "A positive ion and a negative ion attracting each other, as in table salt.",
+     "ar": "أيون موجب وأيون سالب يتجاذبان، كما في ملح الطعام."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Attraction électrostatique entre des ions de charges opposées, typique des composés formés d'un métal et d'un non-métal très électronégatif (NaCl). Les ions s'organisent en un réseau cristallin ; un solide ionique est neutre dans son ensemble.",
+     "en": "Electrostatic attraction between oppositely charged ions, typical of compounds made of a metal and a highly electronegative non-metal (NaCl). The ions arrange themselves in a crystal lattice; an ionic solid is neutral overall.",
+     "ar": "تجاذب كهربائي ساكن بين أيونات متعاكسة الشحنة، يميّز المركّبات المكوّنة من فلز ولافلز عالي الكهروسلبية (NaCl). وتنتظم الأيونات في شبكة بلّورية، ويكون الصلب الأيوني متعادلًا في مجمله."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.ion",
+    "chem.electronegativity"
+   ],
+   "related": [
+    "chem.cation",
+    "chem.anion",
+    "chem.chemical-bond"
+   ],
+   "ateliers": [
+    "labo:chem"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.metallic-bond",
+   "schema": 1,
+   "domain": "liaison",
+   "scope": "universel",
+   "terms": {
+    "fr": "Liaison métallique",
+    "en": "Metallic bond",
+    "ar": "الرابطة الفلزية"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Dans un métal, des électrons circulent librement entre les atomes et les tiennent ensemble.",
+     "en": "In a metal, electrons move freely between the atoms and hold them together.",
+     "ar": "في الفلز، تتحرّك إلكترونات بحرّية بين الذرّات فتُمسكها معًا."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Cohésion d'un métal, décrite comme un réseau de cations baignant dans des électrons délocalisés, communs à tout le cristal. Elle explique la conductivité électrique et thermique des métaux et leur malléabilité.",
+     "en": "The cohesion of a metal, described as a lattice of cations immersed in delocalised electrons shared by the whole crystal. It explains the electrical and thermal conductivity of metals and their malleability.",
+     "ar": "تماسك الفلز، ويوصف بأنه شبكة من الكاتيونات مغمورة في إلكترونات غير متمركزة يتشاركها البلّور كلّه. وتفسّر ناقلية الفلزات الكهربائية والحرارية وقابليتها للطرق."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.chemical-bond",
+    "chem.cation"
+   ],
+   "related": [
+    "chem.ionic-bond",
+    "chem.covalent-bond"
+   ],
+   "ateliers": [],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.hydrogen-bond",
+   "schema": 1,
+   "domain": "liaison",
+   "scope": "universel",
+   "terms": {
+    "fr": "Liaison hydrogène",
+    "en": "Hydrogen bond",
+    "ar": "الرابطة الهيدروجينية"
+   },
+   "synonyms": {
+    "fr": [
+     "pont hydrogène"
+    ],
+    "en": [],
+    "ar": [
+     "الجسر الهيدروجيني"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une attraction entre molécules, assez faible, qui explique par exemple pourquoi l'eau reste liquide à température ambiante.",
+     "en": "A fairly weak attraction between molecules that explains, for example, why water stays liquid at room temperature.",
+     "ar": "تجاذب ضعيف نسبيًّا بين الجزيئات، يفسّر مثلًا بقاء الماء سائلًا في درجة حرارة الغرفة."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Interaction entre un atome d'hydrogène lié à un atome très électronégatif (O, N, F) et un doublet non liant d'un autre atome électronégatif. Plus faible qu'une liaison covalente, elle explique la température d'ébullition élevée de l'eau, la structure de la glace, ou l'appariement des bases de l'ADN.",
+     "en": "An interaction between a hydrogen atom bonded to a highly electronegative atom (O, N, F) and a lone pair on another electronegative atom. Weaker than a covalent bond, it explains water's high boiling point, the structure of ice and the pairing of DNA bases.",
+     "ar": "تفاعل بين ذرّة هيدروجين مرتبطة بذرّة عالية الكهروسلبية (O، N، F) وزوج إلكتروني غير رابط على ذرّة أخرى عالية الكهروسلبية. وهي أضعف من الرابطة التساهمية، وتفسّر ارتفاع درجة غليان الماء، وبنية الجليد، وتزاوج قواعد الحمض النووي."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.electronegativity",
+    "chem.polarity"
+   ],
+   "related": [
+    "chem.covalent-bond"
+   ],
+   "ateliers": [
+    "labo:chem"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.polarity",
+   "schema": 1,
+   "domain": "liaison",
+   "scope": "universel",
+   "terms": {
+    "fr": "Polarité",
+    "en": "Polarity",
+    "ar": "القطبية"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Quand une molécule a un côté un peu négatif et un côté un peu positif, on dit qu'elle est polaire, comme l'eau.",
+     "en": "When a molecule has a slightly negative side and a slightly positive side, it is called polar, like water.",
+     "ar": "عندما يكون للجزيء جانب سالب قليلًا وجانب موجب قليلًا يُقال إنه قطبي، مثل الماء."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Répartition inégale des charges dans une liaison ou une molécule, due aux différences d'électronégativité. Une molécule est polaire si les polarités de ses liaisons ne se compensent pas, ce qui dépend de sa géométrie : H₂O est polaire, CO₂ ne l'est pas. Les espèces polaires se dissolvent bien dans les solvants polaires.",
+     "en": "An uneven distribution of charge in a bond or molecule, caused by differences in electronegativity. A molecule is polar if the polarities of its bonds do not cancel out, which depends on its geometry: H₂O is polar, CO₂ is not. Polar species dissolve well in polar solvents.",
+     "ar": "توزّع غير متساوٍ للشحنات في رابطة أو جزيء، سببه اختلاف الكهروسلبية. ويكون الجزيء قطبيًّا إذا لم تتعادل قطبيات روابطه، وذلك يتوقّف على شكله الهندسي: H₂O قطبي وCO₂ غير قطبي. وتذوب الأنواع القطبية جيّدًا في المذيبات القطبية."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.electronegativity",
+    "chem.covalent-bond"
+   ],
+   "related": [
+    "chem.hydrogen-bond",
+    "chem.solubility"
+   ],
+   "ateliers": [
+    "labo:chem",
+    "mol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.mole",
+   "schema": 1,
+   "domain": "quantite",
+   "scope": "universel",
+   "terms": {
+    "fr": "Mole",
+    "en": "Mole",
+    "ar": "المول"
+   },
+   "synonyms": {
+    "fr": [
+     "mol"
+    ],
+    "en": [
+     "mol"
+    ],
+    "ar": [
+     "مول"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une unité pour compter des particules par très grands paquets, comme on compte des œufs par douzaines.",
+     "en": "A unit for counting particles in very large batches, just as eggs are counted by the dozen.",
+     "ar": "وحدة لعدّ الجسيمات في رُزَم كبيرة جدًّا، كما نعدّ البيض بالدزّينة."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Unité SI de quantité de matière (symbole mol). Depuis 2019, une mole contient exactement 6,022 140 76 × 10²³ entités élémentaires (atomes, molécules, ions…), nombre fixé par la constante d'Avogadro.",
+     "en": "The SI unit of amount of substance (symbol mol). Since 2019, one mole contains exactly 6.022 140 76 × 10²³ elementary entities (atoms, molecules, ions…), a number fixed by the Avogadro constant.",
+     "ar": "وحدة كمّية المادة في النظام الدولي (رمزها mol). ومنذ 2019 يحتوي المول على 6,022 140 76 × 10²³ كيانًا أوّليًّا بالضبط (ذرّات، جزيئات، أيونات…)، وهو عدد تثبّته ثابتة أفوغادرو."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.atom",
+    "chem.molecule"
+   ],
+   "related": [
+    "chem.avogadro-constant",
+    "chem.amount-of-substance",
+    "chem.molar-mass"
+   ],
+   "ateliers": [],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "BIPM, The International System of Units (SI Brochure), 9th edition (2019)"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.avogadro-constant",
+   "schema": 1,
+   "domain": "quantite",
+   "scope": "universel",
+   "terms": {
+    "fr": "Constante d'Avogadro",
+    "en": "Avogadro constant",
+    "ar": "ثابتة أفوغادرو"
+   },
+   "synonyms": {
+    "fr": [
+     "nombre d'Avogadro",
+     "N_A"
+    ],
+    "en": [
+     "Avogadro number",
+     "N_A"
+    ],
+    "ar": [
+     "عدد أفوغادرو"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Le nombre de particules contenues dans une mole : environ 602 000 milliards de milliards.",
+     "en": "The number of particles in one mole: about 602 thousand billion billion.",
+     "ar": "عدد الجسيمات في مول واحد: نحو 602 ألف مليار مليار."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Constante N_A = 6,022 140 76 × 10²³ mol⁻¹, valeur exacte depuis la révision du SI de 2019. Elle relie le nombre d'entités N et la quantité de matière n : N = n × N_A.",
+     "en": "The constant N_A = 6.022 140 76 × 10²³ mol⁻¹, an exact value since the 2019 revision of the SI. It links the number of entities N to the amount of substance n: N = n × N_A.",
+     "ar": "الثابتة N_A = 6,022 140 76 × 10²³ mol⁻¹، وهي قيمة مضبوطة منذ مراجعة النظام الدولي للوحدات سنة 2019. وتربط عدد الكيانات N بكمّية المادة n‏: N = n × N_A."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.mole"
+   ],
+   "related": [
+    "chem.amount-of-substance"
+   ],
+   "ateliers": [],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "BIPM, The International System of Units (SI Brochure), 9th edition (2019)"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.molar-mass",
+   "schema": 1,
+   "domain": "quantite",
+   "scope": "universel",
+   "terms": {
+    "fr": "Masse molaire",
+    "en": "Molar mass",
+    "ar": "الكتلة المولية"
+   },
+   "synonyms": {
+    "fr": [
+     "M"
+    ],
+    "en": [
+     "M"
+    ],
+    "ar": [
+     "M"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "La masse d'une mole d'une matière, en grammes.",
+     "en": "The mass of one mole of a substance, in grams.",
+     "ar": "كتلة مول واحد من مادة، بالغرام."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Masse d'une mole d'entités, notée M et exprimée en g·mol⁻¹. Pour une molécule, c'est la somme des masses molaires atomiques : M(H₂O) = 2 × 1,008 + 16,00 ≈ 18,02 g·mol⁻¹. Elle relie masse et quantité de matière : n = m / M.",
+     "en": "The mass of one mole of entities, written M and expressed in g·mol⁻¹. For a molecule it is the sum of the atomic molar masses: M(H₂O) = 2 × 1.008 + 16.00 ≈ 18.02 g·mol⁻¹. It links mass and amount of substance: n = m / M.",
+     "ar": "كتلة مول واحد من الكيانات، يُرمز إليها بـ M وتُقاس بـ g·mol⁻¹. وهي بالنسبة إلى الجزيء مجموع الكتل المولية الذرّية: M(H₂O) = 2 × 1,008 + 16,00 ≈ 18,02 g·mol⁻¹. وتربط الكتلة بكمّية المادة: n = m / M."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.mole"
+   ],
+   "related": [
+    "chem.amount-of-substance",
+    "chem.concentration"
+   ],
+   "ateliers": [
+    "mol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC / CIAAW, Standard Atomic Weights"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.amount-of-substance",
+   "schema": 1,
+   "domain": "quantite",
+   "scope": "universel",
+   "terms": {
+    "fr": "Quantité de matière",
+    "en": "Amount of substance",
+    "ar": "كمّية المادة"
+   },
+   "synonyms": {
+    "fr": [
+     "n"
+    ],
+    "en": [
+     "n"
+    ],
+    "ar": [
+     "n"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Le nombre de moles d'une matière : une façon de dire combien de particules on a.",
+     "en": "The number of moles of a substance: a way of saying how many particles there are.",
+     "ar": "عدد مولات مادة ما: طريقة للتعبير عن عدد الجسيمات الموجودة."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Grandeur n, mesurée en moles, proportionnelle au nombre d'entités : n = N / N_A. On la calcule aussi à partir d'une masse (n = m / M) ou d'une solution (n = C × V). Les équations de réaction raisonnent en quantités de matière, pas en masses.",
+     "en": "The quantity n, measured in moles, proportional to the number of entities: n = N / N_A. It can also be calculated from a mass (n = m / M) or a solution (n = C × V). Reaction equations work in amounts of substance, not masses.",
+     "ar": "مقدار n يُقاس بالمول، ويتناسب مع عدد الكيانات: n = N / N_A. ويُحسب أيضًا انطلاقًا من كتلة (n = m / M) أو من محلول (n = C × V). وتُبنى معادلات التفاعل على كمّيات المادة لا على الكتل."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.mole"
+   ],
+   "related": [
+    "chem.molar-mass",
+    "chem.concentration",
+    "chem.avogadro-constant"
+   ],
+   "ateliers": [],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "BIPM, The International System of Units (SI Brochure), 9th edition (2019)"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.solution",
+   "schema": 1,
+   "domain": "solutions",
+   "scope": "universel",
+   "terms": {
+    "fr": "Solution",
+    "en": "Solution",
+    "ar": "محلول"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Un liquide dans lequel on a fait disparaître une matière en la mélangeant, comme le sucre dans l'eau.",
+     "en": "A liquid in which a substance has been mixed until it disappears, like sugar in water.",
+     "ar": "سائل أُذيبت فيه مادة حتى اختفت، مثل السكّر في الماء."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Mélange homogène obtenu en dissolvant un ou plusieurs solutés dans un solvant. Quand le solvant est l'eau, on parle de solution aqueuse.",
+     "en": "A homogeneous mixture obtained by dissolving one or more solutes in a solvent. When the solvent is water, it is called an aqueous solution.",
+     "ar": "خليط متجانس يُحصل عليه بإذابة مذاب أو أكثر في مذيب. وعندما يكون المذيب ماءً يُسمّى محلولًا مائيًّا."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.mixture"
+   ],
+   "related": [
+    "chem.solvent",
+    "chem.solute",
+    "chem.concentration"
+   ],
+   "ateliers": [
+    "chem:sol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.solvent",
+   "schema": 1,
+   "domain": "solutions",
+   "scope": "universel",
+   "terms": {
+    "fr": "Solvant",
+    "en": "Solvent",
+    "ar": "مذيب"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Le liquide qui dissout une autre matière, souvent l'eau.",
+     "en": "The liquid that dissolves another substance, often water.",
+     "ar": "السائل الذي يُذيب مادة أخرى، وغالبًا ما يكون الماء."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Espèce majoritaire d'une solution, dans laquelle le soluté est dissous. L'eau, solvant polaire, dissout bien les espèces ioniques et polaires ; les solvants apolaires (cyclohexane…) dissolvent plutôt les espèces apolaires.",
+     "en": "The major species in a solution, in which the solute is dissolved. Water, a polar solvent, dissolves ionic and polar species well; non-polar solvents (cyclohexane…) mostly dissolve non-polar species.",
+     "ar": "النوع الغالب في المحلول، وفيه يُذاب المذاب. والماء مذيب قطبي يُذيب جيّدًا الأنواع الأيونية والقطبية؛ أما المذيبات غير القطبية (الهكسان الحلقي…) فتُذيب غالبًا الأنواع غير القطبية."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.solution"
+   ],
+   "related": [
+    "chem.solute",
+    "chem.polarity",
+    "chem.dissolution"
+   ],
+   "ateliers": [
+    "chem:sol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.solute",
+   "schema": 1,
+   "domain": "solutions",
+   "scope": "universel",
+   "terms": {
+    "fr": "Soluté",
+    "en": "Solute",
+    "ar": "مذاب"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "La matière qu'on dissout dans un liquide, comme le sel dans l'eau.",
+     "en": "The substance dissolved in a liquid, like salt in water.",
+     "ar": "المادة التي تُذاب في سائل، مثل الملح في الماء."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Espèce chimique dissoute dans un solvant, en quantité minoritaire. Il peut être solide (sel), liquide (éthanol) ou gazeux (dioxyde de carbone dans l'eau gazeuse).",
+     "en": "A chemical species dissolved in a solvent, in a minor amount. It can be a solid (salt), a liquid (ethanol) or a gas (carbon dioxide in sparkling water).",
+     "ar": "نوع كيميائي مُذاب في مذيب بكمّية أقل. وقد يكون صلبًا (الملح) أو سائلًا (الإيثانول) أو غازًا (ثاني أكسيد الكربون في الماء الغازي)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.solution"
+   ],
+   "related": [
+    "chem.solvent",
+    "chem.concentration",
+    "chem.solubility"
+   ],
+   "ateliers": [
+    "chem:sol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.dissolution",
+   "schema": 1,
+   "domain": "solutions",
+   "scope": "universel",
+   "terms": {
+    "fr": "Dissolution",
+    "en": "Dissolution",
+    "ar": "الإذابة"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [
+     "dissolving"
+    ],
+    "ar": [
+     "الذوبان"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Ce qui se passe quand une matière disparaît dans un liquide en s'y mélangeant.",
+     "en": "What happens when a substance disappears into a liquid by mixing with it.",
+     "ar": "ما يحدث عندما تختفي مادة في سائل بامتزاجها به."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Processus par lequel un soluté se disperse dans un solvant jusqu'à former une solution homogène. Pour un solide ionique dans l'eau, les ions se séparent et s'entourent de molécules d'eau (solvatation). La masse se conserve : rien ne disparaît.",
+     "en": "The process by which a solute disperses in a solvent to form a homogeneous solution. For an ionic solid in water, the ions separate and surround themselves with water molecules (solvation). Mass is conserved: nothing disappears.",
+     "ar": "عملية يتشتّت فيها المذاب في المذيب حتى يتكوّن محلول متجانس. وبالنسبة إلى صلب أيوني في الماء تنفصل الأيونات وتحيط نفسها بجزيئات الماء (الإذابة/الإماهة). وتُحفظ الكتلة: لا شيء يختفي."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.solute",
+    "chem.solvent"
+   ],
+   "related": [
+    "chem.solubility",
+    "chem.saturation"
+   ],
+   "ateliers": [
+    "chem:sol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.concentration",
+   "schema": 1,
+   "domain": "solutions",
+   "scope": "universel",
+   "terms": {
+    "fr": "Concentration",
+    "en": "Concentration",
+    "ar": "التركيز"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "La quantité de matière dissoute dans un volume de liquide : plus il y en a, plus la solution est concentrée.",
+     "en": "How much substance is dissolved in a volume of liquid: the more there is, the more concentrated the solution.",
+     "ar": "كمّية المادة المذابة في حجم من السائل: كلما زادت كانت المحاليل أكثر تركيزًا."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Concentration en masse C_m = m / V (g·L⁻¹) ou concentration en quantité de matière C = n / V (mol·L⁻¹), où V est le volume de la solution. Diluer une solution diminue sa concentration sans changer la quantité de soluté.",
+     "en": "Mass concentration C_m = m / V (g·L⁻¹) or amount concentration C = n / V (mol·L⁻¹), where V is the volume of the solution. Diluting a solution lowers its concentration without changing the amount of solute.",
+     "ar": "التركيز الكتلي C_m = m / V ‏(g·L⁻¹) أو التركيز المولي C = n / V ‏(mol·L⁻¹)، حيث V حجم المحلول. وتخفيف المحلول يُنقص تركيزه دون تغيير كمّية المذاب."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.solution",
+    "chem.amount-of-substance"
+   ],
+   "related": [
+    "chem.solubility",
+    "chem.molar-mass"
+   ],
+   "ateliers": [
+    "chem:sol",
+    "chem:tit"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.solubility",
+   "schema": 1,
+   "domain": "solutions",
+   "scope": "universel",
+   "terms": {
+    "fr": "Solubilité",
+    "en": "Solubility",
+    "ar": "الذوبانية"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "La plus grande quantité d'une matière qu'on peut dissoudre dans un liquide.",
+     "en": "The largest amount of a substance that can be dissolved in a liquid.",
+     "ar": "أكبر كمّية من مادة يمكن إذابتها في سائل."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Masse (ou quantité de matière) maximale de soluté que l'on peut dissoudre dans un litre de solvant à une température donnée. Elle dépend de la nature du soluté et du solvant et, en général, de la température (le sucre est plus soluble dans l'eau chaude).",
+     "en": "The maximum mass (or amount) of solute that can be dissolved in one litre of solvent at a given temperature. It depends on the nature of the solute and solvent and, in general, on temperature (sugar is more soluble in hot water).",
+     "ar": "أقصى كتلة (أو كمّية مادة) من المذاب يمكن إذابتها في لتر من المذيب عند درجة حرارة معيّنة. وتتوقّف على طبيعة المذاب والمذيب، وعمومًا على درجة الحرارة (السكّر أكثر ذوبانًا في الماء الساخن)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.solute",
+    "chem.solvent"
+   ],
+   "related": [
+    "chem.saturation",
+    "chem.polarity"
+   ],
+   "ateliers": [
+    "chem:sol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.saturation",
+   "schema": 1,
+   "domain": "solutions",
+   "scope": "universel",
+   "terms": {
+    "fr": "Saturation",
+    "en": "Saturation",
+    "ar": "الإشباع"
+   },
+   "synonyms": {
+    "fr": [
+     "solution saturée"
+    ],
+    "en": [
+     "saturated solution"
+    ],
+    "ar": [
+     "محلول مشبع"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Quand un liquide ne peut plus dissoudre davantage de matière : ce qu'on ajoute reste au fond.",
+     "en": "When a liquid cannot dissolve any more substance: whatever is added stays at the bottom.",
+     "ar": "عندما لا يستطيع السائل إذابة مزيد من المادة: ما يُضاف يبقى في القاع."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "État d'une solution qui contient la quantité maximale de soluté dissous à une température donnée (sa solubilité). Tout soluté ajouté ne se dissout plus et reste en dépôt ; la solution est alors en équilibre avec ce solide.",
+     "en": "The state of a solution that holds the maximum amount of dissolved solute at a given temperature (its solubility). Any extra solute no longer dissolves and remains as a deposit; the solution is then in equilibrium with that solid.",
+     "ar": "حالة محلول يحتوي على أقصى كمّية من المذاب عند درجة حرارة معيّنة (ذوبانيته). وكل مذاب يُضاف لا يذوب ويبقى راسبًا؛ ويكون المحلول حينئذ في حالة توازن مع هذا الصلب."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.solubility"
+   ],
+   "related": [
+    "chem.dissolution",
+    "chem.chemical-equilibrium"
+   ],
+   "ateliers": [
+    "chem:sol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.ph",
+   "schema": 1,
+   "domain": "acides-bases",
+   "scope": "universel",
+   "terms": {
+    "fr": "pH",
+    "en": "pH",
+    "ar": "الأس الهيدروجيني"
+   },
+   "synonyms": {
+    "fr": [
+     "potentiel hydrogène"
+    ],
+    "en": [],
+    "ar": [
+     "pH"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Un nombre, souvent entre 0 et 14, qui dit si une solution est acide, neutre ou basique.",
+     "en": "A number, often between 0 and 14, that tells whether a solution is acidic, neutral or basic.",
+     "ar": "عدد يكون غالبًا بين 0 و14، يبيّن ما إذا كان المحلول حمضيًّا أو متعادلًا أو قاعديًّا."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Grandeur qui mesure l'acidité d'une solution aqueuse : pH = −log[H₃O⁺] (concentration en mol·L⁻¹, en solution diluée). À 25 °C, une solution est acide si pH < 7, neutre si pH = 7, basique si pH > 7. Une variation d'une unité de pH correspond à un facteur 10 sur [H₃O⁺].",
+     "en": "A quantity measuring the acidity of an aqueous solution: pH = −log[H₃O⁺] (concentration in mol·L⁻¹, in dilute solution). At 25 °C a solution is acidic if pH < 7, neutral if pH = 7, basic if pH > 7. A change of one pH unit corresponds to a factor of 10 in [H₃O⁺].",
+     "ar": "مقدار يقيس حمضية محلول مائي: pH = −log[H₃O⁺] (التركيز بـ mol·L⁻¹، في المحاليل المخفّفة). وعند 25 °C يكون المحلول حمضيًّا إذا كان pH < 7، ومتعادلًا إذا كان pH = 7، وقاعديًّا إذا كان pH > 7. وتغيّر وحدة واحدة في pH يقابله عامل 10 في [H₃O⁺]."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.acid",
+    "chem.base",
+    "chem.concentration"
+   ],
+   "related": [
+    "chem.chemical-equilibrium"
+   ],
+   "ateliers": [
+    "chem:tit",
+    "chem:sol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.acid",
+   "schema": 1,
+   "domain": "acides-bases",
+   "scope": "universel",
+   "terms": {
+    "fr": "Acide",
+    "en": "Acid",
+    "ar": "حمض"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une matière au goût souvent piquant, comme le citron ou le vinaigre. Il ne faut jamais goûter un produit inconnu.",
+     "en": "A substance that often tastes sharp, like lemon or vinegar. Never taste an unknown product.",
+     "ar": "مادة طعمها لاذع غالبًا، مثل الليمون أو الخل. لا تتذوّق أبدًا منتجًا مجهولًا."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Selon Brønsted, espèce capable de céder un ion hydrogène H⁺ (un proton) : HCl, CH₃COOH. Dans l'eau, un acide forme des ions oxonium H₃O⁺ et fait baisser le pH. Un acide fort réagit totalement avec l'eau, un acide faible partiellement.",
+     "en": "In the Brønsted definition, a species able to give up a hydrogen ion H⁺ (a proton): HCl, CH₃COOH. In water an acid forms oxonium ions H₃O⁺ and lowers the pH. A strong acid reacts completely with water, a weak acid only partly.",
+     "ar": "وفق تعريف برونستد، هو نوع قادر على التخلّي عن أيون هيدروجين H⁺ (بروتون): HCl، CH₃COOH. وفي الماء يكوّن الحمض أيونات الأكسونيوم H₃O⁺ ويخفض pH. والحمض القوي يتفاعل كلّيًّا مع الماء، والحمض الضعيف جزئيًّا."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.ion"
+   ],
+   "related": [
+    "chem.base",
+    "chem.ph"
+   ],
+   "ateliers": [
+    "chem:tit"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.base",
+   "schema": 1,
+   "domain": "acides-bases",
+   "scope": "universel",
+   "terms": {
+    "fr": "Base",
+    "en": "Base",
+    "ar": "قاعدة"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": [
+     "أساس"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Le contraire d'un acide : on en trouve dans le savon ou certains produits ménagers, souvent dangereux pour la peau.",
+     "en": "The opposite of an acid: found in soap and some household products, often harmful to skin.",
+     "ar": "عكس الحمض: توجد في الصابون وبعض المنتجات المنزلية، وغالبًا ما تكون مؤذية للجلد."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Selon Brønsted, espèce capable de capter un ion hydrogène H⁺ : HO⁻, NH₃, CH₃COO⁻. Dans l'eau, une base fait augmenter le pH. Un acide et sa base conjuguée forment un couple acide/base (CH₃COOH/CH₃COO⁻).",
+     "en": "In the Brønsted definition, a species able to accept a hydrogen ion H⁺: HO⁻, NH₃, CH₃COO⁻. In water a base raises the pH. An acid and its conjugate base form an acid/base pair (CH₃COOH/CH₃COO⁻).",
+     "ar": "وفق تعريف برونستد، هي نوع قادر على استقبال أيون هيدروجين H⁺‏: HO⁻، NH₃، CH₃COO⁻. وفي الماء ترفع القاعدة pH. ويكوّن الحمض وقاعدته المرافقة زوجًا حمض/قاعدة (CH₃COOH/CH₃COO⁻)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.ion"
+   ],
+   "related": [
+    "chem.acid",
+    "chem.ph"
+   ],
+   "ateliers": [
+    "chem:tit"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.chemical-reaction",
+   "schema": 1,
+   "domain": "reactions",
+   "scope": "universel",
+   "terms": {
+    "fr": "Réaction chimique",
+    "en": "Chemical reaction",
+    "ar": "التفاعل الكيميائي"
+   },
+   "synonyms": {
+    "fr": [
+     "transformation chimique"
+    ],
+    "en": [
+     "chemical change"
+    ],
+    "ar": [
+     "التحوّل الكيميائي"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Quand des matières se transforment en d'autres matières nouvelles, comme le bois qui brûle.",
+     "en": "When substances turn into new substances, like wood burning.",
+     "ar": "عندما تتحوّل مواد إلى مواد جديدة، مثل احتراق الخشب."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Transformation au cours de laquelle des réactifs sont consommés et des produits formés, par rupture et formation de liaisons. Les éléments, la masse et la charge électrique se conservent ; on la décrit par une équation équilibrée (CH₄ + 2 O₂ → CO₂ + 2 H₂O).",
+     "en": "A transformation in which reactants are consumed and products formed, by breaking and forming bonds. Elements, mass and electric charge are conserved; it is described by a balanced equation (CH₄ + 2 O₂ → CO₂ + 2 H₂O).",
+     "ar": "تحوّل تُستهلك خلاله المتفاعلات وتتكوّن النواتج بكسر روابط وتكوين أخرى. وتُحفظ العناصر والكتلة والشحنة الكهربائية، ويوصف بمعادلة موزونة (CH₄ + 2 O₂ → CO₂ + 2 H₂O)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.chemical-species",
+    "chem.chemical-bond"
+   ],
+   "related": [
+    "chem.reactant",
+    "chem.product",
+    "chem.catalyst"
+   ],
+   "ateliers": [
+    "chem:eq",
+    "mol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.reactant",
+   "schema": 1,
+   "domain": "reactions",
+   "scope": "universel",
+   "terms": {
+    "fr": "Réactif",
+    "en": "Reactant",
+    "ar": "متفاعل"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [
+     "reagent"
+    ],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une matière qui disparaît pendant une réaction chimique, parce qu'elle se transforme.",
+     "en": "A substance that disappears during a chemical reaction because it is transformed.",
+     "ar": "مادة تختفي أثناء التفاعل الكيميائي لأنها تتحوّل."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Espèce chimique consommée au cours d'une réaction ; elle s'écrit à gauche de la flèche dans l'équation. Le réactif épuisé en premier est le réactif limitant : il fixe la quantité maximale de produit.",
+     "en": "A chemical species consumed during a reaction; it is written to the left of the arrow in the equation. The reactant used up first is the limiting reactant: it sets the maximum amount of product.",
+     "ar": "نوع كيميائي يُستهلك أثناء التفاعل، ويُكتب على يسار السهم في المعادلة. والمتفاعل الذي ينفد أوّلًا هو المتفاعل المحدِّد، وهو الذي يحدّد أقصى كمّية من الناتج."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.chemical-reaction"
+   ],
+   "related": [
+    "chem.product"
+   ],
+   "ateliers": [
+    "chem:eq"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.product",
+   "schema": 1,
+   "domain": "reactions",
+   "scope": "universel",
+   "terms": {
+    "fr": "Produit",
+    "en": "Product",
+    "ar": "ناتج"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une matière nouvelle qui apparaît pendant une réaction chimique.",
+     "en": "A new substance that appears during a chemical reaction.",
+     "ar": "مادة جديدة تظهر أثناء التفاعل الكيميائي."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Espèce chimique formée au cours d'une réaction ; elle s'écrit à droite de la flèche. Sa quantité maximale se calcule à partir du réactif limitant (tableau d'avancement).",
+     "en": "A chemical species formed during a reaction; it is written to the right of the arrow. Its maximum amount is calculated from the limiting reactant (progress table).",
+     "ar": "نوع كيميائي يتكوّن أثناء التفاعل، ويُكتب على يمين السهم. وتُحسب أقصى كمّية منه انطلاقًا من المتفاعل المحدِّد (جدول التقدّم)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.chemical-reaction"
+   ],
+   "related": [
+    "chem.reactant"
+   ],
+   "ateliers": [
+    "chem:eq"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.catalyst",
+   "schema": 1,
+   "domain": "reactions",
+   "scope": "universel",
+   "terms": {
+    "fr": "Catalyseur",
+    "en": "Catalyst",
+    "ar": "محفّز"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": [
+     "حفّاز"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une matière qui rend une réaction plus rapide sans être consommée.",
+     "en": "A substance that makes a reaction faster without being used up.",
+     "ar": "مادة تجعل التفاعل أسرع دون أن تُستهلك."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Espèce qui augmente la vitesse d'une réaction en lui ouvrant un chemin d'énergie d'activation plus basse, et qui se retrouve intacte à la fin. Il ne modifie pas l'état d'équilibre final. Les enzymes sont des catalyseurs biologiques.",
+     "en": "A species that increases the rate of a reaction by opening a pathway with a lower activation energy, and is recovered unchanged at the end. It does not change the final equilibrium state. Enzymes are biological catalysts.",
+     "ar": "نوع يزيد سرعة التفاعل بفتح مسار له طاقة تنشيط أقل، ويُسترجع سليمًا في النهاية. ولا يغيّر حالة التوازن النهائية. والإنزيمات محفّزات حيوية."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.chemical-reaction"
+   ],
+   "related": [
+    "chem.chemical-equilibrium",
+    "chem.protein"
+   ],
+   "ateliers": [
+    "chem:kin",
+    "chem:enz"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.chemical-equilibrium",
+   "schema": 1,
+   "domain": "reactions",
+   "scope": "universel",
+   "terms": {
+    "fr": "Équilibre chimique",
+    "en": "Chemical equilibrium",
+    "ar": "التوازن الكيميائي"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Quand une réaction avance dans les deux sens à la même vitesse : en apparence, plus rien ne change.",
+     "en": "When a reaction runs both ways at the same speed: on the surface, nothing changes any more.",
+     "ar": "عندما يسير التفاعل في الاتجاهين بالسرعة نفسها: فلا يبدو أن شيئًا يتغيّر بعد ذلك."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "État d'un système où la réaction directe et la réaction inverse se produisent à la même vitesse : les quantités de réactifs et de produits ne varient plus, sans que la réaction soit totale. Il est caractérisé par une constante d'équilibre K, qui ne dépend que de la température.",
+     "en": "The state of a system in which the forward and reverse reactions occur at the same rate: the amounts of reactants and products no longer change, although the reaction is not complete. It is characterised by an equilibrium constant K, which depends only on temperature.",
+     "ar": "حالة جملة يحدث فيها التفاعل المباشر والتفاعل العكسي بالسرعة نفسها: فلا تتغيّر كمّيات المتفاعلات والنواتج، مع أن التفاعل غير تامّ. ويتميّز بثابتة توازن K لا تتوقّف إلا على درجة الحرارة."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.chemical-reaction"
+   ],
+   "related": [
+    "chem.catalyst",
+    "chem.saturation",
+    "chem.ph"
+   ],
+   "ateliers": [
+    "chem:eqb"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.oxidation",
+   "schema": 1,
+   "domain": "redox",
+   "scope": "universel",
+   "terms": {
+    "fr": "Oxydation",
+    "en": "Oxidation",
+    "ar": "الأكسدة"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Quand une matière perd des électrons, comme le fer qui rouille.",
+     "en": "When a substance loses electrons, like iron rusting.",
+     "ar": "عندما تفقد مادة إلكترونات، مثل صدأ الحديد."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Perte d'électrons par une espèce chimique, qui joue le rôle de réducteur ; son nombre d'oxydation augmente. Exemple : Fe → Fe²⁺ + 2 e⁻. Une oxydation est toujours couplée à une réduction (réaction d'oxydoréduction).",
+     "en": "The loss of electrons by a chemical species, which acts as the reducing agent; its oxidation number increases. Example: Fe → Fe²⁺ + 2 e⁻. An oxidation is always coupled with a reduction (redox reaction).",
+     "ar": "فقدان نوع كيميائي لإلكترونات، ويؤدّي دور المُرجِع؛ ويزداد عدد أكسدته. مثال: Fe → Fe²⁺ + 2 e⁻. والأكسدة مقترنة دائمًا بإرجاع (تفاعل أكسدة-إرجاع)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.electron",
+    "chem.ion"
+   ],
+   "related": [
+    "chem.reduction"
+   ],
+   "ateliers": [
+    "chem:redox"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.reduction",
+   "schema": 1,
+   "domain": "redox",
+   "scope": "universel",
+   "terms": {
+    "fr": "Réduction",
+    "en": "Reduction",
+    "ar": "الإرجاع"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": [
+     "الاختزال"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Quand une matière gagne des électrons ; c'est le contraire de l'oxydation.",
+     "en": "When a substance gains electrons; the opposite of oxidation.",
+     "ar": "عندما تكتسب مادة إلكترونات؛ وهو عكس الأكسدة."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Gain d'électrons par une espèce chimique, qui joue le rôle d'oxydant ; son nombre d'oxydation diminue. Exemple : Cu²⁺ + 2 e⁻ → Cu. Les électrons cédés par le réducteur sont captés par l'oxydant.",
+     "en": "The gain of electrons by a chemical species, which acts as the oxidising agent; its oxidation number decreases. Example: Cu²⁺ + 2 e⁻ → Cu. The electrons given up by the reducing agent are taken by the oxidising agent.",
+     "ar": "اكتساب نوع كيميائي لإلكترونات، ويؤدّي دور المؤكسِد؛ وينقص عدد أكسدته. مثال: Cu²⁺ + 2 e⁻ → Cu. والإلكترونات التي يفقدها المُرجِع يكتسبها المؤكسِد."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.electron",
+    "chem.ion"
+   ],
+   "related": [
+    "chem.oxidation"
+   ],
+   "ateliers": [
+    "chem:redox"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.hydrocarbon",
+   "schema": 1,
+   "domain": "organique",
+   "scope": "universel",
+   "terms": {
+    "fr": "Hydrocarbure",
+    "en": "Hydrocarbon",
+    "ar": "هيدروكربون"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": [
+     "فحم هيدروجيني"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une molécule faite seulement de carbone et d'hydrogène, comme le méthane du gaz de cuisine.",
+     "en": "A molecule made only of carbon and hydrogen, like the methane in cooking gas.",
+     "ar": "جزيء يتكوّن من الكربون والهيدروجين فقط، مثل الميثان في غاز الطهي."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Composé organique formé uniquement d'atomes de carbone et d'hydrogène. On distingue les alcanes (liaisons simples, CₙH₂ₙ₊₂), les alcènes (au moins une double liaison), les alcynes (triple liaison) et les hydrocarbures aromatiques (benzène). Ils constituent l'essentiel du pétrole et du gaz naturel.",
+     "en": "An organic compound made only of carbon and hydrogen atoms. There are alkanes (single bonds, CₙH₂ₙ₊₂), alkenes (at least one double bond), alkynes (triple bond) and aromatic hydrocarbons (benzene). They make up most of petroleum and natural gas.",
+     "ar": "مركّب عضوي يتكوّن من ذرّات الكربون والهيدروجين فقط. ومنها الألكانات (روابط أحادية، CₙH₂ₙ₊₂)، والألكينات (رابطة ثنائية على الأقل)، والألكاينات (رابطة ثلاثية)، والهيدروكربونات العطرية (البنزين). وهي المكوّن الأساسي للنفط والغاز الطبيعي."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.molecule",
+    "chem.covalent-bond"
+   ],
+   "related": [
+    "chem.functional-group",
+    "chem.isomerism"
+   ],
+   "ateliers": [
+    "mol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.functional-group",
+   "schema": 1,
+   "domain": "organique",
+   "scope": "universel",
+   "terms": {
+    "fr": "Groupement fonctionnel",
+    "en": "Functional group",
+    "ar": "مجموعة وظيفية"
+   },
+   "synonyms": {
+    "fr": [
+     "groupe caractéristique",
+     "fonction chimique"
+    ],
+    "en": [
+     "characteristic group"
+    ],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Un petit groupe d'atomes dans une molécule qui lui donne sa façon de réagir, comme –OH dans les alcools.",
+     "en": "A small group of atoms in a molecule that gives it its way of reacting, like –OH in alcohols.",
+     "ar": "مجموعة صغيرة من الذرّات في الجزيء تمنحه طريقة تفاعله، مثل ‎–OH في الكحولات."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Groupe d'atomes qui confère à une molécule organique des propriétés chimiques caractéristiques et définit sa famille : hydroxyle –OH (alcools), carbonyle C=O (aldéhydes, cétones), carboxyle –COOH (acides carboxyliques), amine –NH₂, ester –COO–.",
+     "en": "A group of atoms that gives an organic molecule characteristic chemical properties and defines its family: hydroxyl –OH (alcohols), carbonyl C=O (aldehydes, ketones), carboxyl –COOH (carboxylic acids), amine –NH₂, ester –COO–.",
+     "ar": "مجموعة ذرّات تمنح الجزيء العضوي خواص كيميائية مميِّزة وتحدّد عائلته: الهيدروكسيل ‎–OH (الكحولات)، والكربونيل C=O (الألدهيدات والكيتونات)، والكربوكسيل ‎–COOH (الأحماض الكربوكسيلية)، والأمين ‎–NH₂، والإستر ‎–COO–."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.molecule",
+    "chem.hydrocarbon"
+   ],
+   "related": [
+    "chem.isomerism"
+   ],
+   "ateliers": [
+    "mol"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.isomerism",
+   "schema": 1,
+   "domain": "organique",
+   "scope": "universel",
+   "terms": {
+    "fr": "Isomérie",
+    "en": "Isomerism",
+    "ar": "التماكب"
+   },
+   "synonyms": {
+    "fr": [
+     "isomère"
+    ],
+    "en": [
+     "isomer"
+    ],
+    "ar": [
+     "متماكب",
+     "المتصاوغات"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Deux molécules faites des mêmes atomes, mais rangés autrement : ce ne sont pas les mêmes matières.",
+     "en": "Two molecules made of the same atoms arranged differently: they are not the same substance.",
+     "ar": "جزيئان مكوّنان من الذرّات نفسها لكن بترتيب مختلف: فهما ليسا المادة نفسها."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Relation entre espèces de même formule brute mais de structures différentes (isomères). L'isomérie de constitution concerne l'enchaînement des atomes (butane et méthylpropane) ; la stéréoisomérie concerne leur disposition dans l'espace (isomères Z/E, énantiomères). Les isomères ont des propriétés différentes.",
+     "en": "The relationship between species with the same molecular formula but different structures (isomers). Constitutional isomerism concerns how atoms are connected (butane and methylpropane); stereoisomerism concerns their arrangement in space (Z/E isomers, enantiomers). Isomers have different properties.",
+     "ar": "علاقة بين أنواع لها الصيغة الجزيئية نفسها وبنى مختلفة (متماكبات). يتعلّق التماكب البنيوي بتسلسل الذرّات (البوتان والميثيل بروبان)، ويتعلّق التماكب الفراغي بترتيبها في الفضاء (متماكبات Z/E، المتماكبات الضوئية). وللمتماكبات خواص مختلفة."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.molecule"
+   ],
+   "related": [
+    "chem.functional-group",
+    "chem.hydrocarbon"
+   ],
+   "ateliers": [
+    "chem:iso"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.carbohydrate",
+   "schema": 1,
+   "domain": "vivant",
+   "scope": "universel",
+   "terms": {
+    "fr": "Glucide",
+    "en": "Carbohydrate",
+    "ar": "سكّريات"
+   },
+   "synonyms": {
+    "fr": [
+     "sucre",
+     "hydrate de carbone"
+    ],
+    "en": [
+     "sugar",
+     "saccharide"
+    ],
+    "ar": [
+     "كربوهيدرات",
+     "غلوسيد"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Les sucres et l'amidon du pain, du riz ou du mil : ils donnent de l'énergie au corps.",
+     "en": "The sugars and starch in bread, rice or millet: they give the body energy.",
+     "ar": "السكّريات والنشا في الخبز والأرز والدُّخن: تمنح الجسم الطاقة."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Molécules organiques de formule souvent Cₙ(H₂O)ₘ, porteuses de plusieurs groupes hydroxyle et d'un groupe carbonyle. Les oses (glucose, fructose) s'unissent en diholosides (saccharose) et en polyholosides (amidon, cellulose, glycogène). Ils servent de source et de réserve d'énergie et de matériaux de structure.",
+     "en": "Organic molecules, often with formula Cₙ(H₂O)ₘ, carrying several hydroxyl groups and a carbonyl group. Monosaccharides (glucose, fructose) join into disaccharides (sucrose) and polysaccharides (starch, cellulose, glycogen). They serve as energy sources and stores, and as structural materials.",
+     "ar": "جزيئات عضوية صيغتها غالبًا Cₙ(H₂O)ₘ، تحمل عدّة مجموعات هيدروكسيل ومجموعة كربونيل. وترتبط السكّريات الأحادية (الغلوكوز، الفركتوز) لتكوّن سكّريات ثنائية (السكروز) ومتعدّدة (النشا، السليلوز، الغليكوجين). وتُستخدم مصدرًا للطاقة ومخزونًا لها ومادّة بنائية."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.molecule",
+    "chem.functional-group"
+   ],
+   "related": [
+    "chem.polymer",
+    "chem.lipid",
+    "chem.protein"
+   ],
+   "ateliers": [
+    "chem:gl"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.protide",
+   "schema": 1,
+   "domain": "vivant",
+   "scope": "universel",
+   "terms": {
+    "fr": "Protide",
+    "en": "Protide",
+    "ar": "البروتيدات"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [
+     "amino acids and proteins"
+    ],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Le nom de la famille des acides aminés et des protéines.",
+     "en": "The name of the family of amino acids and proteins.",
+     "ar": "اسم عائلة الأحماض الأمينية والبروتينات."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Terme employé surtout dans l'enseignement francophone pour désigner les acides aminés et les molécules qu'ils forment en s'unissant (peptides, protéines). En anglais, on parle plutôt directement d'acides aminés et de protéines.",
+     "en": "A term used mainly in French-language teaching for amino acids and the molecules they form by joining together (peptides, proteins). In English, one usually speaks directly of amino acids and proteins.",
+     "ar": "مصطلح يُستعمل خاصة في التعليم الفرنكوفوني للدلالة على الأحماض الأمينية والجزيئات التي تكوّنها بارتباطها (الببتيدات، البروتينات). وفي الإنجليزية يُتحدّث عادة مباشرة عن الأحماض الأمينية والبروتينات."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.molecule"
+   ],
+   "related": [
+    "chem.protein",
+    "chem.carbohydrate",
+    "chem.lipid"
+   ],
+   "ateliers": [
+    "chem:aa"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": {
+      "fr": "Usage pédagogique francophone (programmes de SVT)",
+      "en": "French-language teaching usage (life and earth sciences curricula)",
+      "ar": "الاستعمال التربوي الفرنكوفوني (مناهج علوم الحياة والأرض)"
+     }
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.protein",
+   "schema": 1,
+   "domain": "vivant",
+   "scope": "universel",
+   "terms": {
+    "fr": "Protéine",
+    "en": "Protein",
+    "ar": "بروتين"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": []
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une grande molécule du vivant, faite d'une longue chaîne d'acides aminés. On en trouve dans les muscles, les cheveux, les œufs, les haricots.",
+     "en": "A large molecule of living things, made of a long chain of amino acids. Found in muscles, hair, eggs and beans.",
+     "ar": "جزيء كبير في الكائنات الحيّة، يتكوّن من سلسلة طويلة من الأحماض الأمينية. يوجد في العضلات والشعر والبيض والفاصولياء."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Macromolécule formée d'un ou plusieurs enchaînements d'acides aminés reliés par des liaisons peptidiques, selon une séquence codée par les gènes. Son repliement en trois dimensions détermine sa fonction : enzyme, transport (hémoglobine), structure (kératine, collagène), défense (anticorps).",
+     "en": "A macromolecule made of one or more chains of amino acids linked by peptide bonds, in a sequence encoded by genes. Its three-dimensional folding determines its function: enzyme, transport (haemoglobin), structure (keratin, collagen), defence (antibodies).",
+     "ar": "جزيء ضخم يتكوّن من سلسلة أو أكثر من الأحماض الأمينية المرتبطة بروابط ببتيدية، وفق تسلسل تحدّده الجينات. ويحدّد التفافه في ثلاثة أبعاد وظيفته: إنزيم، نقل (الهيموغلوبين)، بناء (الكيراتين، الكولاجين)، دفاع (الأجسام المضادّة)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.protide",
+    "chem.polymer"
+   ],
+   "related": [
+    "chem.catalyst",
+    "chem.carbohydrate",
+    "chem.lipid"
+   ],
+   "ateliers": [
+    "chem:aa",
+    "chem:pr3",
+    "chem:enz"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.lipid",
+   "schema": 1,
+   "domain": "vivant",
+   "scope": "universel",
+   "terms": {
+    "fr": "Lipide",
+    "en": "Lipid",
+    "ar": "ليبيد"
+   },
+   "synonyms": {
+    "fr": [
+     "corps gras",
+     "matière grasse"
+    ],
+    "en": [
+     "fat"
+    ],
+    "ar": [
+     "دهون"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Les graisses et les huiles, comme le beurre de karité ou l'huile d'arachide.",
+     "en": "Fats and oils, such as shea butter or groundnut oil.",
+     "ar": "الدهون والزيوت، مثل زبدة الشيا أو زيت الفول السوداني."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Famille de molécules organiques peu ou pas solubles dans l'eau, solubles dans les solvants apolaires : triglycérides (esters du glycérol et d'acides gras), phospholipides des membranes, stéroïdes (cholestérol). Ils servent de réserve d'énergie, de constituants des membranes et de messagers chimiques.",
+     "en": "A family of organic molecules that are poorly soluble or insoluble in water and soluble in non-polar solvents: triglycerides (esters of glycerol and fatty acids), membrane phospholipids, steroids (cholesterol). They serve as energy stores, membrane components and chemical messengers.",
+     "ar": "عائلة من الجزيئات العضوية قليلة الذوبان أو غير الذوّابة في الماء، تذوب في المذيبات غير القطبية: ثلاثيات الغليسريد (إسترات الغليسرول والأحماض الدهنية)، والفوسفوليبيدات في الأغشية، والستيرويدات (الكوليسترول). وتُستعمل مخزونًا للطاقة ومكوّنات للأغشية ورسائل كيميائية."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.molecule",
+    "chem.functional-group"
+   ],
+   "related": [
+    "chem.polarity",
+    "chem.protein",
+    "chem.carbohydrate"
+   ],
+   "ateliers": [
+    "chem:lp"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  },
+  {
+   "id": "chem.polymer",
+   "schema": 1,
+   "domain": "organique",
+   "scope": "universel",
+   "terms": {
+    "fr": "Polymère",
+    "en": "Polymer",
+    "ar": "بوليمر"
+   },
+   "synonyms": {
+    "fr": [],
+    "en": [],
+    "ar": [
+     "مبلمر",
+     "متعدّد الوحدات"
+    ]
+   },
+   "levels": {
+    "decouverte": {
+     "fr": "Une très longue molécule faite d'un même petit motif répété des milliers de fois, comme les perles d'un collier. Les plastiques en sont.",
+     "en": "A very long molecule made of one small unit repeated thousands of times, like beads on a necklace. Plastics are polymers.",
+     "ar": "جزيء طويل جدًّا يتكوّن من وحدة صغيرة تتكرّر آلاف المرات، مثل حبّات العقد. والبلاستيك من البوليمرات."
+    },
+    "college": null,
+    "lycee": {
+     "fr": "Macromolécule formée par la répétition d'un grand nombre de motifs, issus de petites molécules appelées monomères. Les polymères peuvent être naturels (cellulose, amidon, protéines, ADN) ou synthétiques (polyéthylène, PVC, nylon).",
+     "en": "A macromolecule formed by the repetition of many units derived from small molecules called monomers. Polymers can be natural (cellulose, starch, proteins, DNA) or synthetic (polyethylene, PVC, nylon).",
+     "ar": "جزيء ضخم يتكوّن بتكرار عدد كبير من الوحدات المشتقّة من جزيئات صغيرة تُسمّى المونومرات. وقد تكون البوليمرات طبيعية (السليلوز، النشا، البروتينات، الحمض النووي) أو اصطناعية (البولي إيثيلين، PVC، النايلون)."
+    },
+    "universite": null,
+    "enseignant": null,
+    "exploration": null
+   },
+   "prerequisites": [
+    "chem.molecule",
+    "chem.covalent-bond"
+   ],
+   "related": [
+    "chem.protein",
+    "chem.carbohydrate"
+   ],
+   "ateliers": [
+    "chem:gl"
+   ],
+   "curricula": {},
+   "sources": [
+    {
+     "ref": "IUPAC, Compendium of Chemical Terminology (Gold Book), goldbook.iupac.org"
+    }
+   ],
+   "license": "Texte original KOTCHAMI",
+   "status": "verif-auto",
+   "version": "0.1.0",
+   "reviews": [],
+   "history": [
+    {
+     "date": "2026-12-14",
+     "by": "Claude (Anthropic)",
+     "version": "0.1.0",
+     "change": {
+      "fr": "Création (rédaction par une IA) : niveaux Découverte et Lycée, en français, anglais et arabe",
+      "en": "Created (written by an AI): Discovery and High school levels, in French, English and Arabic",
+      "ar": "إنشاء (كتبه ذكاء اصطناعي): مستويا الاكتشاف والثانوي، بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "fiche entière",
+      "en": "whole entry",
+      "ar": "البطاقة كاملة"
+     }
+    }
+   ]
+  }
+ ]
+}
