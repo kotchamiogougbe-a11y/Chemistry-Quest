@@ -45,6 +45,44 @@ Ensuite, à chaque livraison dev : remplacer le contenu de `Chemistry-Quest-beta
 
 Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (calculs scientifiques comparés aux valeurs de référence du NIST et du CODATA), puis les contrôles de mise en page et de fonctionnement hors connexion.
 
+## Nouveautés de la version 0.99.29-dev.2 — Universal Experience Update 002 : zoom indépendant et recherche universelle
+
+- **Zoom indépendant de la carte « Les éléments sur Terre »** (défaut constaté) :
+  - avant, la carte n'avait que des vues fixes, et pincer l'écran agrandissait **toute la page** (mesuré : ×4,1, carte inchangée) ;
+  - maintenant, le pincement, Ctrl + molette, le double appui et les boutons − ⌖ + agissent sur **la carte seule**, et la page reste à ×1.
+  - Un doigt fait défiler la page tant que la carte n'est pas agrandie ; une fois agrandie, il la déplace.
+  - Les noms des villes du Niger gardent la même taille à l'écran et apparaissent quand on s'approche du Niger.
+  - Un glissement ne sélectionne pas de pays par erreur.
+  - Moteur pur et testé `engines/camera.js`, réutilisable pour d'autres espaces (cristaux, constructeurs).
+- **KOTCHAMI SEARCH ENGINE 001 — recherche universelle** :
+  - accessible partout : bouton 🔍 dans l'en-tête, **Ctrl + K** (ou Cmd + K), ou la touche « / » ;
+  - elle cherche dans les 118 éléments, les 105 molécules et ions de la bibliothèque, les ateliers du Labo et de la chimie, les outils (passeport, sauvegarde, partage, studio, définitions) et les 9 définitions ;
+  - **formules** : H2O, H₂O, C6H12O6, SO4 2-, SO₄²⁻, SO42-, NH4+, Ca(OH)2 ; **ions** : « Fe3+ » ouvre l'atome de fer avec la charge 3+ ;
+  - **sensible à la casse** pour les symboles et formules : « Co » donne le cobalt, « CO » le monoxyde de carbone ;
+  - **fautes de frappe** tolérées sur les mots, jamais sur les formules : « Tere » trouve « Les éléments sur Terre », « Uranim » l'uranium ;
+  - **multilingue** : « iron » ou « حديد » trouvent le fer depuis l'interface française ;
+  - une formule reconnue mais absente de la bibliothèque est **signalée honnêtement** (par exemple « Xe₂ »). « C6H12O6 » trouve le glucose ; le fructose n'est pas encore dans la bibliothèque ;
+  - recherches récentes gardées sur l'appareil, effaçables ; rien n'est envoyé ;
+  - la recherche d'éléments de l'Explorateur est conservée.
+- Moteur pur et testé `engines/search.js` (sans dépendance, réutilisable par les autres produits KOTCHAMI), 9 groupes de tests ; contrôles `audit/sraudit.js` (tests d'acceptation du cahier, section 19) et `audit/camaudit.js` (zoom), en 3 langues.
+- Référentiel consolidé des exigences : `strategie/REGISTRE-EXIGENCES.md`.
+- **À signaler** :
+  - le document « Universal Interactive Experience 001 » (116 sections) cité par le cahier n'est pas disponible ici ;
+  - le noyau de construction moléculaire continue (priorité n° 1 du cahier) n'est pas commencé : il demande d'abord une étude du constructeur existant ;
+  - les mots-clés de recherche en arabe se limitent pour l'instant aux intitulés.
+
+## Nouveautés de la version 0.99.29-dev.1 — EV-001 : corrections simples et réversibles (Master Update 001)
+
+- **Accessibilité** (Lighthouse mobile : 89 → 96) :
+  - les boutons « Afficher : Protons, Neutrons, Électrons, Orbites » et les autres boutons-pastilles de la scène atomique gardaient le style gris par défaut du navigateur (bordure en relief, contraste de 4,13:1, sous le minimum de 4,5:1). Ils ont maintenant le style de l'application, comme les boutons des sauts de Bohr ;
+  - le titre de la section des liens passe du niveau h3 à h2 (hiérarchie des titres correcte), sans changement visible.
+  - **Non corrigé volontairement** : la taille des 118 cases du tableau sur téléphone (18,5 px, sous les 24 px recommandés). Les agrandir changerait la disposition du tableau : c'est une décision de conception, à prendre avec vous.
+- **Page 404** en français, anglais et arabe (`404.html`, non indexée) : GitHub Pages l'affiche pour toute adresse inexistante, avec un bouton vers l'application.
+- **Plan du site** (`sitemap.xml`) : la date de la page d'accueil est désormais celle du jour de publication (elle restait figée au 2 décembre) ; la page de confidentialité y est ajoutée.
+- **robots.txt** : les moteurs sont priés de ne pas explorer le code source (`/_source/`) ni les notices `.md`. Ce n'est pas une protection : ces fichiers restent publics. La politique pour les robots d'IA n'est **pas** modifiée, en attente de votre décision.
+- **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
+- Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
+
 ## Version stable 0.99.28 (9 décembre 2026)
 
 Elle rassemble les 25 versions de test 0.99.28-dev.1 à dev.25. Le détail de chaque étape est dans les sections « dev » ci-dessous.
@@ -1558,3 +1596,26 @@ Dans la fiche de chaque élément, quand la langue est l'arabe, le nom du décou
 **Transcription phonétique faite selon les mêmes conventions, sans article arabe pour la confirmer** (à faire relire par un arabophone si possible) : Hisinger, Hatchett, Perrier, H. T. Richter, Marinsky, Glendenin, Coryell, Demarçay, Soret, Ida Tacke, Owens, Göhring, R. A. James, L. O. Morgan, S. G. Thompson, K. Street, B. G. Harvey, G. R. Choppin, Sikkeland, Larsh, Latimer, Donets, Zvara, Druin, Münzenberg, S. Hofmann, K. Morita, et les noms des laboratoires.
 
 Note : Wikipédia en arabe n'est pas toujours cohérente d'un article à l'autre (par exemple « كيرشوف » et « كيرشهوف »). Dans ces cas, c'est le titre de l'article consacré à la personne qui a été retenu.
+
+## Constructeur : plusieurs molécules dans le même espace (version 0.99.29-dev.3)
+
+- Choisir une molécule dans la bibliothèque **l'ajoute** à l'espace de travail ; ce qui était déjà construit est gardé. Le bouton « remplacer tout » rétablit l'ancien comportement quand on le souhaite.
+- « Nombre d'exemplaires » permet d'en poser jusqu'à 10 d'un coup (limite de l'appareil : 400 atomes dans l'espace).
+- Le cadre « Espèces dans l'espace de travail » liste ce qui est posé (par exemple « 5 × méthane CH₄ »). Toucher une espèce la sélectionne ; « Dupliquer » et « Retirer » agissent sur elle.
+- Les propriétés (nom, formule, masse, familles, réactions) concernent toujours **l'espèce sélectionnée**, jamais l'ensemble. Des espèces côte à côte forment un mélange : elles ne réagissent pas entre elles.
+- « Tout effacer » demande une confirmation dès qu'il y a plusieurs espèces. « ↶ » annule chaque ajout.
+- Dans la recherche (🔍), un résultat de molécule porte un bouton « ＋ Labo » qui l'ajoute à l'espace sans rien effacer.
+
+## Recherche : pays et « élément au pays » (version 0.99.29-dev.4)
+
+- La recherche (🔍) connaît les 176 pays de la carte. « Niger » ouvre « Les éléments sur Terre » avec le Niger sélectionné et la carte centrée sur lui.
+- Une requête qui nomme un élément de la carte et un pays (« Uranium au Niger », « uranium in Niger », « اليورانيوم في النيجر ») donne en premier un résultat 🗺 qui ouvre la carte sur cet élément, avec ce pays sélectionné et cadré.
+- La carte retrouve son état (élément, comparaison, région, pays) quand on y revient pendant la même visite, et le plein écran ne change rien à ces choix.
+- En arabe, un mot cherché sans article trouve aussi le nom avec article (« حديد » trouve « الحديد »).
+
+## Carte du monde : tous les pays (version 0.99.29-dev.5)
+
+- Tout pays de la carte (173 pays nommés) se trouve par son nom en français, anglais ou arabe, s'ouvre sélectionné et cadré. Un pays en plusieurs morceaux est cadré sur sa partie principale (les États-Unis sans Hawaï, la France sans la Guyane), les archipels restent entiers.
+- En s'approchant, les noms des pays apparaissent partout, à taille lisible.
+- « ⌖ Cadrer sur ce pays » recadre la carte sur le pays sélectionné. On peut s'approcher jusqu'aux plus petits pays de la carte.
+- Les villes ne sont affichées que pour le Niger : ajouter les villes ou capitales des autres pays demande une source de données libre (par exemple Natural Earth, domaine public), à valider.

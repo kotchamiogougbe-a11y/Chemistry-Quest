@@ -1,14 +1,15 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import qrcode from "qrcode-generator";
 import PROT from "./proteins.json";   // protéines réelles (Protein Data Bank, CC0), générées par scratch/pdb/gen.py
-import WORLD from "./world110.json";   // carte du monde (Natural Earth 1:110m, domaine public), projection Natural Earth, générée par scratch/geo/gen.mjs
+import WORLD from "./world110.json";
+import TOWNS from "./world_towns.json";   // capitales et grandes villes : Natural Earth 1:10m Populated Places v5.1.2 (domaine public), générées par scratch/geo/towns.mjs   // carte du monde (Natural Earth 1:110m, domaine public), projection Natural Earth, générée par scratch/geo/gen.mjs
 import { ELDATA, IE1, RVDW, ESTIM, SUBLIM, dataStatus, NO_STD_W } from "./data/elements.js";
 import { valueMeta, successiveIE } from "./data/metadata.js";
 import { EA, EA_S, RCOV } from "./data/extended.js";
 import { H_STRONG } from "./data/hlines.js";
 import { HE2_STRONG } from "./data/helines.js";   // raies fortes de He⁺ (NIST, vérifiées le 8 décembre 2026)   // raies fortes de l'hydrogène, toutes séries (NIST, vérifiées le 8 décembre 2026)
 import { PHASE } from "./data/phase.js";   // points triples et critiques (vérifiés le 8 décembre 2026)   // affinité électronique, rayon covalent (vérifiés le 8 décembre 2026)   // fiche de métadonnées par valeur (origine, confiance, conditions, source, historique)   // données des éléments et leur statut (mesuré, estimé, prédit, modèle)
-import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking, staticScene, lerpScene, ATOM_PALETTES, PALETTE_ORDER, MP_U, MN_U, ME_U, MP_MEV, MN_MEV, ME_MEV, hydrogenLines, matchMeasured, seriesLimit, seriesName, quantumFit, levelPopulationRatio, NUC_MASS_ME, photonWavelength, SALT_ZOOM, ZOOM_SRC, ZOOM_EXP_MIN, ZOOM_EXP_MAX, fitRatio, landmarksAt, focusLandmark, siLength, exploitMetrics, computeExploits, exploitUpdate, EXPLOIT_FAMS } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
+import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking, staticScene, lerpScene, ATOM_PALETTES, PALETTE_ORDER, MP_U, MN_U, ME_U, MP_MEV, MN_MEV, ME_MEV, hydrogenLines, matchMeasured, seriesLimit, seriesName, quantumFit, levelPopulationRatio, NUC_MASS_ME, photonWavelength, SALT_ZOOM, ZOOM_SRC, ZOOM_EXP_MIN, ZOOM_EXP_MAX, fitRatio, landmarksAt, focusLandmark, siLength, camOf, camVB, camZoom, camPan, camScreenToSvg, camUnitsPerPx, camLevel, camFit, pathBox, pathMainBox, buildIndex, search as kSearch, findMentions, molComponents, molComponentOf, molSub, molRemove, molMerge, molDuplicate, molInventory, MOL_MAX_ATOMS, parseFormulaAll, hillOf, exploitMetrics, computeExploits, exploitUpdate, EXPLOIT_FAMS } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
 
 /* =========================================================================
    CHEMISTRY QUEST — Le Constructeur d'Atomes (Module 1 · Royaume de la Matière)
@@ -4173,9 +4174,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "152";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "158";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.28";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.29-dev.6";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -8760,6 +8761,144 @@ function BackupPanel({ lang, onClose }) {
     </div>
   );
 }
+/* ===================== KOTCHAMI SEARCH ENGINE 001 : recherche universelle (moteur dans engines/search.js) =====================
+   Accessible partout (bouton 🔍 de l'en-tête, Ctrl + K, ou « / »). Tout est cherché sur l'appareil, hors connexion.
+   Pour qu'un nouvel atelier soit retrouvé, il suffit de l'ajouter au registre KS_KW (identifiant, destination, mots-clés). */
+const KS_TXT = {
+  fr: { btn: "Rechercher", title: "Rechercher dans Chemistry Quest", ph: "Élément, molécule, formule, atelier…", hint: "Exemples : fer, Fe3+, H2O, C6H12O6, titrage, Niger, uranium au Niger, comparer deux éléments.",
+    none: "Aucun résultat.", recent: "Recherches récentes", clear: "Effacer l'historique", close: "Fermer", local: "Tout est cherché sur cet appareil, même hors connexion ; rien n'est envoyé.",
+    types: { element: "Élément", ion: "Ion", molecule: "Molécule", place: "Atelier", tool: "Outil", def: "Définition", country: "Pays", geo: "Carte des ressources" }, countrySub: "ouvrir la carte mondiale des ressources minérales", geoSub: "{e}, {c} : carte mondiale, pays sélectionné", approx: "orthographe approchée",
+    fNo: "Formule reconnue : {f}. Aucune espèce de la bibliothèque ne lui correspond pour l'instant.", ionOf: "ion de l'élément {e}", n: "{n} résultat(s)" },
+  en: { btn: "Search", title: "Search Chemistry Quest", ph: "Element, molecule, formula, workshop…", hint: "Examples: iron, Fe3+, H2O, C6H12O6, titration, Niger, uranium in Niger, compare two elements.",
+    none: "No results.", recent: "Recent searches", clear: "Clear history", close: "Close", local: "Everything is searched on this device, even offline; nothing is sent.",
+    types: { element: "Element", ion: "Ion", molecule: "Molecule", place: "Workshop", tool: "Tool", def: "Definition", country: "Country", geo: "Resource map" }, countrySub: "open the world map of mineral resources", geoSub: "{e} in {c}: world map, country selected", approx: "close spelling",
+    fNo: "Formula recognised: {f}. No species in the library matches it yet.", ionOf: "ion of {e}", n: "{n} result(s)" },
+  ar: { btn: "بحث", title: "البحث في Chemistry Quest", ph: "عنصر، جزيء، صيغة، ورشة…", hint: "أمثلة: حديد، Fe3+، H2O، C6H12O6، معايرة، النيجر، اليورانيوم في النيجر.",
+    none: "لا توجد نتائج.", recent: "عمليات البحث الأخيرة", clear: "مسح السجلّ", close: "إغلاق", local: "يجري كل البحث على هذا الجهاز، حتى دون اتصال؛ لا يُرسل شيء.",
+    types: { element: "عنصر", ion: "أيون", molecule: "جزيء", place: "ورشة", tool: "أداة", def: "تعريف", country: "دولة", geo: "خريطة الموارد" }, countrySub: "فتح خريطة العالم للموارد المعدنية", geoSub: "{e} في {c}: خريطة العالم، الدولة محدّدة", approx: "تهجئة قريبة",
+    fNo: "صيغة معروفة: {f}. لا يوجد في المكتبة نوع كيميائي يطابقها حاليًا.", ionOf: "أيون العنصر {e}", n: "{n} نتيجة" },
+};
+// registre des destinations : chaque atelier déclare son identifiant, où il mène et ses mots-clés (FR, EN ; l'arabe utilise l'intitulé)
+const KS_KW = {
+  path: ["parcours guidé|questions", "guided path"], atom: ["activités de l'atome|isotopes|ions|identité", "atom activities|isotopes|ions"],
+  table: ["classification|familles|périodes|Mendeleïev", "classification|families|periods"], chem: ["expériences de chimie", "chemistry experiments"],
+  inv: ["Rutherford|Bohr|Geiger|Marsden|histoire de l'atome|vide dans la matière", "Rutherford|Bohr|history of the atom|empty space"],
+  zoom: ["voyage|infiniment petit|quarks|grain de sel|ordres de grandeur|zoom", "journey|very small|quarks|grain of salt|orders of magnitude"],
+  spec: ["spectre|raies|lumière|Balmer|hydrogène|couleur", "spectrum|lines|light|Balmer|hydrogen"],
+  trend: ["électronégativité|rayon atomique|énergie d'ionisation|affinité électronique", "electronegativity|atomic radius|ionisation energy"],
+  cmp: ["comparer deux éléments|comparateur", "compare two elements|comparison"], phase: ["diagramme de phases|fusion|ébullition|point triple|états de la matière", "phase diagram|melting|boiling|triple point"],
+  hist: ["histoire|frise|découverte des éléments|Mendeleïev", "history|timeline|discovery|Mendeleev"],
+  nuc: ["noyau|radioactivité|fission|fusion|réaction en chaîne|demi-vie", "nucleus|radioactivity|fission|fusion|chain reaction|half-life"],
+  mv: ["visionneuse 3D|afficher en 3D|boules et bâtonnets", "3D viewer|show in 3D|ball and stick"], lw: ["Lewis|doublets|liaisons électron par électron", "Lewis|lone pairs|bonds"],
+  vs: ["VSEPR|géométrie|forme des molécules|angles", "VSEPR|geometry|shape|angles"], po: ["polarité|dipôle|électronégativité", "polarity|dipole"],
+  fm: ["forces intermoléculaires|liaison hydrogène|van der Waals", "intermolecular forces|hydrogen bond|van der Waals"],
+  cb: ["carbone asymétrique|chiralité|énantiomères|stéréochimie", "asymmetric carbon|chirality|enantiomers|stereochemistry"],
+  iso: ["isomérie|isomères|cis trans|Z E", "isomerism|isomers|cis trans"], eq: ["équilibrer une équation|équations chimiques|conservation", "balance an equation|chemical equations"],
+  el: ["mécanisme|flèches|électrons dans les réactions", "mechanism|curly arrows|electrons in reactions"], sr: ["énergie de réaction|exothermique|endothermique", "reaction energy|exothermic|endothermic"],
+  th: ["thermodynamique|enthalpie|entropie|énergie libre|Gibbs", "thermodynamics|enthalpy|entropy|Gibbs"], kin: ["cinétique|vitesse de réaction|catalyseur", "kinetics|reaction rate|catalyst"],
+  eqb: ["équilibre chimique|Le Chatelier|constante d'équilibre", "chemical equilibrium|Le Chatelier"], ester: ["ester|estérification|acide et alcool", "ester|esterification"],
+  redox: ["oxydant|réducteur|pile|électrolyse|oxydation", "oxidant|reductant|cell|oxidation"], sol: ["solution|pH|acide|base|concentration|dissolution", "solution|pH|acid|base|concentration"],
+  tit: ["titrage|dosage|équivalence|pH-mètre|burette", "titration|equivalence|burette"], cond: ["température|pression|conditions", "temperature|pressure"],
+  aa: ["acides aminés|peptide|liaison peptidique", "amino acids|peptide|peptide bond"], pr3: ["protéines|structure 3D|PDB", "proteins|3D structure|PDB"],
+  enz: ["enzymes|site actif|catalyse biologique", "enzymes|active site"], met: ["métabolisme|ATP|respiration|énergie du vivant", "metabolism|ATP|respiration"],
+  na: ["ADN|ARN|nucléotides|double hélice", "DNA|RNA|nucleotides|double helix"], lp: ["lipides|membrane|graisses", "lipids|membrane|fats"],
+  gl: ["glucides|sucres|glucose|fructose|amidon", "carbohydrates|sugars|glucose|fructose|starch"], ma: ["médicaments|molécules actives|aspirine|caféine", "drugs|active molecules|aspirin|caffeine"],
+  cy: ["cycle du carbone|cycle de l'azote", "carbon cycle|nitrogen cycle"], geo: ["carte du monde|production minière|ressources naturelles|Niger|Afrique|mines", "world map|mining|natural resources|Africa", "خريطة العالم|التعدين|الموارد الطبيعية|أفريقيا|المناجم"],
+  apl: ["quotidien|traitement de l'eau|engrais|mil|Sahel", "everyday|water treatment|fertiliser"], det: ["enquête|substance inconnue|détective|identifier", "investigation|unknown substance|identify"],
+  explore: ["tableau périodique|atome|explorer", "periodic table|atom|explore"], mol: ["construire une molécule|constructeur|ajouter un méthyle|méthyle|hydroxyle|amino|fragment|groupement|plusieurs molécules|espace de travail", "build a molecule|builder|add a methyl|methyl|hydroxyl|amino|fragment|group|several molecules|workspace", "بناء جزيء|ميثيل|إضافة ميثيل|هيدروكسيل|أمينو|مجموعة|عدة جزيئات|مساحة العمل"],
+  labo: ["laboratoire|expériences", "laboratory|experiments"], defi: ["défis|quiz|jeu", "challenges|quiz|game"],
+  passport: ["exploits|passeport scientifique|progrès", "achievements|science passport|progress"], backup: ["sauvegarde|reprendre|carnet à imprimer|exporter", "backup|restore|printable notebook|export"],
+  share: ["partager|QR code|lien", "share|QR code|link"], studio: ["studio enseignant|séquence|affichage classe|projeter", "teacher studio|sequence|classroom display"],
+  defs: ["définitions|lexique|vocabulaire", "definitions|glossary|vocabulary"],
+};
+const ksKw = (id) => { const k = KS_KW[id] || ["", ""]; return { fr: k[0] ? k[0].split("|") : [], en: k[1] ? k[1].split("|") : [], ar: k[2] ? k[2].split("|") : [] }; };
+const L3 = (f) => ({ fr: f("fr"), en: f("en"), ar: f("ar") });
+function ksEntries(lang3) {   // lang3(lng) : textes de l'interface dans la langue lng
+  const out = [], t = (lng) => lang3(lng);
+  for (let z = 1; z <= 118; z++) { const c = CATS[catOf(z)];
+    out.push({ type: "element", id: z, z, sym: ELEMENTS[z - 1][0], label: L3((l) => NM(z, l)), kw: { fr: [c.l], en: [c.le], ar: [c.la] } }); }
+  for (const e of Object.values(MOLLIB)) out.push({ type: "molecule", id: e.id, hill: hillOf(molCounts(e.m), molCharge(e.m)), f: e.f || molFormula(e.m), label: { fr: e.n.fr, en: e.n.en, ar: e.n.ar }, kw: {} });
+  for (const d of DEFINITIONS) out.push({ type: "def", id: d.id, label: { ...d.term }, kw: {}, def: d.def });
+  const place = (id, label, nav) => out.push({ type: "place", id, label, kw: ksKw(id), nav });
+  place("explore", L3((l) => t(l).explore), { space: "explore" }); place("mol", L3((l) => t(l).spBuild), { space: "mol" });
+  place("labo", L3((l) => t(l).spExp), { space: "labo" }); place("defi", L3((l) => t(l).spDefi), { space: "defi" });
+  for (const w of ["path", "atom", "table", "chem", "inv", "zoom", "spec", "trend", "cmp", "phase", "hist", "nuc"]) place(w, L3((l) => labTitleOf(t(l), l, w)), { space: "labo", lab: { which: w } });
+  for (const g of CHEM_GROUPS) for (const k of g[2]) place(k, L3((l) => chemLabLabels(t(l), l)[k].replace(/^\S+\s/, "")), { space: "labo", lab: { which: "chem", chem: k } });
+  const tool = (id, label) => out.push({ type: "tool", id, label, kw: ksKw(id) });
+  tool("passport", L3((l) => (EX_TXT[l] || EX_TXT.fr).title)); tool("backup", L3((l) => (BK_TXT[l] || BK_TXT.fr).btn)); tool("share", L3((l) => t(l).share));
+  tool("studio", L3((l) => (ST_TXT[l] || ST_TXT.fr).btn)); tool("defs", L3((l) => t(l).defsTitle));
+  for (const c of WORLD.c) if (c[0]) out.push({ type: "country", id: c[0], label: { fr: c[1], en: c[2], ar: c[3] }, kw: { fr: ["pays"], en: ["country"], ar: ["دولة", "بلد"] } });
+  return out;
+}
+const KS_RECENT = "cq:search:recent";
+const ksRecent = () => { try { const a = JSON.parse(localStorage.getItem(KS_RECENT) || "[]"); return Array.isArray(a) ? a.filter((x) => typeof x === "string").slice(0, 8) : []; } catch (e) { return []; } };
+const KS_ICON = { element: "⚛", ion: "±", molecule: "⬡", place: "🧪", tool: "🛠", def: "📖", country: "🌍", geo: "🗺" };
+const KS_ORDER = { geo: -1, ion: 0, element: 1, molecule: 2, country: 2.5, place: 3, tool: 4, def: 5 };
+// « Uranium au Niger » : un élément de la carte des ressources et un pays dans la même requête
+const KS_GEO_EL = () => GW_Z.map((z) => ({ id: z, names: [NM(z, "fr"), NM(z, "en"), NM(z, "ar")] }));
+const KS_GEO_CO = () => WORLD.c.filter((c) => c[0]).map((c) => ({ id: c[0], names: [c[1], c[2], c[3]] }));
+const geoNav = (sub) => ({ space: "labo", lab: { which: "chem", chem: "geo", sub: { ...sub, fit: 1 } } });
+function SearchPanel({ lang, L3T, onClose, onNav, onTool }) {
+  const T = KS_TXT[lang] || KS_TXT.fr, inp = useRef(null);
+  const [q, setQ] = useState(""), [act, setAct] = useState(0), [rec, setRec] = useState(ksRecent);
+  const ix = useMemo(() => buildIndex(ksEntries(L3T)), []);
+  const SYMS = useMemo(() => new Set(ELEMENTS.map((e) => e[0])), []);
+  const GEO = useMemo(() => ({ el: KS_GEO_EL(), co: KS_GEO_CO() }), []);
+  const res = useMemo(() => {
+    if (!q.trim()) return { list: [], fNo: null };
+    const list = kSearch(ix, q, lang, { symbols: SYMS, limit: 30, typeOrder: KS_ORDER }), fs = parseFormulaAll(q, SYMS);
+    // ion monoatomique (« Fe3+ », « Cl- ») : ouvre l'atome avec cette charge, si elle est possible pour l'élément
+    for (const f of fs) { const ks = Object.keys(f.counts); if (ks.length === 1 && f.counts[ks[0]] === 1 && f.charge) { const z = ELEMENTS.findIndex((e) => e[0] === ks[0]) + 1, b = chargeBounds(z);
+      if (z && f.charge >= b.min && f.charge <= b.max) { list.unshift({ e: { type: "ion", id: f.pretty, z, q: f.charge, label: { fr: f.pretty, en: f.pretty, ar: f.pretty } }, score: 101, why: "formula" }); break; } } }
+    { const me = findMentions(q, GEO.el), mc = findMentions(q, GEO.co);
+      if (me.length && mc.length) { const z = me[0].id, a2 = mc[0].id, c = WORLD.c.find((x) => x[0] === a2);
+        list.unshift({ e: { type: "geo", id: z + "@" + a2, z, a2, label: { fr: NM(z, "fr") + " · " + c[1], en: NM(z, "en") + " · " + c[2], ar: NM(z, "ar") + " · " + c[3] } }, score: 102, why: "mention" }); } }
+    const fNo = fs.length && !list.some((r) => r.why === "formula") && /\d|[+-]$|[A-Z].*[A-Z]/.test(q) ? fs[0].pretty : null;
+    return { list: list.slice(0, 24), fNo };
+  }, [q, lang]);
+  useEffect(() => { setAct(0); }, [q]);
+  useEffect(() => { setTimeout(() => inp.current && inp.current.focus(), 30); const k = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
+  const remember = () => { const v = q.trim(); if (!v) return; const a = [v, ...ksRecent().filter((x) => x !== v)].slice(0, 8); try { localStorage.setItem(KS_RECENT, JSON.stringify(a)); } catch (e) {} };
+  const open = (r) => { remember(); const e = r.e;
+    if (e.type === "element") onNav({ space: "explore", z: e.z }); else if (e.type === "ion") onNav({ space: "explore", z: e.z, q: e.q });
+    else if (e.type === "molecule") onNav({ space: "mol", mol: e.id }); else if (e.type === "place") onNav(e.nav); else if (e.type === "tool") onTool(e.id);
+    else if (e.type === "country") onNav(geoNav({ sel: e.id })); else if (e.type === "geo") onNav(geoNav({ z: e.z, sel: e.a2 })); };
+  const name = (e) => e.label[lang] || e.label.fr || e.label.en;
+  const sub = (r) => { const e = r.e;
+    if (e.type === "element") return "Z = " + e.z + " · " + e.sym + " · " + (CATS[catOf(e.z)][lang === "en" ? "le" : lang === "ar" ? "la" : "l"]);
+    if (e.type === "ion") return T.ionOf.replace("{e}", NM(e.z, lang));
+    if (e.type === "country") return T.countrySub;
+    if (e.type === "geo") { const c = WORLD.c.find((x) => x[0] === e.a2); return T.geoSub.replace("{e}", NM(e.z, lang)).replace("{c}", c ? c[lang === "en" ? 2 : lang === "ar" ? 3 : 1] : e.a2); }
+    if (e.type === "molecule") return e.f; if (e.type === "def") return e.def[lang] || e.def.fr; return ""; };
+  const key = (e) => { if (e.key === "ArrowDown") { e.preventDefault(); setAct((a) => Math.min(a + 1, res.list.length - 1)); } if (e.key === "ArrowUp") { e.preventDefault(); setAct((a) => Math.max(a - 1, 0)); }
+    if (e.key === "Enter" && res.list[act] && res.list[act].e.type !== "def") open(res.list[act]); };
+  return (
+    <div className="cq-modal cq-sr-modal" onClick={onClose}>
+      <div className="cq-modal-card cq-sr-card" role="dialog" aria-modal="true" aria-label={T.title} onClick={(e) => e.stopPropagation()}>
+        <div className="cq-sr-bar"><span aria-hidden="true">🔍</span>
+          <input ref={inp} className="cq-sr-in" type="search" value={q} onChange={(e) => setQ(e.target.value)} onKeyDown={key} placeholder={T.ph} aria-label={T.title}
+            role="combobox" aria-expanded={res.list.length > 0} aria-controls="cq-sr-list" aria-activedescendant={res.list[act] ? "cq-sr-" + act : undefined} autoComplete="off" spellCheck="false" />
+          <button type="button" className="cq-anim-btn" onClick={onClose} aria-label={T.close}>✕</button></div>
+        {!q.trim() && <div className="cq-sr-empty"><p className="cq-nrg-src">{T.hint}</p>
+          {rec.length > 0 && <><p className="cq-orb-lab">{T.recent}</p><div className="cq-rx-row">{rec.map((x) => <button key={x} type="button" className="cq-link-chip" onClick={() => setQ(x)}>{x}</button>)}
+            <button type="button" className="cq-link-chip" onClick={() => { try { localStorage.removeItem(KS_RECENT); } catch (e) {} setRec([]); }}>✕ {T.clear}</button></div></>}</div>}
+        {res.fNo && <p className="cq-nrg-src cq-sr-fno">{T.fNo.replace("{f}", res.fNo)}</p>}
+        {q.trim() && <p className="cq-sr-n" aria-live="polite">{res.list.length ? T.n.replace("{n}", res.list.length) : T.none}</p>}
+        <ul id="cq-sr-list" className="cq-sr-list" role="listbox" aria-label={T.title}>
+          {res.list.map((r, i) => <li key={r.e.type + r.e.id} id={"cq-sr-" + i} role="option" aria-selected={i === act}>
+            {r.e.type === "def" ? <div className={"cq-sr-item cq-sr-def" + (i === act ? " on" : "")}><span className="cq-sr-ic" aria-hidden="true">{KS_ICON.def}</span><span className="cq-sr-txt"><b>{name(r.e)}</b> <i className="cq-sr-ty">{T.types.def}</i><span className="cq-sr-sub">{sub(r)}</span></span></div>
+              : <div className="cq-sr-row"><button type="button" className={"cq-sr-item" + (i === act ? " on" : "")} onClick={() => open(r)} onMouseEnter={() => setAct(i)}>
+                <span className="cq-sr-ic" aria-hidden="true">{r.e.type === "element" || r.e.type === "ion" ? <b dir="ltr">{r.e.type === "ion" ? r.e.id : r.e.sym}</b> : KS_ICON[r.e.type]}</span>
+                <span className="cq-sr-txt"><b dir={r.e.type === "ion" ? "ltr" : undefined}>{name(r.e)}</b> <i className="cq-sr-ty">{T.types[r.e.type]}{r.why === "fuzzy" ? " · " + T.approx : ""}</i>
+                  {sub(r) && <span className="cq-sr-sub" dir={r.e.type === "molecule" ? "ltr" : undefined}>{sub(r)}</span>}</span></button>
+                {r.e.type === "molecule" && <button type="button" className="cq-link-chip cq-sr-add" title={(WS_TXT[lang] || WS_TXT.fr).addLabT} aria-label={(WS_TXT[lang] || WS_TXT.fr).addLabT + " : " + name(r.e)}
+                  onClick={() => { remember(); onNav({ space: "mol", mol: { add: r.e.id } }); }}>{(WS_TXT[lang] || WS_TXT.fr).addLab}</button>}</div>}</li>)}
+        </ul>
+        <p className="cq-nrg-src cq-sr-local">{T.local}</p>
+      </div>
+    </div>
+  );
+}
 /* ===================== Passeport scientifique : les exploits (gardés sur l'appareil, calculés à partir des données existantes) ===================== */
 const EX_TXT = {
   fr: { btn: "Passeport", title: "Passeport scientifique", close: "Fermer",
@@ -8925,7 +9064,7 @@ const GW_TXT = {
     others: "Autres pays, non détaillés par la source", rank: "Classement des producteurs", share: "de la production mondiale", est: "estimation", src: "Source", lic: { pd: "domaine public", cite: "chiffres cités avec leur source" },
     sel: "Touche un pays sur la carte ou dans le classement.", prod: "Production minière", world: "Production mondiale", wNote: "producteur, mais la source ne publie pas le chiffre", noC: "Aucun chiffre pour ce pays dans nos sources (niveau D).",
     pendT: "Signalé, en attente de vérification : la source doit être vérifiée avant d'afficher ce pays comme gisement.", lvlL: "Niveau",
-    u: { t: "t", kt: "milliers de t", tU: "t d'uranium", kg: "kg" }, mapSrc: "Fond de carte : Natural Earth (domaine public).",
+    u: { t: "t", kt: "milliers de t", tU: "t d'uranium", kg: "kg" }, mapSrc: "Fond de carte, capitales et villes : Natural Earth (domaine public).",
     what: { 3: "lithium contenu dans les minerais et les saumures", 13: "bauxite, le minerai de l'aluminium", 15: "roche phosphatée, matière première des engrais", 25: "manganèse contenu", 26: "fer contenu dans le minerai", 27: "cobalt contenu", 28: "nickel contenu", 29: "cuivre contenu", 30: "zinc contenu", 47: "argent contenu", 79: "or contenu", 92: "uranium contenu" },
     note: { 3: "On l'extrait de roches (spodumène, surtout en Australie) ou de saumures de déserts salés (Chili, Argentine).", 13: "La carte montre le minerai. L'aluminium métal est produit ensuite, souvent loin des mines, avec beaucoup d'électricité.",
       15: "Le Maroc possède de loin les plus grandes réserves de phosphate du monde.", 25: "Indispensable à l'acier ; l'Afrique du Sud et le Gabon en produisent plus de la moitié.", 26: "Le fer est l'un des éléments les plus abondants de la croûte terrestre.",
@@ -8942,7 +9081,7 @@ const GW_TXT = {
     others: "Other countries, not detailed by the source", rank: "Producer ranking", share: "of world production", est: "estimate", src: "Source", lic: { pd: "public domain", cite: "figures cited with their source" },
     sel: "Tap a country on the map or in the ranking.", prod: "Mine production", world: "World production", wNote: "producer, but the source does not publish the figure", noC: "No figure for this country in our sources (level D).",
     pendT: "Reported, awaiting verification: the source must be checked before showing this country as a deposit.", lvlL: "Level",
-    u: { t: "t", kt: "thousand t", tU: "t of uranium", kg: "kg" }, mapSrc: "Base map: Natural Earth (public domain).",
+    u: { t: "t", kt: "thousand t", tU: "t of uranium", kg: "kg" }, mapSrc: "Base map, capitals and cities: Natural Earth (public domain).",
     what: { 3: "lithium contained in ores and brines", 13: "bauxite, the ore of aluminium", 15: "phosphate rock, raw material for fertilisers", 25: "manganese content", 26: "iron content of the ore", 27: "cobalt content", 28: "nickel content", 29: "copper content", 30: "zinc content", 47: "silver content", 79: "gold content", 92: "uranium content" },
     note: { 3: "It is extracted from rocks (spodumene, mainly in Australia) or from salt-desert brines (Chile, Argentina).", 13: "The map shows the ore. Aluminium metal is made afterwards, often far from the mines, using a lot of electricity.",
       15: "Morocco has by far the largest phosphate reserves in the world.", 25: "Essential for steel; South Africa and Gabon produce more than half of it.", 26: "Iron is one of the most abundant elements in the Earth's crust.",
@@ -8959,7 +9098,7 @@ const GW_TXT = {
     others: "بلدان أخرى لا يفصّلها المصدر", rank: "ترتيب المنتجين", share: "من الإنتاج العالمي", est: "تقدير", src: "المصدر", lic: { pd: "ملك عام", cite: "أرقام مذكورة مع مصدرها" },
     sel: "المس بلدًا على الخريطة أو في الترتيب.", prod: "الإنتاج المنجمي", world: "الإنتاج العالمي", wNote: "منتِج، لكن المصدر لا ينشر الرقم", noC: "لا رقم لهذا البلد في مصادرنا (المستوى D).",
     pendT: "مُبلَّغ عنه، بانتظار التحقّق: يجب التحقّق من المصدر قبل عرض هذا البلد كمكمن.", lvlL: "المستوى",
-    u: { t: "طن", kt: "ألف طن", tU: "طن يورانيوم", kg: "كغ" }, mapSrc: "الخريطة الأساسية: Natural Earth (ملك عام).",
+    u: { t: "طن", kt: "ألف طن", tU: "طن يورانيوم", kg: "كغ" }, mapSrc: "الخريطة الأساسية والعواصم والمدن: Natural Earth (ملك عام).",
     what: { 3: "الليثيوم في الخامات والمحاليل الملحية", 13: "البوكسيت، خام الألومنيوم", 15: "صخر الفوسفات، المادة الأولية للأسمدة", 25: "محتوى المنغنيز", 26: "محتوى الحديد في الخام", 27: "محتوى الكوبالت", 28: "محتوى النيكل", 29: "محتوى النحاس", 30: "محتوى الزنك", 47: "محتوى الفضة", 79: "محتوى الذهب", 92: "محتوى اليورانيوم" },
     note: { 3: "يُستخرج من الصخور (السبودومين، خاصة في أستراليا) أو من محاليل الصحارى الملحية (تشيلي، الأرجنتين).", 13: "تُظهر الخريطة الخام. أمّا معدن الألومنيوم فيُنتَج لاحقًا، غالبًا بعيدًا عن المناجم، بكثير من الكهرباء.",
       15: "يملك المغرب أكبر احتياطيات الفوسفات في العالم بفارق كبير.", 25: "لا غنى عنه للفولاذ؛ تنتج جنوب أفريقيا والغابون أكثر من نصفه.", 26: "الحديد من أوفر العناصر في القشرة الأرضية.",
@@ -8972,10 +9111,99 @@ const gwCls = (z, a2) => { const G = GW[z]; if (!G) return "none"; const v = G.p
   if (v !== undefined) { if (v === "W") return "w"; const s = v / G.w; return s >= 0.2 ? "s4" : s >= 0.05 ? "s3" : s >= 0.01 ? "s2" : "s1"; }
   return G.x && G.x[a2] ? G.x[a2].st : "none"; };
 const GW_Z = Object.keys(GW).map(Number);
+/* ===================== Caméra indépendante d'un dessin SVG (KOTCHAMI : carte, puis autres espaces) =====================
+   Pincer, Ctrl + molette, double appui ou boutons : seule la vue du dessin change, jamais la taille de l'interface.
+   Un doigt fait défiler la page tant que la vue n'est pas agrandie ; une fois agrandie, il déplace la vue. */
+const CAM_TXT = {
+  fr: { zin: "Zoomer", zout: "Dézoomer", fit: "Revenir à la vue de départ", help: "Pince à deux doigts, touche deux fois ou Ctrl + molette pour zoomer ; fais glisser pour te déplacer." },
+  en: { zin: "Zoom in", zout: "Zoom out", fit: "Back to the starting view", help: "Pinch with two fingers, double-tap or Ctrl + wheel to zoom; drag to move around." },
+  ar: { zin: "تكبير", zout: "تصغير", fit: "العودة إلى العرض الأول", help: "قرّب بإصبعين أو المس مرّتين أو استعمل Ctrl مع عجلة الفأرة للتكبير؛ اسحب للتنقّل." },
+};
+function useSvgCamera(baseVb, lim) {
+  const svg = useRef(null), base = useMemo(() => camOf(baseVb), [baseVb.join(" ")]);
+  const [cam, setCam] = useState(base), C = useRef(base), G = useRef({ ptrs: new Map(), pinch: null, drag: null, moved: false, lastTap: 0 });
+  const set = (c) => { C.current = c; setCam(c); };
+  useEffect(() => { set(base); }, [base]);
+  const rect = () => svg.current.getBoundingClientRect();
+  const at = (e) => { const r = rect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const zoomScreen = (f, sx, sy) => { const r = rect(), [px, py] = camScreenToSvg(C.current, r, sx, sy); set(camZoom(C.current, f, px, py, lim)); };
+  const zoomBtn = (f) => { const c = C.current; set(camZoom(c, f, c.x + c.w / 2, c.y + c.h / 2, lim)); };
+  const zoomed = camLevel(cam, base) > 1.02 || Math.abs(cam.x - base.x) > base.w * 0.01 || Math.abs(cam.y - base.y) > base.h * 0.01;
+  const down = (e) => { const g = G.current; g.ptrs.set(e.pointerId, at(e));
+    if (g.ptrs.size === 2) { const [a, b] = [...g.ptrs.values()]; g.pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], c: C.current }; g.drag = null; g.moved = true; }
+    else if (g.ptrs.size === 1) { g.drag = { p: at(e), c: C.current }; g.moved = false; } };
+  const move = (e) => { const g = G.current; if (!g.ptrs.has(e.pointerId)) return; g.ptrs.set(e.pointerId, at(e)); const r = rect();
+    if (g.pinch && g.ptrs.size >= 2) { const [a, b] = [...g.ptrs.values()], P = g.pinch, d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      const [px, py] = camScreenToSvg(P.c, r, P.m[0], P.m[1]), z = camZoom(P.c, d / P.d, px, py, lim), u = camUnitsPerPx(z, r);
+      set(camPan(z, -(m[0] - P.m[0]) * u, -(m[1] - P.m[1]) * u, lim)); e.preventDefault(); return; }
+    if (g.drag && (zoomed || e.pointerType === "mouse")) { const [x, y] = at(e), dx = x - g.drag.p[0], dy = y - g.drag.p[1]; if (!g.moved && Math.hypot(dx, dy) < 7) return;
+      g.moved = true; const u = camUnitsPerPx(g.drag.c, r); set(camPan(g.drag.c, -dx * u, -dy * u, lim)); } };
+  const up = (e) => { const g = G.current, p = g.ptrs.get(e.pointerId); g.ptrs.delete(e.pointerId); if (g.ptrs.size < 2) g.pinch = null;
+    if (g.ptrs.size === 0) { g.drag = null;
+      if (!g.moved && p && e.type === "pointerup") { const now = Date.now(); if (now - g.lastTap < 320) { g.lastTap = 0; if (camLevel(C.current, base) > 3.5) set(base); else zoomScreen(2.2, p[0], p[1]); } else g.lastTap = now; }
+      setTimeout(() => { g.moved = false; }, 0); } };
+  const clickCap = (e) => { if (G.current.moved) { e.stopPropagation(); e.preventDefault(); } };
+  useEffect(() => { const el = svg.current; if (!el) return;
+    const wheel = (e) => { if (!e.ctrlKey) return; e.preventDefault(); const [x, y] = at(e); zoomScreen(Math.exp(-e.deltaY * 0.01), x, y); };
+    el.addEventListener("wheel", wheel, { passive: false }); return () => el.removeEventListener("wheel", wheel); }, []);
+  const props = { ref: svg, viewBox: camVB(cam), onPointerDown: down, onPointerMove: move, onPointerUp: up, onPointerCancel: up, onClickCapture: clickCap,
+    style: { touchAction: zoomed ? "none" : "pan-y", cursor: zoomed ? "grab" : undefined } };
+  return { cam, base, props, zoomed, zoomIn: () => zoomBtn(1.6), zoomOut: () => zoomBtn(1 / 1.6), reset: () => set(base), scale: cam.w / base.w,
+    fit: (b) => set(camFit(b, base.h / base.w, lim, 0.2)) };
+}
+function CamTools({ lang, k }) {
+  const T = CAM_TXT[lang] || CAM_TXT.fr;
+  return <div className="cq-pt-tools cq-cam-tools">
+    <button type="button" className="cq-zoom-btn" onClick={k.zoomOut} disabled={!k.zoomed} aria-label={T.zout}>−</button>
+    <button type="button" className="cq-zoom-btn" onClick={k.reset} disabled={!k.zoomed} aria-label={T.fit} title={T.fit}>⌖</button>
+    <button type="button" className="cq-zoom-btn" onClick={k.zoomIn} aria-label={T.zin}>+</button>
+    <span className="cq-pt-help">{T.help}</span></div>;
+}
+// la carte retrouve son élément, sa comparaison, sa région et son pays quand on y revient pendant la session
+const GEO_ST = "cq:geo:st";
+// boîte principale de chaque pays (territoires lointains écartés), calculée une fois : cadrage et noms sur la carte
+let GEO_BOX = null;
+const geoBoxes = () => GEO_BOX || (GEO_BOX = new Map(WORLD.c.filter((c) => c[0]).map((c) => [c[0], pathMainBox(c[4])])));
+const GEO_TXT = { fr: { fit: "⌖ Cadrer sur ce pays", names: "Noms des pays" }, en: { fit: "⌖ Zoom to this country", names: "Country names" }, ar: { fit: "⌖ التركيز على هذه الدولة", names: "أسماء الدول" } };
+const geoSaved = () => { try { const s = JSON.parse(sessionStorage.getItem(GEO_ST) || "null"); return s && typeof s === "object" ? s : null; } catch (e) { return null; } };
 function GeoLab({ lang, init }) {
   const X = GW_TXT[lang] || GW_TXT.fr, cl = lang === "fr" ? " :" : ":", nf = (v) => (typeof v === "number" ? v.toLocaleString(lang === "fr" ? "fr-FR" : "en-US") : v);
-  const [z, setZ] = useState(GW[+init] ? +init : 92), [z2, setZ2] = useState(0), [view, setView] = useState(GW[+init] ? "world" : "world"), [sel, setSel] = useState(null);
+  const I = useMemo(() => { const o = init && typeof init === "object" ? init : GW[+init] ? { z: +init } : null, s = geoSaved() || {};
+    const isC = (a2) => a2 && WORLD.c.some((c) => c[0] === a2);
+    if (!o) return { z: GW[s.z] ? s.z : 92, z2: GW[s.z2] && s.z2 !== s.z ? s.z2 : 0, view: WORLD.v[s.view] ? s.view : "world", sel: isC(s.sel) ? s.sel : null, fit: 0 };
+    return { z: GW[o.z] ? o.z : GW[s.z] ? s.z : 92, z2: 0, view: "world", sel: isC(o.sel) ? o.sel : null, fit: o.fit && isC(o.sel) ? 1 : 0 }; }, []);
+  const [z, setZ] = useState(I.z), [z2, setZ2] = useState(I.z2), [view, setView] = useState(I.view), [sel, setSel] = useState(I.sel);
+  useEffect(() => { try { sessionStorage.setItem(GEO_ST, JSON.stringify({ z, z2, view, sel })); } catch (e) {} }, [z, z2, view, sel]);
   const G = GW[z], S = GW_SRC[G.s], vb = WORLD.v[view];
+  // zoom jusqu'aux plus petits pays de la carte (le Rwanda, le Burundi…), dans toutes les régions
+  const camLim = useMemo(() => ({ bounds: camOf(WORLD.v.world), minW: 8, maxW: Math.min(WORLD.v.world[2], vb[2] * 6) }), [view]);
+  const K = useSvgCamera(vb, camLim);
+  const fitTo = (a2) => { const b = geoBoxes().get(a2); if (b) K.fit(b); };
+  useEffect(() => { if (I.fit) fitTo(I.sel); }, []);
+  const GT = GEO_TXT[lang] || GEO_TXT.fr;
+  // noms des pays quand on s'approche : taille constante à l'écran, seulement s'ils tiennent dans le pays et ne se chevauchent pas
+  const labels = useMemo(() => { const c = K.cam, out = []; out.towns = []; if (c.w > 650) return out;
+    const el = K.props.ref.current, px = (el && el.getBoundingClientRect().width) || 640, fs = Math.max(0.022 * c.w, (11.5 * c.w) / px), kept = [], col = lang === "ar" ? 0.62 : 0.56;
+    const li = lang === "en" ? 2 : lang === "ar" ? 3 : 1, nm = new Map(WORLD.c.map((x) => [x[0], x[li]]));
+    const hit = (u) => kept.some((q) => u.x < q.x + q.w && q.x < u.x + u.w && u.y < q.y + q.h && q.y < u.y + u.h);
+    const inView = (r) => r.x >= c.x && r.x + r.w <= c.x + c.w && r.y >= c.y && r.y + r.h <= c.y + c.h;
+    const country = ([a2, b]) => { const t = nm.get(a2) || a2, tw = t.length * fs * col;
+      // le pays sélectionné cède la place à sa capitale : son nom descend ou monte d'une ligne si besoin
+      for (const dy of a2 === sel ? [0, 1.5, -1.5, 3, -3] : [0]) { const y = b.cy + dy * fs, r = { x: b.cx - tw / 2, y: y - fs * 0.6, w: tw, h: fs * 1.2 };
+        if (a2 !== sel && (tw > b.w * 1.1 || !inView(r))) return; if (hit(r)) continue; kept.push(r); out.push({ a2, t, x: b.cx, y, fs }); return; } };
+    // villes : capitales dès qu'on s'approche, puis grandes villes, puis les autres ; point et nom jamais en chevauchement ni coupés
+    const tw0 = c.w < 140 ? 4 : c.w < 260 ? 3 : c.w < 500 ? 0 : -1, ti = lang === "en" ? 5 : lang === "ar" ? 6 : 4, tfs = fs * 0.88;
+    const town = (T) => { const [, rk, x, y] = T; if (x < c.x || x > c.x + c.w || y < c.y || y > c.y + c.h) return;
+      const t = T[ti], tw = t.length * tfs * col, r = { x: x + tfs * 0.45, y: y - tfs * 0.65, w: tw, h: tfs * 1.3 }, dot = { x: x - tfs * 0.3, y: y - tfs * 0.3, w: tfs * 0.6, h: tfs * 0.6 };
+      if (!inView(r) || hit(r) || hit(dot)) return; kept.push(r, dot); out.towns.push({ k: T[0] + t, t, x, y, fs: tfs, cap: rk === 0 }); };
+    const boxes = [...geoBoxes()].filter(([, b]) => b && b.cx > c.x && b.cx < c.x + c.w && b.cy > c.y && b.cy < c.y + c.h).sort((a, b) => b[1].w * b[1].h - a[1].w * a[1].h);
+    // ordre de priorité : la capitale du pays sélectionné, ce pays, les autres capitales, les autres pays, les autres villes
+    if (tw0 >= 0) for (const T of TOWNS) if (T[1] === 0 && T[0] === sel) town(T);
+    const sb = boxes.find(([a2]) => a2 === sel); if (sb) country(sb);
+    if (tw0 >= 0) for (const T of TOWNS) if (T[1] === 0 && T[0] !== sel) town(T);
+    for (const b of boxes) if (b[0] !== sel) country(b);
+    for (const T of TOWNS) { if (T[1] > tw0) break; if (T[1] > 0) town(T); }
+    return out; }, [K.cam, lang, sel]);
   const name = (a2) => { const c = WORLD.c.find((x) => x[0] === a2); return c ? c[lang === "en" ? 2 : lang === "ar" ? 3 : 1] : a2; };
   const cls = (a2) => { if (!z2) return gwCls(z, a2); const a = gwCls(z, a2), b = gwCls(z2, a2), ha = /^(s|w|doc)/.test(a), hb = /^(s|w|doc)/.test(b); return ha && hb ? "cb" : ha ? "c1" : hb ? "c2" : "none"; };
   const ranked = Object.entries(G.p).filter(([, v]) => typeof v === "number").sort((a, b) => b[1] - a[1]), sum = ranked.reduce((s, [, v]) => s + v, 0);
@@ -9001,16 +9229,19 @@ function GeoLab({ lang, init }) {
       <div className="cq-rx-row cq-wi-btns">{GW_Z.map((k) => <button key={k} type="button" className={"cq-orb-btn" + (z === k ? " on" : "")} aria-pressed={z === k} onClick={() => { setZ(k); if (z2 === k) setZ2(0); }}><b dir="ltr">{ELEMENTS[k - 1][0]}</b> {NM(k, lang)}</button>)}</div>
       <label className="cq-po-rot"><span>{X.cmp}</span><select value={z2} onChange={(e) => setZ2(+e.target.value)} aria-label={X.cmp}><option value={0}>{X.none}</option>{GW_Z.filter((k) => k !== z).map((k) => <option key={k} value={k}>{ELEMENTS[k - 1][0]} · {NM(k, lang)}</option>)}</select></label>
       <div className="cq-rx-row cq-wi-btns">{Object.keys(WORLD.v).map((k) => <button key={k} type="button" className={"cq-orb-btn" + (view === k ? " on" : "")} aria-pressed={view === k} onClick={() => setView(k)}>{X.views[k]}</button>)}</div>
-      <svg viewBox={vb.join(" ")} className="cq-gw-svg" role="img" aria-label={X.tab + " · " + elN(z)} dir="ltr">
-        <rect x={vb[0] - 50} y={vb[1] - 50} width={vb[2] + 100} height={vb[3] + 100} fill="#0a1734" />
+      <CamTools lang={lang} k={K} />
+      <svg {...K.props} className="cq-gw-svg" role="img" aria-label={X.tab + " · " + elN(z)} dir="ltr">
+        <rect x={WORLD.v.world[0] - 600} y={WORLD.v.world[1] - 600} width={WORLD.v.world[2] + 1200} height={WORLD.v.world[3] + 1200} fill="#0a1734" />
         {WORLD.c.map(([a2, , , , d], i) => { const c = a2 ? cls(a2) : "none";
           return <path key={a2 || "x" + i} d={d} fill={GW_COL[c]} className={"cq-gw-c" + (c === "pend" ? " pend" : "") + (sel === a2 ? " sel" : "") + (a2 === "NE" ? " ne" : "")} onClick={a2 ? () => setSel(a2) : undefined}>
             <title>{a2 ? name(a2) : ""}</title></path>; })}
-        {sel && (() => { const c = WORLD.c.find((x) => x[0] === sel); return c ? <path d={c[4]} className="cq-gw-hl" /> : null; })()}
-        {view === "niger" && WORLD.t.map(([n, x, y]) => <g key={n} className="cq-gw-town"><circle cx={x} cy={y} r="0.45" /><text x={x + 0.8} y={y + 0.5} fontSize="1.6">{n}</text></g>)}
+        {sel && (() => { const c = WORLD.c.find((x) => x[0] === sel); return c ? <path d={c[4]} className="cq-gw-hl" style={{ stroke: "#fff" }} /> : null; })()}
+        <g className="cq-gw-cities" aria-hidden="true">{(labels.towns || []).map((l) => <g key={l.k} className={l.cap ? "cap" : ""}><circle cx={l.x} cy={l.y} r={l.fs * (l.cap ? 0.3 : 0.22)} style={{ strokeWidth: l.fs * 0.1, fill: l.cap ? "#0a1734" : "#e9eefb", stroke: l.cap ? "#e9eefb" : "#0a1734" }} /><text x={l.x + l.fs * 0.45} y={l.y} fontSize={l.fs} dominantBaseline="middle" style={{ strokeWidth: 0.3 * l.fs, fill: "#e9eefb", stroke: "#0a1734" }}>{l.t}</text></g>)}</g>
+        <g className="cq-gw-names" aria-hidden="true">{labels.map((l) => <text key={l.a2} x={l.x} y={l.y} fontSize={l.fs} textAnchor="middle" dominantBaseline="middle" className={l.a2 === sel ? "on" : ""} style={{ strokeWidth: 0.3 * l.fs, fill: l.a2 === sel ? "#E8C778" : "#ffffffd9", stroke: "#0a1734" }}>{l.t}</text>)}</g>
+        {(view === "niger" || K.cam.w < 90) && WORLD.t.map(([n, x, y]) => { const k = K.cam.w / 50; return <g key={n} className="cq-gw-town"><circle cx={x} cy={y} r={0.45 * k} style={{ fill: "#fff" }} /><text x={x + 0.8 * k} y={y + 0.5 * k} fontSize={1.6 * k} style={{ strokeWidth: 0.35 * k, fill: "#fff", stroke: "#0a1734" }}>{n}</text></g>; })}
       </svg>
       <div className="cq-gw-leg">{legend.map(([k, t]) => <span key={k}><i style={{ background: GW_COL[k] }} className={k === "pend" ? "pend" : ""} />{t}</span>)}</div>
-      <div className="cq-mv-info" aria-live="polite">{sel ? <><p><b>{name(sel)}</b></p>{info(z, sel)}{z2 ? info(z2, sel) : null}</> : <p>{X.sel}</p>}</div>
+      <div className="cq-mv-info" aria-live="polite">{sel ? <><p><b>{name(sel)}</b> <button type="button" className="cq-link-chip cq-gw-fit" onClick={() => fitTo(sel)}>{GT.fit}</button></p>{info(z, sel)}{z2 ? info(z2, sel) : null}</> : <p>{X.sel}</p>}</div>
       <p className="cq-nz-txt"><b>{elN(z)}{cl}</b> {X.what[z]}. {X.note[z]}</p>
       <p className="cq-orb-lab">{X.rank} · {X.world}{cl} <b dir="ltr">{nf(G.w)} {X.u[G.u]}</b> ({G.y}{G.e ? ", " + X.est : ""})</p>
       <div className="cq-gw-rank">{ranked.map(([a2, v], i) => <button key={a2} type="button" className={"cq-gw-row" + (sel === a2 ? " on" : "")} onClick={() => setSel(a2)}>
@@ -12731,13 +12962,14 @@ const CHEM_GROUPS = [
   ["nat", { fr: "Nature et cycles", en: "Nature and cycles", ar: "الطبيعة والدورات" }, ["cy", "geo"]],
   ["app", { fr: "Chimie appliquée", en: "Applied chemistry", ar: "الكيمياء التطبيقية" }, ["apl", "det"]],
 ];
+const chemLabLabels = (L, lang) => ({ det: "🔎 " + (DT_TXT[lang] || DT_TXT.fr).tab, pr3: "🧬 " + (PR3_TXT[lang] || PR3_TXT.fr).tab, geo: "🌍 " + (GW_TXT[lang] || GW_TXT.fr).tab, el: "e⁻→ " + (ELR_TXT[lang] || ELR_TXT.fr).tab, sr: "💥 " + (SR_TXT[lang] || SR_TXT.fr).tab, apl: "🏠 " + (AP_TXT[lang] || AP_TXT.fr).tab, th: "🌡 " + (TH_TXT[lang] || TH_TXT.fr).tab, met: "🔥 " + (MB_TXT[lang] || MB_TXT.fr).tab, eqb: "⇌ " + (EB_TXT[lang] || EB_TXT.fr).tab, enz: "🔑 " + (EZ_TXT[lang] || EZ_TXT.fr).tab, kin: "⏱ " + (KN_TXT[lang] || KN_TXT.fr).tab, cy: "♻ " + (CY_TXT[lang] || CY_TXT.fr).tab, mv: "🔭 " + (MV_TXT[lang] || MV_TXT.fr).tab, eq: "⚖ " + L.eqTab, lw: "e⁻ " + (LW_TXT[lang] || LW_TXT.fr).tab, vs: "📐 " + (VS_TXT[lang] || VS_TXT.fr).tab, po: "δ± " + (PO_TXT[lang] || PO_TXT.fr).tab, fm: "🧲 " + (FM_TXT[lang] || FM_TXT.fr).tab,
+    ester: "⚗ " + L.ceEster, tit: "💧 " + L.tiTab, cond: "🌡 " + L.cdTab, sol: "🧪 " + L.soTab, redox: "⚡ " + L.rdTab, aa: "🧬 " + (AA_TXT[lang] || AA_TXT.fr).tab, na: "🧬 " + (NA_TXT[lang] || NA_TXT.fr).tab, cb: "± " + (CB_TXT[lang] || CB_TXT.fr).tab, iso: "⇄ " + (IS_TXT[lang] || IS_TXT.fr).tab, lp: "🫧 " + (LP_TXT[lang] || LP_TXT.fr).tab, gl: "🍬 " + (GL_TXT[lang] || GL_TXT.fr).tab, ma: "💊 " + (MA_TXT[lang] || MA_TXT.fr).tab });
 function ChemLab({ L, lang, onMol, init, onNav }) {
   const [exp, setExp] = useState((init && init.chem) || "eq"), [vsInit, setVsInit] = useState((init && init.vs) || null);
   const expFirst = useRef(true); useEffect(() => { if (expFirst.current) { expFirst.current = false; return; } cqSfx("transition"); }, [exp]);
   useEffect(() => { const g = CHEM_GROUPS.find((x) => x[2].includes(exp)); if (g) cqCtx(g[0]); cqLast({ space: "labo", lab: { which: "chem", chem: exp } }, lab[exp], lang); }, [exp]);
   const sub = init && init.sub;
-  const lab = { det: "🔎 " + (DT_TXT[lang] || DT_TXT.fr).tab, pr3: "🧬 " + (PR3_TXT[lang] || PR3_TXT.fr).tab, geo: "🌍 " + (GW_TXT[lang] || GW_TXT.fr).tab, el: "e⁻→ " + (ELR_TXT[lang] || ELR_TXT.fr).tab, sr: "💥 " + (SR_TXT[lang] || SR_TXT.fr).tab, apl: "🏠 " + (AP_TXT[lang] || AP_TXT.fr).tab, th: "🌡 " + (TH_TXT[lang] || TH_TXT.fr).tab, met: "🔥 " + (MB_TXT[lang] || MB_TXT.fr).tab, eqb: "⇌ " + (EB_TXT[lang] || EB_TXT.fr).tab, enz: "🔑 " + (EZ_TXT[lang] || EZ_TXT.fr).tab, kin: "⏱ " + (KN_TXT[lang] || KN_TXT.fr).tab, cy: "♻ " + (CY_TXT[lang] || CY_TXT.fr).tab, mv: "🔭 " + (MV_TXT[lang] || MV_TXT.fr).tab, eq: "⚖ " + L.eqTab, lw: "e⁻ " + (LW_TXT[lang] || LW_TXT.fr).tab, vs: "📐 " + (VS_TXT[lang] || VS_TXT.fr).tab, po: "δ± " + (PO_TXT[lang] || PO_TXT.fr).tab, fm: "🧲 " + (FM_TXT[lang] || FM_TXT.fr).tab,
-    ester: "⚗ " + L.ceEster, tit: "💧 " + L.tiTab, cond: "🌡 " + L.cdTab, sol: "🧪 " + L.soTab, redox: "⚡ " + L.rdTab, aa: "🧬 " + (AA_TXT[lang] || AA_TXT.fr).tab, na: "🧬 " + (NA_TXT[lang] || NA_TXT.fr).tab, cb: "± " + (CB_TXT[lang] || CB_TXT.fr).tab, iso: "⇄ " + (IS_TXT[lang] || IS_TXT.fr).tab, lp: "🫧 " + (LP_TXT[lang] || LP_TXT.fr).tab, gl: "🍬 " + (GL_TXT[lang] || GL_TXT.fr).tab, ma: "💊 " + (MA_TXT[lang] || MA_TXT.fr).tab };
+  const lab = chemLabLabels(L, lang);
   const grp = CHEM_GROUPS.find((g) => g[2].includes(exp)) || CHEM_GROUPS[1];
   return (
     <FsBox lang={lang}>
@@ -15323,6 +15555,7 @@ function CarnetPanel({ lang }) {
     </div>);
 }
 
+const labTitleOf = (L, lang, which) => which === "atom" ? L.labTitle : which === "table" ? L.labTitle2 : which === "chem" ? L.ceTitle : which === "inv" ? L.invTitle : which === "path" ? (PATH_TXT[lang] || PATH_TXT.fr).tab : which === "zoom" ? (DZ_TXT[lang] || DZ_TXT.fr).tab : which === "spec" ? (SPC_TXT[lang] || SPC_TXT.fr).tab : which === "trend" ? (TR_TXT[lang] || TR_TXT.fr).tab : which === "cmp" ? (CMP_TXT[lang] || CMP_TXT.fr).tab : which === "phase" ? (PH_TXT[lang] || PH_TXT.fr).tab : which === "hist" ? (HI_TXT[lang] || HI_TXT.fr).tab : L.labTitle3;
 function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, onBuild, onMol, onModel, onNav }) {
   const [which, setWhich] = useState((init && init.which) || "atom");  // atom | table | nuc
   useEffect(() => { if (which !== "chem") { cqCtx(which); cqLast({ space: "labo", lab: { which } }, { path: "🧭 " + (PATH_TXT[lang] || PATH_TXT.fr).tab, atom: "⚛ " + L.labAtom, table: "▦ " + L.labTable, nuc: "☢ " + L.labNuc, inv: "🔍 " + L.labInv, zoom: "🔭 " + (DZ_TXT[lang] || DZ_TXT.fr).tab, spec: "🌈 " + (SPC_TXT[lang] || SPC_TXT.fr).tab }[which], lang); } }, [which]);
@@ -15357,7 +15590,7 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
   return (
     <section className="cq-lab" ref={panelRef} aria-labelledby="cq-lab-h">
       <div className="cq-lab-head">
-        <h2 id="cq-lab-h" className="cq-lab-h">{which === "atom" ? L.labTitle : which === "table" ? L.labTitle2 : which === "chem" ? L.ceTitle : which === "inv" ? L.invTitle : which === "path" ? (PATH_TXT[lang] || PATH_TXT.fr).tab : which === "zoom" ? (DZ_TXT[lang] || DZ_TXT.fr).tab : which === "spec" ? (SPC_TXT[lang] || SPC_TXT.fr).tab : which === "trend" ? (TR_TXT[lang] || TR_TXT.fr).tab : which === "cmp" ? (CMP_TXT[lang] || CMP_TXT.fr).tab : which === "phase" ? (PH_TXT[lang] || PH_TXT.fr).tab : which === "hist" ? (HI_TXT[lang] || HI_TXT.fr).tab : L.labTitle3}</h2>
+        <h2 id="cq-lab-h" className="cq-lab-h">{labTitleOf(L, lang, which)}</h2>
         {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && which !== "phase" && which !== "hist" && <span className="cq-lab-prog" dir="ltr">{nDone} / {LABX.length} ★</span>}
       </div>
       <div className="cq-lab-tabs" role="tablist">
@@ -16726,17 +16959,44 @@ function ChiralQuiz({ lang }) {
       {res && <p className="cq-nz-txt" role="status">{res.ok ? (want.length ? "✓ " + T.ok : "✓ " + T.okNone) : "✗ " + T.miss.replace("{a}", res.a).replace("{b}", want.length).replace("{c}", res.extra)}</p>}
     </div>);
 }
+// espace de travail gardé sur l'appareil (une ou plusieurs espèces), ou null s'il est vide ou illisible
+function molSaved() {
+  try { const s = JSON.parse(localStorage.getItem(MOL_CUR_KEY) || "null");
+    const oldDefault = s && !s.free && s.atoms && s.atoms.length === 1 && s.atoms[0].el === "O" && !s.bonds.length;   // l'eau proposée d'office avant la 0.99.4
+    if (s && !oldDefault && Array.isArray(s.atoms) && Array.isArray(s.bonds) && s.atoms.length && s.atoms.length <= MOL_MAX_ATOMS && s.atoms.every((a) => MVAL[a.el] !== undefined && isFinite(a.x) && isFinite(a.y))
+      && s.bonds.every((b) => b && b.a >= 0 && b.b >= 0 && b.a < s.atoms.length && b.b < s.atoms.length)) return molClone(s); } catch (e) {}
+  return null;
+}
+const WS_TXT = {
+  fr: { species: "Espèces dans l'espace de travail", ins: "Choisir dans la bibliothèque :", insAdd: "ajouter à l'espace", insRep: "remplacer tout", qty: "Nombre d'exemplaires",
+    dup: "⧉ Dupliquer", rem: "− Retirer", sel: "espèce sélectionnée", confirm: "Confirmer : tout effacer ?", building: "en construction",
+    limit: "Limite de l'appareil : {n} atomes au plus dans l'espace de travail ; {k} exemplaire(s) non ajouté(s).", added: "✓ {n} × {x} ajouté(s) à l'espace de travail.",
+    dupd: "✓ Espèce dupliquée.", remd: "Espèce retirée.", note: "Des espèces posées côte à côte ne réagissent pas entre elles : c'est un mélange, pas une réaction. Pour en relier deux, utilise l'outil « Lier ».",
+    focus: "Les propriétés ci-dessous concernent l'espèce sélectionnée ({i} sur {n}). Touche un atome d'une autre espèce pour la voir.", addLab: "＋ Labo", addLabT: "Ajouter au laboratoire (l'espace en cours est gardé)" },
+  en: { species: "Species in the workspace", ins: "Pick from the library:", insAdd: "add to the workspace", insRep: "replace everything", qty: "Number of copies",
+    dup: "⧉ Duplicate", rem: "− Remove", sel: "selected species", confirm: "Confirm: clear everything?", building: "being built",
+    limit: "Device limit: at most {n} atoms in the workspace; {k} copy/copies not added.", added: "✓ {n} × {x} added to the workspace.",
+    dupd: "✓ Species duplicated.", remd: "Species removed.", note: "Species placed side by side do not react with each other: this is a mixture, not a reaction. To join two, use the “Bond” tool.",
+    focus: "The properties below are for the selected species ({i} of {n}). Tap an atom of another species to see it.", addLab: "＋ Lab", addLabT: "Add to the lab (the current workspace is kept)" },
+  ar: { species: "الأنواع في مساحة العمل", ins: "الاختيار من المكتبة:", insAdd: "إضافة إلى المساحة", insRep: "استبدال الكل", qty: "عدد النسخ",
+    dup: "⧉ مضاعفة", rem: "− إزالة", sel: "النوع المحدّد", confirm: "تأكيد: مسح الكل؟", building: "قيد البناء",
+    limit: "حدّ الجهاز: {n} ذرّة كحدّ أقصى في مساحة العمل؛ لم تُضف {k} نسخة.", added: "✓ أُضيف {n} × {x} إلى مساحة العمل.",
+    dupd: "✓ تمّت مضاعفة النوع.", remd: "أُزيل النوع.", note: "الأنواع الموضوعة جنبًا إلى جنب لا تتفاعل فيما بينها: هذا خليط وليس تفاعلًا. لربط نوعين، استعمل أداة «ربط».",
+    focus: "الخصائص أدناه تخصّ النوع المحدّد ({i} من {n}). المس ذرّة من نوع آخر لرؤيتها.", addLab: "＋ المختبر", addLabT: "إضافة إلى المختبر (تُحفظ المساحة الحالية)" },
+};
 function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const [m, setMraw] = useState(() => {
     if (init && init.atoms) return molClone(init);
     if (init && MOLLIB[init]) return molClone(MOLLIB[init].m);
-    try { const s = JSON.parse(localStorage.getItem(MOL_CUR_KEY) || "null");
-      const oldDefault = s && !s.free && s.atoms && s.atoms.length === 1 && s.atoms[0].el === "O" && !s.bonds.length;   // l'eau proposée d'office avant la 0.99.4
-      if (s && !oldDefault && Array.isArray(s.atoms) && Array.isArray(s.bonds) && s.atoms.length && s.atoms.length <= 200 && s.atoms.every((a) => MVAL[a.el] !== undefined && isFinite(a.x) && isFinite(a.y))) return molClone(s); } catch (e) {}
+    if (init && init.add && MOLLIB[init.add]) {   // « ajouter au laboratoire » depuis la recherche : l'espace en cours est gardé
+      const w = molSaved() || { atoms: [], bonds: [], free: true }, a = molClone(MOLLIB[init.add].m); if (w.free) { molAddH(a); a.free = true; }
+      return molMerge(w, a, Math.max(1, Math.min(10, init.n || 1))).m; }
+    { const w = molSaved(); if (w) return w; }
     return { atoms: [], bonds: [], free: true };
   });
-  const [hist, setHist] = useState([]);
+  const [hist, setHist] = useState(() => { if (init && (MOLLIB[init] || init.atoms)) { const w = molSaved(); return w ? [w] : []; } return []; });
   const [tool, setTool] = useState("add");
+  const WT = WS_TXT[lang] || WS_TXT.fr, [ins, setIns] = useState("add"), [nIns, setNIns] = useState(1), [clr, setClr] = useState(false);
   const [el, setEl] = useState("C");
   const [view, setView] = useState("2d");
   const [bo, setBo] = useState(1);   // ordre de la liaison utilisée par « Ajouter »
@@ -16791,9 +17051,23 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   };
   const mn = useMemo(() => molNorm(m), [m]);   // null : molécule en construction (liaisons libres)
   const building = m.free && m.atoms.length > 0 && mn === null;
-  const mA = mn || m;
+  // plusieurs espèces : les propriétés portent sur l'espèce sélectionnée (celle de l'atome touché), jamais sur l'ensemble
+  const comps = useMemo(() => molComponents(m), [m]), multi = comps.length > 1;
+  const fi = anchor !== null && m.atoms[anchor] ? molComponentOf(comps, anchor) : 0;
+  const mF = useMemo(() => (multi ? molSub(m, comps[fi]) : m), [m, fi, multi]);
+  const mA = multi ? molNorm(mF) || mF : mn || m;
+  const inv = useMemo(() => molInventory(m, (sub) => molKey(sub)).map((g) => { const f = g.sub.atoms.length && !(g.sub.free && molNorm(g.sub) === null) ? molFind(g.sub) : null;
+    return { ...g, name: f ? f.n[lang] || f.n.fr : null, f: (f && f.f) || molFormula(g.sub) }; }), [m, lang]);
+  const insertLib = (id) => {
+    const a = loadLib(id), base = ins === "replace" || !m.atoms.length ? (m.free ? { atoms: [], bonds: [], free: true } : { atoms: [], bonds: [] }) : m;
+    const r = molMerge(base, a, nIns); if (r.m.atoms.length === base.atoms.length) { say(WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", r.refused)); return; }
+    setM(r.m); setAnchor(r.added[0]); const nm = MOLLIB[id].n[lang] || MOLLIB[id].n.fr;
+    say(r.refused ? WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", r.refused) : WT.added.replace("{n}", nIns - r.refused).replace("{x}", nm));
+  };
+  const dupSel = () => { const r = molDuplicate(m, comps[fi]); if (r.refused) { say(WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", r.refused)); return; } setM(r.m); setAnchor(r.added[0]); say(WT.dupd); };
+  const remSel = () => { setM(molRemove(m, comps[fi])); setAnchor(null); say(WT.remd); };
   const nFree = m.free ? m.atoms.reduce((s, _, i) => s + molFreeV(m, i), 0) : 0;
-  const found = useMemo(() => (m.atoms.length && !building ? molFind(m) : null), [m, building]);
+  const found = useMemo(() => (mF.atoms.length && !building ? molFind(mF) : null), [mF, building]);
   const ana = useMemo(() => molAnalyze(mA), [mA]);
   const over = m.atoms.some((_, i) => molOver(m, i));
   const geo = useMemo(() => molGeometry(m), [m]);
@@ -16823,10 +17097,10 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const nDone = MOL_CHALLENGES.filter((c) => labDone.has(c.id)).length;
   const fixable = m.atoms.length > 0;
   useEffect(() => {   // toute molécule valide construite rejoint le carnet (après un court temps de stabilité)
-    if (over || building || m.atoms.length < 1 || m.bonds.length < m.atoms.length - 1) return;
-    const tm = setTimeout(() => carnetAdd("mols", { k: molKey(m), f: molFormula(m), lib: found ? found.id : null, m: { atoms: mA.atoms.map((a) => ({ el: a.el, x: +a.x.toFixed(2), y: +a.y.toFixed(2) })), bonds: mA.bonds } }), 1500);
+    if (over || building || mF.atoms.length < 1 || mF.bonds.length < mF.atoms.length - 1) return;
+    const tm = setTimeout(() => carnetAdd("mols", { k: molKey(mF), f: molFormula(mF), lib: found ? found.id : null, m: { atoms: mA.atoms.map((a) => ({ el: a.el, x: +a.x.toFixed(2), y: +a.y.toFixed(2) })), bonds: mA.bonds } }), 1500);
     return () => clearTimeout(tm);
-  }, [m, over, found]);
+  }, [mF, over, found]);
   return (
     <section className="cq-lab cq-mol" aria-labelledby="cq-mol-h">
       <div className="cq-lab-head">
@@ -16853,10 +17127,13 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
         </div>
       )}
 
-      {/* bibliothèque */}
+      {/* bibliothèque : ajouter (par défaut, l'espace est gardé) ou remplacer tout, avec un nombre d'exemplaires */}
+      <div className="cq-rx-row cq-ws-ins" role="group" aria-label={WT.ins}><span className="cq-orb-lab">{WT.ins}</span>
+        {[["add", WT.insAdd], ["replace", WT.insRep]].map(([k, lab]) => <button key={k} type="button" className={"cq-orb-btn" + (ins === k ? " on" : "")} aria-pressed={ins === k} onClick={() => setIns(k)}>{lab}</button>)}
+        <label className="cq-ws-qty"><span className="cq-orb-lab">{WT.qty}</span><select value={nIns} onChange={(e) => setNIns(+e.target.value)}>{[1, 2, 3, 4, 5, 6, 8, 10].map((k) => <option key={k} value={k}>× {k}</option>)}</select></label></div>
       <label className="cq-mol-lib">
         <span className="cq-orb-lab">{L.molLibrary}</span>
-        <select value="" onChange={(e) => { const id = e.target.value; if (id) { setCh(null); setM(loadLib(id)); cqLast({ space: "mol", mol: id }, "🧬 " + (MOLLIB[id].n[lang] || MOLLIB[id].n.fr), lang); } }}>
+        <select value="" onChange={(e) => { const id = e.target.value; if (id) { setCh(null); insertLib(id); cqLast({ space: "mol", mol: id }, "🧬 " + (MOLLIB[id].n[lang] || MOLLIB[id].n.fr), lang); } }}>
           <option value="">{L.molPick}</option>
           {Object.values(MOLLIB).map((e) => <option key={e.id} value={e.id}>{e.n[lang] || e.n.fr} — {e.f || molFormula(e.m)}</option>)}
         </select>
@@ -16878,8 +17155,17 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
         }}>⬡</button>
         <button type="button" className="cq-orb-btn" onClick={undo} disabled={!hist.length} aria-label={(MCUR_TXT[lang] || MCUR_TXT.fr).undo} title={(MCUR_TXT[lang] || MCUR_TXT.fr).undo}>↶</button>
         <button type="button" className="cq-orb-btn" onClick={redo} disabled={!fut.length} aria-label={(MCUR_TXT[lang] || MCUR_TXT.fr).redo} title={(MCUR_TXT[lang] || MCUR_TXT.fr).redo}>↷</button>
-        <button type="button" className="cq-orb-btn" onClick={() => { setM(m.free ? { atoms: [], bonds: [], free: true } : { atoms: [], bonds: [] }); setAnchor(null); }}>{L.molClear}</button>
+        <button type="button" className={"cq-orb-btn" + (clr ? " cq-ws-clr" : "")} disabled={!m.atoms.length} onClick={() => { if (!clr && comps.length > 1) { setClr(true); setTimeout(() => setClr(false), 4000); return; }
+          setClr(false); setM(m.free ? { atoms: [], bonds: [], free: true } : { atoms: [], bonds: [] }); setAnchor(null); }}>{clr ? WT.confirm : L.molClear}</button>
       </div>
+      {m.atoms.length > 0 && <div className="cq-ws-species" role="group" aria-label={WT.species}>
+        <span className="cq-orb-lab">{WT.species} · {comps.length}</span>
+        <div className="cq-rx-row">{inv.map((g) => { const on = g.comps.some((c) => c[0] === comps[fi][0]);
+          return <button key={g.key} type="button" className={"cq-link-chip" + (on ? " on" : "")} aria-pressed={on} onClick={() => { const c = g.comps.find((x) => x[0] !== comps[fi][0]) || g.comps[0]; setAnchor(c[0]); setMsg(null); }}>
+            {g.comps.length > 1 ? <b dir="ltr">{g.comps.length} × </b> : null}{g.name || WT.building} <span dir="ltr">{g.f}</span></button>; })}</div>
+        <div className="cq-rx-row"><button type="button" className="cq-orb-btn" onClick={dupSel}>{WT.dup}</button>{multi && <button type="button" className="cq-orb-btn" onClick={remSel}>{WT.rem}</button>}
+          <span className="cq-nrg-src">{WT.sel} : {(inv.find((g) => g.comps.some((c) => c[0] === comps[fi][0])) || {}).name || molFormula(mF)}</span></div>
+        {multi && <p className="cq-nrg-src">{WT.note}</p>}</div>}
       <div className="cq-rx-row cq-mol-mode" role="radiogroup" aria-label={FT.mode}><span className="cq-orb-lab">{FT.mode}</span>
         {[[false, FT.auto], [true, FT.free]].map(([fr, lab]) => <button key={lab} type="button" role="radio" aria-checked={!!m.free === fr} className={"cq-orb-btn" + (!!m.free === fr ? " on" : "")} onClick={() => setMode(fr)}>{lab}</button>)}
         {m.free && nFree > 0 && <button type="button" className="cq-link-chip" onClick={fillH}>{FT.fill}</button>}
@@ -16954,15 +17240,16 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
       {fixable && (
         <div className="cq-mol-info">
           {over ? <><p className="cq-mol-status bad">✗ {L.molStInvalid}</p><p className="cq-mol-err">⚠ {L.molOver}</p></> : building ? (
-            <><p className="cq-mol-status hyp">{FT.status} · <span dir="ltr">{molFormula(m)}</span></p><p className="cq-nz-txt">{FT.incompl.replace("{n}", nFree)}</p></>
+            <><p className="cq-mol-status hyp">{FT.status} · <span dir="ltr">{molFormula(mF)}</span></p><p className="cq-nz-txt">{FT.incompl.replace("{n}", nFree)}</p></>
           ) : (
             <>
+              {multi && <p className="cq-nrg-src">{WT.focus.replace("{i}", fi + 1).replace("{n}", comps.length)}</p>}
               <p className="cq-mol-name">{found ? (found.n[lang] || found.n.fr) : L.molUnknown}</p>
               <p className={"cq-mol-status " + (found ? "ok" : "hyp")}>{found ? "✓ " + L.molStKnown : "◐ " + L.molStHyp}</p>
               {flags.map((k) => <p key={k} className="cq-mol-flag">⚠ {L["molFl_" + k]}</p>)}
               <div className="cq-mol-tiles" dir="ltr">
-                <span><b>{(found && found.f) || molFormula(m)}</b><i>{L.molFormula}</i></span>
-                <span><b>{molMass(m).toLocaleString(loc, { maximumFractionDigits: 2 })}</b><i>g/mol</i></span>
+                <span><b>{(found && found.f) || molFormula(mF)}</b><i>{L.molFormula}</i></span>
+                <span><b>{molMass(mF).toLocaleString(loc, { maximumFractionDigits: 2 })}</b><i>g/mol</i></span>
                 {dbe !== null && ana.fam !== "inorganic" && <span><b>{dbe}</b><i>{L.molDBE}</i></span>}
               </div>
               {ana.fam && <p className="cq-nz-txt"><b>{L.molFamily}{lang === "fr" ? " :" : ":"}</b> {L["fam_" + ana.fam]}{ana.alcClass ? ` (${L["alc" + ana.alcClass]})` : ""}</p>}
@@ -16987,7 +17274,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
       )}
       {/* molécules possibles avec les éléments présents */}
       <div className="cq-rx-row cq-mol-poss"><span className="cq-orb-lab">{FT.poss.replace("{x}", possEls.join(", "))}</span>
-        {poss.map((e) => <button key={e.id} type="button" className="cq-link-chip" onClick={() => { setCh(null); setM(loadLib(e.id)); setAnchor(null); }}>{e.n[lang] || e.n.fr} <span dir="ltr">{e.f || molFormula(e.m)}</span></button>)}
+        {poss.map((e) => <button key={e.id} type="button" className="cq-link-chip" onClick={() => { setCh(null); insertLib(e.id); }}>{e.n[lang] || e.n.fr} <span dir="ltr">{e.f || molFormula(e.m)}</span></button>)}
       </div>
       {building ? <p className="cq-rx-hint">{FT.rxNeed}</p> :
       <MolReactions m={mA} setM={(n) => { if (m.free) { const z = molClone(n); molAddH(z); z.free = true; setM(z); } else setM(n); }} anchor={m.free ? null : anchor} lang={lang} last={last} onDone={(x) => { setLast(x); setFresh(x.fresh); setAnchor(null); setMsg(null); }} />}
@@ -17128,7 +17415,11 @@ export default function ChemistryQuest() {
     return () => { window.removeEventListener("cq:audio", h); window.removeEventListener("pointerdown", g); };
   }, []);
   useEffect(() => { if (mode !== "labo") cqCtx(mode); if (mode === "mol" || mode === "nuc") cqLast({ space: mode }, L.spBuild, lang); if (mode !== "explore" && resume) setResume(null); }, [mode]);
-  const [bkOpen, setBkOpen] = useState(false), [exOpen, setExOpen] = useState(false);
+  const [bkOpen, setBkOpen] = useState(false), [exOpen, setExOpen] = useState(false), [srOpen, setSrOpen] = useState(false);
+  // recherche universelle : Ctrl + K (ou Cmd + K), ou « / » hors d'un champ de saisie
+  useEffect(() => { const k = (e) => { const tg = e.target, typing = tg && (tg.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(tg.tagName));
+    if (((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) || (e.key === "/" && !typing && !e.ctrlKey && !e.metaKey && !e.altKey)) { e.preventDefault(); setSrOpen(true); } };
+    window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
   // le texte caché pour les moteurs de recherche ne doit pas être relu par les lecteurs d'écran une fois l'application affichée
   useEffect(() => { try { const s = document.querySelector(".seo"); if (s) s.setAttribute("aria-hidden", "true"); } catch (e) {} }, []);
   // proposer de reprendre le dernier atelier, sauf si l'app a été ouverte par un lien précis
@@ -17289,7 +17580,9 @@ export default function ChemistryQuest() {
   const go = (t) => {
     navRef.current = t; setNavK((k) => k + 1);
     setPathRet(t.path !== undefined ? t.path : null);
-    if (t.space === "explore") { setMode("explore"); if (t.n !== undefined) loadAtom(t.z, t.n); else if (t.z) jump(t.z); scrollTo("svg.cq-atom", "center"); return; }
+    if (t.space === "explore") { setMode("explore"); if (t.n !== undefined) loadAtom(t.z, t.n); else if (t.z) { if (t.q) { const b = chargeBounds(t.z), q = Math.max(b.min, Math.min(b.max, t.q));
+      if (t.z === Z) setIon({ z: t.z, q }); else deepRef.current = { z: t.z, n: null, q }; }   // la charge est appliquée au changement d'élément
+      jump(t.z); } scrollTo("svg.cq-atom", "center"); return; }
     if (t.space === "mol" || t.space === "nuc") setLastBuild(t.space);
     setMode(t.space); scrollTo(".cq-modes");
   };
@@ -17390,6 +17683,7 @@ export default function ChemistryQuest() {
           <h1 className="cq-title" aria-label="Chemistry Quest"><svg className="cq-wm" viewBox={CQ_WORDMARK_VB} aria-hidden="true" dangerouslySetInnerHTML={{ __html: CQ_WORDMARK }} /></h1>
         </div>
         <div className="cq-head-ctl">
+        <button type="button" className="cq-lang-btn cq-sr-btn" onClick={() => setSrOpen(true)} aria-haspopup="dialog" aria-label={(KS_TXT[lang] || KS_TXT.fr).title + " (Ctrl + K)"} title={(KS_TXT[lang] || KS_TXT.fr).title + " (Ctrl + K)"}>🔍</button>
         <div className="cq-lang" role="group" aria-label="Language">
           <button className={"cq-lang-btn" + (lang === "fr" ? " on" : "")}
                   onClick={() => pickLang("fr")}>FR</button>
@@ -17439,6 +17733,9 @@ export default function ChemistryQuest() {
       {bkOpen && <BackupPanel lang={lang} onClose={() => setBkOpen(false)} />}
       {exOpen && <PassportPanel lang={lang} onClose={() => setExOpen(false)} onNav={(t) => { setExOpen(false); if (t.model) { LAST_MODEL.v = t.model; go(t); setTimeout(() => { try { window.dispatchEvent(new CustomEvent("cq:model", { detail: t.model })); } catch (e) {} }, 60); } else go(t); }} />}
       {!play && !classView && <ExToast lang={lang} onOpen={() => setExOpen(true)} />}
+      {srOpen && <SearchPanel lang={lang} L3T={(l) => I18N[l] || I18N.fr} onClose={() => setSrOpen(false)} onNav={(t) => { setSrOpen(false); go(t); }}
+        onTool={(id) => { setSrOpen(false); if (id === "passport") setExOpen(true); else if (id === "backup") setBkOpen(true); else if (id === "share") openPanel("share"); else if (id === "studio") setStOpen(true);
+          else if (id === "defs") { setShowDefs(true); scrollTo(".cq-defs", "start"); } }} />}
       {resume && <div className="cq-resume" role="region" aria-label={(RS_TXT[lang] || RS_TXT.fr).resume}>
         <span>↩ {(RS_TXT[lang] || RS_TXT.fr).resume}{resume.lang === lang && resume.label ? <>{lang === "fr" ? " : " : ": "}<b>{resume.label}</b></> : null}</span>
         <button type="button" className="cq-lab-go" onClick={() => { const r = resume; setResume(null); go(r.nav); }}>{(RS_TXT[lang] || RS_TXT.fr).go}</button>
@@ -17762,7 +18059,7 @@ export default function ChemistryQuest() {
         const mols = molsWith(sym), rx = rxLinks(Z, null);
         return (
           <section className="cq-links" aria-labelledby="cq-links-h">
-            <h3 id="cq-links-h" className="cq-links-h">{L.lnkTitle}</h3>
+            <h2 id="cq-links-h" className="cq-links-h">{L.lnkTitle}</h2>
             <p className="cq-links-intro">{L.lnkIntro}</p>
             <div className="cq-links-row"><span className="cq-orb-lab">{L.lnkMols}</span>
               {mols.length ? mols.slice(0, 10).map((x) => (
@@ -18811,6 +19108,32 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-act-on{border-color:#E8C77888!important;}
 .cq-au-card{max-width:460px;}
 .cq-ex-card{max-width:560px;}
+.cq-ws-species{border:1px solid #ffffff1f;border-radius:12px;padding:8px 10px;margin:6px 0;}
+.cq-ws-species .cq-link-chip.on{border-color:#E8C778;background:#ffffff12;}
+.cq-ws-qty{display:inline-flex;gap:6px;align-items:center;}
+.cq-ws-qty select{min-height:36px;border-radius:9px;}
+.cq-ws-clr{border-color:#ff8a65!important;color:#ffb199!important;}
+.cq-sr-btn{font-size:15px;}
+.cq-modal.cq-sr-modal{align-items:flex-start;}
+.cq-sr-card{max-width:640px;width:100%;margin-top:max(4vh,10px);padding-top:10px;}
+.cq-sr-bar{display:flex;align-items:center;gap:8px;border-bottom:1px solid #ffffff1f;padding-bottom:8px;}
+.cq-sr-in{flex:1;min-width:0;font-size:17px;padding:10px 12px;border-radius:12px;border:1px solid #ffffff2e;background:#ffffff0a;color:inherit;}
+.cq-sr-in:focus{outline:2px solid #E8C778;outline-offset:1px;}
+.cq-sr-empty{padding:6px 2px;}
+.cq-sr-n{font-size:12px;opacity:.75;margin:8px 2px 4px;}
+.cq-sr-list{list-style:none;margin:0;padding:0;max-height:min(62vh,560px);overflow:auto;}
+.cq-sr-item{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;padding:8px 10px;border-radius:12px;border:1px solid transparent;background:none;color:inherit;font:inherit;cursor:pointer;}
+.cq-sr-item.on{border-color:#E8C77899;background:#ffffff0d;}
+.cq-sr-def{cursor:default;}
+.cq-sr-row{display:flex;gap:6px;align-items:center;}
+.cq-sr-row .cq-sr-item{flex:1;min-width:0;}
+.cq-sr-add{flex:none;white-space:nowrap;}
+.cq-sr-ic{flex:none;min-width:34px;height:34px;display:flex;align-items:center;justify-content:center;border-radius:9px;background:#ffffff12;font-size:15px;}
+.cq-sr-txt{min-width:0;display:flex;flex-wrap:wrap;gap:2px 6px;align-items:baseline;}
+.cq-sr-ty{font-style:normal;font-size:11.5px;opacity:.7;}
+.cq-sr-sub{flex-basis:100%;font-size:13px;opacity:.85;overflow-wrap:anywhere;}
+.cq-sr-fno{margin:8px 2px;}
+.cq-sr-local{margin-top:8px;}
 .cq-ex-sum{margin:4px 0 10px;color:#E8C778;}
 .cq-ex-fam{margin:12px 0 4px;}
 .cq-ex-famh{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#E8C778;margin:0 0 6px;font-weight:600;}
@@ -19537,6 +19860,8 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-ma-syn b{font-size:22px;color:#E8C778;}
 .cq-gw-svg{display:block;width:100%;height:auto;max-height:66vh;max-height:66dvh;margin:8px 0;border-radius:12px;background:#0a1734;}
 .cq-fs-on .cq-gw-svg{max-height:78vh;max-height:78dvh;}
+.cq-gw-svg{-webkit-user-select:none;user-select:none;}
+.cq-cam-tools{margin-top:6px;}
 .cq-gw-c{stroke:#0a1734;stroke-width:.6;vector-effect:non-scaling-stroke;cursor:pointer;}
 .cq-gw-c.pend{stroke:#b9b4ff;stroke-dasharray:3 2;stroke-width:1.2;}
 .cq-gw-c.ne{stroke:#E8C778;stroke-width:1;stroke-dasharray:2 2;}
@@ -19550,7 +19875,9 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-gw-row.on,.cq-gw-row:hover{background:#ffffff0d;border-color:#E8C77855;}
 .cq-gw-oth{cursor:default;opacity:.75;}
 .cq-gw-oth .cq-gw-name{white-space:normal;display:block;-webkit-line-clamp:unset;}
-.cq-gw-town{pointer-events:none;}.cq-gw-town circle{fill:#fff;}.cq-gw-town text{fill:#fff;font-family:'Space Grotesk',sans-serif;paint-order:stroke;stroke:#0a1734;stroke-width:.35px;}
+.cq-gw-names text{pointer-events:none;font-family:'Space Grotesk',sans-serif;paint-order:stroke;}.cq-gw-names text.on{font-weight:600;}
+.cq-gw-cities{pointer-events:none;}.cq-gw-cities text{font-family:'Space Grotesk',sans-serif;paint-order:stroke;}.cq-gw-cities .cap text{font-weight:600;}
+.cq-gw-town{pointer-events:none;}.cq-gw-town text{font-family:'Space Grotesk',sans-serif;paint-order:stroke;stroke-width:.35px;}
 .cq-gw-n{color:var(--muted,#aab4cc);font-size:11.5px;}
 .cq-gw-name{overflow:hidden;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:break-word;}
 .cq-gw-bar{height:10px;background:#ffffff0a;border-radius:5px;overflow:hidden;}
@@ -19623,6 +19950,9 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-orb-btn.done{border-color:#d8b15a88;color:#E8C778;}
 .cq-env-btn{cursor:pointer;font:inherit;color:inherit;}
 .cq-env-btn.on{border-color:#e8c46a;color:#ffe08a;}
+/* boutons-pastilles de la scène atomique : sans le style gris par défaut du navigateur (contraste insuffisant, relevé par Lighthouse) */
+.cq-sub-chip.cq-env-btn{background:transparent;border:1px solid #ffffff2e;border-radius:9px;padding:4px 10px;}
+.cq-sub-chip.cq-env-btn.on{border-color:#e8c46a;background:#ffffff0d;}
 .cq-med{display:block;width:100%;height:auto;max-height:360px;touch-action:manipulation;border-radius:12px;margin-top:6px;}
 .cq-eqs{margin-top:14px;}
 .cq-eqs-row{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x proximity;}

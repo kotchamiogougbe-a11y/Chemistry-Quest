@@ -11,3 +11,6 @@ export * from "./atomScene.js";
 export * from "./palettes.js";
 export * from "./zoom.js";
 export * from "./exploits.js";
+export * from "./camera.js";
+export * from "./search.js";
+export * from "./molgraph.js";

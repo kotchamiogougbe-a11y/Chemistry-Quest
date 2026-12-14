@@ -1,6 +1,6 @@
 {
-  "name": "Chemistry Quest — KOTCHAMI",
-  "short_name": "Chemistry Quest",
+  "name": "Chemistry Quest DEV",
+  "short_name": "CQ DEV",
   "id": "./index.html?source=pwa",
   "description": "Laboratoire virtuel de chimie : atomes, molécules en 3D, réactions, protéines, enquêtes et carte des éléments. Hors connexion, en français, anglais et arabe.",
   "lang": "fr",

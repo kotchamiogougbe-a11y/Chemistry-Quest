@@ -57,6 +57,12 @@ Carte du monde (atelier « Les éléments sur Terre »), intégrée dans app.js
   (licence ISC, Copyright 2013-2019 Michael Bostock), puis projetées et simplifiées
   par Chemistry Quest. Les tracés de frontières ne prennent pas position sur les
   territoires contestés.
+- Capitales et grandes villes (551 lieux) : Natural Earth 1:10 000 000 « Populated Places »,
+  version 5.1.2 — domaine public (https://www.naturalearthdata.com ; dépôt
+  github.com/nvkelso/natural-earth-vector, étiquette v5.1.2). Noms en français, anglais et
+  arabe repris de la source sans retouche ; un enregistrement incohérent de la source
+  (un point aux coordonnées de Maradi nommé « Niamey ») est écarté. Le Niger garde la
+  liste de villes vérifiée du projet.
 - Noms des pays en français, anglais et arabe : i18n-iso-countries 7.14.0
   (licence MIT, Copyright (c) 2016 Michael Wittig), avec quelques noms raccourcis.
 - Chiffres de production : U.S. Geological Survey, Mineral Commodity Summaries 2026
