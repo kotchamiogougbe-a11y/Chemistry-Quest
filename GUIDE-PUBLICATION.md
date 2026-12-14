@@ -1618,4 +1618,16 @@ Note : Wikipédia en arabe n'est pas toujours cohérente d'un article à l'autre
 - Tout pays de la carte (173 pays nommés) se trouve par son nom en français, anglais ou arabe, s'ouvre sélectionné et cadré. Un pays en plusieurs morceaux est cadré sur sa partie principale (les États-Unis sans Hawaï, la France sans la Guyane), les archipels restent entiers.
 - En s'approchant, les noms des pays apparaissent partout, à taille lisible.
 - « ⌖ Cadrer sur ce pays » recadre la carte sur le pays sélectionné. On peut s'approcher jusqu'aux plus petits pays de la carte.
-- Les villes ne sont affichées que pour le Niger : ajouter les villes ou capitales des autres pays demande une source de données libre (par exemple Natural Earth, domaine public), à valider.
+
+## Capitales et villes du monde (version 0.99.29-dev.6)
+
+- En s'approchant de n'importe quel pays, sa capitale apparaît (cercle creux), puis les autres capitales, puis les grandes villes et, plus près encore, d'autres villes.
+- Source : Natural Earth 1:10m « Populated Places », version 5.1.2, domaine public (dépôt GitHub officiel nvkelso/natural-earth-vector). Le fichier d'origine est gardé dans data2/ne/ ; scratch/geo/towns.mjs le transforme en world_towns.json. Mentionnée dans THIRD-PARTY-NOTICES.txt et sous la carte.
+- Pour mettre à jour : télécharger la nouvelle version du fichier geojson/ne_10m_populated_places.geojson depuis ce dépôt, le placer dans data2/ne/, relancer scratch/geo/towns.mjs et relire scratch/geo/towns-report.txt (incohérences écartées).
+
+## Constructeur : sélection multiple, points d'attache, vérification (version 0.99.29-dev.7)
+
+- « Sélection multiple » (dans le cadre des espèces, dès qu'il y en a plusieurs) : on coche des espèces, puis « Dupliquer la sélection » ou « Retirer la sélection ».
+- L'atome sélectionné montre ses points d'attache : des « + » dorés autour de lui (liaisons libres) ou un cercle pointillé sur chaque hydrogène remplaçable ; une ligne dit combien il y en a.
+- En mode « je place chaque atome », un groupe (–CH₃, –OH…) remplace un hydrogène de l'atome choisi ; on peut aussi toucher directement l'hydrogène à remplacer.
+- « Vérification à plusieurs niveaux » : valence, électrons (appariés ou non), charge, octet, fragilité, identité (répertoriée ou non). Ces niveaux appliquent les règles du modèle de l'application et le disent à l'écran.

@@ -4174,9 +4174,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "158";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "159";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.29-dev.6";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.29-dev.7";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -16731,7 +16731,7 @@ const RP_TXT = {
     shows: "ما تُظهره:", hides: "ما تبسّطه:", cramNote: "ترتيب ثلاثي الأبعاد يحسبه نموذج الورشة (هندسة تقريبية)." },
 };
 
-function MolEditor({ m, setM, setLive, tool, el, lewis, anchor, onPick, fresh, bo = 1, onAdded, ox, vs, chi, marks }) {
+function MolEditor({ m, setM, setLive, tool, el, lewis, anchor, ports, onPick, fresh, bo = 1, onAdded, ox, vs, chi, marks }) {
   const svgRef = useRef(null), drag = useRef(null);
   const [sel, setSel] = useState(null);
   const geoL = useMemo(() => (lewis || m.free ? molGeometry(m) : null), [m, lewis]);
@@ -16839,6 +16839,8 @@ function MolEditor({ m, setM, setLive, tool, el, lewis, anchor, onPick, fresh, b
         return (
           <g key={i} transform={`translate(${a.x * S} ${a.y * S})`} onClick={(e) => clickAtom(i, e)} onPointerDown={(e) => downAtom(i, e)} onPointerMove={moveAtom} onPointerUp={upAtom} onPointerCancel={upAtom} className={"cq-med-atom" + (sel === i ? " sel" : "") + (over ? " over" : "") + (fresh && fresh.includes(i) ? " fresh" : "")}>
             {anchor === i && <circle r="23" className="cq-med-anchor" />}
+            {anchor === i && ports && ports.cap > 0 && freeAngles(molNb(m, i).map((x) => Math.atan2(m.atoms[x.j].y - a.y, m.atoms[x.j].x - a.x)), Math.min(ports.cap, 4)).map((t, k) => <g key={"p" + k} className="cq-med-port" transform={`translate(${Math.cos(t) * 33} ${Math.sin(t) * 33})`}><circle r="6.5" /><path d="M-3.5 0H3.5M0 -3.5V3.5" /></g>)}
+            {ports && ports.cap < 1 && ports.h.includes(i) && <circle r="13" className="cq-med-port-h" />}
             <circle r="17" fill={MCOL[a.el]} fillOpacity="0.22" stroke={over ? "#ff6b6b" : sel === i ? "#E8C778" : MCOL[a.el]} strokeWidth={sel === i || over ? 2.5 : 1.4} />
             <text y="5" textAnchor="middle" className="cq-med-lbl" dir="ltr">{lab}</text>
             {a.q ? <g transform="translate(14 -14)"><circle r="7.5" className={a.q > 0 ? "cq-med-qp" : "cq-med-qm"} /><text y="3.6" textAnchor="middle" className="cq-med-qt" dir="ltr">{(Math.abs(a.q) > 1 ? Math.abs(a.q) : "") + (a.q > 0 ? "+" : "−")}</text></g> : null}
@@ -16984,6 +16986,54 @@ const WS_TXT = {
     dupd: "✓ تمّت مضاعفة النوع.", remd: "أُزيل النوع.", note: "الأنواع الموضوعة جنبًا إلى جنب لا تتفاعل فيما بينها: هذا خليط وليس تفاعلًا. لربط نوعين، استعمل أداة «ربط».",
     focus: "الخصائص أدناه تخصّ النوع المحدّد ({i} من {n}). المس ذرّة من نوع آخر لرؤيتها.", addLab: "＋ المختبر", addLabT: "إضافة إلى المختبر (تُحفظ المساحة الحالية)" },
 };
+// Constructeur, phase 1 suite : sélection multiple d'espèces, points d'attache, vérification à plusieurs niveaux
+const P3_TXT = {
+  fr: { multi: "Sélection multiple", all: "Tout sélectionner", none: "Aucune", nSel: "{n} espèce(s) sélectionnée(s)", dupN: "⧉ Dupliquer la sélection", remN: "− Retirer la sélection",
+    ports: "Points d'attache libres sur l'atome sélectionné : {n}", portsH: "Points d'attache sur l'atome sélectionné : {n} hydrogène(s) remplaçable(s)", port0: "Aucun point d'attache libre sur cet atome : choisis-en un autre.",
+    sub: "✓ Groupe {x} greffé à la place d'un hydrogène de {y}.",
+    vT: "Vérification à plusieurs niveaux (espèce sélectionnée)", v1: "Valence", v2: "Électrons", v3: "Charge", v4: "Octet", v5: "Fragilité", v6: "Identité",
+    v1ok: "chaque atome a le bon nombre de liaisons", v1bad: "valence dépassée sur au moins un atome", v1b: "{n} liaison(s) encore libre(s) : construction inachevée",
+    v2ok: "{n} électrons de valence, tous appariés", v2odd: "{n} électrons de valence : nombre impair, un électron non apparié (radical)",
+    v3n: "0 : espèce neutre", v3i: "{q} : c'est un ion", v4ok: "règle de l'octet respectée", v4x: "octet étendu sur {x} (écriture des manuels, voir l'avertissement)", v4h: "sans objet (hydrogène seul)",
+    v5ok: "aucun des signaux recherchés (petit cycle, peroxyde, triple liaison en cycle, cumulène, liaison N–N simple)", v5bad: "{n} signal(aux) : voir les avertissements",
+    v6ok: "répertoriée dans la bibliothèque, avec ses sources", v6hyp: "non répertoriée : valide selon les règles, son existence reste à vérifier dans la littérature",
+    vNote: "Ces niveaux appliquent les règles du modèle de l'application (valence, octet, parité des électrons) ; ils ne remplacent pas l'expérience ni la littérature." },
+  en: { multi: "Multiple selection", all: "Select all", none: "None", nSel: "{n} species selected", dupN: "⧉ Duplicate selection", remN: "− Remove selection",
+    ports: "Free attachment points on the selected atom: {n}", portsH: "Attachment points on the selected atom: {n} replaceable hydrogen(s)", port0: "No free attachment point on this atom: choose another one.",
+    sub: "✓ Group {x} grafted in place of a hydrogen of {y}.",
+    vT: "Multilevel check (selected species)", v1: "Valence", v2: "Electrons", v3: "Charge", v4: "Octet", v5: "Fragility", v6: "Identity",
+    v1ok: "every atom has the right number of bonds", v1bad: "valence exceeded on at least one atom", v1b: "{n} bond(s) still free: construction unfinished",
+    v2ok: "{n} valence electrons, all paired", v2odd: "{n} valence electrons: odd number, one unpaired electron (radical)",
+    v3n: "0: neutral species", v3i: "{q}: this is an ion", v4ok: "octet rule respected", v4x: "expanded octet on {x} (textbook drawing, see the warning)", v4h: "not applicable (hydrogen only)",
+    v5ok: "none of the signals checked (small ring, peroxide, triple bond in a ring, cumulene, single N–N bond)", v5bad: "{n} signal(s): see the warnings",
+    v6ok: "listed in the library, with its sources", v6hyp: "not listed: valid under the rules, its existence must be checked in the literature",
+    vNote: "These levels apply the rules of the app's model (valence, octet, electron parity); they do not replace experiment or the literature." },
+  ar: { multi: "تحديد متعدّد", all: "تحديد الكل", none: "لا شيء", nSel: "{n} نوع محدّد", dupN: "⧉ مضاعفة التحديد", remN: "− إزالة التحديد",
+    ports: "نقاط الارتباط الحرّة على الذرّة المحدّدة: {n}", portsH: "نقاط الارتباط على الذرّة المحدّدة: {n} هيدروجين قابل للاستبدال", port0: "لا توجد نقطة ارتباط حرّة على هذه الذرّة: اختر ذرّة أخرى.",
+    sub: "✓ طُعّمت المجموعة {x} مكان هيدروجين من {y}.",
+    vT: "تحقّق على عدّة مستويات (النوع المحدّد)", v1: "التكافؤ", v2: "الإلكترونات", v3: "الشحنة", v4: "الثمانية", v5: "الهشاشة", v6: "الهوية",
+    v1ok: "لكل ذرّة العدد الصحيح من الروابط", v1bad: "تجاوز التكافؤ في ذرّة واحدة على الأقل", v1b: "{n} رابطة ما زالت حرّة: البناء غير مكتمل",
+    v2ok: "{n} إلكترون تكافؤ، كلها مزدوجة", v2odd: "{n} إلكترون تكافؤ: عدد فردي، إلكترون غير مزدوج (جذر حرّ)",
+    v3n: "0: نوع متعادل", v3i: "{q}: إنه أيون", v4ok: "قاعدة الثمانية محترمة", v4x: "ثمانية موسّعة على {x} (رسم الكتب المدرسية، انظر التنبيه)", v4h: "لا ينطبق (هيدروجين فقط)",
+    v5ok: "لا شيء من الإشارات المفحوصة (حلقة صغيرة، بيروكسيد، رابطة ثلاثية في حلقة، كيوميولين، رابطة N–N أحادية)", v5bad: "{n} إشارة: انظر التنبيهات",
+    v6ok: "مُدرج في المكتبة مع مصادره", v6hyp: "غير مُدرج: صالح وفق القواعد، ويبقى وجوده للتحقّق في المراجع",
+    vNote: "تطبّق هذه المستويات قواعد نموذج التطبيق (التكافؤ، الثمانية، زوجية الإلكترونات)؛ ولا تحلّ محلّ التجربة ولا المراجع." },
+};
+// vérification à plusieurs niveaux d'une espèce (calcul pur) : [niveau, état "ok" | "warn" | "bad" | "info" | "wait", texte]
+function molValidate(m, found, flags, T) {
+  const n = m.atoms.length; if (!n) return [];
+  const over = m.atoms.some((_, i) => molOver(m, i)), free = m.free ? m.atoms.reduce((s, _, i) => s + molFreeV(m, i), 0) : 0, q = molCharge(m);
+  const out = [[T.v1, over ? "bad" : free ? "wait" : "ok", over ? T.v1bad : free ? T.v1b.replace("{n}", free) : T.v1ok]];
+  if (over || free) return out;
+  const hImp = m.atoms.reduce((s, _, i) => s + molHimp(m, i), 0), ne = m.atoms.reduce((s, a) => s + (MVE[a.el] || 0), 0) + hImp - q;
+  out.push([T.v2, ne % 2 ? "warn" : "ok", (ne % 2 ? T.v2odd : T.v2ok).replace("{n}", ne)]);
+  out.push([T.v3, "info", q ? T.v3i.replace("{q}", (q > 0 ? "+" : "−") + Math.abs(q)) : T.v3n]);
+  const ex = [...new Set(m.atoms.filter((a, i) => !a.q && MVALX[a.el] && molBondSum(m, i) > MVAL[a.el]).map((a) => a.el))];
+  out.push([T.v4, ex.length ? "warn" : "ok", m.atoms.every((a) => a.el === "H") ? T.v4h : ex.length ? T.v4x.replace("{x}", ex.join(", ")) : T.v4ok]);
+  out.push([T.v5, flags.length ? "warn" : "ok", flags.length ? T.v5bad.replace("{n}", flags.length) : T.v5ok]);
+  out.push([T.v6, found ? "ok" : "info", found ? T.v6ok : T.v6hyp]);
+  return out;
+}
 function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const [m, setMraw] = useState(() => {
     if (init && init.atoms) return molClone(init);
@@ -16997,6 +17047,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const [hist, setHist] = useState(() => { if (init && (MOLLIB[init] || init.atoms)) { const w = molSaved(); return w ? [w] : []; } return []; });
   const [tool, setTool] = useState("add");
   const WT = WS_TXT[lang] || WS_TXT.fr, [ins, setIns] = useState("add"), [nIns, setNIns] = useState(1), [clr, setClr] = useState(false);
+  const PT = P3_TXT[lang] || P3_TXT.fr, [multiSel, setMultiSel] = useState(false), [msel, setMsel] = useState([]);   // msel : premier atome de chaque espèce choisie
   const [el, setEl] = useState("C");
   const [view, setView] = useState("2d");
   const [bo, setBo] = useState(1);   // ordre de la liaison utilisée par « Ajouter »
@@ -17046,16 +17097,32 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   };
   const graft = (f) => {
     if (anchor === null || !m.atoms[anchor]) { say(MT.noSel); return; }
-    if (molCap(m, anchor) < 1) { say(MT.full); return; }
-    const n = molClone(m), fr = f[2](n, anchor); if (n.free) fr.push(...molAddH(n, fr)); setM(n); setFresh(fr); say(MT.grafted.replace("{x}", f[1]).replace("{y}", elLab(anchor)));
+    // point d'attache : une liaison libre, sinon un hydrogène de l'atome (ou l'hydrogène touché) que le groupe remplace
+    let at = anchor, hRem = null;
+    if (m.atoms[at].el === "H") { const nb = molNb(m, at); if (nb.length === 1 && nb[0].o === 1) { hRem = at; at = nb[0].j; } }
+    else if (molCap(m, at) < 1) { const h = molNb(m, at).find((x) => x.o === 1 && m.atoms[x.j].el === "H" && molNb(m, x.j).length === 1); if (h) hRem = h.j; }
+    if (hRem === null && molCap(m, at) < 1) { say(MT.full); return; }
+    const n = molClone(m); if (hRem !== null) { molRemoveAtom(n, hRem); if (hRem < at) at--; }
+    const fr = f[2](n, at); if (n.free) fr.push(...molAddH(n, fr)); setM(n); setFresh(fr); setAnchor(at);
+    say((hRem !== null ? PT.sub : MT.grafted).replace("{x}", f[1]).replace("{y}", n.atoms[at].el));
   };
   const mn = useMemo(() => molNorm(m), [m]);   // null : molécule en construction (liaisons libres)
-  const building = m.free && m.atoms.length > 0 && mn === null;
   // plusieurs espèces : les propriétés portent sur l'espèce sélectionnée (celle de l'atome touché), jamais sur l'ensemble
   const comps = useMemo(() => molComponents(m), [m]), multi = comps.length > 1;
   const fi = anchor !== null && m.atoms[anchor] ? molComponentOf(comps, anchor) : 0;
   const mF = useMemo(() => (multi ? molSub(m, comps[fi]) : m), [m, fi, multi]);
   const mA = multi ? molNorm(mF) || mF : mn || m;
+  const nFreeF = mF.free ? mF.atoms.reduce((s, _, i) => s + molFreeV(mF, i), 0) : 0;
+  const building = m.free && mF.atoms.length > 0 && nFreeF > 0;   // l'espèce sélectionnée est encore en construction (les autres peuvent être finies)
+  const overF = mF.atoms.some((_, i) => molOver(mF, i));
+  // points d'attache de l'atome sélectionné : liaisons libres, ou hydrogènes remplaçables par un groupe
+  const ports = anchor !== null && m.atoms[anchor] && m.atoms[anchor].el !== "H" ? { cap: molCap(m, anchor), h: molNb(m, anchor).filter((x) => x.o === 1 && m.atoms[x.j].el === "H" && molNb(m, x.j).length === 1).map((x) => x.j) } : null;
+  // sélection multiple : espèces repérées par leur premier atome
+  const selComps = multiSel ? comps.filter((c) => msel.includes(c[0])) : [];
+  const toggleSp = (c) => setMsel((a) => (a.includes(c[0]) ? a.filter((x) => x !== c[0]) : [...a, c[0]]));
+  const dupMany = () => { let w = m, k = 0; for (const c of selComps) { const r = molDuplicate(w, c); if (r.refused) { say(WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", selComps.length - k)); break; } w = r.m; k++; }
+    if (k) { setM(w); setMsel([]); say(WT.dupd); } };
+  const remMany = () => { const idx = selComps.flat(); if (!idx.length) return; setM(molRemove(m, idx)); setAnchor(null); setMsel([]); say(WT.remd); };
   const inv = useMemo(() => molInventory(m, (sub) => molKey(sub)).map((g) => { const f = g.sub.atoms.length && !(g.sub.free && molNorm(g.sub) === null) ? molFind(g.sub) : null;
     return { ...g, name: f ? f.n[lang] || f.n.fr : null, f: (f && f.f) || molFormula(g.sub) }; }), [m, lang]);
   const insertLib = (id) => {
@@ -17160,11 +17227,17 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
       </div>
       {m.atoms.length > 0 && <div className="cq-ws-species" role="group" aria-label={WT.species}>
         <span className="cq-orb-lab">{WT.species} · {comps.length}</span>
-        <div className="cq-rx-row">{inv.map((g) => { const on = g.comps.some((c) => c[0] === comps[fi][0]);
+        {multi && <label className="cq-ws-multi"><input type="checkbox" checked={multiSel} onChange={(e) => { setMultiSel(e.target.checked); setMsel([]); }} /> {PT.multi}</label>}
+        {multiSel ? <><div className="cq-rx-row" role="group" aria-label={PT.multi}>{comps.map((c, k) => { const on = msel.includes(c[0]), sub = molSub(m, c), f = !(sub.free && molNorm(sub) === null) ? molFind(sub) : null;
+            return <button key={c[0]} type="button" className={"cq-link-chip" + (on ? " on" : "")} aria-pressed={on} onClick={() => toggleSp(c)}>{on ? "☑" : "☐"} {k + 1}. {f ? f.n[lang] || f.n.fr : WT.building} <span dir="ltr">{(f && f.f) || molFormula(sub)}</span></button>; })}</div>
+          <div className="cq-rx-row"><button type="button" className="cq-orb-btn" onClick={() => setMsel(comps.map((c) => c[0]))}>{PT.all}</button><button type="button" className="cq-orb-btn" disabled={!msel.length} onClick={() => setMsel([])}>{PT.none}</button>
+            <button type="button" className="cq-orb-btn" disabled={!selComps.length} onClick={dupMany}>{PT.dupN}</button><button type="button" className="cq-orb-btn" disabled={!selComps.length || selComps.length === comps.length} onClick={remMany}>{PT.remN}</button>
+            <span className="cq-nrg-src" aria-live="polite">{PT.nSel.replace("{n}", selComps.length)}</span></div></>
+        : <><div className="cq-rx-row">{inv.map((g) => { const on = g.comps.some((c) => c[0] === comps[fi][0]);
           return <button key={g.key} type="button" className={"cq-link-chip" + (on ? " on" : "")} aria-pressed={on} onClick={() => { const c = g.comps.find((x) => x[0] !== comps[fi][0]) || g.comps[0]; setAnchor(c[0]); setMsg(null); }}>
             {g.comps.length > 1 ? <b dir="ltr">{g.comps.length} × </b> : null}{g.name || WT.building} <span dir="ltr">{g.f}</span></button>; })}</div>
         <div className="cq-rx-row"><button type="button" className="cq-orb-btn" onClick={dupSel}>{WT.dup}</button>{multi && <button type="button" className="cq-orb-btn" onClick={remSel}>{WT.rem}</button>}
-          <span className="cq-nrg-src">{WT.sel} : {(inv.find((g) => g.comps.some((c) => c[0] === comps[fi][0])) || {}).name || molFormula(mF)}</span></div>
+          <span className="cq-nrg-src">{WT.sel} : {(inv.find((g) => g.comps.some((c) => c[0] === comps[fi][0])) || {}).name || molFormula(mF)}</span></div></>}
         {multi && <p className="cq-nrg-src">{WT.note}</p>}</div>}
       <div className="cq-rx-row cq-mol-mode" role="radiogroup" aria-label={FT.mode}><span className="cq-orb-lab">{FT.mode}</span>
         {[[false, FT.auto], [true, FT.free]].map(([fr, lab]) => <button key={lab} type="button" role="radio" aria-checked={!!m.free === fr} className={"cq-orb-btn" + (!!m.free === fr ? " on" : "")} onClick={() => setMode(fr)}>{lab}</button>)}
@@ -17195,6 +17268,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
       {msg && msg !== MT.moveHelp && <p className="cq-mol-msg" aria-live="polite">{msg}</p>}
       <div className="cq-rx-row cq-mr-frags"><span className="cq-orb-lab">{MT.frag}</span>
         {MOL_FRAGS.map((f) => <button key={f[0]} type="button" className="cq-link-chip" dir="ltr" onClick={() => graft(f)}>{f[1]}</button>)}
+        {ports && <p className="cq-nrg-src cq-mol-ports" aria-live="polite">{ports.cap > 0 ? PT.ports.replace("{n}", ports.cap) : ports.h.length ? PT.portsH.replace("{n}", ports.h.length) : PT.port0}</p>}
       </div>
 
       <div className="cq-rx-tabs cq-mol-views" role="tablist" aria-label={L.molViews}>
@@ -17216,7 +17290,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
       {showOx && (view === "2d" || view === "lewis" || view === "dev") && m.atoms.length > 0 && !over && (() => { const T = MOX_TXT[lang] || MOX_TXT.fr, ox = molOx(m), hs = m.atoms.reduce((t, a, i) => t + molHimp(m, i), 0), sum = ox.reduce((t, x) => t + x, 0) + hs, q = m.atoms.reduce((t, a) => t + (a.q || 0), 0);
         return <p className="cq-nrg-src">{T.how}{hs ? " " + T.hImp : ""} <b dir="ltr">Σ = {sum > 0 ? "+" + sum : sum < 0 ? "−" + -sum : "0"}</b> {sum === q ? "✓ " + T.ok : "✗"}</p>; })()}
       {view === "2d" || view === "lewis" || view === "dev" || over || !fixable || !m.atoms.length
-        ? <MolEditor m={m} setM={setM} setLive={setMraw} tool={tool} el={el} bo={bo} lewis={view === "lewis" ? true : view === "dev" ? "dev" : false} anchor={anchor} onPick={onPick} fresh={fresh} ox={showOx && m.atoms.length && !over ? molOx(m) : null} vs={showVs && m.atoms.length && !over ? molVsepr(m) : null} chi={showChi && m.atoms.length && !over ? molChiral(m) : null}
+        ? <MolEditor m={m} setM={setM} setLive={setMraw} tool={tool} el={el} bo={bo} lewis={view === "lewis" ? true : view === "dev" ? "dev" : false} anchor={anchor} ports={ports} onPick={onPick} fresh={fresh} ox={showOx && m.atoms.length && !over ? molOx(m) : null} vs={showVs && m.atoms.length && !over ? molVsepr(m) : null} chi={showChi && m.atoms.length && !over ? molChiral(m) : null}
                      onAdded={(x, y, o) => { if (o < bo) say(FT.reduced.replace("{k}", FT.bos[o - 1])); }} />
         : view === "topo" ? <MolTopo m={m} label={RT.topo} />
         : view === "cram" ? <MolCram m={m} label={RT.cram} />
@@ -17239,14 +17313,17 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
       {/* analyse */}
       {fixable && (
         <div className="cq-mol-info">
-          {over ? <><p className="cq-mol-status bad">✗ {L.molStInvalid}</p><p className="cq-mol-err">⚠ {L.molOver}</p></> : building ? (
-            <><p className="cq-mol-status hyp">{FT.status} · <span dir="ltr">{molFormula(mF)}</span></p><p className="cq-nz-txt">{FT.incompl.replace("{n}", nFree)}</p></>
+          {overF ? <><p className="cq-mol-status bad">✗ {L.molStInvalid}</p><p className="cq-mol-err">⚠ {L.molOver}</p></> : building ? (
+            <><p className="cq-mol-status hyp">{FT.status} · <span dir="ltr">{molFormula(mF)}</span></p><p className="cq-nz-txt">{FT.incompl.replace("{n}", nFreeF)}</p></>
           ) : (
             <>
               {multi && <p className="cq-nrg-src">{WT.focus.replace("{i}", fi + 1).replace("{n}", comps.length)}</p>}
               <p className="cq-mol-name">{found ? (found.n[lang] || found.n.fr) : L.molUnknown}</p>
               <p className={"cq-mol-status " + (found ? "ok" : "hyp")}>{found ? "✓ " + L.molStKnown : "◐ " + L.molStHyp}</p>
               {flags.map((k) => <p key={k} className="cq-mol-flag">⚠ {L["molFl_" + k]}</p>)}
+              <details className="cq-mol-val" open><summary>{PT.vT}</summary>
+                <ul>{molValidate(mF, found, flags, PT).map(([k, st, t]) => <li key={k} className={"st-" + st}><b>{{ ok: "✓", warn: "⚠", bad: "✗", info: "○", wait: "◐" }[st]} {k}</b> {t}</li>)}</ul>
+                <p className="cq-nrg-src">{PT.vNote}</p></details>
               <div className="cq-mol-tiles" dir="ltr">
                 <span><b>{(found && found.f) || molFormula(mF)}</b><i>{L.molFormula}</i></span>
                 <span><b>{molMass(mF).toLocaleString(loc, { maximumFractionDigits: 2 })}</b><i>g/mol</i></span>
@@ -19702,6 +19779,12 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-fm-st{display:inline-block;padding:0 10px;border-radius:999px;font-size:.8em;}
 .cq-fm-st-s{background:#c9a7ff33;color:#e2d2ff;}.cq-fm-st-l{background:#6FD3E833;color:#bff0fa;}.cq-fm-st-g{background:#ff9b6b33;color:#ffd0b8;}
 .cq-fm-trio .cq-nz-txt{margin:2px 0;}
+.cq-med-port{pointer-events:none;}.cq-med-port circle{fill:#E8C77826;stroke:#E8C778;stroke-width:1.4;stroke-dasharray:2.5 2;}.cq-med-port path{stroke:#E8C778;stroke-width:1.6;}
+.cq-med-port-h{fill:none;stroke:#E8C778;stroke-width:1.6;stroke-dasharray:3 2.5;pointer-events:none;}
+.cq-mol-val{margin:8px 0;border:1px solid #ffffff1f;border-radius:12px;padding:6px 10px;}.cq-mol-val summary{cursor:pointer;font-weight:600;}
+.cq-mol-val ul{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px;}.cq-mol-val li{font-size:.92em;line-height:1.4;}
+.cq-mol-val .st-ok b{color:#7be0a0;}.cq-mol-val .st-warn b{color:#ffcf70;}.cq-mol-val .st-bad b{color:#ff8a80;}.cq-mol-val .st-wait b{color:#9fc3ff;}
+.cq-ws-multi{display:inline-flex;gap:6px;align-items:center;margin-inline-start:10px;min-height:36px;}
 .cq-med-anchor{fill:none;stroke:#E8C778;stroke-width:2;stroke-dasharray:4 3;animation:cqAnc 6s linear infinite;}
 @keyframes cqAnc{to{stroke-dashoffset:-60;}}
 .cq-med-atom.fresh circle{animation:cqFresh 1.4s ease-out 2;}
