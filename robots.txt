@@ -1,2 +1,7 @@
 User-agent: *
-Disallow: /
+Allow: /
+# Fichiers internes (code source, notices) : utiles sur GitHub, sans intérêt dans les résultats de recherche.
+# Ce n'est pas une protection : ces fichiers restent publics.
+Disallow: /_source/
+Disallow: /*.md$
+Sitemap: https://chimie.kotchami.com/sitemap.xml

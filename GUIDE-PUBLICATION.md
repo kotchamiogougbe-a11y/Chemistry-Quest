@@ -32,7 +32,7 @@ sans aucun service externe : il fonctionne hors connexion.
 
 Deux paquets distincts, pour ne jamais publier une version instable :
 
-- **Version stable** (`chemistry-quest-app.zip`) : la seule qui va sur le dépôt `Chemistry-Quest` et donc sur https://chimie.kotchami.com/. Référence actuelle : **0.99.29** (préparée le 15 décembre 2026 ; la précédente était 0.99.28).
+- **Version stable** (`chemistry-quest-app.zip`) : la seule qui va sur le dépôt `Chemistry-Quest` et donc sur https://chimie.kotchami.com/. Référence actuelle : **0.99.28** (préparée le 9 décembre 2026 ; la précédente était 0.99.27).
 - **Version de test** (`chemistry-quest-dev.zip`) : bandeau rose « DEV » en bas de l'écran, **pas de fichier `CNAME`** (elle ne peut pas prendre l'adresse publique), non référencée (`noindex`, `robots.txt` « Disallow »), cache hors connexion séparé, nom « Chemistry Quest DEV » si on l'installe.
 
 Mettre en ligne la version de test, une seule fois :
@@ -82,23 +82,6 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **robots.txt** : les moteurs sont priés de ne pas explorer le code source (`/_source/`) ni les notices `.md`. Ce n'est pas une protection : ces fichiers restent publics. La politique pour les robots d'IA n'est **pas** modifiée, en attente de votre décision.
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
-
-## Version stable 0.99.29 (15 décembre 2026)
-
-Elle rassemble les 12 versions de test 0.99.29-dev.1 à dev.12 (Master Update 001, Universal Experience 002, Universal Interactive Experience 001, Consolidation 003). Le détail est dans les sections « dev » plus bas, et chaque exigence a sa ligne dans strategie/REGISTRE-EXIGENCES.md.
-
-**En résumé** : recherche universelle (éléments, ions, molécules, ateliers, notions, 173 pays, « élément + pays ») ; carte du monde avec zoom indépendant, capitales et villes ; dictionnaire de 60 notions (Découverte et Lycée) ; constructeur à plusieurs espèces avec points d'attache et vérification à plusieurs niveaux ; 20 acides aminés, oses, bases et nucléotides ; liaisons peptidique, ester, glycosidique et phosphodiester ; profils d'expérience et récompenses désactivables ; corrections (isomères confondus, recherche arabe sans article, carte en thème clair, noms coupés du voyage dans l'atome).
-
-**Mettre en ligne** (dépôt `Chemistry-Quest`, adresse https://chimie.kotchami.com/) — deux façons :
-
-- **Avec le petit zip** `chemistry-quest-0.99.29-fichiers-a-remplacer.zip` (fichiers modifiés depuis la 0.99.28, moins de 100 : un seul envoi par le site de GitHub). Décompresser, puis glisser le **contenu** du dossier dans le dépôt en gardant l'arborescence (`_source/…` compris). Aucun fichier n'est à supprimer.
-- **Avec le zip complet** `chemistry-quest-app-0.99.29.zip` : remplacer tout le contenu du dépôt, en deux envois (d'abord les polices `font-….woff2`, puis le reste), en gardant le fichier `CNAME`.
-
-Puis : attendre 1 à 3 minutes, ouvrir https://chimie.kotchami.com/ ; le bas de l'écran ne doit **pas** afficher de bandeau rose « DEV » ; « Nouveautés » montre la 0.99.29. Sur un téléphone où l'application est installée, la nouvelle version s'annonce au prochain lancement (cache numéro 165) ; sinon fermer complètement l'application et la rouvrir.
-
-**Retour en arrière, si besoin** : remettre dans le dépôt le contenu de `chemistry-quest-app-0.99.28.zip` (branche `stable` de l'historique local avant la 0.99.29, étiquette v0.99.28).
-
-**Essais encore à faire** (signalés franchement) : essais sur de vrais téléphones des nouveautés (pincer pour zoomer la carte, constructeur à plusieurs espèces, dictionnaire, profils) ; la mise en page a été contrôlée automatiquement de 360 à 1280 px dans les trois langues et les deux thèmes, mais pas sur appareils réels.
 
 ## Version stable 0.99.28 (9 décembre 2026)
 
@@ -1679,18 +1662,3 @@ Note : Wikipédia en arabe n'est pas toujours cohérente d'un article à l'autre
 
 - Bibliothèque : les cinq bases azotées, le ribose et le désoxyribose (forme cyclique), et huit nucléotides (AMP, GMP, CMP, UMP, dAMP, dGMP, dCMP, dTMP).
 - « ⚗ Liaisons du vivant » › phosphodiester : l'espèce A apporte le –OH de son phosphate, l'espèce B le –OH en 3′ de son sucre. Deux nucléotides donnent un dinucléotide et de l'eau ; on peut continuer pour allonger le brin. L'écran précise que, dans la cellule, la liaison se forme à partir de nucléotides triphosphates avec une enzyme.
-
-## Missions du mode Quest (version 0.99.30-dev.1)
-
-- En profil Quest, le passeport (🏅) montre « 🧭 Missions » : cinq missions (Du noyau aux quarks, Chimiste du vivant, Ressources du monde, Bâtisseur de molécules, Explorateur du dictionnaire), chacune de trois ou quatre étapes. Chaque étape se coche par une vraie action dans l'application ; « Y aller » mène au bon endroit.
-- Une mission terminée donne une gemme de savoir et un message discret.
-- Défi du jour (facultatif) : une étape pas encore faite, choisie à partir de la date. Pas de série de jours à tenir, aucune pénalité.
-
-## Dictionnaire : niveau Collège (version 0.99.30-dev.2)
-
-- Les 60 fiches ont maintenant un niveau Collège en français, anglais et arabe, entre Découverte et Lycée : vocabulaire exact, phrases courtes, un exemple concret (souvent du quotidien : eau salée, mil, niébé, bouteille de gaz). Chaque fiche passe en version 0.2.0, avec une ligne d'historique. Restent à rédiger : Université, Enseignant, Exploration avancée.
-
-## Dictionnaire : niveau Enseignant (version 0.99.30-dev.3)
-
-- Les 60 fiches ont un niveau Enseignant en trois lignes : **erreur fréquente** des élèves, **question** pour vérifier la compréhension, **activité de classe** avec du matériel courant et sans danger (vinaigre, bicarbonate, chou rouge, sel, sucre, bougie sous surveillance). Aucune manipulation d'acide ou de base concentrés n'est proposée. Fiches en version 0.3.0.
-- Restent à rédiger : Université et Exploration avancée.
