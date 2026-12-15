@@ -1,8 +1,8 @@
 {
  "schema": "kotchami.knowledge/1",
  "pack": "chimie-fondamentaux",
- "version": "0.1.0",
- "updated": "2026-12-14",
+ "version": "0.2.0",
+ "updated": "2026-12-15",
  "levels": [
   "decouverte",
   "college",
@@ -33,7 +33,11 @@
      "en": "Everything that has mass and takes up space: air, water, rocks, your body.",
      "ar": "كل ما له كتلة ويشغل حيّزًا: الهواء والماء والصخور وجسمك."
     },
-    "college": null,
+    "college": {
+     "fr": "La matière est tout ce qui a une masse et occupe un volume. Elle existe sous trois états principaux : solide, liquide et gazeux. Elle est faite de particules minuscules : des atomes, souvent assemblés en molécules.",
+     "en": "Matter is anything that has mass and takes up volume. It exists in three main states: solid, liquid and gas. It is made of tiny particles: atoms, often joined into molecules.",
+     "ar": "المادة هي كل ما له كتلة ويشغل حجمًا. وتوجد في ثلاث حالات رئيسية: صلبة وسائلة وغازية. وتتكوّن من جسيمات صغيرة جدًّا: ذرّات كثيرًا ما تتجمّع في جزيئات."
+    },
     "lycee": {
      "fr": "Ce qui possède une masse et un volume. À l'échelle microscopique, la matière ordinaire est faite d'atomes, eux-mêmes constitués de protons, de neutrons et d'électrons.",
      "en": "Anything that has mass and volume. At the microscopic scale, ordinary matter is made of atoms, which are themselves built from protons, neutrons and electrons.",
@@ -60,7 +64,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -76,6 +80,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -103,7 +122,11 @@
      "en": "Matter made of only one kind of constituent, such as distilled water or iron.",
      "ar": "مادة مكوّنة من نوع واحد فقط من المكوّنات، مثل الماء المقطّر أو الحديد."
     },
-    "college": null,
+    "college": {
+     "fr": "Un corps pur ne contient qu'une seule espèce chimique. On le reconnaît à des valeurs fixes : l'eau pure bout à 100 °C et gèle à 0 °C sous la pression atmosphérique normale.",
+     "en": "A pure substance contains only one chemical species. It can be recognised by fixed values: pure water boils at 100 °C and freezes at 0 °C at normal atmospheric pressure.",
+     "ar": "تحتوي المادة النقية على نوع كيميائي واحد فقط. ونتعرّف عليها بقيم ثابتة: فالماء النقي يغلي عند 100 °C ويتجمّد عند 0 °C تحت الضغط الجوّي العادي."
+    },
     "lycee": {
      "fr": "Matière constituée d'une seule espèce chimique. Un corps pur a des propriétés caractéristiques fixes (température de fusion, masse volumique…). Il peut être simple (un seul élément, comme O₂) ou composé (plusieurs éléments, comme H₂O).",
      "en": "Matter made of a single chemical species. A pure substance has fixed characteristic properties (melting point, density…). It can be an element (one element only, such as O₂) or a compound (several elements, such as H₂O).",
@@ -130,7 +153,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -146,6 +169,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -173,7 +211,11 @@
      "en": "Several kinds of matter mixed together, such as salt water or air.",
      "ar": "عدّة مواد ممزوجة معًا، مثل الماء المالح أو الهواء."
     },
-    "college": null,
+    "college": {
+     "fr": "Un mélange contient plusieurs espèces chimiques. S'il paraît uniforme, comme l'eau sucrée, il est homogène ; si l'on voit plusieurs parties, comme l'eau boueuse, il est hétérogène. On peut le séparer par décantation, filtration ou distillation.",
+     "en": "A mixture contains several chemical species. If it looks uniform, like sugar water, it is homogeneous; if you can see different parts, like muddy water, it is heterogeneous. It can be separated by settling, filtration or distillation.",
+     "ar": "يحتوي الخليط على عدّة أنواع كيميائية. فإذا بدا متماثلًا مثل الماء المحلّى فهو متجانس، وإذا رأينا فيه أجزاء مختلفة مثل الماء الموحل فهو غير متجانس. ويمكن فصله بالترسيب أو الترشيح أو التقطير."
+    },
     "lycee": {
      "fr": "Matière qui contient au moins deux espèces chimiques. Un mélange est homogène si l'on ne distingue pas ses constituants (eau salée, air), hétérogène sinon (eau et huile). Ses constituants peuvent être séparés par des moyens physiques (décantation, filtration, distillation).",
      "en": "Matter containing at least two chemical species. A mixture is homogeneous when its components cannot be told apart (salt water, air), heterogeneous otherwise (water and oil). Its components can be separated by physical means (settling, filtration, distillation).",
@@ -202,7 +244,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -218,6 +260,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -243,7 +300,11 @@
      "en": "One precise kind of matter made of identical particles, for example water or salt.",
      "ar": "نوع محدّد من المادة يتكوّن من جسيمات متطابقة، مثل الماء أو الملح."
     },
-    "college": null,
+    "college": {
+     "fr": "Une espèce chimique est un ensemble de particules toutes identiques. L'eau, le dioxyde de carbone ou le sel de cuisine sont des espèces chimiques ; chacune a un nom et une formule.",
+     "en": "A chemical species is a collection of identical particles. Water, carbon dioxide and table salt are chemical species; each has a name and a formula.",
+     "ar": "النوع الكيميائي مجموعة من الجسيمات المتطابقة. فالماء وثاني أكسيد الكربون وملح الطعام أنواع كيميائية، ولكل منها اسم وصيغة."
+    },
     "lycee": {
      "fr": "Ensemble d'entités chimiques identiques (atomes, molécules ou ions de même nature). Une espèce chimique est désignée par un nom et une formule, par exemple l'eau H₂O ou l'ion sodium Na⁺.",
      "en": "A set of identical chemical entities (atoms, molecules or ions of the same kind). A chemical species is identified by a name and a formula, for example water H₂O or the sodium ion Na⁺.",
@@ -273,7 +334,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -289,6 +350,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -314,7 +390,11 @@
      "en": "A family of atoms that all have the same number of protons. 118 are known, arranged in the periodic table.",
      "ar": "عائلة من الذرّات لها جميعًا العدد نفسه من البروتونات. يُعرف منها 118 عنصرًا مرتّبة في الجدول الدوري."
     },
-    "college": null,
+    "college": {
+     "fr": "Un élément chimique regroupe tous les atomes qui ont le même nombre de protons. On le désigne par un symbole : H pour l'hydrogène, O pour l'oxygène, Fe pour le fer. Au cours d'une réaction chimique, les éléments se conservent.",
+     "en": "A chemical element groups all the atoms that have the same number of protons. It is written with a symbol: H for hydrogen, O for oxygen, Fe for iron. During a chemical reaction, elements are conserved.",
+     "ar": "يضمّ العنصر الكيميائي كل الذرّات التي لها العدد نفسه من البروتونات. ويُشار إليه برمز: H للهيدروجين وO للأكسجين وFe للحديد. وأثناء التفاعل الكيميائي تُحفظ العناصر."
+    },
     "lycee": {
      "fr": "Ensemble des atomes et des ions qui ont le même numéro atomique Z, c'est-à-dire le même nombre de protons dans le noyau. L'élément se conserve au cours d'une réaction chimique. Il est représenté par un symbole (C, Fe, Na…).",
      "en": "The set of atoms and ions that share the same atomic number Z, that is the same number of protons in the nucleus. The element is conserved during a chemical reaction. It is represented by a symbol (C, Fe, Na…).",
@@ -345,7 +425,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -361,6 +441,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -386,7 +481,11 @@
      "en": "A tiny grain of matter, far too small to be seen with the naked eye. It has a nucleus at the centre and electrons around it.",
      "ar": "حبيبة صغيرة جدًّا من المادة، أصغر بكثير من أن تُرى بالعين المجرّدة. لها نواة في المركز وإلكترونات حولها."
     },
-    "college": null,
+    "college": {
+     "fr": "L'atome est la plus petite partie d'un élément. Il possède un noyau central, chargé positivement, entouré d'électrons chargés négativement. Comme il a autant d'électrons que de protons, l'atome est électriquement neutre.",
+     "en": "The atom is the smallest part of an element. It has a positively charged central nucleus surrounded by negatively charged electrons. Because it has as many electrons as protons, the atom is electrically neutral.",
+     "ar": "الذرّة أصغر جزء من العنصر. لها نواة مركزية موجبة الشحنة تحيط بها إلكترونات سالبة الشحنة. ولأن عدد إلكتروناتها يساوي عدد بروتوناتها فالذرّة متعادلة كهربائيًّا."
+    },
     "lycee": {
      "fr": "Plus petite entité d'un élément chimique. Un atome est formé d'un noyau (protons et neutrons) et d'électrons ; il est électriquement neutre, car il contient autant d'électrons que de protons. Son rayon est de l'ordre de 10⁻¹⁰ m, celui du noyau de l'ordre de 10⁻¹⁵ m.",
      "en": "The smallest entity of a chemical element. An atom is made of a nucleus (protons and neutrons) and electrons; it is electrically neutral because it contains as many electrons as protons. Its radius is about 10⁻¹⁰ m, that of the nucleus about 10⁻¹⁵ m.",
@@ -417,7 +516,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -433,6 +532,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -458,7 +572,11 @@
      "en": "A small group of atoms joined together. A water molecule, for example, has one oxygen atom and two hydrogen atoms.",
      "ar": "مجموعة صغيرة من الذرّات المرتبطة معًا. فجزيء الماء مثلًا فيه ذرّة أكسجين وذرّتا هيدروجين."
     },
-    "college": null,
+    "college": {
+     "fr": "Une molécule est un groupe d'atomes liés entre eux. Sa formule indique quels atomes elle contient et combien : H₂O signifie deux atomes d'hydrogène et un atome d'oxygène. Une molécule est électriquement neutre.",
+     "en": "A molecule is a group of atoms bonded together. Its formula shows which atoms it contains and how many: H₂O means two hydrogen atoms and one oxygen atom. A molecule is electrically neutral.",
+     "ar": "الجزيء مجموعة من الذرّات المرتبطة فيما بينها. وتبيّن صيغته الذرّات التي يحتويها وعددها: فـH₂O تعني ذرّتي هيدروجين وذرّة أكسجين. والجزيء متعادل كهربائيًّا."
+    },
     "lycee": {
      "fr": "Entité électriquement neutre formée d'au moins deux atomes unis par des liaisons covalentes. Sa formule brute indique le nombre d'atomes de chaque élément (H₂O, CO₂, C₆H₁₂O₆).",
      "en": "An electrically neutral entity made of at least two atoms joined by covalent bonds. Its molecular formula gives the number of atoms of each element (H₂O, CO₂, C₆H₁₂O₆).",
@@ -487,7 +605,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -503,6 +621,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -530,7 +663,11 @@
      "en": "An atom (or group of atoms) that has gained or lost electrons, so it carries an electric charge.",
      "ar": "ذرّة (أو مجموعة ذرّات) اكتسبت إلكترونات أو فقدتها، فصارت تحمل شحنة كهربائية."
     },
-    "college": null,
+    "college": {
+     "fr": "Un ion est un atome ou un groupe d'atomes qui a gagné ou perdu des électrons. S'il a perdu des électrons, il est positif (Na⁺) ; s'il en a gagné, il est négatif (Cl⁻). Les ions permettent à l'eau salée de conduire le courant électrique.",
+     "en": "An ion is an atom or group of atoms that has gained or lost electrons. If it has lost electrons it is positive (Na⁺); if it has gained some it is negative (Cl⁻). Ions allow salt water to conduct electric current.",
+     "ar": "الأيون ذرّة أو مجموعة ذرّات اكتسبت إلكترونات أو فقدتها. فإذا فقدت إلكترونات كانت موجبة (Na⁺)، وإذا اكتسبت كانت سالبة (Cl⁻). والأيونات هي التي تجعل الماء المالح ناقلًا للتيّار الكهربائي."
+    },
     "lycee": {
      "fr": "Atome ou groupe d'atomes portant une charge électrique, parce que le nombre d'électrons diffère du nombre de protons. Un ion positif est un cation (Na⁺), un ion négatif un anion (Cl⁻, SO₄²⁻).",
      "en": "An atom or group of atoms carrying an electric charge because the number of electrons differs from the number of protons. A positive ion is a cation (Na⁺), a negative ion an anion (Cl⁻, SO₄²⁻).",
@@ -560,7 +697,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -576,6 +713,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -607,7 +759,11 @@
      "en": "A positively charged ion: it has lost one or more electrons.",
      "ar": "أيون موجب الشحنة: فقد إلكترونًا أو أكثر."
     },
-    "college": null,
+    "college": {
+     "fr": "Un cation est un ion positif : il a moins d'électrons que de protons. Les métaux donnent souvent des cations, comme l'ion sodium Na⁺ ou l'ion cuivre Cu²⁺.",
+     "en": "A cation is a positive ion: it has fewer electrons than protons. Metals often form cations, such as the sodium ion Na⁺ or the copper ion Cu²⁺.",
+     "ar": "الكاتيون أيون موجب: عدد إلكتروناته أقل من عدد بروتوناته. وكثيرًا ما تكوّن الفلزات كاتيونات، مثل أيون الصوديوم Na⁺ أو أيون النحاس Cu²⁺."
+    },
     "lycee": {
      "fr": "Ion de charge positive : il possède moins d'électrons que de protons. Les métaux forment surtout des cations (Na⁺, Ca²⁺, Fe³⁺). Lors d'une électrolyse, les cations migrent vers la cathode.",
      "en": "A positively charged ion: it has fewer electrons than protons. Metals mostly form cations (Na⁺, Ca²⁺, Fe³⁺). During electrolysis, cations move towards the cathode.",
@@ -633,7 +789,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -649,6 +805,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -680,7 +851,11 @@
      "en": "A negatively charged ion: it has gained one or more electrons.",
      "ar": "أيون سالب الشحنة: اكتسب إلكترونًا أو أكثر."
     },
-    "college": null,
+    "college": {
+     "fr": "Un anion est un ion négatif : il a plus d'électrons que de protons. Exemples : l'ion chlorure Cl⁻, l'ion hydroxyde HO⁻.",
+     "en": "An anion is a negative ion: it has more electrons than protons. Examples: the chloride ion Cl⁻ and the hydroxide ion HO⁻.",
+     "ar": "الأنيون أيون سالب: عدد إلكتروناته أكبر من عدد بروتوناته. أمثلة: أيون الكلوريد Cl⁻ وأيون الهيدروكسيد HO⁻."
+    },
     "lycee": {
      "fr": "Ion de charge négative : il possède plus d'électrons que de protons. Exemples : chlorure Cl⁻, hydroxyde HO⁻, sulfate SO₄²⁻. Lors d'une électrolyse, les anions migrent vers l'anode.",
      "en": "A negatively charged ion: it has more electrons than protons. Examples: chloride Cl⁻, hydroxide HO⁻, sulfate SO₄²⁻. During electrolysis, anions move towards the anode.",
@@ -706,7 +881,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -722,6 +897,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -747,7 +937,11 @@
      "en": "Atoms of the same element with different numbers of neutrons. They react almost the same way chemically, but do not have the same mass.",
      "ar": "ذرّات للعنصر نفسه تختلف في عدد النيوترونات. تتفاعل كيميائيًّا بطريقة متقاربة جدًّا، لكن كتلتها ليست واحدة."
     },
-    "college": null,
+    "college": {
+     "fr": "Des isotopes sont des atomes du même élément qui n'ont pas le même nombre de neutrons. Le carbone 12 et le carbone 14 ont chacun 6 protons, mais 6 et 8 neutrons. Certains isotopes sont radioactifs, comme le carbone 14.",
+     "en": "Isotopes are atoms of the same element with different numbers of neutrons. Carbon-12 and carbon-14 each have 6 protons, but 6 and 8 neutrons. Some isotopes are radioactive, like carbon-14.",
+     "ar": "النظائر ذرّات للعنصر نفسه تختلف في عدد النيوترونات. فالكربون 12 والكربون 14 لكل منهما 6 بروتونات، لكن الأول فيه 6 نيوترونات والثاني 8. وبعض النظائر مشعّ مثل الكربون 14."
+    },
     "lycee": {
      "fr": "Nucléides de même numéro atomique Z mais de nombres de masse A différents, donc de nombres de neutrons différents. Exemples : carbone 12 et carbone 14 ; uranium 235 et uranium 238. Certains isotopes sont stables, d'autres radioactifs.",
      "en": "Nuclides with the same atomic number Z but different mass numbers A, hence different numbers of neutrons. Examples: carbon-12 and carbon-14; uranium-235 and uranium-238. Some isotopes are stable, others radioactive.",
@@ -777,7 +971,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -793,6 +987,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -820,7 +1029,11 @@
      "en": "One precise kind of atomic nucleus, with an exact number of protons and neutrons.",
      "ar": "نوع محدّد من نوى الذرّات، له عدد دقيق من البروتونات والنيوترونات."
     },
-    "college": null,
+    "college": {
+     "fr": "Un nucléide est un type de noyau défini par son nombre de protons et son nombre de neutrons. Le noyau du carbone 14, avec 6 protons et 8 neutrons, est un nucléide.",
+     "en": "A nuclide is a type of nucleus defined by its number of protons and its number of neutrons. The carbon-14 nucleus, with 6 protons and 8 neutrons, is a nuclide.",
+     "ar": "النويدة نوع من النوى يتحدّد بعدد بروتوناته وعدد نيوتروناته. فنواة الكربون 14 بما فيها من 6 بروتونات و8 نيوترونات نويدة."
+    },
     "lycee": {
      "fr": "Espèce de noyau caractérisée par son nombre de protons Z et son nombre de neutrons N (donc son nombre de masse A = Z + N). On l'écrit ᴬ_Z X, par exemple ¹⁴₆C. Deux nucléides de même Z sont des isotopes.",
      "en": "A kind of nucleus characterised by its number of protons Z and its number of neutrons N (hence its mass number A = Z + N). It is written ᴬ_Z X, for example ¹⁴₆C. Two nuclides with the same Z are isotopes.",
@@ -849,7 +1062,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -865,6 +1078,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -896,7 +1124,11 @@
      "en": "The heart of the atom, tiny and very heavy, made of protons and neutrons.",
      "ar": "قلب الذرّة، صغير جدًّا وثقيل جدًّا، ويتكوّن من بروتونات ونيوترونات."
     },
-    "college": null,
+    "college": {
+     "fr": "Le noyau est le centre de l'atome. Il contient les protons et les neutrons et presque toute la masse de l'atome, alors qu'il est environ cent mille fois plus petit que l'atome.",
+     "en": "The nucleus is the centre of the atom. It contains the protons and neutrons and almost all of the atom's mass, although it is about one hundred thousand times smaller than the atom.",
+     "ar": "النواة مركز الذرّة. وتحتوي على البروتونات والنيوترونات وعلى كل كتلة الذرّة تقريبًا، مع أنها أصغر من الذرّة بنحو مئة ألف مرة."
+    },
     "lycee": {
      "fr": "Partie centrale de l'atome, formée de nucléons (protons et neutrons) liés par l'interaction forte. Il concentre presque toute la masse de l'atome dans un volume environ cent mille fois plus petit en rayon que l'atome.",
      "en": "The central part of the atom, made of nucleons (protons and neutrons) bound by the strong interaction. It holds almost all of the atom's mass in a region whose radius is about one hundred thousand times smaller than the atom's.",
@@ -926,7 +1158,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -942,6 +1174,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -967,7 +1214,11 @@
      "en": "A particle in the nucleus with a positive charge. The number of protons tells you which element it is.",
      "ar": "جسيم في النواة شحنته موجبة. وعدد البروتونات يحدّد العنصر."
     },
-    "college": null,
+    "college": {
+     "fr": "Le proton est une particule du noyau, de charge positive. Le nombre de protons, appelé numéro atomique, indique de quel élément il s'agit : 6 protons, c'est toujours du carbone.",
+     "en": "The proton is a particle of the nucleus with a positive charge. The number of protons, called the atomic number, tells which element it is: 6 protons is always carbon.",
+     "ar": "البروتون جسيم في النواة شحنته موجبة. وعدد البروتونات، ويُسمّى العدد الذرّي، يحدّد العنصر: فـ6 بروتونات تعني الكربون دائمًا."
+    },
     "lycee": {
      "fr": "Nucléon de charge +e (e ≈ 1,602 × 10⁻¹⁹ C) et de masse ≈ 1,673 × 10⁻²⁷ kg. Le nombre de protons d'un noyau est le numéro atomique Z, qui définit l'élément. Le proton n'est pas une particule élémentaire : il est formé de quarks (deux quarks u et un quark d) liés par des gluons.",
      "en": "A nucleon with charge +e (e ≈ 1.602 × 10⁻¹⁹ C) and mass ≈ 1.673 × 10⁻²⁷ kg. The number of protons in a nucleus is the atomic number Z, which defines the element. The proton is not an elementary particle: it is made of quarks (two u quarks and one d quark) bound by gluons.",
@@ -997,7 +1248,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1013,6 +1264,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1038,7 +1304,11 @@
      "en": "A particle in the nucleus with no electric charge. Together with protons, it makes up the nucleus.",
      "ar": "جسيم في النواة بلا شحنة كهربائية. ويكوّن مع البروتونات النواة."
     },
-    "college": null,
+    "college": {
+     "fr": "Le neutron est une particule du noyau sans charge électrique, de masse presque égale à celle du proton. Le nombre de neutrons peut varier pour un même élément : on obtient alors différents isotopes.",
+     "en": "The neutron is a particle of the nucleus with no electric charge and almost the same mass as the proton. The number of neutrons can vary for the same element, giving different isotopes.",
+     "ar": "النيوترون جسيم في النواة بلا شحنة كهربائية، وكتلته تساوي تقريبًا كتلة البروتون. وقد يختلف عدد النيوترونات للعنصر الواحد فنحصل على نظائر مختلفة."
+    },
     "lycee": {
      "fr": "Nucléon électriquement neutre, de masse ≈ 1,675 × 10⁻²⁷ kg, un peu supérieure à celle du proton. Le nombre de neutrons distingue les isotopes d'un même élément. Le neutron est formé de quarks (un quark u et deux quarks d). Hors d'un noyau, il se désintègre (demi-vie d'environ 10 minutes).",
      "en": "An electrically neutral nucleon with mass ≈ 1.675 × 10⁻²⁷ kg, slightly more than the proton. The number of neutrons distinguishes the isotopes of an element. The neutron is made of quarks (one u quark and two d quarks). Outside a nucleus it decays (half-life of about 10 minutes).",
@@ -1071,7 +1341,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1087,6 +1357,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1112,7 +1397,11 @@
      "en": "A very light, negatively charged particle found around the nucleus.",
      "ar": "جسيم خفيف جدًّا، سالب الشحنة، يوجد حول النواة."
     },
-    "college": null,
+    "college": {
+     "fr": "L'électron est une particule de charge négative qui se trouve autour du noyau. Il est environ 1800 fois plus léger que le proton. Les électrons les plus éloignés du noyau participent aux liaisons chimiques.",
+     "en": "The electron is a negatively charged particle found around the nucleus. It is about 1,800 times lighter than the proton. The electrons farthest from the nucleus take part in chemical bonds.",
+     "ar": "الإلكترون جسيم سالب الشحنة يوجد حول النواة، وهو أخفّ من البروتون بنحو 1800 مرة. والإلكترونات الأبعد عن النواة هي التي تشارك في الروابط الكيميائية."
+    },
     "lycee": {
      "fr": "Particule élémentaire de charge −e et de masse ≈ 9,109 × 10⁻³¹ kg, environ 1836 fois plus légère que le proton. La répartition des électrons dans l'atome (configuration électronique) détermine les propriétés chimiques. À ce jour, aucune structure interne de l'électron n'a été observée.",
      "en": "An elementary particle with charge −e and mass ≈ 9.109 × 10⁻³¹ kg, about 1836 times lighter than the proton. The arrangement of electrons in the atom (electron configuration) determines chemical properties. To date, no internal structure of the electron has been observed.",
@@ -1141,7 +1430,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1157,6 +1446,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1184,7 +1488,11 @@
      "en": "The shared name for protons and neutrons, the particles of the nucleus.",
      "ar": "الاسم المشترك للبروتونات والنيوترونات، أي جسيمات النواة."
     },
-    "college": null,
+    "college": {
+     "fr": "On appelle nucléons les particules du noyau, c'est-à-dire les protons et les neutrons. Le nombre total de nucléons est le nombre de masse A.",
+     "en": "Nucleons are the particles of the nucleus, that is, protons and neutrons. The total number of nucleons is the mass number A.",
+     "ar": "النويّات هي جسيمات النواة، أي البروتونات والنيوترونات. والعدد الكلّي للنويّات هو العدد الكتلي A."
+    },
     "lycee": {
      "fr": "Nom générique des constituants du noyau : protons et neutrons. Le nombre de nucléons d'un noyau est son nombre de masse A. Les nucléons sont liés par l'interaction forte, qui l'emporte à très courte distance sur la répulsion électrique entre protons.",
      "en": "Generic name for the constituents of the nucleus: protons and neutrons. The number of nucleons in a nucleus is its mass number A. Nucleons are bound by the strong interaction, which at very short distances outweighs the electric repulsion between protons.",
@@ -1211,7 +1519,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1227,6 +1535,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1252,7 +1575,11 @@
      "en": "An even smaller particle that makes up protons and neutrons. It is never found on its own.",
      "ar": "جسيم أصغر يكوّن البروتونات والنيوترونات، ولا يوجد منفردًا أبدًا."
     },
-    "college": null,
+    "college": {
+     "fr": "Les protons et les neutrons sont eux-mêmes faits de particules encore plus petites, les quarks : trois quarks dans chacun. On ne peut jamais observer un quark tout seul.",
+     "en": "Protons and neutrons are themselves made of even smaller particles, quarks: three quarks in each. A quark can never be observed on its own.",
+     "ar": "البروتونات والنيوترونات نفسها مكوّنة من جسيمات أصغر هي الكواركات: ثلاثة كواركات في كل منها. ولا يمكن أبدًا رصد كوارك منفردًا."
+    },
     "lycee": {
      "fr": "Particule élémentaire soumise à l'interaction forte. Il existe six saveurs (u, d, s, c, b, t) ; protons et neutrons sont formés de quarks u et d. Les quarks ont des charges fractionnaires (+2/3 e pour u, −1/3 e pour d) et ne sont jamais observés isolés (confinement). Aucune structure interne n'a été observée à ce jour.",
      "en": "An elementary particle subject to the strong interaction. There are six flavours (u, d, s, c, b, t); protons and neutrons are made of u and d quarks. Quarks have fractional charges (+2/3 e for u, −1/3 e for d) and are never observed in isolation (confinement). No internal structure has been observed to date.",
@@ -1281,7 +1608,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1297,6 +1624,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1326,7 +1668,11 @@
      "en": "A particle with no known smaller parts, such as the electron.",
      "ar": "جسيم لا يُعرف له أيّ جزء أصغر، مثل الإلكترون."
     },
-    "college": null,
+    "college": {
+     "fr": "Une particule élémentaire est une particule dans laquelle les scientifiques n'ont observé aucune partie plus petite, comme l'électron ou les quarks. Le proton, lui, n'est pas élémentaire, puisqu'il est fait de quarks.",
+     "en": "An elementary particle is one in which scientists have observed no smaller parts, such as the electron or quarks. The proton, on the other hand, is not elementary, since it is made of quarks.",
+     "ar": "الجسيم الأوّلي جسيم لم يرصد العلماء فيه أيّ جزء أصغر، مثل الإلكترون أو الكواركات. أما البروتون فليس أوّليًّا لأنه مكوّن من كواركات."
+    },
     "lycee": {
      "fr": "Particule qui, dans l'état actuel des connaissances (modèle standard), n'a pas de structure interne observée : quarks, leptons (dont l'électron et les neutrinos), bosons de jauge (dont le photon et les gluons) et boson de Higgs. Le proton et le neutron ne sont pas élémentaires.",
      "en": "A particle that, as far as current knowledge goes (the Standard Model), has no observed internal structure: quarks, leptons (including the electron and neutrinos), gauge bosons (including the photon and gluons) and the Higgs boson. The proton and neutron are not elementary.",
@@ -1354,7 +1700,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1370,6 +1716,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1395,7 +1756,11 @@
      "en": "Any particle smaller than an atom: protons, neutrons, electrons…",
      "ar": "كل جسيم أصغر من الذرّة: البروتونات والنيوترونات والإلكترونات…"
     },
-    "college": null,
+    "college": {
+     "fr": "Une particule subatomique est une particule plus petite que l'atome. Les protons, les neutrons et les électrons, qui forment les atomes, en sont les exemples principaux.",
+     "en": "A subatomic particle is any particle smaller than an atom. Protons, neutrons and electrons, which make up atoms, are the main examples.",
+     "ar": "الجسيم دون الذرّي جسيم أصغر من الذرّة. وأهمّ أمثلته البروتونات والنيوترونات والإلكترونات التي تتكوّن منها الذرّات."
+    },
     "lycee": {
      "fr": "Toute particule de taille inférieure à celle de l'atome. Certaines sont composées (protons, neutrons, formés de quarks), d'autres sont élémentaires (électron, quarks, photon).",
      "en": "Any particle smaller than an atom. Some are composite (protons and neutrons, made of quarks), others are elementary (electron, quarks, photon).",
@@ -1423,7 +1788,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1439,6 +1804,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1472,7 +1852,11 @@
      "en": "The number of protons in the nucleus. Each element has its own: 1 for hydrogen, 6 for carbon.",
      "ar": "عدد البروتونات في النواة. لكل عنصر عدده: 1 للهيدروجين و6 للكربون."
     },
-    "college": null,
+    "college": {
+     "fr": "Le numéro atomique Z est le nombre de protons d'un atome. C'est lui qui donne la place de l'élément dans le tableau périodique : Z = 1 pour l'hydrogène, Z = 8 pour l'oxygène.",
+     "en": "The atomic number Z is the number of protons in an atom. It gives the element's place in the periodic table: Z = 1 for hydrogen, Z = 8 for oxygen.",
+     "ar": "العدد الذرّي Z هو عدد البروتونات في الذرّة، وهو الذي يحدّد مكان العنصر في الجدول الدوري: Z = 1 للهيدروجين وZ = 8 للأكسجين."
+    },
     "lycee": {
      "fr": "Nombre Z de protons du noyau. Il identifie l'élément chimique et fixe sa place dans le tableau périodique. Dans un atome neutre, il est aussi égal au nombre d'électrons.",
      "en": "The number Z of protons in the nucleus. It identifies the chemical element and sets its place in the periodic table. In a neutral atom it also equals the number of electrons.",
@@ -1500,7 +1884,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1516,6 +1900,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1548,7 +1947,11 @@
      "en": "The total number of protons and neutrons in the nucleus.",
      "ar": "العدد الكلّي للبروتونات والنيوترونات في النواة."
     },
-    "college": null,
+    "college": {
+     "fr": "Le nombre de masse A est le nombre total de protons et de neutrons du noyau. Pour le carbone 14 : 6 protons + 8 neutrons = 14. Le nombre de neutrons se calcule donc par A − Z.",
+     "en": "The mass number A is the total number of protons and neutrons in the nucleus. For carbon-14: 6 protons + 8 neutrons = 14. The number of neutrons is therefore A − Z.",
+     "ar": "العدد الكتلي A هو العدد الكلّي للبروتونات والنيوترونات في النواة. فللكربون 14: ‏6 بروتونات + 8 نيوترونات = 14. ولذلك يُحسب عدد النيوترونات بالعلاقة A − Z."
+    },
     "lycee": {
      "fr": "Nombre A de nucléons du noyau : A = Z + N, où N est le nombre de neutrons. Il est entier et ne doit pas être confondu avec la masse atomique, qui s'exprime en unités de masse et n'est pas entière.",
      "en": "The number A of nucleons in the nucleus: A = Z + N, where N is the number of neutrons. It is a whole number and must not be confused with atomic mass, which is expressed in mass units and is not a whole number.",
@@ -1577,7 +1980,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1593,6 +1996,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1622,7 +2040,11 @@
      "en": "The way an atom's electrons are arranged in shells around the nucleus.",
      "ar": "الطريقة التي تترتّب بها إلكترونات الذرّة في طبقات حول النواة."
     },
-    "college": null,
+    "college": {
+     "fr": "Les électrons d'un atome se répartissent en couches autour du noyau. La première couche contient au plus 2 électrons, la deuxième au plus 8. Les électrons de la dernière couche déterminent la façon dont l'atome réagit.",
+     "en": "An atom's electrons are arranged in shells around the nucleus. The first shell holds at most 2 electrons, the second at most 8. The electrons in the outer shell determine how the atom reacts.",
+     "ar": "تتوزّع إلكترونات الذرّة في طبقات حول النواة. تتّسع الطبقة الأولى لإلكترونين على الأكثر، والثانية لثمانية على الأكثر. وإلكترونات الطبقة الأخيرة هي التي تحدّد طريقة تفاعل الذرّة."
+    },
     "lycee": {
      "fr": "Répartition des électrons d'un atome ou d'un ion dans les sous-couches (1s, 2s, 2p, 3s…), écrite par exemple 1s² 2s² 2p⁴ pour l'oxygène. Les électrons de la dernière couche (électrons de valence) déterminent le comportement chimique. Le remplissage suit en général la règle de Klechkowski, avec des exceptions (Cr, Cu…).",
      "en": "The distribution of an atom's or ion's electrons among subshells (1s, 2s, 2p, 3s…), written for example 1s² 2s² 2p⁴ for oxygen. The electrons of the outer shell (valence electrons) determine chemical behaviour. Filling generally follows the Madelung (aufbau) rule, with exceptions (Cr, Cu…).",
@@ -1650,7 +2072,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1666,6 +2088,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1693,7 +2130,11 @@
      "en": "The number of bonds an atom usually forms: 1 for hydrogen, 4 for carbon.",
      "ar": "عدد الروابط التي تكوّنها الذرّة عادةً: 1 للهيدروجين و4 للكربون."
     },
-    "college": null,
+    "college": {
+     "fr": "La valence est le nombre de liaisons qu'un atome forme habituellement : l'hydrogène en forme 1, l'oxygène 2, l'azote 3 et le carbone 4. C'est pourquoi la molécule de méthane s'écrit CH₄.",
+     "en": "Valence is the number of bonds an atom usually forms: hydrogen forms 1, oxygen 2, nitrogen 3 and carbon 4. This is why the methane molecule is written CH₄.",
+     "ar": "التكافؤ هو عدد الروابط التي تكوّنها الذرّة عادةً: يكوّن الهيدروجين رابطة واحدة، والأكسجين رابطتين، والنيتروجين ثلاثًا، والكربون أربعًا. ولهذا يُكتب جزيء الميثان CH₄."
+    },
     "lycee": {
      "fr": "Nombre de liaisons covalentes qu'un atome forme dans ses composés usuels : H 1, O 2, N 3, C 4. Il découle du nombre d'électrons de valence et de la règle de l'octet (du duet pour H). Certains éléments ont plusieurs valences (S : 2, 4 ou 6).",
      "en": "The number of covalent bonds an atom forms in its usual compounds: H 1, O 2, N 3, C 4. It follows from the number of valence electrons and the octet rule (duet for H). Some elements have several valences (S: 2, 4 or 6).",
@@ -1720,7 +2161,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1736,6 +2177,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1761,7 +2217,11 @@
      "en": "How strongly an atom pulls the electrons of a bond towards itself.",
      "ar": "مدى قوّة جذب الذرّة لإلكترونات الرابطة نحوها."
     },
-    "college": null,
+    "college": {
+     "fr": "L'électronégativité mesure à quel point un atome attire les électrons d'une liaison. Le fluor et l'oxygène sont très électronégatifs ; les métaux comme le sodium le sont peu.",
+     "en": "Electronegativity measures how strongly an atom attracts the electrons of a bond. Fluorine and oxygen are highly electronegative; metals such as sodium are not.",
+     "ar": "تقيس الكهروسلبية مدى جذب الذرّة لإلكترونات الرابطة. فالفلور والأكسجين عاليا الكهروسلبية، أما الفلزات مثل الصوديوم فكهروسلبيتها ضعيفة."
+    },
     "lycee": {
      "fr": "Capacité d'un atome à attirer vers lui les électrons d'une liaison. Sur l'échelle de Pauling, le fluor est le plus électronégatif (3,98) ; l'électronégativité augmente en général de gauche à droite et de bas en haut du tableau périodique. Une grande différence d'électronégativité rend une liaison polaire, voire ionique.",
      "en": "The ability of an atom to attract the electrons of a bond towards itself. On the Pauling scale, fluorine is the most electronegative (3.98); electronegativity generally increases from left to right and from bottom to top of the periodic table. A large difference in electronegativity makes a bond polar, or even ionic.",
@@ -1789,7 +2249,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1805,6 +2265,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1830,7 +2305,11 @@
      "en": "What holds atoms together in a molecule or a crystal.",
      "ar": "ما يُمسك الذرّات معًا في جزيء أو بلّورة."
     },
-    "college": null,
+    "college": {
+     "fr": "Une liaison chimique relie des atomes entre eux. Les atomes peuvent partager des électrons (liaison covalente) ou en échanger pour former des ions qui s'attirent (liaison ionique).",
+     "en": "A chemical bond links atoms together. Atoms can share electrons (covalent bond) or exchange them to form ions that attract each other (ionic bond).",
+     "ar": "الرابطة الكيميائية تربط الذرّات بعضها ببعض. فقد تتشارك الذرّات إلكترونات (رابطة تساهمية)، أو تتبادلها فتتكوّن أيونات تتجاذب (رابطة أيونية)."
+    },
     "lycee": {
      "fr": "Interaction qui maintient des atomes ou des ions associés. Selon la façon dont les électrons sont partagés ou transférés, on distingue la liaison covalente, la liaison ionique et la liaison métallique. Former une liaison libère de l'énergie ; la rompre en demande.",
      "en": "An interaction that keeps atoms or ions together. Depending on how electrons are shared or transferred, we distinguish covalent, ionic and metallic bonds. Forming a bond releases energy; breaking it requires energy.",
@@ -1860,7 +2339,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1876,6 +2355,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1901,7 +2395,11 @@
      "en": "Two atoms sharing electrons to stay attached.",
      "ar": "ذرّتان تتشاركان إلكترونات لتبقيا مرتبطتين."
     },
-    "college": null,
+    "college": {
+     "fr": "Dans une liaison covalente, deux atomes mettent en commun une paire d'électrons. On la dessine par un trait : H–O–H pour l'eau. Une double liaison, comme dans O=C=O, met en commun deux paires.",
+     "en": "In a covalent bond, two atoms share a pair of electrons. It is drawn as a line: H–O–H for water. A double bond, as in O=C=O, shares two pairs.",
+     "ar": "في الرابطة التساهمية تتشارك ذرّتان زوجًا من الإلكترونات، وتُرسم بخط: H–O–H للماء. أما الرابطة الثنائية، كما في O=C=O، فتتشارك زوجين."
+    },
     "lycee": {
      "fr": "Liaison formée par la mise en commun d'une paire d'électrons (ou de plusieurs : liaisons double et triple) entre deux atomes, le plus souvent des non-métaux. Elle est polarisée si les deux atomes ont des électronégativités différentes.",
      "en": "A bond formed by sharing a pair of electrons (or several: double and triple bonds) between two atoms, most often non-metals. It is polar if the two atoms have different electronegativities.",
@@ -1930,7 +2428,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -1946,6 +2444,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -1971,7 +2484,11 @@
      "en": "A positive ion and a negative ion attracting each other, as in table salt.",
      "ar": "أيون موجب وأيون سالب يتجاذبان، كما في ملح الطعام."
     },
-    "college": null,
+    "college": {
+     "fr": "Une liaison ionique est l'attraction entre un ion positif et un ion négatif. Dans le sel de cuisine (chlorure de sodium), les ions Na⁺ et Cl⁻ sont rangés en un cristal très régulier.",
+     "en": "An ionic bond is the attraction between a positive ion and a negative ion. In table salt (sodium chloride), Na⁺ and Cl⁻ ions are arranged in a very regular crystal.",
+     "ar": "الرابطة الأيونية هي التجاذب بين أيون موجب وأيون سالب. ففي ملح الطعام (كلوريد الصوديوم) تنتظم أيونات Na⁺ وCl⁻ في بلّورة منتظمة جدًّا."
+    },
     "lycee": {
      "fr": "Attraction électrostatique entre des ions de charges opposées, typique des composés formés d'un métal et d'un non-métal très électronégatif (NaCl). Les ions s'organisent en un réseau cristallin ; un solide ionique est neutre dans son ensemble.",
      "en": "Electrostatic attraction between oppositely charged ions, typical of compounds made of a metal and a highly electronegative non-metal (NaCl). The ions arrange themselves in a crystal lattice; an ionic solid is neutral overall.",
@@ -2001,7 +2518,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2017,6 +2534,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2042,7 +2574,11 @@
      "en": "In a metal, electrons move freely between the atoms and hold them together.",
      "ar": "في الفلز، تتحرّك إلكترونات بحرّية بين الذرّات فتُمسكها معًا."
     },
-    "college": null,
+    "college": {
+     "fr": "Dans un métal, les atomes partagent une partie de leurs électrons, qui se déplacent librement dans tout le métal. Ces électrons mobiles expliquent pourquoi les métaux conduisent le courant et la chaleur.",
+     "en": "In a metal, the atoms share some of their electrons, which move freely through the whole metal. These mobile electrons explain why metals conduct electricity and heat.",
+     "ar": "في الفلز تتشارك الذرّات جزءًا من إلكتروناتها التي تتحرّك بحرّية في الفلز كلّه. وهذه الإلكترونات المتحرّكة تفسّر توصيل الفلزات للكهرباء والحرارة."
+    },
     "lycee": {
      "fr": "Cohésion d'un métal, décrite comme un réseau de cations baignant dans des électrons délocalisés, communs à tout le cristal. Elle explique la conductivité électrique et thermique des métaux et leur malléabilité.",
      "en": "The cohesion of a metal, described as a lattice of cations immersed in delocalised electrons shared by the whole crystal. It explains the electrical and thermal conductivity of metals and their malleability.",
@@ -2069,7 +2605,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2085,6 +2621,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2114,7 +2665,11 @@
      "en": "A fairly weak attraction between molecules that explains, for example, why water stays liquid at room temperature.",
      "ar": "تجاذب ضعيف نسبيًّا بين الجزيئات، يفسّر مثلًا بقاء الماء سائلًا في درجة حرارة الغرفة."
     },
-    "college": null,
+    "college": {
+     "fr": "La liaison hydrogène est une attraction entre molécules, plus faible qu'une liaison covalente. Elle relie par exemple les molécules d'eau entre elles, ce qui explique que l'eau bouille à une température assez élevée pour une si petite molécule.",
+     "en": "A hydrogen bond is an attraction between molecules, weaker than a covalent bond. It links water molecules to each other, for example, which explains why water boils at a fairly high temperature for such a small molecule.",
+     "ar": "الرابطة الهيدروجينية تجاذب بين الجزيئات أضعف من الرابطة التساهمية. فهي تربط مثلًا جزيئات الماء بعضها ببعض، وهذا يفسّر غليان الماء عند درجة حرارة مرتفعة نسبيًّا لجزيء بهذا الصغر."
+    },
     "lycee": {
      "fr": "Interaction entre un atome d'hydrogène lié à un atome très électronégatif (O, N, F) et un doublet non liant d'un autre atome électronégatif. Plus faible qu'une liaison covalente, elle explique la température d'ébullition élevée de l'eau, la structure de la glace, ou l'appariement des bases de l'ADN.",
      "en": "An interaction between a hydrogen atom bonded to a highly electronegative atom (O, N, F) and a lone pair on another electronegative atom. Weaker than a covalent bond, it explains water's high boiling point, the structure of ice and the pairing of DNA bases.",
@@ -2142,7 +2697,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2158,6 +2713,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2183,7 +2753,11 @@
      "en": "When a molecule has a slightly negative side and a slightly positive side, it is called polar, like water.",
      "ar": "عندما يكون للجزيء جانب سالب قليلًا وجانب موجب قليلًا يُقال إنه قطبي، مثل الماء."
     },
-    "college": null,
+    "college": {
+     "fr": "Une molécule est polaire quand ses charges sont mal réparties : un côté est un peu négatif, l'autre un peu positif. L'eau est polaire, c'est pourquoi elle dissout bien le sel et le sucre, mais pas l'huile.",
+     "en": "A molecule is polar when its charges are unevenly spread: one side is slightly negative, the other slightly positive. Water is polar, which is why it dissolves salt and sugar well, but not oil.",
+     "ar": "يكون الجزيء قطبيًّا عندما تتوزّع شحناته توزّعًا غير متساوٍ: جانب سالب قليلًا وجانب موجب قليلًا. والماء قطبي، ولهذا يُذيب الملح والسكّر جيّدًا ولا يُذيب الزيت."
+    },
     "lycee": {
      "fr": "Répartition inégale des charges dans une liaison ou une molécule, due aux différences d'électronégativité. Une molécule est polaire si les polarités de ses liaisons ne se compensent pas, ce qui dépend de sa géométrie : H₂O est polaire, CO₂ ne l'est pas. Les espèces polaires se dissolvent bien dans les solvants polaires.",
      "en": "An uneven distribution of charge in a bond or molecule, caused by differences in electronegativity. A molecule is polar if the polarities of its bonds do not cancel out, which depends on its geometry: H₂O is polar, CO₂ is not. Polar species dissolve well in polar solvents.",
@@ -2213,7 +2787,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2229,6 +2803,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2260,7 +2849,11 @@
      "en": "A unit for counting particles in very large batches, just as eggs are counted by the dozen.",
      "ar": "وحدة لعدّ الجسيمات في رُزَم كبيرة جدًّا، كما نعدّ البيض بالدزّينة."
     },
-    "college": null,
+    "college": {
+     "fr": "Les atomes sont si petits qu'on les compte par paquets appelés moles. Une mole contient environ 6,022 × 10²³ particules. Par exemple, 18 g d'eau contiennent une mole de molécules d'eau.",
+     "en": "Atoms are so small that they are counted in batches called moles. One mole contains about 6.022 × 10²³ particles. For example, 18 g of water contain one mole of water molecules.",
+     "ar": "الذرّات صغيرة جدًّا لدرجة أننا نعدّها في رُزَم تُسمّى مولات. يحتوي المول الواحد على نحو 6,022 × 10²³ جسيمًا. فمثلًا، تحتوي 18 غ من الماء على مول واحد من جزيئات الماء."
+    },
     "lycee": {
      "fr": "Unité SI de quantité de matière (symbole mol). Depuis 2019, une mole contient exactement 6,022 140 76 × 10²³ entités élémentaires (atomes, molécules, ions…), nombre fixé par la constante d'Avogadro.",
      "en": "The SI unit of amount of substance (symbol mol). Since 2019, one mole contains exactly 6.022 140 76 × 10²³ elementary entities (atoms, molecules, ions…), a number fixed by the Avogadro constant.",
@@ -2288,7 +2881,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2304,6 +2897,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2337,7 +2945,11 @@
      "en": "The number of particles in one mole: about 602 thousand billion billion.",
      "ar": "عدد الجسيمات في مول واحد: نحو 602 ألف مليار مليار."
     },
-    "college": null,
+    "college": {
+     "fr": "La constante d'Avogadro indique le nombre de particules dans une mole : environ 6,022 × 10²³. Elle permet de passer d'un nombre de moles à un nombre de particules.",
+     "en": "The Avogadro constant gives the number of particles in one mole: about 6.022 × 10²³. It is used to go from a number of moles to a number of particles.",
+     "ar": "تحدّد ثابتة أفوغادرو عدد الجسيمات في المول الواحد: نحو 6,022 × 10²³. وتسمح بالانتقال من عدد المولات إلى عدد الجسيمات."
+    },
     "lycee": {
      "fr": "Constante N_A = 6,022 140 76 × 10²³ mol⁻¹, valeur exacte depuis la révision du SI de 2019. Elle relie le nombre d'entités N et la quantité de matière n : N = n × N_A.",
      "en": "The constant N_A = 6.022 140 76 × 10²³ mol⁻¹, an exact value since the 2019 revision of the SI. It links the number of entities N to the amount of substance n: N = n × N_A.",
@@ -2362,7 +2974,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2378,6 +2990,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2409,7 +3036,11 @@
      "en": "The mass of one mole of a substance, in grams.",
      "ar": "كتلة مول واحد من مادة، بالغرام."
     },
-    "college": null,
+    "college": {
+     "fr": "La masse molaire est la masse d'une mole d'une espèce, en grammes par mole (g/mol). Celle de l'eau H₂O est d'environ 18 g/mol : 2 × 1 pour l'hydrogène plus 16 pour l'oxygène.",
+     "en": "Molar mass is the mass of one mole of a species, in grams per mole (g/mol). That of water H₂O is about 18 g/mol: 2 × 1 for hydrogen plus 16 for oxygen.",
+     "ar": "الكتلة المولية هي كتلة مول واحد من نوع كيميائي بالغرام لكل مول (g/mol). وتبلغ للماء H₂O نحو 18 g/mol: ‏2 × 1 للهيدروجين و16 للأكسجين."
+    },
     "lycee": {
      "fr": "Masse d'une mole d'entités, notée M et exprimée en g·mol⁻¹. Pour une molécule, c'est la somme des masses molaires atomiques : M(H₂O) = 2 × 1,008 + 16,00 ≈ 18,02 g·mol⁻¹. Elle relie masse et quantité de matière : n = m / M.",
      "en": "The mass of one mole of entities, written M and expressed in g·mol⁻¹. For a molecule it is the sum of the atomic molar masses: M(H₂O) = 2 × 1.008 + 16.00 ≈ 18.02 g·mol⁻¹. It links mass and amount of substance: n = m / M.",
@@ -2437,7 +3068,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2453,6 +3084,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2484,7 +3130,11 @@
      "en": "The number of moles of a substance: a way of saying how many particles there are.",
      "ar": "عدد مولات مادة ما: طريقة للتعبير عن عدد الجسيمات الموجودة."
     },
-    "college": null,
+    "college": {
+     "fr": "La quantité de matière, notée n, se mesure en moles. On la calcule à partir d'une masse : n = m / M. Par exemple, 36 g d'eau représentent 36 / 18 = 2 moles.",
+     "en": "The amount of substance, written n, is measured in moles. It is calculated from a mass: n = m / M. For example, 36 g of water is 36 / 18 = 2 moles.",
+     "ar": "كمّية المادة، ويُرمز إليها بـn، تُقاس بالمول. وتُحسب انطلاقًا من الكتلة: n = m / M. فمثلًا تمثّل 36 غ من الماء 36 / 18 = 2 مول."
+    },
     "lycee": {
      "fr": "Grandeur n, mesurée en moles, proportionnelle au nombre d'entités : n = N / N_A. On la calcule aussi à partir d'une masse (n = m / M) ou d'une solution (n = C × V). Les équations de réaction raisonnent en quantités de matière, pas en masses.",
      "en": "The quantity n, measured in moles, proportional to the number of entities: n = N / N_A. It can also be calculated from a mass (n = m / M) or a solution (n = C × V). Reaction equations work in amounts of substance, not masses.",
@@ -2511,7 +3161,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2527,6 +3177,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2552,7 +3217,11 @@
      "en": "A liquid in which a substance has been mixed until it disappears, like sugar in water.",
      "ar": "سائل أُذيبت فيه مادة حتى اختفت، مثل السكّر في الماء."
     },
-    "college": null,
+    "college": {
+     "fr": "Une solution est un mélange homogène obtenu en dissolvant une espèce, le soluté, dans un liquide, le solvant. Quand le solvant est l'eau, on parle de solution aqueuse, comme l'eau salée.",
+     "en": "A solution is a homogeneous mixture made by dissolving a species, the solute, in a liquid, the solvent. When the solvent is water, it is called an aqueous solution, such as salt water.",
+     "ar": "المحلول خليط متجانس نحصل عليه بإذابة نوع كيميائي، هو المذاب، في سائل هو المذيب. وعندما يكون المذيب ماءً نسمّيه محلولًا مائيًّا، مثل الماء المالح."
+    },
     "lycee": {
      "fr": "Mélange homogène obtenu en dissolvant un ou plusieurs solutés dans un solvant. Quand le solvant est l'eau, on parle de solution aqueuse.",
      "en": "A homogeneous mixture obtained by dissolving one or more solutes in a solvent. When the solvent is water, it is called an aqueous solution.",
@@ -2581,7 +3250,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2597,6 +3266,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2622,7 +3306,11 @@
      "en": "The liquid that dissolves another substance, often water.",
      "ar": "السائل الذي يُذيب مادة أخرى، وغالبًا ما يكون الماء."
     },
-    "college": null,
+    "college": {
+     "fr": "Le solvant est le liquide qui dissout le soluté ; c'est l'espèce présente en plus grande quantité. L'eau est le solvant le plus courant ; l'alcool ou l'acétone en sont d'autres.",
+     "en": "The solvent is the liquid that dissolves the solute; it is the species present in the largest amount. Water is the most common solvent; alcohol and acetone are others.",
+     "ar": "المذيب هو السائل الذي يُذيب المذاب، وهو النوع الموجود بأكبر كمّية. والماء أشيع المذيبات، ومن غيره الكحول والأسيتون."
+    },
     "lycee": {
      "fr": "Espèce majoritaire d'une solution, dans laquelle le soluté est dissous. L'eau, solvant polaire, dissout bien les espèces ioniques et polaires ; les solvants apolaires (cyclohexane…) dissolvent plutôt les espèces apolaires.",
      "en": "The major species in a solution, in which the solute is dissolved. Water, a polar solvent, dissolves ionic and polar species well; non-polar solvents (cyclohexane…) mostly dissolve non-polar species.",
@@ -2651,7 +3339,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2667,6 +3355,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2692,7 +3395,11 @@
      "en": "The substance dissolved in a liquid, like salt in water.",
      "ar": "المادة التي تُذاب في سائل، مثل الملح في الماء."
     },
-    "college": null,
+    "college": {
+     "fr": "Le soluté est l'espèce que l'on dissout dans le solvant. Dans l'eau sucrée, le sucre est le soluté. Un soluté peut aussi être un gaz, comme le dioxyde de carbone dans les boissons gazeuses.",
+     "en": "The solute is the species dissolved in the solvent. In sugar water, sugar is the solute. A solute can also be a gas, like carbon dioxide in fizzy drinks.",
+     "ar": "المذاب هو النوع الذي نُذيبه في المذيب. ففي الماء المحلّى السكّر هو المذاب. وقد يكون المذاب غازًا أيضًا، مثل ثاني أكسيد الكربون في المشروبات الغازية."
+    },
     "lycee": {
      "fr": "Espèce chimique dissoute dans un solvant, en quantité minoritaire. Il peut être solide (sel), liquide (éthanol) ou gazeux (dioxyde de carbone dans l'eau gazeuse).",
      "en": "A chemical species dissolved in a solvent, in a minor amount. It can be a solid (salt), a liquid (ethanol) or a gas (carbon dioxide in sparkling water).",
@@ -2721,7 +3428,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2737,6 +3444,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2766,7 +3488,11 @@
      "en": "What happens when a substance disappears into a liquid by mixing with it.",
      "ar": "ما يحدث عندما تختفي مادة في سائل بامتزاجها به."
     },
-    "college": null,
+    "college": {
+     "fr": "La dissolution, c'est le fait qu'un soluté se disperse dans un solvant jusqu'à ne plus être visible. Le sucre ne disparaît pas : sa masse s'ajoute à celle de l'eau, car la masse totale se conserve.",
+     "en": "Dissolving is when a solute spreads through a solvent until it can no longer be seen. The sugar does not vanish: its mass is added to the water's, because the total mass is conserved.",
+     "ar": "الإذابة هي انتشار المذاب في المذيب حتى لا يعود مرئيًّا. والسكّر لا يختفي: فكتلته تُضاف إلى كتلة الماء، لأن الكتلة الكلّية محفوظة."
+    },
     "lycee": {
      "fr": "Processus par lequel un soluté se disperse dans un solvant jusqu'à former une solution homogène. Pour un solide ionique dans l'eau, les ions se séparent et s'entourent de molécules d'eau (solvatation). La masse se conserve : rien ne disparaît.",
      "en": "The process by which a solute disperses in a solvent to form a homogeneous solution. For an ionic solid in water, the ions separate and surround themselves with water molecules (solvation). Mass is conserved: nothing disappears.",
@@ -2795,7 +3521,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2811,6 +3537,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2836,7 +3577,11 @@
      "en": "How much substance is dissolved in a volume of liquid: the more there is, the more concentrated the solution.",
      "ar": "كمّية المادة المذابة في حجم من السائل: كلما زادت كانت المحاليل أكثر تركيزًا."
     },
-    "college": null,
+    "college": {
+     "fr": "La concentration indique la quantité de soluté dans un litre de solution, par exemple en grammes par litre (g/L). Ajouter de l'eau dilue la solution : sa concentration diminue.",
+     "en": "Concentration tells how much solute is in one litre of solution, for example in grams per litre (g/L). Adding water dilutes the solution: its concentration decreases.",
+     "ar": "يبيّن التركيز كمّية المذاب في لتر من المحلول، مثلًا بالغرام لكل لتر (g/L). وإضافة الماء تخفّف المحلول فينقص تركيزه."
+    },
     "lycee": {
      "fr": "Concentration en masse C_m = m / V (g·L⁻¹) ou concentration en quantité de matière C = n / V (mol·L⁻¹), où V est le volume de la solution. Diluer une solution diminue sa concentration sans changer la quantité de soluté.",
      "en": "Mass concentration C_m = m / V (g·L⁻¹) or amount concentration C = n / V (mol·L⁻¹), where V is the volume of the solution. Diluting a solution lowers its concentration without changing the amount of solute.",
@@ -2866,7 +3611,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2882,6 +3627,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2907,7 +3667,11 @@
      "en": "The largest amount of a substance that can be dissolved in a liquid.",
      "ar": "أكبر كمّية من مادة يمكن إذابتها في سائل."
     },
-    "college": null,
+    "college": {
+     "fr": "La solubilité est la plus grande masse de soluté que l'on peut dissoudre dans un litre de solvant. Elle dépend souvent de la température : on dissout plus de sucre dans de l'eau chaude que dans de l'eau froide.",
+     "en": "Solubility is the largest mass of solute that can be dissolved in one litre of solvent. It often depends on temperature: more sugar dissolves in hot water than in cold water.",
+     "ar": "الذوبانية أكبر كتلة من المذاب يمكن إذابتها في لتر من المذيب. وكثيرًا ما تتوقّف على درجة الحرارة: فنُذيب سكّرًا في الماء الساخن أكثر ممّا نُذيب في الماء البارد."
+    },
     "lycee": {
      "fr": "Masse (ou quantité de matière) maximale de soluté que l'on peut dissoudre dans un litre de solvant à une température donnée. Elle dépend de la nature du soluté et du solvant et, en général, de la température (le sucre est plus soluble dans l'eau chaude).",
      "en": "The maximum mass (or amount) of solute that can be dissolved in one litre of solvent at a given temperature. It depends on the nature of the solute and solvent and, in general, on temperature (sugar is more soluble in hot water).",
@@ -2936,7 +3700,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -2952,6 +3716,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -2983,7 +3762,11 @@
      "en": "When a liquid cannot dissolve any more substance: whatever is added stays at the bottom.",
      "ar": "عندما لا يستطيع السائل إذابة مزيد من المادة: ما يُضاف يبقى في القاع."
     },
-    "college": null,
+    "college": {
+     "fr": "Une solution est saturée quand elle ne peut plus dissoudre de soluté : ce que l'on ajoute reste au fond. Elle contient alors la quantité maximale fixée par la solubilité.",
+     "en": "A solution is saturated when it cannot dissolve any more solute: anything added stays at the bottom. It then contains the maximum amount set by the solubility.",
+     "ar": "يكون المحلول مشبعًا عندما لا يستطيع إذابة مزيد من المذاب: فما يُضاف يبقى في القاع. ويحتوي حينئذ على أقصى كمّية تحدّدها الذوبانية."
+    },
     "lycee": {
      "fr": "État d'une solution qui contient la quantité maximale de soluté dissous à une température donnée (sa solubilité). Tout soluté ajouté ne se dissout plus et reste en dépôt ; la solution est alors en équilibre avec ce solide.",
      "en": "The state of a solution that holds the maximum amount of dissolved solute at a given temperature (its solubility). Any extra solute no longer dissolves and remains as a deposit; the solution is then in equilibrium with that solid.",
@@ -3011,7 +3794,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3027,6 +3810,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3056,7 +3854,11 @@
      "en": "A number, often between 0 and 14, that tells whether a solution is acidic, neutral or basic.",
      "ar": "عدد يكون غالبًا بين 0 و14، يبيّن ما إذا كان المحلول حمضيًّا أو متعادلًا أو قاعديًّا."
     },
-    "college": null,
+    "college": {
+     "fr": "Le pH indique si une solution est acide, neutre ou basique. Il va en général de 0 à 14 : en dessous de 7 la solution est acide, à 7 elle est neutre, au-dessus de 7 elle est basique. On le mesure avec du papier pH ou un pH-mètre.",
+     "en": "pH tells whether a solution is acidic, neutral or basic. It usually ranges from 0 to 14: below 7 the solution is acidic, at 7 it is neutral, above 7 it is basic. It is measured with pH paper or a pH meter.",
+     "ar": "يبيّن الأس الهيدروجيني pH ما إذا كان المحلول حمضيًّا أو متعادلًا أو قاعديًّا. ويتراوح عادةً بين 0 و14: دون 7 يكون المحلول حمضيًّا، وعند 7 متعادلًا، وفوق 7 قاعديًّا. ويُقاس بورق pH أو بجهاز قياس pH."
+    },
     "lycee": {
      "fr": "Grandeur qui mesure l'acidité d'une solution aqueuse : pH = −log[H₃O⁺] (concentration en mol·L⁻¹, en solution diluée). À 25 °C, une solution est acide si pH < 7, neutre si pH = 7, basique si pH > 7. Une variation d'une unité de pH correspond à un facteur 10 sur [H₃O⁺].",
      "en": "A quantity measuring the acidity of an aqueous solution: pH = −log[H₃O⁺] (concentration in mol·L⁻¹, in dilute solution). At 25 °C a solution is acidic if pH < 7, neutral if pH = 7, basic if pH > 7. A change of one pH unit corresponds to a factor of 10 in [H₃O⁺].",
@@ -3086,7 +3888,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3102,6 +3904,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3127,7 +3944,11 @@
      "en": "A substance that often tastes sharp, like lemon or vinegar. Never taste an unknown product.",
      "ar": "مادة طعمها لاذع غالبًا، مثل الليمون أو الخل. لا تتذوّق أبدًا منتجًا مجهولًا."
     },
-    "college": null,
+    "college": {
+     "fr": "Une solution acide a un pH inférieur à 7. Le jus de citron, le vinaigre et l'acide chlorhydrique sont acides. Les acides concentrés sont corrosifs : on les manipule avec des lunettes et des gants.",
+     "en": "An acidic solution has a pH below 7. Lemon juice, vinegar and hydrochloric acid are acidic. Concentrated acids are corrosive: they are handled with goggles and gloves.",
+     "ar": "للمحلول الحمضي pH أقل من 7. فعصير الليمون والخل وحمض الكلوريدريك حمضية. والأحماض المركّزة أكّالة: نتعامل معها بنظّارات وقفّازات."
+    },
     "lycee": {
      "fr": "Selon Brønsted, espèce capable de céder un ion hydrogène H⁺ (un proton) : HCl, CH₃COOH. Dans l'eau, un acide forme des ions oxonium H₃O⁺ et fait baisser le pH. Un acide fort réagit totalement avec l'eau, un acide faible partiellement.",
      "en": "In the Brønsted definition, a species able to give up a hydrogen ion H⁺ (a proton): HCl, CH₃COOH. In water an acid forms oxonium ions H₃O⁺ and lowers the pH. A strong acid reacts completely with water, a weak acid only partly.",
@@ -3155,7 +3976,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3171,6 +3992,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3198,7 +4034,11 @@
      "en": "The opposite of an acid: found in soap and some household products, often harmful to skin.",
      "ar": "عكس الحمض: توجد في الصابون وبعض المنتجات المنزلية، وغالبًا ما تكون مؤذية للجلد."
     },
-    "college": null,
+    "college": {
+     "fr": "Une solution basique a un pH supérieur à 7. L'eau de javel, la soude et certains produits ménagers sont basiques. Comme les acides, les bases concentrées sont dangereuses pour la peau et les yeux.",
+     "en": "A basic solution has a pH above 7. Bleach, caustic soda and some household products are basic. Like acids, concentrated bases are dangerous for skin and eyes.",
+     "ar": "للمحلول القاعدي pH أكبر من 7. فماء جافيل والصودا الكاوية وبعض المنتجات المنزلية قاعدية. ومثل الأحماض، القواعد المركّزة خطرة على الجلد والعينين."
+    },
     "lycee": {
      "fr": "Selon Brønsted, espèce capable de capter un ion hydrogène H⁺ : HO⁻, NH₃, CH₃COO⁻. Dans l'eau, une base fait augmenter le pH. Un acide et sa base conjuguée forment un couple acide/base (CH₃COOH/CH₃COO⁻).",
      "en": "In the Brønsted definition, a species able to accept a hydrogen ion H⁺: HO⁻, NH₃, CH₃COO⁻. In water a base raises the pH. An acid and its conjugate base form an acid/base pair (CH₃COOH/CH₃COO⁻).",
@@ -3226,7 +4066,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3242,6 +4082,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3273,7 +4128,11 @@
      "en": "When substances turn into new substances, like wood burning.",
      "ar": "عندما تتحوّل مواد إلى مواد جديدة، مثل احتراق الخشب."
     },
-    "college": null,
+    "college": {
+     "fr": "Au cours d'une réaction chimique, des espèces (les réactifs) disparaissent et de nouvelles espèces (les produits) apparaissent. Les atomes se réarrangent mais ne disparaissent pas : la masse totale se conserve.",
+     "en": "In a chemical reaction, some species (the reactants) disappear and new species (the products) appear. The atoms rearrange but do not vanish: the total mass is conserved.",
+     "ar": "أثناء التفاعل الكيميائي تختفي أنواع (المتفاعلات) وتظهر أنواع جديدة (النواتج). وتُعيد الذرّات ترتيب نفسها دون أن تختفي: فالكتلة الكلّية محفوظة."
+    },
     "lycee": {
      "fr": "Transformation au cours de laquelle des réactifs sont consommés et des produits formés, par rupture et formation de liaisons. Les éléments, la masse et la charge électrique se conservent ; on la décrit par une équation équilibrée (CH₄ + 2 O₂ → CO₂ + 2 H₂O).",
      "en": "A transformation in which reactants are consumed and products formed, by breaking and forming bonds. Elements, mass and electric charge are conserved; it is described by a balanced equation (CH₄ + 2 O₂ → CO₂ + 2 H₂O).",
@@ -3304,7 +4163,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3320,6 +4179,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3347,7 +4221,11 @@
      "en": "A substance that disappears during a chemical reaction because it is transformed.",
      "ar": "مادة تختفي أثناء التفاعل الكيميائي لأنها تتحوّل."
     },
-    "college": null,
+    "college": {
+     "fr": "Un réactif est une espèce consommée pendant la réaction. Dans la combustion du charbon, le carbone et le dioxygène de l'air sont les réactifs.",
+     "en": "A reactant is a species used up during the reaction. In the burning of charcoal, carbon and the oxygen in the air are the reactants.",
+     "ar": "المتفاعل نوع يُستهلك أثناء التفاعل. ففي احتراق الفحم يكون الكربون وثنائي الأكسجين في الهواء هما المتفاعلين."
+    },
     "lycee": {
      "fr": "Espèce chimique consommée au cours d'une réaction ; elle s'écrit à gauche de la flèche dans l'équation. Le réactif épuisé en premier est le réactif limitant : il fixe la quantité maximale de produit.",
      "en": "A chemical species consumed during a reaction; it is written to the left of the arrow in the equation. The reactant used up first is the limiting reactant: it sets the maximum amount of product.",
@@ -3374,7 +4252,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3390,6 +4268,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3415,7 +4308,11 @@
      "en": "A new substance that appears during a chemical reaction.",
      "ar": "مادة جديدة تظهر أثناء التفاعل الكيميائي."
     },
-    "college": null,
+    "college": {
+     "fr": "Un produit est une espèce nouvelle formée pendant la réaction. Dans la combustion du charbon, le produit principal est le dioxyde de carbone, que l'on peut mettre en évidence avec de l'eau de chaux qui se trouble.",
+     "en": "A product is a new species formed during the reaction. In the burning of charcoal, the main product is carbon dioxide, which can be detected with limewater turning cloudy.",
+     "ar": "الناتج نوع جديد يتكوّن أثناء التفاعل. ففي احتراق الفحم يكون الناتج الرئيسي ثاني أكسيد الكربون، ويمكن الكشف عنه بماء الجير الذي يتعكّر."
+    },
     "lycee": {
      "fr": "Espèce chimique formée au cours d'une réaction ; elle s'écrit à droite de la flèche. Sa quantité maximale se calcule à partir du réactif limitant (tableau d'avancement).",
      "en": "A chemical species formed during a reaction; it is written to the right of the arrow. Its maximum amount is calculated from the limiting reactant (progress table).",
@@ -3442,7 +4339,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3458,6 +4355,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3485,7 +4397,11 @@
      "en": "A substance that makes a reaction faster without being used up.",
      "ar": "مادة تجعل التفاعل أسرع دون أن تُستهلك."
     },
-    "college": null,
+    "college": {
+     "fr": "Un catalyseur accélère une réaction chimique sans être consommé : on le retrouve intact à la fin. Dans notre corps, les enzymes sont des catalyseurs, par exemple pour digérer les aliments.",
+     "en": "A catalyst speeds up a chemical reaction without being used up: it is found unchanged at the end. In our bodies, enzymes are catalysts, for example for digesting food.",
+     "ar": "المحفّز يسرّع التفاعل الكيميائي دون أن يُستهلك: فنجده سليمًا في النهاية. وفي أجسامنا الإنزيمات محفّزات، مثلًا لهضم الطعام."
+    },
     "lycee": {
      "fr": "Espèce qui augmente la vitesse d'une réaction en lui ouvrant un chemin d'énergie d'activation plus basse, et qui se retrouve intacte à la fin. Il ne modifie pas l'état d'équilibre final. Les enzymes sont des catalyseurs biologiques.",
      "en": "A species that increases the rate of a reaction by opening a pathway with a lower activation energy, and is recovered unchanged at the end. It does not change the final equilibrium state. Enzymes are biological catalysts.",
@@ -3514,7 +4430,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3530,6 +4446,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3555,7 +4486,11 @@
      "en": "When a reaction runs both ways at the same speed: on the surface, nothing changes any more.",
      "ar": "عندما يسير التفاعل في الاتجاهين بالسرعة نفسها: فلا يبدو أن شيئًا يتغيّر بعد ذلك."
     },
-    "college": null,
+    "college": {
+     "fr": "Certaines réactions ne sont pas complètes : la réaction se fait dans les deux sens en même temps. Quand les deux sens vont à la même vitesse, les quantités ne changent plus : c'est l'équilibre chimique.",
+     "en": "Some reactions are not complete: the reaction goes both ways at the same time. When both directions run at the same speed, the amounts stop changing: this is chemical equilibrium.",
+     "ar": "بعض التفاعلات غير تامّة: فالتفاعل يحدث في الاتجاهين في الوقت نفسه. وعندما يسير الاتجاهان بالسرعة نفسها تتوقّف الكمّيات عن التغيّر: هذا هو التوازن الكيميائي."
+    },
     "lycee": {
      "fr": "État d'un système où la réaction directe et la réaction inverse se produisent à la même vitesse : les quantités de réactifs et de produits ne varient plus, sans que la réaction soit totale. Il est caractérisé par une constante d'équilibre K, qui ne dépend que de la température.",
      "en": "The state of a system in which the forward and reverse reactions occur at the same rate: the amounts of reactants and products no longer change, although the reaction is not complete. It is characterised by an equilibrium constant K, which depends only on temperature.",
@@ -3584,7 +4519,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3600,6 +4535,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3625,7 +4575,11 @@
      "en": "When a substance loses electrons, like iron rusting.",
      "ar": "عندما تفقد مادة إلكترونات، مثل صدأ الحديد."
     },
-    "college": null,
+    "college": {
+     "fr": "Une oxydation est une perte d'électrons. Quand le fer rouille, les atomes de fer perdent des électrons et deviennent des ions fer. L'oxydation se produit toujours en même temps qu'une réduction.",
+     "en": "Oxidation is a loss of electrons. When iron rusts, iron atoms lose electrons and become iron ions. Oxidation always happens together with a reduction.",
+     "ar": "الأكسدة فقدان للإلكترونات. فعندما يصدأ الحديد تفقد ذرّات الحديد إلكترونات فتصير أيونات حديد. وتحدث الأكسدة دائمًا مع إرجاع في الوقت نفسه."
+    },
     "lycee": {
      "fr": "Perte d'électrons par une espèce chimique, qui joue le rôle de réducteur ; son nombre d'oxydation augmente. Exemple : Fe → Fe²⁺ + 2 e⁻. Une oxydation est toujours couplée à une réduction (réaction d'oxydoréduction).",
      "en": "The loss of electrons by a chemical species, which acts as the reducing agent; its oxidation number increases. Example: Fe → Fe²⁺ + 2 e⁻. An oxidation is always coupled with a reduction (redox reaction).",
@@ -3653,7 +4607,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3669,6 +4623,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3696,7 +4665,11 @@
      "en": "When a substance gains electrons; the opposite of oxidation.",
      "ar": "عندما تكتسب مادة إلكترونات؛ وهو عكس الأكسدة."
     },
-    "college": null,
+    "college": {
+     "fr": "Une réduction est un gain d'électrons. Quand on plonge un clou de fer dans une solution d'ions cuivre, les ions cuivre gagnent des électrons et se déposent en cuivre métallique sur le clou.",
+     "en": "Reduction is a gain of electrons. When an iron nail is dipped into a solution of copper ions, the copper ions gain electrons and deposit as copper metal on the nail.",
+     "ar": "الإرجاع اكتساب للإلكترونات. فعندما نغمس مسمارًا من الحديد في محلول أيونات النحاس، تكتسب أيونات النحاس إلكترونات وتترسّب نحاسًا فلزيًّا على المسمار."
+    },
     "lycee": {
      "fr": "Gain d'électrons par une espèce chimique, qui joue le rôle d'oxydant ; son nombre d'oxydation diminue. Exemple : Cu²⁺ + 2 e⁻ → Cu. Les électrons cédés par le réducteur sont captés par l'oxydant.",
      "en": "The gain of electrons by a chemical species, which acts as the oxidising agent; its oxidation number decreases. Example: Cu²⁺ + 2 e⁻ → Cu. The electrons given up by the reducing agent are taken by the oxidising agent.",
@@ -3724,7 +4697,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3740,6 +4713,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3767,7 +4755,11 @@
      "en": "A molecule made only of carbon and hydrogen, like the methane in cooking gas.",
      "ar": "جزيء يتكوّن من الكربون والهيدروجين فقط، مثل الميثان في غاز الطهي."
     },
-    "college": null,
+    "college": {
+     "fr": "Un hydrocarbure est une molécule faite uniquement de carbone et d'hydrogène. Le méthane (CH₄) du gaz naturel, le butane des bouteilles de gaz et l'essence sont des hydrocarbures ; en brûlant, ils produisent du dioxyde de carbone et de l'eau.",
+     "en": "A hydrocarbon is a molecule made only of carbon and hydrogen. Methane (CH₄) in natural gas, butane in gas bottles and petrol are hydrocarbons; when they burn they produce carbon dioxide and water.",
+     "ar": "الهيدروكربون جزيء يتكوّن من الكربون والهيدروجين فقط. فالميثان (CH₄) في الغاز الطبيعي والبوتان في قوارير الغاز والبنزين هيدروكربونات، وعند احتراقها تنتج ثاني أكسيد الكربون والماء."
+    },
     "lycee": {
      "fr": "Composé organique formé uniquement d'atomes de carbone et d'hydrogène. On distingue les alcanes (liaisons simples, CₙH₂ₙ₊₂), les alcènes (au moins une double liaison), les alcynes (triple liaison) et les hydrocarbures aromatiques (benzène). Ils constituent l'essentiel du pétrole et du gaz naturel.",
      "en": "An organic compound made only of carbon and hydrogen atoms. There are alkanes (single bonds, CₙH₂ₙ₊₂), alkenes (at least one double bond), alkynes (triple bond) and aromatic hydrocarbons (benzene). They make up most of petroleum and natural gas.",
@@ -3796,7 +4788,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3812,6 +4804,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3842,7 +4849,11 @@
      "en": "A small group of atoms in a molecule that gives it its way of reacting, like –OH in alcohols.",
      "ar": "مجموعة صغيرة من الذرّات في الجزيء تمنحه طريقة تفاعله، مثل ‎–OH في الكحولات."
     },
-    "college": null,
+    "college": {
+     "fr": "Un groupement fonctionnel est un petit groupe d'atomes qui donne à une molécule organique ses propriétés. Le groupe –OH caractérise les alcools, comme l'éthanol ; le groupe –COOH caractérise les acides, comme l'acide du vinaigre.",
+     "en": "A functional group is a small group of atoms that gives an organic molecule its properties. The –OH group marks alcohols, such as ethanol; the –COOH group marks acids, such as the acid in vinegar.",
+     "ar": "المجموعة الوظيفية مجموعة صغيرة من الذرّات تمنح الجزيء العضوي خواصّه. فمجموعة ‎–OH تميّز الكحولات مثل الإيثانول، ومجموعة ‎–COOH تميّز الأحماض مثل حمض الخل."
+    },
     "lycee": {
      "fr": "Groupe d'atomes qui confère à une molécule organique des propriétés chimiques caractéristiques et définit sa famille : hydroxyle –OH (alcools), carbonyle C=O (aldéhydes, cétones), carboxyle –COOH (acides carboxyliques), amine –NH₂, ester –COO–.",
      "en": "A group of atoms that gives an organic molecule characteristic chemical properties and defines its family: hydroxyl –OH (alcohols), carbonyl C=O (aldehydes, ketones), carboxyl –COOH (carboxylic acids), amine –NH₂, ester –COO–.",
@@ -3870,7 +4881,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3886,6 +4897,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3918,7 +4944,11 @@
      "en": "Two molecules made of the same atoms arranged differently: they are not the same substance.",
      "ar": "جزيئان مكوّنان من الذرّات نفسها لكن بترتيب مختلف: فهما ليسا المادة نفسها."
     },
-    "college": null,
+    "college": {
+     "fr": "Des isomères sont des molécules qui ont la même formule brute mais dont les atomes sont rangés différemment. Le butane et le méthylpropane s'écrivent tous deux C₄H₁₀, mais ce sont deux espèces différentes.",
+     "en": "Isomers are molecules with the same molecular formula but with their atoms arranged differently. Butane and methylpropane are both written C₄H₁₀, but they are two different species.",
+     "ar": "المتماكبات جزيئات لها الصيغة الجزيئية نفسها لكن ذرّاتها مرتّبة بشكل مختلف. فالبوتان والميثيل بروبان يُكتبان كلاهما C₄H₁₀، لكنهما نوعان مختلفان."
+    },
     "lycee": {
      "fr": "Relation entre espèces de même formule brute mais de structures différentes (isomères). L'isomérie de constitution concerne l'enchaînement des atomes (butane et méthylpropane) ; la stéréoisomérie concerne leur disposition dans l'espace (isomères Z/E, énantiomères). Les isomères ont des propriétés différentes.",
      "en": "The relationship between species with the same molecular formula but different structures (isomers). Constitutional isomerism concerns how atoms are connected (butane and methylpropane); stereoisomerism concerns their arrangement in space (Z/E isomers, enantiomers). Isomers have different properties.",
@@ -3946,7 +4976,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -3962,6 +4992,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -3996,7 +5041,11 @@
      "en": "The sugars and starch in bread, rice or millet: they give the body energy.",
      "ar": "السكّريات والنشا في الخبز والأرز والدُّخن: تمنح الجسم الطاقة."
     },
-    "college": null,
+    "college": {
+     "fr": "Les glucides sont les sucres et l'amidon. Le glucose est un sucre simple ; l'amidon du riz, du mil ou du manioc est une longue chaîne de glucose. Ils fournissent de l'énergie à notre corps.",
+     "en": "Carbohydrates are sugars and starch. Glucose is a simple sugar; the starch in rice, millet or cassava is a long chain of glucose. They provide energy for our bodies.",
+     "ar": "السكّريات هي السكّر والنشا. فالغلوكوز سكّر بسيط، والنشا في الأرز والدُّخن والمنيهوت سلسلة طويلة من الغلوكوز. وهي تمدّ أجسامنا بالطاقة."
+    },
     "lycee": {
      "fr": "Molécules organiques de formule souvent Cₙ(H₂O)ₘ, porteuses de plusieurs groupes hydroxyle et d'un groupe carbonyle. Les oses (glucose, fructose) s'unissent en diholosides (saccharose) et en polyholosides (amidon, cellulose, glycogène). Ils servent de source et de réserve d'énergie et de matériaux de structure.",
      "en": "Organic molecules, often with formula Cₙ(H₂O)ₘ, carrying several hydroxyl groups and a carbonyl group. Monosaccharides (glucose, fructose) join into disaccharides (sucrose) and polysaccharides (starch, cellulose, glycogen). They serve as energy sources and stores, and as structural materials.",
@@ -4026,7 +5075,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -4042,6 +5091,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -4069,7 +5133,11 @@
      "en": "The name of the family of amino acids and proteins.",
      "ar": "اسم عائلة الأحماض الأمينية والبروتينات."
     },
-    "college": null,
+    "college": {
+     "fr": "Les protides regroupent les acides aminés et les protéines qu'ils forment. On en trouve beaucoup dans la viande, le poisson, les œufs, le niébé et l'arachide ; ils servent à construire et réparer le corps.",
+     "en": "Protides group together amino acids and the proteins they form. They are plentiful in meat, fish, eggs, cowpeas and groundnuts; they are used to build and repair the body.",
+     "ar": "تضمّ البروتيدات الأحماض الأمينية والبروتينات التي تكوّنها. وتكثر في اللحم والسمك والبيض واللوبيا والفول السوداني، وتُستعمل لبناء الجسم وإصلاحه."
+    },
     "lycee": {
      "fr": "Terme employé surtout dans l'enseignement francophone pour désigner les acides aminés et les molécules qu'ils forment en s'unissant (peptides, protéines). En anglais, on parle plutôt directement d'acides aminés et de protéines.",
      "en": "A term used mainly in French-language teaching for amino acids and the molecules they form by joining together (peptides, proteins). In English, one usually speaks directly of amino acids and proteins.",
@@ -4102,7 +5170,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -4118,6 +5186,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -4143,7 +5226,11 @@
      "en": "A large molecule of living things, made of a long chain of amino acids. Found in muscles, hair, eggs and beans.",
      "ar": "جزيء كبير في الكائنات الحيّة، يتكوّن من سلسلة طويلة من الأحماض الأمينية. يوجد في العضلات والشعر والبيض والفاصولياء."
     },
-    "college": null,
+    "college": {
+     "fr": "Une protéine est une très grande molécule faite d'une chaîne d'acides aminés. Il existe 20 acides aminés différents ; leur ordre dans la chaîne donne à chaque protéine sa forme et son rôle (muscles, enzymes, défense de l'organisme).",
+     "en": "A protein is a very large molecule made of a chain of amino acids. There are 20 different amino acids; their order in the chain gives each protein its shape and role (muscles, enzymes, the body's defences).",
+     "ar": "البروتين جزيء كبير جدًّا يتكوّن من سلسلة من الأحماض الأمينية. وتوجد 20 حمضًا أمينيًّا مختلفًا، وترتيبها في السلسلة يمنح كل بروتين شكله ودوره (العضلات، الإنزيمات، دفاع الجسم)."
+    },
     "lycee": {
      "fr": "Macromolécule formée d'un ou plusieurs enchaînements d'acides aminés reliés par des liaisons peptidiques, selon une séquence codée par les gènes. Son repliement en trois dimensions détermine sa fonction : enzyme, transport (hémoglobine), structure (kératine, collagène), défense (anticorps).",
      "en": "A macromolecule made of one or more chains of amino acids linked by peptide bonds, in a sequence encoded by genes. Its three-dimensional folding determines its function: enzyme, transport (haemoglobin), structure (keratin, collagen), defence (antibodies).",
@@ -4175,7 +5262,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -4191,6 +5278,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -4223,7 +5325,11 @@
      "en": "Fats and oils, such as shea butter or groundnut oil.",
      "ar": "الدهون والزيوت، مثل زبدة الشيا أو زيت الفول السوداني."
     },
-    "college": null,
+    "college": {
+     "fr": "Les lipides sont les graisses et les huiles. Ils ne se mélangent pas à l'eau. Ils constituent une réserve d'énergie pour le corps et entrent dans la fabrication des membranes de nos cellules.",
+     "en": "Lipids are fats and oils. They do not mix with water. They are an energy store for the body and are used to build the membranes of our cells.",
+     "ar": "الليبيدات هي الدهون والزيوت، ولا تمتزج بالماء. وهي مخزون للطاقة في الجسم وتدخل في بناء أغشية خلايانا."
+    },
     "lycee": {
      "fr": "Famille de molécules organiques peu ou pas solubles dans l'eau, solubles dans les solvants apolaires : triglycérides (esters du glycérol et d'acides gras), phospholipides des membranes, stéroïdes (cholestérol). Ils servent de réserve d'énergie, de constituants des membranes et de messagers chimiques.",
      "en": "A family of organic molecules that are poorly soluble or insoluble in water and soluble in non-polar solvents: triglycerides (esters of glycerol and fatty acids), membrane phospholipids, steroids (cholesterol). They serve as energy stores, membrane components and chemical messengers.",
@@ -4253,7 +5359,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -4269,6 +5375,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]
@@ -4297,7 +5418,11 @@
      "en": "A very long molecule made of one small unit repeated thousands of times, like beads on a necklace. Plastics are polymers.",
      "ar": "جزيء طويل جدًّا يتكوّن من وحدة صغيرة تتكرّر آلاف المرات، مثل حبّات العقد. والبلاستيك من البوليمرات."
     },
-    "college": null,
+    "college": {
+     "fr": "Un polymère est une très longue molécule faite d'un même motif répété de nombreuses fois. Les plastiques, comme le polyéthylène des sachets, sont des polymères fabriqués par l'homme ; l'amidon et la cellulose sont des polymères naturels.",
+     "en": "A polymer is a very long molecule made of the same unit repeated many times. Plastics, such as the polyethylene in plastic bags, are man-made polymers; starch and cellulose are natural polymers.",
+     "ar": "البوليمر جزيء طويل جدًّا يتكوّن من وحدة واحدة تتكرّر مرات كثيرة. فالبلاستيك، مثل البولي إيثيلين في الأكياس، بوليمرات من صنع الإنسان، أما النشا والسليلوز فبوليمرات طبيعية."
+    },
     "lycee": {
      "fr": "Macromolécule formée par la répétition d'un grand nombre de motifs, issus de petites molécules appelées monomères. Les polymères peuvent être naturels (cellulose, amidon, protéines, ADN) ou synthétiques (polyéthylène, PVC, nylon).",
      "en": "A macromolecule formed by the repetition of many units derived from small molecules called monomers. Polymers can be natural (cellulose, starch, proteins, DNA) or synthetic (polyethylene, PVC, nylon).",
@@ -4326,7 +5451,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.1.0",
+   "version": "0.2.0",
    "reviews": [],
    "history": [
     {
@@ -4342,6 +5467,21 @@
       "fr": "fiche entière",
       "en": "whole entry",
       "ar": "البطاقة كاملة"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.2.0",
+     "change": {
+      "fr": "Ajout du niveau Collège (rédaction par une IA), en français, anglais et arabe",
+      "en": "Middle school level added (written by an AI), in French, English and Arabic",
+      "ar": "إضافة مستوى المتوسّط (كتبه ذكاء اصطناعي) بالفرنسية والإنجليزية والعربية"
+     },
+     "scope": {
+      "fr": "niveau Collège",
+      "en": "Middle school level",
+      "ar": "مستوى المتوسّط"
      }
     }
    ]

@@ -6,8 +6,11 @@ const VALIDATED = ["matter", "pure-substance", "mixture", "chemical-species", "c
 test("le paquet contient exactement les 60 notions validées", () => {
   assert.equal(pack.fiches.length, 60); assert.deepEqual(new Set(pack.fiches.map((f) => f.id)), new Set(VALIDATED)); });
 test("contrôle automatique : aucune erreur, aucun cycle de prérequis", () => { assert.deepEqual(validatePack(pack), []); });
-test("chaque fiche : découverte et lycée rédigés dans les trois langues", () => {
-  for (const f of pack.fiches) for (const l of ["fr", "en", "ar"]) assert.deepEqual(availableLevels(f, l), ["decouverte", "lycee"], f.id + " " + l); });
+test("chaque fiche : découverte, collège et lycée rédigés dans les trois langues", () => {
+  for (const f of pack.fiches) for (const l of ["fr", "en", "ar"]) assert.deepEqual(availableLevels(f, l), ["decouverte", "college", "lycee"], f.id + " " + l); });
+test("le niveau collège est différent des niveaux voisins et noté dans l'historique (version 0.2.0)", () => {
+  for (const f of pack.fiches) { for (const l of ["fr", "en", "ar"]) { const c = f.levels.college[l]; assert.ok(c !== f.levels.decouverte[l] && c !== f.levels.lycee[l], f.id + " " + l); }
+    assert.equal(f.version, "0.2.0"); assert.ok(f.history.some((h) => h.version === "0.2.0" && /Collège/.test(h.scope.fr)), f.id); } });
 test("un statut de relecture sans relecture enregistrée est refusé", () => {
   const f = structuredClone(pack.fiches[0]); f.status = "relu-sci"; assert.ok(validateFiche(f, new Set(VALIDATED)).some((m) => /sans relecture/.test(m)));
   f.reviews = [{ by: "K. Ogougbe", date: "2026-12-20", version: f.version, scope: "niveau lycée, fr", status: "relu-sci" }]; assert.deepEqual(validateFiche(f, new Set(VALIDATED)), []); });
@@ -19,8 +22,9 @@ test("repli honnête : niveau le plus proche, puis autre langue, toujours signal
   const f = pack.fiches.find((x) => x.id === "chem.mole");
   assert.deepEqual([ficheText(f, "fr", "lycee").level, ficheText(f, "fr", "lycee").levelFallback], ["lycee", false]);
   const u = ficheText(f, "fr", "universite"); assert.equal(u.level, "lycee"); assert.equal(u.levelFallback, true);
-  const c = ficheText(f, "fr", "college"); assert.ok(["decouverte", "lycee"].includes(c.level) && c.levelFallback);
-  const g = structuredClone(f); g.levels.lycee.ar = null; g.levels.decouverte.ar = null; const a = ficheText(g, "ar", "lycee"); assert.equal(a.langFallback, true); assert.equal(a.lang, "fr");
+  const c = ficheText(f, "fr", "college"); assert.equal(c.level, "college"); assert.equal(c.levelFallback, false);
+  const e = ficheText(f, "fr", "enseignant"); assert.equal(e.level, "lycee"); assert.equal(e.levelFallback, true);
+  const g = structuredClone(f); g.levels.lycee.ar = null; g.levels.decouverte.ar = null; g.levels.college.ar = null; const a = ficheText(g, "ar", "lycee"); assert.equal(a.langFallback, true); assert.equal(a.lang, "fr");
   assert.equal(KE_LEVELS.length, 6); });
 test("recherche : termes et synonymes dans les trois langues", () => {
   const ix = buildIndex(ficheSearchEntries(pack));

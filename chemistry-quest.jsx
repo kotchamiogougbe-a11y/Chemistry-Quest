@@ -10,7 +10,7 @@ import { EA, EA_S, RCOV } from "./data/extended.js";
 import { H_STRONG } from "./data/hlines.js";
 import { HE2_STRONG } from "./data/helines.js";   // raies fortes de He⁺ (NIST, vérifiées le 8 décembre 2026)   // raies fortes de l'hydrogène, toutes séries (NIST, vérifiées le 8 décembre 2026)
 import { PHASE } from "./data/phase.js";   // points triples et critiques (vérifiés le 8 décembre 2026)   // affinité électronique, rayon covalent (vérifiés le 8 décembre 2026)   // fiche de métadonnées par valeur (origine, confiance, conditions, source, historique)   // données des éléments et leur statut (mesuré, estimé, prédit, modèle)
-import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking, staticScene, lerpScene, ATOM_PALETTES, PALETTE_ORDER, MP_U, MN_U, ME_U, MP_MEV, MN_MEV, ME_MEV, hydrogenLines, matchMeasured, seriesLimit, seriesName, quantumFit, levelPopulationRatio, NUC_MASS_ME, photonWavelength, SALT_ZOOM, ZOOM_SRC, ZOOM_EXP_MIN, ZOOM_EXP_MAX, fitRatio, landmarksAt, focusLandmark, siLength, camOf, camVB, camZoom, camPan, camScreenToSvg, camUnitsPerPx, camLevel, PROFILES, profileOf, rewardsOn, gemsOn, gemsFrom, camFit, pathBox, pathMainBox, buildIndex, normText, ficheText, ficheTerm, availableLevels, loc as keLoc, ficheSearchEntries, KE_LEVELS, search as kSearch, findMentions, molComponents, molComponentOf, molSub, molRemove, molMerge, molDuplicate, molInventory, MOL_MAX_ATOMS, parseFormulaAll, hillOf, exploitMetrics, computeExploits, exploitUpdate, EXPLOIT_FAMS } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
+import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking, staticScene, lerpScene, ATOM_PALETTES, PALETTE_ORDER, MP_U, MN_U, ME_U, MP_MEV, MN_MEV, ME_MEV, hydrogenLines, matchMeasured, seriesLimit, seriesName, quantumFit, levelPopulationRatio, NUC_MASS_ME, photonWavelength, SALT_ZOOM, ZOOM_SRC, ZOOM_EXP_MIN, ZOOM_EXP_MAX, fitRatio, landmarksAt, focusLandmark, siLength, camOf, camVB, camZoom, camPan, camScreenToSvg, camUnitsPerPx, camLevel, QUEST, QUEST_STEPS, questApply, questEmpty, missionsDone, dailyStep, PROFILES, profileOf, rewardsOn, gemsOn, gemsFrom, camFit, pathBox, pathMainBox, buildIndex, normText, ficheText, ficheTerm, availableLevels, loc as keLoc, ficheSearchEntries, KE_LEVELS, search as kSearch, findMentions, molComponents, molComponentOf, molSub, molRemove, molMerge, molDuplicate, molInventory, MOL_MAX_ATOMS, parseFormulaAll, hillOf, exploitMetrics, computeExploits, exploitUpdate, EXPLOIT_FAMS } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
 
 /* =========================================================================
    CHEMISTRY QUEST — Le Constructeur d'Atomes (Module 1 · Royaume de la Matière)
@@ -4175,9 +4175,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "163";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "167";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.29-dev.11";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.30-dev.2";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -8878,16 +8878,17 @@ function LexiconPanel({ lang, L3T, init, onClose, onNav }) {
   const T = LX_TXT[lang] || LX_TXT.fr, L = L3T(lang), inp = useRef(null);
   const [stack, setStack] = useState(init ? [init] : []), [q, setQ] = useState("");
   const [lv, setLv] = useState(() => { try { const v = localStorage.getItem(LX_LEVEL_KEY); return KE_LEVELS.includes(v) ? v : "decouverte"; } catch (e) { return "decouverte"; } });
-  const pickLv = (v) => { setLv(v); try { localStorage.setItem(LX_LEVEL_KEY, v); } catch (e) {} };
+  const pickLv = (v) => { setLv(v); cqQ("lexlv", { v }); try { localStorage.setItem(LX_LEVEL_KEY, v); } catch (e) {} };
   const ix = useMemo(() => buildIndex(ficheSearchEntries(KNOW)), []);
   const cur = stack.length ? LX_BY_ID.get(stack[stack.length - 1]) : null;
   const open = (id) => { if (LX_BY_ID.has(id)) setStack((s) => [...s, id]); };
+  useEffect(() => { if (cur) cqQ("lex", { fiche: cur.id }); }, [cur && cur.id]);
   useEffect(() => { const k = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
   useEffect(() => { if (!cur) setTimeout(() => inp.current && inp.current.focus(), 30); }, [cur]);
   const list = useMemo(() => (q.trim() ? kSearch(ix, q, lang, { limit: 60 }).map((r) => LX_BY_ID.get(r.e.id)).filter(Boolean) : KNOW.fiches), [q, lang]);
   const doms = [...new Set(list.map((f) => f.domain))];
   const atLab = (a) => a === "explore" ? "⚛ " + L.explore : a === "mol" ? "⬡ " + L.spBuild : a.startsWith("labo:") ? labTitleOf(L, lang, a.slice(5)) : chemLabLabels(L, lang)[a.slice(5)] || a;
-  const chip = (id) => { const f = LX_BY_ID.get(id); return f ? <button key={id} type="button" className="cq-link-chip" onClick={() => open(id)}>{ficheTerm(f, lang)}</button> : null; };
+  const chip = (id) => { const f = LX_BY_ID.get(id); return f ? <button key={id} type="button" className="cq-link-chip" onClick={() => { if (cur) cqQ("lexrel"); open(id); }}>{ficheTerm(f, lang)}</button> : null; };
   let body;
   if (cur) {
     const t = ficheText(cur, lang, lv), av = availableLevels(cur, lang), syn = (cur.synonyms && cur.synonyms[lang]) || [];
@@ -9076,7 +9077,13 @@ const exIds = (lang) => ({ balmer: EX_BALMER, labAtom: LAB.map((a) => a.id), lab
   paths: Object.fromEntries(Object.values(PATHS).map((p) => [p.key, p.steps.map((s) => s.k)])) });
 const exGet = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 /* ===================== Profils d'expérience et récompenses facultatives (option D) ===================== */
-const PF_KEY = "cq:profile", RW_KEY = "cq:rewards";
+const PF_KEY = "cq:profile", RW_KEY = "cq:rewards", QS_KEY = "cq:quest";
+// action scientifique réelle signalée aux missions (voir engines/quest.js) ; enregistrée sur l'appareil, même hors mode Quest
+const qsGet = () => { try { const v = JSON.parse(localStorage.getItem(QS_KEY) || "null"); return v && v.done ? v : questEmpty(); } catch (e) { return questEmpty(); } };
+const cqQ = (k, d) => { try { const s0 = qsGet(), r = questApply(s0, { k, ...(d || {}) });
+  // on enregistre aussi les fiches lues (elles comptent pour l'étape « trois notions »), même quand aucune étape ne se coche
+  if (r.newly.length || r.state.lex.length !== s0.lex.length) localStorage.setItem(QS_KEY, JSON.stringify(r.state));
+  if (r.newly.length) window.dispatchEvent(new CustomEvent("cq:quest", { detail: r })); } catch (e) {} };
 const pfGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const pfNow = () => { const p = profileOf(pfGet(PF_KEY)), r = pfGet(RW_KEY); return { profile: p, rewards: rewardsOn(p, r), gems: gemsOn(p, r) }; };
 const pfSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} try { window.dispatchEvent(new CustomEvent("cq:profile")); } catch (e) {} };
@@ -9084,29 +9091,84 @@ function usePf() { const [v, setV] = useState(pfNow); useEffect(() => { const h 
 const PF_TXT = {
   fr: { btn: "Profil", title: "Profil d'expérience", intro: "Le même contenu scientifique pour tous ; seuls la présentation et les éléments ludiques changent. Tout reste sur cet appareil.",
     p: { science: ["🔬 Scientifique", "Interface sobre : recherche, expériences et outils, sans message de récompense."], pedago: ["🎓 Pédagogique", "Progression, exercices, passeport scientifique et messages discrets de palier."],
-      quest: ["💎 Quest", "En plus : des gemmes de savoir, une par palier de compréhension atteint, rangées dans ta collection."], teacher: ["🧑‍🏫 Enseignant", "Récompenses désactivées par défaut, accès direct aux outils de classe."],
+      quest: ["💎 Quest", "En plus : des missions, un défi du jour facultatif et des gemmes de savoir (une par palier atteint et par mission terminée)."], teacher: ["🧑‍🏫 Enseignant", "Récompenses désactivées par défaut, accès direct aux outils de classe."],
       immersive: ["🎮 Immersive", "Chemistry Quest Immersive sera une application à part, en préparation : rien à choisir ici pour l'instant."] },
     rw: "Récompenses facultatives (messages de palier, passeport, gemmes)", rwNote: "Désactivées, elles ne s'affichent plus ; tes progrès restent enregistrés et reviennent si tu les réactives.",
     eth: "Les récompenses ne valorisent que la compréhension, l'exploration et les défis réussis : jamais le temps passé ni les clics, aucune pénalité d'absence, aucun classement, rien à acheter.",
     tools: "Outils de classe", cls: "Vue classe (projection)", studio: "Studio de démonstration", close: "Fermer", on: "choisi", na: "bientôt",
-    gems: "💎 {n} gemmes de savoir", gemsNote: "Une gemme par palier atteint. Elles ne s'achètent pas, ne s'échangent pas et ne bloquent l'accès à aucun contenu.", gemToast: " · +1 💎" },
+    gems: "💎 {n} gemmes de savoir", gemsNote: "Une gemme par palier atteint et par mission terminée. Elles ne s'achètent pas, ne s'échangent pas et ne bloquent l'accès à aucun contenu.", gemToast: " · +1 💎" },
   en: { btn: "Profile", title: "Experience profile", intro: "The same science content for everyone; only the presentation and the game elements change. Everything stays on this device.",
     p: { science: ["🔬 Scientific", "Plain interface: search, experiments and tools, with no reward messages."], pedago: ["🎓 Learning", "Progress, exercises, science passport and discreet milestone messages."],
-      quest: ["💎 Quest", "Plus: knowledge gems, one for each understanding milestone reached, kept in your collection."], teacher: ["🧑‍🏫 Teacher", "Rewards off by default, direct access to classroom tools."],
+      quest: ["💎 Quest", "Plus: missions, an optional daily challenge and knowledge gems (one per milestone reached and per mission completed)."], teacher: ["🧑‍🏫 Teacher", "Rewards off by default, direct access to classroom tools."],
       immersive: ["🎮 Immersive", "Chemistry Quest Immersive will be a separate app, in preparation: nothing to choose here for now."] },
     rw: "Optional rewards (milestone messages, passport, gems)", rwNote: "When off, they are no longer shown; your progress stays recorded and returns if you turn them back on.",
     eth: "Rewards only value understanding, exploration and challenges solved: never time spent or clicks, no penalty for absence, no ranking, nothing to buy.",
     tools: "Classroom tools", cls: "Class view (projection)", studio: "Demonstration studio", close: "Close", on: "selected", na: "coming",
-    gems: "💎 {n} knowledge gems", gemsNote: "One gem per milestone reached. They cannot be bought or traded and never block access to any content.", gemToast: " · +1 💎" },
+    gems: "💎 {n} knowledge gems", gemsNote: "One gem per milestone reached and per mission completed. They cannot be bought or traded and never block access to any content.", gemToast: " · +1 💎" },
   ar: { btn: "الملف", title: "ملف التجربة", intro: "المحتوى العلمي نفسه للجميع؛ ولا يتغيّر إلا العرض والعناصر الترفيهية. ويبقى كل شيء على هذا الجهاز.",
     p: { science: ["🔬 علمي", "واجهة بسيطة: بحث وتجارب وأدوات، دون رسائل مكافأة."], pedago: ["🎓 تعليمي", "تقدّم وتمارين وجواز علمي ورسائل مراحل خفيفة."],
-      quest: ["💎 Quest", "إضافةً إلى ذلك: جواهر المعرفة، واحدة لكل مرحلة فهم تبلغها، محفوظة في مجموعتك."], teacher: ["🧑‍🏫 المعلّم", "المكافآت معطّلة افتراضيًّا، ووصول مباشر إلى أدوات القسم."],
+      quest: ["💎 Quest", "إضافةً إلى ذلك: مهمّات وتحدٍّ يومي اختياري وجواهر المعرفة (واحدة لكل مرحلة محقّقة ولكل مهمّة مكتملة)."], teacher: ["🧑‍🏫 المعلّم", "المكافآت معطّلة افتراضيًّا، ووصول مباشر إلى أدوات القسم."],
       immersive: ["🎮 الانغماسي", "سيكون Chemistry Quest Immersive تطبيقًا مستقلًّا قيد الإعداد: لا شيء للاختيار هنا حاليًّا."] },
     rw: "المكافآت الاختيارية (رسائل المراحل، الجواز، الجواهر)", rwNote: "عند تعطيلها لا تُعرض؛ ويبقى تقدّمك مسجّلًا ويعود إذا أعدت تفعيلها.",
     eth: "لا تكافئ المكافآت إلا الفهم والاستكشاف والتحدّيات المحلولة: لا الوقت المستغرق ولا النقرات، ولا عقوبة على الغياب، ولا ترتيب، ولا شيء للشراء.",
     tools: "أدوات القسم", cls: "عرض القسم (الإسقاط)", studio: "استوديو العرض", close: "إغلاق", on: "مختار", na: "قريبًا",
-    gems: "💎 {n} جوهرة معرفة", gemsNote: "جوهرة لكل مرحلة محقّقة. لا تُشترى ولا تُتبادل ولا تمنع الوصول إلى أيّ محتوى.", gemToast: " · ‎+1 💎" },
+    gems: "💎 {n} جوهرة معرفة", gemsNote: "جوهرة لكل مرحلة محقّقة ولكل مهمّة مكتملة. لا تُشترى ولا تُتبادل ولا تمنع الوصول إلى أيّ محتوى.", gemToast: " · ‎+1 💎" },
 };
+const QS_TXT = {
+  fr: { title: "🧭 Missions", intro: "Chaque étape est une vraie action scientifique ; une mission terminée rapporte une gemme. Rien n'est minuté.", go: "Y aller", done: "Mission accomplie · +1 💎", all: "{a} mission(s) sur {b} accomplie(s)",
+    daily: "Défi du jour (facultatif)", dailyNote: "Une étape au choix de la date ; aucune série à tenir, aucune pénalité si tu ne le fais pas.", dailyAll: "Toutes les étapes sont faites : bravo !", toast: "🧭 Mission accomplie : {t} · +1 💎",
+    m: { noyau: ["Du noyau aux quarks", "Descendre de l'atome jusqu'aux constituants du proton."], vivant: ["Chimiste du vivant", "Former les quatre liaisons des molécules du vivant."], monde: ["Ressources du monde", "Relier les éléments chimiques aux pays où on les trouve."],
+      batisseur: ["Bâtisseur de molécules", "Travailler avec plusieurs espèces et vérifier une molécule."], lexique: ["Explorateur du dictionnaire", "Lire des notions, changer de niveau, suivre les liens."] },
+    s: { "noyau.visit": "Ouvrir la fiche d'un élément", "noyau.quarks": "Voyager dans l'atome jusqu'aux quarks", "noyau.lex": "Lire la fiche « Quark » du dictionnaire",
+      "vivant.pep": "Former une liaison peptidique (deux acides aminés)", "vivant.est": "Former une liaison ester (un acide et un alcool)", "vivant.gly": "Former une liaison glycosidique (deux oses)", "vivant.pde": "Former une liaison phosphodiester (deux nucléotides)",
+      "monde.country": "Choisir un pays sur la carte des ressources", "monde.combo": "Chercher « un élément + un pays » (par exemple « Uranium au Niger ») et ouvrir le résultat 🗺", "monde.lex": "Lire la fiche « Élément chimique »",
+      "batisseur.ws3": "Réunir au moins trois espèces dans l'espace de travail", "batisseur.dup": "Dupliquer une espèce", "batisseur.valid": "Afficher une molécule répertoriée qui passe toutes les vérifications",
+      "lexique.three": "Lire trois notions différentes", "lexique.lycee": "Choisir le niveau « Lycée » dans une fiche", "lexique.rel": "Suivre le lien vers une notion liée" } },
+  en: { title: "🧭 Missions", intro: "Each step is a real scientific action; a completed mission earns a gem. Nothing is timed.", go: "Go", done: "Mission complete · +1 💎", all: "{a} of {b} missions complete",
+    daily: "Today's challenge (optional)", dailyNote: "One step picked from the date; no streak to keep, no penalty if you skip it.", dailyAll: "Every step is done: well done!", toast: "🧭 Mission complete: {t} · +1 💎",
+    m: { noyau: ["From nucleus to quarks", "Go down from the atom to the constituents of the proton."], vivant: ["Chemist of life", "Form the four bonds of the molecules of life."], monde: ["World resources", "Link chemical elements to the countries where they are found."],
+      batisseur: ["Molecule builder", "Work with several species and check a molecule."], lexique: ["Dictionary explorer", "Read concepts, change level, follow links."] },
+    s: { "noyau.visit": "Open an element's card", "noyau.quarks": "Travel inside the atom down to the quarks", "noyau.lex": "Read the “Quark” dictionary entry",
+      "vivant.pep": "Form a peptide bond (two amino acids)", "vivant.est": "Form an ester bond (an acid and an alcohol)", "vivant.gly": "Form a glycosidic bond (two sugars)", "vivant.pde": "Form a phosphodiester bond (two nucleotides)",
+      "monde.country": "Choose a country on the resource map", "monde.combo": "Search for “an element + a country” (for example “uranium in Niger”) and open the 🗺 result", "monde.lex": "Read the “Chemical element” entry",
+      "batisseur.ws3": "Gather at least three species in the workspace", "batisseur.dup": "Duplicate a species", "batisseur.valid": "Show a listed molecule that passes every check",
+      "lexique.three": "Read three different concepts", "lexique.lycee": "Choose the “High school” level in an entry", "lexique.rel": "Follow the link to a related concept" } },
+  ar: { title: "🧭 المهمّات", intro: "كل خطوة عمل علمي حقيقي؛ والمهمّة المكتملة تمنح جوهرة. لا شيء موقوت.", go: "اذهب", done: "اكتملت المهمّة · ‎+1 💎", all: "اكتملت {a} من {b} مهمّات",
+    daily: "تحدّي اليوم (اختياري)", dailyNote: "خطوة يحدّدها التاريخ؛ لا سلسلة أيام تحافظ عليها، ولا عقوبة إن لم تنجزها.", dailyAll: "أنجزت كل الخطوات: أحسنت!", toast: "🧭 اكتملت المهمّة: {t} · ‎+1 💎",
+    m: { noyau: ["من النواة إلى الكواركات", "النزول من الذرّة إلى مكوّنات البروتون."], vivant: ["كيميائي الحياة", "تكوين الروابط الأربع لجزيئات الحياة."], monde: ["موارد العالم", "ربط العناصر الكيميائية بالدول التي توجد فيها."],
+      batisseur: ["بنّاء الجزيئات", "العمل بعدّة أنواع والتحقّق من جزيء."], lexique: ["مستكشف القاموس", "قراءة المفاهيم وتغيير المستوى وتتبّع الروابط."] },
+    s: { "noyau.visit": "فتح بطاقة عنصر", "noyau.quarks": "السفر داخل الذرّة حتى الكواركات", "noyau.lex": "قراءة بطاقة «كوارك» في القاموس",
+      "vivant.pep": "تكوين رابطة ببتيدية (حمضان أمينيان)", "vivant.est": "تكوين رابطة إسترية (حمض وكحول)", "vivant.gly": "تكوين رابطة غليكوزيدية (سكّران)", "vivant.pde": "تكوين رابطة فوسفاتية ثنائية الإستر (نيوكليوتيدان)",
+      "monde.country": "اختيار دولة على خريطة الموارد", "monde.combo": "البحث عن «عنصر + دولة» (مثلًا «اليورانيوم في النيجر») وفتح النتيجة 🗺", "monde.lex": "قراءة بطاقة «عنصر كيميائي»",
+      "batisseur.ws3": "جمع ثلاثة أنواع على الأقل في مساحة العمل", "batisseur.dup": "مضاعفة نوع", "batisseur.valid": "عرض جزيء مُدرج يجتاز كل عمليات التحقّق",
+      "lexique.three": "قراءة ثلاثة مفاهيم مختلفة", "lexique.lycee": "اختيار مستوى «الثانوي» في بطاقة", "lexique.rel": "تتبّع الرابط إلى مفهوم مرتبط" } },
+};
+// où aller pour chaque étape (« lex » : ouvrir le dictionnaire sur une fiche)
+const QS_NAV = { visit: { space: "explore" }, dz: { space: "labo", lab: { which: "zoom" } }, bio: { space: "mol" }, geo: { space: "labo", lab: { which: "chem", chem: "geo" } }, ws3: { space: "mol" }, dup: { space: "mol" }, valid: { space: "mol" } };
+// message discret quand une mission vient d'être terminée (mode Quest, récompenses actives)
+function QuestToast({ lang }) {
+  const [t, setT] = useState(null);
+  useEffect(() => { let tm; const h = (e) => { const c = e.detail && e.detail.completed; if (!c || !c.length || !pfNow().gems) return; const Q = QS_TXT[lang] || QS_TXT.fr;
+      setT(Q.toast.replace("{t}", Q.m[c[0]][0])); clearTimeout(tm); tm = setTimeout(() => setT(null), 3600); };
+    window.addEventListener("cq:quest", h); return () => { window.removeEventListener("cq:quest", h); clearTimeout(tm); }; }, [lang]);
+  return t ? <div className="cq-ex-toast cq-qs-toast" role="status" aria-live="polite"><span>{t}</span></div> : null;
+}
+function QuestSection({ lang, onNav }) {
+  const Q = QS_TXT[lang] || QS_TXT.fr, [st, setSt] = useState(qsGet);
+  useEffect(() => { const h = () => setSt(qsGet()); window.addEventListener("cq:quest", h); return () => window.removeEventListener("cq:quest", h); }, []);
+  const d = new Date(), today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), day = dailyStep(today, st);
+  const goStep = (s) => { if (s.k.startsWith("lex")) { onNav({ lex: s.fiche || null }); return; } onNav(QS_NAV[s.k]); };
+  return <div className="cq-qs">
+    <p className="cq-ex-sum"><b>{Q.title}</b> · {Q.all.replace("{a}", missionsDone(st)).replace("{b}", QUEST.length)}</p>
+    <p className="cq-nrg-src">{Q.intro}</p>
+    <div className="cq-qs-day"><b>☀ {Q.daily}</b>{day ? <><span>{Q.s[day.id]}</span><button type="button" className="cq-link-chip" onClick={() => goStep(day)}>{Q.go} {lang === "ar" ? "←" : "→"}</button></> : <span>{Q.dailyAll}</span>}
+      <p className="cq-nrg-src">{Q.dailyNote}</p></div>
+    {QUEST.map((m) => { const ok = m.steps.every((x) => st.done[x.id]); return <div key={m.id} className={"cq-qs-m" + (ok ? " ok" : "")}>
+      <p><b>{Q.m[m.id][0]}</b>{ok ? " · " + Q.done : ""}</p><p className="cq-nrg-src">{Q.m[m.id][1]}</p>
+      <ul>{m.steps.map((x) => <li key={x.id} className={st.done[x.id] ? "ok" : ""}><span className="cq-qs-ic" aria-hidden="true">{st.done[x.id] ? "✓" : "○"}</span><span className="cq-qs-lb">{Q.s[x.id]}</span>
+        {!st.done[x.id] && <button type="button" className="cq-link-chip" onClick={() => goStep(x)}>{Q.go} {lang === "ar" ? "←" : "→"}</button>}</li>)}</ul></div>; })}
+  </div>;
+}
 function ProfilePanel({ lang, onClose, onClass, onStudio }) {
   const T = PF_TXT[lang] || PF_TXT.fr, pf = usePf();
   useEffect(() => { const k = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
@@ -9159,7 +9221,8 @@ function PassportPanel({ lang, onClose, onNav }) {
         <div className="cq-au-head"><b>🏅 {T.title}</b><button type="button" className="cq-anim-btn" onClick={onClose} aria-label={T.close}>✕</button></div>
         <p className="cq-nz-txt">{T.intro}</p>
         <p className="cq-ex-sum"><b>{T.sum.replace("{a}", num(got)).replace("{b}", num(totTiers))}</b></p>
-        {pfNow().gems && <div className="cq-pf-gems"><b>{(PF_TXT[lang] || PF_TXT.fr).gems.replace("{n}", gemsFrom(list))}</b><p className="cq-nrg-src">{(PF_TXT[lang] || PF_TXT.fr).gemsNote}</p></div>}
+        {pfNow().gems && <div className="cq-pf-gems"><b>{(PF_TXT[lang] || PF_TXT.fr).gems.replace("{n}", gemsFrom(list, missionsDone(qsGet())))}</b><p className="cq-nrg-src">{(PF_TXT[lang] || PF_TXT.fr).gemsNote}</p></div>}
+        {pfNow().gems && <QuestSection lang={lang} onNav={(t) => { if (t && "lex" in t) { onClose(); cqLex(t.lex); } else onNav(t); }} />}
         {EXPLOIT_FAMS.map((f) => (
           <section key={f} className="cq-ex-fam" aria-label={T.fam[f]}>
             <h3 className="cq-ex-famh">{T.fam[f]}</h3>
@@ -9337,6 +9400,8 @@ function GeoLab({ lang, init }) {
   const K = useSvgCamera(vb, camLim);
   const fitTo = (a2) => { const b = geoBoxes().get(a2); if (b) K.fit(b); };
   useEffect(() => { if (I.fit) fitTo(I.sel); }, []);
+  useEffect(() => { if (sel) cqQ("geo", { kind: "country" }); }, [sel]);
+  useEffect(() => { if (I.fit && init && typeof init === "object" && init.z && I.sel) cqQ("geo", { kind: "combo" }); }, []);
   const GT = GEO_TXT[lang] || GEO_TXT.fr;
   // noms des pays quand on s'approche : taille constante à l'écran, seulement s'ils tiennent dans le pays et ne se chevauchent pas
   const labels = useMemo(() => { const c = K.cam, out = []; out.towns = []; if (c.w > 650) return out;
@@ -13142,6 +13207,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.29", { fr: "Recherche universelle (🔍) : éléments, ions, molécules, ateliers, notions, et tous les pays du monde ; « Uranium au Niger » ouvre la carte au bon endroit. Carte du monde : zoom indépendant de l'interface, capitales et grandes villes, noms des pays. Dictionnaire de chimie (📖) : 60 notions à plusieurs niveaux, ouvert sans quitter l'écran. Constructeur : plusieurs molécules dans le même espace, points d'attache, vérification à plusieurs niveaux, les 20 acides aminés, sucres et nucléotides, liaisons peptidique, ester, glycosidique et phosphodiester avec l'eau libérée. Profils d'expérience et récompenses désactivables. Corrections : deux molécules de même formule ne sont plus confondues, recherche arabe sans article, carte lisible en thème clair.",
+    en: "Universal search (🔍): elements, ions, molecules, workshops, concepts and every country in the world; “uranium in Niger” opens the map in the right place. World map: zoom independent of the interface, capitals and major cities, country names. Chemistry dictionary (📖): 60 concepts at several levels, opened without leaving the screen. Builder: several molecules in the same workspace, attachment points, multilevel check, the 20 amino acids, sugars and nucleotides, peptide, ester, glycosidic and phosphodiester bonds with the water released. Experience profiles and rewards that can be turned off. Fixes: two molecules with the same formula are no longer confused, Arabic search without the article, map readable in light theme.",
+    ar: "بحث شامل (🔍): العناصر والأيونات والجزيئات والورشات والمفاهيم وكل دول العالم؛ و«اليورانيوم في النيجر» يفتح الخريطة في المكان الصحيح. خريطة العالم: تكبير مستقلّ عن الواجهة، والعواصم والمدن الكبرى، وأسماء الدول. قاموس الكيمياء (📖): 60 مفهومًا بعدّة مستويات، يُفتح دون مغادرة الشاشة. ورشة البناء: عدّة جزيئات في المساحة نفسها، ونقاط الارتباط، وتحقّق على عدّة مستويات، والأحماض الأمينية العشرون، والسكّريات والنيوكليوتيدات، والروابط الببتيدية والإسترية والغليكوزيدية والفوسفاتية مع الماء المتحرّر. ملفات التجربة ومكافآت يمكن تعطيلها. تصحيحات: لم يعد يُخلط بين جزيئين لهما الصيغة نفسها، والبحث بالعربية دون أداة التعريف، وخريطة مقروءة في المظهر الفاتح." }],
   ["0.99.28", { fr: "Grande mise à jour. Tableau périodique : nouvelles propriétés (affinité électronique, rayon covalent, énergies d'ionisation successives), module Tendances, comparateur d'éléments avec exports, diagrammes de phases de 11 corps simples, voyage historique et laboratoire de Mendeleïev ; pour chaque valeur, son origine et son niveau de confiance. Atome : protons, neutrons, électrons, orbites et nuages à afficher ou masquer, fiches du proton, du neutron et de l'électron, palettes pour daltoniens et à contraste élevé, deux modèles côte à côte. Bohr et spectres : séries de l'hydrogène comparées aux raies mesurées du NIST, émission et absorption, ions He⁺ et Li²⁺, sauts de l'électron dans l'atome. Voyage dans l'infiniment petit : du grain de sel aux quarks, par étapes ou en zoom continu. Studio enseignant : barre « Ajouter cet écran ». Nouveau Passeport scientifique : des exploits gardés uniquement sur l'appareil, qui récompensent surtout la compréhension, repris dans le carnet à imprimer.",
     en: "A major update. Periodic table: new properties (electron affinity, covalent radius, successive ionisation energies), a Trends module, an element comparer with exports, phase diagrams of 11 elements, a historical journey and Mendeleev's lab; for each value, its origin and confidence level. Atom: protons, neutrons, electrons, orbits and clouds that can be shown or hidden, cards for the proton, neutron and electron, colour-blind and high-contrast palettes, two models side by side. Bohr and spectra: hydrogen series compared with NIST measured lines, emission and absorption, He⁺ and Li²⁺ ions, electron jumps inside the atom. Journey into the very small: from a grain of salt to the quarks, step by step or with a continuous zoom. Teacher studio: an “Add this screen” bar. New Science passport: achievements kept on the device only, mainly rewarding understanding, also in the printable notebook.",
     ar: "تحديث كبير. الجدول الدوري: خصائص جديدة (الألفة الإلكترونية، ونصف القطر التساهمي، وطاقات التأيّن المتتالية)، ووحدة الاتجاهات، ومقارن للعناصر مع التصدير، ومخططات الأطوار لـ 11 عنصرًا، ورحلة تاريخية ومختبر مندلييف؛ ولكل قيمة مصدرها ودرجة الثقة بها. الذرّة: البروتونات والنيوترونات والإلكترونات والمدارات والسحب تُظهَر أو تُخفى، وبطاقات للبروتون والنيوترون والإلكترون، وألوان لمن يعانون عمى الألوان وأخرى عالية التباين، ونموذجان جنبًا إلى جنب. بور والأطياف: سلاسل الهيدروجين مقارنة بالخطوط المقيسة في NIST، والإصدار والامتصاص، وأيونا He⁺ وLi²⁺، وقفزات الإلكترون داخل الذرّة. رحلة في اللامتناهي في الصغر: من حبّة الملح حتى الكواركات، خطوة خطوة أو بتكبير متواصل. استوديو المعلّم: شريط «أضِف هذه الشاشة». جديد: جواز السفر العلمي، إنجازات محفوظة على الجهاز فقط، تكافئ الفهم أساسًا، وتظهر أيضًا في الدفتر القابل للطباعة." }],
@@ -14377,7 +14445,7 @@ function DeepZoom({ lang, init, cur }) {
   useEffect(() => { if (!(init && init.sm)) return; const id = setTimeout(() => { if (smRef.current) smRef.current.scrollIntoView({ block: "start", behavior: "smooth" }); }, 450); return () => clearTimeout(id); }, []);   // après le défilement vers le haut du Labo
   const [i, setI] = useState(startI), [anim, setAnim] = useState(""), [adv, setAdv] = useState(false), [anti, setAnti] = useState(false);
   const go = (j) => { if (j < 0 || j >= levels.length || j === i) return; setAnim(j > i ? "in" : "out"); setTimeout(() => { setI(j); setAnim(j > i ? "in2" : "out2"); setTimeout(() => setAnim(""), 380); }, 320); };
-  useEffect(() => { if (view === "steps" && levels[Math.min(i, levels.length - 1)].k === "quarks") exMark("deep"); }, [i, view, levels]);
+  useEffect(() => { if (view === "steps" && levels[Math.min(i, levels.length - 1)].k === "quarks") { exMark("deep"); cqQ("dz", { lvl: "quarks" }); } }, [i, view, levels]);
   const Lv = levels[Math.min(i, levels.length - 1)], [name, desc] = Lv.k === "proton" && nk === "n" ? T.neutron : [Lv.name, Lv.desc], pv = i ? levels[i - 1] : null, prev = pv && pv.size && Lv.size ? pv.size / Lv.size : 0;
   const fmtR = (x) => { if (x < 10) return (Math.round(x * 10) / 10).toString().replace(".", lang === "en" ? "." : ","); const e = Math.floor(Math.log10(x)), m = Math.round(x / Math.pow(10, e)); return x < 1e5 ? Math.round(x).toLocaleString(lang === "ar" ? "ar" : lang === "en" ? "en" : "fr-FR") : m + " × 10" + String(e).split("").map((c) => SUPDIG[+c]).join(""); };
   const ZT = ZM_TXT[lang] || ZM_TXT.fr;
@@ -16324,6 +16392,30 @@ const MOLLIB = (() => {
     [...G6, ["O", 1.74, 1], ["O", 0, 2], ["O", -1.74, 1], ["O", -1.74, -1], ["C", 0, -2], ["O", 0.87, -2.5],
       ["O", 3.55, 0.81], ["C", 2.6, 1.5], ["C", 2.96, 2.62], ["C", 4.14, 2.62], ["C", 4.5, 1.5], ["C", 2.9, 0.55], ["O", 3.0, -0.45], ["O", 2.4, 3.4], ["O", 4.7, 3.4], ["C", 5.5, 1.3], ["O", 6.2, 2.0]],
     [...G6b, [1, 6], [2, 7], [3, 8], [4, 9], [5, 10], [10, 11], [6, 13], [12, 13], [13, 14], [14, 15], [15, 16], [16, 12], [13, 17], [17, 18], [14, 19], [15, 20], [16, 21], [21, 22]]);
+  // bases azotées (tautomères usuels, neutres), sucres des acides nucléiques et nucléotides 5′-monophosphates (forme acide)
+  // atome 0 de chaque base = azote qui se lie au sucre (N9 des purines, N1 des pyrimidines) ; masses vérifiées par audit/bioaudit.js contre le tableau NA_B
+  const PUR = [["N", 0, 0], ["C", 0.4, 0.9], ["N", 1.4, 0.85], ["C", 1.65, -0.1], ["C", 0.75, -0.6], ["N", 0.75, -1.6], ["C", 1.65, -2.1], ["N", 2.6, -1.6], ["C", 2.6, -0.6]];
+  const PYR = [["N", 0, 0], ["C", 0, -1], ["O", -0.87, -1.5], ["N", 0.87, -1.5], ["C", 1.74, -1]];
+  const BASE = {
+    A: { at: [...PUR, ["N", 3.5, -0.1]], bd: [[0, 1], [1, 2, 2], [2, 3], [3, 4, 2], [4, 0], [4, 5], [5, 6, 2], [6, 7], [7, 8, 2], [8, 3], [8, 9]] },
+    G: { at: [...PUR, ["O", 3.5, -0.1], ["N", 1.65, -3.1]], bd: [[0, 1], [1, 2, 2], [2, 3], [3, 4, 2], [4, 0], [4, 5], [5, 6, 2], [6, 7], [7, 8], [8, 3], [8, 9, 2], [6, 10]] },
+    C: { at: [...PYR, ["N", 2.6, -1.5], ["C", 1.74, 0], ["C", 0.87, 0.5]], bd: [[0, 1], [1, 2, 2], [1, 3], [3, 4, 2], [4, 5], [4, 6], [6, 7, 2], [7, 0]] },
+    U: { at: [...PYR, ["O", 2.6, -1.5], ["C", 1.74, 0], ["C", 0.87, 0.5]], bd: [[0, 1], [1, 2, 2], [1, 3], [3, 4], [4, 5, 2], [4, 6], [6, 7, 2], [7, 0]] },
+    T: { at: [...PYR, ["O", 2.6, -1.5], ["C", 1.74, 0], ["C", 0.87, 0.5], ["C", 2.6, 0.5]], bd: [[0, 1], [1, 2, 2], [1, 3], [3, 4], [4, 5, 2], [4, 6], [6, 7, 2], [7, 0], [6, 8]] },
+  };
+  const BN = { A: ["adénine", "adenine", "الأدينين"], G: ["guanine", "guanine", "الغوانين"], C: ["cytosine", "cytosine", "السيتوزين"], U: ["uracile", "uracil", "اليوراسيل"], T: ["thymine", "thymine", "الثايمين"] };
+  for (const k of "AGCUT") def("base" + k, BN[k][0] + " (base azotée)", BN[k][1] + " (nucleobase)", BN[k][2] + " (قاعدة نيتروجينية)", BASE[k].at, BASE[k].bd);
+  // sucre en furanose : 0 O4′, 1 C1′, 2 C2′, 3 C3′, 4 C4′, 5 C5′, 6 O5′, puis O3′ et (ribose) O2′
+  const SUG = [["O", 0, -1], ["C", 0.95, -0.31], ["C", 0.59, 0.81], ["C", -0.59, 0.81], ["C", -0.95, -0.31], ["C", -1.95, -0.9], ["O", -2.8, -0.4]], SUGb = [[0, 1], [1, 2], [2, 3], [3, 4], [4, 0], [4, 5], [5, 6]];
+  def("ribose", "ribose (forme cyclique, furanose)", "ribose (cyclic furanose form)", "الريبوز (الشكل الحلقي، فورانوز)", [...SUG, ["O", -1.1, 1.7], ["O", 1.1, 1.7], ["O", 1.95, -0.6]], [...SUGb, [3, 7], [2, 8], [1, 9]]);
+  def("deoxyribose", "désoxyribose (forme cyclique, furanose)", "deoxyribose (cyclic furanose form)", "الريبوز منقوص الأكسجين (الشكل الحلقي، فورانوز)", [...SUG, ["O", -1.1, 1.7], ["O", 1.95, -0.6]], [...SUGb, [3, 7], [1, 8]]);
+  const NUC = { A: ["adénosine", "adenosine", "الأدينوزين"], G: ["guanosine", "guanosine", "الغوانوزين"], C: ["cytidine", "cytidine", "السيتيدين"], U: ["uridine", "uridine", "اليوريدين"], T: ["thymidine", "thymidine", "الثايميدين"] };
+  const nmp = (k, deoxy) => { const at = [...SUG, ["P", -3.7, -0.9], ["O", -3.7, -1.9], ["O", -4.6, -0.4], ["O", -4.1, 0.05], ["O", -1.1, 1.7]], bd = [...SUGb, [6, 7], [7, 8, 2], [7, 9], [7, 10], [3, 11]];
+    if (!deoxy) { at.push(["O", 1.1, 1.7]); bd.push([2, 12]); }
+    const b0 = at.length; for (const [el, x, y] of BASE[k].at) at.push([el, x + 1.95, y - 0.6]); for (const [a, b, o] of BASE[k].bd) bd.push(o ? [a + b0, b + b0, o] : [a + b0, b + b0]); bd.push([1, b0]);
+    const d = deoxy ? "d" : "", n = NUC[k];
+    def(d + k.toLowerCase() + "mp", (deoxy ? "désoxy" : "") + n[0] + " monophosphate (" + d + k + "MP, nucléotide)", (deoxy ? "deoxy" : "") + n[1] + " monophosphate (" + d + k + "MP, nucleotide)", n[2] + (deoxy ? " منقوص الأكسجين" : "") + " أحادي الفوسفات (" + d + k + "MP، نيوكليوتيد)", at, bd); };
+  for (const k of "AGCU") nmp(k, false); for (const k of "AGCT") nmp(k, true);
   // remarques affichées avec la molécule reconnue : ce que le dessin ne dit pas
   const note = (id, fr, en, ar) => { L[id].note = [fr, en, ar]; };
   const NOSTEREO = ["La stéréochimie n'est pas représentée : ce dessin a la même constitution que le galactose ou le mannose.", "Stereochemistry is not shown: this drawing has the same constitution as galactose or mannose.", "الكيمياء الفراغية غير ممثّلة: لهذا الرسم البنية نفسها للغالاكتوز أو المانوز."];
@@ -17206,12 +17298,13 @@ const P3_TXT = {
   fr: { multi: "Sélection multiple", all: "Tout sélectionner", none: "Aucune", nSel: "{n} espèce(s) sélectionnée(s)", dupN: "⧉ Dupliquer la sélection", remN: "− Retirer la sélection",
     ports: "Points d'attache libres sur l'atome sélectionné : {n}", portsH: "Points d'attache sur l'atome sélectionné : {n} hydrogène(s) remplaçable(s)", port0: "Aucun point d'attache libre sur cet atome : choisis-en un autre.",
     sub: "✓ Groupe {x} greffé à la place d'un hydrogène de {y}.",
-    bioT: "Liaisons du vivant (mode réaction : condensation)", bioKind: "Liaison à former", pep: "peptidique (–CO–NH–)", est: "ester (–CO–O–)", pde: "phosphodiester",
-    bioA: "Espèce A (apporte –COOH)", bioB: "Espèce B (apporte {g})", gB_pep: "–NH₂ ou –NH–", gB_est: "–OH d'un alcool", gB_gly: "un –OH", bioA_gly: "Espèce A (apporte son –OH anomérique)", gly: "glycosidique (C–O–C)",
+    bioT: "Liaisons du vivant (mode réaction : condensation)", bioKind: "Liaison à former", pep: "peptidique (–CO–NH–)", est: "ester (–CO–O–)",
+    bioA: "Espèce A (apporte –COOH)", bioB: "Espèce B (apporte {g})", gB_pep: "–NH₂ ou –NH–", gB_est: "–OH d'un alcool", gB_gly: "un –OH", gB_pde: "le –OH en 3′ du sucre", bioA_pde: "Espèce A (apporte le –OH de son phosphate)", pde: "phosphodiester (P–O–C)",
+    pdeNote: "Comme dans l'ADN et l'ARN : le phosphate de A se lie au –OH en 3′ du sucre de B. Dans la cellule, cette liaison se forme à partir de nucléotides triphosphates et d'une enzyme ; ici, seul le bilan de la condensation est représenté. Touche un autre –OH pour le choisir.",
+    bioA_gly: "Espèce A (apporte son –OH anomérique)", gly: "glycosidique (C–O–C)",
     glyNote: "Le –OH de B est celui du carbone 4 (liaison 1→4) ou, pour un cétose comme le fructose, celui du carbone anomérique ; pour en choisir un autre, touche ce –OH sur le dessin avant de former la liaison. L'anomérie α/β n'est pas représentée.", bioGo: "Former la liaison (libère H₂O)",
     bioNote: "Deux espèces côte à côte ne réagissent pas d'elles-mêmes : ici, tu demandes explicitement une condensation. Les atomes sont conservés : l'eau libérée reste dans l'espace.",
-    bioSoon: { pde: "à venir : il faut les nucléotides (phosphate, sucre et base) dans la bibliothèque." },
-    bioOk: "✓ Liaison {k} formée : {a} + {b} → {p} + H₂O", bioNo: { noAcid: "L'espèce A n'a pas de groupe –COOH libre.", noAmine: "L'espèce B n'a pas de groupe –NH₂ ou –NH– libre (une amide ne réagit pas ainsi).", noAlcohol: "L'espèce B n'a pas de groupe –OH d'alcool libre.", noAnomeric: "L'espèce A n'est pas un ose cyclique avec un –OH anomérique libre (choisis par exemple le glucose sous forme cyclique).", same: "Choisis deux espèces différentes." },
+    bioOk: "✓ Liaison {k} formée : {a} + {b} → {p} + H₂O", bioNo: { noAcid: "L'espèce A n'a pas de groupe –COOH libre.", noAmine: "L'espèce B n'a pas de groupe –NH₂ ou –NH– libre (une amide ne réagit pas ainsi).", noAlcohol: "L'espèce B n'a pas de groupe –OH d'alcool libre.", noPhosphate: "L'espèce A n'a pas de groupe phosphate avec un –OH libre (choisis par exemple un nucléotide).", noAnomeric: "L'espèce A n'est pas un ose cyclique avec un –OH anomérique libre (choisis par exemple le glucose sous forme cyclique).", same: "Choisis deux espèces différentes." },
     armed: "Groupe {x} prêt : touche sur le dessin l'atome qui le recevra.", armed0: "Groupe {x} prêt : choisis d'abord une molécule dans la bibliothèque, puis touche l'atome qui le recevra.", armedNo: "Annuler",
     vT: "Vérification à plusieurs niveaux (espèce sélectionnée)", v1: "Valence", v2: "Électrons", v3: "Charge", v4: "Octet", v5: "Fragilité", v6: "Identité",
     v1ok: "chaque atome a le bon nombre de liaisons", v1bad: "valence dépassée sur au moins un atome", v1b: "{n} liaison(s) encore libre(s) : construction inachevée",
@@ -17223,12 +17316,13 @@ const P3_TXT = {
   en: { multi: "Multiple selection", all: "Select all", none: "None", nSel: "{n} species selected", dupN: "⧉ Duplicate selection", remN: "− Remove selection",
     ports: "Free attachment points on the selected atom: {n}", portsH: "Attachment points on the selected atom: {n} replaceable hydrogen(s)", port0: "No free attachment point on this atom: choose another one.",
     sub: "✓ Group {x} grafted in place of a hydrogen of {y}.",
-    bioT: "Bonds of life (reaction mode: condensation)", bioKind: "Bond to form", pep: "peptide (–CO–NH–)", est: "ester (–CO–O–)", pde: "phosphodiester",
-    bioA: "Species A (provides –COOH)", bioB: "Species B (provides {g})", gB_pep: "–NH₂ or –NH–", gB_est: "an alcohol –OH", gB_gly: "an –OH", bioA_gly: "Species A (provides its anomeric –OH)", gly: "glycosidic (C–O–C)",
+    bioT: "Bonds of life (reaction mode: condensation)", bioKind: "Bond to form", pep: "peptide (–CO–NH–)", est: "ester (–CO–O–)",
+    bioA: "Species A (provides –COOH)", bioB: "Species B (provides {g})", gB_pep: "–NH₂ or –NH–", gB_est: "an alcohol –OH", gB_gly: "an –OH", gB_pde: "the sugar's 3′ –OH", bioA_pde: "Species A (provides its phosphate –OH)", pde: "phosphodiester (P–O–C)",
+    pdeNote: "As in DNA and RNA: A's phosphate bonds to the 3′ –OH of B's sugar. In the cell, this bond forms from nucleoside triphosphates with an enzyme; here only the overall condensation is shown. Tap another –OH to choose it.",
+    bioA_gly: "Species A (provides its anomeric –OH)", gly: "glycosidic (C–O–C)",
     glyNote: "B's –OH is the one on carbon 4 (1→4 bond) or, for a ketose such as fructose, the anomeric one; to choose another, tap that –OH on the drawing before forming the bond. α/β anomers are not shown.", bioGo: "Form the bond (releases H₂O)",
     bioNote: "Two species side by side do not react on their own: here you explicitly ask for a condensation. Atoms are conserved: the water released stays in the workspace.",
-    bioSoon: { pde: "coming later: it needs nucleotides (phosphate, sugar and base) in the library." },
-    bioOk: "✓ {k} bond formed: {a} + {b} → {p} + H₂O", bioNo: { noAcid: "Species A has no free –COOH group.", noAmine: "Species B has no free –NH₂ or –NH– group (an amide does not react this way).", noAlcohol: "Species B has no free alcohol –OH group.", noAnomeric: "Species A is not a cyclic sugar with a free anomeric –OH (choose for example cyclic glucose).", same: "Choose two different species." },
+    bioOk: "✓ {k} bond formed: {a} + {b} → {p} + H₂O", bioNo: { noAcid: "Species A has no free –COOH group.", noAmine: "Species B has no free –NH₂ or –NH– group (an amide does not react this way).", noAlcohol: "Species B has no free alcohol –OH group.", noPhosphate: "Species A has no phosphate group with a free –OH (choose for example a nucleotide).", noAnomeric: "Species A is not a cyclic sugar with a free anomeric –OH (choose for example cyclic glucose).", same: "Choose two different species." },
     armed: "Group {x} ready: tap the atom on the drawing that will receive it.", armed0: "Group {x} ready: first choose a molecule from the library, then tap the atom that will receive it.", armedNo: "Cancel",
     vT: "Multilevel check (selected species)", v1: "Valence", v2: "Electrons", v3: "Charge", v4: "Octet", v5: "Fragility", v6: "Identity",
     v1ok: "every atom has the right number of bonds", v1bad: "valence exceeded on at least one atom", v1b: "{n} bond(s) still free: construction unfinished",
@@ -17240,12 +17334,13 @@ const P3_TXT = {
   ar: { multi: "تحديد متعدّد", all: "تحديد الكل", none: "لا شيء", nSel: "{n} نوع محدّد", dupN: "⧉ مضاعفة التحديد", remN: "− إزالة التحديد",
     ports: "نقاط الارتباط الحرّة على الذرّة المحدّدة: {n}", portsH: "نقاط الارتباط على الذرّة المحدّدة: {n} هيدروجين قابل للاستبدال", port0: "لا توجد نقطة ارتباط حرّة على هذه الذرّة: اختر ذرّة أخرى.",
     sub: "✓ طُعّمت المجموعة {x} مكان هيدروجين من {y}.",
-    bioT: "روابط الحياة (نمط التفاعل: التكثيف)", bioKind: "الرابطة المراد تكوينها", pep: "ببتيدية (–CO–NH–)", est: "إسترية (–CO–O–)", pde: "فوسفاتية ثنائية الإستر",
-    bioA: "النوع A (يقدّم –COOH)", bioB: "النوع B (يقدّم {g})", gB_pep: "–NH₂ أو –NH–", gB_est: "–OH كحولي", gB_gly: "مجموعة –OH", bioA_gly: "النوع A (يقدّم –OH الأنوميري)", gly: "غليكوزيدية (C–O–C)",
+    bioT: "روابط الحياة (نمط التفاعل: التكثيف)", bioKind: "الرابطة المراد تكوينها", pep: "ببتيدية (–CO–NH–)", est: "إسترية (–CO–O–)",
+    bioA: "النوع A (يقدّم –COOH)", bioB: "النوع B (يقدّم {g})", gB_pep: "–NH₂ أو –NH–", gB_est: "–OH كحولي", gB_gly: "مجموعة –OH", gB_pde: "مجموعة –OH على الكربون ′3 في السكّر", bioA_pde: "النوع A (يقدّم –OH من مجموعة الفوسفات)", pde: "فوسفاتية ثنائية الإستر (P–O–C)",
+    pdeNote: "كما في الحمض النووي الريبي منقوص الأكسجين والحمض النووي الريبي: يرتبط فوسفات A بمجموعة –OH على الكربون ′3 في سكّر B. وفي الخلية تتكوّن هذه الرابطة من نيوكليوتيدات ثلاثية الفوسفات بوجود إنزيم؛ ولا يُمثَّل هنا إلا حصيلة التكثيف. المس –OH آخر لاختياره.",
+    bioA_gly: "النوع A (يقدّم –OH الأنوميري)", gly: "غليكوزيدية (C–O–C)",
     glyNote: "مجموعة –OH في B هي التي على الكربون 4 (رابطة 1←4)، أو التي على الكربون الأنوميري في سكّر كيتوني مثل الفركتوز؛ ولاختيار غيرها، المسها على الرسم قبل تكوين الرابطة. والأنوميرية α/β غير ممثّلة.", bioGo: "تكوين الرابطة (يتحرّر H₂O)",
     bioNote: "النوعان المتجاوران لا يتفاعلان من تلقاء نفسيهما: هنا تطلب صراحةً تكثيفًا. والذرّات محفوظة: الماء المتحرّر يبقى في مساحة العمل.",
-    bioSoon: { pde: "لاحقًا: تلزم النيوكليوتيدات (فوسفات وسكّر وقاعدة) في المكتبة." },
-    bioOk: "✓ تكوّنت الرابطة {k}: {a} + {b} ← {p} + H₂O", bioNo: { noAcid: "النوع A لا يملك مجموعة –COOH حرّة.", noAmine: "النوع B لا يملك مجموعة –NH₂ أو –NH– حرّة (الأميد لا يتفاعل هكذا).", noAlcohol: "النوع B لا يملك مجموعة –OH كحولية حرّة.", noAnomeric: "النوع A ليس سكّرًا حلقيًّا ذا –OH أنوميري حرّ (اختر مثلًا الغلوكوز بشكله الحلقي).", same: "اختر نوعين مختلفين." },
+    bioOk: "✓ تكوّنت الرابطة {k}: {a} + {b} ← {p} + H₂O", bioNo: { noAcid: "النوع A لا يملك مجموعة –COOH حرّة.", noAmine: "النوع B لا يملك مجموعة –NH₂ أو –NH– حرّة (الأميد لا يتفاعل هكذا).", noAlcohol: "النوع B لا يملك مجموعة –OH كحولية حرّة.", noPhosphate: "النوع A لا يملك مجموعة فوسفات ذات –OH حرّ (اختر مثلًا نيوكليوتيدًا).", noAnomeric: "النوع A ليس سكّرًا حلقيًّا ذا –OH أنوميري حرّ (اختر مثلًا الغلوكوز بشكله الحلقي).", same: "اختر نوعين مختلفين." },
     armed: "المجموعة {x} جاهزة: المس على الرسم الذرّة التي ستستقبلها.", armed0: "المجموعة {x} جاهزة: اختر أوّلًا جزيئًا من المكتبة، ثم المس الذرّة التي ستستقبلها.", armedNo: "إلغاء",
     vT: "تحقّق على عدّة مستويات (النوع المحدّد)", v1: "التكافؤ", v2: "الإلكترونات", v3: "الشحنة", v4: "الثمانية", v5: "الهشاشة", v6: "الهوية",
     v1ok: "لكل ذرّة العدد الصحيح من الروابط", v1bad: "تجاوز التكافؤ في ذرّة واحدة على الأقل", v1b: "{n} رابطة ما زالت حرّة: البناء غير مكتمل",
@@ -17278,7 +17373,28 @@ function molSugarRing(m, comp) {
     for (const dir of [1, -1]) { const c1 = ord[(n + dir) % n]; if (molOH(m, c1) !== null) { const walk = []; for (let t = 1; t < n; t++) walk.push(ord[(n + dir * t) % n]); return { o, c1, walk }; } } }
   return null;
 }
+// –OH choisi en touchant le dessin : l'oxygène lui-même, ou le carbone qui le porte
+const molPickedOH = (m, cb, pick) => { if (pick === null || pick === undefined || !cb.includes(pick) || !m.atoms[pick]) return null;
+  if (m.atoms[pick].el === "O") { const h = molHeavyNb(m, pick); return h.length === 1 && molOH(m, h[0].j) === pick ? pick : null; } return molOH(m, pick); };
+// –OH en 3′ d'un furanose (nucléotide, nucléoside) : C4′ = carbone du cycle voisin de O4′ qui porte C5′ ; C3′ = son autre voisin dans le cycle
+function mol3OH(m, comp) {
+  const inC = new Set(comp);
+  for (const r of molRings(m)) { if (r.length !== 5 || !r.every((i) => inC.has(i))) continue; const os = r.filter((i) => m.atoms[i].el === "O"); if (os.length !== 1) continue;
+    const o = os[0], ring = new Set(r), c4 = molNb(m, o).map((x) => x.j).find((j) => ring.has(j) && molHeavyNb(m, j).some((y) => !ring.has(y.j) && m.atoms[y.j].el === "C"));
+    if (c4 === undefined) continue; const c3 = molNb(m, c4).map((x) => x.j).find((j) => ring.has(j) && j !== o); if (c3 !== undefined && molOH(m, c3) !== null) return molOH(m, c3); }
+  return null;
+}
 function molCondenseSites(m, ca, cb, kind, pickB) {
+  if (kind === "pde") {
+    // A : un –OH de phosphate (P lié à =O et à –OH) ; B : le –OH en 3′ du sucre (ou celui que l'on touche)
+    let acid = null; for (const p of ca) { if (m.atoms[p].el !== "P") continue; const nb = molNb(m, p);
+      const oh = nb.find((y) => y.o === 1 && m.atoms[y.j].el === "O" && !m.atoms[y.j].q && molHeavyNb(m, y.j).length === 1 && molHcount(m, y.j) === 1);
+      if (oh && nb.some((y) => y.o === 2 && m.atoms[y.j].el === "O")) { acid = [p, oh.j]; break; } }
+    if (!acid) return { why: "noPhosphate" };
+    const ob = molPickedOH(m, cb, pickB) ?? mol3OH(m, cb) ?? cb.find((i) => m.atoms[i].el === "O" && molHeavyNb(m, i).length === 1 && molOH(m, molHeavyNb(m, i)[0].j) === i && m.atoms[molHeavyNb(m, i)[0].j].el === "C" && !molNb(m, molHeavyNb(m, i)[0].j).some((y) => y.o === 2)) ?? null;
+    if (ob === null) return { why: "noAlcohol" };
+    return { acid, nuc: ob };
+  }
   if (kind === "gly") {
     const ra = molSugarRing(m, ca); if (!ra) return { why: "noAnomeric" };
     let ob = null;
@@ -17392,7 +17508,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const doBio = () => { const A = comps.find((c) => c[0] === bioA), B = comps.find((c) => c[0] === bioB);
     if (!A || !B || A === B) { say(PT.bioNo.same); return; }
     const r = molCondense(m, A, B, bioK, anchor); if (!r.m) { say(PT.bioNo[r.why] || PT.bioNo.same); return; }
-    const na = spName(A), nb = spName(B); setM(r.m); setBioA(null); setBioB(null);
+    const na = spName(A), nb = spName(B); setM(r.m); setBioA(null); setBioB(null); cqQ("bio", { kind: bioK });
     // la nouvelle espèce : celle qui contient l'ancien carbone du carboxyle (indices décalés par les suppressions : on reprend la plus grande espèce non-eau)
     const cs = molComponents(r.m).filter((c) => !(c.length <= 3 && c.every((i) => ["O", "H"].includes(r.m.atoms[i].el)))), big = cs.sort((p, q) => q.length - p.length)[0];
     setAnchor(big ? big[0] : null); say(PT.bioOk.replace("{k}", PT[bioK].split(" ")[0]).replace("{a}", na).replace("{b}", nb).replace("{p}", big ? molFormula(molSub(r.m, big)) : "?")); };
@@ -17428,6 +17544,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const mF = useMemo(() => (multi ? molSub(m, comps[fi]) : m), [m, fi, multi]);
   const mA = multi ? molNorm(mF) || mF : mn || m;
   const nFreeF = mF.free ? mF.atoms.reduce((s, _, i) => s + molFreeV(mF, i), 0) : 0;
+  useEffect(() => { if (comps.length >= 3) cqQ("ws3"); }, [comps.length]);
   const building = m.free && mF.atoms.length > 0 && nFreeF > 0;   // l'espèce sélectionnée est encore en construction (les autres peuvent être finies)
   const overF = mF.atoms.some((_, i) => molOver(mF, i));
   // points d'attache de l'atome sélectionné : liaisons libres, ou hydrogènes remplaçables par un groupe
@@ -17436,7 +17553,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const selComps = multiSel ? comps.filter((c) => msel.includes(c[0])) : [];
   const toggleSp = (c) => setMsel((a) => (a.includes(c[0]) ? a.filter((x) => x !== c[0]) : [...a, c[0]]));
   const dupMany = () => { let w = m, k = 0; for (const c of selComps) { const r = molDuplicate(w, c); if (r.refused) { say(WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", selComps.length - k)); break; } w = r.m; k++; }
-    if (k) { setM(w); setMsel([]); say(WT.dupd); } };
+    if (k) { setM(w); setMsel([]); say(WT.dupd); cqQ("dup"); } };
   const remMany = () => { const idx = selComps.flat(); if (!idx.length) return; setM(molRemove(m, idx)); setAnchor(null); setMsel([]); say(WT.remd); };
   const inv = useMemo(() => molInventory(m, (sub) => molKey(sub) + "|" + molKey2(sub)).map((g) => { const bld = g.sub.free && molNorm(g.sub) === null, f = g.sub.atoms.length && !bld ? molFind(g.sub) : null;
     return { ...g, bld, name: f ? f.n[lang] || f.n.fr : null, f: (f && f.f) || molFormula(g.sub) }; }), [m, lang]);
@@ -17446,7 +17563,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
     setM(r.m); setAnchor(r.added[0]); const nm = MOLLIB[id].n[lang] || MOLLIB[id].n.fr;
     say(r.refused ? WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", r.refused) : WT.added.replace("{n}", nIns - r.refused).replace("{x}", nm));
   };
-  const dupSel = () => { const r = molDuplicate(m, comps[fi]); if (r.refused) { say(WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", r.refused)); return; } setM(r.m); setAnchor(r.added[0]); say(WT.dupd); };
+  const dupSel = () => { const r = molDuplicate(m, comps[fi]); if (r.refused) { say(WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", r.refused)); return; } setM(r.m); setAnchor(r.added[0]); say(WT.dupd); cqQ("dup"); };
   const remSel = () => { setM(molRemove(m, comps[fi])); setAnchor(null); say(WT.remd); };
   const nFree = m.free ? m.atoms.reduce((s, _, i) => s + molFreeV(m, i), 0) : 0;
   const found = useMemo(() => (mF.atoms.length && !building ? molFind(mF) : null), [mF, building]);
@@ -17455,6 +17572,9 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const geo = useMemo(() => molGeometry(m), [m]);
   const dbe = molDBE(mA);
   const flags = useMemo(() => (building ? [] : molFlags(mA)), [mA, building]);
+  // mission « Bâtisseur » : une molécule répertoriée qui passe tous les niveaux de vérification
+  useEffect(() => { if (!found || building || mF.atoms.some((_, i) => molOver(mF, i))) return; const v = molValidate(mF, found, flags, PT);
+    if (v.length === 6 && v.every(([, st]) => st === "ok" || st === "info")) cqQ("valid"); }, [found, flags, mF]);
   const setMode = (fr) => {   // bascule entre hydrogènes automatiques et « je place chaque atome », sans changer la molécule
     if (fr === !!m.free) return;
     const n = molClone(m);
@@ -17558,11 +17678,11 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
         {multi && <p className="cq-nrg-src">{WT.note}</p>}</div>}
       {multi && <details className="cq-mol-bio"><summary>⚗ {PT.bioT}</summary>
         <div className="cq-rx-row" role="radiogroup" aria-label={PT.bioKind}><span className="cq-orb-lab">{PT.bioKind}</span>
-          {["pep", "est", "gly"].map((k) => <button key={k} type="button" role="radio" aria-checked={bioK === k} className={"cq-orb-btn" + (bioK === k ? " on" : "")} onClick={() => setBioK(k)}>{PT[k]}</button>)}
-          {["pde"].map((k) => <button key={k} type="button" className="cq-orb-btn" disabled title={PT.bioSoon[k]}>{PT[k]}</button>)}</div>
-        <p className="cq-nrg-src">{PT.pde} · {PT.bioSoon.pde}</p>
+          {["pep", "est", "gly", "pde"].map((k) => <button key={k} type="button" role="radio" aria-checked={bioK === k} className={"cq-orb-btn" + (bioK === k ? " on" : "")} onClick={() => setBioK(k)}>{PT[k]}</button>)}
+          </div>
         {bioK === "gly" && <p className="cq-nrg-src">{PT.glyNote}</p>}
-        {[["A", bioK === "gly" ? PT.bioA_gly : PT.bioA, bioA, setBioA], ["B", PT.bioB.replace("{g}", PT["gB_" + bioK]), bioB, setBioB]].map(([k, lab, v, set]) => <div key={k} className="cq-rx-row cq-bio-pick" role="radiogroup" aria-label={lab}>
+        {bioK === "pde" && <p className="cq-nrg-src">{PT.pdeNote}</p>}
+        {[["A", bioK === "gly" ? PT.bioA_gly : bioK === "pde" ? PT.bioA_pde : PT.bioA, bioA, setBioA], ["B", PT.bioB.replace("{g}", PT["gB_" + bioK]), bioB, setBioB]].map(([k, lab, v, set]) => <div key={k} className="cq-rx-row cq-bio-pick" role="radiogroup" aria-label={lab}>
           <span className="cq-orb-lab">{lab}</span>{comps.map((c, i) => <button key={c[0]} type="button" role="radio" aria-checked={v === c[0]} className={"cq-link-chip" + (v === c[0] ? " on" : "")} onClick={() => set(c[0])}>{i + 1}. {spName(c)}</button>)}</div>)}
         <button type="button" className="cq-lab-go" disabled={bioA === null || bioB === null} onClick={doBio}>{PT.bioGo}</button>
         <p className="cq-nrg-src">{PT.bioNote}</p></details>}
@@ -17917,7 +18037,7 @@ export default function ChemistryQuest() {
       setNeutrons(A - Z);
       setIon({ z: Z, q: 0 });
     }
-    setVisited((s) => { const n = new Set(s); n.add(Z); return n; });
+    setVisited((s) => { const n = new Set(s); n.add(Z); return n; }); cqQ("visit");
   }, [Z, A]);
 
   // Mémoire locale : langue et exploration survivent à la fermeture (silencieux si le stockage est bloqué)
@@ -18145,6 +18265,7 @@ export default function ChemistryQuest() {
       {pfOpen && <ProfilePanel lang={lang} onClose={() => setPfOpen(false)} onClass={() => { if (!classView) toggleClass(); }} onStudio={() => setStOpen(true)} />}
       {exOpen && <PassportPanel lang={lang} onClose={() => setExOpen(false)} onNav={(t) => { setExOpen(false); if (t.model) { LAST_MODEL.v = t.model; go(t); setTimeout(() => { try { window.dispatchEvent(new CustomEvent("cq:model", { detail: t.model })); } catch (e) {} }, 60); } else go(t); }} />}
       {!play && !classView && <ExToast lang={lang} onOpen={() => setExOpen(true)} />}
+      {!play && !classView && <QuestToast lang={lang} />}
       {lxOpen && <LexiconPanel key={lxOpen.k} lang={lang} L3T={(l) => I18N[l] || I18N.fr} init={lxOpen.id} onClose={() => setLxOpen(null)} onNav={(t) => { setLxOpen(null); go(t); }} />}
       {srOpen && <SearchPanel lang={lang} L3T={(l) => I18N[l] || I18N.fr} onClose={() => setSrOpen(false)} onNav={(t) => { setSrOpen(false); go(t); }}
         onTool={(id) => { setSrOpen(false); if (id === "profile") setPfOpen(true); else if (id === "passport") setExOpen(true); else if (id === "backup") setBkOpen(true); else if (id === "share") openPanel("share"); else if (id === "studio") setStOpen(true);
@@ -19524,6 +19645,11 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-ex-card{max-width:560px;}
 .cq-pf-card{max-width:560px;}.cq-pf-list{display:grid;gap:8px;margin:10px 0;}.cq-pf-opt{display:grid;gap:2px;text-align:start;padding:10px 12px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff08;color:inherit;font:inherit;cursor:pointer;min-height:44px;}
 .cq-pf-opt.on{border-color:#E8C778;background:#E8C77818;}.cq-pf-opt:disabled{opacity:.55;cursor:default;}.cq-pf-opt span{font-size:.9em;opacity:.85;}.cq-pf-rw{margin-top:6px;}
+.cq-qs{margin:10px 0;}.cq-qs-day{border:1px solid #E8C77866;border-radius:12px;padding:8px 10px;margin:8px 0;display:grid;gap:4px;}
+.cq-qs-m{border:1px solid #ffffff1f;border-radius:12px;padding:8px 10px;margin:8px 0;}.cq-qs-m.ok{border-color:#5fd39b88;}.cq-qs-m p{margin:2px 0;}
+.cq-qs-m ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;}.cq-qs-m li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:.94em;}.cq-qs-m li.ok{opacity:.8;}.cq-qs-ic{flex:none;width:1.1em;}.cq-qs-m li.ok .cq-qs-ic{color:#5fd39b;}
+.cq-qs-lb{flex:1 1 12em;min-width:0;}
+.cq-qs-toast{bottom:84px;}
 .cq-pf-gems{border:1px dashed #E8C778;border-radius:12px;padding:8px 10px;margin:8px 0;}
 .cq-ws-species{border:1px solid #ffffff1f;border-radius:12px;padding:8px 10px;margin:6px 0;}
 .cq-ws-species .cq-link-chip.on{border-color:#E8C778;background:#ffffff12;}
