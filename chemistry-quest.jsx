@@ -4175,9 +4175,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "168";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "169";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.30-dev.3";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.30-dev.4";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -8871,8 +8871,12 @@ function LexLink({ id, lang, children }) {
   return <button type="button" className="cq-lex-link" onClick={(e) => { e.stopPropagation(); cqLex(id); }} title={T.see + " : " + ficheTerm(f, lang)} aria-label={T.see + " : " + ficheTerm(f, lang)}>{children || ficheTerm(f, lang)}<span aria-hidden="true"> 📖</span></button>;
 }
 // texte arabe : chaque passage en écriture latine (formule, symbole, unité) est isolé, pour garder son ordre de lecture
-const LX_LTR = /([A-Za-z0-9(\[ᴬ¹²³⁰-⁹][A-Za-z0-9_()\[\]=+\-−×/·.,'⁰-⁹₀-₉⁺⁻²³¹ᴬ ]*[A-Za-z0-9)\]⁰-⁹₀-₉⁺⁻²³¹])/g;
-const lxBidi = (t, lang) => (lang !== "ar" ? t : t.split(LX_LTR).map((x, i) => (i % 2 ? <bdi key={i} dir="ltr">{x}</bdi> : x)));
+const LX_LTR = /([A-Za-z0-9(\[ᴬ¹²³⁰-⁹][A-Za-z0-9_()\[\]=+\-−×/·.,'⁰-⁹₀-₉⁺⁻²³¹ᴬₐ-ₜ→ ]*[A-Za-z0-9)\]⁰-⁹₀-₉⁺⁻²³¹ₐ-ₜ])/g;
+// une parenthèse ouverte dans le texte arabe et fermée dans une formule (ou l'inverse) reste hors de l'isolement LTR, pour être tournée correctement
+const lxSplitRun = (x) => { const st = [], cut = new Set(); [...x].forEach((c, i) => { if (c === "(" || c === "[") st.push(i); else if (c === ")" || c === "]") { if (st.length) st.pop(); else cut.add(i); } }); st.forEach((i) => cut.add(i));
+  if (!cut.size) return [[1, x]]; const out = []; let cur = ""; const push = () => { const m = cur.match(/^(\s*)([\s\S]*?)(\s*)$/); if (m[1]) out.push([0, m[1]]); if (m[2]) out.push([1, m[2]]); if (m[3]) out.push([0, m[3]]); cur = ""; };
+  [...x].forEach((c, i) => { if (cut.has(i)) { push(); out.push([0, c]); } else cur += c; }); push(); return out; };
+const lxBidi = (t, lang) => (lang !== "ar" ? t : t.split(LX_LTR).flatMap((x, i) => (i % 2 ? lxSplitRun(x).map(([l, y], j) => (l ? <bdi key={i + "-" + j} dir="ltr">{y}</bdi> : y)) : [x])));
 const lxNav = (a) => (a === "explore" ? { space: "explore" } : a === "mol" ? { space: "mol" } : a.startsWith("labo:") ? { space: "labo", lab: { which: a.slice(5) } } : { space: "labo", lab: { which: "chem", chem: a.slice(5) } });
 function LexiconPanel({ lang, L3T, init, onClose, onNav }) {
   const T = LX_TXT[lang] || LX_TXT.fr, L = L3T(lang), inp = useRef(null);

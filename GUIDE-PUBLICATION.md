@@ -1689,3 +1689,8 @@ Note : Wikipédia en arabe n'est pas toujours cohérente d'un article à l'autre
 ## Dictionnaire : niveau Collège (version 0.99.30-dev.2)
 
 - Les 60 fiches ont maintenant un niveau Collège en français, anglais et arabe, entre Découverte et Lycée : vocabulaire exact, phrases courtes, un exemple concret (souvent du quotidien : eau salée, mil, niébé, bouteille de gaz). Chaque fiche passe en version 0.2.0, avec une ligne d'historique. Restent à rédiger : Université, Enseignant, Exploration avancée.
+
+## Dictionnaire : niveau Enseignant (version 0.99.30-dev.3)
+
+- Les 60 fiches ont un niveau Enseignant en trois lignes : **erreur fréquente** des élèves, **question** pour vérifier la compréhension, **activité de classe** avec du matériel courant et sans danger (vinaigre, bicarbonate, chou rouge, sel, sucre, bougie sous surveillance). Aucune manipulation d'acide ou de base concentrés n'est proposée. Fiches en version 0.3.0.
+- Restent à rédiger : Université et Exploration avancée.
