@@ -10,7 +10,7 @@ import { EA, EA_S, RCOV } from "./data/extended.js";
 import { H_STRONG } from "./data/hlines.js";
 import { HE2_STRONG } from "./data/helines.js";   // raies fortes de He⁺ (NIST, vérifiées le 8 décembre 2026)   // raies fortes de l'hydrogène, toutes séries (NIST, vérifiées le 8 décembre 2026)
 import { PHASE } from "./data/phase.js";   // points triples et critiques (vérifiés le 8 décembre 2026)   // affinité électronique, rayon covalent (vérifiés le 8 décembre 2026)   // fiche de métadonnées par valeur (origine, confiance, conditions, source, historique)   // données des éléments et leur statut (mesuré, estimé, prédit, modèle)
-import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking, staticScene, lerpScene, ATOM_PALETTES, PALETTE_ORDER, MP_U, MN_U, ME_U, MP_MEV, MN_MEV, ME_MEV, hydrogenLines, matchMeasured, seriesLimit, seriesName, quantumFit, levelPopulationRatio, NUC_MASS_ME, photonWavelength, SALT_ZOOM, ZOOM_SRC, ZOOM_EXP_MIN, ZOOM_EXP_MAX, fitRatio, landmarksAt, focusLandmark, siLength, camOf, camVB, camZoom, camPan, camScreenToSvg, camUnitsPerPx, camLevel, PROFILES, profileOf, rewardsOn, gemsOn, gemsFrom, camFit, pathBox, pathMainBox, buildIndex, normText, ficheText, ficheTerm, availableLevels, loc as keLoc, ficheSearchEntries, KE_LEVELS, search as kSearch, findMentions, molComponents, molComponentOf, molSub, molRemove, molMerge, molDuplicate, molInventory, MOL_MAX_ATOMS, parseFormulaAll, hillOf, exploitMetrics, computeExploits, exploitUpdate, EXPLOIT_FAMS } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
+import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking, staticScene, lerpScene, ATOM_PALETTES, PALETTE_ORDER, MP_U, MN_U, ME_U, MP_MEV, MN_MEV, ME_MEV, hydrogenLines, matchMeasured, seriesLimit, seriesName, quantumFit, levelPopulationRatio, NUC_MASS_ME, photonWavelength, SALT_ZOOM, ZOOM_SRC, ZOOM_EXP_MIN, ZOOM_EXP_MAX, fitRatio, landmarksAt, focusLandmark, siLength, camOf, camVB, camZoom, camPan, camScreenToSvg, camUnitsPerPx, camLevel, QUEST, QUEST_STEPS, questApply, questEmpty, missionsDone, dailyStep, PROFILES, profileOf, rewardsOn, gemsOn, gemsFrom, camFit, pathBox, pathMainBox, buildIndex, normText, ficheText, ficheTerm, availableLevels, loc as keLoc, ficheSearchEntries, KE_LEVELS, search as kSearch, findMentions, molComponents, molComponentOf, molSub, molRemove, molMerge, molDuplicate, molInventory, MOL_MAX_ATOMS, parseFormulaAll, hillOf, exploitMetrics, computeExploits, exploitUpdate, EXPLOIT_FAMS } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
 
 /* =========================================================================
    CHEMISTRY QUEST — Le Constructeur d'Atomes (Module 1 · Royaume de la Matière)
@@ -4175,9 +4175,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "165";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "171";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.29";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.30";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -8871,23 +8871,28 @@ function LexLink({ id, lang, children }) {
   return <button type="button" className="cq-lex-link" onClick={(e) => { e.stopPropagation(); cqLex(id); }} title={T.see + " : " + ficheTerm(f, lang)} aria-label={T.see + " : " + ficheTerm(f, lang)}>{children || ficheTerm(f, lang)}<span aria-hidden="true"> 📖</span></button>;
 }
 // texte arabe : chaque passage en écriture latine (formule, symbole, unité) est isolé, pour garder son ordre de lecture
-const LX_LTR = /([A-Za-z0-9(\[][A-Za-z0-9_()\[\]=+\-−×/·.,'⁰-⁹₀-₉⁺⁻²³¹ᴬ ]*[A-Za-z0-9)\]⁰-⁹₀-₉⁺⁻²³¹])/g;
-const lxBidi = (t, lang) => (lang !== "ar" ? t : t.split(LX_LTR).map((x, i) => (i % 2 ? <bdi key={i} dir="ltr">{x}</bdi> : x)));
+const LX_LTR = /([A-Za-z0-9(\[ᴬ¹²³⁰-⁹][A-Za-z0-9_()\[\]=+\-−×/·.,'⁰-⁹₀-₉⁺⁻²³¹ᴬₐ-ₜ→ ]*[A-Za-z0-9)\]⁰-⁹₀-₉⁺⁻²³¹ₐ-ₜ])/g;
+// une parenthèse ouverte dans le texte arabe et fermée dans une formule (ou l'inverse) reste hors de l'isolement LTR, pour être tournée correctement
+const lxSplitRun = (x) => { const st = [], cut = new Set(); [...x].forEach((c, i) => { if (c === "(" || c === "[") st.push(i); else if (c === ")" || c === "]") { if (st.length) st.pop(); else cut.add(i); } }); st.forEach((i) => cut.add(i));
+  if (!cut.size) return [[1, x]]; const out = []; let cur = ""; const push = () => { const m = cur.match(/^(\s*)([\s\S]*?)(\s*)$/); if (m[1]) out.push([0, m[1]]); if (m[2]) out.push([1, m[2]]); if (m[3]) out.push([0, m[3]]); cur = ""; };
+  [...x].forEach((c, i) => { if (cut.has(i)) { push(); out.push([0, c]); } else cur += c; }); push(); return out; };
+const lxBidi = (t, lang) => (lang !== "ar" ? t : t.split(LX_LTR).flatMap((x, i) => (i % 2 ? lxSplitRun(x).map(([l, y], j) => (l ? <bdi key={i + "-" + j} dir="ltr">{y}</bdi> : y)) : [x])));
 const lxNav = (a) => (a === "explore" ? { space: "explore" } : a === "mol" ? { space: "mol" } : a.startsWith("labo:") ? { space: "labo", lab: { which: a.slice(5) } } : { space: "labo", lab: { which: "chem", chem: a.slice(5) } });
 function LexiconPanel({ lang, L3T, init, onClose, onNav }) {
   const T = LX_TXT[lang] || LX_TXT.fr, L = L3T(lang), inp = useRef(null);
   const [stack, setStack] = useState(init ? [init] : []), [q, setQ] = useState("");
   const [lv, setLv] = useState(() => { try { const v = localStorage.getItem(LX_LEVEL_KEY); return KE_LEVELS.includes(v) ? v : "decouverte"; } catch (e) { return "decouverte"; } });
-  const pickLv = (v) => { setLv(v); try { localStorage.setItem(LX_LEVEL_KEY, v); } catch (e) {} };
+  const pickLv = (v) => { setLv(v); cqQ("lexlv", { v }); try { localStorage.setItem(LX_LEVEL_KEY, v); } catch (e) {} };
   const ix = useMemo(() => buildIndex(ficheSearchEntries(KNOW)), []);
   const cur = stack.length ? LX_BY_ID.get(stack[stack.length - 1]) : null;
   const open = (id) => { if (LX_BY_ID.has(id)) setStack((s) => [...s, id]); };
+  useEffect(() => { if (cur) cqQ("lex", { fiche: cur.id }); }, [cur && cur.id]);
   useEffect(() => { const k = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
   useEffect(() => { if (!cur) setTimeout(() => inp.current && inp.current.focus(), 30); }, [cur]);
   const list = useMemo(() => (q.trim() ? kSearch(ix, q, lang, { limit: 60 }).map((r) => LX_BY_ID.get(r.e.id)).filter(Boolean) : KNOW.fiches), [q, lang]);
   const doms = [...new Set(list.map((f) => f.domain))];
   const atLab = (a) => a === "explore" ? "⚛ " + L.explore : a === "mol" ? "⬡ " + L.spBuild : a.startsWith("labo:") ? labTitleOf(L, lang, a.slice(5)) : chemLabLabels(L, lang)[a.slice(5)] || a;
-  const chip = (id) => { const f = LX_BY_ID.get(id); return f ? <button key={id} type="button" className="cq-link-chip" onClick={() => open(id)}>{ficheTerm(f, lang)}</button> : null; };
+  const chip = (id) => { const f = LX_BY_ID.get(id); return f ? <button key={id} type="button" className="cq-link-chip" onClick={() => { if (cur) cqQ("lexrel"); open(id); }}>{ficheTerm(f, lang)}</button> : null; };
   let body;
   if (cur) {
     const t = ficheText(cur, lang, lv), av = availableLevels(cur, lang), syn = (cur.synonyms && cur.synonyms[lang]) || [];
@@ -8897,7 +8902,8 @@ function LexiconPanel({ lang, L3T, init, onClose, onNav }) {
       <div className="cq-rx-row cq-lx-lv" role="radiogroup" aria-label={T.level}>{KE_LEVELS.map((k) => { const has = av.includes(k);
         return <button key={k} type="button" role="radio" aria-checked={lv === k} className={"cq-orb-btn" + (lv === k ? " on" : "") + (has ? "" : " cq-lx-empty")} onClick={() => pickLv(k)} title={has ? T.lv[k] : T.lv[k] + " — " + T.notYet}>{T.lv[k]}{has ? "" : " ·"}</button>; })}</div>
       {t && (t.langFallback || t.levelFallback) && <p className="cq-lx-fb">{t.langFallback ? T.fbLang.replace("{l}", LX_LANG[t.lang]) : T.fbLevel.replace("{l}", T.lv[t.level])}</p>}
-      {t && <p className="cq-lx-text" dir={t.lang === "ar" ? "rtl" : "ltr"} lang={t.lang}>{lxBidi(t.text, t.lang)}</p>}
+      {t && <p className="cq-lx-text" dir={t.lang === "ar" ? "rtl" : "ltr"} lang={t.lang}>{t.text.split("\n").map((ln, k, all) => { const m = all.length > 1 && t.level === "enseignant" ? ln.match(/^([^:：]{2,40}?\s?:)\s(.*)$/) : null;   // niveau Enseignant : « Erreur fréquente : », « Question : », « En classe : » en gras
+        return <span key={k} className="cq-lx-line">{m ? <><b>{m[1]}</b> {lxBidi(m[2], t.lang)}</> : lxBidi(ln, t.lang)}</span>; })}</p>}
       {(cur.prerequisites || []).length > 0 && <><p className="cq-orb-lab">{T.pre}</p><div className="cq-rx-row">{cur.prerequisites.map(chip)}</div></>}
       {(cur.related || []).length > 0 && <><p className="cq-orb-lab">{T.rel}</p><div className="cq-rx-row">{cur.related.map(chip)}</div></>}
       {(cur.ateliers || []).length > 0 && <><p className="cq-orb-lab">{T.go}</p><div className="cq-rx-row">{cur.ateliers.map((a) => <button key={a} type="button" className="cq-link-chip" onClick={() => onNav(lxNav(a))}>{atLab(a)} →</button>)}</div></>}
@@ -9076,7 +9082,13 @@ const exIds = (lang) => ({ balmer: EX_BALMER, labAtom: LAB.map((a) => a.id), lab
   paths: Object.fromEntries(Object.values(PATHS).map((p) => [p.key, p.steps.map((s) => s.k)])) });
 const exGet = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { return null; } };
 /* ===================== Profils d'expérience et récompenses facultatives (option D) ===================== */
-const PF_KEY = "cq:profile", RW_KEY = "cq:rewards";
+const PF_KEY = "cq:profile", RW_KEY = "cq:rewards", QS_KEY = "cq:quest";
+// action scientifique réelle signalée aux missions (voir engines/quest.js) ; enregistrée sur l'appareil, même hors mode Quest
+const qsGet = () => { try { const v = JSON.parse(localStorage.getItem(QS_KEY) || "null"); return v && v.done ? v : questEmpty(); } catch (e) { return questEmpty(); } };
+const cqQ = (k, d) => { try { const s0 = qsGet(), r = questApply(s0, { k, ...(d || {}) });
+  // on enregistre aussi les fiches lues (elles comptent pour l'étape « trois notions »), même quand aucune étape ne se coche
+  if (r.newly.length || r.state.lex.length !== s0.lex.length) localStorage.setItem(QS_KEY, JSON.stringify(r.state));
+  if (r.newly.length) window.dispatchEvent(new CustomEvent("cq:quest", { detail: r })); } catch (e) {} };
 const pfGet = (k) => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const pfNow = () => { const p = profileOf(pfGet(PF_KEY)), r = pfGet(RW_KEY); return { profile: p, rewards: rewardsOn(p, r), gems: gemsOn(p, r) }; };
 const pfSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} try { window.dispatchEvent(new CustomEvent("cq:profile")); } catch (e) {} };
@@ -9084,29 +9096,84 @@ function usePf() { const [v, setV] = useState(pfNow); useEffect(() => { const h 
 const PF_TXT = {
   fr: { btn: "Profil", title: "Profil d'expérience", intro: "Le même contenu scientifique pour tous ; seuls la présentation et les éléments ludiques changent. Tout reste sur cet appareil.",
     p: { science: ["🔬 Scientifique", "Interface sobre : recherche, expériences et outils, sans message de récompense."], pedago: ["🎓 Pédagogique", "Progression, exercices, passeport scientifique et messages discrets de palier."],
-      quest: ["💎 Quest", "En plus : des gemmes de savoir, une par palier de compréhension atteint, rangées dans ta collection."], teacher: ["🧑‍🏫 Enseignant", "Récompenses désactivées par défaut, accès direct aux outils de classe."],
+      quest: ["💎 Quest", "En plus : des missions, un défi du jour facultatif et des gemmes de savoir (une par palier atteint et par mission terminée)."], teacher: ["🧑‍🏫 Enseignant", "Récompenses désactivées par défaut, accès direct aux outils de classe."],
       immersive: ["🎮 Immersive", "Chemistry Quest Immersive sera une application à part, en préparation : rien à choisir ici pour l'instant."] },
     rw: "Récompenses facultatives (messages de palier, passeport, gemmes)", rwNote: "Désactivées, elles ne s'affichent plus ; tes progrès restent enregistrés et reviennent si tu les réactives.",
     eth: "Les récompenses ne valorisent que la compréhension, l'exploration et les défis réussis : jamais le temps passé ni les clics, aucune pénalité d'absence, aucun classement, rien à acheter.",
     tools: "Outils de classe", cls: "Vue classe (projection)", studio: "Studio de démonstration", close: "Fermer", on: "choisi", na: "bientôt",
-    gems: "💎 {n} gemmes de savoir", gemsNote: "Une gemme par palier atteint. Elles ne s'achètent pas, ne s'échangent pas et ne bloquent l'accès à aucun contenu.", gemToast: " · +1 💎" },
+    gems: "💎 {n} gemmes de savoir", gemsNote: "Une gemme par palier atteint et par mission terminée. Elles ne s'achètent pas, ne s'échangent pas et ne bloquent l'accès à aucun contenu.", gemToast: " · +1 💎" },
   en: { btn: "Profile", title: "Experience profile", intro: "The same science content for everyone; only the presentation and the game elements change. Everything stays on this device.",
     p: { science: ["🔬 Scientific", "Plain interface: search, experiments and tools, with no reward messages."], pedago: ["🎓 Learning", "Progress, exercises, science passport and discreet milestone messages."],
-      quest: ["💎 Quest", "Plus: knowledge gems, one for each understanding milestone reached, kept in your collection."], teacher: ["🧑‍🏫 Teacher", "Rewards off by default, direct access to classroom tools."],
+      quest: ["💎 Quest", "Plus: missions, an optional daily challenge and knowledge gems (one per milestone reached and per mission completed)."], teacher: ["🧑‍🏫 Teacher", "Rewards off by default, direct access to classroom tools."],
       immersive: ["🎮 Immersive", "Chemistry Quest Immersive will be a separate app, in preparation: nothing to choose here for now."] },
     rw: "Optional rewards (milestone messages, passport, gems)", rwNote: "When off, they are no longer shown; your progress stays recorded and returns if you turn them back on.",
     eth: "Rewards only value understanding, exploration and challenges solved: never time spent or clicks, no penalty for absence, no ranking, nothing to buy.",
     tools: "Classroom tools", cls: "Class view (projection)", studio: "Demonstration studio", close: "Close", on: "selected", na: "coming",
-    gems: "💎 {n} knowledge gems", gemsNote: "One gem per milestone reached. They cannot be bought or traded and never block access to any content.", gemToast: " · +1 💎" },
+    gems: "💎 {n} knowledge gems", gemsNote: "One gem per milestone reached and per mission completed. They cannot be bought or traded and never block access to any content.", gemToast: " · +1 💎" },
   ar: { btn: "الملف", title: "ملف التجربة", intro: "المحتوى العلمي نفسه للجميع؛ ولا يتغيّر إلا العرض والعناصر الترفيهية. ويبقى كل شيء على هذا الجهاز.",
     p: { science: ["🔬 علمي", "واجهة بسيطة: بحث وتجارب وأدوات، دون رسائل مكافأة."], pedago: ["🎓 تعليمي", "تقدّم وتمارين وجواز علمي ورسائل مراحل خفيفة."],
-      quest: ["💎 Quest", "إضافةً إلى ذلك: جواهر المعرفة، واحدة لكل مرحلة فهم تبلغها، محفوظة في مجموعتك."], teacher: ["🧑‍🏫 المعلّم", "المكافآت معطّلة افتراضيًّا، ووصول مباشر إلى أدوات القسم."],
+      quest: ["💎 Quest", "إضافةً إلى ذلك: مهمّات وتحدٍّ يومي اختياري وجواهر المعرفة (واحدة لكل مرحلة محقّقة ولكل مهمّة مكتملة)."], teacher: ["🧑‍🏫 المعلّم", "المكافآت معطّلة افتراضيًّا، ووصول مباشر إلى أدوات القسم."],
       immersive: ["🎮 الانغماسي", "سيكون Chemistry Quest Immersive تطبيقًا مستقلًّا قيد الإعداد: لا شيء للاختيار هنا حاليًّا."] },
     rw: "المكافآت الاختيارية (رسائل المراحل، الجواز، الجواهر)", rwNote: "عند تعطيلها لا تُعرض؛ ويبقى تقدّمك مسجّلًا ويعود إذا أعدت تفعيلها.",
     eth: "لا تكافئ المكافآت إلا الفهم والاستكشاف والتحدّيات المحلولة: لا الوقت المستغرق ولا النقرات، ولا عقوبة على الغياب، ولا ترتيب، ولا شيء للشراء.",
     tools: "أدوات القسم", cls: "عرض القسم (الإسقاط)", studio: "استوديو العرض", close: "إغلاق", on: "مختار", na: "قريبًا",
-    gems: "💎 {n} جوهرة معرفة", gemsNote: "جوهرة لكل مرحلة محقّقة. لا تُشترى ولا تُتبادل ولا تمنع الوصول إلى أيّ محتوى.", gemToast: " · ‎+1 💎" },
+    gems: "💎 {n} جوهرة معرفة", gemsNote: "جوهرة لكل مرحلة محقّقة ولكل مهمّة مكتملة. لا تُشترى ولا تُتبادل ولا تمنع الوصول إلى أيّ محتوى.", gemToast: " · ‎+1 💎" },
 };
+const QS_TXT = {
+  fr: { title: "🧭 Missions", intro: "Chaque étape est une vraie action scientifique ; une mission terminée rapporte une gemme. Rien n'est minuté.", go: "Y aller", done: "Mission accomplie · +1 💎", all: "{a} mission(s) sur {b} accomplie(s)",
+    daily: "Défi du jour (facultatif)", dailyNote: "Une étape au choix de la date ; aucune série à tenir, aucune pénalité si tu ne le fais pas.", dailyAll: "Toutes les étapes sont faites : bravo !", toast: "🧭 Mission accomplie : {t} · +1 💎",
+    m: { noyau: ["Du noyau aux quarks", "Descendre de l'atome jusqu'aux constituants du proton."], vivant: ["Chimiste du vivant", "Former les quatre liaisons des molécules du vivant."], monde: ["Ressources du monde", "Relier les éléments chimiques aux pays où on les trouve."],
+      batisseur: ["Bâtisseur de molécules", "Travailler avec plusieurs espèces et vérifier une molécule."], lexique: ["Explorateur du dictionnaire", "Lire des notions, changer de niveau, suivre les liens."] },
+    s: { "noyau.visit": "Ouvrir la fiche d'un élément", "noyau.quarks": "Voyager dans l'atome jusqu'aux quarks", "noyau.lex": "Lire la fiche « Quark » du dictionnaire",
+      "vivant.pep": "Former une liaison peptidique (deux acides aminés)", "vivant.est": "Former une liaison ester (un acide et un alcool)", "vivant.gly": "Former une liaison glycosidique (deux oses)", "vivant.pde": "Former une liaison phosphodiester (deux nucléotides)",
+      "monde.country": "Choisir un pays sur la carte des ressources", "monde.combo": "Chercher « un élément + un pays » (par exemple « Uranium au Niger ») et ouvrir le résultat 🗺", "monde.lex": "Lire la fiche « Élément chimique »",
+      "batisseur.ws3": "Réunir au moins trois espèces dans l'espace de travail", "batisseur.dup": "Dupliquer une espèce", "batisseur.valid": "Afficher une molécule répertoriée qui passe toutes les vérifications",
+      "lexique.three": "Lire trois notions différentes", "lexique.lycee": "Choisir le niveau « Lycée » dans une fiche", "lexique.rel": "Suivre le lien vers une notion liée" } },
+  en: { title: "🧭 Missions", intro: "Each step is a real scientific action; a completed mission earns a gem. Nothing is timed.", go: "Go", done: "Mission complete · +1 💎", all: "{a} of {b} missions complete",
+    daily: "Today's challenge (optional)", dailyNote: "One step picked from the date; no streak to keep, no penalty if you skip it.", dailyAll: "Every step is done: well done!", toast: "🧭 Mission complete: {t} · +1 💎",
+    m: { noyau: ["From nucleus to quarks", "Go down from the atom to the constituents of the proton."], vivant: ["Chemist of life", "Form the four bonds of the molecules of life."], monde: ["World resources", "Link chemical elements to the countries where they are found."],
+      batisseur: ["Molecule builder", "Work with several species and check a molecule."], lexique: ["Dictionary explorer", "Read concepts, change level, follow links."] },
+    s: { "noyau.visit": "Open an element's card", "noyau.quarks": "Travel inside the atom down to the quarks", "noyau.lex": "Read the “Quark” dictionary entry",
+      "vivant.pep": "Form a peptide bond (two amino acids)", "vivant.est": "Form an ester bond (an acid and an alcohol)", "vivant.gly": "Form a glycosidic bond (two sugars)", "vivant.pde": "Form a phosphodiester bond (two nucleotides)",
+      "monde.country": "Choose a country on the resource map", "monde.combo": "Search for “an element + a country” (for example “uranium in Niger”) and open the 🗺 result", "monde.lex": "Read the “Chemical element” entry",
+      "batisseur.ws3": "Gather at least three species in the workspace", "batisseur.dup": "Duplicate a species", "batisseur.valid": "Show a listed molecule that passes every check",
+      "lexique.three": "Read three different concepts", "lexique.lycee": "Choose the “High school” level in an entry", "lexique.rel": "Follow the link to a related concept" } },
+  ar: { title: "🧭 المهمّات", intro: "كل خطوة عمل علمي حقيقي؛ والمهمّة المكتملة تمنح جوهرة. لا شيء موقوت.", go: "اذهب", done: "اكتملت المهمّة · ‎+1 💎", all: "اكتملت {a} من {b} مهمّات",
+    daily: "تحدّي اليوم (اختياري)", dailyNote: "خطوة يحدّدها التاريخ؛ لا سلسلة أيام تحافظ عليها، ولا عقوبة إن لم تنجزها.", dailyAll: "أنجزت كل الخطوات: أحسنت!", toast: "🧭 اكتملت المهمّة: {t} · ‎+1 💎",
+    m: { noyau: ["من النواة إلى الكواركات", "النزول من الذرّة إلى مكوّنات البروتون."], vivant: ["كيميائي الحياة", "تكوين الروابط الأربع لجزيئات الحياة."], monde: ["موارد العالم", "ربط العناصر الكيميائية بالدول التي توجد فيها."],
+      batisseur: ["بنّاء الجزيئات", "العمل بعدّة أنواع والتحقّق من جزيء."], lexique: ["مستكشف القاموس", "قراءة المفاهيم وتغيير المستوى وتتبّع الروابط."] },
+    s: { "noyau.visit": "فتح بطاقة عنصر", "noyau.quarks": "السفر داخل الذرّة حتى الكواركات", "noyau.lex": "قراءة بطاقة «كوارك» في القاموس",
+      "vivant.pep": "تكوين رابطة ببتيدية (حمضان أمينيان)", "vivant.est": "تكوين رابطة إسترية (حمض وكحول)", "vivant.gly": "تكوين رابطة غليكوزيدية (سكّران)", "vivant.pde": "تكوين رابطة فوسفاتية ثنائية الإستر (نيوكليوتيدان)",
+      "monde.country": "اختيار دولة على خريطة الموارد", "monde.combo": "البحث عن «عنصر + دولة» (مثلًا «اليورانيوم في النيجر») وفتح النتيجة 🗺", "monde.lex": "قراءة بطاقة «عنصر كيميائي»",
+      "batisseur.ws3": "جمع ثلاثة أنواع على الأقل في مساحة العمل", "batisseur.dup": "مضاعفة نوع", "batisseur.valid": "عرض جزيء مُدرج يجتاز كل عمليات التحقّق",
+      "lexique.three": "قراءة ثلاثة مفاهيم مختلفة", "lexique.lycee": "اختيار مستوى «الثانوي» في بطاقة", "lexique.rel": "تتبّع الرابط إلى مفهوم مرتبط" } },
+};
+// où aller pour chaque étape (« lex » : ouvrir le dictionnaire sur une fiche)
+const QS_NAV = { visit: { space: "explore" }, dz: { space: "labo", lab: { which: "zoom" } }, bio: { space: "mol" }, geo: { space: "labo", lab: { which: "chem", chem: "geo" } }, ws3: { space: "mol" }, dup: { space: "mol" }, valid: { space: "mol" } };
+// message discret quand une mission vient d'être terminée (mode Quest, récompenses actives)
+function QuestToast({ lang }) {
+  const [t, setT] = useState(null);
+  useEffect(() => { let tm; const h = (e) => { const c = e.detail && e.detail.completed; if (!c || !c.length || !pfNow().gems) return; const Q = QS_TXT[lang] || QS_TXT.fr;
+      setT(Q.toast.replace("{t}", Q.m[c[0]][0])); clearTimeout(tm); tm = setTimeout(() => setT(null), 3600); };
+    window.addEventListener("cq:quest", h); return () => { window.removeEventListener("cq:quest", h); clearTimeout(tm); }; }, [lang]);
+  return t ? <div className="cq-ex-toast cq-qs-toast" role="status" aria-live="polite"><span>{t}</span></div> : null;
+}
+function QuestSection({ lang, onNav }) {
+  const Q = QS_TXT[lang] || QS_TXT.fr, [st, setSt] = useState(qsGet);
+  useEffect(() => { const h = () => setSt(qsGet()); window.addEventListener("cq:quest", h); return () => window.removeEventListener("cq:quest", h); }, []);
+  const d = new Date(), today = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"), day = dailyStep(today, st);
+  const goStep = (s) => { if (s.k.startsWith("lex")) { onNav({ lex: s.fiche || null }); return; } onNav(QS_NAV[s.k]); };
+  return <div className="cq-qs">
+    <p className="cq-ex-sum"><b>{Q.title}</b> · {Q.all.replace("{a}", missionsDone(st)).replace("{b}", QUEST.length)}</p>
+    <p className="cq-nrg-src">{Q.intro}</p>
+    <div className="cq-qs-day"><b>☀ {Q.daily}</b>{day ? <><span>{Q.s[day.id]}</span><button type="button" className="cq-link-chip" onClick={() => goStep(day)}>{Q.go} {lang === "ar" ? "←" : "→"}</button></> : <span>{Q.dailyAll}</span>}
+      <p className="cq-nrg-src">{Q.dailyNote}</p></div>
+    {QUEST.map((m) => { const ok = m.steps.every((x) => st.done[x.id]); return <div key={m.id} className={"cq-qs-m" + (ok ? " ok" : "")}>
+      <p><b>{Q.m[m.id][0]}</b>{ok ? " · " + Q.done : ""}</p><p className="cq-nrg-src">{Q.m[m.id][1]}</p>
+      <ul>{m.steps.map((x) => <li key={x.id} className={st.done[x.id] ? "ok" : ""}><span className="cq-qs-ic" aria-hidden="true">{st.done[x.id] ? "✓" : "○"}</span><span className="cq-qs-lb">{Q.s[x.id]}</span>
+        {!st.done[x.id] && <button type="button" className="cq-link-chip" onClick={() => goStep(x)}>{Q.go} {lang === "ar" ? "←" : "→"}</button>}</li>)}</ul></div>; })}
+  </div>;
+}
 function ProfilePanel({ lang, onClose, onClass, onStudio }) {
   const T = PF_TXT[lang] || PF_TXT.fr, pf = usePf();
   useEffect(() => { const k = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k); return () => window.removeEventListener("keydown", k); }, []);
@@ -9159,7 +9226,8 @@ function PassportPanel({ lang, onClose, onNav }) {
         <div className="cq-au-head"><b>🏅 {T.title}</b><button type="button" className="cq-anim-btn" onClick={onClose} aria-label={T.close}>✕</button></div>
         <p className="cq-nz-txt">{T.intro}</p>
         <p className="cq-ex-sum"><b>{T.sum.replace("{a}", num(got)).replace("{b}", num(totTiers))}</b></p>
-        {pfNow().gems && <div className="cq-pf-gems"><b>{(PF_TXT[lang] || PF_TXT.fr).gems.replace("{n}", gemsFrom(list))}</b><p className="cq-nrg-src">{(PF_TXT[lang] || PF_TXT.fr).gemsNote}</p></div>}
+        {pfNow().gems && <div className="cq-pf-gems"><b>{(PF_TXT[lang] || PF_TXT.fr).gems.replace("{n}", gemsFrom(list, missionsDone(qsGet())))}</b><p className="cq-nrg-src">{(PF_TXT[lang] || PF_TXT.fr).gemsNote}</p></div>}
+        {pfNow().gems && <QuestSection lang={lang} onNav={(t) => { if (t && "lex" in t) { onClose(); cqLex(t.lex); } else onNav(t); }} />}
         {EXPLOIT_FAMS.map((f) => (
           <section key={f} className="cq-ex-fam" aria-label={T.fam[f]}>
             <h3 className="cq-ex-famh">{T.fam[f]}</h3>
@@ -9337,6 +9405,8 @@ function GeoLab({ lang, init }) {
   const K = useSvgCamera(vb, camLim);
   const fitTo = (a2) => { const b = geoBoxes().get(a2); if (b) K.fit(b); };
   useEffect(() => { if (I.fit) fitTo(I.sel); }, []);
+  useEffect(() => { if (sel) cqQ("geo", { kind: "country" }); }, [sel]);
+  useEffect(() => { if (I.fit && init && typeof init === "object" && init.z && I.sel) cqQ("geo", { kind: "combo" }); }, []);
   const GT = GEO_TXT[lang] || GEO_TXT.fr;
   // noms des pays quand on s'approche : taille constante à l'écran, seulement s'ils tiennent dans le pays et ne se chevauchent pas
   const labels = useMemo(() => { const c = K.cam, out = []; out.towns = []; if (c.w > 650) return out;
@@ -13142,6 +13212,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.30", { fr: "Missions (🧭) : cinq missions faites de vraies actions scientifiques (Du noyau aux quarks, Chimiste du vivant, Ressources du monde, Bâtisseur de molécules, Explorateur du dictionnaire), suivies dans le Passeport ; chaque mission accomplie rapporte une gemme, avec un message discret, et un défi du jour facultatif. Rien n'est minuté, aucun classement ; elles suivent le réglage des récompenses du profil. Dictionnaire de chimie : les 60 notions sont rédigées à six niveaux, Découverte, Collège, Lycée, Université (équations et ordres de grandeur), Enseignant (erreur fréquente, question, activité de classe) et Exploration avancée (questions ouvertes et recherches actuelles). Corrections : parenthèses des formules en arabe, étapes du voyage historique coupées, une étape de mission qui ne se validait pas.",
+    en: "Missions (🧭): five missions made of real scientific actions (From nucleus to quarks, Chemist of life, World resources, Molecule builder, Dictionary explorer), tracked in the Passport; each completed mission earns a gem, with a discreet message, plus an optional daily challenge. Nothing is timed, no ranking; they follow the profile's rewards setting. Chemistry dictionary: all 60 concepts are written at six levels: Discovery, Middle school, High school, University (equations and orders of magnitude), Teacher (common mistake, question, classroom activity) and Advanced exploration (open questions and current research). Fixes: brackets in Arabic formulas, truncated historical journey steps, a mission step that never completed.",
+    ar: "المهامّ (🧭): خمس مهامّ قوامها أفعال علمية حقيقية (من النواة إلى الكواركات، كيميائي الحياة، موارد العالم، بنّاء الجزيئات، مستكشف القاموس)، تُتابَع في جواز السفر؛ وكل مهمّة منجزة تمنح جوهرة مع رسالة خفيفة، إضافة إلى تحدٍّ يومي اختياري. لا شيء موقوت ولا ترتيب؛ وتتبع إعداد المكافآت في الملفّ الشخصي. قاموس الكيمياء: المفاهيم الستّون مكتوبة بستّة مستويات: الاكتشاف، والإعدادي، والثانوي، والجامعة (معادلات ورتب مقادير)، والمعلّم (خطأ شائع، سؤال، نشاط في القسم)، والاستكشاف المتقدّم (أسئلة مفتوحة وأبحاث حالية). تصحيحات: أقواس الصيغ بالعربية، وخطوات الرحلة التاريخية المقطوعة، وخطوة مهمّة لم تكن تكتمل." }],
   ["0.99.29", { fr: "Recherche universelle (🔍) : éléments, ions, molécules, ateliers, notions, et tous les pays du monde ; « Uranium au Niger » ouvre la carte au bon endroit. Carte du monde : zoom indépendant de l'interface, capitales et grandes villes, noms des pays. Dictionnaire de chimie (📖) : 60 notions à plusieurs niveaux, ouvert sans quitter l'écran. Constructeur : plusieurs molécules dans le même espace, points d'attache, vérification à plusieurs niveaux, les 20 acides aminés, sucres et nucléotides, liaisons peptidique, ester, glycosidique et phosphodiester avec l'eau libérée. Profils d'expérience et récompenses désactivables. Corrections : deux molécules de même formule ne sont plus confondues, recherche arabe sans article, carte lisible en thème clair.",
     en: "Universal search (🔍): elements, ions, molecules, workshops, concepts and every country in the world; “uranium in Niger” opens the map in the right place. World map: zoom independent of the interface, capitals and major cities, country names. Chemistry dictionary (📖): 60 concepts at several levels, opened without leaving the screen. Builder: several molecules in the same workspace, attachment points, multilevel check, the 20 amino acids, sugars and nucleotides, peptide, ester, glycosidic and phosphodiester bonds with the water released. Experience profiles and rewards that can be turned off. Fixes: two molecules with the same formula are no longer confused, Arabic search without the article, map readable in light theme.",
     ar: "بحث شامل (🔍): العناصر والأيونات والجزيئات والورشات والمفاهيم وكل دول العالم؛ و«اليورانيوم في النيجر» يفتح الخريطة في المكان الصحيح. خريطة العالم: تكبير مستقلّ عن الواجهة، والعواصم والمدن الكبرى، وأسماء الدول. قاموس الكيمياء (📖): 60 مفهومًا بعدّة مستويات، يُفتح دون مغادرة الشاشة. ورشة البناء: عدّة جزيئات في المساحة نفسها، ونقاط الارتباط، وتحقّق على عدّة مستويات، والأحماض الأمينية العشرون، والسكّريات والنيوكليوتيدات، والروابط الببتيدية والإسترية والغليكوزيدية والفوسفاتية مع الماء المتحرّر. ملفات التجربة ومكافآت يمكن تعطيلها. تصحيحات: لم يعد يُخلط بين جزيئين لهما الصيغة نفسها، والبحث بالعربية دون أداة التعريف، وخريطة مقروءة في المظهر الفاتح." }],
@@ -14380,7 +14453,7 @@ function DeepZoom({ lang, init, cur }) {
   useEffect(() => { if (!(init && init.sm)) return; const id = setTimeout(() => { if (smRef.current) smRef.current.scrollIntoView({ block: "start", behavior: "smooth" }); }, 450); return () => clearTimeout(id); }, []);   // après le défilement vers le haut du Labo
   const [i, setI] = useState(startI), [anim, setAnim] = useState(""), [adv, setAdv] = useState(false), [anti, setAnti] = useState(false);
   const go = (j) => { if (j < 0 || j >= levels.length || j === i) return; setAnim(j > i ? "in" : "out"); setTimeout(() => { setI(j); setAnim(j > i ? "in2" : "out2"); setTimeout(() => setAnim(""), 380); }, 320); };
-  useEffect(() => { if (view === "steps" && levels[Math.min(i, levels.length - 1)].k === "quarks") exMark("deep"); }, [i, view, levels]);
+  useEffect(() => { if (view === "steps" && levels[Math.min(i, levels.length - 1)].k === "quarks") { exMark("deep"); cqQ("dz", { lvl: "quarks" }); } }, [i, view, levels]);
   const Lv = levels[Math.min(i, levels.length - 1)], [name, desc] = Lv.k === "proton" && nk === "n" ? T.neutron : [Lv.name, Lv.desc], pv = i ? levels[i - 1] : null, prev = pv && pv.size && Lv.size ? pv.size / Lv.size : 0;
   const fmtR = (x) => { if (x < 10) return (Math.round(x * 10) / 10).toString().replace(".", lang === "en" ? "." : ","); const e = Math.floor(Math.log10(x)), m = Math.round(x / Math.pow(10, e)); return x < 1e5 ? Math.round(x).toLocaleString(lang === "ar" ? "ar" : lang === "en" ? "en" : "fr-FR") : m + " × 10" + String(e).split("").map((c) => SUPDIG[+c]).join(""); };
   const ZT = ZM_TXT[lang] || ZM_TXT.fr;
@@ -17443,7 +17516,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const doBio = () => { const A = comps.find((c) => c[0] === bioA), B = comps.find((c) => c[0] === bioB);
     if (!A || !B || A === B) { say(PT.bioNo.same); return; }
     const r = molCondense(m, A, B, bioK, anchor); if (!r.m) { say(PT.bioNo[r.why] || PT.bioNo.same); return; }
-    const na = spName(A), nb = spName(B); setM(r.m); setBioA(null); setBioB(null);
+    const na = spName(A), nb = spName(B); setM(r.m); setBioA(null); setBioB(null); cqQ("bio", { kind: bioK });
     // la nouvelle espèce : celle qui contient l'ancien carbone du carboxyle (indices décalés par les suppressions : on reprend la plus grande espèce non-eau)
     const cs = molComponents(r.m).filter((c) => !(c.length <= 3 && c.every((i) => ["O", "H"].includes(r.m.atoms[i].el)))), big = cs.sort((p, q) => q.length - p.length)[0];
     setAnchor(big ? big[0] : null); say(PT.bioOk.replace("{k}", PT[bioK].split(" ")[0]).replace("{a}", na).replace("{b}", nb).replace("{p}", big ? molFormula(molSub(r.m, big)) : "?")); };
@@ -17479,6 +17552,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const mF = useMemo(() => (multi ? molSub(m, comps[fi]) : m), [m, fi, multi]);
   const mA = multi ? molNorm(mF) || mF : mn || m;
   const nFreeF = mF.free ? mF.atoms.reduce((s, _, i) => s + molFreeV(mF, i), 0) : 0;
+  useEffect(() => { if (comps.length >= 3) cqQ("ws3"); }, [comps.length]);
   const building = m.free && mF.atoms.length > 0 && nFreeF > 0;   // l'espèce sélectionnée est encore en construction (les autres peuvent être finies)
   const overF = mF.atoms.some((_, i) => molOver(mF, i));
   // points d'attache de l'atome sélectionné : liaisons libres, ou hydrogènes remplaçables par un groupe
@@ -17487,7 +17561,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const selComps = multiSel ? comps.filter((c) => msel.includes(c[0])) : [];
   const toggleSp = (c) => setMsel((a) => (a.includes(c[0]) ? a.filter((x) => x !== c[0]) : [...a, c[0]]));
   const dupMany = () => { let w = m, k = 0; for (const c of selComps) { const r = molDuplicate(w, c); if (r.refused) { say(WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", selComps.length - k)); break; } w = r.m; k++; }
-    if (k) { setM(w); setMsel([]); say(WT.dupd); } };
+    if (k) { setM(w); setMsel([]); say(WT.dupd); cqQ("dup"); } };
   const remMany = () => { const idx = selComps.flat(); if (!idx.length) return; setM(molRemove(m, idx)); setAnchor(null); setMsel([]); say(WT.remd); };
   const inv = useMemo(() => molInventory(m, (sub) => molKey(sub) + "|" + molKey2(sub)).map((g) => { const bld = g.sub.free && molNorm(g.sub) === null, f = g.sub.atoms.length && !bld ? molFind(g.sub) : null;
     return { ...g, bld, name: f ? f.n[lang] || f.n.fr : null, f: (f && f.f) || molFormula(g.sub) }; }), [m, lang]);
@@ -17497,7 +17571,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
     setM(r.m); setAnchor(r.added[0]); const nm = MOLLIB[id].n[lang] || MOLLIB[id].n.fr;
     say(r.refused ? WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", r.refused) : WT.added.replace("{n}", nIns - r.refused).replace("{x}", nm));
   };
-  const dupSel = () => { const r = molDuplicate(m, comps[fi]); if (r.refused) { say(WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", r.refused)); return; } setM(r.m); setAnchor(r.added[0]); say(WT.dupd); };
+  const dupSel = () => { const r = molDuplicate(m, comps[fi]); if (r.refused) { say(WT.limit.replace("{n}", MOL_MAX_ATOMS).replace("{k}", r.refused)); return; } setM(r.m); setAnchor(r.added[0]); say(WT.dupd); cqQ("dup"); };
   const remSel = () => { setM(molRemove(m, comps[fi])); setAnchor(null); say(WT.remd); };
   const nFree = m.free ? m.atoms.reduce((s, _, i) => s + molFreeV(m, i), 0) : 0;
   const found = useMemo(() => (mF.atoms.length && !building ? molFind(mF) : null), [mF, building]);
@@ -17506,6 +17580,9 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const geo = useMemo(() => molGeometry(m), [m]);
   const dbe = molDBE(mA);
   const flags = useMemo(() => (building ? [] : molFlags(mA)), [mA, building]);
+  // mission « Bâtisseur » : une molécule répertoriée qui passe tous les niveaux de vérification
+  useEffect(() => { if (!found || building || mF.atoms.some((_, i) => molOver(mF, i))) return; const v = molValidate(mF, found, flags, PT);
+    if (v.length === 6 && v.every(([, st]) => st === "ok" || st === "info")) cqQ("valid"); }, [found, flags, mF]);
   const setMode = (fr) => {   // bascule entre hydrogènes automatiques et « je place chaque atome », sans changer la molécule
     if (fr === !!m.free) return;
     const n = molClone(m);
@@ -17968,7 +18045,7 @@ export default function ChemistryQuest() {
       setNeutrons(A - Z);
       setIon({ z: Z, q: 0 });
     }
-    setVisited((s) => { const n = new Set(s); n.add(Z); return n; });
+    setVisited((s) => { const n = new Set(s); n.add(Z); return n; }); cqQ("visit");
   }, [Z, A]);
 
   // Mémoire locale : langue et exploration survivent à la fermeture (silencieux si le stockage est bloqué)
@@ -18196,6 +18273,7 @@ export default function ChemistryQuest() {
       {pfOpen && <ProfilePanel lang={lang} onClose={() => setPfOpen(false)} onClass={() => { if (!classView) toggleClass(); }} onStudio={() => setStOpen(true)} />}
       {exOpen && <PassportPanel lang={lang} onClose={() => setExOpen(false)} onNav={(t) => { setExOpen(false); if (t.model) { LAST_MODEL.v = t.model; go(t); setTimeout(() => { try { window.dispatchEvent(new CustomEvent("cq:model", { detail: t.model })); } catch (e) {} }, 60); } else go(t); }} />}
       {!play && !classView && <ExToast lang={lang} onOpen={() => setExOpen(true)} />}
+      {!play && !classView && <QuestToast lang={lang} />}
       {lxOpen && <LexiconPanel key={lxOpen.k} lang={lang} L3T={(l) => I18N[l] || I18N.fr} init={lxOpen.id} onClose={() => setLxOpen(null)} onNav={(t) => { setLxOpen(null); go(t); }} />}
       {srOpen && <SearchPanel lang={lang} L3T={(l) => I18N[l] || I18N.fr} onClose={() => setSrOpen(false)} onNav={(t) => { setSrOpen(false); go(t); }}
         onTool={(id) => { setSrOpen(false); if (id === "profile") setPfOpen(true); else if (id === "passport") setExOpen(true); else if (id === "backup") setBkOpen(true); else if (id === "share") openPanel("share"); else if (id === "studio") setStOpen(true);
@@ -19575,6 +19653,11 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-ex-card{max-width:560px;}
 .cq-pf-card{max-width:560px;}.cq-pf-list{display:grid;gap:8px;margin:10px 0;}.cq-pf-opt{display:grid;gap:2px;text-align:start;padding:10px 12px;border-radius:12px;border:1px solid #ffffff26;background:#ffffff08;color:inherit;font:inherit;cursor:pointer;min-height:44px;}
 .cq-pf-opt.on{border-color:#E8C778;background:#E8C77818;}.cq-pf-opt:disabled{opacity:.55;cursor:default;}.cq-pf-opt span{font-size:.9em;opacity:.85;}.cq-pf-rw{margin-top:6px;}
+.cq-qs{margin:10px 0;}.cq-qs-day{border:1px solid #E8C77866;border-radius:12px;padding:8px 10px;margin:8px 0;display:grid;gap:4px;}
+.cq-qs-m{border:1px solid #ffffff1f;border-radius:12px;padding:8px 10px;margin:8px 0;}.cq-qs-m.ok{border-color:#5fd39b88;}.cq-qs-m p{margin:2px 0;}
+.cq-qs-m ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;}.cq-qs-m li{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:.94em;}.cq-qs-m li.ok{opacity:.8;}.cq-qs-ic{flex:none;width:1.1em;}.cq-qs-m li.ok .cq-qs-ic{color:#5fd39b;}
+.cq-qs-lb{flex:1 1 12em;min-width:0;}
+.cq-qs-toast{bottom:84px;}
 .cq-pf-gems{border:1px dashed #E8C778;border-radius:12px;padding:8px 10px;margin:8px 0;}
 .cq-ws-species{border:1px solid #ffffff1f;border-radius:12px;padding:8px 10px;margin:6px 0;}
 .cq-ws-species .cq-link-chip.on{border-color:#E8C778;background:#ffffff12;}
@@ -19583,8 +19666,8 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-ws-clr{border-color:#ff8a65!important;color:#ffb199!important;}
 .cq-sr-btn,.cq-lx-btn{font-size:15px;}
 .cq-lx-card{max-width:620px;}.cq-lx-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;}
-.cq-lx-term{font-family:'Cormorant Garamond',serif;font-size:1.7em;margin:4px 0;}.cq-lx-text{font-size:1.02em;line-height:1.6;margin:10px 0;}
-.cq-lx-text bdi{white-space:nowrap;}
+.cq-lx-term{font-family:'Cormorant Garamond',serif;font-size:1.7em;margin:4px 0;}.cq-lx-text{font-size:1.02em;line-height:1.6;margin:10px 0;white-space:pre-line;}
+.cq-lx-text bdi{white-space:nowrap;}.cq-lx-line{display:block;}.cq-lx-line+.cq-lx-line{margin-top:6px;}
 .cq-lx-fb{font-size:.9em;opacity:.85;font-style:italic;margin:6px 0;}.cq-lx-lv .cq-orb-btn{min-height:36px;}.cq-lx-empty{opacity:.55;}
 .cq-lx-list{max-height:60vh;overflow:auto;}.cq-lx-meta{margin-top:12px;border-top:1px solid #ffffff1f;padding-top:8px;font-size:.92em;}.cq-lx-meta summary{cursor:pointer;}
 .cq-lx-meta ul{margin:4px 0 8px;padding-inline-start:18px;}.cq-lx-st{font-weight:600;}.cq-lx-st.st-verif-auto,.cq-lx-st.st-brouillon,.cq-lx-st.st-relecture{color:#9fc3ff;}.cq-lx-st.st-relu-sci,.cq-lx-st.st-relu-peda,.cq-lx-st.st-valide-specialiste{color:#7be0a0;}
