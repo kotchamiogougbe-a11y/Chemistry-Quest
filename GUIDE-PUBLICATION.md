@@ -1685,3 +1685,7 @@ Note : Wikipédia en arabe n'est pas toujours cohérente d'un article à l'autre
 - En profil Quest, le passeport (🏅) montre « 🧭 Missions » : cinq missions (Du noyau aux quarks, Chimiste du vivant, Ressources du monde, Bâtisseur de molécules, Explorateur du dictionnaire), chacune de trois ou quatre étapes. Chaque étape se coche par une vraie action dans l'application ; « Y aller » mène au bon endroit.
 - Une mission terminée donne une gemme de savoir et un message discret.
 - Défi du jour (facultatif) : une étape pas encore faite, choisie à partir de la date. Pas de série de jours à tenir, aucune pénalité.
+
+## Dictionnaire : niveau Collège (version 0.99.30-dev.2)
+
+- Les 60 fiches ont maintenant un niveau Collège en français, anglais et arabe, entre Découverte et Lycée : vocabulaire exact, phrases courtes, un exemple concret (souvent du quotidien : eau salée, mil, niébé, bouteille de gaz). Chaque fiche passe en version 0.2.0, avec une ligne d'historique. Restent à rédiger : Université, Enseignant, Exploration avancée.

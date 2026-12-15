@@ -1,7 +1,7 @@
 {
  "schema": "kotchami.knowledge/1",
  "pack": "chimie-fondamentaux",
- "version": "0.2.0",
+ "version": "0.3.0",
  "updated": "2026-12-15",
  "levels": [
   "decouverte",
@@ -44,7 +44,11 @@
      "ar": "كل ما له كتلة وحجم. وعلى المستوى المجهري تتكوّن المادة العادية من ذرّات، تتكوّن هي نفسها من بروتونات ونيوترونات وإلكترونات."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire que l'air ou un gaz « n'est rien » parce qu'on ne le voit pas.\nQuestion : un ballon gonflé pèse-t-il plus qu'un ballon dégonflé ?\nEn classe : peser un ballon avant et après l'avoir gonflé avec une balance précise, ou retourner un verre dans l'eau pour montrer que l'air occupe de la place.",
+     "en": "Common mistake: thinking that air or a gas \"is nothing\" because it cannot be seen.\nQuestion: does an inflated balloon weigh more than a deflated one?\nIn class: weigh a balloon before and after inflating it on a precise scale, or push an upturned glass into water to show that air takes up space.",
+     "ar": "خطأ شائع: الاعتقاد بأن الهواء أو الغاز «لا شيء» لأننا لا نراه.\nسؤال: هل يزن البالون المنفوخ أكثر من البالون الفارغ؟\nفي القسم: وزن بالون قبل نفخه وبعده بميزان دقيق، أو قلب كأس في الماء لإظهار أن الهواء يشغل حيّزًا."
+    },
     "exploration": null
    },
    "prerequisites": [],
@@ -64,7 +68,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -95,6 +99,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -133,7 +152,11 @@
      "ar": "مادة تتكوّن من نوع كيميائي واحد. وللمادة النقية خواص مميِّزة ثابتة (درجة الانصهار، الكتلة الحجمية…). وقد تكون بسيطة (عنصر واحد مثل O₂) أو مركّبة (عدّة عناصر مثل H₂O)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : confondre « pur » au sens courant (eau propre, eau minérale) et corps pur au sens chimique.\nQuestion : l'eau du robinet est-elle un corps pur ?\nEn classe : faire évaporer quelques gouttes d'eau du robinet et d'eau distillée sur deux soucoupes et comparer les traces laissées.",
+     "en": "Common mistake: confusing \"pure\" in everyday language (clean water, mineral water) with a pure substance in chemistry.\nQuestion: is tap water a pure substance?\nIn class: evaporate a few drops of tap water and of distilled water on two saucers and compare the marks left behind.",
+     "ar": "خطأ شائع: الخلط بين «النقي» بالمعنى اليومي (ماء نظيف، ماء معدني) والمادة النقية بالمعنى الكيميائي.\nسؤال: هل ماء الحنفية مادة نقية؟\nفي القسم: تبخير بضع قطرات من ماء الحنفية ومن الماء المقطّر على صحنين صغيرين ومقارنة الآثار المتبقّية."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -153,7 +176,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -184,6 +207,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -222,7 +260,11 @@
      "ar": "مادة تحتوي على نوعين كيميائيين على الأقل. يكون الخليط متجانسًا إذا تعذّر تمييز مكوّناته (الماء المالح، الهواء)، وغير متجانس في الحالة المعاكسة (الماء والزيت). ويمكن فصل مكوّناته بوسائل فيزيائية (الترسيب، الترشيح، التقطير)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser qu'un mélange homogène, comme l'eau sucrée, est un corps pur parce qu'on n'y voit qu'une seule phase.\nQuestion : comment prouver que l'eau sucrée contient deux espèces ?\nEn classe : séparer un mélange d'eau, de sable et de sel par décantation, filtration puis évaporation.",
+     "en": "Common mistake: thinking that a homogeneous mixture such as sugar water is a pure substance because only one phase can be seen.\nQuestion: how can we prove that sugar water contains two species?\nIn class: separate a mixture of water, sand and salt by settling, filtration and then evaporation.",
+     "ar": "خطأ شائع: الظنّ أن الخليط المتجانس، مثل الماء المحلّى، مادة نقية لأننا لا نرى فيه إلا طورًا واحدًا.\nسؤال: كيف نثبت أن الماء المحلّى يحتوي على نوعين؟\nفي القسم: فصل خليط من الماء والرمل والملح بالترسيب ثم الترشيح ثم التبخير."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -244,7 +286,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -275,6 +317,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -311,7 +368,11 @@
      "ar": "مجموعة من الكيانات الكيميائية المتطابقة (ذرّات أو جزيئات أو أيونات من النوع نفسه). ويُشار إلى النوع الكيميائي باسم وصيغة، مثل الماء H₂O أو أيون الصوديوم Na⁺."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : confondre l'espèce chimique (l'eau, H₂O) avec l'objet ou le mélange qui la contient (une boisson).\nQuestion : combien d'espèces chimiques différentes dans de l'eau salée ?\nEn classe : faire classer des étiquettes de produits courants selon qu'elles nomment une espèce ou un mélange.",
+     "en": "Common mistake: confusing the chemical species (water, H₂O) with the object or mixture containing it (a drink).\nQuestion: how many different chemical species are there in salt water?\nIn class: have pupils sort labels of everyday products according to whether they name a species or a mixture.",
+     "ar": "خطأ شائع: الخلط بين النوع الكيميائي (الماء، H₂O) والشيء أو الخليط الذي يحتويه (مشروب).\nسؤال: كم نوعًا كيميائيًّا مختلفًا في الماء المالح؟\nفي القسم: جعل التلاميذ يصنّفون ملصقات منتجات يومية بحسب ما إذا كانت تسمّي نوعًا أو خليطًا."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -334,7 +395,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -365,6 +426,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -401,7 +477,11 @@
      "ar": "مجموعة الذرّات والأيونات التي لها العدد الذرّي Z نفسه، أي العدد نفسه من البروتونات في النواة. ويُحفظ العنصر أثناء التفاعل الكيميائي، ويُرمز إليه برمز (C، Fe، Na…)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire que l'élément disparaît quand l'aspect change (le cuivre « disparaît » dans une solution bleue).\nQuestion : où est passé le cuivre quand il devient des ions Cu²⁺ ?\nEn classe : à partir d'équations simples, faire compter les atomes de chaque élément avant et après la flèche.",
+     "en": "Common mistake: believing that an element disappears when its appearance changes (copper \"disappears\" into a blue solution).\nQuestion: where has the copper gone when it becomes Cu²⁺ ions?\nIn class: using simple equations, have pupils count the atoms of each element before and after the arrow.",
+     "ar": "خطأ شائع: الاعتقاد بأن العنصر يختفي عندما يتغيّر مظهره (النحاس «يختفي» في محلول أزرق).\nسؤال: أين ذهب النحاس عندما صار أيونات Cu²⁺؟\nفي القسم: انطلاقًا من معادلات بسيطة، جعل التلاميذ يعدّون ذرّات كل عنصر قبل السهم وبعده."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -425,7 +505,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -456,6 +536,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -492,7 +587,11 @@
      "ar": "أصغر كيان لعنصر كيميائي. تتكوّن الذرّة من نواة (بروتونات ونيوترونات) ومن إلكترونات؛ وهي متعادلة كهربائيًّا لأنها تحتوي على عدد من الإلكترونات يساوي عدد البروتونات. نصف قطرها من رتبة 10⁻¹⁰ م، ونصف قطر النواة من رتبة 10⁻¹⁵ م."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : imaginer l'atome comme un petit système solaire plein, ou croire que les atomes d'un objet en ont la couleur et la dureté.\nQuestion : un atome de cuivre est-il orange ?\nEn classe : faire construire une échelle des tailles (stade de football pour l'atome, bille au centre pour le noyau) pour montrer que l'atome est surtout du vide.",
+     "en": "Common mistake: picturing the atom as a small, solid solar system, or believing that an object's atoms share its colour and hardness.\nQuestion: is a copper atom orange?\nIn class: build a scale model (a football stadium for the atom, a marble in the centre for the nucleus) to show that the atom is mostly empty space.",
+     "ar": "خطأ شائع: تصوّر الذرّة نظامًا شمسيًّا صغيرًا ممتلئًا، أو الاعتقاد بأن ذرّات الشيء لها لونه وصلابته.\nسؤال: هل ذرّة النحاس برتقالية؟\nفي القسم: بناء نموذج للأحجام (ملعب كرة قدم للذرّة، وكُرية في مركزه للنواة) لإظهار أن الذرّة فراغ في معظمها."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -516,7 +615,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -547,6 +646,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -583,7 +697,11 @@
      "ar": "كيان متعادل كهربائيًّا يتكوّن من ذرّتين على الأقل ترتبطان بروابط تساهمية. وتبيّن صيغته الجزيئية عدد ذرّات كل عنصر (H₂O، CO₂، C₆H₁₂O₆)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : confondre molécule et atome, ou croire que « H₂O » désigne trois molécules.\nQuestion : combien d'atomes dans une molécule de CO₂, et de combien d'éléments ?\nEn classe : faire construire H₂O, CO₂ et CH₄ avec des boules de pâte à modeler et des allumettes, puis comparer avec le constructeur de l'application.",
+     "en": "Common mistake: confusing molecule and atom, or believing that \"H₂O\" means three molecules.\nQuestion: how many atoms are in a CO₂ molecule, and of how many elements?\nIn class: build H₂O, CO₂ and CH₄ with modelling-clay balls and matchsticks, then compare with the app's builder.",
+     "ar": "خطأ شائع: الخلط بين الجزيء والذرّة، أو الاعتقاد بأن «H₂O» تعني ثلاثة جزيئات.\nسؤال: كم ذرّة في جزيء CO₂، ومن كم عنصر؟\nفي القسم: بناء H₂O وCO₂ وCH₄ بكرات من العجين وأعواد الثقاب، ثم المقارنة مع ورشة البناء في التطبيق."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -605,7 +723,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -636,6 +754,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -674,7 +807,11 @@
      "ar": "ذرّة أو مجموعة ذرّات تحمل شحنة كهربائية لأن عدد الإلكترونات يختلف عن عدد البروتونات. الأيون الموجب كاتيون (Na⁺)، والأيون السالب أنيون (Cl⁻، SO₄²⁻)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser qu'un ion positif a gagné des protons, ou qu'il a « gagné du positif ».\nQuestion : l'ion Na⁺ a-t-il plus ou moins d'électrons que l'atome Na ?\nEn classe : comparer la conduction de l'eau distillée, de l'eau sucrée et de l'eau salée avec une pile, une petite ampoule (ou une DEL) et deux fils.",
+     "en": "Common mistake: thinking that a positive ion has gained protons, or has \"gained positive\".\nQuestion: does the Na⁺ ion have more or fewer electrons than the Na atom?\nIn class: compare how distilled water, sugar water and salt water conduct, using a battery, a small bulb (or an LED) and two wires.",
+     "ar": "خطأ شائع: الظنّ أن الأيون الموجب اكتسب بروتونات، أو «اكتسب موجبًا».\nسؤال: هل لأيون Na⁺ إلكترونات أكثر أم أقل من ذرّة Na؟\nفي القسم: مقارنة توصيل الماء المقطّر والماء المحلّى والماء المالح للكهرباء ببطارية ومصباح صغير (أو صمام ثنائي باعث للضوء) وسلكين."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -697,7 +834,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -728,6 +865,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -770,7 +922,11 @@
      "ar": "أيون موجب الشحنة: عدد إلكتروناته أقل من عدد بروتوناته. وتكوّن الفلزات غالبًا كاتيونات (Na⁺، Ca²⁺، Fe³⁺). وأثناء التحليل الكهربائي تتّجه الكاتيونات نحو المهبط."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : retenir « cation = chargé + » sans savoir pourquoi.\nQuestion : un atome qui perd deux électrons devient-il Ca²⁺ ou Ca²⁻ ?\nEn classe : faire écrire la formule de l'ion à partir du nombre de protons et d'électrons donnés sur des cartes.",
+     "en": "Common mistake: remembering \"cation = positive\" without knowing why.\nQuestion: does an atom that loses two electrons become Ca²⁺ or Ca²⁻?\nIn class: have pupils write the ion's formula from the numbers of protons and electrons given on cards.",
+     "ar": "خطأ شائع: حفظ «الكاتيون = موجب» دون معرفة السبب.\nسؤال: هل تصير الذرّة التي تفقد إلكترونين Ca²⁺ أم Ca²⁻؟\nفي القسم: جعل التلاميذ يكتبون صيغة الأيون انطلاقًا من عددي البروتونات والإلكترونات المعطيين على بطاقات."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -789,7 +945,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -820,6 +976,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -862,7 +1033,11 @@
      "ar": "أيون سالب الشحنة: عدد إلكتروناته أكبر من عدد بروتوناته. أمثلة: الكلوريد Cl⁻، الهيدروكسيد HO⁻، الكبريتات SO₄²⁻. وأثناء التحليل الكهربائي تتّجه الأنيونات نحو المصعد."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire qu'un ion polyatomique comme SO₄²⁻ est un « mélange d'ions ».\nQuestion : combien d'électrons en trop porte l'ion sulfate ?\nEn classe : faire associer cations et anions pour écrire des formules neutres (NaCl, CaCl₂, Na₂SO₄).",
+     "en": "Common mistake: believing that a polyatomic ion such as SO₄²⁻ is a \"mixture of ions\".\nQuestion: how many extra electrons does the sulfate ion carry?\nIn class: pair cations and anions to write neutral formulas (NaCl, CaCl₂, Na₂SO₄).",
+     "ar": "خطأ شائع: الاعتقاد بأن أيونًا متعدّد الذرّات مثل SO₄²⁻ «خليط من الأيونات».\nسؤال: كم إلكترونًا زائدًا يحمل أيون الكبريتات؟\nفي القسم: الجمع بين الكاتيونات والأنيونات لكتابة صيغ متعادلة (NaCl، CaCl₂، Na₂SO₄)."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -881,7 +1056,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -912,6 +1087,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -948,7 +1138,11 @@
      "ar": "نويدات لها العدد الذرّي Z نفسه وأعداد كتلية A مختلفة، أي أعداد نيوترونات مختلفة. أمثلة: الكربون 12 والكربون 14؛ اليورانيوم 235 واليورانيوم 238. بعض النظائر مستقرّ وبعضها مشعّ."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser que des isotopes sont des éléments différents, ou que tous les isotopes sont radioactifs.\nQuestion : ¹²C et ¹⁴C ont-ils le même nombre d'électrons ?\nEn classe : faire remplir un tableau (protons, neutrons, électrons) pour ¹H, ²H, ³H puis pour ²³⁵U et ²³⁸U, en lien avec l'uranium du Niger.",
+     "en": "Common mistake: thinking that isotopes are different elements, or that all isotopes are radioactive.\nQuestion: do ¹²C and ¹⁴C have the same number of electrons?\nIn class: fill in a table (protons, neutrons, electrons) for ¹H, ²H, ³H and then for ²³⁵U and ²³⁸U, linked to uranium from Niger.",
+     "ar": "خطأ شائع: الظنّ أن النظائر عناصر مختلفة، أو أن كل النظائر مشعّة.\nسؤال: هل لـ¹²C و¹⁴C العدد نفسه من الإلكترونات؟\nفي القسم: ملء جدول (بروتونات، نيوترونات، إلكترونات) لـ¹H و²H و³H ثم لـ²³⁵U و²³⁸U، بالربط مع يورانيوم النيجر."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -971,7 +1165,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -1002,6 +1196,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -1040,7 +1249,11 @@
      "ar": "نوع من النوى يتميّز بعدد بروتوناته Z وعدد نيوتروناته N (وبالتالي بعدده الكتلي A = Z + N). ويُكتب ᴬ_Z X، مثل ¹⁴₆C. والنويدتان اللتان لهما Z نفسه نظيران."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : utiliser « isotope » pour désigner un seul noyau ; « nucléide » nomme un noyau précis, « isotopes » compare des nucléides de même Z.\nQuestion : ¹⁴C et ¹⁴N sont-ils des isotopes ?\nEn classe : faire lire la notation ᴬ_Z X et en déduire N = A − Z pour quelques nucléides.",
+     "en": "Common mistake: using \"isotope\" to mean a single nucleus; \"nuclide\" names one precise nucleus, \"isotopes\" compares nuclides with the same Z.\nQuestion: are ¹⁴C and ¹⁴N isotopes?\nIn class: read the ᴬ_Z X notation and work out N = A − Z for a few nuclides.",
+     "ar": "خطأ شائع: استعمال «نظير» للدلالة على نواة واحدة؛ فـ«النويدة» تسمّي نواة محدّدة، و«النظائر» تقارن بين نويدات لها Z نفسه.\nسؤال: هل ¹⁴C و¹⁴N نظيران؟\nفي القسم: قراءة الترميز ᴬ_Z X واستنتاج N = A − Z لبعض النويدات."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -1062,7 +1275,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -1093,6 +1306,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -1135,7 +1363,11 @@
      "ar": "الجزء المركزي من الذرّة، يتكوّن من نويّات (بروتونات ونيوترونات) يربطها التفاعل القوي. ويضمّ تقريبًا كل كتلة الذرّة في حيّز نصف قطره أصغر بنحو مئة ألف مرة من نصف قطر الذرّة."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : dessiner le noyau à une taille comparable à celle de l'atome.\nQuestion : si le noyau était une bille de 1 cm, quelle serait la taille de l'atome ?\nEn classe : calculer le rapport des rayons (environ 10⁻¹⁰ m / 10⁻¹⁵ m) puis utiliser le voyage dans l'atome de l'application.",
+     "en": "Common mistake: drawing the nucleus at a size comparable to the atom.\nQuestion: if the nucleus were a 1 cm marble, how big would the atom be?\nIn class: calculate the ratio of the radii (about 10⁻¹⁰ m / 10⁻¹⁵ m), then use the app's journey inside the atom.",
+     "ar": "خطأ شائع: رسم النواة بحجم قريب من حجم الذرّة.\nسؤال: لو كانت النواة كُرية قطرها 1 سم، فما حجم الذرّة؟\nفي القسم: حساب نسبة أنصاف الأقطار (نحو 10⁻¹⁰ م / 10⁻¹⁵ م) ثم استعمال رحلة داخل الذرّة في التطبيق."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -1158,7 +1390,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -1189,6 +1421,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -1225,7 +1472,11 @@
      "ar": "نويّة شحنتها ‎+e (e ≈ 1,602 × 10⁻¹⁹ كولوم) وكتلتها ≈ 1,673 × 10⁻²⁷ كغ. وعدد بروتونات النواة هو العدد الذرّي Z الذي يحدّد العنصر. والبروتون ليس جسيمًا أوّليًّا: فهو يتكوّن من كواركات (كواركان u وكوارك d) تربطها الغلوونات."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser que changer le nombre de neutrons ou d'électrons change l'élément.\nQuestion : que devient un noyau qui gagne un proton ?\nEn classe : jeu de cartes où l'on ajoute ou retire protons, neutrons, électrons et où l'on nomme à chaque fois ce qu'on obtient (élément, isotope, ion).",
+     "en": "Common mistake: thinking that changing the number of neutrons or electrons changes the element.\nQuestion: what does a nucleus become if it gains a proton?\nIn class: a card game in which pupils add or remove protons, neutrons and electrons and name what they get each time (element, isotope, ion).",
+     "ar": "خطأ شائع: الظنّ أن تغيير عدد النيوترونات أو الإلكترونات يغيّر العنصر.\nسؤال: ماذا تصير نواة اكتسبت بروتونًا؟\nفي القسم: لعبة بطاقات يُضاف فيها أو يُنزع بروتون أو نيوترون أو إلكترون، ويُسمّى في كل مرة ما نحصل عليه (عنصر، نظير، أيون)."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -1248,7 +1499,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -1279,6 +1530,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -1315,7 +1581,11 @@
      "ar": "نويّة متعادلة كهربائيًّا كتلتها ≈ 1,675 × 10⁻²⁷ كغ، أكبر قليلًا من كتلة البروتون. ويميّز عدد النيوترونات نظائر العنصر الواحد. يتكوّن النيوترون من كواركات (كوارك u وكواركان d). وخارج النواة يتفكّك (عمر النصف نحو 10 دقائق)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire que le neutron est un proton et un électron « collés ».\nQuestion : quel est le rôle des neutrons dans le noyau ?\nEn classe : comparer les rapports neutrons/protons des noyaux légers et lourds dans le tableau, pour constater qu'il faut davantage de neutrons dans les noyaux lourds.",
+     "en": "Common mistake: believing that a neutron is a proton and an electron \"stuck together\".\nQuestion: what role do neutrons play in the nucleus?\nIn class: compare the neutron/proton ratios of light and heavy nuclei in the table, to see that heavy nuclei need more neutrons.",
+     "ar": "خطأ شائع: الاعتقاد بأن النيوترون بروتون وإلكترون «ملتصقان».\nسؤال: ما دور النيوترونات في النواة؟\nفي القسم: مقارنة نسبة النيوترونات إلى البروتونات في النوى الخفيفة والثقيلة في الجدول، لملاحظة أن النوى الثقيلة تحتاج إلى نيوترونات أكثر."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -1341,7 +1611,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -1372,6 +1642,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -1408,7 +1693,11 @@
      "ar": "جسيم أوّلي شحنته ‎−e وكتلته ≈ 9,109 × 10⁻³¹ كغ، أخفّ من البروتون بنحو 1836 مرة. ويحدّد توزّع الإلكترونات في الذرّة (التوزيع الإلكتروني) الخواص الكيميائية. ولم تُرصد حتى اليوم أيّ بنية داخلية للإلكترون."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : se représenter l'électron comme une petite bille sur une orbite circulaire bien définie.\nQuestion : quelle particule est échangée ou partagée lors d'une réaction chimique ?\nEn classe : frotter une règle en plastique sur un tissu pour attirer de petits papiers : des électrons ont été transférés.",
+     "en": "Common mistake: picturing the electron as a little ball on a well-defined circular orbit.\nQuestion: which particle is exchanged or shared in a chemical reaction?\nIn class: rub a plastic ruler on cloth so it attracts small pieces of paper: electrons have been transferred.",
+     "ar": "خطأ شائع: تصوّر الإلكترون كُرية صغيرة على مدار دائري محدّد.\nسؤال: أيّ جسيم يُتبادل أو يُتشارك أثناء التفاعل الكيميائي؟\nفي القسم: دلك مسطرة بلاستيكية بقطعة قماش لتجذب قصاصات ورق صغيرة: لقد انتقلت إلكترونات."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -1430,7 +1719,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -1461,6 +1750,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -1499,7 +1803,11 @@
      "ar": "اسم عام لمكوّنات النواة: البروتونات والنيوترونات. وعدد نويّات النواة هو عددها الكتلي A. وتترابط النويّات بالتفاعل القوي الذي يتغلّب، على مسافات قصيرة جدًّا، على التنافر الكهربائي بين البروتونات."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : oublier que les nucléons comprennent les deux sortes de particules du noyau.\nQuestion : combien de nucléons dans le noyau de ²³⁸U ?\nEn classe : faire calculer A, Z et N pour cinq noyaux choisis dans le tableau périodique.",
+     "en": "Common mistake: forgetting that nucleons include both kinds of particle in the nucleus.\nQuestion: how many nucleons are in the ²³⁸U nucleus?\nIn class: calculate A, Z and N for five nuclei chosen from the periodic table.",
+     "ar": "خطأ شائع: نسيان أن النويّات تشمل نوعي جسيمات النواة كليهما.\nسؤال: كم نويّة في نواة ²³⁸U؟\nفي القسم: حساب A وZ وN لخمس نوى مختارة من الجدول الدوري."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -1519,7 +1827,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -1550,6 +1858,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -1586,7 +1909,11 @@
      "ar": "جسيم أوّلي يخضع للتفاعل القوي. توجد ست نكهات (u، d، s، c، b، t)، وتتكوّن البروتونات والنيوترونات من كواركات u وd. شحنات الكواركات كسرية (‎+2/3 e للكوارك u، و‎−1/3 e للكوارك d)، ولا تُرصد منفردة أبدًا (الحبس). ولم تُرصد لها بنية داخلية حتى اليوم."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : imaginer qu'on pourrait « casser » un proton pour en sortir un quark isolé.\nQuestion : comment obtenir la charge +1 du proton avec les charges +2/3 et −1/3 ?\nEn classe : faire combiner des cartes « u » (+2/3) et « d » (−1/3) pour retrouver les charges du proton (uud) et du neutron (udd).",
+     "en": "Common mistake: imagining that a proton could be \"broken\" to pull out a single quark.\nQuestion: how do you get the proton's +1 charge from charges of +2/3 and −1/3?\nIn class: combine \"u\" (+2/3) and \"d\" (−1/3) cards to find the charges of the proton (uud) and neutron (udd).",
+     "ar": "خطأ شائع: تخيّل أننا نستطيع «كسر» البروتون لإخراج كوارك منفرد.\nسؤال: كيف نحصل على شحنة البروتون ‎+1 من الشحنتين ‎+2/3 و‎−1/3؟\nفي القسم: الجمع بين بطاقات «u» ‏(‎+2/3) و«d» ‏(‎−1/3) لإيجاد شحنتي البروتون (uud) والنيوترون (udd)."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -1608,7 +1935,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -1639,6 +1966,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -1679,7 +2021,11 @@
      "ar": "جسيم ليست له، وفق المعارف الحالية (النموذج القياسي)، بنية داخلية مرصودة: الكواركات، واللبتونات (ومنها الإلكترون والنيوترينوات)، وبوزونات القياس (ومنها الفوتون والغلوونات)، وبوزون هيغز. أما البروتون والنيوترون فليسا أوّليّين."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire que « élémentaire » veut dire « démontré indivisible pour toujours » ; c'est l'état actuel des observations.\nQuestion : pourquoi le proton n'est-il pas une particule élémentaire ?\nEn classe : faire trier des cartes (électron, proton, neutron, quark u, photon) en « composées » et « élémentaires », avec justification.",
+     "en": "Common mistake: thinking that \"elementary\" means \"proven indivisible for ever\"; it reflects current observations.\nQuestion: why is the proton not an elementary particle?\nIn class: sort cards (electron, proton, neutron, u quark, photon) into \"composite\" and \"elementary\", with a reason for each.",
+     "ar": "خطأ شائع: الاعتقاد بأن «أوّلي» تعني «ثبت أنه غير قابل للانقسام إلى الأبد»؛ وإنما تعبّر عن حالة الأرصاد الحالية.\nسؤال: لماذا ليس البروتون جسيمًا أوّليًّا؟\nفي القسم: تصنيف بطاقات (إلكترون، بروتون، نيوترون، كوارك u، فوتون) إلى «مركّبة» و«أوّلية» مع التعليل."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -1700,7 +2046,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -1731,6 +2077,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -1767,7 +2128,11 @@
      "ar": "كل جسيم أصغر من الذرّة. بعضها مركّب (البروتونات والنيوترونات المكوّنة من كواركات)، وبعضها أوّلي (الإلكترون والكواركات والفوتون)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser que toutes les particules subatomiques sont dans le noyau.\nQuestion : où se trouvent les électrons ?\nEn classe : faire dessiner un atome légendé (noyau, protons, neutrons, électrons) puis comparer avec les vues du voyage dans l'atome.",
+     "en": "Common mistake: thinking that all subatomic particles are in the nucleus.\nQuestion: where are the electrons?\nIn class: have pupils draw a labelled atom (nucleus, protons, neutrons, electrons), then compare with the views in the journey inside the atom.",
+     "ar": "خطأ شائع: الظنّ أن كل الجسيمات دون الذرّية موجودة في النواة.\nسؤال: أين توجد الإلكترونات؟\nفي القسم: جعل التلاميذ يرسمون ذرّة مع البيانات (نواة، بروتونات، نيوترونات، إلكترونات) ثم المقارنة مع مشاهد رحلة داخل الذرّة."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -1788,7 +2153,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -1819,6 +2184,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -1863,7 +2243,11 @@
      "ar": "عدد البروتونات Z في النواة. يحدّد العنصر الكيميائي ومكانه في الجدول الدوري. وفي الذرّة المتعادلة يساوي أيضًا عدد الإلكترونات."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : confondre le numéro atomique Z et le nombre de masse A dans la notation ᴬ_Z X.\nQuestion : quel est l'élément de numéro atomique 26 ?\nEn classe : jeu « qui suis-je ? » : on donne Z, les élèves trouvent l'élément et sa place dans le tableau de l'application.",
+     "en": "Common mistake: confusing the atomic number Z with the mass number A in the ᴬ_Z X notation.\nQuestion: which element has atomic number 26?\nIn class: a \"who am I?\" game: Z is given and pupils find the element and its place in the app's table.",
+     "ar": "خطأ شائع: الخلط بين العدد الذرّي Z والعدد الكتلي A في الترميز ᴬ_Z X.\nسؤال: ما العنصر الذي عدده الذرّي 26؟\nفي القسم: لعبة «من أنا؟»: يُعطى Z فيجد التلاميذ العنصر ومكانه في جدول التطبيق."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -1884,7 +2268,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -1915,6 +2299,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -1958,7 +2357,11 @@
      "ar": "عدد النويّات A في النواة: A = Z + N، حيث N عدد النيوترونات. وهو عدد صحيح لا ينبغي الخلط بينه وبين الكتلة الذرّية التي تُقاس بوحدات الكتلة وليست عددًا صحيحًا."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : confondre le nombre de masse (entier) avec la masse atomique du tableau (35,45 pour le chlore).\nQuestion : pourquoi la masse atomique du chlore n'est-elle pas un nombre entier ?\nEn classe : calculer la moyenne pondérée de ³⁵Cl (environ 76 %) et ³⁷Cl (environ 24 %).",
+     "en": "Common mistake: confusing the mass number (a whole number) with the atomic mass in the table (35.45 for chlorine).\nQuestion: why is chlorine's atomic mass not a whole number?\nIn class: calculate the weighted average of ³⁵Cl (about 76 %) and ³⁷Cl (about 24 %).",
+     "ar": "خطأ شائع: الخلط بين العدد الكتلي (عدد صحيح) والكتلة الذرّية في الجدول (35,45 للكلور).\nسؤال: لماذا ليست الكتلة الذرّية للكلور عددًا صحيحًا؟\nفي القسم: حساب المتوسّط المرجّح لـ³⁵Cl (نحو 76 %) و³⁷Cl (نحو 24 %)."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -1980,7 +2383,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -2011,6 +2414,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -2051,7 +2469,11 @@
      "ar": "توزّع إلكترونات الذرّة أو الأيون على الطبقات الفرعية (1s، 2s، 2p، 3s…)، ويُكتب مثلًا 1s² 2s² 2p⁴ للأكسجين. وتحدّد إلكترونات الطبقة الأخيرة (إلكترونات التكافؤ) السلوك الكيميائي. ويتبع الامتلاء عمومًا قاعدة مادلونغ (كليتشكوفسكي) مع استثناءات (Cr، Cu…)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : remplir les couches « 2, 8, 8, 18 » sans comprendre, puis s'étonner que le potassium commence la 4e couche.\nQuestion : combien d'électrons sur la couche externe de l'oxygène, et pourquoi forme-t-il deux liaisons ?\nEn classe : faire relier la colonne du tableau au nombre d'électrons de valence pour les éléments des trois premières périodes.",
+     "en": "Common mistake: filling shells \"2, 8, 8, 18\" by rote, then being surprised that potassium starts the 4th shell.\nQuestion: how many electrons does oxygen have in its outer shell, and why does it form two bonds?\nIn class: link the column of the table to the number of valence electrons for the elements of the first three periods.",
+     "ar": "خطأ شائع: ملء الطبقات «2، 8، 8، 18» آليًّا ثم الاستغراب من بدء البوتاسيوم الطبقة الرابعة.\nسؤال: كم إلكترونًا على الطبقة الخارجية للأكسجين، ولماذا يكوّن رابطتين؟\nفي القسم: ربط عمود الجدول بعدد إلكترونات التكافؤ لعناصر الدورات الثلاث الأولى."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -2072,7 +2494,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -2103,6 +2525,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -2141,7 +2578,11 @@
      "ar": "عدد الروابط التساهمية التي تكوّنها الذرّة في مركّباتها المعتادة: H ‏1، O ‏2، N ‏3، C ‏4. وهو ناتج عن عدد إلكترونات التكافؤ وقاعدة الثمانية (الثنائية للهيدروجين). ولبعض العناصر عدّة تكافؤات (S: 2 أو 4 أو 6)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : dessiner un carbone à trois ou cinq liaisons.\nQuestion : dans l'éthanol C₂H₅OH, combien de liaisons forme chaque atome ?\nEn classe : faire construire des molécules dans le constructeur de l'application, qui signale toute valence dépassée.",
+     "en": "Common mistake: drawing a carbon with three or five bonds.\nQuestion: in ethanol C₂H₅OH, how many bonds does each atom form?\nIn class: have pupils build molecules in the app's builder, which flags any exceeded valence.",
+     "ar": "خطأ شائع: رسم كربون بثلاث روابط أو خمس.\nسؤال: في الإيثانول C₂H₅OH، كم رابطة تكوّن كل ذرّة؟\nفي القسم: جعل التلاميذ يبنون جزيئات في ورشة البناء بالتطبيق، التي تنبّه إلى كل تجاوز للتكافؤ."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -2161,7 +2602,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -2192,6 +2633,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -2228,7 +2684,11 @@
      "ar": "قدرة الذرّة على جذب إلكترونات الرابطة نحوها. وعلى سلّم باولنغ يكون الفلور الأعلى كهروسلبية (3,98)؛ وتزداد الكهروسلبية عمومًا من اليسار إلى اليمين ومن الأسفل إلى الأعلى في الجدول الدوري. والفرق الكبير في الكهروسلبية يجعل الرابطة قطبية، بل أيونية."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire que l'électronégativité est une charge que porte l'atome.\nQuestion : dans la liaison O–H, de quel côté les électrons sont-ils plus souvent ?\nEn classe : comparer les valeurs de Pauling dans le module Tendances et faire prédire le caractère polaire de H–Cl, C–H, Na–Cl.",
+     "en": "Common mistake: believing that electronegativity is a charge carried by the atom.\nQuestion: in an O–H bond, on which side are the electrons more often found?\nIn class: compare Pauling values in the Trends module and predict whether H–Cl, C–H and Na–Cl are polar.",
+     "ar": "خطأ شائع: الاعتقاد بأن الكهروسلبية شحنة تحملها الذرّة.\nسؤال: في الرابطة O–H، في أيّ جهة توجد الإلكترونات أكثر؟\nفي القسم: مقارنة قيم باولنغ في وحدة الاتجاهات وتوقّع قطبية H–Cl وC–H وNa–Cl."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -2249,7 +2709,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -2280,6 +2740,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -2316,7 +2791,11 @@
      "ar": "تفاعل يُبقي الذرّات أو الأيونات مترابطة. وبحسب طريقة مشاركة الإلكترونات أو انتقالها نميّز الرابطة التساهمية والرابطة الأيونية والرابطة الفلزية. وتكوين الرابطة يحرّر طاقة، وكسرها يتطلّب طاقة."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser que rompre une liaison libère de l'énergie (comme « casser » libère de la force).\nQuestion : faut-il fournir ou récupérer de l'énergie pour séparer les atomes d'une molécule ?\nEn classe : discuter la combustion du butane : de l'énergie est libérée parce que les liaisons formées sont plus fortes que celles rompues.",
+     "en": "Common mistake: thinking that breaking a bond releases energy (as if \"breaking\" released force).\nQuestion: must energy be supplied or is it recovered when separating the atoms of a molecule?\nIn class: discuss the burning of butane: energy is released because the bonds formed are stronger than those broken.",
+     "ar": "خطأ شائع: الظنّ أن كسر الرابطة يحرّر طاقة (كأن «الكسر» يحرّر قوّة).\nسؤال: هل يلزم تزويد طاقة أم نسترجعها لفصل ذرّات جزيء؟\nفي القسم: مناقشة احتراق البوتان: تتحرّر طاقة لأن الروابط المتكوّنة أقوى من الروابط المكسورة."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -2339,7 +2818,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -2370,6 +2849,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -2406,7 +2900,11 @@
      "ar": "رابطة تتكوّن بمشاركة زوج من الإلكترونات (أو أكثر: الروابط الثنائية والثلاثية) بين ذرّتين، غالبًا من اللافلزات. وتكون مستقطبة إذا اختلفت كهروسلبية الذرّتين."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire que dans une liaison covalente un atome « donne » son électron à l'autre.\nQuestion : combien d'électrons sont partagés dans une double liaison ?\nEn classe : représenter H₂, O₂ et N₂ en schéma de Lewis et compter les électrons de chaque atome.",
+     "en": "Common mistake: believing that in a covalent bond one atom \"gives\" its electron to the other.\nQuestion: how many electrons are shared in a double bond?\nIn class: draw H₂, O₂ and N₂ as Lewis structures and count each atom's electrons.",
+     "ar": "خطأ شائع: الاعتقاد بأن ذرّة في الرابطة التساهمية «تعطي» إلكترونها للأخرى.\nسؤال: كم إلكترونًا يُتشارك في الرابطة الثنائية؟\nفي القسم: تمثيل H₂ وO₂ وN₂ بمخطّطات لويس وعدّ إلكترونات كل ذرّة."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -2428,7 +2926,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -2459,6 +2957,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -2495,7 +3008,11 @@
      "ar": "تجاذب كهربائي ساكن بين أيونات متعاكسة الشحنة، يميّز المركّبات المكوّنة من فلز ولافلز عالي الكهروسلبية (NaCl). وتنتظم الأيونات في شبكة بلّورية، ويكون الصلب الأيوني متعادلًا في مجمله."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : parler de « molécule de NaCl » ; le sel est un cristal d'ions, sans molécules séparées.\nQuestion : pourquoi le sel solide ne conduit-il pas le courant, alors que l'eau salée le conduit ?\nEn classe : observer des grains de sel à la loupe (cubes) puis tester la conduction du sel sec et de l'eau salée.",
+     "en": "Common mistake: speaking of a \"NaCl molecule\"; salt is a crystal of ions with no separate molecules.\nQuestion: why does solid salt not conduct current while salt water does?\nIn class: look at salt grains through a magnifying glass (cubes), then test the conduction of dry salt and of salt water.",
+     "ar": "خطأ شائع: الحديث عن «جزيء NaCl»؛ فالملح بلّورة من الأيونات بلا جزيئات منفصلة.\nسؤال: لماذا لا يوصل الملح الصلب التيّار بينما يوصله الماء المالح؟\nفي القسم: ملاحظة حبّات الملح بالمكبّرة (مكعّبات) ثم اختبار توصيل الملح الجاف والماء المالح."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -2518,7 +3035,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -2549,6 +3066,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -2585,7 +3117,11 @@
      "ar": "تماسك الفلز، ويوصف بأنه شبكة من الكاتيونات مغمورة في إلكترونات غير متمركزة يتشاركها البلّور كلّه. وتفسّر ناقلية الفلزات الكهربائية والحرارية وقابليتها للطرق."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire que les métaux conduisent parce que leurs atomes sont « chargés ».\nQuestion : pourquoi un fil de cuivre conduit-il le courant alors qu'un fil de nylon non ?\nEn classe : tester avec une pile et une ampoule des objets en métal, bois, plastique et une mine de crayon (graphite, un non-métal qui conduit aussi).",
+     "en": "Common mistake: believing that metals conduct because their atoms are \"charged\".\nQuestion: why does a copper wire conduct current while a nylon thread does not?\nIn class: test metal, wood and plastic objects and a pencil lead (graphite, a non-metal that also conducts) with a battery and a bulb.",
+     "ar": "خطأ شائع: الاعتقاد بأن الفلزات توصل لأن ذرّاتها «مشحونة».\nسؤال: لماذا يوصل سلك النحاس التيّار ولا يوصله خيط النايلون؟\nفي القسم: اختبار أشياء من فلز وخشب وبلاستيك وسنّ قلم رصاص (الغرافيت، لافلز يوصل أيضًا) ببطارية ومصباح."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -2605,7 +3141,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -2636,6 +3172,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -2676,7 +3227,11 @@
      "ar": "تفاعل بين ذرّة هيدروجين مرتبطة بذرّة عالية الكهروسلبية (O، N، F) وزوج إلكتروني غير رابط على ذرّة أخرى عالية الكهروسلبية. وهي أضعف من الرابطة التساهمية، وتفسّر ارتفاع درجة غليان الماء، وبنية الجليد، وتزاوج قواعد الحمض النووي."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : confondre la liaison hydrogène (entre molécules) avec la liaison O–H covalente (dans la molécule).\nQuestion : quand l'eau bout, quelles liaisons sont rompues ?\nEn classe : comparer la tension superficielle de l'eau (une pièce posée à plat, des gouttes bombées) avec celle de l'eau savonneuse.",
+     "en": "Common mistake: confusing the hydrogen bond (between molecules) with the covalent O–H bond (inside the molecule).\nQuestion: when water boils, which bonds are broken?\nIn class: compare the surface tension of water (a coin laid flat, domed drops) with that of soapy water.",
+     "ar": "خطأ شائع: الخلط بين الرابطة الهيدروجينية (بين الجزيئات) والرابطة التساهمية O–H (داخل الجزيء).\nسؤال: عندما يغلي الماء، أيّ روابط تنكسر؟\nفي القسم: مقارنة التوتّر السطحي للماء (قطعة نقدية موضوعة بشكل مسطّح، قطرات محدّبة) مع ماء الصابون."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -2697,7 +3252,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -2728,6 +3283,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -2764,7 +3334,11 @@
      "ar": "توزّع غير متساوٍ للشحنات في رابطة أو جزيء، سببه اختلاف الكهروسلبية. ويكون الجزيء قطبيًّا إذا لم تتعادل قطبيات روابطه، وذلك يتوقّف على شكله الهندسي: H₂O قطبي وCO₂ غير قطبي. وتذوب الأنواع القطبية جيّدًا في المذيبات القطبية."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser qu'une molécule avec des liaisons polaires est forcément polaire (CO₂ ne l'est pas).\nQuestion : pourquoi l'huile ne se mélange-t-elle pas à l'eau ?\nEn classe : approcher une règle électrisée d'un mince filet d'eau du robinet : le filet est dévié.",
+     "en": "Common mistake: thinking that a molecule with polar bonds must be polar (CO₂ is not).\nQuestion: why does oil not mix with water?\nIn class: bring a charged ruler close to a thin stream of tap water: the stream bends.",
+     "ar": "خطأ شائع: الظنّ أن الجزيء ذا الروابط القطبية قطبي حتمًا (CO₂ ليس قطبيًّا).\nسؤال: لماذا لا يمتزج الزيت بالماء؟\nفي القسم: تقريب مسطرة مكهربة من خيط رفيع من ماء الحنفية: ينحرف الخيط."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -2787,7 +3361,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -2818,6 +3392,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -2860,7 +3449,11 @@
      "ar": "وحدة كمّية المادة في النظام الدولي (رمزها mol). ومنذ 2019 يحتوي المول على 6,022 140 76 × 10²³ كيانًا أوّليًّا بالضبط (ذرّات، جزيئات، أيونات…)، وهو عدد تثبّته ثابتة أفوغادرو."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire qu'une mole est une masse, toujours la même pour toutes les espèces.\nQuestion : une mole de fer et une mole d'eau ont-elles la même masse ?\nEn classe : peser une mole de sel (58,4 g), de sucre (342 g) et d'eau (18 g) pour voir des quantités très différentes contenant le même nombre d'entités.",
+     "en": "Common mistake: believing that a mole is a mass, the same for every species.\nQuestion: do a mole of iron and a mole of water have the same mass?\nIn class: weigh one mole of salt (58.4 g), sugar (342 g) and water (18 g) to see very different amounts containing the same number of entities.",
+     "ar": "خطأ شائع: الاعتقاد بأن المول كتلة واحدة لكل الأنواع.\nسؤال: هل لمول من الحديد ومول من الماء الكتلة نفسها؟\nفي القسم: وزن مول من الملح (58,4 غ) ومن السكّر (342 غ) ومن الماء (18 غ) لرؤية كمّيات مختلفة جدًّا تحتوي العدد نفسه من الكيانات."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -2881,7 +3474,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -2912,6 +3505,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -2956,7 +3564,11 @@
      "ar": "الثابتة N_A = 6,022 140 76 × 10²³ mol⁻¹، وهي قيمة مضبوطة منذ مراجعة النظام الدولي للوحدات سنة 2019. وتربط عدد الكيانات N بكمّية المادة n‏: N = n × N_A."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : écrire N_A sans unité ; c'est un nombre par mole (mol⁻¹).\nQuestion : combien de molécules dans 0,5 mol d'eau ?\nEn classe : faire estimer le temps qu'il faudrait pour compter 6 × 10²³ grains au rythme d'un par seconde, pour faire sentir l'ordre de grandeur.",
+     "en": "Common mistake: writing N_A without a unit; it is a number per mole (mol⁻¹).\nQuestion: how many molecules are in 0.5 mol of water?\nIn class: estimate how long it would take to count 6 × 10²³ grains at one per second, to give a feel for the order of magnitude.",
+     "ar": "خطأ شائع: كتابة N_A بلا وحدة؛ فهي عدد لكل مول (mol⁻¹).\nسؤال: كم جزيئًا في 0,5 مول من الماء؟\nفي القسم: تقدير المدّة اللازمة لعدّ 6 × 10²³ حبّة بمعدّل حبّة في الثانية، للإحساس بالرتبة."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -2974,7 +3586,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -3005,6 +3617,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -3047,7 +3674,11 @@
      "ar": "كتلة مول واحد من الكيانات، يُرمز إليها بـ M وتُقاس بـ g·mol⁻¹. وهي بالنسبة إلى الجزيء مجموع الكتل المولية الذرّية: M(H₂O) = 2 × 1,008 + 16,00 ≈ 18,02 g·mol⁻¹. وتربط الكتلة بكمّية المادة: n = m / M."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : additionner les masses molaires sans tenir compte des indices (CO₂ calculé comme C + O).\nQuestion : quelle est la masse molaire de CO₂ ?\nEn classe : calculer plusieurs masses molaires à la main, puis vérifier avec le constructeur de l'application qui les affiche.",
+     "en": "Common mistake: adding molar masses without taking subscripts into account (CO₂ calculated as C + O).\nQuestion: what is the molar mass of CO₂?\nIn class: calculate several molar masses by hand, then check them with the app's builder, which displays them.",
+     "ar": "خطأ شائع: جمع الكتل المولية دون مراعاة الأدلّة (حساب CO₂ على أنه C + O).\nسؤال: ما الكتلة المولية لـCO₂؟\nفي القسم: حساب عدّة كتل مولية يدويًّا ثم التحقّق منها بورشة البناء في التطبيق التي تعرضها."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -3068,7 +3699,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -3099,6 +3730,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -3141,7 +3787,11 @@
      "ar": "مقدار n يُقاس بالمول، ويتناسب مع عدد الكيانات: n = N / N_A. ويُحسب أيضًا انطلاقًا من كتلة (n = m / M) أو من محلول (n = C × V). وتُبنى معادلات التفاعل على كمّيات المادة لا على الكتل."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : comparer des quantités de réactifs en grammes au lieu de moles.\nQuestion : 10 g de dihydrogène et 10 g de dioxygène contiennent-ils autant de molécules ?\nEn classe : exercices guidés n = m / M sur des produits du quotidien (sucre, sel, bicarbonate).",
+     "en": "Common mistake: comparing amounts of reactants in grams instead of moles.\nQuestion: do 10 g of hydrogen gas and 10 g of oxygen gas contain the same number of molecules?\nIn class: guided n = m / M exercises on everyday products (sugar, salt, baking soda).",
+     "ar": "خطأ شائع: مقارنة كمّيات المتفاعلات بالغرامات بدل المولات.\nسؤال: هل تحتوي 10 غ من ثنائي الهيدروجين و10 غ من ثنائي الأكسجين العدد نفسه من الجزيئات؟\nفي القسم: تمارين موجّهة n = m / M على منتجات يومية (السكّر، الملح، البيكربونات)."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -3161,7 +3811,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -3192,6 +3842,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -3228,7 +3893,11 @@
      "ar": "خليط متجانس يُحصل عليه بإذابة مذاب أو أكثر في مذيب. وعندما يكون المذيب ماءً يُسمّى محلولًا مائيًّا."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser que le soluté disparaît ou que la solution pèse moins.\nQuestion : 100 g d'eau + 10 g de sel donnent quelle masse de solution ?\nEn classe : peser l'eau, le sel, puis la solution après dissolution.",
+     "en": "Common mistake: thinking that the solute disappears or that the solution weighs less.\nQuestion: 100 g of water + 10 g of salt give what mass of solution?\nIn class: weigh the water, the salt, then the solution after dissolving.",
+     "ar": "خطأ شائع: الظنّ أن المذاب يختفي أو أن المحلول يزن أقل.\nسؤال: 100 غ من الماء + 10 غ من الملح تعطي أيّ كتلة من المحلول؟\nفي القسم: وزن الماء ثم الملح ثم المحلول بعد الإذابة."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -3250,7 +3919,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -3281,6 +3950,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -3317,7 +4001,11 @@
      "ar": "النوع الغالب في المحلول، وفيه يُذاب المذاب. والماء مذيب قطبي يُذيب جيّدًا الأنواع الأيونية والقطبية؛ أما المذيبات غير القطبية (الهكسان الحلقي…) فتُذيب غالبًا الأنواع غير القطبية."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire que l'eau dissout tout.\nQuestion : pourquoi enlève-t-on une tache de graisse avec du savon et pas avec de l'eau seule ?\nEn classe : comparer la dissolution du sel, du sucre et de l'huile dans l'eau, puis dans un peu d'huile.",
+     "en": "Common mistake: believing that water dissolves everything.\nQuestion: why is a grease stain removed with soap rather than water alone?\nIn class: compare how salt, sugar and oil dissolve in water, then in a little oil.",
+     "ar": "خطأ شائع: الاعتقاد بأن الماء يُذيب كل شيء.\nسؤال: لماذا نزيل بقعة الدهن بالصابون لا بالماء وحده؟\nفي القسم: مقارنة ذوبان الملح والسكّر والزيت في الماء، ثم في قليل من الزيت."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -3339,7 +4027,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -3370,6 +4058,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -3406,7 +4109,11 @@
      "ar": "نوع كيميائي مُذاب في مذيب بكمّية أقل. وقد يكون صلبًا (الملح) أو سائلًا (الإيثانول) أو غازًا (ثاني أكسيد الكربون في الماء الغازي)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser qu'un soluté est forcément un solide.\nQuestion : dans une boisson gazeuse, quel soluté s'échappe quand on ouvre la bouteille ?\nEn classe : ouvrir une bouteille de boisson gazeuse froide et une tiède pour comparer le dégagement de gaz.",
+     "en": "Common mistake: thinking that a solute must be a solid.\nQuestion: in a fizzy drink, which solute escapes when the bottle is opened?\nIn class: open a cold and a lukewarm bottle of fizzy drink and compare how much gas escapes.",
+     "ar": "خطأ شائع: الظنّ أن المذاب صلب حتمًا.\nسؤال: في مشروب غازي، أيّ مذاب يفلت عند فتح القارورة؟\nفي القسم: فتح قارورة مشروب غازي باردة وأخرى فاترة ومقارنة انطلاق الغاز."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -3428,7 +4135,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -3459,6 +4166,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -3499,7 +4221,11 @@
      "ar": "عملية يتشتّت فيها المذاب في المذيب حتى يتكوّن محلول متجانس. وبالنسبة إلى صلب أيوني في الماء تنفصل الأيونات وتحيط نفسها بجزيئات الماء (الإذابة/الإماهة). وتُحفظ الكتلة: لا شيء يختفي."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : confondre dissoudre et fondre (« le sucre fond dans le thé »).\nQuestion : quelle est la différence entre le sucre qui se dissout dans l'eau et le beurre qui fond au soleil ?\nEn classe : dissoudre un morceau de sucre dans l'eau froide et un autre dans l'eau chaude, avec et sans agiter, et comparer les durées.",
+     "en": "Common mistake: confusing dissolving and melting (\"the sugar melts in the tea\").\nQuestion: what is the difference between sugar dissolving in water and butter melting in the sun?\nIn class: dissolve one sugar cube in cold water and another in hot water, with and without stirring, and compare the times.",
+     "ar": "خطأ شائع: الخلط بين الذوبان والانصهار («يذوب السكّر في الشاي» بمعنى ينصهر).\nسؤال: ما الفرق بين السكّر الذي يذوب في الماء والزبدة التي تنصهر تحت الشمس؟\nفي القسم: إذابة قطعة سكّر في ماء بارد وأخرى في ماء ساخن، مع التحريك ودونه، ومقارنة المدد."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -3521,7 +4247,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -3552,6 +4278,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -3588,7 +4329,11 @@
      "ar": "التركيز الكتلي C_m = m / V ‏(g·L⁻¹) أو التركيز المولي C = n / V ‏(mol·L⁻¹)، حيث V حجم المحلول. وتخفيف المحلول يُنقص تركيزه دون تغيير كمّية المذاب."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser que diluer change la quantité de soluté.\nQuestion : on ajoute 100 mL d'eau à 100 mL de solution à 10 g/L : quelle nouvelle concentration ?\nEn classe : préparer une gamme de dilutions colorées (sirop ou colorant alimentaire) et les ranger par teinte.",
+     "en": "Common mistake: thinking that diluting changes the amount of solute.\nQuestion: 100 mL of water is added to 100 mL of a 10 g/L solution: what is the new concentration?\nIn class: prepare a range of coloured dilutions (syrup or food colouring) and arrange them by shade.",
+     "ar": "خطأ شائع: الظنّ أن التخفيف يغيّر كمّية المذاب.\nسؤال: نضيف 100 مل من الماء إلى 100 مل من محلول تركيزه 10 g/L: ما التركيز الجديد؟\nفي القسم: تحضير سلسلة من التخفيفات الملوّنة (شراب أو ملوّن غذائي) وترتيبها بحسب درجة اللون."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -3611,7 +4356,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -3642,6 +4387,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -3678,7 +4438,11 @@
      "ar": "أقصى كتلة (أو كمّية مادة) من المذاب يمكن إذابتها في لتر من المذيب عند درجة حرارة معيّنة. وتتوقّف على طبيعة المذاب والمذيب، وعمومًا على درجة الحرارة (السكّر أكثر ذوبانًا في الماء الساخن)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : confondre « se dissout vite » et « est très soluble ».\nQuestion : agiter permet-il de dissoudre davantage de sel dans la même eau ?\nEn classe : ajouter du sel cuillère par cuillère dans 100 mL d'eau jusqu'à ce qu'il en reste au fond, puis recommencer avec de l'eau chaude.",
+     "en": "Common mistake: confusing \"dissolves quickly\" with \"is very soluble\".\nQuestion: does stirring allow more salt to dissolve in the same water?\nIn class: add salt spoon by spoon to 100 mL of water until some remains at the bottom, then repeat with hot water.",
+     "ar": "خطأ شائع: الخلط بين «يذوب بسرعة» و«شديد الذوبان».\nسؤال: هل يسمح التحريك بإذابة مزيد من الملح في الماء نفسه؟\nفي القسم: إضافة الملح ملعقة بعد ملعقة إلى 100 مل من الماء حتى يبقى منه شيء في القاع، ثم إعادة التجربة بماء ساخن."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -3700,7 +4464,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -3731,6 +4495,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -3773,7 +4552,11 @@
      "ar": "حالة محلول يحتوي على أقصى كمّية من المذاب عند درجة حرارة معيّنة (ذوبانيته). وكل مذاب يُضاف لا يذوب ويبقى راسبًا؛ ويكون المحلول حينئذ في حالة توازن مع هذا الصلب."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire qu'une solution saturée est « pleine » et ne peut plus rien dissoudre du tout.\nQuestion : une eau saturée en sel peut-elle encore dissoudre du sucre ?\nEn classe : à partir d'une eau salée saturée, ajouter un peu de sucre et observer.",
+     "en": "Common mistake: believing that a saturated solution is \"full\" and cannot dissolve anything at all.\nQuestion: can water saturated with salt still dissolve sugar?\nIn class: starting from saturated salt water, add a little sugar and observe.",
+     "ar": "خطأ شائع: الاعتقاد بأن المحلول المشبع «ممتلئ» ولا يستطيع إذابة أيّ شيء.\nسؤال: هل يستطيع ماء مشبع بالملح أن يُذيب السكّر؟\nفي القسم: انطلاقًا من ماء مالح مشبع، إضافة قليل من السكّر والملاحظة."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -3794,7 +4577,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -3825,6 +4608,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -3865,7 +4663,11 @@
      "ar": "مقدار يقيس حمضية محلول مائي: pH = −log[H₃O⁺] (التركيز بـ mol·L⁻¹، في المحاليل المخفّفة). وعند 25 °C يكون المحلول حمضيًّا إذا كان pH < 7، ومتعادلًا إذا كان pH = 7، وقاعديًّا إذا كان pH > 7. وتغيّر وحدة واحدة في pH يقابله عامل 10 في [H₃O⁺]."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser que l'échelle du pH est linéaire (pH 3 « deux fois plus acide » que pH 6).\nQuestion : de combien varie [H₃O⁺] entre pH 3 et pH 5 ?\nEn classe : fabriquer un indicateur coloré avec du jus de chou rouge et tester vinaigre, jus de citron, eau, eau savonneuse et solution de bicarbonate.",
+     "en": "Common mistake: thinking that the pH scale is linear (pH 3 \"twice as acidic\" as pH 6).\nQuestion: by how much does [H₃O⁺] change between pH 3 and pH 5?\nIn class: make an indicator from red cabbage juice and test vinegar, lemon juice, water, soapy water and baking soda solution.",
+     "ar": "خطأ شائع: الظنّ أن سلّم pH خطّي (pH 3 «أكثر حمضية مرتين» من pH 6).\nسؤال: بكم يتغيّر [H₃O⁺] بين pH 3 وpH 5؟\nفي القسم: صنع كاشف ملوّن من عصير الملفوف الأحمر واختبار الخل وعصير الليمون والماء وماء الصابون ومحلول البيكربونات."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -3888,7 +4690,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -3919,6 +4721,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -3955,7 +4772,11 @@
      "ar": "وفق تعريف برونستد، هو نوع قادر على التخلّي عن أيون هيدروجين H⁺ (بروتون): HCl، CH₃COOH. وفي الماء يكوّن الحمض أيونات الأكسونيوم H₃O⁺ ويخفض pH. والحمض القوي يتفاعل كلّيًّا مع الماء، والحمض الضعيف جزئيًّا."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire qu'un acide est toujours dangereux ou toujours « fort », ou à l'inverse le goûter pour le reconnaître.\nQuestion : le vinaigre et le jus de citron sont-ils des acides forts ou faibles ?\nEn classe : verser du vinaigre sur un peu de bicarbonate de soude et observer le dégagement de dioxyde de carbone (lunettes conseillées).",
+     "en": "Common mistake: believing that an acid is always dangerous or always \"strong\", or, on the contrary, tasting it to identify it.\nQuestion: are vinegar and lemon juice strong or weak acids?\nIn class: pour vinegar onto a little baking soda and observe the carbon dioxide released (goggles advised).",
+     "ar": "خطأ شائع: الاعتقاد بأن الحمض خطير دائمًا أو «قوي» دائمًا، أو على العكس تذوّقه للتعرّف عليه.\nسؤال: هل الخل وعصير الليمون حمضان قويان أم ضعيفان؟\nفي القسم: صبّ الخل على قليل من بيكربونات الصوديوم وملاحظة انطلاق ثاني أكسيد الكربون (يُنصح بالنظّارات)."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -3976,7 +4797,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -4007,6 +4828,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -4045,7 +4881,11 @@
      "ar": "وفق تعريف برونستد، هي نوع قادر على استقبال أيون هيدروجين H⁺‏: HO⁻، NH₃، CH₃COO⁻. وفي الماء ترفع القاعدة pH. ويكوّن الحمض وقاعدته المرافقة زوجًا حمض/قاعدة (CH₃COOH/CH₃COO⁻)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser qu'une base est inoffensive parce qu'elle n'est pas un acide ; la soude caustique est très corrosive.\nQuestion : comment reconnaître une solution basique sans la toucher ?\nEn classe : avec l'indicateur au chou rouge, tester de l'eau savonneuse et une solution de bicarbonate, puis neutraliser progressivement avec du vinaigre.",
+     "en": "Common mistake: thinking that a base is harmless because it is not an acid; caustic soda is very corrosive.\nQuestion: how can a basic solution be identified without touching it?\nIn class: with red cabbage indicator, test soapy water and baking soda solution, then neutralise them gradually with vinegar.",
+     "ar": "خطأ شائع: الظنّ أن القاعدة غير مؤذية لأنها ليست حمضًا؛ فالصودا الكاوية أكّالة جدًّا.\nسؤال: كيف نتعرّف على محلول قاعدي دون لمسه؟\nفي القسم: بكاشف الملفوف الأحمر، اختبار ماء الصابون ومحلول البيكربونات، ثم معادلتهما تدريجيًّا بالخل."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -4066,7 +4906,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -4097,6 +4937,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -4139,7 +4994,11 @@
      "ar": "تحوّل تُستهلك خلاله المتفاعلات وتتكوّن النواتج بكسر روابط وتكوين أخرى. وتُحفظ العناصر والكتلة والشحنة الكهربائية، ويوصف بمعادلة موزونة (CH₄ + 2 O₂ → CO₂ + 2 H₂O)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : confondre transformation physique (fusion de la glace, dissolution) et réaction chimique (combustion, rouille).\nQuestion : quand la glace fond, obtient-on une nouvelle espèce ?\nEn classe : trier des situations du quotidien (cuisson d'un œuf, évaporation, rouille, sucre dans l'eau, allumette qui brûle) en physiques et chimiques.",
+     "en": "Common mistake: confusing a physical change (ice melting, dissolving) with a chemical reaction (burning, rusting).\nQuestion: when ice melts, is a new species formed?\nIn class: sort everyday situations (cooking an egg, evaporation, rust, sugar in water, a burning match) into physical and chemical.",
+     "ar": "خطأ شائع: الخلط بين التحوّل الفيزيائي (انصهار الجليد، الإذابة) والتفاعل الكيميائي (الاحتراق، الصدأ).\nسؤال: عندما ينصهر الجليد، هل يتكوّن نوع جديد؟\nفي القسم: تصنيف مواقف يومية (طهي بيضة، تبخّر، صدأ، سكّر في الماء، عود ثقاب يحترق) إلى فيزيائية وكيميائية."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -4163,7 +5022,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -4194,6 +5053,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -4232,7 +5106,11 @@
      "ar": "نوع كيميائي يُستهلك أثناء التفاعل، ويُكتب على يسار السهم في المعادلة. والمتفاعل الذي ينفد أوّلًا هو المتفاعل المحدِّد، وهو الذي يحدّد أقصى كمّية من الناتج."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : oublier un réactif invisible, comme le dioxygène de l'air dans une combustion.\nQuestion : pourquoi une bougie s'éteint-elle sous un verre retourné ?\nEn classe : poser un verre sur une bougie allumée (sur une soucoupe, sous surveillance) et discuter du réactif qui manque.",
+     "en": "Common mistake: forgetting an invisible reactant, such as the oxygen in the air in a combustion.\nQuestion: why does a candle go out under an upturned glass?\nIn class: place a glass over a lit candle (on a saucer, under supervision) and discuss which reactant runs out.",
+     "ar": "خطأ شائع: نسيان متفاعل غير مرئي، مثل ثنائي الأكسجين في الهواء أثناء الاحتراق.\nسؤال: لماذا تنطفئ الشمعة تحت كأس مقلوب؟\nفي القسم: وضع كأس فوق شمعة مشتعلة (على صحن صغير وتحت المراقبة) ومناقشة المتفاعل الذي نفد."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -4252,7 +5130,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -4283,6 +5161,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -4319,7 +5212,11 @@
      "ar": "نوع كيميائي يتكوّن أثناء التفاعل، ويُكتب على يمين السهم. وتُحسب أقصى كمّية منه انطلاقًا من المتفاعل المحدِّد (جدول التقدّم)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser que les produits sont « faits de rien » ou qu'ils contiennent des atomes absents des réactifs.\nQuestion : d'où viennent les atomes de carbone du dioxyde de carbone produit par une bougie ?\nEn classe : faire équilibrer des équations simples et vérifier que chaque atome des produits vient d'un réactif.",
+     "en": "Common mistake: thinking that products are \"made from nothing\" or contain atoms not present in the reactants.\nQuestion: where do the carbon atoms of the carbon dioxide produced by a candle come from?\nIn class: balance simple equations and check that every atom in the products comes from a reactant.",
+     "ar": "خطأ شائع: الظنّ أن النواتج «تأتي من لا شيء» أو تحتوي على ذرّات غائبة عن المتفاعلات.\nسؤال: من أين تأتي ذرّات الكربون في ثاني أكسيد الكربون الذي تنتجه الشمعة؟\nفي القسم: موازنة معادلات بسيطة والتحقّق من أن كل ذرّة في النواتج تأتي من متفاعل."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -4339,7 +5236,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -4370,6 +5267,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -4408,7 +5320,11 @@
      "ar": "نوع يزيد سرعة التفاعل بفتح مسار له طاقة تنشيط أقل، ويُسترجع سليمًا في النهاية. ولا يغيّر حالة التوازن النهائية. والإنزيمات محفّزات حيوية."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire que le catalyseur est un réactif ou qu'il augmente la quantité de produit obtenue.\nQuestion : un catalyseur change-t-il le résultat final d'une réaction ?\nEn classe : comparer de l'eau oxygénée de pharmacie seule et avec un morceau de pomme de terre crue (une enzyme du végétal accélère sa décomposition).",
+     "en": "Common mistake: believing that the catalyst is a reactant or that it increases the amount of product obtained.\nQuestion: does a catalyst change the final result of a reaction?\nIn class: compare pharmacy hydrogen peroxide alone and with a piece of raw potato (a plant enzyme speeds up its decomposition).",
+     "ar": "خطأ شائع: الاعتقاد بأن المحفّز متفاعل أو أنه يزيد كمّية الناتج المحصّل.\nسؤال: هل يغيّر المحفّز النتيجة النهائية للتفاعل؟\nفي القسم: مقارنة الماء الأكسجيني الصيدلي وحده ومع قطعة من البطاطا النيئة (إنزيم نباتي يسرّع تفكّكه)."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -4430,7 +5346,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -4461,6 +5377,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -4497,7 +5428,11 @@
      "ar": "حالة جملة يحدث فيها التفاعل المباشر والتفاعل العكسي بالسرعة نفسها: فلا تتغيّر كمّيات المتفاعلات والنواتج، مع أن التفاعل غير تامّ. ويتميّز بثابتة توازن K لا تتوقّف إلا على درجة الحرارة."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire qu'à l'équilibre la réaction s'est arrêtée, ou qu'il y a autant de réactifs que de produits.\nQuestion : à l'équilibre, que se passe-t-il à l'échelle des molécules ?\nEn classe : simulation avec deux groupes d'élèves qui s'échangent des jetons à vitesses égales : les effectifs se stabilisent alors que les échanges continuent.",
+     "en": "Common mistake: believing that at equilibrium the reaction has stopped, or that there are as many reactants as products.\nQuestion: at equilibrium, what is happening at the scale of molecules?\nIn class: a simulation with two groups of pupils exchanging tokens at equal rates: the numbers settle while the exchanges continue.",
+     "ar": "خطأ شائع: الاعتقاد بأن التفاعل توقّف عند التوازن، أو أن المتفاعلات بقدر النواتج.\nسؤال: عند التوازن، ماذا يحدث على مستوى الجزيئات؟\nفي القسم: محاكاة بمجموعتين من التلاميذ تتبادلان رموزًا بالسرعة نفسها: تستقرّ الأعداد بينما يستمرّ التبادل."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -4519,7 +5454,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -4550,6 +5485,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -4586,7 +5536,11 @@
      "ar": "فقدان نوع كيميائي لإلكترونات، ويؤدّي دور المُرجِع؛ ويزداد عدد أكسدته. مثال: Fe → Fe²⁺ + 2 e⁻. والأكسدة مقترنة دائمًا بإرجاع (تفاعل أكسدة-إرجاع)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire qu'une oxydation exige toujours du dioxygène.\nQuestion : dans Fe + Cu²⁺ → Fe²⁺ + Cu, quelle espèce est oxydée ?\nEn classe : laisser un clou en fer, un clou galvanisé et un clou peint quelques jours dans de l'eau salée et comparer la rouille.",
+     "en": "Common mistake: believing that oxidation always requires oxygen gas.\nQuestion: in Fe + Cu²⁺ → Fe²⁺ + Cu, which species is oxidised?\nIn class: leave an iron nail, a galvanised nail and a painted nail in salt water for a few days and compare the rust.",
+     "ar": "خطأ شائع: الاعتقاد بأن الأكسدة تتطلّب دائمًا ثنائي الأكسجين.\nسؤال: في Fe + Cu²⁺ → Fe²⁺ + Cu، أيّ نوع يتأكسد؟\nفي القسم: ترك مسمار حديد ومسمار مغلفن ومسمار مطلي بضعة أيام في ماء مالح ومقارنة الصدأ."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -4607,7 +5561,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -4638,6 +5592,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -4676,7 +5645,11 @@
      "ar": "اكتساب نوع كيميائي لإلكترونات، ويؤدّي دور المؤكسِد؛ وينقص عدد أكسدته. مثال: Cu²⁺ + 2 e⁻ → Cu. والإلكترونات التي يفقدها المُرجِع يكتسبها المؤكسِد."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : retenir « réduction = perte » à cause du sens courant du mot.\nQuestion : un ion qui gagne des électrons voit-il sa charge augmenter ou diminuer ?\nEn classe : plonger un clou de fer bien décapé dans une solution de sulfate de cuivre diluée (gants, ne pas jeter à l'évier) et observer le dépôt rouge de cuivre.",
+     "en": "Common mistake: remembering \"reduction = loss\" because of the everyday meaning of the word.\nQuestion: does an ion that gains electrons see its charge go up or down?\nIn class: dip a well-cleaned iron nail into a dilute copper sulfate solution (gloves; do not pour it down the sink) and observe the red copper deposit.",
+     "ar": "خطأ شائع: حفظ «الإرجاع = فقدان» بسبب المعنى اليومي للكلمة.\nسؤال: هل تزيد شحنة الأيون الذي يكتسب إلكترونات أم تنقص؟\nفي القسم: غمس مسمار حديد منظّف جيّدًا في محلول مخفّف من كبريتات النحاس (بقفّازات، ولا يُسكب في المغسلة) وملاحظة الترسّب الأحمر للنحاس."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -4697,7 +5670,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -4728,6 +5701,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -4766,7 +5754,11 @@
      "ar": "مركّب عضوي يتكوّن من ذرّات الكربون والهيدروجين فقط. ومنها الألكانات (روابط أحادية، CₙH₂ₙ₊₂)، والألكينات (رابطة ثنائية على الأقل)، والألكاينات (رابطة ثلاثية)، والهيدروكربونات العطرية (البنزين). وهي المكوّن الأساسي للنفط والغاز الطبيعي."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser que la combustion fait disparaître le carburant sans rien produire.\nQuestion : quels produits se forment quand le butane brûle complètement ?\nEn classe : tenir une assiette froide au-dessus d'une flamme de bougie : la buée montre la formation d'eau ; une flamme mal aérée dépose du carbone (suie).",
+     "en": "Common mistake: thinking that burning makes the fuel disappear without producing anything.\nQuestion: what products form when butane burns completely?\nIn class: hold a cold plate above a candle flame: the condensation shows that water is formed; a poorly aired flame leaves carbon (soot).",
+     "ar": "خطأ شائع: الظنّ أن الاحتراق يُفني الوقود دون أن ينتج شيئًا.\nسؤال: ما النواتج التي تتكوّن عندما يحترق البوتان احتراقًا تامًّا؟\nفي القسم: إمساك صحن بارد فوق لهب شمعة: البخار المتكاثف يبيّن تكوّن الماء، واللهب ضعيف التهوية يترك كربونًا (السخام)."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -4788,7 +5780,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -4819,6 +5811,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -4860,7 +5867,11 @@
      "ar": "مجموعة ذرّات تمنح الجزيء العضوي خواص كيميائية مميِّزة وتحدّد عائلته: الهيدروكسيل ‎–OH (الكحولات)، والكربونيل C=O (الألدهيدات والكيتونات)، والكربوكسيل ‎–COOH (الأحماض الكربوكسيلية)، والأمين ‎–NH₂، والإستر ‎–COO–."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : réciter les noms de familles sans lier le groupe aux propriétés.\nQuestion : quel groupe donne au vinaigre son acidité ?\nEn classe : dans le constructeur, partir de l'éthane, greffer –OH puis –COOH, et comparer les familles et propriétés affichées.",
+     "en": "Common mistake: reciting family names without linking the group to the properties.\nQuestion: which group gives vinegar its acidity?\nIn class: in the builder, start from ethane, graft –OH and then –COOH, and compare the families and properties shown.",
+     "ar": "خطأ شائع: سرد أسماء العائلات دون ربط المجموعة بالخواص.\nسؤال: أيّ مجموعة تمنح الخل حمضيّته؟\nفي القسم: في ورشة البناء، الانطلاق من الإيثان، وتطعيم ‎–OH ثم ‎–COOH، ومقارنة العائلات والخواص المعروضة."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -4881,7 +5892,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -4912,6 +5923,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -4955,7 +5981,11 @@
      "ar": "علاقة بين أنواع لها الصيغة الجزيئية نفسها وبنى مختلفة (متماكبات). يتعلّق التماكب البنيوي بتسلسل الذرّات (البوتان والميثيل بروبان)، ويتعلّق التماكب الفراغي بترتيبها في الفضاء (متماكبات Z/E، المتماكبات الضوئية). وللمتماكبات خواص مختلفة."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : prendre pour des isomères deux dessins différents de la même molécule (une simple rotation).\nQuestion : combien d'isomères pour C₄H₁₀ ?\nEn classe : faire construire toutes les molécules de formule C₄H₁₀ puis C₅H₁₂ dans le constructeur et comparer les noms obtenus.",
+     "en": "Common mistake: taking two different drawings of the same molecule (a simple rotation) for isomers.\nQuestion: how many isomers does C₄H₁₀ have?\nIn class: build every molecule with the formula C₄H₁₀ and then C₅H₁₂ in the builder and compare the names obtained.",
+     "ar": "خطأ شائع: عدّ رسمين مختلفين للجزيء نفسه (مجرّد دوران) متماكبين.\nسؤال: كم متماكبًا للصيغة C₄H₁₀؟\nفي القسم: بناء كل الجزيئات ذات الصيغة C₄H₁₀ ثم C₅H₁₂ في ورشة البناء ومقارنة الأسماء المحصّلة."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -4976,7 +6006,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -5007,6 +6037,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -5052,7 +6097,11 @@
      "ar": "جزيئات عضوية صيغتها غالبًا Cₙ(H₂O)ₘ، تحمل عدّة مجموعات هيدروكسيل ومجموعة كربونيل. وترتبط السكّريات الأحادية (الغلوكوز، الفركتوز) لتكوّن سكّريات ثنائية (السكروز) ومتعدّدة (النشا، السليلوز، الغليكوجين). وتُستخدم مصدرًا للطاقة ومخزونًا لها ومادّة بنائية."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : réserver le mot « sucre » à ce qui a un goût sucré ; l'amidon est un glucide sans goût sucré.\nQuestion : pourquoi un morceau de pain mâché longtemps devient-il un peu sucré ?\nEn classe : déposer une goutte de teinture d'iode (Bétadine diluée, sans l'avaler) sur du riz, du pain, de la pomme de terre : la coloration bleu-noir révèle l'amidon.",
+     "en": "Common mistake: keeping the word \"sugar\" for things that taste sweet; starch is a carbohydrate that does not taste sweet.\nQuestion: why does bread chewed for a long time become slightly sweet?\nIn class: put a drop of iodine solution (diluted povidone-iodine, not to be swallowed) on rice, bread and potato: the blue-black colour reveals starch.",
+     "ar": "خطأ شائع: قصر كلمة «سكّر» على ما له طعم حلو؛ فالنشا من السكّريات وليس حلو المذاق.\nسؤال: لماذا يصير الخبز الممضوغ طويلًا حلوًا قليلًا؟\nفي القسم: وضع قطرة من صبغة اليود (بيتادين مخفّف، دون ابتلاعه) على الأرز والخبز والبطاطا: اللون الأزرق الداكن يكشف النشا."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -5075,7 +6124,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -5106,6 +6155,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -5144,7 +6208,11 @@
      "ar": "مصطلح يُستعمل خاصة في التعليم الفرنكوفوني للدلالة على الأحماض الأمينية والجزيئات التي تكوّنها بارتباطها (الببتيدات، البروتينات). وفي الإنجليزية يُتحدّث عادة مباشرة عن الأحماض الأمينية والبروتينات."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : utiliser « protides » et « protéines » comme synonymes stricts ; les protides incluent aussi les acides aminés isolés.\nQuestion : quels aliments locaux sont riches en protides ?\nEn classe : faire construire un tableau des aliments (niébé, arachide, poisson, œufs, mil) selon leurs apports principaux à partir des étiquettes nutritionnelles.",
+     "en": "Common mistake: using \"protides\" and \"proteins\" as strict synonyms; protides also include free amino acids.\nQuestion: which local foods are rich in protides?\nIn class: build a table of foods (cowpeas, groundnuts, fish, eggs, millet) by their main nutrients, using nutrition labels.",
+     "ar": "خطأ شائع: استعمال «البروتيدات» و«البروتينات» مترادفين تمامًا؛ فالبروتيدات تشمل أيضًا الأحماض الأمينية المنفردة.\nسؤال: ما الأطعمة المحلّية الغنية بالبروتيدات؟\nفي القسم: بناء جدول للأطعمة (اللوبيا، الفول السوداني، السمك، البيض، الدُّخن) بحسب مكوّناتها الرئيسية انطلاقًا من الملصقات الغذائية."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -5170,7 +6238,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -5201,6 +6269,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -5237,7 +6320,11 @@
      "ar": "جزيء ضخم يتكوّن من سلسلة أو أكثر من الأحماض الأمينية المرتبطة بروابط ببتيدية، وفق تسلسل تحدّده الجينات. ويحدّد التفافه في ثلاثة أبعاد وظيفته: إنزيم، نقل (الهيموغلوبين)، بناء (الكيراتين، الكولاجين)، دفاع (الأجسام المضادّة)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire que les protéines de l'alimentation passent telles quelles dans les muscles.\nQuestion : que deviennent les protéines d'un œuf pendant la digestion ?\nEn classe : chauffer du blanc d'œuf (il blanchit et durcit : la forme des protéines change sans retour), puis former des peptides dans le constructeur.",
+     "en": "Common mistake: believing that dietary proteins go unchanged into the muscles.\nQuestion: what happens to the proteins of an egg during digestion?\nIn class: heat some egg white (it turns white and firm: the proteins' shape changes for good), then form peptides in the builder.",
+     "ar": "خطأ شائع: الاعتقاد بأن بروتينات الغذاء تنتقل كما هي إلى العضلات.\nسؤال: ماذا يحدث لبروتينات البيضة أثناء الهضم؟\nفي القسم: تسخين بياض البيض (يبيضّ ويتصلّب: يتغيّر شكل البروتينات بلا رجعة)، ثم تكوين ببتيدات في ورشة البناء."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -5262,7 +6349,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -5293,6 +6380,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -5336,7 +6438,11 @@
      "ar": "عائلة من الجزيئات العضوية قليلة الذوبان أو غير الذوّابة في الماء، تذوب في المذيبات غير القطبية: ثلاثيات الغليسريد (إسترات الغليسرول والأحماض الدهنية)، والفوسفوليبيدات في الأغشية، والستيرويدات (الكوليسترول). وتُستعمل مخزونًا للطاقة ومكوّنات للأغشية ورسائل كيميائية."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : penser que tous les lipides sont nuisibles ; ils sont indispensables aux membranes et à l'énergie.\nQuestion : pourquoi l'huile flotte-t-elle sur l'eau sans s'y mélanger ?\nEn classe : test de la tache translucide : frotter différents aliments (arachide, pain, beurre de karité) sur un papier et observer à contre-jour.",
+     "en": "Common mistake: thinking that all lipids are harmful; they are essential for membranes and energy.\nQuestion: why does oil float on water without mixing?\nIn class: the translucent spot test: rub different foods (groundnut, bread, shea butter) on paper and look through it against the light.",
+     "ar": "خطأ شائع: الظنّ أن كل الليبيدات ضارّة؛ وهي ضرورية للأغشية والطاقة.\nسؤال: لماذا يطفو الزيت على الماء دون أن يمتزج به؟\nفي القسم: اختبار البقعة الشفّافة: فرك أطعمة مختلفة (فول سوداني، خبز، زبدة الشيا) على ورقة وملاحظتها في مواجهة الضوء."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -5359,7 +6465,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -5390,6 +6496,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]
@@ -5429,7 +6550,11 @@
      "ar": "جزيء ضخم يتكوّن بتكرار عدد كبير من الوحدات المشتقّة من جزيئات صغيرة تُسمّى المونومرات. وقد تكون البوليمرات طبيعية (السليلوز، النشا، البروتينات، الحمض النووي) أو اصطناعية (البولي إيثيلين، PVC، النايلون)."
     },
     "universite": null,
-    "enseignant": null,
+    "enseignant": {
+     "fr": "Erreur fréquente : croire que « polymère » veut dire « plastique » ; l'amidon, la cellulose, les protéines et l'ADN sont aussi des polymères.\nQuestion : quel est le motif qui se répète dans l'amidon ?\nEn classe : faire une chaîne de trombones (monomères) pour représenter un polymère, puis discuter du devenir des sachets plastiques dans l'environnement.",
+     "en": "Common mistake: believing that \"polymer\" means \"plastic\"; starch, cellulose, proteins and DNA are polymers too.\nQuestion: what unit is repeated in starch?\nIn class: make a chain of paper clips (monomers) to represent a polymer, then discuss what happens to plastic bags in the environment.",
+     "ar": "خطأ شائع: الاعتقاد بأن «البوليمر» يعني «البلاستيك»؛ فالنشا والسليلوز والبروتينات والحمض النووي بوليمرات أيضًا.\nسؤال: ما الوحدة التي تتكرّر في النشا؟\nفي القسم: صنع سلسلة من مشابك الورق (مونومرات) لتمثيل بوليمر، ثم مناقشة مصير الأكياس البلاستيكية في البيئة."
+    },
     "exploration": null
    },
    "prerequisites": [
@@ -5451,7 +6576,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "reviews": [],
    "history": [
     {
@@ -5482,6 +6607,21 @@
       "fr": "niveau Collège",
       "en": "Middle school level",
       "ar": "مستوى المتوسّط"
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "by": "Claude (Anthropic)",
+     "version": "0.3.0",
+     "change": {
+      "fr": "Ajout du niveau Enseignant (rédaction par une IA) : erreur fréquente, question de vérification, activité de classe avec du matériel courant",
+      "en": "Teacher level added (written by an AI): common mistake, check question, classroom activity with everyday materials",
+      "ar": "إضافة مستوى المعلّم (كتبه ذكاء اصطناعي): خطأ شائع، وسؤال للتحقّق، ونشاط صفّي بمواد متداولة"
+     },
+     "scope": {
+      "fr": "niveau Enseignant",
+      "en": "Teacher level",
+      "ar": "مستوى المعلّم"
      }
     }
    ]

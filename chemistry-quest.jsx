@@ -4175,9 +4175,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "167";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "168";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.30-dev.2";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.30-dev.3";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -8871,7 +8871,7 @@ function LexLink({ id, lang, children }) {
   return <button type="button" className="cq-lex-link" onClick={(e) => { e.stopPropagation(); cqLex(id); }} title={T.see + " : " + ficheTerm(f, lang)} aria-label={T.see + " : " + ficheTerm(f, lang)}>{children || ficheTerm(f, lang)}<span aria-hidden="true"> 📖</span></button>;
 }
 // texte arabe : chaque passage en écriture latine (formule, symbole, unité) est isolé, pour garder son ordre de lecture
-const LX_LTR = /([A-Za-z0-9(\[][A-Za-z0-9_()\[\]=+\-−×/·.,'⁰-⁹₀-₉⁺⁻²³¹ᴬ ]*[A-Za-z0-9)\]⁰-⁹₀-₉⁺⁻²³¹])/g;
+const LX_LTR = /([A-Za-z0-9(\[ᴬ¹²³⁰-⁹][A-Za-z0-9_()\[\]=+\-−×/·.,'⁰-⁹₀-₉⁺⁻²³¹ᴬ ]*[A-Za-z0-9)\]⁰-⁹₀-₉⁺⁻²³¹])/g;
 const lxBidi = (t, lang) => (lang !== "ar" ? t : t.split(LX_LTR).map((x, i) => (i % 2 ? <bdi key={i} dir="ltr">{x}</bdi> : x)));
 const lxNav = (a) => (a === "explore" ? { space: "explore" } : a === "mol" ? { space: "mol" } : a.startsWith("labo:") ? { space: "labo", lab: { which: a.slice(5) } } : { space: "labo", lab: { which: "chem", chem: a.slice(5) } });
 function LexiconPanel({ lang, L3T, init, onClose, onNav }) {
@@ -8898,7 +8898,8 @@ function LexiconPanel({ lang, L3T, init, onClose, onNav }) {
       <div className="cq-rx-row cq-lx-lv" role="radiogroup" aria-label={T.level}>{KE_LEVELS.map((k) => { const has = av.includes(k);
         return <button key={k} type="button" role="radio" aria-checked={lv === k} className={"cq-orb-btn" + (lv === k ? " on" : "") + (has ? "" : " cq-lx-empty")} onClick={() => pickLv(k)} title={has ? T.lv[k] : T.lv[k] + " — " + T.notYet}>{T.lv[k]}{has ? "" : " ·"}</button>; })}</div>
       {t && (t.langFallback || t.levelFallback) && <p className="cq-lx-fb">{t.langFallback ? T.fbLang.replace("{l}", LX_LANG[t.lang]) : T.fbLevel.replace("{l}", T.lv[t.level])}</p>}
-      {t && <p className="cq-lx-text" dir={t.lang === "ar" ? "rtl" : "ltr"} lang={t.lang}>{lxBidi(t.text, t.lang)}</p>}
+      {t && <p className="cq-lx-text" dir={t.lang === "ar" ? "rtl" : "ltr"} lang={t.lang}>{t.text.split("\n").map((ln, k, all) => { const m = all.length > 1 && t.level === "enseignant" ? ln.match(/^([^:：]{2,40}?\s?:)\s(.*)$/) : null;   // niveau Enseignant : « Erreur fréquente : », « Question : », « En classe : » en gras
+        return <span key={k} className="cq-lx-line">{m ? <><b>{m[1]}</b> {lxBidi(m[2], t.lang)}</> : lxBidi(ln, t.lang)}</span>; })}</p>}
       {(cur.prerequisites || []).length > 0 && <><p className="cq-orb-lab">{T.pre}</p><div className="cq-rx-row">{cur.prerequisites.map(chip)}</div></>}
       {(cur.related || []).length > 0 && <><p className="cq-orb-lab">{T.rel}</p><div className="cq-rx-row">{cur.related.map(chip)}</div></>}
       {(cur.ateliers || []).length > 0 && <><p className="cq-orb-lab">{T.go}</p><div className="cq-rx-row">{cur.ateliers.map((a) => <button key={a} type="button" className="cq-link-chip" onClick={() => onNav(lxNav(a))}>{atLab(a)} →</button>)}</div></>}
@@ -19658,8 +19659,8 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-ws-clr{border-color:#ff8a65!important;color:#ffb199!important;}
 .cq-sr-btn,.cq-lx-btn{font-size:15px;}
 .cq-lx-card{max-width:620px;}.cq-lx-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;}
-.cq-lx-term{font-family:'Cormorant Garamond',serif;font-size:1.7em;margin:4px 0;}.cq-lx-text{font-size:1.02em;line-height:1.6;margin:10px 0;}
-.cq-lx-text bdi{white-space:nowrap;}
+.cq-lx-term{font-family:'Cormorant Garamond',serif;font-size:1.7em;margin:4px 0;}.cq-lx-text{font-size:1.02em;line-height:1.6;margin:10px 0;white-space:pre-line;}
+.cq-lx-text bdi{white-space:nowrap;}.cq-lx-line{display:block;}.cq-lx-line+.cq-lx-line{margin-top:6px;}
 .cq-lx-fb{font-size:.9em;opacity:.85;font-style:italic;margin:6px 0;}.cq-lx-lv .cq-orb-btn{min-height:36px;}.cq-lx-empty{opacity:.55;}
 .cq-lx-list{max-height:60vh;overflow:auto;}.cq-lx-meta{margin-top:12px;border-top:1px solid #ffffff1f;padding-top:8px;font-size:.92em;}.cq-lx-meta summary{cursor:pointer;}
 .cq-lx-meta ul{margin:4px 0 8px;padding-inline-start:18px;}.cq-lx-st{font-weight:600;}.cq-lx-st.st-verif-auto,.cq-lx-st.st-brouillon,.cq-lx-st.st-relecture{color:#9fc3ff;}.cq-lx-st.st-relu-sci,.cq-lx-st.st-relu-peda,.cq-lx-st.st-valide-specialiste{color:#7be0a0;}

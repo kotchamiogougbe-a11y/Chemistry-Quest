@@ -6,11 +6,15 @@ const VALIDATED = ["matter", "pure-substance", "mixture", "chemical-species", "c
 test("le paquet contient exactement les 60 notions validées", () => {
   assert.equal(pack.fiches.length, 60); assert.deepEqual(new Set(pack.fiches.map((f) => f.id)), new Set(VALIDATED)); });
 test("contrôle automatique : aucune erreur, aucun cycle de prérequis", () => { assert.deepEqual(validatePack(pack), []); });
-test("chaque fiche : découverte, collège et lycée rédigés dans les trois langues", () => {
-  for (const f of pack.fiches) for (const l of ["fr", "en", "ar"]) assert.deepEqual(availableLevels(f, l), ["decouverte", "college", "lycee"], f.id + " " + l); });
+test("chaque fiche : découverte, collège, lycée et enseignant rédigés dans les trois langues", () => {
+  for (const f of pack.fiches) for (const l of ["fr", "en", "ar"]) assert.deepEqual(availableLevels(f, l), ["decouverte", "college", "lycee", "enseignant"], f.id + " " + l); });
+test("niveau enseignant : trois lignes (erreur fréquente, question, activité) dans chaque langue, version 0.3.0", () => {
+  const head = { fr: ["Erreur fréquente : ", "Question : ", "En classe : "], en: ["Common mistake: ", "Question: ", "In class: "], ar: ["خطأ شائع: ", "سؤال: ", "في القسم: "] };
+  for (const f of pack.fiches) { for (const l of ["fr", "en", "ar"]) { const lines = f.levels.enseignant[l].split("\n"); assert.equal(lines.length, 3, f.id + " " + l); lines.forEach((x, i) => assert.ok(x.startsWith(head[l][i]), f.id + " " + l + " : " + x.slice(0, 30))); }
+    assert.equal(f.version, "0.3.0"); assert.ok(f.history.some((h) => h.version === "0.3.0"), f.id); } });
 test("le niveau collège est différent des niveaux voisins et noté dans l'historique (version 0.2.0)", () => {
   for (const f of pack.fiches) { for (const l of ["fr", "en", "ar"]) { const c = f.levels.college[l]; assert.ok(c !== f.levels.decouverte[l] && c !== f.levels.lycee[l], f.id + " " + l); }
-    assert.equal(f.version, "0.2.0"); assert.ok(f.history.some((h) => h.version === "0.2.0" && /Collège/.test(h.scope.fr)), f.id); } });
+    assert.ok(f.history.some((h) => h.version === "0.2.0" && /Collège/.test(h.scope.fr)), f.id); } });
 test("un statut de relecture sans relecture enregistrée est refusé", () => {
   const f = structuredClone(pack.fiches[0]); f.status = "relu-sci"; assert.ok(validateFiche(f, new Set(VALIDATED)).some((m) => /sans relecture/.test(m)));
   f.reviews = [{ by: "K. Ogougbe", date: "2026-12-20", version: f.version, scope: "niveau lycée, fr", status: "relu-sci" }]; assert.deepEqual(validateFiche(f, new Set(VALIDATED)), []); });
@@ -23,8 +27,8 @@ test("repli honnête : niveau le plus proche, puis autre langue, toujours signal
   assert.deepEqual([ficheText(f, "fr", "lycee").level, ficheText(f, "fr", "lycee").levelFallback], ["lycee", false]);
   const u = ficheText(f, "fr", "universite"); assert.equal(u.level, "lycee"); assert.equal(u.levelFallback, true);
   const c = ficheText(f, "fr", "college"); assert.equal(c.level, "college"); assert.equal(c.levelFallback, false);
-  const e = ficheText(f, "fr", "enseignant"); assert.equal(e.level, "lycee"); assert.equal(e.levelFallback, true);
-  const g = structuredClone(f); g.levels.lycee.ar = null; g.levels.decouverte.ar = null; g.levels.college.ar = null; const a = ficheText(g, "ar", "lycee"); assert.equal(a.langFallback, true); assert.equal(a.lang, "fr");
+  const e = ficheText(f, "fr", "exploration"); assert.equal(e.level, "enseignant"); assert.equal(e.levelFallback, true);
+  const g = structuredClone(f); g.levels.lycee.ar = null; g.levels.decouverte.ar = null; g.levels.college.ar = null; g.levels.enseignant.ar = null; const a = ficheText(g, "ar", "lycee"); assert.equal(a.langFallback, true); assert.equal(a.lang, "fr");
   assert.equal(KE_LEVELS.length, 6); });
 test("recherche : termes et synonymes dans les trois langues", () => {
   const ix = buildIndex(ficheSearchEntries(pack));
