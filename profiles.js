@@ -17,7 +17,7 @@ export const profileOf = (stored) => { const p = byId.get(stored); return p && p
 // récompenses actives : choix explicite de l'utilisateur ("on" / "off"), sinon la valeur par défaut du profil
 export const rewardsOn = (profile, stored) => (stored === "on" ? true : stored === "off" ? false : byId.get(profileOf(profile)).rewards);
 export const gemsOn = (profile, stored) => rewardsOn(profile, stored) && byId.get(profileOf(profile)).gems;
-// gemmes de savoir : une par palier d'exploit atteint (list = computeExploits(...))
-export const gemsFrom = (list) => (Array.isArray(list) ? list.reduce((s, e) => s + (e.known === false ? 0 : Math.max(0, e.level | 0)), 0) : 0);
+// gemmes de savoir : une par palier d'exploit atteint (list = computeExploits(...)), plus une par mission terminée (mode Quest)
+export const gemsFrom = (list, missions = 0) => (Array.isArray(list) ? list.reduce((s, e) => s + (e.known === false ? 0 : Math.max(0, e.level | 0)), 0) : 0) + Math.max(0, missions | 0);
 // mesures interdites comme source de récompense
 export const FORBIDDEN_METRICS = ["time", "seconds", "minutes", "clicks", "taps", "sessions", "logins", "streak", "days"];
