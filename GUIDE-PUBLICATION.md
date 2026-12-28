@@ -83,6 +83,18 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.34 (28 décembre 2026)
+
+**En résumé** : révisions espacées. Les questions de parcours déjà rencontrées reviennent après 1, 3, 7, 16, 35 puis 90 jours ; dans le Jeu, jusqu'à trois missions réussies depuis un moment sont proposées « À refaire de mémoire ». Même méthode que Mathematics Quest et Physics Quest. XP, trophées et joyaux inchangés, aucune série de jours.
+
+- Moteur : `_source/engines/learn.js`, calcul pur, neuf tests dans `_source/tests/learn.test.mjs`.
+- Données : `cq:learn`, sur l'appareil, incluses dans la sauvegarde de l'application.
+- Déposée sur `main` avec l'autorisation de Kotchami Ogougbe du 28 décembre 2026. Cache numéro 207.
+
+**Retour en arrière, si besoin** : annuler le commit « Version stable 0.99.34 », ou remettre le contenu du commit `f3e6e5c` (0.99.33). Les révisions gardées sur les appareils seront seulement ignorées.
+
+**Essais encore à faire** : vrais téléphones, élèves, relecture des textes arabes ajoutés.
+
 ## Version stable 0.99.33 (22 décembre 2026)
 
 Elle rassemble les 5 versions de test 0.99.33-dev.1 à dev.5. Le détail est dans les sections « dev » plus bas ; chaque exigence a sa ligne dans strategie/REGISTRE-EXIGENCES.md (GM-G2, GM-P16, GM-L17, GM-AR-PAR, QA-FLOWS-1, AUD-22-1 à AUD-22-5).

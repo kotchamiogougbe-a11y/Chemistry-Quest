@@ -13,7 +13,7 @@ import { H_STRONG } from "./data/hlines.js";
 import { NATURAL_ABUND, B_MEASURED } from "./data/isotopes.js";   // abondances isotopiques (NIST/IUPAC) et énergies de liaison mesurées (AME)
 import { HE2_STRONG } from "./data/helines.js";   // raies fortes de He⁺ (NIST, vérifiées le 8 décembre 2026)   // raies fortes de l'hydrogène, toutes séries (NIST, vérifiées le 8 décembre 2026)
 import { PHASE } from "./data/phase.js";   // points triples et critiques (vérifiés le 8 décembre 2026)   // affinité électronique, rayon covalent (vérifiés le 8 décembre 2026)   // fiche de métadonnées par valeur (origine, confiance, conditions, source, historique)   // données des éléments et leur statut (mesuré, estimé, prédit, modèle)
-import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking, staticScene, lerpScene, ATOM_PALETTES, PALETTE_ORDER, MP_U, MN_U, ME_U, MP_MEV, MN_MEV, ME_MEV, hydrogenLines, matchMeasured, seriesLimit, seriesName, quantumFit, levelPopulationRatio, NUC_MASS_ME, photonWavelength, SALT_ZOOM, ZOOM_SRC, ZOOM_EXP_MIN, ZOOM_EXP_MAX, fitRatio, landmarksAt, focusLandmark, siLength, camOf, camVB, camZoom, camPan, camScreenToSvg, camUnitsPerPx, camLevel, QUEST, QUEST_STEPS, questApply, questEmpty, missionsDone, dailyStep, PROFILES, profileOf, rewardsOn, gemsOn, gemsFrom, camFit, pathBox, pathMainBox, buildIndex, normText, ficheText, ficheTerm, availableLevels, loc as keLoc, ficheSearchEntries, KE_LEVELS, search as kSearch, findMentions, molComponents, molComponentOf, molSub, molRemove, molMerge, molDuplicate, molInventory, MOL_MAX_ATOMS, parseFormulaAll, hillOf, exploitMetrics, computeExploits, exploitUpdate, EXPLOIT_FAMS , matterIndex, matterDown, matterUp, matterElements, matterOccurrences, matterQuantify, matterGrains, matterPath, formulaIsFixed, formulaCounts, formulaMass, brine, sampleNew, sampleAddWater, sampleEvaporate, sampleBalance, balanceRead , ROCKSALT, crystalSites, FE_ALPHA, CU, MG, CSCL, ZNS, CAF2, RION, packingFraction, cubeGrid, CUBE_CLASSES, DIAMOND, GRAPHITE, QUARTZ, blockSites, bondPairs, nearestDistance, coordination, cellFormula, structDensity, toCart, cellContent, crystalDensity, neighbours, centralSite , stateName, stateEnergy, stateKind, validState, degeneracy, LIFETIME, emissions, absorptions, photonHit, collide, recombine, popRatio, bohrRadiusPm, meanRadiusPm, band, HS_TOL , analyseFusion, DOC_REACTIONS, reactionQ, ameB, ameList, AME_SOURCE, AME_MAX_A } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
+import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking, staticScene, lerpScene, ATOM_PALETTES, PALETTE_ORDER, MP_U, MN_U, ME_U, MP_MEV, MN_MEV, ME_MEV, hydrogenLines, matchMeasured, seriesLimit, seriesName, quantumFit, levelPopulationRatio, NUC_MASS_ME, photonWavelength, SALT_ZOOM, ZOOM_SRC, ZOOM_EXP_MIN, ZOOM_EXP_MAX, fitRatio, landmarksAt, focusLandmark, siLength, camOf, camVB, camZoom, camPan, camScreenToSvg, camUnitsPerPx, camLevel, QUEST, QUEST_STEPS, questApply, questEmpty, missionsDone, dailyStep, PROFILES, profileOf, rewardsOn, gemsOn, gemsFrom, camFit, pathBox, pathMainBox, buildIndex, normText, ficheText, ficheTerm, availableLevels, loc as keLoc, ficheSearchEntries, KE_LEVELS, search as kSearch, findMentions, molComponents, molComponentOf, molSub, molRemove, molMerge, molDuplicate, molInventory, MOL_MAX_ATOMS, parseFormulaAll, hillOf, exploitMetrics, computeExploits, exploitUpdate, EXPLOIT_FAMS , matterIndex, matterDown, matterUp, matterElements, matterOccurrences, matterQuantify, matterGrains, matterPath, formulaIsFixed, formulaCounts, formulaMass, brine, sampleNew, sampleAddWater, sampleEvaporate, sampleBalance, balanceRead , ROCKSALT, crystalSites, FE_ALPHA, CU, MG, CSCL, ZNS, CAF2, RION, packingFraction, cubeGrid, CUBE_CLASSES, DIAMOND, GRAPHITE, QUARTZ, blockSites, bondPairs, nearestDistance, coordination, cellFormula, structDensity, toCart, cellContent, crystalDensity, neighbours, centralSite , stateName, stateEnergy, stateKind, validState, degeneracy, LIFETIME, emissions, absorptions, photonHit, collide, recombine, popRatio, bohrRadiusPm, meanRadiusPm, band, HS_TOL , analyseFusion, DOC_REACTIONS, reactionQ, ameB, ameList, AME_SOURCE, AME_MAX_A , LEARN_KEY, learnDay, learnPathId, learnPathOf, learnReview, learnClean, learnSeed, learnPlan, learnReport, learnMissionId, learnSeedMissions } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
 import { MVAL, MVE, MMASS, MOL_ELEMS, molBondSum, MVALX, molVal, molCap, molCharge, supQ, molFreeV, molHimp, MOX_Z, moxEN, molOx, molOver, molNb, HYB, molVsepr, molChiral, molCounts, SUBD, subN, molFormula, molMass, molDBE, molNorm, molKey, molKey2, molRings, molBondO, molAromatic, molAnalyze, molGeometry, SHAPE, ANGLE, molEmbed3D, HEX, ZIG, molMake, ring6, MOLLIB, molFind, molClone, molAddH, MOL_CHALLENGES, chOk, molFreeDir, molAttach, molRemoveAtom, VAL_LEX, molValidate } from "./engines/molecule.js";   // MOLECULAR ENGINE 002 (extrait sans changement le 19 décembre 2026)
 import { parseSci } from "./engines/acidbase.js";
 import { RX_N, plN } from "./engines/plural.js";   // pluriel des compteurs (arabe, règles CLDR)
@@ -4101,9 +4101,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "206";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "207";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.33";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.34";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -13890,6 +13890,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.34", { fr: "Réviser : les questions des parcours que tu as déjà rencontrées reviennent après 1, 3, 7, 16, 35 puis 90 jours (Expérimenter → Parcours, carte 🔁). Dans le Jeu, « À refaire de mémoire » propose jusqu'à trois missions réussies depuis un moment ; les expériences, trophées et joyaux déjà gagnés ne changent pas. Un bilan dit ce que tu sais encore après une semaine ou plus. Aucun point, aucune série de jours. Tout reste sur ton appareil, et tes progrès sont conservés.",
+    en: "Review: path questions you have already met come back after 1, 3, 7, 16, 35 then 90 days (Experiment → Path, 🔁 card). In the Game, “Do these again from memory” offers up to three missions you completed a while ago; the experience, trophies and gems you have already earned do not change. A summary shows what you still know after a week or more. No points, no daily streaks. Everything stays on your device, and your progress is kept.",
+    ar: "المراجعة: تعود أسئلة المسارات التي سبق أن قابلتها بعد 1 ثم 3 ثم 7 ثم 16 ثم 35 ثم 90 يومًا (جرّب ← مسار، البطاقة 🔁). وفي اللعبة، يقترح «أعدها من الذاكرة» ما يصل إلى ثلاث مهام أنجزتها منذ مدة، ولا يتغيّر ما كسبته من خبرة وكؤوس وجواهر. وتبيّن حصيلة ما زلت تعرفه بعد أسبوع أو أكثر. لا نقاط ولا سلاسل أيام. يبقى كل شيء على جهازك، ويُحفظ تقدّمك." }],
   ["0.99.33", { fr: "Chemistry Quest Game : trois nouvelles campagnes, soit 17 campagnes et 167 missions. Géométrie des molécules (doublets, forme, angles, polarité), le tableau périodique (période, groupe, électronégativité, tendances) et la lumière et l'atome (niveaux d'énergie de l'hydrogène, raies, longueurs d'onde mesurées). Accessibilité : chaque bouton est lu sous le nom qu'il affiche, les schémas du cycle du carbone et de l'arbre des filiations s'utilisent au clavier, meilleur contraste de la frise historique en thème clair, barre de progression du jeu lue par les lecteurs d'écran. Tableau périodique : le bouton « + » agrandit les cases pour les toucher plus facilement sur téléphone. En arabe, les nombres s'accordent selon les règles du pluriel arabe. Constantes physiques mises à jour (CODATA 2022), sans changement des valeurs affichées.",
     en: "Chemistry Quest Game: three new campaigns, making 17 campaigns and 167 missions. Molecular geometry (electron pairs, shape, angles, polarity), the periodic table (period, group, electronegativity, trends) and light and the atom (hydrogen energy levels, spectral lines, measured wavelengths). Accessibility: every button is read under the name it shows, the carbon-cycle and decay-chain diagrams work with the keyboard, better contrast in the history timeline in light theme, the game progress bar is read by screen readers. Periodic table: the “+” button enlarges the cells so they are easier to tap on phones. In Arabic, counts follow Arabic plural rules. Physical constants updated (CODATA 2022), with no change to the displayed values.",
     ar: "لعبة Chemistry Quest: ثلاث حملات جديدة، فيصير المجموع 17 حملة و167 مهمّة. هندسة الجزيئات (الأزواج الإلكترونية، والشكل، والزوايا، والقطبية)، والجدول الدوري (الدورة، والمجموعة، والكهروسلبية، والتدرّجات)، والضوء والذرّة (مستويات طاقة الهيدروجين، والخطوط الطيفية، والأطوال الموجية المقيسة). إتاحة الاستعمال: يُقرأ كل زرّ بالاسم الذي يظهر عليه، ويُستعمل مخطّطا دورة الكربون وسلسلة التفكّك بلوحة المفاتيح، وتباين أفضل في الخطّ الزمني بالمظهر الفاتح، وتقرأ قارئات الشاشة شريط تقدّم اللعبة. الجدول الدوري: يكبّر الزرّ «+» الخانات ليسهل لمسها على الهاتف. بالعربية، تتبع الأعداد قواعد الجمع العربية. تحديث الثوابت الفيزيائية (CODATA 2022) دون تغيير القيم المعروضة." }],
@@ -14842,7 +14845,7 @@ function PathRun({ lang, onNav, pid }) {
   const [ans, setAns] = useState(() => pathLoadId(pid));
   const first = PATH_STEPS.findIndex((s) => ans[s.k] === undefined);
   const [open, setOpen] = useState(first < 0 ? PATH_STEPS.length - 1 : first);
-  const answer = (k, v) => { const n = { ...ans, [k]: v }; setAns(n); pathSave(n); exPing(); cqSfx(Object.keys(n).length >= PATH_STEPS.length ? "milestone" : v === 0 ? "success" : "soft"); };
+  const answer = (k, v) => { rvNote(pid, k, v === 0); const n = { ...ans, [k]: v }; setAns(n); pathSave(n); exPing(); cqSfx(Object.keys(n).length >= PATH_STEPS.length ? "milestone" : v === 0 ? "success" : "soft"); };
   const nOk = PATH_STEPS.filter((s) => ans[s.k] === 0).length, all = PATH_STEPS.every((s) => ans[s.k] !== undefined);
   return (
     <div className="cq-ti">
@@ -15044,7 +15047,68 @@ const PATH4_TXT = {
 };
 const PATHS = { water: { steps: PATH_STEPS, key: "cq:path", txt: (lang) => PATH_TXT[lang] || PATH_TXT.fr, icon: "💧" }, carbon: { steps: PATH2_STEPS, key: "cq:path:carbon", txt: (lang) => ({ ...(PATH_TXT[lang] || PATH_TXT.fr), ...(PATH2_TXT[lang] || PATH2_TXT.fr) }), icon: "🌱" }, salt: { steps: PATH3_STEPS, key: "cq:path:salt", txt: (lang) => ({ ...(PATH_TXT[lang] || PATH_TXT.fr), ...(PATH3_TXT[lang] || PATH3_TXT.fr) }), icon: "🧂" }, plate: { steps: PATH4_STEPS, key: "cq:path:plate", txt: (lang) => ({ ...(PATH_TXT[lang] || PATH_TXT.fr), ...(PATH4_TXT[lang] || PATH4_TXT.fr) }), icon: "🌾" } };
 const pathLoadId = (id) => { try { return JSON.parse(localStorage.getItem(PATHS[id].key)) || {}; } catch (e) { return {}; } };
+/* ===================== Révisions espacées des parcours (moteur : engines/learn.js) ===================== */
+// Une question de parcours revient après 1, 3, 7, 16, 35 puis 90 jours. Seule la première réponse compte. Rien ne quitte l'appareil.
+const RV_TXT = {
+  fr: { tab: "Réviser", due: "à revoir : {n}", none: "rien à revoir aujourd'hui", intro: "Se souvenir demande de revenir. Les questions des parcours que tu as déjà rencontrées reviennent après 1, 3, 7, 16, 35 puis 90 jours. Aucun point, aucune série de jours.",
+    empty: "Rien à réviser pour l'instant. Réponds d'abord à une question d'un parcours : elle reviendra ici demain.", go: "Commencer ({n} questions)", early: "Rien n'est dû aujourd'hui. Tu peux t'entraîner en avance, mais cela ne prouve pas encore que tu t'en souviens.",
+    q: "Question {i} sur {n}", ok: "Exact.", ko: "Pas tout à fait : la bonne réponse est encadrée en vert. Cette question reviendra demain.", open: "Revoir l'atelier", next: "Question suivante", see: "Voir le bilan", end: "Séance terminée. Réponses justes du premier coup : {k} sur {n}.", again: "Autre séance",
+    again3: "À refaire de mémoire", againW: "Ces missions sont réussies depuis un moment. Les refaire sans indice, c'est vérifier que tu les sais encore.", lasting: "Retrouvé après une semaine ou plus", growing: "En cours", fragile: "À reprendre" },
+  en: { tab: "Review", due: "to review: {n}", none: "nothing to review today", intro: "Remembering means coming back. Path questions you have already met return after 1, 3, 7, 16, 35 then 90 days. No points, no daily streaks.",
+    empty: "Nothing to review yet. First answer a question in a path: it will come back here tomorrow.", go: "Start ({n} questions)", early: "Nothing is due today. You can practise ahead, but that does not yet prove you remember.",
+    q: "Question {i} of {n}", ok: "Correct.", ko: "Not quite: the right answer is outlined in green. This question will return tomorrow.", open: "Open the workshop", next: "Next question", see: "See the summary", end: "Session finished. Right on the first try: {k} out of {n}.", again: "Another session",
+    again3: "Do these again from memory", againW: "You completed these missions a while ago. Doing them again without a hint checks that you still know them.", lasting: "Recalled after a week or more", growing: "In progress", fragile: "To go over again" },
+  ar: { tab: "المراجعة", due: "للمراجعة: {n}", none: "لا شيء للمراجعة اليوم", intro: "التذكّر يحتاج إلى العودة. تعود أسئلة المسارات التي سبق أن قابلتها بعد 1 ثم 3 ثم 7 ثم 16 ثم 35 ثم 90 يومًا. لا نقاط ولا سلاسل أيام.",
+    empty: "لا شيء للمراجعة الآن. أجب أولًا عن سؤال في أحد المسارات، وسيعود هنا غدًا.", go: "ابدأ (عدد الأسئلة: {n})", early: "لا شيء مستحقّ اليوم. يمكنك التدرّب مسبقًا، لكن ذلك لا يثبت بعد أنك تتذكّر.",
+    q: "السؤال {i} من {n}", ok: "صحيح.", ko: "ليس تمامًا: الجواب الصحيح محاط بالأخضر. سيعود هذا السؤال غدًا.", open: "افتح الورشة", next: "السؤال التالي", see: "عرض الحصيلة", end: "انتهت الجلسة. الإجابات الصحيحة من أول محاولة: {k} من {n}.", again: "جلسة أخرى",
+    again3: "أعدها من الذاكرة", againW: "أنجزت هذه المهام منذ مدة. إعادتها دون تلميح تتحقّق من أنك ما زلت تعرفها.", lasting: "تذكّرته بعد أسبوع أو أكثر", growing: "قيد التعلّم", fragile: "يحتاج إلى مراجعة" },
+};
+const rvFill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
+const rvKnown = () => Object.keys(PATHS).flatMap((pid) => PATHS[pid].steps.map((s) => learnPathId(pid, s.k)));
+const rvLoad = () => { let r = null; try { r = JSON.parse(localStorage.getItem(LEARN_KEY)); } catch (e) {} return learnSeed(learnClean(r), Object.fromEntries(Object.keys(PATHS).map((id) => [id, pathLoadId(id)])), learnDay(new Date())); };
+const rvSave = (s) => { try { localStorage.setItem(LEARN_KEY, JSON.stringify(s)); } catch (e) {} };
+// première réponse à une question de parcours : elle entre dans la mémoire (appelé par PathRun avant l'enregistrement du parcours)
+const rvNote = (pid, k, ok) => { const s = rvLoad(), id = learnPathId(pid, k); s[id] = learnReview(s[id], ok, learnDay(new Date())); rvSave(s); return s; };
+function ReviewRun({ lang, onNav }) {
+  const T = RV_TXT[lang] || RV_TXT.fr, day = learnDay(new Date());
+  const [store, setStore] = useState(rvLoad), [seq, setSeq] = useState(null), [i, setI] = useState(0), [pick, setPick] = useState(null), [good, setGood] = useState(0);
+  const R = learnReport(store, rvKnown(), day), size = Math.min(6, R.total);
+  const start = () => { setSeq(learnPlan(store, rvKnown(), day, 6, Math.random).map((x) => ({ ...x, order: [0, 1, 2].map((k) => [Math.random(), k]).sort((a, b) => a[0] - b[0]).map((x) => x[1]) }))); setI(0); setPick(null); setGood(0); };
+  const cur = seq && seq[i], at = cur && learnPathOf(cur.id), P = at && PATHS[at.pid], S = P && P.txt(lang).s[at.k], st = P && P.steps.find((s) => s.k === at.k);
+  const answer = (k) => { setPick(k); if (k === 0) setGood(good + 1); setStore(rvNote(at.pid, at.k, k === 0)); cqSfx(k === 0 ? "success" : "soft"); };
+  return (
+    <div className="cq-ti">
+      <p className="cq-mol-name">🔁 {T.tab}</p>
+      <p className="cq-lab-intro">{T.intro}</p>
+      {!seq && R.total === 0 && <p className="cq-nz-txt">{T.empty}</p>}
+      {!seq && R.total > 0 && <>{R.due === 0 && <p className="cq-nz-txt">{T.early}</p>}<div className="cq-rx-row"><button type="button" className="cq-lab-go" data-rv="go" onClick={start}>{rvFill(T.go, { n: size })}</button></div></>}
+      {cur && <div className="cq-path-body">
+        <p className="cq-nz-txt">{rvFill(T.q, { i: i + 1, n: seq.length })} · {P.icon} {S.t}</p>
+        <div className="cq-ch-pred"><p><b>{S.q}</b></p>
+          <div className="cq-rx-row cq-mj-opts">{cur.order.map((k) => (
+            <button key={k} type="button" data-k={k} disabled={pick !== null} className={"cq-orb-btn" + (pick === k ? " on" : "") + (pick !== null && k === 0 ? " good" : "")} onClick={() => answer(k)}>{S.o[k]}</button>
+          ))}</div>
+          <div role="status">{pick !== null && <><p className={"cq-mol-status " + (pick === 0 ? "ok" : "hyp")}>{pick === 0 ? T.ok : T.ko}</p><p className="cq-nz-txt">{S.e}</p></>}</div>
+          {pick !== null && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => onNav({ ...st.nav, path: { id: at.pid, i: P.steps.indexOf(st) } })}>↗ {T.open}</button><button type="button" className="cq-lab-go" data-rv="next" onClick={() => { setI(i + 1); setPick(null); }}>{i + 1 < seq.length ? T.next : T.see}</button></div>}
+        </div>
+      </div>}
+      {seq && !cur && <><p className="cq-mol-status ok">{rvFill(T.end, { k: good, n: seq.length })}</p><div className="cq-rx-row"><button type="button" className="cq-anim-btn" data-rv="go" onClick={start}>{T.again}</button></div></>}
+      {!cur && R.total > 0 && <ul className="cq-nz-txt" data-rv="report"><li>{T.lasting} : <b dir="ltr">{R.lasting}</b></li><li>{T.growing} : <b dir="ltr">{R.growing}</b></li><li>{T.fragile} : <b dir="ltr">{R.fragile}</b></li></ul>}
+    </div>
+  );
+}
+
+/* Missions du jeu : une mission réussie revient plus tard. Refaite sans indice et du premier essai, elle compte comme juste. */
+const rvMissions = () => { let st = null; try { st = gmRead(); } catch (e) {} return learnSeedMissions(rvLoad(), st && st.done, learnDay(new Date())); };
+const rvDone = (st, id, info) => { const s = rvMissions(), k = learnMissionId(id); s[k] = learnReview(st.done[id] ? s[k] : undefined, !info.hints && info.tries <= 1, learnDay(new Date())); rvSave(s); return completeMission(st, id, info); };
+function ReviewMissions({ lang, G, st, onPlay }) {
+  const T = RV_TXT[lang] || RV_TXT.fr, day = learnDay(new Date()), [list] = useState(() => { const s = rvMissions(), known = MISSIONS.filter((m) => st.done[m.id]).map((m) => learnMissionId(m.id)); return learnPlan(s, known, day, 3, () => 0.999).filter((x) => x.why === "due").map((x) => x.id.slice(8)); });
+  if (!list.length) return null;
+  return <section className="cq-gm-camp" data-rv="missions"><h3 className="cq-mt-h">🔁 {T.again3}</h3><p className="cq-mt-note">{T.againW}</p>
+    <ol className="cq-gm-list">{list.map((id, i) => <li key={id} className="cq-gm-item ok"><span className="cq-gm-n">{i + 1}</span><span className="cq-gm-t"><b>{arB(lang, G.ms[id][0])}</b><small>{arB(lang, G.ms[id][1])}</small></span><button type="button" className="cq-orb-btn on" onClick={() => onPlay(id)}>{G.replay}</button></li>)}</ol></section>;
+}
 function PathLab({ lang, onNav, init }) {
+  const RT = RV_TXT[lang] || RV_TXT.fr, rvDue = learnReport(rvLoad(), rvKnown(), learnDay(new Date())).due;
   const [pid, setPid] = useState(init && PATHS[init] ? init : "water");
   const [prog] = useState(() => Object.fromEntries(Object.keys(PATHS).map((id) => [id, Object.keys(pathLoadId(id)).length])));
   return (
@@ -15052,8 +15116,11 @@ function PathLab({ lang, onNav, init }) {
       <div className="cq-path-pick">{Object.keys(PATHS).map((id) => { const P = PATHS[id], T = P.txt(lang); return (
         <button key={id} type="button" className={"cq-path-card" + (pid === id ? " on" : "")} aria-pressed={pid === id} onClick={() => setPid(id)}>
           <span>{P.icon}</span><b>{T.title}</b><small dir="ltr">{prog[id]}/{P.steps.length}</small>
-        </button>); })}</div>
-      <PathRun key={pid} lang={lang} onNav={onNav} pid={pid} />
+        </button>); })}
+        <button type="button" className={"cq-path-card" + (pid === "review" ? " on" : "")} aria-pressed={pid === "review"} onClick={() => setPid("review")}>
+          <span>🔁</span><b>{RT.tab}</b><small>{rvDue ? rvFill(RT.due, { n: rvDue }) : RT.none}</small>
+        </button></div>
+      {pid === "review" ? <ReviewRun lang={lang} onNav={onNav} /> : <PathRun key={pid} lang={lang} onNav={onNav} pid={pid} />}
     </div>
   );
 }
@@ -18830,6 +18897,7 @@ function GameSpace({ lang, onMol, onAtlas, onLab, onEq }) {
   </div>;
   if (!cur) return <div className="cq-gm" data-gm="map">
     <h2 className="cq-lab-h"><bdi lang="en" dir="ltr">{G.title}</bdi></h2><p className="cq-mt-intro">{G.tag}</p>{header}
+    <ReviewMissions lang={lang} G={G} st={st} onPlay={(id) => { cqSfx("click"); setCur(id); try { sessionStorage.setItem(GM_CUR, JSON.stringify({ id })); } catch (e) {} }} />
     {CAMPAIGNS.map((c) => { const isOpen = openC.includes(c.id), nDone = c.missions.filter((m) => st.done[m.id]).length;
       return <section key={c.id} className="cq-gm-camp" data-gm-camp={c.id} data-open={isOpen ? 1 : 0}><h3 className="cq-mt-h"><button type="button" className="cq-gm-tog" aria-expanded={isOpen} aria-controls={"cq-gm-l-" + c.id} data-gm-toggle={c.id} onClick={() => setOpenC((o) => (o.includes(c.id) ? o.filter((x) => x !== c.id) : [...o, c.id]))}>
         <span>{G.camp[c.id]}</span><span className="cq-gm-prog" dir="ltr">{nDone === c.missions.length ? "✓ " : ""}{nDone}/{c.missions.length} <span aria-hidden="true">{isOpen ? "▾" : lang === "ar" ? "◂" : "▸"}</span></span></button></h3>
@@ -18875,7 +18943,7 @@ function GameReactionMission({ lang, G, id, st, setSt, header, onEq, onExit }) {
   const NUM = ["molar", "moles", "mass", "ph", "h3o", "dilute", "titrV", "titrC", "electrons", "emf", "deposit", "kelvin", "idealV", "idealN", "boyle", "charles", "gaylussac", "gasMass", "gasStoich", "partial", "gasDensity", "massConc", "molarConc", "prepMass", "dilV", "dilC", "cmFromC", "ionConc", "mix", "massFromCm", "cFromCm", "avgRate", "rateRatio", "orderEffect", "halfLife", "afterHalves", "timeFraction", "kFromHalf", "firstOrderC", "dating", "arrhenius", "bondDH", "heatQ", "molarDH", "hess", "scaleDH", "gibbs", "crossT", "kc", "qHI", "eqHI", "reverseK", "neutrons", "ionE", "avgMass", "valence", "ionCharge", "alphaA", "alphaZ", "betaZ", "bindA", "lonePairs", "steric", "angle", "period", "group", "periodLen", "deltaEN", "photonE", "freq", "levelE", "ionE1", "lineE", "lineNm", "limitNm", "upperN"], SIGNED = ["bondDH", "molarDH", "hess", "scaleDH", "gibbs", "ionCharge", "levelE"], CHOICE = ["limiting", "classify", "role", "predict", "shift", "shape", "polar", "extreme", "series", "region"].includes(g.type);
   const verify = () => { const a = g.type === "balance" ? coefs : CHOICE ? pick : val === "" ? null : parseSci(val);
     const r = checkMission(ms, a); setTries((t) => t + 1); setRes(r); gameAudio(r.ok ? "success" : "check.error");
-    if (r.ok) { const out = completeMission(st, id, { hints, tries: tries + 1, at: new Date().toISOString().slice(0, 10) }); setSt(out.state); setWin(out); try { sessionStorage.removeItem(GM_CUR); } catch (e) {} } };
+    if (r.ok) { const out = rvDone(st, id, { hints, tries: tries + 1, at: new Date().toISOString().slice(0, 10) }); setSt(out.state); setWin(out); try { sessionStorage.removeItem(GM_CUR); } catch (e) {} } };
   const whyTxt = (r) => (R.why[r.why] || "").replace("{el}", r.el || "").replace("{l}", r.l ?? "").replace("{r}", r.r ?? "").replace("{k}", r.k || "");
   if (win) return <GameWin G={G} header={header} win={win} st={win.state} id={id} title={R.win} learn={T[3]} onExit={onExit}
     links={onEq && g.type === "balance" ? <button type="button" className="cq-link-chip" data-gm="eqlab" onClick={onEq}>⚗️ {R.workshop}</button> : null} />;
@@ -18963,7 +19031,7 @@ function GameCrystalMission({ lang, G, id, st, setSt, header, onLab, onExit }) {
     return { a: (S.cell.a / 100) * (Array.isArray(N) ? N[0] : N), sites: sites.map((s, i) => ({ p: q[i], color: GM_COL[s.sp], r: rB(s.sp), label: s.sp, labelDark: false })), bonds, edges }; }, [id, JSON.stringify(ans)]);
   const verify = () => { const a = g.type === "density" || g.type === "packing" ? parseFloat(String(ans).replace(",", ".").replace("%", "")) : g.type === "coord" ? (ans === "" ? null : +ans) : ans;
     const r = checkMission(ms, a); setTries((t) => t + 1); setRes(r); gameAudio(r.ok ? "success" : "check.error");
-    if (r.ok) { const out = completeMission(st, id, { hints, tries: tries + 1, at: new Date().toISOString().slice(0, 10) }); setSt(out.state); setWin(out); try { sessionStorage.removeItem(GM_CUR); } catch (e) {} } };
+    if (r.ok) { const out = rvDone(st, id, { hints, tries: tries + 1, at: new Date().toISOString().slice(0, 10) }); setSt(out.state); setWin(out); try { sessionStorage.removeItem(GM_CUR); } catch (e) {} } };
   const whyTxt = (r) => (g.type === "assign" && r.why === "empty" ? C.emptyAssign : C.why[r.why] || "").replace("{sp}", r.sp || "").replace("{v}", r.v ?? "").replace("{z}", r.z || "").replace("{a}", C.cls[r.a] || "").replace("{b}", C.cls[r.b] || "").replace("{cls}", C.cls[r.cls] || "");
   if (win) return <GameWin G={G} header={header} win={win} st={win.state} id={id} title={C.win} learn={T[3]} onExit={onExit}
     links={g.struct && onLab ? <button type="button" className="cq-link-chip" data-gm="lab3d" onClick={() => onLab(g.struct)}>💎 {C.lab.replace("{c}", G.crysN[g.struct])}</button> : null} />;
@@ -19003,7 +19071,7 @@ function GameMission({ lang, G, id, st, setSt, header, name, onMol, onAtlas, onE
   useEffect(() => { cqCtx("jeu"); gameAudio("mission.start"); return () => gameAudio("mission.exit"); }, []);
   const undo = () => { if (hist.length) { setMraw(hist[hist.length - 1]); setHist(hist.slice(0, -1)); setRes(null); } };
   const verify = () => { const r = checkMission(ms, m); setTries((t) => t + 1); setRes(r);
-    if (r.ok) { const out = completeMission(st, id, { hints, tries: tries + 1, at: new Date().toISOString().slice(0, 10), mol: r.id }); setSt(out.state); setWin({ ...out, mol: r.id, fam: r.fam }); try { sessionStorage.removeItem(GM_CUR); } catch (e) {} } gameAudio(r.ok ? "success" : "check.error"); };   // mission réussie : au retour dans le jeu, on retrouve la carte
+    if (r.ok) { const out = rvDone(st, id, { hints, tries: tries + 1, at: new Date().toISOString().slice(0, 10), mol: r.id }); setSt(out.state); setWin({ ...out, mol: r.id, fam: r.fam }); try { sessionStorage.removeItem(GM_CUR); } catch (e) {} } gameAudio(r.ok ? "success" : "check.error"); };   // mission réussie : au retour dans le jeu, on retrouve la carte
   const nf = (x) => Object.entries(x).map(([e, n]) => n + " " + e).join(", ");
   const FM = G.fm, fN = (k) => (k ? FM.fam[k] || k : FM.none);
   const whyTxt = (r) => { const W = G.why;
