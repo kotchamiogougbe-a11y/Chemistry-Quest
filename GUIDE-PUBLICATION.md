@@ -83,6 +83,10 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.35 (28 décembre 2026)
+
+Adresse de contact remplacée dans l'application et la page de confidentialité, à la demande de Kotchami Ogougbe : `contact@kotchami.com` n'est pas encore configurée. À remettre quand elle recevra les messages. Cache numéro 208. Retour en arrière : annuler le commit « Version stable 0.99.35 ».
+
 ## Version stable 0.99.34 (28 décembre 2026)
 
 **En résumé** : révisions espacées. Les questions de parcours déjà rencontrées reviennent après 1, 3, 7, 16, 35 puis 90 jours ; dans le Jeu, jusqu'à trois missions réussies depuis un moment sont proposées « À refaire de mémoire ». Même méthode que Mathematics Quest et Physics Quest. XP, trophées et joyaux inchangés, aucune série de jours.
