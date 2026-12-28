@@ -13,8 +13,9 @@ import { H_STRONG } from "./data/hlines.js";
 import { NATURAL_ABUND, B_MEASURED } from "./data/isotopes.js";   // abondances isotopiques (NIST/IUPAC) et énergies de liaison mesurées (AME)
 import { HE2_STRONG } from "./data/helines.js";   // raies fortes de He⁺ (NIST, vérifiées le 8 décembre 2026)   // raies fortes de l'hydrogène, toutes séries (NIST, vérifiées le 8 décembre 2026)
 import { PHASE } from "./data/phase.js";   // points triples et critiques (vérifiés le 8 décembre 2026)   // affinité électronique, rayon covalent (vérifiés le 8 décembre 2026)   // fiche de métadonnées par valeur (origine, confiance, conditions, source, historique)   // données des éléments et leur statut (mesuré, estimé, prédit, modèle)
-import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking, staticScene, lerpScene, ATOM_PALETTES, PALETTE_ORDER, MP_U, MN_U, ME_U, MP_MEV, MN_MEV, ME_MEV, hydrogenLines, matchMeasured, seriesLimit, seriesName, quantumFit, levelPopulationRatio, NUC_MASS_ME, photonWavelength, SALT_ZOOM, ZOOM_SRC, ZOOM_EXP_MIN, ZOOM_EXP_MAX, fitRatio, landmarksAt, focusLandmark, siLength, camOf, camVB, camZoom, camPan, camScreenToSvg, camUnitsPerPx, camLevel, QUEST, QUEST_STEPS, questApply, questEmpty, missionsDone, dailyStep, PROFILES, profileOf, rewardsOn, gemsOn, gemsFrom, camFit, pathBox, pathMainBox, buildIndex, normText, ficheText, ficheTerm, availableLevels, loc as keLoc, ficheSearchEntries, KE_LEVELS, search as kSearch, findMentions, molComponents, molComponentOf, molSub, molRemove, molMerge, molDuplicate, molInventory, MOL_MAX_ATOMS, parseFormulaAll, hillOf, exploitMetrics, computeExploits, exploitUpdate, EXPLOIT_FAMS , matterIndex, matterDown, matterUp, matterElements, matterOccurrences, matterQuantify, matterGrains, matterPath, formulaIsFixed, formulaCounts, formulaMass, brine, sampleNew, sampleAddWater, sampleEvaporate, sampleBalance, balanceRead , ROCKSALT, crystalSites, FE_ALPHA, CU, MG, CSCL, ZNS, CAF2, RION, packingFraction, cubeGrid, CUBE_CLASSES, DIAMOND, GRAPHITE, QUARTZ, blockSites, bondPairs, nearestDistance, coordination, cellFormula, structDensity, toCart, cellContent, crystalDensity, neighbours, centralSite , stateName, stateEnergy, stateKind, validState, degeneracy, LIFETIME, emissions, absorptions, photonHit, collide, recombine, popRatio, bohrRadiusPm, meanRadiusPm, band, HS_TOL , analyseFusion, DOC_REACTIONS, reactionQ, ameB, ameList, AME_SOURCE, AME_MAX_A , LEARN_KEY, learnDay, learnPathId, learnPathOf, learnReview, learnClean, learnSeed, learnPlan, learnReport, learnMissionId, learnSeedMissions } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
+import { bohrEnergy, ionizationEnergy, transitionWavelength, sampleOrbitalCloud, legendre, radialShape, realPsi, U_MEV, MEV_J, A0_PM, concentration, halfTime, initialRate, makeScale, niceTicks, viridis, cToK, kToC, cToF, fToC, slaterZeffOuter, phaseModel, ATM, shellRadii, thomsonLayout, orbitsFor, electronLayout, nucleusPacking, staticScene, lerpScene, ATOM_PALETTES, PALETTE_ORDER, MP_U, MN_U, ME_U, MP_MEV, MN_MEV, ME_MEV, hydrogenLines, matchMeasured, seriesLimit, seriesName, quantumFit, levelPopulationRatio, NUC_MASS_ME, photonWavelength, SALT_ZOOM, ZOOM_SRC, ZOOM_EXP_MIN, ZOOM_EXP_MAX, fitRatio, landmarksAt, focusLandmark, siLength, camOf, camVB, camZoom, camPan, camScreenToSvg, camUnitsPerPx, camLevel, QUEST, QUEST_STEPS, questApply, questEmpty, missionsDone, dailyStep, PROFILES, profileOf, rewardsOn, gemsOn, gemsFrom, camFit, pathBox, pathMainBox, buildIndex, normText, ficheText, ficheTerm, availableLevels, loc as keLoc, ficheSearchEntries, KE_LEVELS, search as kSearch, findMentions, molComponents, molComponentOf, molSub, molRemove, molMerge, molDuplicate, molInventory, MOL_MAX_ATOMS, parseFormulaAll, hillOf, exploitMetrics, computeExploits, exploitUpdate, EXPLOIT_FAMS , matterIndex, matterDown, matterUp, matterElements, matterOccurrences, matterQuantify, matterGrains, matterPath, formulaIsFixed, formulaCounts, formulaMass, brine, sampleNew, sampleAddWater, sampleEvaporate, sampleBalance, balanceRead , ROCKSALT, crystalSites, FE_ALPHA, CU, MG, CSCL, ZNS, CAF2, RION, packingFraction, cubeGrid, CUBE_CLASSES, DIAMOND, GRAPHITE, QUARTZ, blockSites, bondPairs, nearestDistance, coordination, cellFormula, structDensity, toCart, cellContent, crystalDensity, neighbours, centralSite , stateName, stateEnergy, stateKind, validState, degeneracy, LIFETIME, emissions, absorptions, photonHit, collide, recombine, popRatio, bohrRadiusPm, meanRadiusPm, band, HS_TOL , analyseFusion, DOC_REACTIONS, reactionQ, ameB, ameList, AME_SOURCE, AME_MAX_A , LEARN_KEY, learnDay, learnPathId, learnPathOf, learnReview, learnClean, learnSeed, learnPlan, learnReport, learnMissionId, learnSeedMissions, learnDetour, DETOUR_TRIES, DETOUR_REST } from "./engines/index.js";   // moteurs scientifiques : calculs purs et testés (tests/engines.test.mjs)
 import { MVAL, MVE, MMASS, MOL_ELEMS, molBondSum, MVALX, molVal, molCap, molCharge, supQ, molFreeV, molHimp, MOX_Z, moxEN, molOx, molOver, molNb, HYB, molVsepr, molChiral, molCounts, SUBD, subN, molFormula, molMass, molDBE, molNorm, molKey, molKey2, molRings, molBondO, molAromatic, molAnalyze, molGeometry, SHAPE, ANGLE, molEmbed3D, HEX, ZIG, molMake, ring6, MOLLIB, molFind, molClone, molAddH, MOL_CHALLENGES, chOk, molFreeDir, molAttach, molRemoveAtom, VAL_LEX, molValidate } from "./engines/molecule.js";   // MOLECULAR ENGINE 002 (extrait sans changement le 19 décembre 2026)
+import { DEFI_ATOMS, DEFI_MOST, DEFI_KEYS, defiState, defiWrite, defiClues, defiSame, defiCheck, defiCode, defiParse } from "./engines/defi.js";
 import { parseSci } from "./engines/acidbase.js";
 import { RX_N, plN } from "./engines/plural.js";   // pluriel des compteurs (arabe, règles CLDR)
 import { E0 as RX_E0, COUPLE as RX_COUPLE } from "./engines/redox.js";   // REDOX ENGINE 001   // ACID-BASE ENGINE 001
@@ -4103,9 +4104,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "209";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "210";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.36";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.37";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -13892,6 +13893,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.37", { fr: "Défi pour un ami (Construire → Molécules) : ta molécule devient une énigme. Tu choisis de un à trois indices, tu envoies le lien ou le QR code, et toute molécule qui vérifie les indices est acceptée. Dans le Jeu, après trois vérifications sans réussir, une mission qui prépare celle-ci t'est proposée ; tu peux refuser.",
+    en: "Challenge a friend (Build → Molecules): your molecule becomes a puzzle. You choose one to three clues, send the link or QR code, and any molecule that meets the clues is accepted. In the Game, after three checks without success, a mission that prepares this one is offered; you can refuse.",
+    ar: "تحدٍّ لصديق (بناء ← الجزيئات): يصبح جزيئك لغزًا. تختار من دليل واحد إلى ثلاثة أدلّة وترسل الرابط أو رمز QR، ويُقبل كل جزيء يحقّق الأدلّة. وفي اللعبة، بعد ثلاث عمليات تحقّق دون نجاح، تُقترح عليك مهمّة تمهّد لهذه، ويمكنك الرفض." }],
   ["0.99.36", { fr: "Soutien : MTN MoMo (Bénin) s'ajoute à Wave, NITA et AMANA. Le nom du titulaire s'affiche, pour le comparer avant de valider.",
     en: "Support: MTN MoMo (Benin) joins Wave, NITA and AMANA. The account holder's name is shown, so you can check it before confirming.",
     ar: "الدعم: أُضيفت MTN MoMo (بنين) إلى Wave وNITA وAMANA. يظهر اسم صاحب الحساب لتقارنه قبل التأكيد." }],
@@ -18953,7 +18957,7 @@ function GameReactionMission({ lang, G, id, st, setSt, header, onEq, onExit }) {
     const r = checkMission(ms, a); setTries((t) => t + 1); setRes(r); gameAudio(r.ok ? "success" : "check.error");
     if (r.ok) { const out = rvDone(st, id, { hints, tries: tries + 1, at: new Date().toISOString().slice(0, 10) }); setSt(out.state); setWin(out); try { sessionStorage.removeItem(GM_CUR); } catch (e) {} } };
   const whyTxt = (r) => (R.why[r.why] || "").replace("{el}", r.el || "").replace("{l}", r.l ?? "").replace("{r}", r.r ?? "").replace("{k}", r.k || "");
-  if (win) return <GameWin G={G} header={header} win={win} st={win.state} id={id} title={R.win} learn={T[3]} onExit={onExit}
+  if (win) return <GameWin lang={lang} G={G} header={header} win={win} st={win.state} id={id} title={R.win} learn={T[3]} onExit={onExit}
     links={onEq && g.type === "balance" ? <button type="button" className="cq-link-chip" data-gm="eqlab" onClick={onEq}>⚗️ {R.workshop}</button> : null} />;
   const setC = (k, v) => { setCoefs((c) => c.map((x, i) => (i === k ? Math.max(1, Math.min(12, v)) : x))); setRes(null); gameAudio(v > coefs[k] ? "build.add" : "build.remove"); };
   const UL = { molar: ["g/mol", R.molar], moles: ["mol", R.n], mass: ["g", R.m], ph: ["", R.ph], dilute: ["", R.ph], h3o: ["mol/L", R.h3o], titrV: ["mL", R.vEq], titrC: ["mol/L", R.cA], electrons: ["", R.nE], emf: ["V", R.emf], deposit: ["g", R.dep], kelvin: ["K", R.T], idealV: ["L", R.V], idealN: ["mol", R.n9], boyle: ["L", R.V], charles: ["L", R.V], gaylussac: ["kPa", R.P], gasMass: ["g", R.m], gasStoich: ["L", R.V], partial: ["kPa", R.pp], gasDensity: ["g/L", R.rho], massConc: ["g/L", R.Cm], molarConc: ["mol/L", R.Cmol], prepMass: ["g", R.m], dilV: ["mL", R.vPick], dilC: ["mol/L", R.Cmol], cmFromC: ["g/L", R.Cm], ionConc: ["mol/L", R.cIon], mix: ["mol/L", R.Cmol], massFromCm: ["g", R.m], cFromCm: ["mol/L", R.Cmol], avgRate: ["mol·L⁻¹·s⁻¹", R.vR], rateRatio: ["mol·L⁻¹·s⁻¹", R.vR], orderEffect: ["", R.fac], halfLife: ["s", R.th], afterHalves: ["g", R.mRem], timeFraction: ["min", R.dur], kFromHalf: ["min⁻¹", R.kR], firstOrderC: ["mol/L", R.Cmol], dating: [R.yr, R.age], arrhenius: ["", R.kRatio], bondDH: ["kJ/mol", R.thDH], heatQ: ["kJ", R.thQ], molarDH: ["kJ/mol", R.thDH], hess: ["kJ/mol", R.thDH], scaleDH: ["kJ/mol", R.thDH], gibbs: ["kJ/mol", R.thDG], crossT: ["°C", R.thT], kc: ["", R.eqK], qHI: ["", R.eqQ], eqHI: ["mol/L", R.eqC], reverseK: ["", R.eqKr], neutrons: ["", R.atN], ionE: ["", R.atE], avgMass: ["u", R.atM], valence: ["", R.atV], ionCharge: ["", R.atQ], alphaA: ["", R.atA], alphaZ: ["", R.atZ], betaZ: ["", R.atZ], bindA: ["MeV", R.atB], lonePairs: ["", R.geLp], steric: ["", R.geSn], angle: ["°", R.geAng], period: ["", R.ptPer], group: ["", R.ptGrp], periodLen: ["", R.ptLen], deltaEN: ["", R.ptDen], photonE: ["eV", R.liE], freq: ["THz", R.liNu], levelE: ["eV", R.liLev], ionE1: ["eV", R.liIon], lineE: ["eV", R.liDE], lineNm: ["nm", R.liLam], limitNm: ["nm", R.liLim], upperN: ["", R.liN] }, [unit, label] = UL[g.type] || ["", ""];
@@ -18986,10 +18990,34 @@ function GameReactionMission({ lang, G, id, st, setSt, header, onEq, onExit }) {
     {T[2].slice(0, hints).map((h, k) => <p key={k} className="cq-gm-hint" data-gm-hint={k + 1}><b>{G.hintN.replace("{k}", k + 1).replace(RX_N, plN(T[2].length))}{co}</b> {arB(lang, h)}</p>)}
     {res && !res.ok ? <div className="cq-gm-err" data-gm-why={res.why} aria-live="polite"><p>{whyTxt(res)}</p><p className="cq-mt-note">{G.errNote}</p></div> : null}
     {tries ? <p className="cq-mt-note">{tries === 1 && G.try1 ? (lang === "ar" ? G.try1 : "1 " + G.try1) : tries + " " + G.tries}</p> : null}
+    {res && res.ok ? null : <GameDetour lang={lang} G={G} id={id} st={st} tries={tries} onExit={onExit} />}
     <Feedback L={I18N[lang] || I18N.fr} ctx={fbCtx(["Jeu", id, g.type === "balance" ? coefs.join(", ") : CHOICE ? pick : val || null, res && !res.ok ? res.why : null, lang])} />
   </div>;
 }
-function GameWin({ G, header, win, st, id, learn, title, links, onExit }) {
+/* Détour : après trois vérifications sans réussir, le jeu propose de refaire d'abord la mission qui prépare celle-ci (moteur : learnDetour).
+   L'élève peut refuser : rien n'est reproposé pour cette mission pendant sept jours. Table à relire par un enseignant. */
+const GAME_NEEDS = { c3: ["c2"], c4: ["c2"], c5: ["c1"], c6: ["c5"], c7: ["c5"], c8: ["c1"], c9: ["c5"], c10: ["c5"], c11: ["c10", "c5"], c12: ["c5"], c13: ["c10", "c5"], c15: ["c1"], c16: ["c14"], c17: ["c14"] };
+const GDT_KEY = "cq:detour", GDT_BACK = "cq:detour:back";
+const GDT_TXT = {
+  fr: { t: "Cette mission résiste ?", again: "« {x} » la prépare. La refaire d'abord peut aider.", first: "Elle s'appuie sur la {c}. Commencer par « {x} » peut aider.", go: "Faire cette mission d'abord", stay: "Continuer ici", back: "Revenir à « {x} »" },
+  en: { t: "Stuck on this mission?", again: "“{x}” prepares it. Doing it again first may help.", first: "It builds on {c}. Starting with “{x}” may help.", go: "Do that mission first", stay: "Carry on here", back: "Back to “{x}”" },
+  ar: { t: "هل تستعصي هذه المهمّة؟", again: "المهمّة « {x} » تمهّد لها. قد يساعدك أن تعيدها أولًا.", first: "تعتمد على {c}. قد يساعدك أن تبدأ بالمهمّة « {x} ».", go: "أنجز تلك المهمّة أولًا", stay: "أواصل هنا", back: "العودة إلى « {x} »" },
+};
+const gdtOff = () => { try { const o = JSON.parse(localStorage.getItem(GDT_KEY)); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch (e) { return {}; } };
+function GameDetour({ lang, G, id, st, tries, onExit }) {
+  const T = GDT_TXT[lang] || GDT_TXT.fr, day = learnDay(new Date()), [off, setOff] = useState(() => (gdtOff()[id] | 0) > day);
+  const to = useMemo(() => (tries >= DETOUR_TRIES && !off ? learnDetour(id, MISSIONS, GAME_NEEDS, st.done, rvMissions(), day) : null), [tries >= DETOUR_TRIES, off]);
+  if (!to) return null; const ms = missionById(to.id);
+  return <div className="cq-df cq-dt" data-dt={to.id}><p><b>{T.t}</b></p><p className="cq-nz-txt">{arB(lang, T[to.why].replace("{x}", G.ms[to.id][0]).replace("{c}", G.camp[ms.campaign]))}</p>
+    <div className="cq-mt-chips"><button type="button" className="cq-orb-btn on" data-dt-go="1" onClick={() => { try { sessionStorage.setItem(GDT_BACK, id); } catch (e) {} onExit(to.id); }}>{T.go}</button>
+      <button type="button" className="cq-orb-btn" data-dt-stay="1" onClick={() => { setOff(true); try { localStorage.setItem(GDT_KEY, JSON.stringify({ ...gdtOff(), [id]: day + DETOUR_REST })); } catch (e) {} }}>{T.stay}</button></div></div>;
+}
+// après la mission d'appui : retour proposé à celle qui résistait
+function DetourBack({ lang, G, id, onExit }) {
+  const T = GDT_TXT[lang] || GDT_TXT.fr, [back] = useState(() => { try { const b = sessionStorage.getItem(GDT_BACK); if (b === id) { sessionStorage.removeItem(GDT_BACK); return null; } return missionById(b) ? b : null; } catch (e) { return null; } });
+  return back ? <button type="button" className="cq-orb-btn on" data-dt-back={back} onClick={() => { try { sessionStorage.removeItem(GDT_BACK); } catch (e) {} onExit(back); }}>↩ {T.back.replace("{x}", G.ms[back][0])}</button> : null;
+}
+function GameWin({ lang, G, header, win, st, id, learn, title, links, onExit }) {
   const pf = pfNow(), g = win.gained, ms = missionById(id), idx = MISSIONS.findIndex((x) => x.id === id), nextMs = MISSIONS[idx + 1];
   return <div className="cq-gm" data-gm="win" data-gm-mission={id}>{header}
     <div className="cq-gm-win" aria-live="polite"><h3 className="cq-mt-h">🎉 {title}</h3>
@@ -18999,6 +19027,7 @@ function GameWin({ G, header, win, st, id, learn, title, links, onExit }) {
       {(g.crys || []).map((c) => <p key={c} className="cq-mt-note">💎 {G.newCrys.replace("{c}", G.crysN[c])}</p>)}
       <p className="cq-orb-lab">{G.learnT}</p><p className="cq-nz-txt" data-gm-learn="1">{learn}</p>
       <div className="cq-mt-chips">
+        <DetourBack lang={lang} G={G} id={id} onExit={onExit} />
         {nextMs && unlocked(st, nextMs.id) && nextMs.campaign === ms.campaign ? <button type="button" className="cq-orb-btn on" data-gm="next" onClick={() => onExit(nextMs.id)}>{G.next}</button> : null}
         {links}
         <button type="button" className="cq-orb-btn" data-gm="back" onClick={() => onExit(null)}>{G.back}</button></div></div></div>;
@@ -19041,7 +19070,7 @@ function GameCrystalMission({ lang, G, id, st, setSt, header, onLab, onExit }) {
     const r = checkMission(ms, a); setTries((t) => t + 1); setRes(r); gameAudio(r.ok ? "success" : "check.error");
     if (r.ok) { const out = rvDone(st, id, { hints, tries: tries + 1, at: new Date().toISOString().slice(0, 10) }); setSt(out.state); setWin(out); try { sessionStorage.removeItem(GM_CUR); } catch (e) {} } };
   const whyTxt = (r) => (g.type === "assign" && r.why === "empty" ? C.emptyAssign : C.why[r.why] || "").replace("{sp}", r.sp || "").replace("{v}", r.v ?? "").replace("{z}", r.z || "").replace("{a}", C.cls[r.a] || "").replace("{b}", C.cls[r.b] || "").replace("{cls}", C.cls[r.cls] || "");
-  if (win) return <GameWin G={G} header={header} win={win} st={win.state} id={id} title={C.win} learn={T[3]} onExit={onExit}
+  if (win) return <GameWin lang={lang} G={G} header={header} win={win} st={win.state} id={id} title={C.win} learn={T[3]} onExit={onExit}
     links={g.struct && onLab ? <button type="button" className="cq-link-chip" data-gm="lab3d" onClick={() => onLab(g.struct)}>💎 {C.lab.replace("{c}", G.crysN[g.struct])}</button> : null} />;
   const set = (k, v) => { setAns((o) => ({ ...o, [k]: v })); setRes(null); };
   return <div className="cq-gm" data-gm="play" data-gm-mission={id} data-gm-kind="crystal">
@@ -19064,6 +19093,7 @@ function GameCrystalMission({ lang, G, id, st, setSt, header, onLab, onExit }) {
     {T[2].slice(0, hints).map((h, k) => <p key={k} className="cq-gm-hint" data-gm-hint={k + 1}><b>{G.hintN.replace("{k}", k + 1).replace(RX_N, plN(T[2].length))}{co}</b> {h}</p>)}
     {res && !res.ok ? <div className="cq-gm-err" data-gm-why={res.why} aria-live="polite"><p>{whyTxt(res)}</p><p className="cq-mt-note">{G.errNote}</p></div> : null}
     {tries ? <p className="cq-mt-note">{tries === 1 && G.try1 ? (lang === "ar" ? G.try1 : "1 " + G.try1) : tries + " " + G.tries}</p> : null}
+    {res && res.ok ? null : <GameDetour lang={lang} G={G} id={id} st={st} tries={tries} onExit={onExit} />}
     <Feedback L={I18N[lang] || I18N.fr} ctx={fbCtx(["Jeu", id, ans === null || ans === "" ? null : typeof ans === "object" ? JSON.stringify(ans) : String(ans), res && !res.ok ? res.why : null, lang])} />
   </div>;
 }
@@ -19094,7 +19124,7 @@ function GameMission({ lang, G, id, st, setSt, header, name, onMol, onAtlas, onE
   const idx = MISSIONS.findIndex((x) => x.id === id), nextMs = MISSIONS[idx + 1];
   const live = m.atoms.length ? molFormula(m) : "—";
   const fam = ms.goal.type === "family", winTitle = !win ? "" : fam ? (ms.goal.groups ? FM.winG.replace("{g}", ms.goal.groups.map((k) => FM.grp[k]).join(FM.and)) : FM.win.replace("{fam}", fN(ms.goal.fam))) + (win.mol ? " " + FM.known.replace("{name}", name(win.mol)) : "") : G.win.replace("{name}", name(win.mol));
-  if (win) return <GameWin G={G} header={header} win={win} st={win.state} id={id} title={winTitle} learn={T[3]} onExit={onExit} links={<>
+  if (win) return <GameWin lang={lang} G={G} header={header} win={win} st={win.state} id={id} title={winTitle} learn={T[3]} onExit={onExit} links={<>
     {win.mol && onAtlas ? <button type="button" className="cq-link-chip" data-gm="atlas" onClick={() => onAtlas(win.mol)}>📖 {G.atlas.replace("{name}", name(win.mol))}</button> : null}
     {win.mol && onMol ? <button type="button" className="cq-link-chip" data-gm="atelier" onClick={() => onMol(win.mol)}>⚛ {G.atelier.replace("{name}", name(win.mol))}</button> : null}</>} />;
   return <div className="cq-gm" data-gm="play" data-gm-mission={id}>
@@ -19112,6 +19142,7 @@ function GameMission({ lang, G, id, st, setSt, header, name, onMol, onAtlas, onE
     {T[2].slice(0, hints).map((h, k) => <p key={k} className="cq-gm-hint" data-gm-hint={k + 1}><b>{G.hintN.replace("{k}", k + 1).replace(RX_N, plN(T[2].length))}{co}</b> {h}</p>)}
     {res && !res.ok ? <div className="cq-gm-err" data-gm-why={res.why} aria-live="polite"><p>{whyTxt(res)}</p><p className="cq-mt-note">{G.errNote}</p></div> : null}
     {tries ? <p className="cq-mt-note">{tries === 1 && G.try1 ? (lang === "ar" ? G.try1 : "1 " + G.try1) : tries + " " + G.tries}</p> : null}
+    {res && res.ok ? null : <GameDetour lang={lang} G={G} id={id} st={st} tries={tries} onExit={onExit} />}
     <Feedback L={I18N[lang] || I18N.fr} ctx={fbCtx(["Jeu", id, m.atoms.length ? molFormula(m) : "—", res && !res.ok ? res.why : null, lang])} />
   </div>;
 }
@@ -19171,8 +19202,58 @@ function AtlasSpace({ lang, init, onNav }) {
   </div>;
 }
 
+/* ===================== Défi moléculaire entre élèves (moteur : engines/defi.js) ===================== */
+// Le lien contient seulement la molécule et le choix des indices : ni nom, ni texte libre. Les défis ne comptent ni dans le jeu ni dans le passeport.
+const DEFI_IN = (() => { try { const m = /[?&]mdefi=([A-Za-z0-9_.-]{1,1500})/.exec(window.location.search); return m ? defiParse(m[1]) : null; } catch (e) { return null; } })();
+const DF_TXT = {
+  fr: { make: "Défi pour un ami", how: "Ta molécule est la réponse. Choisis de un à trois indices : ton ami devra construire une molécule qui les vérifie tous.", need: "Termine d'abord une seule molécule, sans liaison libre ({max} atomes au plus, sans compter les hydrogènes).",
+    k: { f: "Formule", n: "Nom", g: "Groupes", r: "Nombre de cycles", b: "Liaisons multiples", w: "Masse molaire" }, bv: "doubles : {a}, triples : {b}", go: "Préparer le lien", copy: "Copier le lien", copied: "Lien copié.", send: "Envoyer", qr: "QR code du défi", inside: "Le lien contient ta molécule et les indices, pas ton nom. Qui lit le lien de près peut la retrouver.",
+    got: "Un défi pour toi", task: "Construis une molécule qui vérifie :", many: "Il peut y avoir plusieurs réponses. Ton dessin d'avant n'est pas perdu : bouton ↶.", check: "Vérifier", quit: "Quitter le défi", st: { empty: "Pose d'abord un atome.", over: "Un atome porte trop de liaisons.", open: "Ta molécule a encore des liaisons libres.", many: "Garde une seule molécule." },
+    now: "pour l'instant : {x}", none: "aucun", win: "Défi réussi !", same: "Tu as trouvé la même molécule que l'auteur du défi.", other: "Ta molécule n'est pas celle de l'auteur, et elle marche aussi. Compare les deux.", see: "Voir celle de l'auteur", back: "Revenir à la mienne" },
+  en: { make: "Challenge a friend", how: "Your molecule is the answer. Choose one to three clues: your friend must build a molecule that meets them all.", need: "First finish a single molecule, with no free bond ({max} atoms at most, not counting hydrogens).",
+    k: { f: "Formula", n: "Name", g: "Groups", r: "Number of rings", b: "Multiple bonds", w: "Molar mass" }, bv: "double: {a}, triple: {b}", go: "Prepare the link", copy: "Copy the link", copied: "Link copied.", send: "Send", qr: "QR code of the challenge", inside: "The link contains your molecule and the clues, not your name. Anyone who reads the link closely can work it out.",
+    got: "A challenge for you", task: "Build a molecule that meets:", many: "There may be several answers. Your previous drawing is not lost: ↶ button.", check: "Check", quit: "Leave the challenge", st: { empty: "First place an atom.", over: "An atom carries too many bonds.", open: "Your molecule still has free bonds.", many: "Keep a single molecule." },
+    now: "for now: {x}", none: "none", win: "Challenge complete!", same: "You found the same molecule as the author of the challenge.", other: "Your molecule is not the author's, and it works too. Compare the two.", see: "See the author's", back: "Back to mine" },
+  ar: { make: "تحدٍّ لصديق", how: "جزيئك هو الجواب. اختر من دليل واحد إلى ثلاثة أدلّة: على صديقك أن يبني جزيئًا يحقّقها كلها.", need: "أكمل أولًا جزيئًا واحدًا بلا رابطة حرّة ({max} ذرّة على الأكثر دون حساب الهيدروجين).",
+    k: { f: "الصيغة", n: "الاسم", g: "المجموعات", r: "عدد الحلقات", b: "الروابط المتعدّدة", w: "الكتلة المولية" }, bv: "مزدوجة: {a}، ثلاثية: {b}", go: "حضّر الرابط", copy: "انسخ الرابط", copied: "نُسخ الرابط.", send: "إرسال", qr: "رمز QR للتحدّي", inside: "يحتوي الرابط على جزيئك والأدلّة، لا على اسمك. من يقرأ الرابط بدقّة يمكنه أن يعرفه.",
+    got: "تحدٍّ لك", task: "ابنِ جزيئًا يحقّق:", many: "قد توجد عدّة إجابات. رسمك السابق لم يضع: الزر ↶.", check: "تحقّق", quit: "اترك التحدّي", st: { empty: "ضع ذرّة أولًا.", over: "ذرّة تحمل روابط أكثر من اللازم.", open: "ما زالت في جزيئك روابط حرّة.", many: "احتفظ بجزيء واحد." },
+    now: "حاليًا: {x}", none: "لا شيء", win: "نجح التحدّي!", same: "وجدت الجزيء نفسه الذي بناه صاحب التحدّي.", other: "جزيئك ليس جزيء صاحب التحدّي، وهو صحيح أيضًا. قارن بينهما.", see: "اعرض جزيء صاحب التحدّي", back: "العودة إلى جزيئي" },
+};
+// valeur d'un indice, écrite dans la langue de celui qui la lit
+const dfVal = (T, L, lang, k, v) => (v === undefined ? T.none : k === "f" ? <bdi dir="ltr">{v}</bdi> : k === "n" ? MOLLIB[v].n[lang] || MOLLIB[v].n.fr : k === "g" ? arB(lang, v.split(",").map((x) => L["fam_" + x]).join(" · ")) : k === "b" ? T.bv.replace("{a}", v.split(",")[0]).replace("{b}", v.split(",")[1]) : k === "w" ? <bdi dir="ltr">{lang === "en" ? v : v.replace(".", ",")} g/mol</bdi> : <bdi dir="ltr">{v}</bdi>);
+function DefiMake({ m, L, lang }) {
+  const T = DF_TXT[lang] || DF_TXT.fr, co = lang === "fr" ? " :" : ":", [open, setOpen] = useState(false), [keys, setKeys] = useState([]), [url, setUrl] = useState(null), [msg, setMsg] = useState("");
+  const ready = defiState(m) === "ok" && defiWrite(m) !== null, clues = useMemo(() => (open && ready ? defiClues(m) : {}), [open, m]);
+  useEffect(() => { setUrl(null); setMsg(""); setKeys((a) => a.filter((k) => defiState(m) === "ok" && defiClues(m)[k] !== undefined)); }, [m]);
+  const tog = (k) => { setUrl(null); setKeys((a) => (a.includes(k) ? a.filter((x) => x !== k) : a.length < DEFI_MOST ? [...a, k] : a)); };
+  return <div className="cq-df" data-df="make"><button type="button" className="cq-orb-btn" aria-expanded={open} data-df="open" onClick={() => setOpen(!open)}>🎁 {T.make} {open ? "▴" : "▾"}</button>
+    {open && !ready && <p className="cq-nz-txt" role="status">{T.need.replace("{max}", DEFI_ATOMS)}</p>}
+    {open && ready && <><p className="cq-nz-txt">{T.how}</p>
+      <ul className="cq-df-list">{DEFI_KEYS.filter((k) => clues[k] !== undefined).map((k) => <li key={k}><label><input type="checkbox" data-df-k={k} checked={keys.includes(k)} disabled={!keys.includes(k) && keys.length >= DEFI_MOST} onChange={() => tog(k)} /> <span>{T.k[k]}{co} <b>{dfVal(T, L, lang, k, clues[k])}</b></span></label></li>)}</ul>
+      <button type="button" className="cq-lab-go" data-df="go" disabled={!keys.length} onClick={() => setUrl(APP_URL + "?mdefi=" + defiCode(m, keys))}>{T.go}</button>
+      {url && <div data-df="link"><p className="cq-df-url" dir="ltr">{url}</p><div className="cq-rx-row">
+        <button type="button" className="cq-orb-btn on" onClick={async () => setMsg((await copyText(url)) ? T.copied : url)}>{T.copy}</button>
+        {typeof navigator.share === "function" && <button type="button" className="cq-orb-btn" onClick={() => { navigator.share({ title: "Chemistry Quest · " + T.make, url }).catch(() => {}); }}>{T.send}</button>}</div>
+        <p className="cq-nz-txt" role="status">{msg}</p><div className="cq-qr-tile"><QrCode text={url} label={T.qr} /></div><p className="cq-nrg-src">{T.inside}</p></div>}</>}
+  </div>;
+}
+function DefiPlay({ df, m, setM, L, lang, onQuit }) {
+  const T = DF_TXT[lang] || DF_TXT.fr, co = lang === "fr" ? " :" : ":", want = useMemo(() => defiClues(df.target), [df]), [res, setRes] = useState(null), [mine, setMine] = useState(null);   // mine : dessin de l'élève, pendant qu'il regarde celui de l'auteur
+  useEffect(() => { if (!mine) setRes(null); }, [m]);
+  const check = () => { const r = defiCheck(df.target, df.keys, m); setRes({ ...r, same: r.done && defiSame(df.target, m), drawn: m }); cqSfx(r.done ? "success" : "soft"); };
+  const swap = () => { if (mine) { setM(mine); setMine(null); } else { setMine(m); setM(m.free ? (() => { const n = molClone(df.target); molAddH(n); n.free = true; return n; })() : molClone(df.target)); } };
+  return <div className={"cq-lab-step on" + (res && res.done ? " cq-lab-win" : "")} data-df="play">{res && res.done && <Confetti />}
+    <p className="cq-lab-ask">🎁 {T.got}</p><p>{T.task}</p>
+    <ul className="cq-df-list">{df.keys.map((k, i) => <li key={k} data-df-clue={k}>{T.k[k]}{co} <b>{dfVal(T, L, lang, k, want[k])}</b>{res && res.state === "ok" && <span className={res.ok[i] ? "ok" : "no"}> {res.ok[i] ? "✓" : "✗ " }{res.ok[i] ? null : <>{T.now.split("{x}")[0]}{dfVal(T, L, lang, k, res.now[k])}</>}</span>}</li>)}</ul>
+    <div role="status">{res && res.state !== "ok" && <p className="cq-mol-status hyp">{T.st[res.state]}</p>}{res && res.done && <p><b className="cq-lab-goal">✓ {T.win}</b> {res.same ? T.same : T.other}</p>}</div>
+    <div className="cq-rx-row">{!(res && res.done) && <button type="button" className="cq-lab-go" data-df="check" onClick={check}>{T.check}</button>}
+      {((res && res.done && !res.same) || mine) && <button type="button" className="cq-orb-btn" data-df="see" aria-pressed={!!mine} onClick={swap}>{mine ? T.back : T.see}</button>}
+      <button type="button" className="cq-orb-btn" data-df="quit" onClick={onQuit}>{T.quit}</button></div>
+    {!(res && res.done) && <p className="cq-nrg-src">{T.many}</p>}</div>;
+}
 function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const [m, setMraw] = useState(() => {
+    if (init && init.defi) return { atoms: [], bonds: [], free: true };
     if (init && init.atoms) return molClone(init);
     if (init && MOLLIB[init]) return molClone(MOLLIB[init].m);
     if (init && init.add && MOLLIB[init.add]) {   // « ajouter au laboratoire » depuis la recherche : l'espace en cours est gardé
@@ -19181,7 +19262,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
     { const w = molSaved(); if (w) return w; }
     return { atoms: [], bonds: [], free: true };
   });
-  const [hist, setHist] = useState(() => { if (init && (MOLLIB[init] || init.atoms)) { const w = molSaved(); return w ? [w] : []; } return []; });
+  const [hist, setHist] = useState(() => { if (init && (MOLLIB[init] || init.atoms || init.defi)) { const w = molSaved(); return w ? [w] : []; } return []; });
   const [tool, setTool] = useState("add");
   const WT = WS_TXT[lang] || WS_TXT.fr, [ins, setIns] = useState("add"), [nIns, setNIns] = useState(1), [clr, setClr] = useState(false);
   const PT = P3_TXT[lang] || P3_TXT.fr, [multiSel, setMultiSel] = useState(false), [msel, setMsel] = useState([]);   // msel : premier atome de chaque espèce choisie
@@ -19194,6 +19275,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
   const [anchor, setAnchor] = useState(null), [msg, setMsg] = useState(null), [fresh, setFresh] = useState(null), [last, setLast] = useState(null), [pend, setPend] = useState(null);
   const MT = MR_TXT[lang] || MR_TXT.fr, RT = RP_TXT[lang] || RP_TXT.fr;
   const [ch, setCh] = useState(null);       // défi en cours
+  const [df, setDf] = useState(init && init.defi ? init.defi : null);   // défi reçu d'un ami
   const [won, setWon] = useState(null);
   const [fut, setFut] = useState([]);   // pas annulés, que l'on peut rétablir
   const setM = (n) => { setHist((h) => [...h.slice(-30), m]); setFut([]); setMraw(n); setFresh(null); setLast(null); if (anchor !== null && anchor >= n.atoms.length) setAnchor(null); };
@@ -19330,6 +19412,7 @@ function MoleculeLab({ L, lang, labDone, setLabDone, init, onAtom }) {
       </div>
       <p className="cq-lab-intro">{L.molIntro}</p>
 
+      {df ? <DefiPlay df={df} m={m} setM={setM} L={L} lang={lang} onQuit={() => setDf(null)} /> : <DefiMake m={m} L={L} lang={lang} />}
       {/* défis */}
       <div className="cq-rx-row"><span className="cq-orb-lab">{L.molChallenges}</span>
         {MOL_CHALLENGES.map((c, i) => (
@@ -19554,10 +19637,10 @@ export default function ChemistryQuest() {
   });
 
   // Mode Défi
-  const [mode, setMode] = useState(DEEP.mode === "jeu" ? "jeu" : DEEP.mode === "defi" ? "defi" : DEEP.mode === "labo" ? "labo" : DEEP.mode === "mol" ? "mol" : DEEP.mode === "nuc" ? "nuc" : "explore"); // 'explore' | 'mol' | 'nuc' | 'labo' | 'defi'
+  const [mode, setMode] = useState(DEFI_IN ? "mol" : DEEP.mode === "jeu" ? "jeu" : DEEP.mode === "defi" ? "defi" : DEEP.mode === "labo" ? "labo" : DEEP.mode === "mol" ? "mol" : DEEP.mode === "nuc" ? "nuc" : "explore"); // 'explore' | 'mol' | 'nuc' | 'labo' | 'defi'
   // Passerelles entre espaces : la cible (molécule, noyau, réaction…) est lue par le module à son ouverture
   const [navK, setNavK] = useState(0);
-  const navRef = useRef({});
+  const navRef = useRef(DEFI_IN ? { space: "mol", mol: { defi: DEFI_IN } } : {});
   const [lastBuild, setLastBuild] = useState(DEEP.mode === "nuc" ? "nuc" : "mol");
   // Désintégration observée : message « X → Y »
   const [lastDecay, setLastDecay] = useState("");
@@ -19669,7 +19752,7 @@ export default function ChemistryQuest() {
   // le texte caché pour les moteurs de recherche ne doit pas être relu par les lecteurs d'écran une fois l'application affichée
   useEffect(() => { try { const s = document.querySelector(".seo"); if (s) s.setAttribute("aria-hidden", "true"); } catch (e) {} }, []);
   // proposer de reprendre le dernier atelier, sauf si l'app a été ouverte par un lien précis
-  const [resume, setResume] = useState(() => { try { if (DEEP.z || DEEP.mode) return null; const o = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
+  const [resume, setResume] = useState(() => { try { if (DEEP.z || DEEP.mode || DEFI_IN) return null; const o = JSON.parse(localStorage.getItem(LAST_KEY) || "null");
     return o && o.nav && o.nav.space && Date.now() - o.t < 60 * 86400000 ? o : null; } catch (e) { return null; } });   // la musique suit l'espace ouvert
   const [shareKind, setShareKind] = useState("app");       // "app" | "defi" | "atom"
   const [posterState, setPosterState] = useState("");      // "" | "busy" | "saved" | "shared"
@@ -22016,6 +22099,7 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-mol-val ul{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px;}.cq-mol-val li{font-size:.92em;line-height:1.4;}
 .cq-mol-val .st-ok b{color:#7be0a0;}.cq-mol-val .st-warn b{color:#ffcf70;}.cq-mol-val .st-bad b{color:#ff8a80;}.cq-mol-val .st-wait b{color:#9fc3ff;}
 .cq-mol-bio{margin:8px 0;border:1px solid #ffffff1f;border-radius:12px;padding:6px 10px;}.cq-mol-bio summary{cursor:pointer;font-weight:600;}.cq-bio-pick .cq-link-chip.on{border-color:#E8C778;background:#ffffff12;}
+.cq-df{margin:8px 0;}.cq-df-list{list-style:none;margin:8px 0;padding:0;}.cq-df-list li{padding:6px 0;line-height:1.5;}.cq-df-list label{display:flex;gap:10px;align-items:flex-start;min-height:32px;cursor:pointer;}.cq-df-list input{width:22px;height:22px;flex:none;margin:0;}.cq-df-list bdi{white-space:nowrap;}.cq-df-list .ok{color:#7fe0a0;font-weight:700;}.cq-df-list .no{color:#ffb4a8;}.cq-df-url{font-family:'Space Mono',monospace;font-size:12px;overflow-wrap:anywhere;border:1px solid #6FD3E844;border-radius:10px;padding:8px 10px;}.cq-dt{border:1px solid #6FD3E866;border-radius:12px;padding:10px 12px;}
 .cq-mol-armed{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border:1px dashed #E8C778;border-radius:12px;padding:8px 10px;margin:6px 0;color:#E8C778;}
 .cq-ws-multi{display:inline-flex;gap:6px;align-items:center;margin-inline-start:10px;min-height:36px;}
 .cq-med-anchor{fill:none;stroke:#E8C778;stroke-width:2;stroke-dasharray:4 3;animation:cqAnc 6s linear infinite;}

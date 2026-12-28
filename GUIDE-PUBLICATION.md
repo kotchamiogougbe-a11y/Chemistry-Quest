@@ -83,6 +83,15 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.37 (29 décembre 2026)
+
+Deux acquis de Mathematics Quest repris ici, à la demande de Kotchami Ogougbe (mettre les trois produits au même niveau) :
+
+- **Défi pour un ami** (Construire → Molécules) : la molécule construite devient une énigme. De un à trois indices (formule, nom, groupes, cycles, liaisons multiples, masse molaire), tous calculés par le moteur moléculaire. Lien `?mdefi=…` ou QR code. Toute molécule valide qui vérifie les indices est acceptée. Aucun texte libre, aucun nom, aucun serveur ; ne compte ni dans le jeu ni dans le passeport. Moteur pur `engines/defi.js`.
+- **Détour dans le Jeu** : après trois vérifications sans réussir, le jeu propose la mission qui prépare celle-ci (la plus fragile d'abord). L'élève peut refuser : sept jours de silence pour cette mission. Moteur `learnDetour` ; la table des appuis entre campagnes (`GAME_NEEDS`) reste à relire par un enseignant.
+
+Cache numéro 210. Retour en arrière : annuler le commit « Version stable 0.99.37 ».
+
 ## Version stable 0.99.36 (28 décembre 2026)
 
 MTN MoMo (Bénin, +229 01 62 06 66 38, titulaire Kotchami M.F. Ogougbe) s'ajoute aux moyens de soutien, à la demande de Kotchami Ogougbe. Aucun changement scientifique. Contrôle automatique des adresses et des numéros : `_source/tests/contact.test.mjs`. Cache numéro 209. Retour en arrière : annuler le commit « Version stable 0.99.36 ».

@@ -70,3 +70,15 @@ export function learnReport(store, known, day) {
   const has = new Set(known), ids = Object.keys(store).filter((i) => has.has(i)), ok = ids.filter((i) => store[i].ok);
   return { lasting: ok.filter((i) => store[i].proof >= 7).length, growing: ok.filter((i) => store[i].proof < 7).length, fragile: ids.length - ok.length, due: ids.filter((i) => store[i].due <= day).length, total: ids.length };
 }
+/* Détour : quand une mission résiste, laquelle refaire d'abord ? Même idée que Mathematics Quest (basis).
+   needs : { campagne: [campagnes sur lesquelles elle s'appuie, de la plus proche à la plus lointaine] } ; order : [{ id, campaign }] dans l'ordre du jeu ;
+   done : missions réussies ; store : mémoire. On propose, dans l'ordre : la mission d'avant la plus fragile (ratée la dernière fois ou à revoir) dans la même campagne,
+   puis dans les campagnes d'appui, puis la première mission encore jamais réussie d'une campagne d'appui. null : rien d'utile à proposer. */
+export const DETOUR_TRIES = 3, DETOUR_REST = 7;   // conventions de départ : trois vérifications sans réussir ; sept jours de silence après un refus
+export function learnDetour(id, order, needs, done, store, day) {
+  const at = order.findIndex((m) => m.id === id); if (at < 0) return null; const camp = order[at].campaign, lists = [order.slice(0, at).filter((m) => m.campaign === camp).reverse(), ...(needs[camp] || []).map((c) => order.filter((m) => m.campaign === c).reverse())];
+  const weak = (m) => { const s = store[learnMissionId(m.id)]; return !!done[m.id] && !!s && (!s.ok || s.due <= day); }, rank = (m) => { const s = store[learnMissionId(m.id)]; return (s.ok ? 10 : 0) + s.box; };
+  for (const L of lists) { const w = L.filter(weak); if (w.length) return { id: w.reduce((a, b) => (rank(b) < rank(a) ? b : a)).id, why: "again" }; }
+  for (const L of lists.slice(1)) { const n = L.filter((m) => !done[m.id]).pop(); if (n) return { id: n.id, why: "first" }; }
+  return null;
+}
