@@ -88,3 +88,6 @@ Protéines (atelier « Protéines en 3D »), intégrées dans app.js
   (J. E. Sansonetti et W. C. Martin, NIST Standard Reference Database 108), tableaux
   « Strong Lines » des atomes neutres, longueurs d'onde dans l'air, consultés en décembre 2026.
   Seules les valeurs numériques (longueur d'onde, intensité relative) sont reprises.
+
+Données nucléaires : énergies de liaison par nucléon des noyaux de A = 2 à 20, tirées de l'évaluation AME2020 (Atomic Mass Data Center).
+   Référence à citer, selon les conditions de l'AMDC : M. Wang, W.J. Huang, F.G. Kondev, G. Audi, S. Naimi, « The AME 2020 atomic mass evaluation (II) », Chinese Physics C 45, 030003 (2021) ; W.J. Huang et al., Chinese Physics C 45, 030002 (2021).

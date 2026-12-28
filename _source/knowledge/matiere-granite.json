@@ -1,0 +1,702 @@
+{
+ "schema": "kotchami.matter/1",
+ "id": "granite",
+ "version": "0.1.0",
+ "updated": "2026-12-18",
+ "root": "r.granite",
+ "note": {
+  "fr": "Proportions : moyenne publiée pour des granites à deux micas (environ 31 % de quartz, 26 % de feldspath potassique, 31 % de plagioclase et 10 % de micas, en volume). Ce n'est pas la composition de tous les granites. La source ne chiffre pas le partage entre muscovite et biotite, ni les minéraux accessoires.",
+  "en": "Proportions: a published average for two-mica granites (about 31% quartz, 26% potassium feldspar, 31% plagioclase and 10% micas, by volume). It is not the composition of every granite. The source gives no figures for the split between muscovite and biotite, or for the accessory minerals.",
+  "ar": "النسب: متوسّط منشور لأنواع من الغرانيت ذات نوعين من الميكا (نحو 31 % كوارتز، و26 % فلسبار بوتاسي، و31 % بلاجيوكلاز، و10 % ميكا، حجمًا). وليس هذا تركيب كل أنواع الغرانيت. ولا يحدّد المصدر بالأرقام توزّع المسكوفيت والبيوتيت ولا المعادن الثانوية."
+ },
+ "sources": [
+  {
+   "id": "hom",
+   "ref": "Anthony J.W., Bideaux R.A., Bladh K.W., Nichols M.C. (eds.), Handbook of Mineralogy, Mineralogical Society of America"
+  },
+  {
+   "id": "dhz",
+   "ref": "Deer W.A., Howie R.A., Zussman J., An Introduction to the Rock-Forming Minerals, 3rd ed., Mineralogical Society, 2013"
+  },
+  {
+   "id": "iugs",
+   "ref": "Le Maitre R.W. (ed.), Igneous Rocks: A Classification and Glossary of Terms (IUGS), 2nd ed., Cambridge University Press, 2002"
+  },
+  {
+   "id": "usgs84",
+   "ref": "Armstrong F.C., Boudette E.L., Two-mica granites, Part A: their occurrence and petrography, U.S. Geological Survey Open-File Report 84-173, 1984"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "r.granite",
+   "kind": "rock",
+   "name": {
+    "fr": "Granite",
+    "en": "Granite",
+    "ar": "الغرانيت"
+   },
+   "text": {
+    "fr": "Roche magmatique à gros grains, formée par le refroidissement lent d'un magma en profondeur. Dans la classification de l'IUGS, le quartz y représente 20 à 60 % de l'ensemble quartz + feldspaths, et le plagioclase 10 à 65 % des feldspaths. Tous les granites ne contiennent pas les mêmes minéraux dans les mêmes proportions.",
+    "en": "A coarse-grained igneous rock, formed by the slow cooling of magma at depth. In the IUGS classification, quartz makes up 20 to 60% of quartz + feldspars, and plagioclase 10 to 65% of the feldspars. Not all granites contain the same minerals in the same proportions.",
+    "ar": "صخر ناري خشن الحبيبات، يتكوّن بتبرّد الصهارة ببطء في الأعماق. في تصنيف الاتحاد الدولي للعلوم الجيولوجية يمثّل الكوارتز 20 إلى 60 % من مجموع الكوارتز والفلسبارات، والبلاجيوكلاز 10 إلى 65 % من الفلسبارات. ولا تحتوي كل أنواع الغرانيت على المعادن نفسها بالنسب نفسها."
+   },
+   "sources": [
+    "iugs"
+   ],
+   "status": "verif-auto"
+  },
+  {
+   "id": "m.quartz",
+   "kind": "mineral",
+   "name": {
+    "fr": "Quartz",
+    "en": "Quartz",
+    "ar": "الكوارتز"
+   },
+   "text": {
+    "fr": "Silice cristallisée. Chaque silicium est au centre d'un tétraèdre de quatre oxygènes, et chaque oxygène relie deux tétraèdres : d'où la formule SiO₂. Ce réseau continu dans les trois directions explique sa dureté et l'absence de clivage.",
+    "en": "Crystalline silica. Each silicon sits at the centre of a tetrahedron of four oxygens, and each oxygen links two tetrahedra: hence the formula SiO₂. This network, continuous in all three directions, explains its hardness and lack of cleavage.",
+    "ar": "سيليكا متبلورة. كل ذرّة سيليكون في مركز رباعي أوجه من أربع ذرّات أكسجين، وكل أكسجين يربط رباعيَّي أوجه: ومن هنا الصيغة SiO₂. وهذه الشبكة المتّصلة في الاتجاهات الثلاثة تفسّر صلادته وانعدام الانفصام فيه."
+   },
+   "sources": [
+    "hom",
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "formula": "SiO2",
+   "system": "trigonal",
+   "mohs": "7",
+   "density": [
+    2.65,
+    2.65
+   ],
+   "cls": "tecto",
+   "struct": "framework",
+   "fill": "#b9c2cc",
+   "look": {
+    "fr": "grains gris translucides, sans forme propre",
+    "en": "translucent grey grains with no shape of their own",
+    "ar": "حبيبات رمادية شبه شفّافة بلا شكل خاص"
+   }
+  },
+  {
+   "id": "f.feldspar",
+   "kind": "family",
+   "name": {
+    "fr": "Feldspaths",
+    "en": "Feldspars",
+    "ar": "الفلسبارات"
+   },
+   "text": {
+    "fr": "Famille de silicates en charpente : des tétraèdres SiO₄ et AlO₄ reliés par tous leurs sommets, avec des cations (K⁺, Na⁺, Ca²⁺) dans les cavités. Ce sont les minéraux les plus abondants de la croûte continentale.",
+    "en": "A family of framework silicates: SiO₄ and AlO₄ tetrahedra linked by all their corners, with cations (K⁺, Na⁺, Ca²⁺) in the cavities. They are the most abundant minerals of the continental crust.",
+    "ar": "فصيلة من السيليكات الهيكلية: رباعيات أوجه SiO₄ وAlO₄ مترابطة بكل رؤوسها، مع كاتيونات (K⁺، Na⁺، Ca²⁺) في التجاويف. وهي أوفر معادن القشرة القارّية."
+   },
+   "sources": [
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "cls": "tecto",
+   "struct": "framework"
+  },
+  {
+   "id": "m.kfs",
+   "kind": "mineral",
+   "name": {
+    "fr": "Feldspath potassique (orthose)",
+    "en": "Potassium feldspar (orthoclase)",
+    "ar": "الفلسبار البوتاسي (الأورثوكلاز)"
+   },
+   "text": {
+    "fr": "Charpente de tétraèdres SiO₄ et AlO₄ ; le potassium occupe les grandes cavités et compense la charge. Le microcline a la même formule, avec une autre symétrie. La formule indiquée est la formule idéale : un peu de sodium remplace souvent le potassium.",
+    "en": "A framework of SiO₄ and AlO₄ tetrahedra; potassium occupies the large cavities and balances the charge. Microcline has the same formula with a different symmetry. The formula shown is the ideal one: some sodium often replaces potassium.",
+    "ar": "هيكل من رباعيات أوجه SiO₄ وAlO₄؛ ويشغل البوتاسيوم التجاويف الكبيرة ويعادل الشحنة. وللميكروكلين الصيغة نفسها بتناظر آخر. والصيغة المذكورة هي الصيغة المثالية: فكثيرًا ما يحلّ قليل من الصوديوم محلّ البوتاسيوم."
+   },
+   "sources": [
+    "hom",
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "formula": "KAlSi3O8",
+   "ideal": true,
+   "system": "monoclinic",
+   "mohs": "6",
+   "density": [
+    2.55,
+    2.63
+   ],
+   "cls": "tecto",
+   "struct": "framework",
+   "cation": "K",
+   "fill": "#e3a79b",
+   "look": {
+    "fr": "souvent rose ou blanc, à faces de clivage brillantes",
+    "en": "often pink or white, with shiny cleavage faces",
+    "ar": "وردي أو أبيض غالبًا، بأسطح انفصام لامعة"
+   }
+  },
+  {
+   "id": "m.plag",
+   "kind": "series",
+   "name": {
+    "fr": "Plagioclase",
+    "en": "Plagioclase",
+    "ar": "البلاجيوكلاز"
+   },
+   "text": {
+    "fr": "Série continue de feldspaths entre l'albite (sodique) et l'anorthite (calcique). Sa composition varie d'un granite à l'autre, et parfois du cœur au bord d'un même cristal : la masse molaire n'est donc pas calculée ici.",
+    "en": "A continuous series of feldspars between albite (sodium-rich) and anorthite (calcium-rich). Its composition varies from one granite to another, and sometimes from the core to the rim of a single crystal: its molar mass is therefore not calculated here.",
+    "ar": "سلسلة متّصلة من الفلسبارات بين الألبيت (الصودي) والأنورثيت (الكلسي). ويتغيّر تركيبه من غرانيت إلى آخر، وأحيانًا من لبّ البلّورة إلى حافتها: ولذلك لا تُحسب كتلته المولية هنا."
+   },
+   "sources": [
+    "hom",
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "formula": "(Na,Ca)(Si,Al)4O8",
+   "system": "triclinic",
+   "mohs": "6–6.5",
+   "density": [
+    2.6,
+    2.76
+   ],
+   "cls": "tecto",
+   "struct": "framework",
+   "cation": "Na/Ca",
+   "fill": "#eef0ec",
+   "look": {
+    "fr": "blanc à gris",
+    "en": "white to grey",
+    "ar": "أبيض إلى رمادي"
+   }
+  },
+  {
+   "id": "m.albite",
+   "kind": "mineral",
+   "name": {
+    "fr": "Albite",
+    "en": "Albite",
+    "ar": "الألبيت"
+   },
+   "text": {
+    "fr": "Pôle sodique des plagioclases. Charpente de tétraèdres SiO₄ et AlO₄, avec le sodium dans les cavités.",
+    "en": "The sodium end-member of the plagioclases. A framework of SiO₄ and AlO₄ tetrahedra, with sodium in the cavities.",
+    "ar": "القطب الصودي للبلاجيوكلاز. هيكل من رباعيات أوجه SiO₄ وAlO₄، والصوديوم في التجاويف."
+   },
+   "sources": [
+    "hom"
+   ],
+   "status": "verif-auto",
+   "formula": "NaAlSi3O8",
+   "system": "triclinic",
+   "mohs": "6–6.5",
+   "density": [
+    2.6,
+    2.65
+   ],
+   "cls": "tecto",
+   "struct": "framework",
+   "cation": "Na",
+   "fill": "#eef0ec"
+  },
+  {
+   "id": "m.anorthite",
+   "kind": "mineral",
+   "name": {
+    "fr": "Anorthite",
+    "en": "Anorthite",
+    "ar": "الأنورثيت"
+   },
+   "text": {
+    "fr": "Pôle calcique des plagioclases. Le calcium porte deux charges : il faut alors deux aluminiums pour deux siliciums dans la charpente. Rare dans les granites, plus fréquente dans les roches sombres comme le gabbro.",
+    "en": "The calcium end-member of the plagioclases. Calcium carries two charges: the framework then needs two aluminiums for two silicons. Rare in granites, more common in dark rocks such as gabbro.",
+    "ar": "القطب الكلسي للبلاجيوكلاز. يحمل الكالسيوم شحنتين: فيلزم إذن ذرّتا ألومنيوم لذرّتَي سيليكون في الهيكل. نادر في الغرانيت، وأكثر شيوعًا في الصخور الداكنة مثل الغابرو."
+   },
+   "sources": [
+    "hom",
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "formula": "CaAl2Si2O8",
+   "system": "triclinic",
+   "mohs": "6–6.5",
+   "density": [
+    2.74,
+    2.76
+   ],
+   "cls": "tecto",
+   "struct": "framework",
+   "cation": "Ca",
+   "fill": "#e4e6e0"
+  },
+  {
+   "id": "f.mica",
+   "kind": "family",
+   "name": {
+    "fr": "Micas",
+    "en": "Micas",
+    "ar": "الميكا"
+   },
+   "text": {
+    "fr": "Silicates en feuillets. Chaque feuillet associe deux couches de tétraèdres autour d'une couche d'octaèdres ; des ions potassium relient les feuillets entre eux. Ces liaisons, plus faibles, expliquent le clivage en fines lamelles.",
+    "en": "Sheet silicates. Each sheet combines two layers of tetrahedra around a layer of octahedra; potassium ions hold the sheets together. These weaker links explain the cleavage into thin flakes.",
+    "ar": "سيليكات صفائحية. تجمع كل صفيحة طبقتين من رباعيات الأوجه حول طبقة من ثمانيات الأوجه؛ وتربط أيونات البوتاسيوم الصفائح فيما بينها. وهذه الروابط الأضعف تفسّر الانفصام إلى رقائق دقيقة."
+   },
+   "sources": [
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "density": [
+    2.7,
+    3.3
+   ],
+   "cls": "phyllo",
+   "struct": "sheet",
+   "fill": "#5a5148"
+  },
+  {
+   "id": "m.muscovite",
+   "kind": "mineral",
+   "name": {
+    "fr": "Muscovite",
+    "en": "Muscovite",
+    "ar": "المسكوفيت"
+   },
+   "text": {
+    "fr": "Mica blanc, riche en aluminium. Ses feuillets se détachent en lamelles souples, transparentes et brillantes.",
+    "en": "White mica, rich in aluminium. Its sheets peel off as flexible, transparent, shiny flakes.",
+    "ar": "ميكا بيضاء غنية بالألومنيوم. تنفصل صفائحها رقائق مرنة شفّافة لامعة."
+   },
+   "sources": [
+    "hom",
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "formula": "KAl3Si3O10(OH)2",
+   "system": "monoclinic",
+   "mohs": "2–2.5",
+   "density": [
+    2.77,
+    2.88
+   ],
+   "cls": "phyllo",
+   "struct": "sheet",
+   "cation": "K",
+   "fill": "#cfc9b4",
+   "look": {
+    "fr": "paillettes argentées",
+    "en": "silvery flakes",
+    "ar": "قشور فضّية"
+   }
+  },
+  {
+   "id": "m.biotite",
+   "kind": "mineral",
+   "name": {
+    "fr": "Biotite",
+    "en": "Biotite",
+    "ar": "البيوتيت"
+   },
+   "text": {
+    "fr": "Mica noir, riche en fer et en magnésium. « Biotite » désigne aujourd'hui une série de micas sombres, entre un pôle ferreux (annite) et un pôle magnésien (phlogopite) : sa composition varie.",
+    "en": "Black mica, rich in iron and magnesium. \"Biotite\" now refers to a series of dark micas between an iron end-member (annite) and a magnesium end-member (phlogopite): its composition varies.",
+    "ar": "ميكا سوداء غنية بالحديد والمغنيسيوم. ويدلّ اسم «البيوتيت» اليوم على سلسلة من الميكا الداكنة بين قطب حديدي (الأنّيت) وقطب مغنيسي (الفلوغوبيت): فتركيبه متغيّر."
+   },
+   "sources": [
+    "hom",
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "formula": "K(Mg,Fe)3AlSi3O10(OH)2",
+   "system": "monoclinic",
+   "mohs": "2.5–3",
+   "density": [
+    2.7,
+    3.3
+   ],
+   "cls": "phyllo",
+   "struct": "sheet",
+   "cation": "K",
+   "fill": "#3b332d",
+   "look": {
+    "fr": "paillettes noires brillantes",
+    "en": "shiny black flakes",
+    "ar": "قشور سوداء لامعة"
+   }
+  },
+  {
+   "id": "m.zircon",
+   "kind": "mineral",
+   "name": {
+    "fr": "Zircon",
+    "en": "Zircon",
+    "ar": "الزركون"
+   },
+   "text": {
+    "fr": "Silicate de zirconium à tétraèdres SiO₄ isolés, reliés par le zirconium. Très résistant ; il contient souvent des traces d'uranium, ce qui permet de dater les roches.",
+    "en": "A zirconium silicate with isolated SiO₄ tetrahedra linked by zirconium. Very resistant; it often contains traces of uranium, which makes it possible to date rocks.",
+    "ar": "سيليكات الزركونيوم برباعيات أوجه SiO₄ منعزلة يربطها الزركونيوم. شديد المقاومة؛ ويحتوي غالبًا على آثار من اليورانيوم، ما يتيح تأريخ الصخور."
+   },
+   "sources": [
+    "hom",
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "formula": "ZrSiO4",
+   "system": "tetragonal",
+   "mohs": "7.5",
+   "density": [
+    4.6,
+    4.7
+   ],
+   "cls": "neso",
+   "struct": "island",
+   "cation": "Zr",
+   "fill": "#c98a4a"
+  },
+  {
+   "id": "m.apatite",
+   "kind": "mineral",
+   "name": {
+    "fr": "Apatite",
+    "en": "Apatite",
+    "ar": "الأباتيت"
+   },
+   "text": {
+    "fr": "Phosphate de calcium ; c'est le principal porteur du phosphore dans les granites. Une apatite voisine forme la partie minérale des os et des dents.",
+    "en": "A calcium phosphate; it is the main carrier of phosphorus in granites. A related apatite forms the mineral part of bones and teeth.",
+    "ar": "فوسفات الكالسيوم؛ وهو الحامل الرئيسي للفوسفور في الغرانيت. ويكوّن أباتيت قريب منه الجزء المعدني في العظام والأسنان."
+   },
+   "sources": [
+    "hom",
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "formula": "Ca5(PO4)3(F,Cl,OH)",
+   "system": "hexagonal",
+   "mohs": "5",
+   "density": [
+    3.1,
+    3.25
+   ],
+   "cls": "phosphate",
+   "struct": null,
+   "fill": "#7fb7a4"
+  },
+  {
+   "id": "m.magnetite",
+   "kind": "mineral",
+   "name": {
+    "fr": "Magnétite",
+    "en": "Magnetite",
+    "ar": "المغنيتيت"
+   },
+   "text": {
+    "fr": "Oxyde de fer magnétique, qui contient à la fois du fer(II) et du fer(III). Ce n'est pas un silicate.",
+    "en": "A magnetic iron oxide, containing both iron(II) and iron(III). It is not a silicate.",
+    "ar": "أكسيد حديد مغناطيسي، يحتوي على الحديد (II) والحديد (III) معًا. وليس من السيليكات."
+   },
+   "sources": [
+    "hom"
+   ],
+   "status": "verif-auto",
+   "formula": "Fe3O4",
+   "system": "cubic",
+   "mohs": "5.5–6.5",
+   "density": [
+    5.1,
+    5.2
+   ],
+   "cls": "oxide",
+   "struct": null,
+   "fill": "#22252b"
+  },
+  {
+   "id": "m.tourmaline",
+   "kind": "mineral",
+   "name": {
+    "fr": "Tourmaline (schorl)",
+    "en": "Tourmaline (schorl)",
+    "ar": "التورمالين (الشورل)"
+   },
+   "text": {
+    "fr": "Borosilicate à anneaux de six tétraèdres. Le schorl, noir et riche en fer, est la tourmaline la plus fréquente dans les granites ; la formule indiquée est celle du schorl.",
+    "en": "A borosilicate with rings of six tetrahedra. Schorl, black and iron-rich, is the most common tourmaline in granites; the formula shown is that of schorl.",
+    "ar": "بوروسيليكات بحلقات من ستّة رباعيات أوجه. والشورل، الأسود الغني بالحديد، أكثر أنواع التورمالين شيوعًا في الغرانيت؛ والصيغة المذكورة صيغة الشورل."
+   },
+   "sources": [
+    "hom",
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "formula": "NaFe3Al6(BO3)3Si6O18(OH)4",
+   "ideal": true,
+   "system": "trigonal",
+   "mohs": "7",
+   "density": [
+    3.18,
+    3.22
+   ],
+   "cls": "cyclo",
+   "struct": null,
+   "fill": "#1c2a2a"
+  },
+  {
+   "id": "u.sio4",
+   "kind": "unit",
+   "name": {
+    "fr": "Tétraèdre SiO₄",
+    "en": "SiO₄ tetrahedron",
+    "ar": "رباعي الأوجه SiO₄"
+   },
+   "text": {
+    "fr": "Un silicium entouré de quatre oxygènes, aux sommets d'un tétraèdre. C'est la brique commune à tous les silicates ; ce qui change, c'est la façon dont les tétraèdres se relient : isolés, en anneaux, en feuillets ou en charpente.",
+    "en": "One silicon surrounded by four oxygens at the corners of a tetrahedron. It is the building block common to all silicates; what changes is how the tetrahedra link up: isolated, in rings, in sheets or in a framework.",
+    "ar": "ذرّة سيليكون تحيط بها أربع ذرّات أكسجين عند رؤوس رباعي أوجه. وهو اللبنة المشتركة بين كل السيليكات؛ وما يتغيّر هو طريقة ترابط رباعيات الأوجه: منعزلة أو في حلقات أو في صفائح أو في هيكل."
+   },
+   "sources": [
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "struct": "tetra"
+  },
+  {
+   "id": "u.alo4",
+   "kind": "unit",
+   "name": {
+    "fr": "Tétraèdre AlO₄",
+    "en": "AlO₄ tetrahedron",
+    "ar": "رباعي الأوجه AlO₄"
+   },
+   "text": {
+    "fr": "Un aluminium peut remplacer un silicium au centre d'un tétraèdre. Comme l'aluminium apporte une charge positive de moins, un cation (K⁺, Na⁺ ou Ca²⁺) vient compenser.",
+    "en": "An aluminium can replace a silicon at the centre of a tetrahedron. As aluminium brings one positive charge fewer, a cation (K⁺, Na⁺ or Ca²⁺) makes up the difference.",
+    "ar": "يمكن أن يحلّ الألومنيوم محلّ السيليكون في مركز رباعي الأوجه. ولأن الألومنيوم يحمل شحنة موجبة أقل بواحدة، يأتي كاتيون (K⁺ أو Na⁺ أو Ca²⁺) ليعادل الفرق."
+   },
+   "sources": [
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "struct": "tetra"
+  },
+  {
+   "id": "u.tot",
+   "kind": "unit",
+   "name": {
+    "fr": "Feuillet (deux couches de tétraèdres, une d'octaèdres)",
+    "en": "Sheet (two tetrahedral layers, one octahedral)",
+    "ar": "الصفيحة (طبقتان من رباعيات الأوجه وطبقة من ثمانيات الأوجه)"
+   },
+   "text": {
+    "fr": "Dans un feuillet de mica, deux couches de tétraèdres encadrent une couche d'octaèdres centrés sur Al, Mg ou Fe. Le feuillet est solide ; entre deux feuillets, seuls des ions potassium assurent la liaison.",
+    "en": "In a mica sheet, two layers of tetrahedra sandwich a layer of octahedra centred on Al, Mg or Fe. The sheet itself is strong; between two sheets, only potassium ions provide the link.",
+    "ar": "في صفيحة الميكا تحصر طبقتان من رباعيات الأوجه طبقةً من ثمانيات أوجه مراكزها Al أو Mg أو Fe. والصفيحة نفسها متينة؛ أما بين صفيحتين فلا يربط إلا أيونات البوتاسيوم."
+   },
+   "sources": [
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "struct": "sheet"
+  },
+  {
+   "id": "u.po4",
+   "kind": "unit",
+   "name": {
+    "fr": "Groupe phosphate PO₄",
+    "en": "Phosphate group PO₄",
+    "ar": "مجموعة الفوسفات PO₄"
+   },
+   "text": {
+    "fr": "Un phosphore entouré de quatre oxygènes : l'ion phosphate PO₄³⁻. Dans l'apatite, ces groupes sont reliés par des ions calcium.",
+    "en": "One phosphorus surrounded by four oxygens: the phosphate ion PO₄³⁻. In apatite, these groups are linked by calcium ions.",
+    "ar": "ذرّة فوسفور تحيط بها أربع ذرّات أكسجين: أيون الفوسفات PO₄³⁻. وفي الأباتيت تربط أيونات الكالسيوم هذه المجموعات."
+   },
+   "sources": [
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "struct": "tetra"
+  }
+ ],
+ "edges": [
+  {
+   "from": "r.granite",
+   "rel": "contains",
+   "to": "m.quartz",
+   "role": "essential",
+   "vol": 31,
+   "source": "usgs84"
+  },
+  {
+   "from": "r.granite",
+   "rel": "contains",
+   "to": "m.kfs",
+   "role": "essential",
+   "vol": 26,
+   "source": "usgs84",
+   "via": "f.feldspar"
+  },
+  {
+   "from": "r.granite",
+   "rel": "contains",
+   "to": "m.plag",
+   "role": "essential",
+   "vol": 31,
+   "source": "usgs84",
+   "via": "f.feldspar"
+  },
+  {
+   "from": "r.granite",
+   "rel": "contains",
+   "to": "f.mica",
+   "role": "essential",
+   "vol": 10,
+   "source": "usgs84"
+  },
+  {
+   "from": "r.granite",
+   "rel": "contains",
+   "to": "m.zircon",
+   "role": "accessory"
+  },
+  {
+   "from": "r.granite",
+   "rel": "contains",
+   "to": "m.apatite",
+   "role": "accessory"
+  },
+  {
+   "from": "r.granite",
+   "rel": "contains",
+   "to": "m.magnetite",
+   "role": "accessory"
+  },
+  {
+   "from": "r.granite",
+   "rel": "contains",
+   "to": "m.tourmaline",
+   "role": "accessory"
+  },
+  {
+   "from": "f.feldspar",
+   "rel": "member",
+   "to": "m.kfs"
+  },
+  {
+   "from": "f.feldspar",
+   "rel": "member",
+   "to": "m.plag"
+  },
+  {
+   "from": "m.plag",
+   "rel": "member",
+   "to": "m.albite"
+  },
+  {
+   "from": "m.plag",
+   "rel": "member",
+   "to": "m.anorthite"
+  },
+  {
+   "from": "f.mica",
+   "rel": "member",
+   "to": "m.muscovite"
+  },
+  {
+   "from": "f.mica",
+   "rel": "member",
+   "to": "m.biotite"
+  },
+  {
+   "from": "m.quartz",
+   "rel": "unit",
+   "to": "u.sio4"
+  },
+  {
+   "from": "m.kfs",
+   "rel": "unit",
+   "to": "u.sio4"
+  },
+  {
+   "from": "m.plag",
+   "rel": "unit",
+   "to": "u.sio4"
+  },
+  {
+   "from": "m.albite",
+   "rel": "unit",
+   "to": "u.sio4"
+  },
+  {
+   "from": "m.anorthite",
+   "rel": "unit",
+   "to": "u.sio4"
+  },
+  {
+   "from": "m.muscovite",
+   "rel": "unit",
+   "to": "u.sio4"
+  },
+  {
+   "from": "m.biotite",
+   "rel": "unit",
+   "to": "u.sio4"
+  },
+  {
+   "from": "m.zircon",
+   "rel": "unit",
+   "to": "u.sio4"
+  },
+  {
+   "from": "m.tourmaline",
+   "rel": "unit",
+   "to": "u.sio4"
+  },
+  {
+   "from": "m.kfs",
+   "rel": "unit",
+   "to": "u.alo4"
+  },
+  {
+   "from": "m.plag",
+   "rel": "unit",
+   "to": "u.alo4"
+  },
+  {
+   "from": "m.albite",
+   "rel": "unit",
+   "to": "u.alo4"
+  },
+  {
+   "from": "m.anorthite",
+   "rel": "unit",
+   "to": "u.alo4"
+  },
+  {
+   "from": "m.muscovite",
+   "rel": "unit",
+   "to": "u.alo4"
+  },
+  {
+   "from": "m.biotite",
+   "rel": "unit",
+   "to": "u.alo4"
+  },
+  {
+   "from": "m.muscovite",
+   "rel": "unit",
+   "to": "u.tot"
+  },
+  {
+   "from": "m.biotite",
+   "rel": "unit",
+   "to": "u.tot"
+  },
+  {
+   "from": "m.apatite",
+   "rel": "unit",
+   "to": "u.po4"
+  }
+ ]
+}

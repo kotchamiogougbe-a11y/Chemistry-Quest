@@ -36,7 +36,7 @@ Valeurs jamais mesurées sur un échantillon visible : température de fusion et
 
 Les calculs scientifiques sont regroupés dans `_source/engines/` et vérifiés par `_source/tests/engines.test.mjs` (`npm test`).
 
-- Constantes : CODATA 2018 (NIST) — h, c et e exacts depuis la redéfinition du SI (2019) ; énergie de Rydberg 13,605693122994 eV ; rapport m_p/m_e = 1836,15267343 ; u = 931,49410242 MeV ; a0 = 52,917721090 pm.
+- Constantes : CODATA 2022 (NIST SP 961, mai 2024) — h, c et e exacts depuis la redéfinition du SI (2019) ; énergie de Rydberg 13,605693122990 eV ; rapport m_p/m_e = 1836,152673426 ; u = 931,49410372 MeV ; a0 = 52,9177210544 pm. (Valeurs CODATA 2018 jusqu'à la version 0.99.33-dev.4.)
 - Valeurs de référence des tests : énergies d'ionisation de H (13,598434 eV) et He⁺ (54,417760 eV, *Handbook*), Lyman α (121,567 nm, vide) : NIST ASD ; raies de Balmer dans l'air : NIST, *Handbook of Basic Atomic Spectroscopic Data* (mêmes valeurs que le labo Spectres) ; raie D2 du sodium (589,1583 nm vide, 588,9950 nm air) : NIST.
 - Passage vide → air : formule de l'IAU (Morton 2000, d'après Ciddor 1996), celle qu'utilise le NIST.
 - Statut des données affichées : « mesuré » (sans mention), « estimé », « prédit » (Z ≥ 104), « modèle » (électronégativité de Pauling, rayon de van der Waals) — voir `dataStatus` dans `chemistry-quest.jsx`.

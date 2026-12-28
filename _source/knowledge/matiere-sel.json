@@ -1,0 +1,259 @@
+{
+ "schema": "kotchami.matter/1",
+ "id": "sel",
+ "version": "0.1.0",
+ "updated": "2026-12-19",
+ "root": "o.salt",
+ "sources": [
+  {
+   "id": "hom",
+   "ref": "Anthony J.W., Bideaux R.A., Bladh K.W., Nichols M.C. (eds.), Handbook of Mineralogy, Mineralogical Society of America (Halite entry)"
+  },
+  {
+   "id": "crc",
+   "ref": "Lide D.R. (ed.), CRC Handbook of Chemistry and Physics, 86th ed., CRC Press, 2005 (solubility of NaCl; properties of aqueous NaCl solutions at 20 °C)"
+  },
+  {
+   "id": "shannon",
+   "ref": "Shannon R.D., Revised effective ionic radii, Acta Crystallographica A32, 751–767, 1976"
+  },
+  {
+   "id": "dhz",
+   "ref": "Deer W.A., Howie R.A., Zussman J., An Introduction to the Rock-Forming Minerals, 3rd ed., Mineralogical Society, 2013"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "o.salt",
+   "kind": "object",
+   "name": {
+    "fr": "Grain de sel",
+    "en": "Grain of salt",
+    "ar": "حبّة ملح"
+   },
+   "text": {
+    "fr": "Un grain de sel de cuisine est un petit cristal de chlorure de sodium, souvent en forme de cube. Le sel du commerce peut contenir de petites quantités d'additifs (iode, antiagglomérant) ; ici, on étudie le chlorure de sodium pur.",
+    "en": "A grain of table salt is a small crystal of sodium chloride, often cube-shaped. Commercial salt may contain small amounts of additives (iodine, anti-caking agent); here we study pure sodium chloride.",
+    "ar": "حبّة ملح الطعام بلّورة صغيرة من كلوريد الصوديوم، غالبًا على شكل مكعّب. وقد يحتوي الملح التجاري على كمّيات صغيرة من المضافات (اليود، مانع التكتّل)؛ وندرس هنا كلوريد الصوديوم النقي."
+   },
+   "sources": [
+    "hom"
+   ],
+   "status": "verif-auto"
+  },
+  {
+   "id": "m.halite",
+   "kind": "mineral",
+   "name": {
+    "fr": "Halite (chlorure de sodium)",
+    "en": "Halite (sodium chloride)",
+    "ar": "الهاليت (كلوريد الصوديوم)"
+   },
+   "text": {
+    "fr": "Cristal ionique : il n'y a pas de molécule NaCl. Chaque ion sodium est entouré de six ions chlorure, et chaque chlorure de six sodiums ; la formule NaCl indique seulement la proportion 1 pour 1. Le cristal se brise selon les faces du cube (clivage cubique).",
+    "en": "An ionic crystal: there is no NaCl molecule. Each sodium ion is surrounded by six chloride ions, and each chloride by six sodiums; the formula NaCl only gives the 1-to-1 ratio. The crystal breaks along the faces of the cube (cubic cleavage).",
+    "ar": "بلّورة أيونية: لا يوجد جزيء NaCl. كل أيون صوديوم تحيط به ستّة أيونات كلوريد، وكل كلوريد تحيط به ستّة أيونات صوديوم؛ ولا تدلّ الصيغة NaCl إلا على النسبة واحد إلى واحد. وتنكسر البلّورة على أوجه المكعّب (انفصام مكعّبي)."
+   },
+   "sources": [
+    "hom",
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "formula": "NaCl",
+   "system": "cubic",
+   "mohs": "2.5",
+   "density": [
+    2.165,
+    2.17
+   ],
+   "cls": "halide",
+   "struct": "rocksalt",
+   "fill": "#e9edf2",
+   "look": {
+    "fr": "cristaux incolores ou blancs, souvent cubiques",
+    "en": "colourless or white crystals, often cubic",
+    "ar": "بلّورات عديمة اللون أو بيضاء، مكعّبة غالبًا"
+   }
+  },
+  {
+   "id": "u.rocksalt",
+   "kind": "unit",
+   "name": {
+    "fr": "Maille élémentaire du sel gemme",
+    "en": "Rock-salt unit cell",
+    "ar": "الخليّة الأوّلية لملح الصخر"
+   },
+   "text": {
+    "fr": "Cube de 564 pm de côté (0,564 nm). Les ions chlorure occupent les sommets et le centre des faces ; les ions sodium, le milieu des arêtes et le centre du cube. En comptant les ions partagés avec les mailles voisines, une maille contient 4 Na⁺ et 4 Cl⁻.",
+    "en": "A cube 564 pm on each side (0.564 nm). Chloride ions sit at the corners and face centres; sodium ions at the edge midpoints and the centre of the cube. Counting the ions shared with neighbouring cells, one cell contains 4 Na⁺ and 4 Cl⁻.",
+    "ar": "مكعّب طول ضلعه 564 pm ‏(0,564 nm). تشغل أيونات الكلوريد الرؤوس ومراكز الأوجه، وأيونات الصوديوم منتصفات الأحرف ومركز المكعّب. وبحساب الأيونات المشتركة مع الخلايا المجاورة تحتوي الخليّة على 4 Na⁺ و4 Cl⁻."
+   },
+   "sources": [
+    "hom",
+    "dhz"
+   ],
+   "status": "verif-auto",
+   "struct": "rocksalt",
+   "a_pm": 564.0,
+   "z": 4,
+   "cn": 6
+  },
+  {
+   "id": "i.na",
+   "kind": "ion",
+   "name": {
+    "fr": "Ion sodium Na⁺",
+    "en": "Sodium ion Na⁺",
+    "ar": "أيون الصوديوم Na⁺"
+   },
+   "text": {
+    "fr": "Atome de sodium ayant perdu son électron 3s : il a la configuration électronique du néon. Rayon ionique environ 102 pm quand il est entouré de six voisins.",
+    "en": "A sodium atom that has lost its 3s electron: it has the electron configuration of neon. Ionic radius about 102 pm when surrounded by six neighbours.",
+    "ar": "ذرّة صوديوم فقدت إلكترونها 3s: فلها التوزيع الإلكتروني للنيون. ونصف قطرها الأيوني نحو 102 pm حين تحيط بها ستّة جيران."
+   },
+   "sources": [
+    "shannon"
+   ],
+   "status": "verif-auto",
+   "formula": "Na",
+   "charge": 1,
+   "config": "1s² 2s² 2p⁶",
+   "radius_pm": 102,
+   "fill": "#a35ce8"
+  },
+  {
+   "id": "i.cl",
+   "kind": "ion",
+   "name": {
+    "fr": "Ion chlorure Cl⁻",
+    "en": "Chloride ion Cl⁻",
+    "ar": "أيون الكلوريد Cl⁻"
+   },
+   "text": {
+    "fr": "Atome de chlore ayant gagné un électron : il a la configuration électronique de l'argon. Plus gros que l'ion sodium : rayon ionique environ 181 pm pour six voisins.",
+    "en": "A chlorine atom that has gained an electron: it has the electron configuration of argon. Larger than the sodium ion: ionic radius about 181 pm for six neighbours.",
+    "ar": "ذرّة كلور اكتسبت إلكترونًا: فلها التوزيع الإلكتروني للأرغون. وهو أكبر من أيون الصوديوم: نصف قطره الأيوني نحو 181 pm لستّة جيران."
+   },
+   "sources": [
+    "shannon"
+   ],
+   "status": "verif-auto",
+   "formula": "Cl",
+   "charge": -1,
+   "config": "1s² 2s² 2p⁶ 3s² 3p⁶",
+   "radius_pm": 181,
+   "fill": "#2bd14b"
+  }
+ ],
+ "edges": [
+  {
+   "from": "o.salt",
+   "rel": "contains",
+   "to": "m.halite"
+  },
+  {
+   "from": "m.halite",
+   "rel": "unit",
+   "to": "u.rocksalt"
+  },
+  {
+   "from": "u.rocksalt",
+   "rel": "contains",
+   "to": "i.na",
+   "per": 4
+  },
+  {
+   "from": "u.rocksalt",
+   "rel": "contains",
+   "to": "i.cl",
+   "per": 4
+  }
+ ],
+ "lab": {
+  "T": 20,
+  "Mformula": "NaCl",
+  "waterDensity": 0.9982,
+  "sol": 35.89,
+  "solSource": "crc",
+  "rho": [
+   [
+    0,
+    0.9982
+   ],
+   [
+    0.5,
+    1.0018
+   ],
+   [
+    1,
+    1.0053
+   ],
+   [
+    2,
+    1.0125
+   ],
+   [
+    3,
+    1.0196
+   ],
+   [
+    4,
+    1.0268
+   ],
+   [
+    5,
+    1.034
+   ],
+   [
+    6,
+    1.0413
+   ],
+   [
+    7,
+    1.0486
+   ],
+   [
+    8,
+    1.0559
+   ],
+   [
+    9,
+    1.0633
+   ],
+   [
+    10,
+    1.0707
+   ],
+   [
+    12,
+    1.0857
+   ],
+   [
+    14,
+    1.1008
+   ],
+   [
+    16,
+    1.1162
+   ],
+   [
+    18,
+    1.1319
+   ],
+   [
+    20,
+    1.1478
+   ],
+   [
+    22,
+    1.164
+   ]
+  ],
+  "rhoSource": "crc",
+  "note": {
+   "fr": "À 20 °C, 100 g d'eau dissolvent au plus 35,89 g de chlorure de sodium (26,41 % en masse). La masse volumique des solutions n'est tabulée que jusqu'à 22 % en masse : au-delà, la concentration molaire n'est pas calculée, faute de donnée.",
+   "en": "At 20 °C, 100 g of water dissolve at most 35.89 g of sodium chloride (26.41% by mass). Solution density is tabulated only up to 22% by mass: above that, the molar concentration is not calculated, for lack of data.",
+   "ar": "عند 20 °C يذيب 100 غ من الماء 35,89 غ من كلوريد الصوديوم على الأكثر (26,41 % كتلةً). ولا تتوفّر الكتلة الحجمية للمحاليل في الجدول إلا حتى 22 % كتلةً: وبعد ذلك لا يُحسب التركيز المولي لغياب المعطى."
+  }
+ }
+}

@@ -83,6 +83,57 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.33 (22 décembre 2026)
+
+Elle rassemble les 5 versions de test 0.99.33-dev.1 à dev.5. Le détail est dans les sections « dev » plus bas ; chaque exigence a sa ligne dans strategie/REGISTRE-EXIGENCES.md (GM-G2, GM-P16, GM-L17, GM-AR-PAR, QA-FLOWS-1, AUD-22-1 à AUD-22-5).
+
+**En résumé** : Chemistry Quest Game passe à 17 campagnes et 167 missions — géométrie des molécules, tableau périodique, la lumière et l'atome. Toutes les remarques de l'audit complet du 22 décembre sont traitées : nom accessible de la barre de progression, pluriel arabe (30 compteurs), constantes CODATA 2022 (valeurs affichées inchangées), cases du tableau agrandies par « + » (25,5 à 27,9 px sur téléphone) et aide mise à jour, accessibilité des laboratoires (noms des boutons, clavier, contraste). Les outils de test ouvrent maintenant réellement les fiches d'élément, et une analyse axe-core (57 écrans, 5 configurations, 0 règle en défaut) fait partie de la batterie.
+
+**Mettre en ligne** (dépôt `Chemistry-Quest`, adresse https://chimie.kotchami.com/) — deux façons :
+
+- **Avec le petit zip** `chemistry-quest-0.99.33-fichiers-a-remplacer.zip` (les fichiers modifiés ou nouveaux depuis la 0.99.32 : un seul envoi par le site de GitHub). Décompresser, puis glisser le **contenu** du dossier dans le dépôt en gardant l'arborescence (`_source/…` et `strategie/…` compris). Aucun fichier n'est à supprimer.
+- **Avec le zip complet** `chemistry-quest-app-0.99.33.zip` : remplacer tout le contenu du dépôt, en deux envois (d'abord les polices `font-….woff2`, puis le reste), en gardant le fichier `CNAME`.
+
+Puis : attendre 1 à 3 minutes, ouvrir https://chimie.kotchami.com/ ; le bas de l'écran ne doit **pas** afficher de bandeau rose « DEV » ; « Nouveautés » montre la 0.99.33. Sur un téléphone où l'application est installée, la nouvelle version s'annonce au prochain lancement (cache numéro 206) ; sinon fermer complètement l'application et la rouvrir.
+
+**Retour en arrière, si besoin** : remettre dans le dépôt le contenu de `chemistry-quest-app-0.99.32.zip` (étiquette v0.99.32 de l'historique local).
+
+**Essais encore à faire** (signalés franchement) : essais sur de vrais téléphones, en particulier le zoom « + » du tableau, le clavier sur les schémas et les textes arabes des trois nouvelles campagnes ; tout a été contrôlé automatiquement de 360 à 1280 px, en trois langues et deux thèmes, dans un navigateur de bureau, pas sur des appareils réels. Version réellement en ligne avant cette mise à jour : à confirmer (0.99.31 ou 0.99.32). Migration des 231 missions des prototypes : en attente des fichiers.
+
+## Version stable 0.99.32 (21 décembre 2026)
+
+Elle rassemble les 7 versions de test 0.99.32-dev.1 à dev.7. Le détail est dans les sections « dev » plus bas ; chaque exigence a sa ligne dans strategie/REGISTRE-EXIGENCES.md (M5-P015b, M5-EVO, GM-K1, GM-T1, GM-E1, GM-AT1, DATA-C14).
+
+**En résumé** : Chemistry Quest Game passe à 14 campagnes et 137 missions — cinétique, thermochimie, équilibres chimiques, l'atome et son noyau ; bouton « ± » pour les réponses négatives ; hypothèse rendue obligatoire par l'enseignant pour une séance ; signalement d'erreur en contexte dans toutes les missions et tous les laboratoires ; demi-vie du carbone 14 alignée sur 5 700 ans ; affichage arabe des formules, de Δ, ½, α, β et des exposants corrigé. Les données des laboratoires Thermodynamique et Équilibres, les abondances isotopiques et les énergies de liaison ont maintenant une source unique partagée avec le jeu (valeurs inchangées, vérifiées par des tests).
+
+**Mettre en ligne** (dépôt `Chemistry-Quest`, adresse https://chimie.kotchami.com/) — deux façons :
+
+- **Avec le petit zip** `chemistry-quest-0.99.32-fichiers-a-remplacer.zip` (les fichiers modifiés ou nouveaux depuis la 0.99.31 : un seul envoi par le site de GitHub). Décompresser, puis glisser le **contenu** du dossier dans le dépôt en gardant l'arborescence (`_source/…` compris). Aucun fichier n'est à supprimer.
+- **Avec le zip complet** `chemistry-quest-app-0.99.32.zip` : remplacer tout le contenu du dépôt, en deux envois (d'abord les polices `font-….woff2`, puis le reste), en gardant le fichier `CNAME`.
+
+Puis : attendre 1 à 3 minutes, ouvrir https://chimie.kotchami.com/ ; le bas de l'écran ne doit **pas** afficher de bandeau rose « DEV » ; « Nouveautés » montre la 0.99.32. Sur un téléphone où l'application est installée, la nouvelle version s'annonce au prochain lancement (cache numéro 200) ; sinon fermer complètement l'application et la rouvrir.
+
+**Retour en arrière, si besoin** : remettre dans le dépôt le contenu de `chemistry-quest-app-0.99.31.zip` (étiquette v0.99.31 de l'historique local).
+
+**Essais encore à faire** (signalés franchement) : essais sur de vrais téléphones, en particulier le bouton « ± » et les textes arabes des nouvelles campagnes ; tout a été contrôlé automatiquement de 360 à 1280 px, en trois langues et deux thèmes, dans un navigateur de bureau, pas sur des appareils réels. Le test d'exploration automatique (`flows.js`) ne fait pas ce que son nom laisse croire : ses passes « fiche » n'ouvrent pas de fiche (le paramètre `&el=` n'en ouvre pas) et son nombre d'états varie avec le minutage ; à corriger dans l'outil de test. Migration des 231 missions des prototypes : en attente des fichiers.
+
+## Version stable 0.99.31 (21 décembre 2026)
+
+Elle rassemble les 20 versions de test 0.99.31-dev.1 à dev.20 (Update 003 à Master Update 005, Chemistry Quest Game Mission 001, GRAND MASTER 001). Le détail est dans les sections « dev » plus bas ; chaque exigence a sa ligne dans strategie/REGISTRE-EXIGENCES.md.
+
+**En résumé** : Chemistry Quest Game (🎮) — dix campagnes et 97 missions vérifiées par le calcul, erreurs fréquentes expliquées, niveaux et trophées, carte repliable ; bibliothèque de cristaux 3D (dix structures publiées) ; Atlas des 141 substances ; Explorer la matière (grain de sel, cristal de NaCl en 3D, états de l'hydrogène, fusion corrigée, hypothèse facultative) ; son (profils, couches musicales) ; accessibilité (éditeur au clavier, cibles d'au moins 24 px, formules arabes d'un seul tenant).
+
+**Mettre en ligne** (dépôt `Chemistry-Quest`, adresse https://chimie.kotchami.com/) — deux façons :
+
+- **Avec le petit zip** `chemistry-quest-0.99.31-fichiers-a-remplacer.zip` (les 49 fichiers modifiés ou nouveaux depuis la 0.99.30 : un seul envoi par le site de GitHub). Décompresser, puis glisser le **contenu** du dossier dans le dépôt en gardant l'arborescence (`_source/…` compris). Aucun fichier n'est à supprimer.
+- **Avec le zip complet** `chemistry-quest-app-0.99.31.zip` : remplacer tout le contenu du dépôt, en deux envois (d'abord les polices `font-….woff2`, puis le reste), en gardant le fichier `CNAME`.
+
+Puis : attendre 1 à 3 minutes, ouvrir https://chimie.kotchami.com/ ; le bas de l'écran ne doit **pas** afficher de bandeau rose « DEV » ; « Nouveautés » montre la 0.99.31. Sur un téléphone où l'application est installée, la nouvelle version s'annonce au prochain lancement (cache numéro 192) ; sinon fermer complètement l'application et la rouvrir.
+
+**Retour en arrière, si besoin** : remettre dans le dépôt le contenu de `chemistry-quest-app-0.99.30.zip` (étiquette v0.99.30 de l'historique local).
+
+**Essais encore à faire** (signalés franchement) : essais sur de vrais téléphones (les dix campagnes du jeu, la vue 3D des cristaux, le son, les textes arabes) ; la mise en page et le jeu ont été contrôlés automatiquement de 360 à 1280 px, en trois langues et deux thèmes, dans un navigateur de bureau, pas sur des appareils réels. Migration des 231 missions des prototypes : en attente des fichiers.
+
 ## Version stable 0.99.30 (15 décembre 2026)
 
 Elle rassemble les 5 versions de test 0.99.30-dev.1 à dev.5 (suite de Consolidation 003). Le détail est dans les sections « dev » plus bas ; chaque exigence a sa ligne dans strategie/REGISTRE-EXIGENCES.md.
@@ -1722,3 +1773,330 @@ Note : Wikipédia en arabe n'est pas toujours cohérente d'un article à l'autre
 
 - Les 60 fiches ont un niveau Exploration avancée : questions ouvertes et recherches actuelles (matière noire, durée de vie du neutron, éléments 119 et 120, structure de l'eau, homochiralité du vivant, fixation de l'azote, recyclage des plastiques…). Seuls des faits publiés sont cités ; ce qui est débattu est présenté comme tel. Fiches et paquet en version 0.5.0.
 - Les six niveaux sont désormais rédigés pour les 60 notions, en français, anglais et arabe. Le repli vers un niveau voisin reste en place (et testé) pour les futures fiches.
+
+## Explorer la matière : le granite (version 0.99.31-dev.1)
+
+- Nouvel atelier « Explorer la matière » (Laboratoire de chimie → Nature et cycles → 🪨 ; ou recherche « granite », « quartz », « mica »…). Un échantillon de granite illustré de 70 grains : toucher un grain ouvre le minéral ; fil d'Ariane, retour, et le grain exploré reste repéré au retour à la roche.
+- Navigation descendante (roche → famille → minéral → unité structurale ou élément → atome), latérale (« autres constituants »), transversale (le silicium du quartz, puis celui du zircon, des micas…), comparaison de deux minéraux, analyse quantitative pour un volume choisi.
+- Données : 18 nœuds (quartz, feldspaths, plagioclase, albite, anorthite, micas, muscovite, biotite, zircon, apatite, magnétite, tourmaline, unités SiO₄, AlO₄, feuillet, PO₄), chacun sourcé (Handbook of Mineralogy ; Deer, Howie et Zussman ; IUGS ; USGS 84-173). Proportions : moyenne publiée de granites à deux micas, présentée comme un exemple. Rédaction par une IA, vérification automatisée.
+- Limites assumées : pas de quantité de matière pour les minéraux de composition variable ; les schémas sont des schémas de principe ; la transition grain → atomes est représentative, pas une continuité spatiale mesurée.
+
+## Explorer la matière : le grain de sel et la paillasse (version 0.99.31-dev.2)
+
+- Sélecteur d'objet en haut de l'atelier : 🪨 Granite ou 🧂 Grain de sel.
+- Grain de sel → halite (cristal ionique : pas de molécule NaCl) → maille élémentaire (564 pm, 4 Na⁺ et 4 Cl⁻, six voisins) → ions Na⁺ et Cl⁻ (charge, configuration, rayon) → atome.
+- Navigation transversale entre objets : le sodium du sel mène à l'albite, au plagioclase et à la tourmaline du granite.
+- Paillasse en 5 étapes, avec un échantillon persistant (gardé sur l'appareil, avec son historique) : prélever, peser (bécher, tare, résolution 0,01 g ; n = m/M), dissoudre (fraction massique, molalité, masse volumique, volume réel de la solution, concentrations), évaporer (recristallisation dès la saturation), bilan de matière.
+- Données sourcées (CRC Handbook, 86e éd.) : 20 °C ; solubilité 35,89 g pour 100 g d'eau ; masses volumiques des solutions jusqu'à 22 % en masse. Au-delà, la concentration molaire n'est pas calculée (pas de donnée), et les volumes ne sont jamais supposés additifs.
+- Limites : modèle idéal pour la récupération (pertes réelles non simulées, et c'est écrit) ; dessin et figures d'hydratation illustratifs.
+
+## Cristal de sel en vraie 3D (version 0.99.31-dev.3)
+
+- Dans « Explorer la matière » → Grain de sel → Halite → 🧊 Modèle 3D du cristal (ou la maille élémentaire). Les positions des ions sont calculées à partir du paramètre de maille (564 pm) et du motif du groupe Fm-3m ; l'affichage utilise le moteur 3D déjà présent (three.js).
+- Rotation libre dans toutes les directions (y compris au-delà des pôles), boutons de rotation autour de x, y, z, zoom, recentrer, entrer à l'intérieur ; toucher un ion affiche sa position, sa part dans la maille et ses six voisins à 282 pm.
+- Maille isolée, 2 × 2 × 2 ou 3 × 3 × 3 ; mode boules ou compact (rayons ioniques de Shannon) ; transparence ; coupe selon x, y ou z ; coordinence octaédrique ; « parts dans la maille » (sphères coupées aux faces : 1/8, 1/4, 1/2, 1).
+- Grandeurs : Z = 4 Na⁺ + 4 Cl⁻, masse volumique calculée 2,164 g/cm³ (mesurée 2,165–2,17).
+- Le schéma 2D reste, sous le titre « Schéma plan (2D) d'une couche ». Sans WebGL, l'application le dit et montre le schéma plan.
+
+## Laboratoire des états de l'hydrogène (version 0.99.31-dev.5)
+
+- Laboratoire → Histoire de l'atome → ⚡ États de l'hydrogène (ou recherche « Rydberg », « état excité », « photoionisation »…).
+- Un seul état (1s, 2p, 50p, ou atome ionisé) partagé par le diagramme des niveaux, la fiche de l'état et le journal.
+- Six manières d'agir : photon d'énergie choisie (absorption résonante, émission stimulée, photoionisation, ou transparence), émission spontanée (seulement les transitions Δl = ±1), collision avec un électron (peut atteindre 2s), recombinaison radiative, chaleur (loi de Boltzmann), états de Rydberg jusqu'à n = 100.
+- Chaque événement inscrit son bilan d'énergie ; « État précédent » revient en arrière ; « Voir l'orbitale » ouvre l'orbitale correspondante (n ≤ 4) dans le laboratoire de Schrödinger.
+- Modèle annoncé à l'écran : hydrogène non relativiste (énergies de Bohr avec masse réduite = Schrödinger), structure fine négligée, niveaux non applicables aux autres atomes ; tolérance de l'expérience ±0,005 eV ; durées de vie usuelles (2p ≈ 1,6 ns ; 2s ≈ 0,12 s par émission à deux photons).
+
+## Fusion corrigée (version 0.99.31-dev.6)
+
+- Laboratoire → Noyau → Réacteur nucléaire → Fusion (ou recherche « réacteur »).
+- Les bilans utilisent désormais les énergies de liaison mesurées de l'évaluation AME2020 pour tous les noyaux de A = 2 à 20 (101 valeurs). 19 réactions documentées, dont n + p → d + γ (auparavant présentée à tort comme « imaginée »).
+- Chaque résultat dit « Pourquoi ? » : réaction documentée ; noyau formé non lié qui se brise aussitôt (p + ⁴He → ⁵Li → ⁴He + p ; ⁴He + ⁴He → ⁸Be, non lié de 0,092 MeV) ; noyau absent des données (l'application ne calcule rien plutôt que d'inventer) ; aucun noyau sans proton ; noyau composé lié avec bilan mesuré, ou estimé (≈) au-delà de A = 20.
+- Pour deux noyaux chargés : un rebond signifie une faible probabilité à l'énergie choisie, pas une impossibilité.
+- Courbe d'Aston sous le bilan : réactifs en bleu, produits en or ; toucher un point affiche le noyau et permet de le construire.
+
+## Hypothèse facultative (version 0.99.31-dev.7)
+
+- Dans trois laboratoires, une carte repliée « 🤔 Ton hypothèse (facultatif) » propose de prévoir le résultat avant l'expérience :
+  - Réacteur nucléaire → Fusion : « Que va-t-il se passer quand ces noyaux se rencontreront ? » ; tant que la prédiction attend, le bilan est masqué (sinon il serait visible d'avance) ; « Voir le résultat » ou l'expérience elle-même le révèle ;
+  - États de l'hydrogène → Photon : « Que va faire l'atome quand ce photon l'atteindra ? » ;
+  - Grain de sel → Paillasse : dissolution (« tout se dissout » ou « une partie reste au fond ») et évaporation (masse totale de sel la même, plus petite ou plus grande).
+- On peut ignorer la carte : l'expérience marche exactement comme avant.
+- Après l'expérience : « Tu avais prévu… / Résultat… », sans note. Une prédiction qui ne se vérifie pas est présentée comme un indice. « Garder dans mon carnet » ajoute la comparaison aux notes d'expériences (sur l'appareil).
+- Pas encore fait : le réglage de l'enseignant (hypothèse obligatoire pour une séance).
+
+## Bibliothèque de cristaux (version 0.99.31-dev.8)
+
+- Explorer la matière → bouton « 💎 Bibliothèque de cristaux » (ou recherche « diamant », « graphite », « quartz »).
+- Trois cristaux en 3D, construits à partir de leur maille mesurée et des positions publiées des atomes : diamant, graphite, quartz α. Chaque fiche cite l'article d'origine.
+- Grandeurs calculées à partir de la structure : plus courte distance (C–C 154,4 pm dans le diamant, 142,3 pm dans le graphite ; Si–O ≈ 160 pm dans le quartz), nombre de voisins, contenu de la maille, masse volumique (3,517 ; 2,261 ; 2,65 g/cm³), distance entre feuillets du graphite (335,6 pm).
+- Toucher un atome surligne ses voisins. Deux représentations : boules et bâtons, ou sphères en contact (pour le quartz : rayons ioniques de Shannon, dont la somme donne la longueur Si–O).
+- Diamant et graphite : même élément, arrangement différent. Quartz : lien vers le quartz du granite.
+
+## Chemistry Quest Game (version 0.99.31-dev.9)
+
+- Nouveau bouton « 🎮 Jeu » dans la barre des espaces, ou recherche « jeu ». Adresse directe : `index.html?mode=jeu`.
+- Campagne 1, dix missions : H₂, H₂O, CO₂, CH₄, NH₃, N₂, réparer un méthane faux, isomère de C₂H₆O, éthène, acide acétique.
+- Outils : Ajouter, Lier, Déplacer, Effacer, Annuler, Recommencer. « Vérifier » donne soit la victoire, soit la raison précise du refus.
+- XP (première réussite, +5 sans indice), 5 niveaux, 6 trophées, une gemme par trophée, inventaire. Tout reste sur l'appareil et voyage avec « Mon labo ».
+- Rapport complet et procédure de test : `strategie/GAME-001-RAPPORT.md`.
+
+## Atlas des substances et tranche P1 (version 0.99.31-dev.10)
+
+- Nouveau : « 📖 Atlas des substances » (recherche « atlas », ou bouton « Fiche dans l'atlas » à la fin d'une mission du jeu). 141 fiches : noms en trois langues, formule, masse molaire calculée, insaturations, cycles, carbones asymétriques ; missions du jeu liées ; liens vers l'atelier (Lab) et vers les éléments (Explorer).
+- Éditeur de molécules utilisable au clavier (Tab, Entrée, flèches avec l'outil « Déplacer ») ; bouton « Poser » dans le jeu.
+- Liaisons plus faciles à toucher sur téléphone.
+- État complet et blocage déclaré (dossier des prototypes non reçu) : `strategie/GRAND-MASTER-001-ETAT.md`.
+
+## Campagne « Les cristaux » et moteur audio (version 0.99.31-dev.11)
+
+- Jeu → « Campagne 2 · Les cristaux », ouverte d'emblée, 10 missions :
+  - placer les ions du sel ;
+  - compter le contenu d'une maille ;
+  - compter les voisins ;
+  - calculer la masse volumique du sel ;
+  - diamant, graphite, quartz.
+- Chaque réponse est vérifiée par le calcul à partir de la structure publiée. Les erreurs courantes sont expliquées : compter tous les atomes visibles, oublier Z, se tromper d'unités.
+- Son :
+  - le panneau « Son » propose des profils (Immersion, Concentration, Cinématique, Classe, Détente, Silence), un volume général, l'ambiance, la musique adaptative, ainsi que la narration et la sonification (réglages prêts, aucun contenu encore) ;
+  - nouvelle ambiance « Royaume des cristaux » dans les missions cristallines ;
+  - dans le jeu, la musique s'allège pendant la construction et s'enrichit à la réussite.
+- Tout est coupé par défaut, comme avant.
+
+## Métaux (version 0.99.31-dev.12)
+
+- Bibliothèque de cristaux : trois métaux en plus (fer α, cuivre, magnésium), avec leur compacité calculée (0,68 ; 0,74 ; 0,736) et leur masse volumique (7,874 ; 8,935 ; 1,737 g/cm³).
+- Jeu → « Campagne 3 · Les métaux », ouverte d'emblée, 8 missions :
+  - compter les atomes d'une maille ;
+  - compter les voisins (8 ou 12) ;
+  - calculer la compacité du cuivre, en fraction ou en pourcentage ;
+  - dire quel métal est le plus compact, du fer ou du cuivre ;
+  - compter les voisins dans le magnésium ;
+  - calculer la masse volumique du cuivre.
+
+## Cristaux ioniques (version 0.99.31-dev.13)
+
+- Bibliothèque de cristaux : trois cristaux ioniques en plus, avec leurs voisins, leur formule et leur masse volumique calculés :
+  - chlorure de césium (CsCl) ;
+  - blende (ZnS) ;
+  - fluorine (CaF₂).
+- En mode « sphères en contact », les ions ont leur rayon ionique de Shannon.
+- Le calcium est affiché en bleu : dans la palette CPK, il est vert pâle comme le fluor. La note des couleurs le précise.
+- Le paramètre de maille du chlorure de césium est signalé comme « à confirmer » dans l'application (deux valeurs publiées, article d'origine non consulté). Aucune mission n'en dépend.
+- Jeu → « Campagne 4 · Les cristaux ioniques », ouverte d'emblée, 9 missions :
+  - compter les ions d'une maille (CsCl, ZnS, CaF₂) ;
+  - compter les voisins (8, 4, 8 et 4) ;
+  - dire quel cristal donne le plus de voisins à chaque cation (règle des rayons, présentée comme une simple tendance) ;
+  - calculer la masse volumique de la fluorine.
+- Nouveau niveau 9 « Cristallochimiste » (600 XP) et deux trophées (« Rapport 8/4 compris », « Campagne 4 terminée »).
+
+## Réactions (version 0.99.31-dev.14)
+
+- Jeu → « Campagne 5 · Les réactions », ouverte d'emblée, 10 missions :
+  - équilibrer cinq équations (eau, méthane, ammoniac, rouille, propane) en changeant seulement les coefficients, avec un bilan des atomes mis à jour en direct (« conservé » ou « pas conservé », en toutes lettres) ;
+  - calculer la masse molaire du glucose, puis une quantité de matière ;
+  - calculer la masse de CO₂ produite et la masse de O₂ nécessaire pour brûler 16,0 g de méthane ;
+  - trouver le réactif limitant.
+- Erreurs reconnues et expliquées : atomes non conservés (avec l'élément en cause), coefficients non simplifiés, indices oubliés dans la masse molaire, n = m × M au lieu de m / M, coefficients oubliés, masse recopiée d'une espèce à l'autre.
+- Après une équation réussie, un bouton ouvre l'atelier des équations (26 réactions), qui reste inchangé.
+- Nouveau niveau 10 « Maître des réactions » (800 XP) et deux trophées (« Rien ne se perd », « Campagne 5 terminée »).
+
+## Acides et bases (version 0.99.31-dev.15)
+
+- Jeu → « Campagne 6 · Acides et bases », ouverte d'emblée, 10 missions. Domaine annoncé dans les textes : acides et bases forts, solutions diluées, 25 °C.
+  - pH d'un acide fort, concentration en ions H₃O⁺ à partir du pH (saisie acceptée en écriture scientifique : 1,0 × 10⁻³ ou 1e-3) ;
+  - pH d'une base forte avec le produit ionique de l'eau ;
+  - acide, neutre ou basique ;
+  - effet d'une dilution sur le pH ;
+  - équilibrer deux neutralisations (HCl, puis H₂SO₄) ;
+  - trois dosages : volume à l'équivalence (monoacide, diacide), puis concentration inconnue.
+- Erreurs reconnues : signe du pH, pOH pris pour le pH, pH donné à la place de [H₃O⁺], pH inchangé après dilution, nombre de H⁺ de l'acide oublié, volume donné en litres.
+- En arabe, les formules et les nombres avec leur unité restent d'un seul tenant dans les énoncés, les données et les indices des missions de réactions.
+- Nouveau niveau 11 « Chimiste des solutions » (1 050 XP) et deux trophées (« Neutralisation maîtrisée », « Campagne 6 terminée »).
+
+## Oxydoréduction (version 0.99.31-dev.16)
+
+- Jeu → « Campagne 7 · Oxydoréduction », ouverte d'emblée, 10 missions :
+  - équilibrer trois réactions avec des ions (cuivre et ions argent, aluminium et ions cuivre, magnésium dans un acide). Le bilan des atomes a maintenant une ligne « Charge » : la charge électrique totale doit aussi être conservée ;
+  - compter les électrons perdus (Cu → Cu²⁺, Al → Al³⁺) ;
+  - reconnaître l'oxydant ;
+  - prévoir si un métal réagit avec une solution d'ions, à partir des potentiels standard affichés ;
+  - calculer la force électromotrice de la pile Daniell ;
+  - calculer la masse de cuivre déposée par électrolyse.
+- Potentiels standard : CRC Handbook of Chemistry and Physics (Ag⁺/Ag, Cu²⁺/Cu, H⁺/H₂, Fe²⁺/Fe, Zn²⁺/Zn). Le potentiel de l'aluminium n'est pas utilisé : je n'ai pas pu le vérifier dans la même source (une autre table donne −1,676 V).
+- Nouveau niveau 12 « Électrochimiste » (1 300 XP) et deux trophées (« Pile Daniell calculée », « Campagne 7 terminée »).
+
+## Chimie organique (version 0.99.31-dev.17)
+
+- Jeu → « Campagne 8 · Chimie organique », ouverte d'emblée, 10 missions dans l'établi de construction de la campagne 1.
+- On ne demande plus une molécule précise mais une famille : un alcool à 2 carbones, un aldéhyde, une cétone, un acide carboxylique, un ester, une amine, un alcool secondaire, un alcool tertiaire, un alcène, puis un acide aminé (groupes amine et acide à la fois).
+- Toute molécule valide de la bonne famille est acceptée, même si elle n'est pas dans la bibliothèque. La famille est reconnue par le moteur de molécules existant.
+- Refus expliqués : mauvaise famille (avec la famille reconnue), mauvais nombre de carbones, mauvaise classe d'alcool, groupe manquant. Les règles habituelles (valences, liaisons libres, élément interdit) s'appliquent avant.
+- Si la molécule construite est dans la bibliothèque, la victoire la nomme et propose sa fiche de l'atlas et l'atelier 3D.
+- Les missions de molécules sont numérotées dans leur campagne (1 à 10), et non plus dans la liste générale.
+- Nouveau niveau 13 « Chimiste organicien » (1 550 XP) et deux trophées (« Trois classes d'alcools », « Campagne 8 terminée »).
+
+## Les gaz (version 0.99.31-dev.18)
+
+- Jeu → « Campagne 9 · Les gaz », ouverte d'emblée, 10 missions sur le modèle du gaz parfait :
+  - convertir une température en kelvins ;
+  - volume molaire à 0 °C et 101,325 kPa ;
+  - quantité de gaz dans un flacon (PV = nRT) ;
+  - lois de Boyle-Mariotte, de Charles et de Gay-Lussac ;
+  - masse d'un volume de gaz, volume de dioxygène nécessaire à une combustion ;
+  - pression partielle du dioxygène dans l'air ;
+  - masse volumique du dioxyde de carbone.
+- Toutes les réponses sont calculées à partir de R = 8,314462618 J·mol⁻¹·K⁻¹, valeur exacte du SI depuis 2019.
+- Erreurs reconnues : température laissée en °C, volume en m³ au lieu de L, loi de Boyle appliquée à l'envers, 22,4 L/mol utilisé hors de ses conditions, coefficient de l'équation oublié, pourcentage non converti.
+- En arabe, les unités composées (J·mol⁻¹·K⁻¹) restent d'un seul tenant.
+- Nouveau niveau 14 « Maître des gaz » (1 800 XP) et deux trophées (« Toujours en kelvins », « Campagne 9 terminée »).
+
+## Les solutions (version 0.99.31-dev.19)
+
+- Jeu → « Campagne 10 · Les solutions », ouverte d'emblée, 10 missions :
+  - concentrations massique et molaire ;
+  - masse à peser pour préparer une solution ;
+  - dilution : volume de solution mère à prélever, concentration après dilution ;
+  - passage d'une concentration à l'autre ;
+  - concentration des ions (CaCl₂ libère deux ions chlorure) ;
+  - mélange de deux solutions ;
+  - sérum physiologique à 9,0 g/L : masse de sel dans un flacon, concentration molaire.
+- Erreurs reconnues : volume en mL au lieu de L, volume oublié, dilution inversée, division au lieu de multiplication par la masse molaire (et l'inverse), ions comptés une seule fois, moyenne simple pour un mélange.
+- Nouveau niveau 15 « Préparateur de solutions » (2 050 XP) et deux trophées (« Dilution maîtrisée », « Campagne 10 terminée »).
+- Recherche : le mot-clé « solution mère » n'a pas été ajouté, car il détournait la recherche approximative « Tere » (faute de frappe pour « Terre »).
+
+## Carte repliable et cibles des atomes (version 0.99.31-dev.20)
+
+- Jeu : chaque campagne de la carte peut se replier ou s'ouvrir d'un toucher sur son titre, qui affiche aussi la progression (par exemple « 3/10 », avec ✓ quand la campagne est terminée). La touche Entrée ou Espace fait de même au clavier.
+- Par défaut, seules les campagnes en cours sont ouvertes (ou, au tout début, la première à faire). Après une mission, sa campagne reste ouverte au retour. Le choix est gardé sur l'appareil.
+- Atelier de molécules et jeu : quand une grande molécule est réduite pour tenir à l'écran, chaque atome garde une zone de toucher d'au moins 25 px, grâce à un disque invisible. Le dessin ne change pas. Corrige le défaut GM-A11Y-1 (ibuprofène sur un écran de 390 px : 22 px auparavant).
+
+## Hypothèse demandée par l'enseignant (version 0.99.32-dev.1)
+
+- Profil Enseignant → panneau des profils → « Hypothèse avant l'expérience » : l'enseignant coche les activités où il demande une hypothèse pour la séance (fusion nucléaire, états de l'hydrogène, dissolution et évaporation du sel), ou « Toutes », ou « Aucune ». Facultative par défaut.
+- Dans ces activités, l'encart d'hypothèse s'ouvre avec le message « Ton enseignant demande une hypothèse pour cette activité. « Je ne sais pas » est une réponse acceptée. » Le résultat (ou le bouton qui lance l'expérience) reste masqué tant que l'élève n'a pas formulé d'hypothèse ; une fois formulée, l'activité redevient libre.
+- Le réglage ne vaut que sur l'appareil où il est fait (par exemple l'écran projeté en vue classe) et s'efface quand l'application est fermée. Il n'atteint pas les téléphones des élèves : rien n'est envoyé.
+
+## Signalement en contexte (version 0.99.32-dev.2)
+
+- Le bouton « 💬 Signaler une erreur ou suggérer » apparaît maintenant aussi sous chaque mission du jeu, dans la bibliothèque de cristaux, dans l'atlas (index et fiches), sur la paillasse du sel et dans les états de l'hydrogène.
+- Le message préparé indique la version, l'activité, l'identifiant (par exemple « Jeu · c5.m01 · 1, 1, 1 · atoms · fr » : mission, dernière réponse, erreur reconnue, langue). On sait ainsi exactement où regarder.
+- Rien ne part sans geste : le message s'ouvre dans WhatsApp ou dans la messagerie de l'utilisateur, qui peut le relire et le modifier. Une hypothèse ou une note écrite par l'élève n'y figure jamais.
+- Correction : « 1 vérification » au singulier (au lieu de « 1 vérifications »), dans les trois langues.
+
+## Signalement dans tous les laboratoires (version 0.99.32-dev.3)
+
+- Le bouton « 💬 Signaler une erreur ou suggérer » est maintenant présent dans tous les laboratoires du mode Expérimenter (une seule fois par écran), avec l'onglet ouvert :
+  - laboratoire de chimie : l'expérience ouverte (par exemple « Labo chimie · tit ») ;
+  - réacteur : l'onglet et les noyaux choisis (par exemple « Réacteur · fusion · 2H+3H ») ;
+  - autres laboratoires : le laboratoire et le numéro de l'activité ;
+  - Explorer la matière : l'objet et l'élément affichés.
+
+## Cinétique (version 0.99.32-dev.4)
+
+- Jeu → « Campagne 11 · Cinétique », ouverte d'emblée, 10 missions :
+  - vitesse moyenne ; vitesses liées par les coefficients (2 N₂O₅ → 4 NO₂ + O₂) ; effet de l'ordre ;
+  - temps de demi-réaction, masse restante après trois demi-vies, temps pour atteindre un seizième, constante de vitesse ;
+  - loi exponentielle de l'ordre 1 ;
+  - datation au carbone 14 (demi-vie 5 700 ± 30 ans, valeur recommandée par le Decay Data Evaluation Project) ;
+  - loi d'Arrhenius (de 25 °C à 35 °C).
+- Erreurs reconnues : durée oubliée, coefficients oubliés ou inversés, ordre ignoré, ln 2 oublié, m₀ / (2n), fraction lue de façon linéaire, décroissance supposée linéaire, rapport des températures absolues au lieu de la loi d'Arrhenius.
+- Moteur : `engines/kinetics-game.js`, qui réutilise le moteur de cinétique existant (`engines/kinetics.js`, inchangé).
+- Nouveau niveau 16 « Maître du temps chimique » (2 300 XP) et deux trophées (« Demi-vie maîtrisée », « Campagne 11 terminée »).
+
+## Thermochimie (version 0.99.32-dev.5)
+
+- Jeu → « Campagne 12 · Thermochimie », 10 missions :
+  - ΔH estimé avec les énergies de liaison (H₂ + Cl₂, combustion du méthane) ;
+  - calorimétrie (q = m·c·ΔT) et enthalpie molaire d'une neutralisation ;
+  - loi de Hess (C + ½ O₂ → CO, valeurs CODATA lues dans le NIST Chemistry WebBook) et inversion d'une réaction ;
+  - ΔG = ΔH − TΔS (ammoniac, calcaire) et température de basculement (ébullition de l'eau, four à chaux).
+- Données : celles du laboratoire « Thermodynamique », déplacées sans changement dans `engines/thermo-game.js` (THERMO ENGINE 001), qui devient leur source unique ; un test vérifie que le laboratoire n'en garde pas de copie.
+- Bouton « ± » à côté du champ de réponse quand la réponse peut être négative : le clavier numérique des téléphones (notamment l'iPhone) n'a pas de touche « moins ».
+- Arabe : Δ, Σ, ½, ≈ et le tiret des liaisons (H–Cl) restent dans les blocs écrits de gauche à droite.
+- Nouveau niveau 17 « Maître de l'énergie chimique » (2 550 XP) et deux trophées (« Loi de Hess maîtrisée », « Campagne 12 terminée »).
+- Carbone 14 : la fiche nucléaire affiche maintenant ≈ 5 700 ans (valeur recommandée, Decay Data Evaluation Project), comme la campagne 11.
+
+## Équilibres chimiques (version 0.99.32-dev.6)
+
+- Jeu → « Campagne 13 · Équilibres chimiques », 10 missions :
+  - constante d'équilibre K et quotient de réaction Q de H₂ + I₂ ⇌ 2 HI ;
+  - sens d'évolution (comparer Q et K) ;
+  - concentration de HI à l'équilibre (calcul exact, la réaction n'est pas totale) ;
+  - principe de Le Chatelier : ajout d'un réactif, chauffage et compression de la synthèse de l'ammoniac, compression sans effet (autant de molécules de gaz de chaque côté), catalyseur ;
+  - constante de la réaction inverse.
+- Les questions de Le Chatelier sont des missions à choix : « Sens direct (→) », « Aucun déplacement », « Sens inverse (←) ».
+- Données : K = 54 vers 430 °C et ΔH = −92 kJ/mol pour l'ammoniac, les mêmes valeurs que le laboratoire « Équilibres ». K et le calcul exact de l'équilibre sont déplacés sans changement dans `engines/equilibrium-game.js` (EQUILIBRIUM ENGINE 001), désormais leur source unique.
+- Nouveau niveau 18 « Maître des équilibres » (2 800 XP) et deux trophées (« Principe de Le Chatelier maîtrisé », « Campagne 13 terminée »).
+
+## L'atome et le noyau (version 0.99.32-dev.7)
+
+- Jeu → « Campagne 14 · L'atome et le noyau », 10 missions :
+  - neutrons d'un noyau, électrons d'un ion ;
+  - masse atomique moyenne du chlore (35,5 accepté, comme la valeur du tableau, 35,45) ;
+  - électrons de valence, charge des ions chlorure et magnésium (bouton « ± ») ;
+  - désintégrations α (uranium-238 → thorium-234) et β⁻ (carbone-14 → azote-14) ;
+  - énergie de liaison par nucléon du fer-56.
+- Données : les abondances isotopiques (NIST/IUPAC) et les énergies de liaison mesurées (AME) déjà présentes dans l'application, déplacées sans changement dans `data/isotopes.js`. Un test vérifie qu'elles sont identiques à la 0.99.32-dev.6 et que l'application n'en garde pas de copie.
+- Arabe : α, β, γ et les exposants en tête (²⁷Al, ⁴He) restent dans les blocs écrits de gauche à droite ; les titres des missions passent aussi par ce traitement.
+- Nouveau niveau 19 « Maître de l'atome » (3 050 XP) et deux trophées (« Désintégrations maîtrisées », « Campagne 14 terminée »).
+
+## Géométrie des molécules (version 0.99.33-dev.1)
+
+- Jeu → « Campagne 15 · Géométrie des molécules », 10 missions :
+  - doublet non liant de l'ammoniac ;
+  - formes de CH₄, NH₃, H₂O et CO₂, en missions à choix : tétraédrique, pyramidale, coudée, trigonale plane, linéaire ;
+  - angles de l'eau (104,5°) et de l'ammoniac (107°) ;
+  - nombre stérique du carbone du méthanal ;
+  - polarité de l'eau et du dioxyde de carbone (choix « Polaire » ou « Apolaire »).
+- Moteur : `engines/geometry-game.js` (GEOMETRY ENGINE 001). Il ne contient ni forme ni angle écrits à la main : tout vient du modèle VSEPR déjà présent dans le moteur de molécules (`molGeometry`, `SHAPE`, `ANGLE`), celui de l'atelier en 3D. Les noms des formes sont ceux de l'atelier, dans les trois langues.
+- Règle de polarité utilisée : une molécule est apolaire si sa forme est symétrique (tétraédrique, trigonale plane, linéaire) et si tous les atomes liés à l'atome central sont identiques ; sinon elle est polaire. Elle suffit pour les molécules de la campagne ; elle ne remplace pas un calcul de moment dipolaire.
+- Nouveau niveau 20 « Architecte des molécules » (3 300 XP) et deux trophées (« Modèle VSEPR maîtrisé », « Campagne 15 terminée »).
+
+## Outil de test : fiches d'élément réellement explorées (22 décembre 2026)
+
+- Défaut corrigé dans `strategie/flows.js` (outil de test, l'application n'est pas modifiée) : les passes « fiche » chargeaient la page avec `&el=Z`, un paramètre que l'application ignore ; elles explorèrent donc cinq fois la page d'accueil, sans jamais ouvrir de fiche.
+- Désormais, chaque fiche (Z = 1, 6, 26, 92, 118) est ouverte par un clic sur sa case ; seuls ses boutons sont actionnés ; elle est rouverte si un clic la ferme ; un échec d'ouverture est compté comme une erreur au lieu de passer inaperçu.
+- Le résumé affiche le nombre de fiches ouvertes et le nombre d'états par zone. Le total d'états baisse (environ 400 au lieu de 550 à 700) : c'est attendu, les cinq passes ne répètent plus la page d'accueil.
+
+## Le tableau périodique (version 0.99.33-dev.2)
+
+- Jeu → « Campagne 16 · Le tableau périodique », 10 missions :
+  - période du silicium ; groupe du chlore et du calcium (numérotation IUPAC, de 1 à 18) ;
+  - tendances, en missions à choix entre symboles : l'élément le plus électronégatif, le plus gros atome, l'ionisation la plus facile, puis la plus difficile ;
+  - différences d'électronégativité Δχ de Na–Cl et de H–Cl ;
+  - nombre d'éléments de la période 4.
+- Données : électronégativités de Pauling, premières énergies d'ionisation (NIST) et rayons de van der Waals déjà présents dans `data/elements.js` ; aucune nouvelle valeur. Moteur : `engines/periodic-game.js` (PERIODIC ENGINE 001). Le calcul du groupe est limité aux périodes 1 à 5 (les lanthanides et actinides ne sont pas traités) ; un test vérifie le groupe des 54 premiers éléments.
+- Nouveau niveau 21 « Maître du tableau périodique » (3 550 XP) et deux trophées (« Tendances maîtrisées », « Campagne 16 terminée »).
+
+## La lumière et l'atome (version 0.99.33-dev.3)
+
+- Jeu → « Campagne 17 · La lumière et l'atome », 10 missions :
+  - énergie et fréquence d'un photon de 500 nm ;
+  - niveau n = 2 de l'hydrogène (modèle de Bohr, bouton « ± ») et énergie d'ionisation ;
+  - raie rouge Hα : énergie du photon, puis longueur d'onde (656,5 nm dans le vide ; 656,3 nm, la valeur mesurée dans l'air, est aussi acceptée) ;
+  - série de raies et domaine du spectre, en missions à choix ;
+  - limite de la série de Balmer ;
+  - retrouver le niveau de départ à partir d'une raie mesurée par le NIST (486,14 nm → n = 4).
+- Données : aucune nouvelle valeur. Le moteur `engines/light-game.js` (LIGHT ENGINE 001) s'appuie sur `engines/hydrogen.js` (énergies de Bohr avec masse réduite, passage vide → air de l'IAU) et sur les raies mesurées de `data/hlines.js` (NIST). Un test vérifie que les quatre premières raies de Balmer calculées concordent avec les mesures du NIST à mieux que 2 × 10⁻⁵ près.
+- Repère « visible = 400 à 700 nm » : c'est un repère scolaire courant ; les limites réelles de la vision varient (≈ 380 à 780 nm). Seule la raie Lyman α (122 nm, sans ambiguïté) l'utilise.
+- Arabe, correction générale : un bloc écrit de gauche à droite ne garde une parenthèse que si sa jumelle est dans le même bloc. Avant, dans « (بالـ eV) » ou « (بالـ kJ/mol) », la parenthèse fermante passait du mauvais côté (défaut présent depuis plusieurs campagnes). Les indices ₙ, ₐ… et ∞ (Eₙ, Eₐ, E∞) restent aussi dans le bloc. Vérifié par mesure de position des parenthèses (`strategie/arparens-check.js`).
+- Nouveau niveau 22 « Maître de la lumière » (3 800 XP) et deux trophées (« Série de Balmer maîtrisée », « Campagne 17 terminée »).
+
+## Corrections de l'audit du 22 décembre (version 0.99.33-dev.4)
+
+- Barre de progression du jeu : elle a maintenant un nom accessible (niveau et titre) et une valeur lisible (XP et XP restants), dans les trois langues. axe-core ne la signale plus.
+- Pluriel arabe des compteurs : une seule fonction, `engines/plural.js`, applique les règles du pluriel arabe (Unicode CLDR : 1, 2, de 3 à 10, de 11 à 99, puis 100, 101…). Un texte arabe écrit son compteur ainsi : `{n:شاشة واحدة|شاشتان|# شاشات|# شاشة|# شاشة}`. Les textes français et anglais ne changent pas.
+- 30 compteurs arabes réécrits avec leurs cinq formes (écrans du studio, résultats de recherche, éléments explorés, molécules construites, liaisons et doublets, joyaux, vérification à plusieurs niveaux…). Avant, on lisait par exemple « 1 شاشات » ou « 5 عنصرًا ».
+- Les 57 remplacements de `{n}` de l'interface et les 3 du moteur de molécules passent par cette fonction. Le compteur `cellN` (trois `{n}`) et la phrase `elCount` (découpée en morceaux) gardent leur forme actuelle.
+- Sonde d'affichage : elle signale désormais toute forme `{n:…}` restée brute à l'écran. Tests unitaires : `tests/plural.test.mjs`.
+- Restent à votre décision (rapport d'audit) : passage des constantes à CODATA 2022 ; cases du tableau périodique (17,4 px à 390 px de large).
+
+## Audit du 22 décembre : tout ce qui restait ouvert (version 0.99.33-dev.5)
+
+- Constantes physiques : passage à CODATA 2022 (NIST SP 961, mai 2024) pour l'énergie de Rydberg (13,605693122990 eV), le rapport mp/me (1836,152673426), le rayon de Bohr (52,9177210544 pm) et l'énergie de l'unité de masse atomique (931,49410372 MeV). Les masses et énergies du proton, du neutron et de l'électron étaient déjà les valeurs 2022. Aucune valeur affichée ne change (écarts de l'ordre du milliardième) ; un test vérifie les dix constantes.
+- Tableau périodique : sur téléphone, les cases font 16 à 17 px en vue d'ensemble. Un seul appui sur « + » les porte à 25,5 px (360 px de large) et 27,9 px (390 px), au-dessus du minimum de 24 px ; la fiche s'ouvre ensuite normalement. C'est l'exception « équivalent » de la norme WCAG 2.5.8. L'aide du tableau commence désormais par « Touche + pour agrandir les cases » (fr, en, ar). Le test axe-core vérifie ce chemin à chaque passe.
+- Nom des boutons conforme au texte affiché (WCAG 2.5.3) : cases du tableau (le nom vient du contenu, plus le nom de l'élément en texte masqué), étapes numérotées (« 1. Formule »), réservoirs de carbone (nom et valeur), résidus des protéines (« V15 (Val 15) »).
+- Clavier : les réservoirs du cycle du carbone et les nœuds de l'arbre des filiations s'atteignent avec Tab et s'activent avec Entrée ou Espace ; les dessins qui les contiennent sont des « groupes » et non plus des « images ». La mini-carte du tableau, raccourci au pointeur, est masquée aux lecteurs d'écran (les boutons + − ⌖ font la même chose). Les tableaux de comparaison qui défilent sont atteignables au clavier.
+- Contraste : les éléments « connus » de la frise historique passent à un bleu plus foncé (#285fbd) et gardent leur texte clair dans le thème clair (5,3:1 au lieu de 3,8:1).
+- Nouveau test permanent `axaudit.js` (axe-core, WCAG 2.0 à 2.2 AA) dans la batterie : 57 écrans par configuration (modes, fiche, mission, chaque laboratoire / groupe / onglet), dans les 5 configurations ; résultat : 0 règle en défaut. Nouveau test unitaire `tests/a11y-static.test.mjs` (boutons atteignables au clavier, dessins sans éléments focalisables cachés, nom des cases).
+- Faux positif écarté : un chevauchement signalé sur l'écran Explorer venait du rendu différé (`content-visibility`) ; une fois la page affichée, rien ne se chevauche. Le test fait désormais défiler toute la page avant de mesurer.
