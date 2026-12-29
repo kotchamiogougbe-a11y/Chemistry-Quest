@@ -10,7 +10,8 @@
     "qa:h2o": "node qa/parcours-h2o.mjs",
     "qa:a11y": "node qa/accessibilite.mjs",
     "qa:offline": "node qa/hors-connexion.mjs",
-    "qa": "node qa/parcours-h2o.mjs && node qa/accessibilite.mjs && node qa/hors-connexion.mjs"
+    "qa": "node qa/parcours-h2o.mjs && node qa/sauvegardes.mjs && node qa/accessibilite.mjs && node qa/hors-connexion.mjs",
+    "qa:saves": "node qa/sauvegardes.mjs"
   },
   "dependencies": {
     "qrcode-generator": "1.4.4",

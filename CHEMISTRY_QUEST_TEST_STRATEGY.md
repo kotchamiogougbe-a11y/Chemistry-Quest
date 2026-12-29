@@ -13,9 +13,10 @@ Toutes se lancent depuis `_source/`, à l'intérieur du site (le dossier parent 
 | `npm test` | tests unitaires et scientifiques des moteurs (`tests/*.test.mjs`) |
 | `npm run build` | construction de `app.js`, `labs*.js`, `i18n-*.js`, `viewer3d.js` |
 | `npm run qa:h2o` | parcours H₂O de bout en bout dans Chrome, 15 étapes, 3 configurations |
-| `npm run qa:a11y` | accessibilité axe-core (WCAG 2.0 à 2.2 AA) de 85 écrans, 3 configurations, plus les erreurs JavaScript |
+| `npm run qa:saves` | protection de 7 sauvegardes d'élèves (jeu, carnet, défis, notes, 2 parcours, révisions), chacune abîmée puis de forme inattendue : une copie exacte doit exister après le parcours de l'application |
+| `npm run qa:a11y` | accessibilité axe-core (WCAG 2.0 à 2.2 AA) et affichage (débordement horizontal, images cassées, écran presque vide) de 85 écrans, 3 configurations, plus les erreurs JavaScript et de console |
 | `npm run qa:offline` | chaque fichier de la liste du service worker existe et est mis en cache ; rechargement sans réseau |
-| `npm run qa` | les trois contrôles en navigateur à la suite |
+| `npm run qa` | les quatre contrôles en navigateur à la suite |
 
 Les contrôles en navigateur utilisent Chrome (chemin par défaut `/usr/bin/google-chrome`, sinon variable `CQ_CHROME`) et les dépendances de développement `playwright-core` et `axe-core`. Ils écrivent leurs résultats exacts dans `_source/qa/resultats/`, qui n'est jamais envoyé sur GitHub.
 
@@ -43,5 +44,6 @@ Chaque étape est vérifiée à l'écran et dans la sauvegarde (`cq:game`).
 
 | Date | Version | Tests unitaires | H₂O | Accessibilité | Hors connexion |
 | --- | --- | --- | --- | --- | --- |
+| 29 déc. 2026 | 0.99.45 + contrôles (branche dev) | 360 / 360 | — | 85 écrans × 3 : 0 défaut d'accessibilité, 0 problème d'affichage, 0 erreur de console ; sauvegardes : 14 cas sur 14 protégés (0.99.44 : 0 sur 14) | — |
 | 29 déc. 2026 | 0.99.45 (branche pilote) | 360 / 360 | 15 / 15 étapes × 3 | 85 écrans × 3, 0 défaut | 25 / 25 fichiers, rechargement réussi |
 | 29 déc. 2026 | 0.99.44 (en ligne) | 349 / 349 | non exécuté (outil créé ensuite) | 5 modes × 3, 0 défaut | 24 / 25 (icône iPhone absente) |
