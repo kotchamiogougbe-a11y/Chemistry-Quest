@@ -2847,7 +2847,7 @@ const I18N = {
     searchPh:"Name, symbol or number", searchLabel:"Search for an element", searchNone:"No element found.",
     supportShow:"Show number", supportHide:"Hide", supportHow:"Open your app and send your support to this number.", supportBenin:"Benin", supportOwner:"Account holder:", supportCheck:"Your app should show this name, sometimes in another order. If it is a different name, cancel.",
     copyBtn:"Copy", copiedShort:"Copied ✓",
-    contactCall:"Call", contactMail:"Email", contactWaMsg:"Hello, I am writing to you from Chemistry Quest.", privacy:"Privacy", vision:"Vision and roadmap (in French)",
+    contactCall:"Call", contactMail:"Email", contactWaMsg:"Hello, I am writing to you from Chemistry Quest.", privacy:"Privacy", vision:"Vision and roadmap",
     nucleus:"Nucleus", isotope:"Isotope", commonIsotope:"Common isotope",
     sheet:"Card", at25:"at 25 \u00b0C", undetermined:"unknown",
     atomicMass:"Atomic mass", electroneg:"Electronegativity", melting:"Melting point",
@@ -3263,7 +3263,7 @@ const I18N = {
     searchPh:"الاسم أو الرمز أو الرقم", searchLabel:"البحث عن عنصر", searchNone:"لم يُعثر على عنصر.",
     supportShow:"إظهار الرقم", supportHide:"إخفاء", supportHow:"افتح تطبيقك وأرسل دعمك إلى هذا الرقم.", supportBenin:"بنين", supportOwner:"صاحب الحساب:", supportCheck:"يجب أن يظهر هذا الاسم في تطبيقك، وأحيانًا بترتيب آخر. إذا ظهر اسم مختلف فألغِ العملية.",
     copyBtn:"نسخ", copiedShort:"تم النسخ ✓",
-    contactCall:"اتصال", contactMail:"بريد", contactWaMsg:"السلام عليكم، أكتب إليكم من تطبيق Chemistry Quest.", privacy:"الخصوصية", vision:"الرؤية وخارطة الطريق (بالفرنسية)",
+    contactCall:"اتصال", contactMail:"بريد", contactWaMsg:"السلام عليكم، أكتب إليكم من تطبيق Chemistry Quest.", privacy:"الخصوصية", vision:"الرؤية وخارطة الطريق",
     nucleus:"النواة", isotope:"نظير", commonIsotope:"النظير الشائع",
     sheet:"بطاقة", at25:"عند 25 °م", undetermined:"غير محدّد",
     atomicMass:"الكتلة الذرّية", electroneg:"الكهرسلبية", melting:"نقطة الانصهار",
@@ -4115,9 +4115,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "219";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "220";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.46";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.47";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -14173,6 +14173,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.47", { fr: "La page « Vision et feuille de route » existe maintenant en anglais et en arabe : le lien en bas de page ouvre la version dans la langue de l'application.",
+    en: "The “Vision and roadmap” page now exists in English and Arabic: the link at the bottom of the page opens the version in the app's language.",
+    ar: "صارت صفحة «الرؤية وخارطة الطريق» متاحة بالإنجليزية والعربية: يفتح الرابط في أسفل الصفحة النسخة بلغة التطبيق." }],
   ["0.99.46", { fr: "Nouveau lien en bas de page : « Vision et feuille de route ». Il présente ce que Chemistry Quest veut devenir, ce qui est déjà disponible, ce qui est prévu, et comment contribuer. Le texte est en français pour l'instant.",
     en: "New link at the bottom of the page: “Vision and roadmap”. It presents what Chemistry Quest aims to become, what is already available, what is planned, and how to contribute. The text is in French for now.",
     ar: "رابط جديد في أسفل الصفحة: «الرؤية وخارطة الطريق». يعرض ما يطمح إليه Chemistry Quest، وما هو متاح الآن، وما هو مخطَّط له، وكيفية المساهمة. النصّ بالفرنسية حاليًّا." }],
@@ -20927,7 +20930,7 @@ export default function ChemistryQuest() {
         <div className="cq-foot-brand">Kotchami Ogougbe</div>
         <div className="cq-foot-sdg">Soli Deo Gloria</div>
         <a className="cq-foot-priv" href={`confidentialite.html#${lang}`}>{L.privacy}</a>
-        <a className="cq-foot-priv" href="https://github.com/kotchamiogougbe-a11y/Chemistry-Quest/blob/main/VISION.md" target="_blank" rel="noopener noreferrer" hrefLang="fr" data-cq-vision>{L.vision}</a>
+        <a className="cq-foot-priv" href={"https://github.com/kotchamiogougbe-a11y/Chemistry-Quest/blob/main/VISION" + (lang === "en" ? ".en" : lang === "ar" ? ".ar" : "") + ".md"} target="_blank" rel="noopener noreferrer" hrefLang={lang === "en" || lang === "ar" ? lang : "fr"} data-cq-vision>{L.vision}</a>
         <WhatsNew L={L} lang={lang} />
         <div className="cq-foot-ver" dir="ltr">v{APP_SEMVER}</div>
       </footer>
