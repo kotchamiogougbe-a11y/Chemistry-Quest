@@ -4126,9 +4126,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "222";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "223";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.49";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.50";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -14228,6 +14228,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.50", { fr: "Expérimenter range ses laboratoires en quatre familles, visibles d'un coup d'œil : Atome et noyau ; Tableau et éléments ; Lumière, échelles et histoire ; Chimie et matière. Le Parcours reste en tête. Les douze laboratoires sont toujours là, chacun à un toucher.",
+    en: "Experiment now arranges its laboratories in four families you can see at a glance: Atom and nucleus; Table and elements; Light, scales and history; Chemistry and matter. The Path stays at the top. All twelve laboratories are still there, each one tap away.",
+    ar: "صار «جرِّب» يرتّب مختبراته في أربع عائلات تُرى بنظرة واحدة: الذرّة والنواة؛ الجدول والعناصر؛ الضوء والمقاييس والتاريخ؛ الكيمياء والمادة. ويبقى «المسار» في الأعلى. والمختبرات الاثنا عشر كلّها موجودة، كلٌّ منها بلمسة." }],
   ["0.99.49", { fr: "Explorer suit l'ordre de l'action : sous l'atome viennent tout de suite son nom, ses compteurs et les boutons « + Proton », neutrons et électrons. Un bouton « Tableau périodique » y mène d'un geste. Les réglages de l'atome (parties visibles, couleurs dont daltonisme et contraste élevé, vitesse, vraie échelle, image) sont rangés dans un volet « Affichage » qui s'ouvre d'un toucher et reste ouvert d'un élément à l'autre. Rien n'a été retiré.",
     en: "Explore follows the order of action: right under the atom come its name, its counters and the “+ Proton”, neutron and electron buttons. A “Periodic table” button takes you there in one tap. The atom settings (visible parts, colours including colour-blind and high contrast, speed, true scale, image) are gathered in a “Display” panel that opens with one tap and stays open from one element to the next. Nothing has been removed.",
     ar: "صار «استكشاف» يتبع ترتيب العمل: تحت الذرّة مباشرةً اسمها وعدّاداتها وأزرار «+ بروتون» والنيوترونات والإلكترونات. وزرّ «الجدول الدوري» يوصل إليه بلمسة واحدة. وجُمعت إعدادات الذرّة (الأجزاء الظاهرة، الألوان ومنها عمى الألوان والتباين العالي، السرعة، المقياس الحقيقي، الصورة) في لوحة «العرض» تُفتح بلمسة وتبقى مفتوحة من عنصر إلى آخر. لم يُحذف شيء." }],
@@ -17074,6 +17077,11 @@ function CarnetPanel({ lang }) {
     </div>);
 }
 
+// Expérimenter : quatre familles (étape 3 de l'audit Design 001). Le Parcours reste en tête.
+const LAB_FAMS = [["atom", ["atom", "nuc", "inv"]], ["elem", ["table", "trend", "cmp"]], ["light", ["spec", "zoom", "hist"]], ["matter", ["chem", "phase"]]];
+const LF_TXT = { fr: { nav: "Laboratoires", atom: "Atome et noyau", elem: "Tableau et éléments", light: "Lumière, échelles et histoire", matter: "Chimie et matière" },
+  en: { nav: "Laboratories", atom: "Atom and nucleus", elem: "Table and elements", light: "Light, scales and history", matter: "Chemistry and matter" },
+  ar: { nav: "المختبرات", atom: "الذرّة والنواة", elem: "الجدول والعناصر", light: "الضوء والمقاييس والتاريخ", matter: "الكيمياء والمادة" } };
 const labTitleOf = (L, lang, which) => which === "atom" ? L.labTitle : which === "table" ? L.labTitle2 : which === "chem" ? L.ceTitle : which === "inv" ? L.invTitle : which === "path" ? (PATH_TXT[lang] || PATH_TXT.fr).tab : which === "zoom" ? (DZ_TXT[lang] || DZ_TXT.fr).tab : which === "spec" ? (SPC_TXT[lang] || SPC_TXT.fr).tab : which === "trend" ? (TR_TXT[lang] || TR_TXT.fr).tab : which === "cmp" ? (CMP_TXT[lang] || CMP_TXT.fr).tab : which === "phase" ? (PH_TXT[lang] || PH_TXT.fr).tab : which === "hist" ? (HI_TXT[lang] || HI_TXT.fr).tab : L.labTitle3;
 function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, onBuild, onMol, onModel, onNav }) {
   const [which, setWhich] = useState((init && init.which) || "atom");  // atom | table | nuc
@@ -17112,32 +17120,29 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
         <h2 id="cq-lab-h" className="cq-lab-h">{labTitleOf(L, lang, which)}</h2>
         {which !== "nuc" && which !== "chem" && which !== "inv" && which !== "path" && which !== "zoom" && which !== "spec" && which !== "trend" && which !== "cmp" && which !== "phase" && which !== "hist" && <span className="cq-lab-prog" dir="ltr">{nDone} / {LABX.length} ★</span>}
       </div>
-      <div className="cq-lab-tabs" role="tablist">
-        <button type="button" role="tab" aria-selected={which === "path"} className={"cq-lab-tab" + (which === "path" ? " on" : "")}
+      {/* Les laboratoires, rangés en familles (tout reste visible d'un coup d'œil ; aucun n'est retiré) */}
+      <nav className="cq-lab-tabs cq-lab-fams" aria-label={(LF_TXT[lang] || LF_TXT.fr).nav}>
+        <button type="button" aria-pressed={which === "path"} className={"cq-lab-tab cq-lab-path" + (which === "path" ? " on" : "")}
                 onClick={() => { setWhich("path"); setCur(null); }}>🧭 {(PATH_TXT[lang] || PATH_TXT.fr).tab}</button>
-        <button type="button" role="tab" aria-selected={which === "atom"} className={"cq-lab-tab" + (which === "atom" ? " on" : "")}
-                onClick={() => { setWhich("atom"); setCur(null); }}>⚛ {L.labAtom} <span dir="ltr">{nAtom}/{LAB.length}</span></button>
-        <button type="button" role="tab" aria-selected={which === "table"} className={"cq-lab-tab" + (which === "table" ? " on" : "")}
-                onClick={() => { setWhich("table"); setCur(null); }}>▦ {L.labTable} <span dir="ltr">{nTable}/{LAB_TABLE.length}</span></button>
-        <button type="button" role="tab" aria-selected={which === "nuc"} className={"cq-lab-tab" + (which === "nuc" ? " on" : "")}
-                onClick={() => { setWhich("nuc"); setCur(null); }}>☢ {L.labNuc}</button>
-        <button type="button" role="tab" aria-selected={which === "inv"} className={"cq-lab-tab" + (which === "inv" ? " on" : "")}
-                onClick={() => { setWhich("inv"); setCur(null); }}>🔍 {L.labInv}</button>
-        <button type="button" role="tab" aria-selected={which === "zoom"} className={"cq-lab-tab" + (which === "zoom" ? " on" : "")}
-                onClick={() => { setWhich("zoom"); setCur(null); }}>🔭 {(DZ_TXT[lang] || DZ_TXT.fr).tab}</button>
-        <button type="button" role="tab" aria-selected={which === "spec"} className={"cq-lab-tab" + (which === "spec" ? " on" : "")}
-                onClick={() => { setWhich("spec"); setCur(null); }}>🌈 {(SPC_TXT[lang] || SPC_TXT.fr).tab}</button>
-        <button type="button" role="tab" aria-selected={which === "trend"} className={"cq-lab-tab" + (which === "trend" ? " on" : "")}
-                onClick={() => { setWhich("trend"); setCur(null); }}>📈 {(TR_TXT[lang] || TR_TXT.fr).tab}</button>
-        <button type="button" role="tab" aria-selected={which === "cmp"} className={"cq-lab-tab" + (which === "cmp" ? " on" : "")}
-                onClick={() => { setWhich("cmp"); setCur(null); }}>⚖ {(CMP_TXT[lang] || CMP_TXT.fr).tab}</button>
-        <button type="button" role="tab" aria-selected={which === "phase"} className={"cq-lab-tab" + (which === "phase" ? " on" : "")}
-                onClick={() => { setWhich("phase"); setCur(null); }}>🌡 {(PH_TXT[lang] || PH_TXT.fr).tab}</button>
-        <button type="button" role="tab" aria-selected={which === "hist"} className={"cq-lab-tab" + (which === "hist" ? " on" : "")}
-                onClick={() => { setWhich("hist"); setCur(null); }}>📜 {(HI_TXT[lang] || HI_TXT.fr).tab}</button>
-        <button type="button" role="tab" aria-selected={which === "chem"} className={"cq-lab-tab" + (which === "chem" ? " on" : "")}
-                onClick={() => { setWhich("chem"); setCur(null); }}>⚗ {L.labChem}</button>
-      </div>
+        {LAB_FAMS.map(([fk, items]) => (
+          <div key={fk} className="cq-lab-fam" role="group" aria-labelledby={"cq-lf-" + fk}>
+            <span id={"cq-lf-" + fk} className="cq-lab-fam-h">{(LF_TXT[lang] || LF_TXT.fr)[fk]}</span>
+            <div className="cq-lab-fam-row">
+              {items.map((w) => (
+                <button key={w} type="button" aria-pressed={which === w} className={"cq-lab-tab" + (which === w ? " on" : "")}
+                        onClick={() => { setWhich(w); setCur(null); }}>
+                  {w === "atom" ? <>⚛ {L.labAtom} <span dir="ltr">{nAtom}/{LAB.length}</span></>
+                    : w === "table" ? <>▦ {L.labTable} <span dir="ltr">{nTable}/{LAB_TABLE.length}</span></>
+                    : w === "nuc" ? <>☢ {L.labNuc}</> : w === "inv" ? <>🔍 {L.labInv}</> : w === "zoom" ? <>🔭 {(DZ_TXT[lang] || DZ_TXT.fr).tab}</>
+                    : w === "spec" ? <>🌈 {(SPC_TXT[lang] || SPC_TXT.fr).tab}</> : w === "trend" ? <>📈 {(TR_TXT[lang] || TR_TXT.fr).tab}</>
+                    : w === "cmp" ? <>⚖ {(CMP_TXT[lang] || CMP_TXT.fr).tab}</> : w === "phase" ? <>🌡 {(PH_TXT[lang] || PH_TXT.fr).tab}</>
+                    : w === "hist" ? <>📜 {(HI_TXT[lang] || HI_TXT.fr).tab}</> : <>⚗ {L.labChem}</>}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
+      </nav>
       {which === "path" && <PathLab lang={lang} onNav={onNav} init={init && init.which === "path" ? init.pid : null} />}
       {which === "chem" && <ChemLab L={L} lang={lang} onMol={onMol} onNav={onNav} init={init && init.which === "chem" ? init : null} />}
       {which === "inv" && <InvPanel L={L} lang={lang} onModel={onModel} init={init && init.which === "inv" ? init.sub : null} />}
@@ -22012,6 +22017,7 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin:2px 2px 12px;position:relative;z-index:2;}
 
 
+
 /* Explorer : volet « Affichage » */
 .cq-disp{margin:10px 0 4px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;padding:0 12px;}
 .cq-disp>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--gold-bright,#e9c46a);list-style:none;}
@@ -22944,6 +22950,16 @@ svg[dir="ltr"] text,.cq-rx-svg text{direction:ltr;unicode-bidi:plaintext;}
 .cq-radio{margin-top:8px;font-size:13px;font-weight:600;color:#ffd54a;line-height:1.4;
   display:flex;align-items:center;gap:5px;}
 .cq-rtl .cq-radio{flex-direction:row-reverse;text-align:right;}
+/* Expérimenter : laboratoires en familles (placé en fin de feuille pour primer sur les règles des anciens onglets) */
+.cq-lab-tabs.cq-lab-fams{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;flex-wrap:initial;}
+.cq-lab-fams .cq-lab-path{grid-column:1/-1;justify-self:start;flex:none;min-width:0;padding:8px 14px;}
+.cq-lab-fam{border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;padding:8px 10px 10px;min-width:0;}
+.cq-lab-fam-h{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-bright,#e9c46a);margin:0 0 6px;}
+.cq-lab-fam-row{display:flex;flex-wrap:wrap;gap:6px;}
+.cq-lab-fams .cq-lab-fam-row .cq-lab-tab{flex:1 1 auto;min-width:0;white-space:nowrap;}
+@media (max-width:900px){.cq-lab-tabs.cq-lab-fams{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:640px){.cq-lab-fam{padding:6px 8px 8px;}.cq-lab-fams .cq-lab-fam-row .cq-lab-tab{font-size:12.5px;padding:7px 8px;min-height:36px;}}
+
 `;
 
 /* ===================== THÈME CLAIR : jetons de couleur et feuille générée ===================== */

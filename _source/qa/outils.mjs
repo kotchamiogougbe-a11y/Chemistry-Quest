@@ -63,6 +63,13 @@ async function run(browser, base, [lang, theme, w, h]) {
     ok(found, `recherche « ${term} » propose l'outil ${id}`);
     await closeAll();
   }
+  // Expérimenter en familles (étape 3) : Parcours + 4 familles, les 12 laboratoires présents, chacun s'ouvre, sans débordement
+  await p.goto(`${base}/index.html?l=${lang}&mode=labo`); await p.waitForSelector(".cq-lab-fams"); await p.evaluate(() => document.getElementById("splash")?.remove());
+  const fam = await p.evaluate(() => ({ f: document.querySelectorAll(".cq-lab-fam").length, t: document.querySelectorAll(".cq-lab-fams .cq-lab-tab").length, o: document.documentElement.scrollWidth > innerWidth }));
+  ok(fam.f === 4 && fam.t === 12 && !fam.o, `Expérimenter : ${fam.f} familles, ${fam.t} entrées, sans débordement`);
+  const nT = fam.t; let opened = 0;
+  for (let i = 0; i < nT; i++) { await p.locator(".cq-lab-fams .cq-lab-tab").nth(i).click(); await p.waitForTimeout(250); if (await p.locator(".cq-lab-fams .cq-lab-tab").nth(i).getAttribute("aria-pressed") === "true") opened++; }
+  ok(opened === nT, `chaque laboratoire s'ouvre d'un geste (${opened}/${nT})`);
   ok(errs.length === 0, "aucune erreur JavaScript " + errs.join(" | "));
   await ctx.close();
   return { name, res };

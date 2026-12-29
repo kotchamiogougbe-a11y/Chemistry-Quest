@@ -35,7 +35,7 @@ C'est un produit de KOTCHAMI RUCHE, à l'adresse [chimie.kotchami.com](https://c
 
 ## Ce que l'on peut faire aujourd'hui, et ce qui viendra
 
-La version publique actuelle est la 0.99.49 (décembre 2026). « Disponible » veut dire : présent dans cette version.
+La version publique actuelle est la 0.99.50 (décembre 2026). « Disponible » veut dire : présent dans cette version.
 
 | Fonctionnalité | Ce que l'on y fait | État |
 | --- | --- | --- |
