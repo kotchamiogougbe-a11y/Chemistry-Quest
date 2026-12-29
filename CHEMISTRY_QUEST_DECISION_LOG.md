@@ -4,6 +4,9 @@ Créé le 29 décembre 2026 (directive maîtresse 001, § 30). Une ligne par dé
 
 | Date | N° | Décision | Par | Conséquence |
 | --- | --- | --- | --- | --- |
+| 29 déc. 2026 | D-009 | Rangement des 56 anciens fichiers de code de la racine dans `archives/racine-2026-12/`, sans suppression ; fichiers de marque laissés en place. Publication sur `main` soumise à l'accord du fondateur. | Fondateur (recommandation validée) | Une seule source de code visible : `_source/`. |
+| 29 déc. 2026 | D-008 | Branche `dev` créée sur GitHub à partir de la 0.99.45 ; les sessions secondaires travaillent sur des branches `session/<sujet>`. | Fondateur (recommandation validée) | `main` ne reçoit que les versions stables approuvées. |
+| 29 déc. 2026 | D-007 | Version 0.99.45 publiée sur `main` (commit `024f5d2`) après l'accord explicite du fondateur ; publication confirmée par GitHub. | Fondateur | Sauvegardes protégées en ligne. |
 | 29 déc. 2026 | D-006 | Contrôles en navigateur versionnés dans `_source/qa/`, avec `playwright-core` 1.66.1 et `axe-core` 4.14.1 en dépendances de développement (aucune n'entre dans l'application publiée). | Pilote | Les contrôles ne dépendent plus d'une machine de travail. |
 | 29 déc. 2026 | D-005 | Sauvegardes : une sauvegarde abîmée, de version inconnue ou future, ou en partie illisible, est gardée en copie exacte (`cq:quarantaine:…`) avant toute écriture, et l'élève est prévenu. Si la copie échoue, rien n'est écrit par-dessus l'original. Les copies ne sont jamais effacées automatiquement ; elles font partie de « Mon laboratoire ». Les missions inconnues d'une version sont gardées (`keep`). | Fondateur (principe), Pilote (mise en œuvre) | Aucune perte silencieuse ; voir `engines/safestore.js`. |
 | 29 déc. 2026 | D-004 | Les quatre autres points de l'audit P0 (branche `dev`, rangement des fichiers historiques, licence, documents R1/R2) attendent une analyse détaillée ; aucune opération irréversible d'ici là. | Fondateur | En attente. |

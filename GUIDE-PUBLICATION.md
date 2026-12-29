@@ -83,9 +83,13 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
-## Version stable 0.99.45 — sauvegardes protégées et contrôles en navigateur (préparée le 29 déc. 2026, non publiée)
+## Rangement du dépôt (29 déc. 2026, sans nouvelle version de l'application)
 
-Préparée par la session pilote sur la branche locale `pilote/0.99.45`, à partir de la 0.99.44. Elle ne sera envoyée sur `main` qu'avec l'accord explicite du fondateur.
+Les 56 anciens fichiers de code de la racine, inutilisés par le site, sont rangés dans `archives/racine-2026-12/`, sans suppression (voir `archives/LISEZ-MOI.md`). L'application ne change pas : la version reste 0.99.45 et le cache reste le n° 218. Les fichiers de marque restent à la racine.
+
+## Version stable 0.99.45 — sauvegardes protégées et contrôles en navigateur (publiée le 29 déc. 2026)
+
+Préparée par la session pilote à partir de la 0.99.44, publiée sur `main` le 29 déc. 2026 après l'accord explicite du fondateur.
 
 - **Sauvegardes** : une sauvegarde abîmée, de version inconnue ou plus récente, ou en partie illisible, n'est plus remplacée sans copie. Une copie exacte est gardée (`cq:quarantaine:…`), un message prévient l'élève, et rien n'est écrit si la copie échoue. Sont protégés : le jeu, le carnet, les défis, les notes, les parcours et les révisions. Les missions inconnues d'une version sont conservées.
 - **Hors connexion** : l'icône d'écran d'accueil pour iPhone (`apple-touch-180.png`) est de nouveau dans le cache. La 0.99.33 référençait par erreur `apple-touch-183.png`.
