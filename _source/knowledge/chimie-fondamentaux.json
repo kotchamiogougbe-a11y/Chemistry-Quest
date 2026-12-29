@@ -360,6 +360,8 @@
     "chem.solution"
    ],
    "ateliers": [
+    "chem:sep",
+    "chem:chr",
     "mol"
    ],
    "curricula": {},
@@ -370,7 +372,7 @@
    ],
    "license": "Texte original KOTCHAMI",
    "status": "verif-auto",
-   "version": "0.5.0",
+   "version": "0.5.1",
    "reviews": [],
    "history": [
     {
@@ -446,6 +448,21 @@
       "fr": "niveau Exploration avancée",
       "en": "Advanced exploration level",
       "ar": "مستوى الاستكشاف المتقدّم"
+     }
+    },
+    {
+     "date": "2026-12-29",
+     "by": "Claude (Anthropic)",
+     "version": "0.5.1",
+     "change": {
+      "fr": "Liens vers les ateliers de séparation et de chromatographie ; texte inchangé.",
+      "en": "Links to the separation and chromatography workshops; text unchanged.",
+      "ar": "روابط إلى ورشتي الفصل والكروماتوغرافيا؛ النصّ دون تغيير."
+     },
+     "scope": {
+      "fr": "ateliers liés",
+      "en": "linked workshops",
+      "ar": "الورشات المرتبطة"
      }
     }
    ]

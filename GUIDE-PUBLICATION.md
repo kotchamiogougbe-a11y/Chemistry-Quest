@@ -83,6 +83,16 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.39 — laboratoire « Chromatographie »
+
+- **Où** : Expérimenter → Chimie → Solutions et conditions → 🎨 Chromatographie. Quatre missions : préparer la plaque, le stylo du message, les couleurs d'une feuille, séparer deux pigments.
+- **Moteur** : `_source/engines/chroma.js` (calcul pur). À tout instant de la montée, distance de la tache ÷ distance du solvant = Rf (test). Progression : clé `cq:chr`.
+- **Rf mesurés, sur silice** : cyclohexane, propanone, éthoxyéthane (5:3:2), NCBE, université de Reading, tableau 3 ; hexane, propanone, trichlorométhane (3:1:1), Reiss 1994 cité par Science in School n° 47, tableau 1. Les xanthophylles y sont un intervalle, dessiné comme tel ; la phéophytine n'y figure pas, donc n'est pas dessinée.
+- **Non mesuré, et dit à l'écran** : les colorants des stylos sont inventés pour l'exercice ; taches de 3 mm et trajet de 60 mm sont des choix du modèle.
+- Passeport : exploit « Chromatographie » (1, puis 4 missions). Enseignant : hypothèse exigible sur la feuille. Dictionnaire : la fiche « Mélange » (0.5.1) renvoie vers les deux ateliers, texte inchangé.
+- Rappel : le niveau « Exploration avancée » du dictionnaire est rédigé depuis la version 0.5.0 du paquet ; les notes plus anciennes de ce guide qui le disent « à rédiger » sont dépassées.
+- Textes arabes à faire relire. Cache : `chemistry-quest-v212`.
+
 ## Version stable 0.99.38 — laboratoire « Séparer un mélange »
 
 - **Pourquoi** : aucun atelier ne traitait la séparation des mélanges (filtration, décantation, distillation), notion de base du collège.

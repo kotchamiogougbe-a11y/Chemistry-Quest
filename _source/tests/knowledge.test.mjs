@@ -17,7 +17,7 @@ test("niveau université : texte distinct du lycée, plus développé, noté dan
     assert.ok(f.history.some((h) => h.version === "0.4.0" && /Université/.test(h.scope.fr)), f.id); } });
 test("niveau exploration avancée : texte distinct, noté dans l'historique (version 0.5.0)", () => {
   for (const f of pack.fiches) { for (const l of ["fr", "en", "ar"]) { const x = f.levels.exploration[l]; assert.ok(x && x !== f.levels.universite[l] && x !== f.levels.enseignant[l] && x.length > 120, f.id + " " + l); }
-    assert.equal(f.version, "0.5.0"); assert.ok(f.history.some((h) => h.version === "0.5.0" && /Exploration/.test(h.scope.fr)), f.id); }
+    assert.match(f.version, /^0\.5\.\d+$/); assert.equal(f.version, f.history[f.history.length - 1].version, f.id + " : version et historique"); assert.ok(f.history.some((h) => h.version === "0.5.0" && /Exploration/.test(h.scope.fr)), f.id); }
   assert.equal(pack.version, "0.5.0"); });
 test("le niveau collège est différent des niveaux voisins et noté dans l'historique (version 0.2.0)", () => {
   for (const f of pack.fiches) { for (const l of ["fr", "en", "ar"]) { const c = f.levels.college[l]; assert.ok(c !== f.levels.decouverte[l] && c !== f.levels.lycee[l], f.id + " " + l); }
