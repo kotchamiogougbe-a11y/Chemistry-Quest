@@ -60,3 +60,8 @@ export const ZOOM_SRC = {   // références bibliographiques (titres d'origine) 
   shannon: "R. D. Shannon, Acta Cryst. A32, 751 (1976) — rayons ioniques, coordinence 6 : Na⁺ 102 pm, Cl⁻ 181 pm",
   app: "Chemistry Quest, voyage par étapes : NaCl 564 pm ; Cl⁻ 181 pm ; proton 0,84 fm ; quark < 10⁻¹⁸ m",
 };
+
+/* Tableau périodique : échelle d'ouverture. Si la vue d'ensemble (échelle s0) donne des cases d'au moins 24 px (minimum WCAG 2.2, critère 2.5.8),
+   on la garde ; sinon le tableau s'ouvre avec des cases de 30 px et se fait glisser de côté. */
+export const PT_MIN = 24, PT_READ = 30;
+export const ptReadScale = (s0, cell) => (s0 * cell >= PT_MIN ? s0 : PT_READ / cell);

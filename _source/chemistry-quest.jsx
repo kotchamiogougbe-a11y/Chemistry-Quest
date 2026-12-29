@@ -23,6 +23,7 @@ import { RX_N, plN } from "./engines/plural.js";   // pluriel des compteurs (ara
 import { E0 as RX_E0, COUPLE as RX_COUPLE } from "./engines/redox.js";   // REDOX ENGINE 001   // ACID-BASE ENGINE 001
 import { RX, RX_SP, atomTally, minimalCoefs, formulaCounts as rxCounts, atomicMass as rxMass } from "./engines/reaction.js";   // REACTION ENGINE 001
 import { GAME_KEY, CAMPAIGNS, MISSIONS, missionById, checkMission, gameEmpty, gameLoad, completeMission, levelOf, unlocked, TROPHIES, gameGems, HINT_BONUS, STRUCTS } from "./engines/game.js";
+import { ptReadScale } from "./engines/zoom.js";   // ouverture lisible du tableau périodique
 import { givenFor } from "./engines/given.js";   // GAME ENGINE 001 (Chemistry Quest Game)
 import { TH_BE, TH_RX, TH_G } from "./engines/thermo-game.js";
 import { EB_K, ebSolve } from "./engines/equilibrium-game.js";   // EQUILIBRIUM ENGINE 001   // THERMO ENGINE 001
@@ -2087,7 +2088,7 @@ const PT_TXT = {
     shellsNote: "Couches occupées dans l'état fondamental de l'atome neutre (configuration électronique). En général égal à la période ; exception : le palladium (4d¹⁰ 5s⁰) n'occupe que 4 couches mais se trouve en période 5. Au-delà de Z = 103, configurations prédites par le calcul.",
     eaNote: "Affinité électronique en phase gazeuse. Case hachurée : pas d'anion stable (affinité négative : gaz nobles, béryllium, azote, magnésium…) ou aucune donnée. ≈ : valeur estimée, prédite, ou mesure récente contestée.", rcovNote: "Rayon covalent de liaison simple (Cordero et al., 2008). Le néon, l'hélium, l'argon et le francium n'ont pas de composé permettant une mesure : valeurs estimées.", unb: "pas d'anion stable (affinité négative)",
     massNote: "Masses atomiques standard (IUPAC/CIAAW). Les éléments sans isotope stable n'ont pas de masse atomique standard : leur case reste hachurée.", blockNote: "Bloc = type de la dernière sous-couche remplie selon la règle de Klechkowski (s, p, d ou f).", radioNote: "Le technétium (43) et le prométhium (61) sont les seuls éléments plus légers que le plomb sans isotope stable.", srcPc: "Source : PubChem (NIH), valeurs de l'énergie d'ionisation issues du NIST ; rayon de van der Waals, déduit des distances entre atomes non liés ou, pour certains éléments, calculé.",
-    fit: "Vue d'ensemble", zin: "Zoomer", zout: "Dézoomer", help: "Touche + pour agrandir les cases (ou pince à deux doigts, ou touche deux fois) ; fais glisser pour te déplacer.", fam: "Familles :", blk: "Blocs :", grp: "Groupe", per: "Période",
+    big: "Grandes cases", slide: "Fais glisser le tableau de côté pour voir la suite, ou touche la mini-carte.", fit: "Vue d'ensemble", zin: "Zoomer", zout: "Dézoomer", help: "Touche + pour agrandir les cases (ou pince à deux doigts, ou touche deux fois) ; fais glisser pour te déplacer.", fam: "Familles :", blk: "Blocs :", grp: "Groupe", per: "Période",
     noStd: "[ ] : élément sans isotope stable. Le nombre entre crochets est le nombre de masse de son isotope de référence, pas une masse atomique.", mini: "Mini-carte : touche pour aller à cet endroit" },
   en: { prop: "Colour by:", props: { fam: "Families", block: "s, p, d, f blocks", mass: "Atomic mass", shells: "Occupied electron shells", en: "Electronegativity (Pauling)", ie: "First ionisation energy", ea: "Electron affinity", rcov: "Covalent radius", rad: "Atomic radius (van der Waals)", dens: "Density", melt: "Melting point", boil: "Boiling point", state: "State of matter", radio: "Radioactivity", year: "Year of discovery" },
     na: "no value", stAt: "State at {t} (at 1 atm)", st: { s: "solid", l: "liquid", g: "gas", u: "unknown" }, yrAt: "Elements known in {y}", anti: "known since Antiquity", logN: "logarithmic scale",
@@ -2097,7 +2098,7 @@ const PT_TXT = {
     shellsNote: "Shells occupied in the ground state of the neutral atom (electron configuration). Usually equal to the period; exception: palladium (4d¹⁰ 5s⁰) occupies only 4 shells but sits in period 5. Beyond Z = 103, configurations are predicted by calculation.",
     eaNote: "Gas-phase electron affinity. Hatched cell: no stable anion (negative affinity: noble gases, beryllium, nitrogen, magnesium…) or no data. ≈: estimated or predicted value, or disputed recent measurement.", rcovNote: "Single-bond covalent radius (Cordero et al., 2008). Neon, helium, argon and francium have no compound allowing a measurement: estimated values.", unb: "no stable anion (negative affinity)",
     massNote: "Standard atomic weights (IUPAC/CIAAW). Elements with no stable isotope have no standard atomic weight: their cell stays hatched.", blockNote: "Block = type of the last subshell filled according to the Madelung (Klechkowski) rule (s, p, d or f).", radioNote: "Technetium (43) and promethium (61) are the only elements lighter than lead with no stable isotope.", srcPc: "Source: PubChem (NIH), ionisation energies from NIST; van der Waals radius, deduced from distances between non-bonded atoms or, for some elements, calculated.",
-    fit: "Whole table", zin: "Zoom in", zout: "Zoom out", help: "Tap + to enlarge the cells (or pinch with two fingers, or double-tap); drag to move around.", fam: "Families:", blk: "Blocks:", grp: "Group", per: "Period",
+    big: "Large cells", slide: "Drag the table sideways to see the rest, or tap the mini-map.", fit: "Whole table", zin: "Zoom in", zout: "Zoom out", help: "Tap + to enlarge the cells (or pinch with two fingers, or double-tap); drag to move around.", fam: "Families:", blk: "Blocks:", grp: "Group", per: "Period",
     noStd: "[ ]: element with no stable isotope. The number in brackets is the mass number of its reference isotope, not an atomic mass.", mini: "Mini-map: tap to go there" },
   ar: { prop: "التلوين حسب:", props: { fam: "العائلات", block: "الفئات s وp وd وf", mass: "الكتلة الذرّية", shells: "الطبقات الإلكترونية المشغولة", en: "الكهرسلبية (بولنغ)", ie: "طاقة التأيّن الأولى", ea: "الألفة الإلكترونية", rcov: "نصف القطر التساهمي", rad: "نصف القطر الذرّي (فان دير فالس)", dens: "الكتلة الحجمية", melt: "درجة الانصهار", boil: "درجة الغليان", state: "الحالة الفيزيائية", radio: "النشاط الإشعاعي", year: "سنة الاكتشاف" },
     na: "لا قيمة", stAt: "الحالة عند {t} (تحت 1 ضغط جوي)", st: { s: "صلب", l: "سائل", g: "غاز", u: "غير معروف" }, yrAt: "العناصر المعروفة سنة {y}", anti: "معروفة منذ العصور القديمة", logN: "سلّم لوغاريتمي",
@@ -2107,7 +2108,7 @@ const PT_TXT = {
     shellsNote: "الطبقات المشغولة في الحالة الأساسية للذرّة المتعادلة (التوزيع الإلكتروني). تساوي الدورة عادةً؛ باستثناء البلاديوم (4d¹⁰ 5s⁰) الذي لا يشغل إلا 4 طبقات مع أنه في الدورة 5. بعد Z = 103 التوزيعات متنبَّأ بها بالحساب.",
     eaNote: "الألفة الإلكترونية في الطور الغازي. الخانة المخطّطة: لا أيون سالب مستقرّ (ألفة سالبة: الغازات النبيلة، البيريليوم، النيتروجين، المغنيسيوم…) أو لا بيانات. ≈: قيمة تقديرية أو متنبَّأ بها، أو قياس حديث متنازَع فيه.", rcovNote: "نصف القطر التساهمي للرابطة الأحادية (Cordero وآخرون، 2008). النيون والهيليوم والأرغون والفرانسيوم ليست لها مركّبات تتيح القياس: قيم تقديرية.", unb: "لا أيون سالب مستقرّ (ألفة سالبة)",
     massNote: "الكتل الذرّية القياسية (IUPAC/CIAAW). العناصر التي لا نظير مستقرًّا لها ليست لها كتلة ذرّية قياسية: تبقى خانتها مخطّطة.", blockNote: "الفئة = نوع آخر طبقة فرعية تُملأ وفق قاعدة كليتشكوفسكي (s أو p أو d أو f).", radioNote: "التكنيتيوم (43) والبروميثيوم (61) هما العنصران الوحيدان الأخفّ من الرصاص بلا نظير مستقرّ.", srcPc: "المصدر: PubChem (NIH)، وقيم طاقة التأيّن من NIST؛ نصف قطر فان دير فالس، يُستنتَج من المسافات بين ذرّات غير مترابطة أو يُحسَب لبعض العناصر.",
-    fit: "الجدول كاملًا", zin: "تكبير", zout: "تصغير", help: "المس + لتكبير الخانات (أو قرّب بإصبعين، أو المس مرّتين)؛ اسحب للتنقّل.", fam: "العائلات:", blk: "الفئات:", grp: "المجموعة", per: "الدورة",
+    big: "خانات كبيرة", slide: "اسحب الجدول جانبيًا لرؤية البقيّة، أو المس الخريطة المصغّرة.", fit: "الجدول كاملًا", zin: "تكبير", zout: "تصغير", help: "المس + لتكبير الخانات (أو قرّب بإصبعين، أو المس مرّتين)؛ اسحب للتنقّل.", fam: "العائلات:", blk: "الفئات:", grp: "المجموعة", per: "الدورة",
     noStd: "[ ]: عنصر بلا نظير مستقرّ. العدد بين المعقوفين هو العدد الكتلي لنظيره المرجعي، وليس كتلة ذرّية.", mini: "خريطة مصغّرة: المس للانتقال إلى هذا الموضع" },
 };
 /* Registre des propriétés du tableau périodique : chaque mode de coloration déclare d'où vient sa valeur (val),
@@ -2142,14 +2143,16 @@ const ptStateEst = (z, t) => { const k = ptState(z, t); if (k === "u" || k === "
 const PT = { cell: 46, gap: 4, lab: 20, sp: 14, pad: 2 };
 PT.W = PT.lab + 18 * PT.cell + 18 * PT.gap + 2 * PT.pad;
 PT.H = PT.lab + 9 * PT.cell + PT.sp + 10 * PT.gap + 2 * PT.pad;
+const PT_READ_S = ptReadScale(0, PT.cell);   // échelle des grandes cases
 const ptRow = (r) => (r <= 7 ? r + 1 : r + 2);
 // centre d'une case (coordonnées du tableau non zoomé), pour recentrer et pour la mini-carte
 const ptCenter = (z) => { const p = gridPos(z), r = ptRow(p.r), st = PT.pad + PT.lab + PT.gap; const y = r <= 9 ? st + (r - 2) * (PT.cell + PT.gap) : st + 7 * (PT.cell + PT.gap) + PT.sp + PT.gap + (r - 10) * (PT.cell + PT.gap); return { x: PT.pad + PT.lab + PT.gap + (p.c - 1) * (PT.cell + PT.gap) + PT.cell / 2, y: y + PT.cell / 2 }; };
 function PeriodicTable({ Z, onPick, lang, onNav }) {
   const T = PT_TXT[lang] || PT_TXT.fr;
-  const outer = useRef(null), inner = useRef(null), vrect = useRef(null);
-  const V = useRef({ s: 1, s0: 1, tx: 0, ty: 0, wv: 0, hv: 0, ptrs: new Map(), pinch: null, drag: null, moved: false, lastTap: 0 });
-  const [lvl, setLvl] = useState(2), [zoomed, setZoomed] = useState(false);
+  const outer = useRef(null), inner = useRef(null), vrect = useRef(null), zRef = useRef(Z); zRef.current = Z;
+  const V = useRef({ read: false, s: 1, s0: 1, tx: 0, ty: 0, wv: 0, hv: 0, ptrs: new Map(), pinch: null, drag: null, moved: false, lastTap: 0 });
+  const [lvl, setLvl] = useState(2), [zoomed, setZoomed] = useState(false), [small, setSmall] = useState(false), [panX, setPanX] = useState(true);
+  // small : la vue d'ensemble donnerait des cases trop petites pour le doigt ; panX : le tableau tient en hauteur, on ne glisse que de côté (la page défile normalement)
   const [fam, setFam] = useState(null), [blk, setBlk] = useState(null);
   const [prop, setProp] = useState("fam"), [tC, setTC] = useState(25), [yr, setYr] = useState(2026);
   const [incl, setIncl] = useState(false), [vals, setVals] = useState(false), [tu, setTu] = useState("C");
@@ -2187,22 +2190,30 @@ function PeriodicTable({ Z, onPick, lang, onNav }) {
     v.ty = H <= hv ? (hv - H) / 2 : Math.min(0, Math.max(hv - H, v.ty));
     i.style.transform = `translate(${v.tx}px,${v.ty}px) scale(${v.s})`;
     const cs = PT.cell * v.s, L = cs < 25 ? 0 : cs < 37 ? 1 : 2;
-    setLvl((x) => (x === L ? x : L)); const zz = v.s > v.s0 * 1.04; setZoomed((x) => (x === zz ? x : zz));
+    setLvl((x) => (x === L ? x : L)); const zz = v.s > v.s0 * 1.04; setZoomed((x) => (x === zz ? x : zz)); setPanX(H <= hv + 1);
     if (vrect.current) { const k = 120 / PT.W; const r = vrect.current.style;
       r.left = (-v.tx / v.s) * k + "px"; r.top = (-v.ty / v.s) * k + "px"; r.width = Math.min(PT.W, v.wv / v.s) * k + "px"; r.height = Math.min(PT.H, hv / v.s) * k + "px"; }
   };
-  const fit = () => { const v = V.current, o = outer.current; if (!o) return; v.wv = o.clientWidth; v.s0 = Math.min(1.7, v.wv / PT.W); v.s = v.s0; v.tx = 0; v.ty = 0; apply(); };
+  const fit = () => { const v = V.current, o = outer.current; if (!o) return; v.wv = o.clientWidth; v.s0 = Math.min(1.7, v.wv / PT.W); v.s = v.s0; v.tx = 0; v.ty = 0; v.read = false; setSmall(ptReadScale(v.s0, PT.cell) > v.s0); apply(); };
+  // ouverture lisible : sur un écran étroit, le tableau s'ouvre avec des cases de 30 px, centré sur l'élément choisi
+  const read = () => { fit(); const v = V.current; v.s = ptReadScale(v.s0, PT.cell); v.read = true; if (v.s > v.s0) { apply(); const c = ptCenter(zRef.current); centerOn(c.x, c.y); } };
   const zoomAt = (f, cx, cy) => { const v = V.current, ns = Math.max(v.s0, Math.min(Math.max(v.s0 * 4.5, 1.7), v.s * f)); v.tx = cx - (cx - v.tx) * (ns / v.s); v.ty = cy - (cy - v.ty) * (ns / v.s); v.s = ns; apply(); };
   const centerOn = (x, y) => { const v = V.current; v.tx = v.wv / 2 - x * v.s; v.ty = v.hv / 2 - y * v.s; apply(); };
   // on réajuste dès que la largeur de la zone change (fenêtre, affichage classe, plein écran, barre latérale), pas seulement au redimensionnement de la fenêtre
-  useEffect(() => { fit(); const r = () => { const v = V.current, o = outer.current; if (o && Math.abs(o.clientWidth - v.wv) < 0.5) return; const z = v.s / (v.s0 || 1); fit(); if (z > 1.04) { v.s = v.s0 * z; apply(); } };
+  useEffect(() => { read(); const r = () => { const v = V.current, o = outer.current; if (o && Math.abs(o.clientWidth - v.wv) < 0.5) return; if (v.read) { read(); return; } const z = v.s / (v.s0 || 1); fit(); if (z > 1.04) { v.s = v.s0 * z; apply(); } };
     window.addEventListener("resize", r); let ro = null; if (typeof ResizeObserver !== "undefined" && outer.current) { ro = new ResizeObserver(r); ro.observe(outer.current); }
     return () => { window.removeEventListener("resize", r); if (ro) ro.disconnect(); }; }, []);
-  useEffect(() => { const v = V.current; if (v.s > v.s0 * 1.04) { const c = ptCenter(Z); centerOn(c.x, c.y); } }, [Z]);
+  // la case choisie est amenée au centre seulement si elle n'est pas entièrement visible : toucher une case ne fait pas bouger le tableau
+  const reveal = (z) => { const v = V.current; if (v.s <= v.s0 * 1.04) return; const c = ptCenter(z), h = (PT.cell / 2) * v.s, x = c.x * v.s + v.tx, y = c.y * v.s + v.ty;
+    if (x < h || x > v.wv - h || y < h || y > v.hv - h) centerOn(c.x, c.y); };
+  useEffect(() => { reveal(Z); }, [Z]);
+  useEffect(() => { apply(); }, [zoomed]);   // la mini-carte vient d'apparaître : dessiner son cadre
+  // au clavier, le navigateur fait défiler la zone vers la case active : on annule ce défilement et on déplace le tableau lui-même
+  const focusCell = (e) => { const z = +(e.target.dataset && e.target.dataset.z); if (!z) return; const o = outer.current; o.scrollLeft = 0; o.scrollTop = 0; reveal(z); };
   const loc = (e) => { const b = outer.current.getBoundingClientRect(); return [e.clientX - b.left, e.clientY - b.top]; };
   const down = (e) => {
     const v = V.current; v.ptrs.set(e.pointerId, loc(e));
-    if (v.ptrs.size === 2) { const [a, b] = [...v.ptrs.values()]; v.pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, s: v.s, m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], tx: v.tx, ty: v.ty }; v.drag = null; v.moved = true; }
+    if (v.ptrs.size === 2) { const [a, b] = [...v.ptrs.values()]; v.pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, s: v.s, m: [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], tx: v.tx, ty: v.ty }; v.drag = null; v.moved = true; v.read = false; }
     else if (v.ptrs.size === 1) { const [x, y] = loc(e); v.drag = { x, y, tx: v.tx, ty: v.ty }; v.moved = false; }
   };
   const move = (e) => {
@@ -2215,24 +2226,31 @@ function PeriodicTable({ Z, onPick, lang, onNav }) {
     const v = V.current, p = v.ptrs.get(e.pointerId); v.ptrs.delete(e.pointerId);
     if (v.ptrs.size < 2) v.pinch = null;
     if (v.ptrs.size === 0) { v.drag = null;
-      if (!v.moved && p && e.type === "pointerup") { const now = Date.now(); if (now - v.lastTap < 320) { v.lastTap = 0; if (v.s > v.s0 * 1.9) fit(); else zoomAt(2.6 / (v.s / v.s0), p[0], p[1]); } else v.lastTap = now; }
+      if (!v.moved && p && e.type === "pointerup") { const now = Date.now(); if (now - v.lastTap < 320) { v.lastTap = 0; v.read = false; if (v.s > v.s0 * 1.9 && !(small && v.s < 1.2 * PT_READ_S)) fit(); else zoomAt(2.6 / (v.s / v.s0), p[0], p[1]); } else v.lastTap = now; }
       setTimeout(() => { v.moved = false; }, 0); }
   };
   const clickCap = (e) => { if (V.current.moved) { e.stopPropagation(); e.preventDefault(); } };
   const wheel = (e) => { if (!e.ctrlKey) return; e.preventDefault(); const [x, y] = loc(e); zoomAt(Math.exp(-e.deltaY * 0.01), x, y); };
   useEffect(() => { const o = outer.current; o.addEventListener("wheel", wheel, { passive: false }); return () => o.removeEventListener("wheel", wheel); }, []);
-  const btnZoom = (f) => { const v = V.current; zoomAt(f, v.wv / 2, v.hv / 2); };
+  const btnZoom = (f) => { const v = V.current; v.read = false; zoomAt(f, v.wv / 2, v.hv / 2); };
   const miniGo = (e) => { const b = e.currentTarget.getBoundingClientRect(), k = PT.W / b.width; centerOn((e.clientX - b.left) * k, (e.clientY - b.top) * k); };
   const dim = (z) => (fam && catOf(z) !== fam) || (blk && blockOf(z) !== blk) || (prop === "year" && ptVal(z, "year") != null && ptVal(z, "year") > yr);
+  // mini-carte hors du tableau, pour ne cacher aucune case
+  const mini = zoomed && <div className="cq-pt-mini" onClick={miniGo} aria-hidden="true" title={T.mini}>
+          {ELEMENTS.map((el, i) => { const c = ptCenter(i + 1), k = 120 / PT.W; return <i key={i} style={{ left: (c.x - PT.cell / 2) * k, top: (c.y - PT.cell / 2) * k, background: CATS[catOf(i + 1)].c }} className={i + 1 === Z ? "on" : ""} />; })}
+          <b ref={vrect} />
+        </div>;
   return (
     <div className="cq-pt">
       <div className="cq-pt-tools">
         <button type="button" className="cq-zoom-btn" onClick={() => btnZoom(1 / 1.6)} disabled={!zoomed} aria-label={T.zout}>−</button>
-        <button type="button" className="cq-zoom-btn" onClick={fit} disabled={!zoomed} aria-label={T.fit} title={T.fit}>⌖</button>
-        <button type="button" className="cq-zoom-btn" onClick={() => btnZoom(1.6)} aria-label={T.zin}>+</button>
-        <span className="cq-pt-help">{T.help}</span>
+        {small ? null : <button type="button" className="cq-zoom-btn" onClick={fit} disabled={!zoomed} aria-label={T.fit} title={T.fit}>⌖</button>}
+        <button type="button" className="cq-zoom-btn" onClick={() => { if (small && !zoomed) read(); else btnZoom(1.6); }} aria-label={T.zin}>+</button>
+        {small ? <button type="button" className="cq-orb-btn" data-pt-view={zoomed ? "fit" : "read"} onClick={zoomed ? fit : read}>{zoomed ? T.fit : T.big}</button> : null}
+        <span className="cq-pt-help">{small && zoomed ? T.slide : T.help}</span>
+        {mini}
       </div>
-      <div ref={outer} className={"cq-pt-view pt-l" + lvl + (zoomed ? " is-zoomed" : "")} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={up} onClickCapture={clickCap}>
+      <div ref={outer} className={"cq-pt-view pt-l" + lvl + (zoomed ? " is-zoomed" : "") + (panX ? " is-panx" : "")} onFocus={focusCell} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onPointerLeave={up} onClickCapture={clickCap}>
         <div ref={inner} className={"cq-ptable" + (vals && range ? " cq-pt-vals" : "")} dir="ltr">
           {Array.from({ length: 18 }, (_, c) => <span key={"g" + c} className="cq-pt-lab" style={{ gridRow: 1, gridColumn: c + 2 }} title={T.grp + " " + (c + 1)}>{c + 1}</span>)}
           {Array.from({ length: 7 }, (_, r) => <span key={"p" + r} className="cq-pt-lab" style={{ gridRow: r + 2, gridColumn: 1 }} title={T.per + " " + (r + 1)}>{r + 1}</span>)}
@@ -2256,10 +2274,6 @@ function PeriodicTable({ Z, onPick, lang, onNav }) {
             );
           })}
         </div>
-        {zoomed && <div className="cq-pt-mini" onClick={miniGo} onPointerDown={(e) => e.stopPropagation()} aria-hidden="true" title={T.mini}>
-          {ELEMENTS.map((el, i) => { const c = ptCenter(i + 1), k = 120 / PT.W; return <i key={i} style={{ left: (c.x - PT.cell / 2) * k, top: (c.y - PT.cell / 2) * k, background: CATS[catOf(i + 1)].c }} className={i + 1 === Z ? "on" : ""} />; })}
-          <b ref={vrect} />
-        </div>}
       </div>
       <div className="cq-pt-prop"><label className="cq-orb-lab" htmlFor="cq-pt-prop">{T.prop}</label>
         <select id="cq-pt-prop" value={prop} onChange={(e) => setProp(e.target.value)}>{Object.entries(T.props).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></div>
@@ -4107,9 +4121,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "213";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "214";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.40";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.41";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -14165,6 +14179,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.41", { fr: "Tableau périodique plus facile à toucher sur téléphone : les cases s'ouvrent à une taille confortable, deux fois plus grandes qu'avant, et le tableau se fait glisser de côté. Le bouton « Vue d'ensemble » montre les 118 éléments d'un coup, « Grandes cases » y revient. La mini-carte, placée au-dessus, ne cache plus aucune case, et le tableau suit la case choisie au clavier.",
+    en: "Periodic table easier to tap on a phone: cells open at a comfortable size, twice as large as before, and the table slides sideways. The “Whole table” button shows all 118 elements at once, “Large cells” goes back. The mini-map, now above the table, no longer hides any cell, and the table follows the cell chosen with the keyboard.",
+    ar: "جدول دوري أسهل لمسًا على الهاتف: تُفتح الخانات بحجم مريح، ضعف ما كانت عليه، ويُسحب الجدول جانبيًا. يُظهر زرّ «الجدول كاملًا» العناصر الـ118 دفعة واحدة، ويعيدك زرّ «خانات كبيرة» إليها. ولم تعد الخريطة المصغّرة، الموضوعة فوق الجدول، تخفي أي خانة، ويتبع الجدول الخانة المختارة بلوحة المفاتيح." }],
   ["0.99.40", { fr: "Jeu : toutes les missions affichent maintenant leurs données. Dans les campagnes 1 à 8, une ligne « Données » donne, selon la mission, les électrons de valence, les dimensions de la maille, le nom des espèces ou le numéro atomique. Ces valeurs viennent des mêmes tables sourcées que les laboratoires, et ne donnent jamais la réponse.",
     en: "Game: every mission now shows its data. In campaigns 1 to 8, a “Data” line gives, depending on the mission, the valence electrons, the cell dimensions, the names of the species or the atomic number. These values come from the same sourced tables as the laboratories, and never give the answer.",
     ar: "اللعبة: تعرض كل المهمّات الآن معطياتها. في الحملات من 1 إلى 8 يعطي سطر «المعطيات»، بحسب المهمّة، إلكترونات التكافؤ أو أبعاد الخلية أو أسماء الأنواع أو العدد الذرّي. وهذه القيم من الجداول الموثّقة نفسها المستعملة في المختبرات، ولا تعطي الجواب أبدًا." }],
@@ -21475,6 +21492,8 @@ body.cq-has-stbar{padding-bottom:130px;}
 .cq-ho-axis{position:absolute;right:10px;top:8px;color:#ffffffaa;font-size:12px;}
 .cq-pt-view{position:relative;overflow:hidden;touch-action:pan-y;border-radius:12px;user-select:none;-webkit-user-select:none;}
 .cq-pt-view.is-zoomed{touch-action:none;background:#ffffff06;box-shadow:inset 0 0 0 1px #ffffff14;}
+.cq-pt-prop select{min-width:0;max-width:100%;}
+.cq-pt-view.is-zoomed.is-panx{touch-action:pan-y;}
 .cq-ptable{position:absolute;left:0;top:0;transform-origin:0 0;display:grid;grid-template-columns:20px repeat(18,46px);
   grid-template-rows:20px repeat(7,46px) 14px repeat(2,46px);gap:4px;width:max-content;padding:2px;}
 .cq-pt-lab{display:flex;align-items:center;justify-content:center;font-family:'Space Mono',monospace;font-size:10px;color:var(--muted);opacity:.85;}
@@ -21579,7 +21598,7 @@ body.cq-has-stbar{padding-bottom:130px;}
 .cq-pt-tools{display:flex;align-items:center;gap:6px;margin-bottom:6px;flex-wrap:wrap;}
 .cq-pt-tools .cq-zoom-btn:disabled{opacity:.35;}
 .cq-pt-help{font-size:11.5px;color:var(--muted);flex:1;min-width:160px;}
-.cq-pt-mini{position:absolute;right:6px;bottom:6px;width:120px;height:64px;background:#0a142ee6;border:1px solid #ffffff30;border-radius:6px;cursor:pointer;}
+.cq-pt-mini{position:relative;flex:none;direction:ltr;width:120px;height:64px;background:#0a142ee6;border:1px solid #ffffff30;border-radius:6px;cursor:pointer;}
 .cq-pt-mini i{position:absolute;width:5px;height:5px;border-radius:1px;opacity:.85;}
 .cq-pt-mini i.on{outline:1.5px solid #fff;}
 .cq-pt-mini b{position:absolute;border:1.5px solid var(--gold-bright);border-radius:2px;pointer-events:none;}

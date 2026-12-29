@@ -83,6 +83,15 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.41 — tableau périodique lisible au doigt
+
+- **Pourquoi** : à l'ouverture, une case mesurait 13,9 px sur un écran de 320 px et 17,4 px sur 390 px (minimum WCAG 2.2 : 24 px). Présentation validée par le fondateur le 29 décembre.
+- **Ce qui change** : si la vue d'ensemble donne des cases de moins de 24 px, le tableau s'ouvre avec des cases de 30 px, centré sur l'élément choisi (`ptReadScale`, `engines/zoom.js`). Boutons « Vue d'ensemble » et « Grandes cases ». Tablette et ordinateur : inchangés.
+- La page défile toujours quand on glisse vers le haut sur le tableau ; toucher une case visible ne déplace plus le tableau ; au clavier, la case active reste visible ; mini-carte sortie du tableau.
+- **Audit du 22 décembre, deux autres points contrôlés** : constantes CODATA 2022 et textes du Jeu séparés par langue étaient déjà réalisés.
+- Contrôle : `essai-tableau.mjs` (toucher, glisser, défilement, clavier, rotation, axe-core), trois langues, 320 à 390 px. À confirmer sur de vrais téléphones.
+- Cache : `chemistry-quest-v214`.
+
 ## Version stable 0.99.40 — les données de toutes les missions du jeu
 
 - **Pourquoi** : l'audit du 22 décembre relevait 67 missions sans ligne « Données » (campagnes 1 à 8). Accord du fondateur le 29 décembre.

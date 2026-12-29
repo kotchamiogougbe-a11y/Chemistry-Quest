@@ -21,3 +21,8 @@ test("unités lisibles", () => {
   assert.deepEqual(siLength(5e-4).map((x) => (typeof x === "number" ? +x.toFixed(6) : x)), [500, "µm"]);
   assert.equal(siLength(1.68e-15)[1], "fm"); assert.equal(siLength(1)[1], "m"); assert.equal(siLength(1e-18)[1], "am");
 });
+
+test("tableau périodique : cases d'au moins 24 px à l'ouverture, quelle que soit la largeur", async () => {
+  const { ptReadScale, PT_MIN } = await import("../engines/zoom.js");
+  for (let w = 240; w <= 1600; w += 10) { const s0 = Math.min(1.7, w / 924), s = ptReadScale(s0, 46); assert.ok(s * 46 >= PT_MIN, w + " px"); assert.ok(s >= s0); if (s0 * 46 >= PT_MIN) assert.equal(s, s0); }
+});
