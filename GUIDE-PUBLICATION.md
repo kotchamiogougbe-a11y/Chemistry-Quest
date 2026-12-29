@@ -83,7 +83,7 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
-## Version stable 0.99.46 — lien « Vision et feuille de route » (préparée le 29 déc. 2026, publication soumise à l'accord du fondateur)
+## Version stable 0.99.46 — lien « Vision et feuille de route » (publiée le 29 déc. 2026 avec l'accord du fondateur)
 
 - Nouveau lien en bas de page, à côté de « Confidentialité », vers `VISION.md` (document public validé par le fondateur le 29 déc. 2026). Libellé en français, anglais et arabe ; le texte de la vision est en français pour l'instant (`hreflang="fr"`). Le lien s'ouvre dans un nouvel onglet ; il demande une connexion.
 - Construction 219 : `APP_VERSION`, `APP_SEMVER`, `package.json`, `CQV` d'`index.html`, cache `chemistry-quest-v219` et `?v=219` du service worker ; entrée du journal des nouveautés (fr/en/ar).
