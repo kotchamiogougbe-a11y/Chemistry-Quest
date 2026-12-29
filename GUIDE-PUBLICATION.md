@@ -83,6 +83,15 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.40 — les données de toutes les missions du jeu
+
+- **Pourquoi** : l'audit du 22 décembre relevait 67 missions sans ligne « Données » (campagnes 1 à 8). Accord du fondateur le 29 décembre.
+- **Constat** : 10 des 67 affichaient déjà leurs données sous forme de tableau calculé (équation, masses molaires, potentiels). Les 57 autres en ont maintenant une.
+- **Moteur** : `_source/engines/given.js` ; aucun nombre recopié : électrons de valence, mailles publiées, espèces de l'équation, produit ionique de l'eau sont lus dans les moteurs existants. La ligne ne donne jamais la réponse (test pour les missions de comptage et de voisins).
+- `tests/given.test.mjs` : aucune des 167 missions ne peut plus être sans données, dans aucune langue. `essai-donnees.mjs` : les 167 missions ouvertes dans un navigateur, trois langues.
+- Consignes et indices des campagnes 1 à 4 et 8 : formules isolées de gauche à droite en arabe, comme dans les campagnes suivantes.
+- Textes arabes à faire relire. Cache : `chemistry-quest-v213`.
+
 ## Version stable 0.99.39 — laboratoire « Chromatographie »
 
 - **Où** : Expérimenter → Chimie → Solutions et conditions → 🎨 Chromatographie. Quatre missions : préparer la plaque, le stylo du message, les couleurs d'une feuille, séparer deux pigments.

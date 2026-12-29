@@ -22,7 +22,8 @@ import { parseSci } from "./engines/acidbase.js";
 import { RX_N, plN } from "./engines/plural.js";   // pluriel des compteurs (arabe, règles CLDR)
 import { E0 as RX_E0, COUPLE as RX_COUPLE } from "./engines/redox.js";   // REDOX ENGINE 001   // ACID-BASE ENGINE 001
 import { RX, RX_SP, atomTally, minimalCoefs, formulaCounts as rxCounts, atomicMass as rxMass } from "./engines/reaction.js";   // REACTION ENGINE 001
-import { GAME_KEY, CAMPAIGNS, MISSIONS, missionById, checkMission, gameEmpty, gameLoad, completeMission, levelOf, unlocked, TROPHIES, gameGems, HINT_BONUS, STRUCTS } from "./engines/game.js";   // GAME ENGINE 001 (Chemistry Quest Game)
+import { GAME_KEY, CAMPAIGNS, MISSIONS, missionById, checkMission, gameEmpty, gameLoad, completeMission, levelOf, unlocked, TROPHIES, gameGems, HINT_BONUS, STRUCTS } from "./engines/game.js";
+import { givenFor } from "./engines/given.js";   // GAME ENGINE 001 (Chemistry Quest Game)
 import { TH_BE, TH_RX, TH_G } from "./engines/thermo-game.js";
 import { EB_K, ebSolve } from "./engines/equilibrium-game.js";   // EQUILIBRIUM ENGINE 001   // THERMO ENGINE 001
 import { busGain, normPrefs, applyProfile, decide, audioState, clamp01, PROFILES as AU_PROFILES } from "./engines/audio.js";   // AUDIO ENGINE 001 (logique pure)
@@ -4106,9 +4107,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "212";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "213";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.39";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.40";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -14164,6 +14165,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.40", { fr: "Jeu : toutes les missions affichent maintenant leurs données. Dans les campagnes 1 à 8, une ligne « Données » donne, selon la mission, les électrons de valence, les dimensions de la maille, le nom des espèces ou le numéro atomique. Ces valeurs viennent des mêmes tables sourcées que les laboratoires, et ne donnent jamais la réponse.",
+    en: "Game: every mission now shows its data. In campaigns 1 to 8, a “Data” line gives, depending on the mission, the valence electrons, the cell dimensions, the names of the species or the atomic number. These values come from the same sourced tables as the laboratories, and never give the answer.",
+    ar: "اللعبة: تعرض كل المهمّات الآن معطياتها. في الحملات من 1 إلى 8 يعطي سطر «المعطيات»، بحسب المهمّة، إلكترونات التكافؤ أو أبعاد الخلية أو أسماء الأنواع أو العدد الذرّي. وهذه القيم من الجداول الموثّقة نفسها المستعملة في المختبرات، ولا تعطي الجواب أبدًا." }],
   ["0.99.39", { fr: "Nouveau laboratoire « Chromatographie » (Expérimenter → Chimie → Solutions et conditions) en quatre missions : préparer la plaque, retrouver le stylo d'un message, identifier les pigments d'une feuille par leur Rf, et choisir un solvant qui sépare mieux. Les Rf des pigments sont des valeurs mesurées et sourcées. La progression rejoint le passeport scientifique.",
     en: "New laboratory “Chromatography” (Experiment → Chemistry → Solutions and conditions) in four missions: prepare the plate, find the pen behind a message, identify the pigments of a leaf by their Rf, and choose a solvent that separates better. The Rf values of the pigments are measured and sourced. Progress joins the science passport.",
     ar: "مختبر جديد «الكروماتوغرافيا» (جرّب ← الكيمياء ← المحاليل والظروف) في أربع مهمّات: تحضير الصفيحة، وإيجاد القلم الذي كتب رسالة، والتعرّف على أصباغ ورقة نبات بقيم Rf، واختيار مذيب يفصل أفضل. قيم Rf للأصباغ مقيسة وموثّقة المصدر. ويظهر التقدّم في جواز السفر العلمي." }],
@@ -19219,6 +19223,23 @@ const arTrim = (t) => { let a = 0, b = t.length; const bal = (x) => [...x].reduc
   while (b > a && t[b - 1] === " ") b--; return [a, b]; };
 const arB = (lang, str) => { if (lang !== "ar" || !str) return str; const out = []; let i = 0; for (const m of str.matchAll(RX_LTR)) { const [a, b] = arTrim(m[0]), st = m.index + a, en = m.index + b; if (en <= st) continue; if (st > i) out.push(str.slice(i, st)); out.push(<bdi key={st} dir="ltr">{str.slice(st, en)}</bdi>); i = en; } if (i < str.length) out.push(str.slice(i)); return out; };
 const rxNum = (lang, v, d) => { const s = v.toFixed(d); return lang === "en" ? s : s.replace(".", ","); };
+const GVN_TXT = {
+  fr: { valence: "électrons de valence{co} {v}.", cub: "maille cubique", hex: "maille hexagonale", z: "{z} atomes par maille", neutral: "Z({e}) = {z}{sc} l'atome neutre a {z} électrons.", ke: "t = {t} °C{sc} à cette température, [H₃O⁺] × [HO⁻] = 10{x} dans toute solution diluée.",
+    sp: { h2: "dihydrogène", o2: "dioxygène", h2o: "eau", n2: "diazote", nh3: "ammoniac", ch4: "méthane", co2: "dioxyde de carbone", fe: "fer", fe2o3: "oxyde de fer(III)", c3h8: "propane", hcl: "chlorure d'hydrogène", naoh: "hydroxyde de sodium", nacl: "chlorure de sodium", h2so4: "acide sulfurique", na2so4: "sulfate de sodium", cu: "cuivre", agp: "ion argent", cu2p: "ion cuivre(II)", ag: "argent", al: "aluminium", al3p: "ion aluminium", mg: "magnésium", hp: "ion hydrogène", mg2p: "ion magnésium" } },
+  en: { valence: "valence electrons{co} {v}.", cub: "cubic cell", hex: "hexagonal cell", z: "{z} atoms per cell", neutral: "Z({e}) = {z}{sc} the neutral atom has {z} electrons.", ke: "t = {t} °C{sc} at this temperature, [H₃O⁺] × [HO⁻] = 10{x} in any dilute solution.",
+    sp: { h2: "hydrogen", o2: "oxygen", h2o: "water", n2: "nitrogen", nh3: "ammonia", ch4: "methane", co2: "carbon dioxide", fe: "iron", fe2o3: "iron(III) oxide", c3h8: "propane", hcl: "hydrogen chloride", naoh: "sodium hydroxide", nacl: "sodium chloride", h2so4: "sulfuric acid", na2so4: "sodium sulfate", cu: "copper", agp: "silver ion", cu2p: "copper(II) ion", ag: "silver", al: "aluminium", al3p: "aluminium ion", mg: "magnesium", hp: "hydrogen ion", mg2p: "magnesium ion" } },
+  ar: { valence: "إلكترونات التكافؤ{co} {v}.", cub: "خلية مكعّبة", hex: "خلية سداسية", z: "عدد الذرّات في الخلية: {z}", neutral: "Z({e}) = {z}{sc} عدد إلكترونات الذرّة المتعادلة: {z}.", ke: "t = {t} °C{sc} عند هذه الدرجة يكون [H₃O⁺] × [HO⁻] = 10{x} في كل محلول مخفّف.",
+    sp: { h2: "ثنائي الهيدروجين", o2: "ثنائي الأكسجين", h2o: "الماء", n2: "ثنائي النيتروجين", nh3: "الأمونياك", ch4: "الميثان", co2: "ثنائي أكسيد الكربون", fe: "الحديد", fe2o3: "أكسيد الحديد(III)", c3h8: "البروبان", hcl: "كلوريد الهيدروجين", naoh: "هيدروكسيد الصوديوم", nacl: "كلوريد الصوديوم", h2so4: "حمض الكبريتيك", na2so4: "كبريتات الصوديوم", cu: "النحاس", agp: "أيون الفضّة", cu2p: "أيون النحاس(II)", ag: "الفضّة", al: "الألومنيوم", al3p: "أيون الألومنيوم", mg: "المغنيزيوم", hp: "أيون الهيدروجين", mg2p: "أيون المغنيزيوم" } },
+};
+// ligne « Données » des missions sans données rédigées : valeurs lues dans les moteurs (engines/given.js), jamais recopiées
+function GameGiven({ lang, G, ms }) {
+  const T = GVN_TXT[lang] || GVN_TXT.fr, D = G.ms[ms.id][4] ? null : givenFor(ms); if (!D) return null;
+  const co = lang === "fr" ? "\u00a0:" : ":", sc = lang === "fr" ? "\u00a0;" : lang === "ar" ? "؛" : ";", n = (v) => { const s = String(v); return lang === "en" ? s : s.replace(".", ","); };
+  const cellT = (c) => (D.v.length > 1 ? G.crysN[c.id] + co + " " : "") + (c.hex ? T.hex : T.cub) + (lang === "ar" ? "، " : ", ") + "a = " + n(c.a) + " pm" + (c.c ? (lang === "ar" ? "، " : ", ") + "c = " + n(c.c) + " pm" : "") + (c.z ? (lang === "ar" ? "، " : ", ") + T.z.replace("{z}", c.z) : "");
+  const txt = D.k === "valence" ? T.valence.replace("{co}", co).replace("{v}", D.v.map(([e, k]) => e + " " + k).join(sc + " ")) : D.k === "cell" ? D.v.map(cellT).concat((D.M || []).map(([e, m]) => "M(" + e + ") = " + n(m) + " g/mol")).join(sc + " ") + "."
+    : D.k === "species" ? D.v.map((k) => RX_SP[k] + (lang === "ar" ? "، " : ", ") + T.sp[k]).join(sc + " ") + "." : D.k === "neutral" ? T.neutral.replace("{e}", D.el).replaceAll("{z}", D.Z).replace("{sc}", sc) : T.ke.replace("{t}", D.t).replace("{sc}", sc).replace("{x}", "⁻" + [...String(-D.exp)].map((d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]).join(""));
+  return <p className="cq-mt-note" data-gm-data="1" data-gm-auto={D.k}><b>{G.rx.data}{co}</b> {arB(lang, txt)}</p>;
+}
 function GameReactionMission({ lang, G, id, st, setSt, header, onEq, onExit }) {
   const ms = missionById(id), g = ms.goal, T = G.ms[id], co = lang === "fr" ? " :" : ":", R = G.rx;
   const num = MISSIONS.filter((x) => x.campaign === ms.campaign).findIndex((x) => x.id === id) + 1;
@@ -19243,6 +19264,7 @@ function GameReactionMission({ lang, G, id, st, setSt, header, onEq, onExit }) {
   return <div className="cq-gm" data-gm="play" data-gm-mission={id} data-gm-kind="reaction">
     <button type="button" className="cq-anim-btn" data-gm="exit" onClick={() => onExit(null)}>{G.missions}</button>
     <h3 className="cq-mt-h">{num}. {arB(lang, T[0])}</h3><p className="cq-gm-goal"><b>{G.goal}{co}</b> {arB(lang, T[1])}</p>
+    <GameGiven lang={lang} G={G} ms={ms} />
     {g.type === "balance" ? <>
       <div className="cq-gm-eq" dir="ltr" data-gm-eq="1">{ids.map((k, i) => <span key={k} className="cq-gm-grp">
         {i === rx.l.length ? <span className="cq-gm-arrow" aria-hidden="true">→</span> : i > 0 ? <span className="cq-gm-plus" aria-hidden="true">+</span> : null}
@@ -19352,7 +19374,8 @@ function GameCrystalMission({ lang, G, id, st, setSt, header, onLab, onExit }) {
   const set = (k, v) => { setAns((o) => ({ ...o, [k]: v })); setRes(null); };
   return <div className="cq-gm" data-gm="play" data-gm-mission={id} data-gm-kind="crystal">
     <button type="button" className="cq-anim-btn" data-gm="exit" onClick={() => onExit(null)}>{G.missions}</button>
-    <h3 className="cq-mt-h">{num}. {T[0]}</h3><p className="cq-gm-goal"><b>{G.goal}{co}</b> {T[1]}</p>
+    <h3 className="cq-mt-h">{num}. {T[0]}</h3><p className="cq-gm-goal"><b>{G.goal}{co}</b> {arB(lang, T[1])}</p>
+    <GameGiven lang={lang} G={G} ms={ms} />
     {view ? <GameCrystalView sites={view.sites} a={view.a} bonds={view.bonds} edges={view.edges} label={{ fail: C.fail, loading: C.loading, aria: T[0] }} /> : null}
     {view ? <p className="cq-mt-note">{C.gest}{g.struct === "caf2" ? " " + C.caCol : ""}</p> : null}
     {g.type === "assign" ? <div className="cq-gm-assign" data-gm-assign="1">{CUBE_CLASSES.map((cls) => <div key={cls} className="cq-cx-row" role="radiogroup" aria-label={C.cls[cls]}>
@@ -19362,12 +19385,12 @@ function GameCrystalMission({ lang, G, id, st, setSt, header, onLab, onExit }) {
       <button type="button" className="cq-orb-btn" aria-label={"+ " + sp} data-gm-inc={sp} onClick={() => set(sp, (ans[sp] | 0) + 1)}>+</button></div>)}</div> : null}
     {g.type === "coord" ? <label className="cq-gm-field">{C.coord}<input type="number" inputMode="numeric" min="0" max="24" data-gm-input="1" value={ans} onChange={(e) => { setAns(e.target.value); setRes(null); }} /></label> : null}
     {g.type === "density" ? <label className="cq-gm-field">{C.rho}<span className="cq-gm-unit"><input type="text" inputMode="decimal" data-gm-input="1" value={ans} placeholder="0,00" onChange={(e) => { setAns(e.target.value); setRes(null); }} /> g/cm³</span></label> : null}
-    {g.type === "density" ? <p className="cq-mt-note" data-gm-data="1">{T[4] || C.rhoData}</p> : null}
+    {g.type === "density" ? <p className="cq-mt-note" data-gm-data="1">{arB(lang, T[4] || C.rhoData)}</p> : null}
     {g.type === "packing" ? <label className="cq-gm-field">{C.pack}<input type="text" inputMode="decimal" data-gm-input="1" value={ans} placeholder="0,00" onChange={(e) => { setAns(e.target.value); setRes(null); }} /></label> : null}
     {g.type === "denser" ? <div className="cq-mt-chips" role="radiogroup">{g.options.map((k) => <button key={k} type="button" role="radio" aria-checked={ans === k} data-gm-opt={k} className={"cq-orb-btn" + (ans === k ? " on" : "")} onClick={() => { setAns(k); setRes(null); }}>{G.crysN[k]}</button>)}</div> : null}
     <div className="cq-mt-chips"><button type="button" className="cq-lab-go" data-gm="check" onClick={verify}>{G.check}</button>
       <button type="button" className="cq-orb-btn" data-gm="hint" disabled={hints >= T[2].length} onClick={() => { setHints((h) => Math.min(T[2].length, h + 1)); gameAudio("hint"); }}>{G.hint}</button></div>
-    {T[2].slice(0, hints).map((h, k) => <p key={k} className="cq-gm-hint" data-gm-hint={k + 1}><b>{G.hintN.replace("{k}", k + 1).replace(RX_N, plN(T[2].length))}{co}</b> {h}</p>)}
+    {T[2].slice(0, hints).map((h, k) => <p key={k} className="cq-gm-hint" data-gm-hint={k + 1}><b>{G.hintN.replace("{k}", k + 1).replace(RX_N, plN(T[2].length))}{co}</b> {arB(lang, h)}</p>)}
     {res && !res.ok ? <div className="cq-gm-err" data-gm-why={res.why} aria-live="polite"><p>{whyTxt(res)}</p><p className="cq-mt-note">{G.errNote}</p></div> : null}
     {tries ? <p className="cq-mt-note">{tries === 1 && G.try1 ? (lang === "ar" ? G.try1 : "1 " + G.try1) : tries + " " + G.tries}</p> : null}
     {res && res.ok ? null : <GameDetour lang={lang} G={G} id={id} st={st} tries={tries} onExit={onExit} />}
@@ -19406,7 +19429,8 @@ function GameMission({ lang, G, id, st, setSt, header, name, onMol, onAtlas, onE
     {win.mol && onMol ? <button type="button" className="cq-link-chip" data-gm="atelier" onClick={() => onMol(win.mol)}>⚛ {G.atelier.replace("{name}", name(win.mol))}</button> : null}</>} />;
   return <div className="cq-gm" data-gm="play" data-gm-mission={id}>
     <button type="button" className="cq-anim-btn" data-gm="exit" onClick={() => onExit(null)}>{G.missions}</button>
-    <h3 className="cq-mt-h">{MISSIONS.filter((x) => x.campaign === ms.campaign).findIndex((x) => x.id === id) + 1}. {T[0]}</h3><p className="cq-gm-goal"><b>{G.goal}{co}</b> {T[1]}</p>
+    <h3 className="cq-mt-h">{MISSIONS.filter((x) => x.campaign === ms.campaign).findIndex((x) => x.id === id) + 1}. {T[0]}</h3><p className="cq-gm-goal"><b>{G.goal}{co}</b> {arB(lang, T[1])}</p>
+    <GameGiven lang={lang} G={G} ms={ms} />
     <div className="cq-cx-row" role="group" aria-label={G.atoms}><span className="cq-orb-lab">{G.atoms}</span>{ms.atoms.map((a) => <button key={a} type="button" data-gm-el={a} className={"cq-orb-btn" + (el === a ? " on" : "")} aria-pressed={el === a} onClick={() => { setEl(a); setTool("add"); }}><b dir="ltr">{a}</b></button>)}</div>
     <div className="cq-cx-row" role="group">{Object.keys(G.tools).map((k) => <button key={k} type="button" data-gm-tool={k} className={"cq-orb-btn" + (tool === k ? " on" : "")} aria-pressed={tool === k} onClick={() => setTool(k)}>{G.tools[k]}</button>)}
       <button type="button" className="cq-orb-btn" data-gm="undo" disabled={!hist.length} onClick={undo}>{G.undo}</button><button type="button" className="cq-orb-btn" data-gm="reset" onClick={() => setM(gmStart(ms))}>{G.reset}</button>
@@ -19416,7 +19440,7 @@ function GameMission({ lang, G, id, st, setSt, header, name, onMol, onAtlas, onE
     <div className="cq-sb-row" data-gm-live={live}><span>{G.live}</span><b dir="ltr">{live}</b></div>
     <div className="cq-mt-chips"><button type="button" className="cq-lab-go" data-gm="check" onClick={verify}>{G.check}</button>
       <button type="button" className="cq-orb-btn" data-gm="hint" disabled={hints >= T[2].length} onClick={() => { setHints((h) => Math.min(T[2].length, h + 1)); gameAudio("hint"); }}>{G.hint}</button></div>
-    {T[2].slice(0, hints).map((h, k) => <p key={k} className="cq-gm-hint" data-gm-hint={k + 1}><b>{G.hintN.replace("{k}", k + 1).replace(RX_N, plN(T[2].length))}{co}</b> {h}</p>)}
+    {T[2].slice(0, hints).map((h, k) => <p key={k} className="cq-gm-hint" data-gm-hint={k + 1}><b>{G.hintN.replace("{k}", k + 1).replace(RX_N, plN(T[2].length))}{co}</b> {arB(lang, h)}</p>)}
     {res && !res.ok ? <div className="cq-gm-err" data-gm-why={res.why} aria-live="polite"><p>{whyTxt(res)}</p><p className="cq-mt-note">{G.errNote}</p></div> : null}
     {tries ? <p className="cq-mt-note">{tries === 1 && G.try1 ? (lang === "ar" ? G.try1 : "1 " + G.try1) : tries + " " + G.tries}</p> : null}
     {res && res.ok ? null : <GameDetour lang={lang} G={G} id={id} st={st} tries={tries} onExit={onExit} />}
