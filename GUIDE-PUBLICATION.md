@@ -83,6 +83,17 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.38 — laboratoire « Séparer un mélange »
+
+- **Pourquoi** : aucun atelier ne traitait la séparation des mélanges (filtration, décantation, distillation), notion de base du collège.
+- **Où** : Expérimenter → Chimie → Solutions et conditions → 🔻 Séparer un mélange. Six missions : sel et sable, eau et huile, eau salée, fer + sable + sel, eau boueuse, tout séparer.
+- **Moteur** : `_source/engines/separation.js` (calcul pur). Chaque opération agit par une seule propriété ; les masses sont conservées corps par corps (test sur 1 200 suites d'opérations tirées au hasard) ; une opération inutile est refusée avec sa raison. Progression : clé `cq:sep`, comprise dans la sauvegarde « Mon laboratoire ».
+- **Sources** : solubilité de NaCl et densités (CRC Handbook) ; sable de 63 µm à 2 mm, argile sous 2 µm (ISO 14688-1) ; rétention de 11 µm du papier Whatman n° 1 (fabricant) ; huile d'arachide 0,914 à 0,917 (règlement canadien B.09.007). Les masses de départ sont des choix pédagogiques.
+- **Limites déclarées à l'écran** : modèle idéal, sans perte ni colmatage ; résidu rincé et séché. Pas de chromatographie, ni de mélange eau-éthanol (il faudrait des données d'équilibre liquide-vapeur sourcées).
+- Passeport : nouvel exploit « Séparer un mélange » (1, 3, puis les 6 mélanges). Réglage de l'enseignant : hypothèse exigible avant l'opération clé de chaque mission.
+- Textes arabes à faire relire, comme les précédents.
+- Cache : `chemistry-quest-v211`.
+
 ## Version stable 0.99.37 (29 décembre 2026)
 
 Deux acquis de Mathematics Quest repris ici, à la demande de Kotchami Ogougbe (mettre les trois produits au même niveau) :
