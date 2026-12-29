@@ -83,6 +83,12 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.49 — étape 2 de l'audit : Explorer dans l'ordre de l'action (publiée le 29 déc. 2026)
+
+- Carte de l'élément, compteurs et commandes (+ Proton, −, neutrons, électrons) passés à `AtomView` (prop `actions`), rendus juste après le dessin, dans l'ordre réel de la page (lecteur d'écran et clavier suivent l'ordre visible). Le curseur « Aller à l'élément » reste hors de l'atome (pas recréé pendant le glissement). `FOCUS_NEXT` rend le focus au bouton après la recréation de l'atome (clé `Z`).
+- Volet `details.cq-disp` « Affichage » replié par défaut (parties visibles, palettes, ligne d'animation) ; état gardé d'un élément à l'autre (`DISP_OPEN`). Bouton « ▦ Tableau périodique » à côté de « Découvrir au hasard » (Explorer).
+- Mesures : « + Proton » à 1 094 px sur téléphone 390 × 844 (2e écran, juste sous l'atome ; 4 110 px environ en 0.99.47), à 1 118 px sur ordinateur (1 603 px avant). Contrôles ajoutés à `qa/outils.mjs`.
+
 ## Version stable 0.99.48 — étape 1 de l'audit « Design, Élégance & Expérience 001 » : menu « Outils » (publiée le 29 déc. 2026)
 
 - Téléphone (≤ 640 px) : la barre de 8 outils est remplacée par « Installer » + un bouton « Outils » qui ouvre un volet groupé (Mon espace : Mon labo, Passeport, Profil ; En classe : Séquence, Affichage classe ; Réglages : Son, thème ; Diffuser : Partager, Installer). Grand écran : la barre complète reste, avec des séparateurs de groupes, Son en fin de rangée. Aucune fonction retirée.

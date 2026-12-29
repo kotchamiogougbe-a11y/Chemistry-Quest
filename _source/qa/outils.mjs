@@ -48,6 +48,15 @@ async function run(browser, base, [lang, theme, w, h]) {
     ok((await p.evaluate(() => document.documentElement.classList.contains("cq-class"))) !== c0, "Outils → affichage classe : il s'active");
     await p.click(".cq-class-exit"); await p.waitForTimeout(300);
   }
+  // Explorer dans l'ordre de l'action (étape 2) : + Proton sous l'atome, tableau périodique d'un geste, réglages repliés, focus gardé
+  const y = await p.evaluate(() => { const g = (s) => { const e = document.querySelector(s); return e ? e.getBoundingClientRect().top + scrollY : 1e9; };
+    return { gold: g("[data-refocus=gold]"), svgBottom: (() => { const s = document.querySelector(".cq-stage > svg"); return s ? s.getBoundingClientRect().bottom + scrollY : 0; })(), disp: !!document.querySelector(".cq-disp:not([open])") }; });
+  ok(y.gold > y.svgBottom && y.gold < 1.5 * h, `« + Proton » juste sous l'atome (à ${Math.round(y.gold)} px, écran de ${h})`);
+  ok(y.disp, "réglages d'affichage repliés par défaut");
+  await p.click("[data-cq-totable]"); await p.waitForTimeout(1300);
+  ok(Math.abs(await p.evaluate(() => document.querySelector(".cq-map").getBoundingClientRect().top)) < 40, "« Tableau périodique » amène au tableau en un geste");
+  await p.evaluate(() => scrollTo(0, 0)); await p.focus("[data-refocus=gold]"); const z0 = await p.textContent(".cq-z-num"); await p.keyboard.press("Enter"); await p.waitForTimeout(400);
+  ok((await p.textContent(".cq-z-num")) !== z0 && (await p.evaluate(() => document.activeElement?.getAttribute("data-refocus"))) === "gold", "Entrée sur « + Proton » : élément suivant, le focus reste sur le bouton");
   for (const [id, term] of Object.entries(SEARCH[lang])) {
     await p.keyboard.press("Control+k"); await p.waitForTimeout(350); await p.keyboard.type(term); await p.waitForTimeout(450);
     const found = await p.evaluate((id) => !!document.querySelector(`[role=dialog] [data-tool="${id}"], [role=dialog] [data-ks-tool="${id}"]`), id);

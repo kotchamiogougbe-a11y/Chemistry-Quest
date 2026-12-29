@@ -1134,7 +1134,14 @@ const PAL_TXT = {
   ar: { lab: "الألوان", classic: "الأصلية", cvd: "عمى الألوان", contrast: "تباين عالٍ",
     cvdNote: "لوحة مختارة لتبقى مميَّزة في الأشكال الرئيسية الثلاثة لعمى الألوان. جرى التحقق منها بالمحاكاة (نموذج ماتشادو وزملائه، 2009)؛ ولم تُجرَّب بعد مع تلاميذ مصابين بعمى الألوان." },
 };
-function AtomView({ Z, neutrons, charge = 0, color, lang, onNav }) {
+// Explorer : volet « Affichage » (réglages de l'atome, repliés par défaut ; état gardé d'un élément à l'autre) et accès direct au tableau
+const DISP_OPEN = { v: false };
+const EXV_TXT = { fr: { disp: "Affichage : parties visibles, couleurs, animation", table: "Tableau périodique" },
+  en: { disp: "Display: visible parts, colours, animation", table: "Periodic table" },
+  ar: { disp: "العرض: الأجزاء الظاهرة، الألوان، الحركة", table: "الجدول الدوري" } };
+const FOCUS_NEXT = { k: null };   // commande à refocaliser après la recréation de l'atome (+ Proton, −)
+function AtomView({ Z, neutrons, charge = 0, color, lang, onNav, actions }) {
+  useEffect(() => { const k = FOCUS_NEXT.k; FOCUS_NEXT.k = null; if (!k) return; const el = document.querySelector(`[data-refocus="${k}"]`); if (el && !el.disabled) { try { el.focus({ preventScroll: true }); } catch (e) {} } }, []);
   const L = I18N[lang];
   const protons = Z;
   const [target, setTarget] = useState("orbits"); // 'orbits' | 'nucleus'
@@ -1871,6 +1878,9 @@ function AtomView({ Z, neutrons, charge = 0, color, lang, onNav }) {
         </g>
       </svg>
       <div className="cq-nrg-pop" ref={nrgRef} aria-live="polite" dir="ltr" />
+      {actions}
+      <details className="cq-disp" open={DISP_OPEN.v} onToggle={(e) => { DISP_OPEN.v = e.currentTarget.open; }}>
+        <summary>⚙ {(EXV_TXT[lang] || EXV_TXT.fr).disp}</summary>
       {(() => {   // parties affichables pour ce modèle
         const hasNucM = model !== "thomson" && model !== "orbital", hasOrb = orbits.some((o) => o.path);
         const ks = [...(hasNucM ? (neutrons > 0 ? ["p", "n"] : ["p"]) : []), ...(model !== "orbital" && totalE > 0 ? ["e"] : []), ...(hasOrb ? ["o"] : []), ...(model === "quantum" || model === "orbital" ? ["c"] : [])];
@@ -1891,6 +1901,31 @@ function AtomView({ Z, neutrons, charge = 0, color, lang, onNav }) {
           <span className="cq-pal-sw" aria-hidden="true">{[ATOM_PALETTES[k].p.m, ATOM_PALETTES[k].n.m, ATOM_PALETTES[k].sub[0], ATOM_PALETTES[k].sub[1]].map((c, i) => <i key={i} style={{ background: c }} />)}</span>{PT2[k]}</button>)}
       </div>
       {palK === "cvd" && <p className="cq-real-note">{PT2.cvdNote}</p>}
+      <div className="cq-anim-row">
+        <button type="button" className="cq-anim-btn" aria-pressed={speed === 0}
+                aria-label={speed === 0 ? L.play : L.pause}
+                onClick={() => { const v2 = speed === 0 ? 1 : 0; LAST_MODEL.speed = v2; setSpeed(v2); view.current.touched = performance.now(); }}>
+          {speed === 0 ? "▶" : "❚❚"}
+        </button>
+        <label className="cq-speed">
+          <span>{L.speedLab}</span>
+          <input type="range" min="0" max="3" step="0.25" value={speed} aria-label={L.speedLab}
+                 onChange={(e) => { const v2 = parseFloat(e.target.value); LAST_MODEL.speed = v2; setSpeed(v2); view.current.touched = performance.now(); }} />
+          <b dir="ltr">{speed === 0 ? "0" : `×${speed}`}</b>
+        </label>
+        {model !== "thomson" && model !== "orbital" && (
+          <button type="button" className={"cq-anim-btn cq-real-btn" + (realScale ? " on" : "")} aria-pressed={realScale}
+                  onClick={() => { setRealScale((x) => !x); view.current.touched = performance.now(); }}>
+            {L.realScale}
+          </button>
+        )}
+        <button type="button" className="cq-anim-btn" onClick={() => exportAtomImage(svgRef.current, `${NM(Z, lang)} · ${L[MODEL_KEYS[model][0]]}`, lang)}
+                aria-label={L.saveImg}>
+          {L.saveImg}
+        </button>
+      </div>
+      {realScale && model !== "thomson" && model !== "orbital" && <p className="cq-real-note">{L.realNote}</p>}
+      </details>
       {(() => {   // fiche de la particule choisie
         const hasNucM = model !== "thomson" && model !== "orbital";
         const ks = [...(hasNucM && lay.p ? ["p"] : []), ...(hasNucM && lay.n && neutrons > 0 ? ["n"] : []), ...(model !== "orbital" && lay.e && totalE > 0 ? ["e"] : [])];
@@ -1984,30 +2019,6 @@ function AtomView({ Z, neutrons, charge = 0, color, lang, onNav }) {
         {mcOpen && <ModelCompare subs={subs} totalE={totalE} Z={Z} protons={protons} neutrons={neutrons} PAL={PAL} lang={lang} L={L} model={model} />}
       </details>
 
-      <div className="cq-anim-row">
-        <button type="button" className="cq-anim-btn" aria-pressed={speed === 0}
-                aria-label={speed === 0 ? L.play : L.pause}
-                onClick={() => { const v2 = speed === 0 ? 1 : 0; LAST_MODEL.speed = v2; setSpeed(v2); view.current.touched = performance.now(); }}>
-          {speed === 0 ? "▶" : "❚❚"}
-        </button>
-        <label className="cq-speed">
-          <span>{L.speedLab}</span>
-          <input type="range" min="0" max="3" step="0.25" value={speed} aria-label={L.speedLab}
-                 onChange={(e) => { const v2 = parseFloat(e.target.value); LAST_MODEL.speed = v2; setSpeed(v2); view.current.touched = performance.now(); }} />
-          <b dir="ltr">{speed === 0 ? "0" : `×${speed}`}</b>
-        </label>
-        {model !== "thomson" && model !== "orbital" && (
-          <button type="button" className={"cq-anim-btn cq-real-btn" + (realScale ? " on" : "")} aria-pressed={realScale}
-                  onClick={() => { setRealScale((x) => !x); view.current.touched = performance.now(); }}>
-            {L.realScale}
-          </button>
-        )}
-        <button type="button" className="cq-anim-btn" onClick={() => exportAtomImage(svgRef.current, `${NM(Z, lang)} · ${L[MODEL_KEYS[model][0]]}`, lang)}
-                aria-label={L.saveImg}>
-          {L.saveImg}
-        </button>
-      </div>
-      {realScale && model !== "thomson" && model !== "orbital" && <p className="cq-real-note">{L.realNote}</p>}
 
       <div className="cq-atom-controls">
         {rotChoice && <div className="cq-rot-grp" role="group" aria-label={L.rotate}>
@@ -4115,9 +4126,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "221";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "222";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.48";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.49";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -14217,6 +14228,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.49", { fr: "Explorer suit l'ordre de l'action : sous l'atome viennent tout de suite son nom, ses compteurs et les boutons « + Proton », neutrons et électrons. Un bouton « Tableau périodique » y mène d'un geste. Les réglages de l'atome (parties visibles, couleurs dont daltonisme et contraste élevé, vitesse, vraie échelle, image) sont rangés dans un volet « Affichage » qui s'ouvre d'un toucher et reste ouvert d'un élément à l'autre. Rien n'a été retiré.",
+    en: "Explore follows the order of action: right under the atom come its name, its counters and the “+ Proton”, neutron and electron buttons. A “Periodic table” button takes you there in one tap. The atom settings (visible parts, colours including colour-blind and high contrast, speed, true scale, image) are gathered in a “Display” panel that opens with one tap and stays open from one element to the next. Nothing has been removed.",
+    ar: "صار «استكشاف» يتبع ترتيب العمل: تحت الذرّة مباشرةً اسمها وعدّاداتها وأزرار «+ بروتون» والنيوترونات والإلكترونات. وزرّ «الجدول الدوري» يوصل إليه بلمسة واحدة. وجُمعت إعدادات الذرّة (الأجزاء الظاهرة، الألوان ومنها عمى الألوان والتباين العالي، السرعة، المقياس الحقيقي، الصورة) في لوحة «العرض» تُفتح بلمسة وتبقى مفتوحة من عنصر إلى آخر. لم يُحذف شيء." }],
   ["0.99.48", { fr: "Sur téléphone, l'écran d'accueil va droit à la chimie : les outils (Mon labo, Passeport, Profil, Séquence, Affichage classe, Son, thème, Partager) sont rangés dans un seul bouton « Outils », par groupes : Mon espace, En classe, Réglages, Diffuser. Aucun outil n'a disparu, et l'atome apparaît dès le premier écran. Sur ordinateur, la barre reste visible, rangée par groupes. La recherche trouve aussi le son, l'affichage classe et l'installation, et ses mots-clés arabes sont plus complets.",
     en: "On a phone, the home screen goes straight to chemistry: the tools (My lab, Passport, Profile, Sequence, Classroom display, Sound, theme, Share) are gathered under a single “Tools” button, in groups: My space, In class, Settings, Share. No tool has gone, and the atom appears on the very first screen. On a computer, the bar stays visible, arranged in groups. Search also finds sound, classroom display and installation, and its Arabic keywords are more complete.",
     ar: "على الهاتف، تبدأ الشاشة الرئيسية بالكيمياء مباشرة: جُمعت الأدوات (مختبري، جواز السفر، الملف، التسلسل، عرض القسم، الصوت، السمة، المشاركة) في زرّ واحد «الأدوات»، ضمن مجموعات: فضائي، في القسم، الإعدادات، النشر. لم تختفِ أيّ أداة، وتظهر الذرّة من الشاشة الأولى. وعلى الحاسوب يبقى الشريط ظاهرًا، مرتَّبًا في مجموعات. ويجد البحث أيضًا الصوت وعرض القسم والتثبيت، وصارت كلماته المفتاحية بالعربية أكمل." }],
@@ -20543,7 +20557,9 @@ export default function ChemistryQuest() {
         else if (r < 0.7) go({ space: "mol", mol: ids[Math.floor(Math.random() * ids.length)] });
         else if (r < 0.9) { const zz = 1 + Math.floor(Math.random() * 83), ks = Object.keys(NATURAL_ABUND[zz] || {}); go({ space: "nuc", nuc: [zz, ks.length ? +ks[Math.floor(Math.random() * ks.length)] - zz : zz] }); }
         else go({ space: "labo", lab: { which: Math.random() < 0.5 ? "chem" : "nuc", tab: ["fusion", "fission", "chain", "decay"][Math.floor(Math.random() * 4)] } });
-      }}>🎲 {L.rndBtn}</button></div>
+      }}>🎲 {L.rndBtn}</button>
+        {mode === "explore" && <button type="button" className="cq-link-chip" data-cq-totable onClick={() => scrollTo(".cq-map", "start")}>▦ {(EXV_TXT[lang] || EXV_TXT.fr).table}</button>}
+      </div>
       {(mode === "mol" || mode === "nuc") && (
         <div className="cq-subnav" role="tablist" aria-label={L.spBuild}>
           <button type="button" role="tab" aria-selected={mode === "nuc"} className={"cq-lab-tab" + (mode === "nuc" ? " on" : "")}
@@ -20655,26 +20671,71 @@ export default function ChemistryQuest() {
       <div className="cq-left">
       {/* SCÈNE PRINCIPALE */}
       <div className="cq-stage">
-        <AtomView key={Z} Z={Z} neutrons={neutrons} charge={charge} color={color} lang={lang} onNav={go} />
+        {/* l'atome, puis tout de suite ce qu'on en fait : identité, compteurs, commandes (ordre réel de la page = ordre de lecture) */}
+        <AtomView key={Z} Z={Z} neutrons={neutrons} charge={charge} color={color} lang={lang} onNav={go} actions={<>
+          <div className="cq-id" style={{ "--cc": color , "--cc-t": thc(color)}}>
+            <div className="cq-id-sym" dir="ltr">{sym}{charge !== 0 && <sup className="cq-id-charge">{chargeStr(charge)}</sup>}</div>
+            <div className="cq-id-main">
+              <div className="cq-id-name">{dispName}</div>
+              <span className="cq-badge">{catL(cat)}</span>
+            </div>
+            <div className="cq-id-z">
+              <span className="cq-z-num">{Z}</span>
+              <span className="cq-z-lab">{L.atomicNumber}</span>
+            </div>
+          </div>
+          <div className="cq-counts">
+            <div className="cq-count"><b style={{ color: thc("#E8C778") }}>{Z}</b> {L.protons}</div>
+            <div className="cq-count"><b style={{ color: thc("#9FB0C8") }}>{neutrons}</b> {L.neutrons}</div>
+            <div className="cq-count"><b style={{ color: thc("#7FD3E8") }}>{electrons}</b> {L.electrons}</div>
+          </div>
+          <div className="cq-controls">
+            <div className="cq-ctrl-line">
+              <button className="cq-btn" data-refocus="minus" onClick={() => { FOCUS_NEXT.k = "minus"; jump(Z - 1); }} disabled={Z <= 1}
+                      aria-label="-1">−</button>
+              <button className="cq-btn cq-btn-gold" data-refocus="gold" onClick={() => { FOCUS_NEXT.k = "gold"; jump(Z + 1); }}
+                      disabled={Z >= 118}>+ {L.proton}</button>
+              <button className="cq-btn" data-refocus="plus" onClick={() => { FOCUS_NEXT.k = "plus"; jump(Z + 1); }} disabled={Z >= 118}
+                      aria-label="+1">+</button>
+            </div>
 
-        <div className="cq-id" style={{ "--cc": color , "--cc-t": thc(color)}}>
-          <div className="cq-id-sym" dir="ltr">{sym}{charge !== 0 && <sup className="cq-id-charge">{chargeStr(charge)}</sup>}</div>
-          <div className="cq-id-main">
-            <div className="cq-id-name">{dispName}</div>
-            <span className="cq-badge">{catL(cat)}</span>
+            <div className="cq-ctrl-line cq-ctrl-neutron">
+              <span className="cq-ctrl-lab">{L.neutronsLab}</span>
+              <button className="cq-btn cq-btn-sm" onClick={() => setNeutrons((n) => Math.max(0, n - 1))}
+                      aria-label="-1">−</button>
+              <span className="cq-neutron-val">{neutrons}</span>
+              <button className="cq-btn cq-btn-sm" onClick={() => setNeutrons((n) => n + 1)}
+                      aria-label="+1">+</button>
+              {isIsotope && (
+                <button className="cq-reset" onClick={() => setNeutrons(typicalN)}>{L.reset}</button>
+              )}
+            </div>
+
+            <div className="cq-ctrl-line cq-ctrl-neutron cq-ctrl-electron">
+              <span className="cq-ctrl-lab">{L.electronsLab}</span>
+              <button className="cq-btn cq-btn-sm" onClick={() => changeCharge(1)}
+                      disabled={charge >= bounds.max} aria-label={L.removeE}>−</button>
+              <span className="cq-neutron-val">{electrons}</span>
+              <button className="cq-btn cq-btn-sm" onClick={() => changeCharge(-1)}
+                      disabled={charge <= bounds.min} aria-label={L.addE}>+</button>
+              {charge !== 0 && (
+                <button className="cq-reset" onClick={() => setIon({ z: Z, q: 0 })}>{L.neutralBtn}</button>
+              )}
+            </div>
+
           </div>
-          <div className="cq-id-z">
-            <span className="cq-z-num">{Z}</span>
-            <span className="cq-z-lab">{L.atomicNumber}</span>
-          </div>
-        </div>
+        </>} />
       </div>
 
-      {/* COMPTEURS */}
-      <div className="cq-counts">
-        <div className="cq-count"><b style={{ color: thc("#E8C778") }}>{Z}</b> {L.protons}</div>
-        <div className="cq-count"><b style={{ color: thc("#9FB0C8") }}>{neutrons}</b> {L.neutrons}</div>
-        <div className="cq-count"><b style={{ color: thc("#7FD3E8") }}>{electrons}</b> {L.electrons}</div>
+      {/* ALLER À L'ÉLÉMENT (hors de l'atome, pour que le curseur ne soit pas recréé pendant le glissement) */}
+      <div className="cq-controls cq-controls-goto">
+        <label className="cq-slider-wrap">
+          <span className="cq-ctrl-lab">{L.goTo}</span>
+          <input type="range" min="1" max="118" value={Z}
+                 onChange={(e) => jump(parseInt(e.target.value, 10))}
+                 className="cq-slider" aria-label={L.goTo} />
+          <span className="cq-mono cq-slider-z">Z {Z}</span>
+        </label>
       </div>
       </div>
 
@@ -20853,49 +20914,6 @@ export default function ChemistryQuest() {
         );
       })()}
 
-      {/* COMMANDES */}
-      <div className="cq-controls">
-        <div className="cq-ctrl-line">
-          <button className="cq-btn" onClick={() => jump(Z - 1)} disabled={Z <= 1}
-                  aria-label="-1">−</button>
-          <button className="cq-btn cq-btn-gold" onClick={() => jump(Z + 1)}
-                  disabled={Z >= 118}>+ {L.proton}</button>
-          <button className="cq-btn" onClick={() => jump(Z + 1)} disabled={Z >= 118}
-                  aria-label="+1">+</button>
-        </div>
-
-        <div className="cq-ctrl-line cq-ctrl-neutron">
-          <span className="cq-ctrl-lab">{L.neutronsLab}</span>
-          <button className="cq-btn cq-btn-sm" onClick={() => setNeutrons((n) => Math.max(0, n - 1))}
-                  aria-label="-1">−</button>
-          <span className="cq-neutron-val">{neutrons}</span>
-          <button className="cq-btn cq-btn-sm" onClick={() => setNeutrons((n) => n + 1)}
-                  aria-label="+1">+</button>
-          {isIsotope && (
-            <button className="cq-reset" onClick={() => setNeutrons(typicalN)}>{L.reset}</button>
-          )}
-        </div>
-
-        <div className="cq-ctrl-line cq-ctrl-neutron cq-ctrl-electron">
-          <span className="cq-ctrl-lab">{L.electronsLab}</span>
-          <button className="cq-btn cq-btn-sm" onClick={() => changeCharge(1)}
-                  disabled={charge >= bounds.max} aria-label={L.removeE}>−</button>
-          <span className="cq-neutron-val">{electrons}</span>
-          <button className="cq-btn cq-btn-sm" onClick={() => changeCharge(-1)}
-                  disabled={charge <= bounds.min} aria-label={L.addE}>+</button>
-          {charge !== 0 && (
-            <button className="cq-reset" onClick={() => setIon({ z: Z, q: 0 })}>{L.neutralBtn}</button>
-          )}
-        </div>
-
-        <label className="cq-slider-wrap">
-          <span className="cq-ctrl-lab">{L.goTo}</span>
-          <input type="range" min="1" max="118" value={Z}
-                 onChange={(e) => jump(parseInt(e.target.value, 10))}
-                 className="cq-slider" aria-label={L.goTo} />
-          <span className="cq-mono cq-slider-z">Z {Z}</span>
-        </label>
-      </div>
       </div>
       </div>
 
@@ -21993,6 +22011,16 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-au-sw.on b{background:#E8C778;color:#1b1f2e;}
 .cq-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin:2px 2px 12px;position:relative;z-index:2;}
 
+
+/* Explorer : volet « Affichage » */
+.cq-disp{margin:10px 0 4px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:12px;padding:0 12px;}
+.cq-disp>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--gold-bright,#e9c46a);list-style:none;}
+.cq-disp>summary::-webkit-details-marker{display:none;}
+.cq-disp>summary::after{content:"▸";margin-inline-start:auto;}
+.cq-disp[open]>summary::after{content:"▾";}
+.cq-disp[open]{padding-bottom:10px;}
+.cq-stage .cq-controls{margin-top:12px;}
+.cq-controls-goto{margin-top:12px;}
 /* Barre d'outils : complète (groupée) sur grand écran, « Outils » sur téléphone */
 .cq-act-sep{width:1px;align-self:stretch;margin:4px 2px;background:var(--line,rgba(255,255,255,.14));}
 .cq-actions-compact{display:none;}
