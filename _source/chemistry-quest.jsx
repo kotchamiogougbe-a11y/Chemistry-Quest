@@ -2618,7 +2618,7 @@ const I18N = {
     ruHypQ:"On envoie des particules alpha (rapides, lourdes, positives) sur une très fine feuille d'or. Si le modèle de Thomson est juste, que vont-elles faire ?",
     ruH_straight:"Presque toutes traversent tout droit", ruH_few:"La plupart traversent, quelques-unes rebondissent", ruH_many:"Beaucoup rebondissent",
     ruThom:"Atome de Thomson", ruRuth:"Atome de Rutherford", ruShoot:"Envoyer des particules alpha",
-    ruScaleT:"Charge positive répartie dans tout l'atome", ruScaleR:"Noyau et forces agrandis 200 fois pour être visibles",
+    ruScaleT:"Charge positive répartie dans tout l'atome", ruScaleR:"Noyau et forces agrandis 200 fois",
     ruFoil:"Feuille de métal", ruE:"Énergie des particules alpha", ruBeam:"Largeur du faisceau (vise le centre !)", ruThick:"Épaisseur de la feuille",
     ruHintT:"Dans ce modèle, la charge positive est diluée : aucune force n'est assez intense pour renvoyer une particule alpha. Elles sont à peine déviées.",
     ruHintR:"Toute la charge positive est concentrée dans un noyau minuscule : une particule qui passe très près est violemment repoussée. Une particule alpha lancée droit sur le noyau s'en approche à {d} fm (10⁻¹⁵ m) avant de rebrousser chemin.",
@@ -4112,9 +4112,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "216";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "217";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.43";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.44";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -7312,7 +7312,7 @@ function EzKinetics({ X, lang }) {
   const now = v(S, mode), cl = lang === "fr" ? " :" : ":";
   return (<>
     <p className="cq-lab-intro">{X.mIntro}</p>
-    <svg viewBox="-26 0 366 150"className="cq-rx-svg" role="img" aria-label={X.v} dir="ltr">
+    <svg viewBox="-34 0 374 150"className="cq-rx-svg" role="img" aria-label={X.v} dir="ltr">
       <line x1="34" y1="130" x2="328" y2="130" stroke="#ffffff40" /><line x1="34" y1="12" x2="34" y2="130" stroke="#ffffff40" />
       <line x1="34" x2="328" y1={ys(Vmax)} y2={ys(Vmax)} stroke="#E8C77888" strokeDasharray="4 3" /><text x="326" y={ys(Vmax) - 3} textAnchor="end" fontSize="8.5" fill="#E8C778">{X.vmax}</text>
       <line x1="34" x2={xs(Km)} y1={ys(Vmax / 2)} y2={ys(Vmax / 2)} stroke="#ff9b4a88" strokeDasharray="3 3" /><line x1={xs(Km)} x2={xs(Km)} y1={ys(Vmax / 2)} y2="130" stroke="#ff9b4a88" strokeDasharray="3 3" />
@@ -11036,7 +11036,7 @@ function ForcesLab({ L, lang, init }) {
         </svg>
         <p className="cq-nz-txt">{ice ? T.iceTxtS : T.iceTxtL}</p>
         <div className="cq-so-row">
-          <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={T.sub9} dir="ltr">
+          <svg viewBox="0 0 352 150" className="cq-rx-svg" role="img" aria-label={T.sub9} dir="ltr">
             <rect x="60" y="40" width="220" height="104" fill="#6FD3E822" /><path d="M58 20 V146 H282 V20" fill="none" stroke="#cfd8ea" strokeWidth="3" />
             <line x1="60" x2="280" y1="40" y2="40" stroke="#6FD3E8" />
             {wi ? <rect x="130" y="104" width="80" height="38" fill="#e8f6ff" opacity=".9" rx="4" /> : <rect x="140" y={40 - 60 * 0.083} width="60" height="60" fill="#e8f6ff" opacity=".85" rx="4" />}
@@ -11966,7 +11966,7 @@ function LpNerve({ lang }) {
       {[50, 0, -50, -100].map((v) => <text key={v} x="34" y={Y(v) + 3} textAnchor="end" fontSize="8.5" fill="#8d9bb8">{v}</text>)}
       <text x="44" y="12" fontSize="8.5" fill="#8d9bb8">mV</text>
       {[0, 1, 2, 3, 4, 5, 6].map((t) => <text key={t} x={X(t)} y="168" textAnchor="middle" fontSize="8.5" fill="#8d9bb8">{t}</text>)}
-      <text x="330" y="158" textAnchor="end" fontSize="8.5" fill="#8d9bb8">{T.time}</text>
+      <text x="330" y="144" textAnchor="end" fontSize="8.5" fill="#8d9bb8">{T.time}</text>
       <line x1="40" y1={Y(Vrest)} x2="330" y2={Y(Vrest)} stroke="#6FD3E855" />
       {shown.length > 1 && <polyline points={shown.map(([t, v]) => `${X(t)},${Y(v)}`).join(" ")} fill="none" stroke="#E8C778" strokeWidth="2.2" />}
       {tm >= 0 && <circle cx={X(Math.min(tm, 6))} cy={Y(Vnow)} r="4" fill="#fff" />}
@@ -12873,13 +12873,13 @@ function IsoCisTrans({ T, lang }) {
     </svg>
     <div className="cq-rx-row cq-wi-btns">{[["d", T.dbl], ["s", T.single]].map(([v, l]) => <button key={v} type="button" className={"cq-orb-btn" + (bond === v ? " on" : "")} aria-pressed={bond === v} onClick={() => setBond(v)}>{l}</button>)}</div>
     <label className="cq-po-rot"><span>{T.rot}</span><input type="range" min="0" max="180" value={ang} onChange={(e) => setAng(+e.target.value)} aria-label={T.rot} /><b dir="ltr">{ang}°</b></label>
-    <svg viewBox="0 0 340 170" className="cq-rx-svg" role="img" aria-label="E(θ)" dir="ltr">
+    <svg viewBox="-8 0 348 170" className="cq-rx-svg" role="img" aria-label="E(θ)" dir="ltr">
       <line x1="30" y1="150" x2="330" y2="150" stroke="#ffffff40" /><line x1="30" y1="150" x2="30" y2="20" stroke="#ffffff40" />
       {[0, 100, 200].map((e) => <text key={e} x="26" y={Y(e) + 3} textAnchor="end" fontSize="8.5" fill="#8d9bb8">{e}</text>)}
       <text x="34" y="18" fontSize="9" fill="#8d9bb8">kJ/mol</text>
       <polyline points={curve} fill="none" stroke={bond === "d" ? "#ff9b6b" : "#5fd39b"} strokeWidth="2" />
       <circle cx={X(ang)} cy={Y(E)} r="5" fill="#fff" />
-      {[0, 60, 90, 120, 180].map((a) => <text key={a} x={X(a)} y="163" textAnchor="middle" fontSize="8.5" fill="#8d9bb8">{a}°</text>)}
+      {[0, 60, 90, 120, 180].map((a) => <text key={a} x={X(a)} y="163" textAnchor={a ? "middle" : "start"} fontSize="8.5" fill="#8d9bb8">{a}°</text>)}
     </svg>
     <p className="cq-nz-txt">{bond === "d" ? T.rotD : T.rotS}</p>
     <ul className="cq-aa-loc">{T.props.map(([a, b]) => <li key={a}><span>{a}</span><b>{b}</b></li>)}</ul>
@@ -14170,6 +14170,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.44", { fr: "Très petits écrans (320 pixels) : les dernières légendes qui se touchaient ou étaient coupées sont replacées, dans les spectres, les diagrammes de phases, les isomères, les enzymes et six autres dessins.",
+    en: "Very small screens (320 pixels): the last captions that touched or were cut off have been moved, in the spectra, the phase diagrams, the isomers, the enzymes and six other drawings.",
+    ar: "الشاشات الصغيرة جدًّا (320 بكسل): نُقلت آخر التسميات التي كانت تتلامس أو تُقطع، في الأطياف ومخطّطات الأطوار والمتماكبات والإنزيمات وستة رسوم أخرى." }],
   ["0.99.43", { fr: "Dessins et graphiques lisibles sur téléphone : leurs textes font maintenant au moins 11 pixels à l'écran, au lieu de 4 à 9 dans la plupart des laboratoires, et les légendes qui se touchaient ou étaient coupées ont été replacées. En arabe, les légendes des graphiques sont du bon côté. Sur grand écran, l'aspect change très peu.",
     en: "Drawings and charts readable on a phone: their texts are now at least 11 pixels high on screen, instead of 4 to 9 in most laboratories, and captions that touched or were cut off have been moved. In Arabic, chart captions are now on the correct side. On a large screen, the look hardly changes.",
     ar: "رسوم ومخطّطات مقروءة على الهاتف: صار حجم نصوصها 11 بكسل على الأقلّ على الشاشة، بدل 4 إلى 9 في أغلب المختبرات، ونُقلت التسميات التي كانت تتلامس أو تُقطع. وفي العربية صارت تسميات المخطّطات في الجهة الصحيحة. ولا يكاد المظهر يتغيّر على الشاشة الكبيرة." }],
@@ -14499,7 +14502,7 @@ function BohrLab({ L, lang }) {
         <svg viewBox="0 0 340 40" className="cq-bc-svg" role="img" aria-label={L.bhObsSpec} dir="ltr">
           <rect x="10" y="6" width="320" height="22" rx="3" fill="#05070f" />
           {BALMER.map(([a, b]) => { const l = BH_LAM(a, b); return <rect key={a} x={lamX(l) - 1.5} y="6" width="3" height="22" fill={lamColor(l)} />; })}
-          {[400, 500, 600, 700].map((l) => <text key={l} x={lamX(l)} y="38" textAnchor="middle" className="cq-bc-t cq-bc-dim">{l} nm</text>)}
+          {[400, 500, 600, 700].map((l) => <text key={l} x={Math.max(32, lamX(l))} y="38" textAnchor="middle" className="cq-bc-t cq-bc-dim">{l} nm</text>)}
         </svg>
         <p className="cq-nz-txt"><b>2. {L.ruStep2}</b> — {L.bhQ}</p>
       </div>
@@ -16412,7 +16415,7 @@ function PhaseLab({ lang }) {
   const [pt, setPt] = useState(null);
   const cur = pt && pt.z === z ? pt : { z, T: Tb ? Tb : d.Tt * 1.1, lp: Math.log10(ATM) };
   const setCur = (o) => setPt({ ...cur, ...o, z });
-  const W = 480, H = 320, x0 = 58, x1 = W - 14, y0 = 14, y1 = H - 42;
+  const W = 480, H = 330, x0 = 58, x1 = W - 14, y0 = 14, y1 = H - 52;
   const X = (t) => x0 + ((t - T0) / (T1 - T0)) * (x1 - x0), Y = (p) => y1 - ((Math.log10(p) - L0) / (L1 - L0)) * (y1 - y0);
   const st = M.state(cur.T, 10 ** cur.lp);
   // régions : grille d'états
@@ -16442,7 +16445,7 @@ function PhaseLab({ lang }) {
           <rect x="0" y="0" width={W} height={H} fill="#0b1430" />
           {cells.map(([i, j, s]) => <rect key={i + "-" + j} x={x0 + i * cw} y={y1 - (j + 1) * ch} width={cw + 0.5} height={ch + 0.5} fill={PH_C[s]} fillOpacity="0.16" />)}
           {Array.from({ length: L1 - L0 + 1 }, (_, k) => L0 + k).filter((e, k, a) => a.length < 10 || k % 2 === 0).map((e) => <g key={"p" + e}><line x1={x0} x2={x1} y1={Y(10 ** e)} y2={Y(10 ** e)} stroke="#ffffff14" />{Tx(x0 - 6, Y(10 ** e) + 4, "10" + String(e).split("").map((c) => (c === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c])).join(""), { a: "end" })}</g>)}
-          {ticksT.map((t) => { const k = tu === "K" ? t : t + 273.15; return k >= T0 && k <= T1 ? <g key={"t" + t}><line y1={y0} y2={y1} x1={X(k)} x2={X(k)} stroke="#ffffff14" />{Tx(X(k), y1 + 18, String(t).replace(".", lang === "en" ? "." : ","))}</g> : null; })}
+          {ticksT.map((t) => { const k = tu === "K" ? t : t + 273.15; return k >= T0 && k <= T1 ? <g key={"t" + t}><line y1={y0} y2={y1} x1={X(k)} x2={X(k)} stroke="#ffffff14" />{Tx(X(k), y1 + 21, String(t).replace(".", lang === "en" ? "." : ","))}</g> : null; })}
           {Tx((x0 + x1) / 2, H - 5, T.T + " (" + (tu === "K" ? "K" : "°C") + ")", { fill: ink, size: 12 })}
           {Tx(x0 + 5, y0 + 16, "Pa", { a: "start", fill: ink })}
           <line x1={x0} x2={x1} y1={Y(ATM)} y2={Y(ATM)} stroke="#ffffff55" strokeDasharray="2 4" />{Tx(x1 - 2, Y(ATM) - 4, T.atm, { a: "end", fill: ink })}
@@ -16450,7 +16453,7 @@ function PhaseLab({ lang }) {
           <polyline points={path(M.pv, d.Tt, d.Tc || T1)} fill="none" stroke="#e6ecf8" strokeWidth="2" strokeDasharray={M.approxV ? "5 4" : undefined} />
           {Tm && d.Pt < ATM && <line x1={fus()} y1={Y(d.Pt)} x2={fus()} y2={Y(ATM)} stroke="#e6ecf8" strokeWidth="2" />}
           <line x1={fus()} y1={Y(Tm && d.Pt < ATM ? ATM : d.Pt)} x2={fus()} y2={Y(10 ** L1)} stroke="#e6ecf8" strokeWidth="1.6" strokeDasharray="5 4" />
-          {Object.entries(cen).map(([s, [a, b, dd]]) => dd >= 2 ? <g key={"c" + s}>{Tx(x0 + (a + 0.5) * cw, y1 - (b + 0.5) * ch + 4, T.st[s], { fill: ink, size: 13, w: 700 })}</g> : null)}
+          {Object.entries(cen).map(([s, [a, b, dd]]) => dd >= 2 ? <g key={"c" + s}>{Tx(Math.max(x0 + 38, x0 + (a + 0.5) * cw), y1 - (b + 0.5) * ch + 4, T.st[s], { fill: ink, size: 13, w: 700 })}</g> : null)}
           {marks.map(([t, p, lab], i) => <g key={"m" + i}><circle cx={X(t)} cy={Y(p)} r="5" fill="#ffffff" stroke="#0b1430" strokeWidth="1.5" /></g>)}
           <circle cx={X(cur.T)} cy={Y(10 ** cur.lp)} r="8" fill={PH_C[st]} stroke="#ffffff" strokeWidth="2.5" />
         </svg>
@@ -16742,12 +16745,12 @@ function HSeries({ lang }) {
     <p className="cq-nz-txt">{Zi === 1 ? T.intro : T.introIon}</p>
     <div className="cq-legend" role="group" aria-label={T.ion}>{[1, 2, 3].map((z) => <button key={z} type="button" className={"cq-leg-item" + (Zi === z ? " on" : "")} aria-pressed={Zi === z} onClick={() => setZi(z)}><bdi dir="ltr">{HS_IONS[z].sym}</bdi>&nbsp;(Z = {z})</button>)}</div>
     {Zi > 1 && <p className="cq-nz-txt">{T.ionNote.replace(/\{z2\}/g, Zi * Zi)}</p>}
-    <svg viewBox="-38 0 398 140" className="cq-hs-svg cq-dark" dir="ltr" role="img" aria-label={T.h}>
+    <svg viewBox="-48 0 408 140" className="cq-hs-svg cq-dark" dir="ltr" role="img" aria-label={T.h}>
       <defs><linearGradient id="cq-hs-vis" x1="0" x2="1">{[380, 440, 490, 530, 580, 620, 700, 750].map((w) => <stop key={w} offset={`${((hsX(w) - hsX(380)) / (hsX(750) - hsX(380))) * 100}%`} stopColor={spcRGB(w)} stopOpacity=".35" />)}</linearGradient></defs>
       <rect x={hsX(lo)} y="8" width={Math.max(0, hsX(380) - hsX(lo))} height="112" fill="#7B61FF" fillOpacity=".08" />
       <rect x={hsX(380)} y="8" width={hsX(750) - hsX(380)} height="112" fill="url(#cq-hs-vis)" />
       <rect x={hsX(750)} y="8" width={Math.max(0, hsX(hi) - hsX(750))} height="112" fill="#FF6B4A" fillOpacity=".06" />
-      <text x={(hsX(lo) + hsX(380)) / 2} y="17" className="cq-hs-reg">{T.uv}</text>
+      <text x={lang === "ar" ? hsX(380) - 6 : (hsX(lo) + hsX(380)) / 2} y="17" className="cq-hs-reg" style={lang === "ar" ? { textAnchor: "end" } : undefined}>{T.uv}</text>
       <text x={(hsX(380) + hsX(750)) / 2} y="17" className="cq-hs-reg">{T.vis}</text>
       {hi > 900 && <text x={(hsX(750) + hsX(hi)) / 2} y="17" className="cq-hs-reg">{T.ir}</text>}
       {HS_SERIES.map((low) => <g key={low} opacity={sel === low ? 1 : 0.45} className="cq-hs-lane" onClick={() => setSel(low)}>
@@ -22277,7 +22280,7 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-ti-base{fill:#9FE6F566;}
 .cq-ti-beaker{fill:none;stroke:#cfd8ea;stroke-width:2;stroke-linecap:round;}
 .cq-ti-meter{fill:#0b1635;stroke:#ffffff2a;}
-.cq-ti-big{font-family:'Space Mono',monospace;font-size:14px;font-weight:700;fill:#f3e3b5;}
+.cq-ti-big{font-family:'Space Mono',monospace;font-size:max(14px,calc(11px*var(--u,1)));font-weight:700;fill:#f3e3b5;}
 .cq-ti-zone{fill:#ffffff12;}
 .cq-ti-drop{fill:#9FE6F5;animation:cqTiDrop .32s ease-in forwards;}
 @keyframes cqTiDrop{from{transform:translateY(0);opacity:1;}to{transform:translateY(22px);opacity:0;}}

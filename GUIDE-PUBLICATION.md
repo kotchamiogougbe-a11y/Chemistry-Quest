@@ -83,6 +83,13 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.44 — dernières légendes à 320 px
+
+- Dix dessins gênés sur très petit écran : légendes déplacées, cadre légèrement élargi ou phrase raccourcie. Aucun calcul, aucune valeur modifiés.
+- **Résultat à 320 px**, français et arabe : 0 texte trop petit, 0 chevauchement. Les 167 missions du Jeu (`essai-textes-jeu.mjs`) et 59 actions lancées dans les laboratoires (`essai-textes-actions.mjs`), à 360 px en français : rien à corriger.
+- Seul signalement restant : les particules animées de la désintégration, qui sortent du cadre exprès.
+- Cache : `chemistry-quest-v217`.
+
 ## Version stable 0.99.43 — textes des dessins lisibles sur téléphone
 
 - **Constat** (94 dessins différents, 131 écrans, 360 px de large) : 82 dessins avaient un texte sous 11 px, jusqu'à 3,6 px ; en arabe, une vingtaine avaient en plus des légendes coupées ou du mauvais côté.
