@@ -309,12 +309,52 @@ export function checkCrystal(ms, ans) {
 
 // ---------- progression, trophées, gemmes, inventaire ----------
 export const gameEmpty = () => ({ v: GAME_VERSION, done: {}, xp: 0, atoms: [], mols: [], crys: [], trophies: [] });
-// lecture sûre d'une sauvegarde (valeur JSON déjà décodée) ; version inconnue ou données abîmées → état vide, jamais d'exception
+// lecture d'une sauvegarde (valeur JSON déjà décodée), sans exception. Version différente de GAME_VERSION ou données abîmées → état vide :
+// c'est gameOpen / gameReadStore qui décident alors de mettre l'original de côté avant toute écriture (engines/safestore.js).
+// Les missions réussies qui n'existent pas (ou plus) dans ce catalogue sont gardées telles quelles dans « keep » : rien n'est perdu à l'écriture.
 export function gameLoad(raw) {
-  const e = gameEmpty(); if (!raw || typeof raw !== "object" || raw.v !== GAME_VERSION) return e;
-  const done = {}; if (raw.done && typeof raw.done === "object") for (const [id, d] of Object.entries(raw.done)) if (missionById(id) && d && typeof d === "object") done[id] = { hints: d.hints | 0, tries: d.tries | 0, at: typeof d.at === "string" ? d.at : "" };
+  const e = gameEmpty(); if (!raw || typeof raw !== "object" || Array.isArray(raw) || raw.v !== GAME_VERSION) return e;
+  const done = {}, keepDone = {}, isEntry = (d) => d && typeof d === "object" && !Array.isArray(d);
+  const kd = raw.keep && isEntry(raw.keep) && isEntry(raw.keep.done) ? raw.keep.done : {};
+  for (const [id, d] of Object.entries(kd)) if (isEntry(d) && !missionById(id)) keepDone[id] = d;
+  if (isEntry(raw.done)) for (const [id, d] of Object.entries(raw.done)) {
+    if (!isEntry(d)) continue;
+    if (missionById(id)) done[id] = { hints: d.hints | 0, tries: d.tries | 0, at: typeof d.at === "string" ? d.at : "" };
+    else keepDone[id] = d;
+  }
+  for (const [id, d] of Object.entries(kd)) if (isEntry(d) && missionById(id) && !done[id]) done[id] = { hints: d.hints | 0, tries: d.tries | 0, at: typeof d.at === "string" ? d.at : "" };
   const strs = (x, ok) => (Array.isArray(x) ? [...new Set(x.filter((s) => typeof s === "string" && ok(s)))] : []);
-  return { v: GAME_VERSION, done, xp: xpFor(done), atoms: strs(raw.atoms, (s) => !!MVAL[s] || ["Na", "Si", "Fe", "Cu", "Mg", "Cs", "Cl", "Zn", "S", "Ca", "F", "H", "C", "N", "O", "Al", "Ag"].includes(s)), mols: strs(raw.mols, (s) => !!MOLLIB[s]), crys: strs(raw.crys, (s) => !!STRUCTS[s]), trophies: trophiesFor(done) };
+  return { v: GAME_VERSION, done, xp: xpFor(done), atoms: strs(raw.atoms, (s) => !!MVAL[s] || ["Na", "Si", "Fe", "Cu", "Mg", "Cs", "Cl", "Zn", "S", "Ca", "F", "H", "C", "N", "O", "Al", "Ag"].includes(s)), mols: strs(raw.mols, (s) => !!MOLLIB[s]), crys: strs(raw.crys, (s) => !!STRUCTS[s]), trophies: trophiesFor(done), ...(Object.keys(keepDone).length ? { keep: { done: keepDone } } : {}) };
+}
+/* Ouverture d'une sauvegarde à partir du texte enregistré. Renvoie { state, status, version } :
+   "none" (rien), "ok", "corrupt" (texte illisible ou pas un objet), "unknown" (version absente ou inconnue),
+   "future" (version plus récente que cette application), "partial" (version connue, mais des données ont dû être écartées).
+   Pour tout statut autre que "none" et "ok", l'original doit être mis de côté avant d'écrire (voir gameReadStore). */
+export function gameOpen(text) {
+  if (text === null || text === undefined || text === "") return { state: gameEmpty(), status: "none", version: null };
+  let raw; try { raw = JSON.parse(text); } catch (e) { return { state: gameEmpty(), status: "corrupt", version: null }; }
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) return { state: gameEmpty(), status: "corrupt", version: null };
+  const v = raw.v;
+  if (typeof v !== "number" || !Number.isInteger(v) || v < 1) return { state: gameEmpty(), status: "unknown", version: v === undefined ? null : v };
+  if (v > GAME_VERSION) return { state: gameEmpty(), status: "future", version: v };
+  if (v !== GAME_VERSION) return { state: gameEmpty(), status: "unknown", version: v };
+  const st = gameLoad(raw);
+  // a-t-on dû écarter quelque chose ? (entrées abîmées, atomes, molécules ou cristaux inconnus ; l'XP et les trophées sont recalculés, pas écartés)
+  const isEntry = (d) => d && typeof d === "object" && !Array.isArray(d);
+  const badDone = isEntry(raw.done) ? Object.values(raw.done).some((d) => !isEntry(d)) : raw.done !== undefined;
+  const lost = (x, kept) => (Array.isArray(x) ? new Set(x.filter((s) => typeof s === "string")).size + x.filter((s) => typeof s !== "string").length > kept.length : x !== undefined);
+  const partial = badDone || lost(raw.atoms, st.atoms) || lost(raw.mols, st.mols) || lost(raw.crys, st.crys);
+  return { state: st, status: partial ? "partial" : "ok", version: v };
+}
+/* Lecture dans un stockage (localStorage) : { state, status, version, kept, safe }. Si la sauvegarde n'est pas lisible
+   telle quelle, une copie exacte est gardée (kept = sa clé). safe = false si cette copie a échoué : il ne faut alors
+   rien écrire par-dessus la sauvegarde d'origine. */
+export function gameReadStore(storage, quarantine, now = new Date()) {
+  let text = null; try { text = storage.getItem(GAME_KEY); } catch (e) { return { state: gameEmpty(), status: "unavailable", version: null, kept: null, safe: false }; }
+  const r = gameOpen(text);
+  if (r.status === "none" || r.status === "ok") return { ...r, kept: null, safe: true };
+  const kept = quarantine(storage, GAME_KEY, text, now);
+  return { ...r, kept, safe: !!kept };
 }
 // XP recalculée à partir des missions réussies : la valeur enregistrée ne peut pas être gonflée à la main
 export const xpFor = (done) => Object.entries(done).reduce((s, [id, d]) => { const ms = missionById(id); return s + (ms ? ms.xp + (d.hints === 0 ? HINT_BONUS : 0) : 0); }, 0);
@@ -371,6 +411,6 @@ export function completeMission(st, id, info) {
   const atoms = [...new Set([...st.atoms, ...ms.atoms])], mol = info && info.mol && MOLLIB[info.mol] ? info.mol : null, mols = mol && !st.mols.includes(mol) ? [...st.mols, mol] : [...st.mols];
   const prevCrys = st.crys || [], cs = ms.kind === "crystal" ? [ms.goal.struct, ...(ms.goal.options || [])].filter((k) => k && STRUCTS[k]) : [], crys = [...new Set([...prevCrys, ...cs])];
   const trophies = trophiesFor(done), xp = xpFor(done);
-  return { state: { v: GAME_VERSION, done, xp, atoms, mols, crys, trophies }, first,
+  return { state: { v: GAME_VERSION, done, xp, atoms, mols, crys, trophies, ...(st.keep ? { keep: st.keep } : {}) }, first,
     gained: { xp: xp - st.xp, trophies: trophies.filter((t) => !st.trophies.includes(t)), atoms: atoms.filter((a) => !st.atoms.includes(a)), mols: mols.filter((x) => !st.mols.includes(x)), crys: crys.filter((x) => !prevCrys.includes(x)) } };
 }

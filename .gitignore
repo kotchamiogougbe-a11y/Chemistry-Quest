@@ -1,0 +1,7 @@
+# Fichiers de travail : jamais envoyés sur GitHub, donc jamais publiés sur le site
+_source/node_modules/
+_source/_gen/
+_source/package-lock.json
+_source/qa/resultats/
+.DS_Store
+Thumbs.db

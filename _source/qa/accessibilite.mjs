@@ -1,0 +1,62 @@
+// Accessibilité (axe-core, WCAG 2.0 à 2.2 niveau AA) de tous les écrans : les 5 modes, chaque laboratoire, chacun de ses
+// onglets, chaque groupe de « Chimie » et ses onglets, les onglets de « Construire ». Lancement : `npm run qa:a11y` depuis _source/.
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { chromium } from "playwright-core";
+import { serve, OUT, CHROME, CONFIGS } from "./serveur.mjs";
+
+const AXE = fs.readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+
+async function audit(p, where, out) {
+  await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 500) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 25)); } scrollTo(0, 0); });
+  if (!(await p.evaluate(() => !!window.axe))) await p.addScriptTag({ content: AXE });
+  const v = await p.evaluate(async (tags) => (await axe.run(document, { runOnly: { type: "tag", values: tags } })).violations.map((x) => ({ id: x.id, n: x.nodes.length, ex: x.nodes.slice(0, 2).map((n) => n.target.join(" ")).join(" ; ") })), TAGS);
+  out.push({ where, violations: v });
+}
+const innerTabs = (p) => p.evaluate(() => { const t = document.querySelector(".cq-lab-tabs"); const m = t ? t.getBoundingClientRect().bottom + scrollY : 0; return [...document.querySelectorAll("[role=tab]")].filter((e) => e.getBoundingClientRect().top + scrollY > m && !e.closest(".cq-lab-tabs") && !e.classList.contains("cq-chem-g")).length; });
+const innerTab = (p, i) => p.evaluate((i) => { const t = document.querySelector(".cq-lab-tabs"); const m = t ? t.getBoundingClientRect().bottom + scrollY : 0; const e = [...document.querySelectorAll("[role=tab]")].filter((e) => e.getBoundingClientRect().top + scrollY > m && !e.closest(".cq-lab-tabs") && !e.classList.contains("cq-chem-g"))[i]; if (!e) return ""; e.click(); return (e.textContent || "").trim().slice(0, 24); }, i);
+
+async function run(browser, base, [lang, theme, w, h]) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block" });
+  await ctx.addInitScript((t) => { localStorage.setItem("cq:theme", t); localStorage.setItem("cq:seenWhatsNew", "999"); }, theme);
+  const p = await ctx.newPage(); p.setDefaultTimeout(10000); const errs = [], out = [];
+  p.on("pageerror", (e) => errs.push(e.message.slice(0, 160)));
+  const open = async (q = "") => { await p.goto(`${base}/index.html?l=${lang}${q}`); await p.waitForSelector(".cq-modes"); await p.evaluate(() => document.getElementById("splash")?.remove()); await p.waitForTimeout(400); };
+  await open();
+  const modes = await p.locator(".cq-modes button").count();
+  for (let i = 0; i < modes; i++) {
+    await p.locator(".cq-modes button").nth(i).click(); await p.waitForTimeout(600); const mn = (await p.locator(".cq-modes button").nth(i).innerText()).trim();
+    await audit(p, mn, out);
+    if (i === 1) { const n = await innerTabs(p); for (let k = 0; k < n; k++) { const t = await innerTab(p, k); await p.waitForTimeout(500); await audit(p, mn + " › " + t, out); } }
+  }
+  await open("&mode=labo");
+  const labs = await p.locator(".cq-lab-tab").count();
+  for (let i = 0; i < labs; i++) {
+    const L = p.locator(".cq-lab-tab").nth(i); const ln = (await L.innerText()).trim().replace(/\s+/g, " "); await L.click(); await p.waitForTimeout(600);
+    await audit(p, ln, out);
+    const groups = await p.locator(".cq-chem-g").count();
+    if (groups) {
+      for (let g = 0; g < groups; g++) {
+        const G = p.locator(".cq-chem-g").nth(g); const gn = (await G.innerText()).trim().slice(0, 30); await G.click(); await p.waitForTimeout(600); await audit(p, ln + " › " + gn, out);
+        const n = await innerTabs(p); for (let k = 0; k < n; k++) { const t = await innerTab(p, k); await p.waitForTimeout(500); if (t) await audit(p, ln + " › " + gn + " › " + t, out); }
+      }
+    } else { const n = await innerTabs(p); for (let k = 0; k < n; k++) { const t = await innerTab(p, k); await p.waitForTimeout(500); if (t) await audit(p, ln + " › " + t, out); } }
+  }
+  await ctx.close();
+  return { config: `${lang}-${theme}-${w}`, screens: out.length, bad: out.filter((o) => o.violations.length), errs };
+}
+
+fs.mkdirSync(OUT, { recursive: true });
+const srv = await serve(); const base = `http://127.0.0.1:${srv.address().port}`;
+const browser = await chromium.launch({ executablePath: CHROME });
+const results = []; for (const c of CONFIGS) results.push(await run(browser, base, c));
+await browser.close(); srv.close();
+fs.writeFileSync(path.join(OUT, "accessibilite.json"), JSON.stringify({ date: new Date().toISOString(), results }, null, 1));
+for (const r of results) {
+  console.log(`${r.bad.length || r.errs.length ? "❌" : "✅"} ${r.config} : ${r.screens} écrans, ${r.bad.length} avec des règles en défaut, ${r.errs.length} erreurs JS`);
+  for (const b of r.bad) console.log("   ✗ " + b.where + " — " + b.violations.map((v) => `${v.id}×${v.n} (${v.ex})`).join(" ; "));
+  for (const e of r.errs) console.log("   JS " + e);
+}
+process.exit(results.every((r) => !r.bad.length && !r.errs.length) ? 0 : 1);

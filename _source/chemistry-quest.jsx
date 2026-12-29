@@ -22,7 +22,10 @@ import { parseSci } from "./engines/acidbase.js";
 import { RX_N, plN } from "./engines/plural.js";   // pluriel des compteurs (arabe, règles CLDR)
 import { E0 as RX_E0, COUPLE as RX_COUPLE } from "./engines/redox.js";   // REDOX ENGINE 001   // ACID-BASE ENGINE 001
 import { RX, RX_SP, atomTally, minimalCoefs, formulaCounts as rxCounts, atomicMass as rxMass } from "./engines/reaction.js";   // REACTION ENGINE 001
-import { GAME_KEY, CAMPAIGNS, MISSIONS, missionById, checkMission, gameEmpty, gameLoad, completeMission, levelOf, unlocked, TROPHIES, gameGems, HINT_BONUS, STRUCTS } from "./engines/game.js";
+import { readGuarded, quarantine } from "./engines/safestore.js";
+// lecture prudente des sauvegardes : ce qui ne se lit pas est mis de côté (cq:quarantaine:…) avant d'être remplacé, jamais écrasé sans copie
+const lsGuard = (key, check) => { try { return readGuarded(localStorage, key, check); } catch (e) { return { value: null, status: "unavailable", kept: null, safe: false }; } };
+import { GAME_KEY, CAMPAIGNS, MISSIONS, missionById, checkMission, gameEmpty, gameLoad, gameReadStore, completeMission, levelOf, unlocked, TROPHIES, gameGems, HINT_BONUS, STRUCTS } from "./engines/game.js";
 import { legible, legibleCss, watchDrawings } from "./engines/svgtext.js";   // textes des dessins : 11 px au moins
 import { ptReadScale } from "./engines/zoom.js";   // ouverture lisible du tableau périodique
 import { givenFor } from "./engines/given.js";   // GAME ENGINE 001 (Chemistry Quest Game)
@@ -4112,9 +4115,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "217";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "218";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.44";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.45";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -5156,7 +5159,7 @@ const CPK_NAME = {
 };
 /* ===================== Carnet de découvertes (sans limite, gardé sur l'appareil) ===================== */
 const CARNET_KEY = "cq:carnet";
-function carnetLoad() { try { const c = JSON.parse(localStorage.getItem(CARNET_KEY)); if (c && c.mols && c.nucs) return c; } catch (e) {} return { mols: [], nucs: [] }; }
+function carnetLoad() { const r = lsGuard(CARNET_KEY, (c) => !!(c && c.mols && c.nucs)); return r.value || { mols: [], nucs: [] }; }
 function carnetAdd(kind, entry) {
   const c = carnetLoad();
   if (c[kind].some((x) => x.k === entry.k && (!x.k2 || !entry.k2 || x.k2 === entry.k2))) return false;
@@ -9216,7 +9219,7 @@ const exGet = (k) => { try { return JSON.parse(localStorage.getItem(k) || "null"
 /* ===================== Profils d'expérience et récompenses facultatives (option D) ===================== */
 const PF_KEY = "cq:profile", RW_KEY = "cq:rewards", QS_KEY = "cq:quest";
 // action scientifique réelle signalée aux missions (voir engines/quest.js) ; enregistrée sur l'appareil, même hors mode Quest
-const qsGet = () => { try { const v = JSON.parse(localStorage.getItem(QS_KEY) || "null"); return v && v.done ? v : questEmpty(); } catch (e) { return questEmpty(); } };
+const qsGet = () => { const r = lsGuard(QS_KEY, (v) => !!(v && v.done)); return r.value || questEmpty(); };
 const cqQ = (k, d) => { try { const s0 = qsGet(), r = questApply(s0, { k, ...(d || {}) });
   // on enregistre aussi les fiches lues (elles comptent pour l'étape « trois notions »), même quand aucune étape ne se coche
   if (r.newly.length || r.state.lex.length !== s0.lex.length) localStorage.setItem(QS_KEY, JSON.stringify(r.state));
@@ -12441,7 +12444,7 @@ const cyNum = (v, lang) => v.toLocaleString(lang === "en" ? "en-US" : lang === "
 function CyCarbon({ T, lang, onNav }) {
   const [sel, setSel] = useState({ k: "res", id: "atm" });
   const box = (id) => { const [v, x, y] = CY_RES[id], on = sel.k === "res" && sel.id === id;
-    return <g key={id} style={{ cursor: "pointer" }} onClick={() => setSel({ k: "res", id })} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSel({ k: "res", id }); } }} role="button" aria-label={T.res[id] + " " + (v >= 1e6 ? "≈ 60 000 000" : "≈ " + cyNum(v, lang))} aria-pressed={on}>
+    return <g key={id} style={{ cursor: "pointer" }} onClick={() => setSel({ k: "res", id })} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSel({ k: "res", id }); } }} role="button" aria-label={(T.resS[id] || T.res[id]) + " " + (v >= 1e6 ? "≈ 60 000 000" : "≈ " + cyNum(v, lang))} aria-pressed={on}>
       <rect x={x - 54} y={y - 16} width="108" height="34" rx="8" fill={id === "rock" ? "#8d9bb822" : id === "fos" ? "#ff9b4a1a" : "#6FD3E81a"} stroke={on ? "#E8C778" : "#ffffff33"} strokeWidth={on ? 2 : 1} />
       <text x={x} y={y - 2} textAnchor="middle" fontSize="8.5" fill="#e8eef8">{T.resS[id] || T.res[id]}</text>
       <text x={x} y={y + 11} textAnchor="middle" fontSize="9" fontWeight="700" fill="#E8C778">{v >= 1e6 ? "≈ 60 000 000" : "≈ " + cyNum(v, lang)}</text></g>; };
@@ -14170,6 +14173,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.45", { fr: "Tes sauvegardes sont mieux protégées : une sauvegarde abîmée, d'une version inconnue ou plus récente n'est plus jamais remplacée par une progression vide sans copie. Une copie exacte est gardée sur l'appareil, elle fait partie de « Mon laboratoire », et un message te prévient. Les missions qu'une version ne connaît pas sont conservées. Le lecteur d'écran lit le même nom que celui affiché sur le réservoir « Océan (surface) » du cycle du carbone. L'icône de l'écran d'accueil sur iPhone est disponible hors connexion. Fin de mission : les boutons vers l'atlas et l'atelier sont mieux formulés.",
+    en: "Your saves are better protected: a damaged save, or one from an unknown or newer version, is never again replaced by empty progress without a copy. An exact copy is kept on the device, it is part of “My lab”, and a message tells you. Missions that a version does not know are kept. The screen reader reads the same name as the one shown on the surface-ocean reservoir of the carbon cycle. The iPhone home screen icon is available offline. End of mission: clearer buttons to the atlas and the workshop.",
+    ar: "صارت محفوظاتك محميّة أكثر: الحفظ التالف، أو الآتي من إصدار مجهول أو أحدث، لا يُستبدل أبدًا بتقدّم فارغ دون نسخة. تُحفظ نسخة مطابقة على الجهاز، وهي ضمن «مختبري»، وتنبّهك رسالة. وتُحفظ المهامّ التي لا يعرفها إصدار ما. يقرأ قارئ الشاشة الاسم نفسه الظاهر على خزّان «سطح المحيط» في دورة الكربون. أيقونة الشاشة الرئيسية على آيفون متاحة دون اتصال. في نهاية المهمّة: صياغة أوضح لزرَّي الأطلس والورشة." }],
   ["0.99.44", { fr: "Très petits écrans (320 pixels) : les dernières légendes qui se touchaient ou étaient coupées sont replacées, dans les spectres, les diagrammes de phases, les isomères, les enzymes et six autres dessins.",
     en: "Very small screens (320 pixels): the last captions that touched or were cut off have been moved, in the spectra, the phase diagrams, the isomers, the enzymes and six other drawings.",
     ar: "الشاشات الصغيرة جدًّا (320 بكسل): نُقلت آخر التسميات التي كانت تتلامس أو تُقطع، في الأطياف ومخطّطات الأطوار والمتماكبات والإنزيمات وستة رسوم أخرى." }],
@@ -14329,7 +14335,7 @@ function poisson(l) {
   let k = 0, p = Math.exp(-l), c = p; const u = Math.random(); while (u > c && k < 500) { k++; p *= l / k; c += p; } return k;
 }
 const NOTES_KEY = "cq:notes";
-const notesLoad = () => { try { const n = JSON.parse(localStorage.getItem(NOTES_KEY)); return Array.isArray(n) ? n : []; } catch (e) { return []; } };
+const notesLoad = () => { const r = lsGuard(NOTES_KEY, (n) => Array.isArray(n)); return r.value || []; };
 function RutherfordLab({ L, lang }) {
   const [model, setModel] = useState("ruth"), [metal, setMetal] = useState("Au"), [E, setE] = useState(5), [beam, setBeam] = useState(100), [t, setT] = useState(0.4);
   const [run, setRun] = useState(false), [hyp, setHyp] = useState(null), [counts, setCounts] = useState(null), [total, setTotal] = useState(0), [notes, setNotes] = useState(notesLoad), [saved, setSaved] = useState(false);
@@ -15147,7 +15153,7 @@ const PATH_TXT = {
       react: { t: "تحويل المادة", d: "في ورشة الجزيئات (الإيثين محمَّل)، افتح «التفاعلات» واجعل الإيثين يتفاعل مع H₂O.", q: "أي نوع من التفاعل يحوّل الإيثين + الماء إلى إيثانول؟", o: ["إضافة", "استبدال", "احتراق"], e: "تنفتح الرابطة الثنائية C=C ويتثبّت عليها H وOH: إنها إضافة. وهكذا يُصنَع الإيثانول صناعيًّا." },
     } },
 };
-const pathLoad = () => { try { return JSON.parse(localStorage.getItem(PATH_KEY)) || {}; } catch (e) { return {}; } };
+const pathLoad = () => { const r = lsGuard(PATH_KEY, (v) => v !== null && typeof v === "object"); return r.value || {}; };
 const pathSave = (v) => { try { localStorage.setItem(PATH_KEY, JSON.stringify(v)); } catch (e) {} };
 function PathRun({ lang, onNav, pid }) {
   const PP = PATHS[pid], PATH_STEPS = PP.steps, T = PP.txt(lang);
@@ -15356,7 +15362,7 @@ const PATH4_TXT = {
     } },
 };
 const PATHS = { water: { steps: PATH_STEPS, key: "cq:path", txt: (lang) => PATH_TXT[lang] || PATH_TXT.fr, icon: "💧" }, carbon: { steps: PATH2_STEPS, key: "cq:path:carbon", txt: (lang) => ({ ...(PATH_TXT[lang] || PATH_TXT.fr), ...(PATH2_TXT[lang] || PATH2_TXT.fr) }), icon: "🌱" }, salt: { steps: PATH3_STEPS, key: "cq:path:salt", txt: (lang) => ({ ...(PATH_TXT[lang] || PATH_TXT.fr), ...(PATH3_TXT[lang] || PATH3_TXT.fr) }), icon: "🧂" }, plate: { steps: PATH4_STEPS, key: "cq:path:plate", txt: (lang) => ({ ...(PATH_TXT[lang] || PATH_TXT.fr), ...(PATH4_TXT[lang] || PATH4_TXT.fr) }), icon: "🌾" } };
-const pathLoadId = (id) => { try { return JSON.parse(localStorage.getItem(PATHS[id].key)) || {}; } catch (e) { return {}; } };
+const pathLoadId = (id) => { const r = lsGuard(PATHS[id].key, (v) => v !== null && typeof v === "object"); return r.value || {}; };
 /* ===================== Révisions espacées des parcours (moteur : engines/learn.js) ===================== */
 // Une question de parcours revient après 1, 3, 7, 16, 35 puis 90 jours. Seule la première réponse compte. Rien ne quitte l'appareil.
 const RV_TXT = {
@@ -15375,7 +15381,7 @@ const RV_TXT = {
 };
 const rvFill = (s, v) => s.replace(/\{(\w+)\}/g, (_, k) => v[k]);
 const rvKnown = () => Object.keys(PATHS).flatMap((pid) => PATHS[pid].steps.map((s) => learnPathId(pid, s.k)));
-const rvLoad = () => { let r = null; try { r = JSON.parse(localStorage.getItem(LEARN_KEY)); } catch (e) {} return learnSeed(learnClean(r), Object.fromEntries(Object.keys(PATHS).map((id) => [id, pathLoadId(id)])), learnDay(new Date())); };
+const rvLoad = () => { const g = lsGuard(LEARN_KEY, (v) => v !== null && typeof v === "object"), r = g.value; return learnSeed(learnClean(r), Object.fromEntries(Object.keys(PATHS).map((id) => [id, pathLoadId(id)])), learnDay(new Date())); };
 const rvSave = (s) => { try { localStorage.setItem(LEARN_KEY, JSON.stringify(s)); } catch (e) {} };
 // première réponse à une question de parcours : elle entre dans la mémoire (appelé par PathRun avant l'enregistrement du parcours)
 const rvNote = (pid, k, ok) => { const s = rvLoad(), id = learnPathId(pid, k); s[id] = learnReview(s[id], ok, learnDay(new Date())); rvSave(s); return s; };
@@ -18207,7 +18213,7 @@ const GM_TXT = {
       same: "Cette structure est celle de la molécule à éviter ({name}) : cherche un autre enchaînement des mêmes atomes." },
     errNote: "Ce n'est pas une faute : c'est une information. Corrige et vérifie à nouveau, autant de fois que tu veux.",
     win: "Bravo ! Molécule construite : {name}.", learnT: "Ce que tu viens de comprendre", gain: "+{n} XP", gainNone: "Mission déjà réussie : pas d'XP en plus (rejouer est libre).", noHintB: "dont +{n} sans indice",
-    newTroph: "Nouveau trophée : {t}", newAtom: "Atome maîtrisé : {a}", next: "Mission suivante →", atlas: "Fiche de {name} dans l'atlas", place: "＋ Poser {el}", atelier: "Voir {name} dans l'atelier des molécules (3D)", back: "Retour aux missions",
+    newTroph: "Nouveau trophée : {t}", newAtom: "Atome maîtrisé : {a}", next: "Mission suivante →", atlas: "Fiche « {name} » dans l'atlas", place: "＋ Poser {el}", atelier: "Voir « {name} » dans l'atelier des molécules (3D)", back: "Retour aux missions",
     rules: "Aucune pénalité, essais illimités. L'XP vient seulement d'une mission réussie (la première fois), +5 si tu n'as pas pris d'indice. Ta progression reste sur cet appareil et voyage avec le fichier « Mon labo ».",
     rewardsOff: "Récompenses masquées (profil choisi dans « Profil ») : la progression des missions reste enregistrée.",
     tro: { first: "Première molécule", bonds: "Liaisons multiples (double et triple)", repair: "Réparateur : erreur trouvée et corrigée", isomer: "Même formule, autre molécule", noHint: "Cinq missions sans indice", c1: "Campagne 1 terminée" },
@@ -18238,7 +18244,7 @@ const GM_TXT = {
       same: "This structure is the molecule to avoid ({name}): look for another way to link the same atoms." },
     errNote: "This is not a mistake to be ashamed of: it is information. Fix it and check again, as many times as you like.",
     win: "Well done! Molecule built: {name}.", learnT: "What you have just understood", gain: "+{n} XP", gainNone: "Mission already completed: no extra XP (playing again is free).", noHintB: "including +{n} without a hint",
-    newTroph: "New trophy: {t}", newAtom: "Atom mastered: {a}", next: "Next mission →", atlas: "{name} in the atlas", place: "＋ Place {el}", atelier: "See {name} in the molecule workshop (3D)", back: "Back to missions",
+    newTroph: "New trophy: {t}", newAtom: "Atom mastered: {a}", next: "Next mission →", atlas: "Atlas entry: {name}", place: "＋ Place {el}", atelier: "See {name} in the molecule workshop (3D)", back: "Back to missions",
     rules: "No penalty, unlimited tries. XP comes only from completing a mission (the first time), +5 if you took no hint. Your progress stays on this device and travels with the “My lab” file.",
     rewardsOff: "Rewards hidden (profile chosen in “Profile”): mission progress is still saved.",
     tro: { first: "First molecule", bonds: "Multiple bonds (double and triple)", repair: "Fixer: error found and corrected", isomer: "Same formula, another molecule", noHint: "Five missions without a hint", c1: "Campaign 1 completed" },
@@ -19186,8 +19192,37 @@ const gmT = (lang) => { const a = GM_TXT[lang] || GM_TXT.fr, b = GM_TXT2[lang] |
     cx: { ...b.cx, ...c.cx, why: { ...b.cx.why, ...c.cx.why } } }; };
 const GM_OPEN = "cq:game:open";   // campagnes ouvertes sur la carte du jeu (préférence d'affichage, sur cet appareil)
 const GM_CUR = "cq:game:cur";
-const gmRead = () => { try { return gameLoad(JSON.parse(localStorage.getItem(GAME_KEY) || "null")); } catch (e) { return gameEmpty(); } };
-const gmWrite = (st) => { try { localStorage.setItem(GAME_KEY, JSON.stringify(st)); } catch (e) {} };
+// Lecture du jeu : une sauvegarde abîmée, d'une version inconnue ou plus récente, ou en partie illisible, est gardée en copie exacte
+// avant toute écriture ; si la copie échoue, on n'écrit plus rien par-dessus l'original pendant la séance (GM_SAFE.safe = false).
+let GM_SAFE = null;
+const gmRead = () => { let r; try { r = gameReadStore(localStorage, quarantine); } catch (e) { r = { state: gameEmpty(), status: "unavailable", version: null, kept: null, safe: false }; }
+  if (r.status !== "none" && r.status !== "ok" && (!GM_SAFE || GM_SAFE.safe)) GM_SAFE = { status: r.status, version: r.version, kept: r.kept, safe: r.safe };
+  return r.state; };
+const gmWrite = (st) => { if (GM_SAFE && !GM_SAFE.safe) return; try { localStorage.setItem(GAME_KEY, JSON.stringify(st)); } catch (e) {} };
+const GMS_TXT = {
+  fr: { corrupt: "Une sauvegarde précédente du jeu était abîmée et n'a pas pu être lue.", unknown: "Une sauvegarde précédente du jeu porte une version que cette application ne connaît pas.",
+    future: "Une sauvegarde précédente du jeu vient d'une version plus récente de Chemistry Quest.", partial: "Une partie de ta sauvegarde du jeu n'a pas pu être relue.",
+    unavailable: "Le stockage de cet appareil n'est pas accessible.",
+    kept: "Rien n'a été effacé : une copie exacte est gardée sur cet appareil, et elle fait partie du fichier « 💾 Mon laboratoire ».",
+    blocked: "La copie de sécurité n'a pas pu être faite. Pour ne rien effacer, ta progression de cette séance ne sera pas enregistrée.", ok: "Compris" },
+  en: { corrupt: "A previous game save was damaged and could not be read.", unknown: "A previous game save has a version this app does not know.",
+    future: "A previous game save comes from a newer version of Chemistry Quest.", partial: "Part of your game save could not be read back.",
+    unavailable: "This device's storage is not available.",
+    kept: "Nothing was deleted: an exact copy is kept on this device, and it is part of the “💾 My lab” file.",
+    blocked: "The safety copy could not be made. So that nothing is deleted, your progress in this session will not be saved.", ok: "Got it" },
+  ar: { corrupt: "كان حفظٌ سابق للعبة تالفًا ولم تمكن قراءته.", unknown: "يحمل حفظٌ سابق للعبة إصدارًا لا يعرفه هذا التطبيق.",
+    future: "حفظٌ سابق للعبة آتٍ من إصدار أحدث من Chemistry Quest.", partial: "تعذّرت قراءة جزء من حفظ لعبتك.",
+    unavailable: "تخزين هذا الجهاز غير متاح.",
+    kept: "لم يُحذف شيء: نسخة مطابقة محفوظة على هذا الجهاز، وهي ضمن ملف «💾 مختبري».",
+    blocked: "تعذّر إنشاء نسخة الأمان. حتى لا يُحذف شيء، لن يُحفظ تقدّمك في هذه الجلسة.", ok: "فهمت" },
+};
+function GmSafeNote({ lang }) {
+  const [hide, setHide] = useState(false); if (!GM_SAFE || hide) return null;
+  const T = GMS_TXT[lang] || GMS_TXT.fr;
+  return <div className="cq-gm-safe" role="status" data-gm-safe={GM_SAFE.status} data-gm-safe-kept={GM_SAFE.kept ? "1" : "0"}>
+    <p>{arB(lang, T[GM_SAFE.status] || T.unknown)} {GM_SAFE.safe ? T.kept : T.blocked}</p>
+    <button type="button" onClick={() => setHide(true)}>{T.ok}</button></div>;
+}
 const gmStart = (ms) => (ms.start ? molClone(ms.start) : { atoms: [], bonds: [], free: true });
 function GameSpace({ lang, onMol, onAtlas, onLab, onEq }) {
   const G = gmT(lang), co = lang === "fr" ? " :" : ":", pf = pfNow();
@@ -19201,12 +19236,12 @@ function GameSpace({ lang, onMol, onAtlas, onLab, onEq }) {
   useEffect(() => { if (cur) { const c = missionById(cur).campaign; setOpenC((o) => (o.includes(c) ? o : [...o, c])); } }, [cur]);   // au retour d'une mission, sa campagne reste ouverte
   const name = (id) => (id && MOLLIB[id] ? MOLLIB[id].n[lang] || MOLLIB[id].n.fr : "");
   const lv = levelOf(st.xp);
-  const header = <div className="cq-gm-head" data-gm-xp={st.xp}>
+  const header = <><GmSafeNote lang={lang} /><div className="cq-gm-head" data-gm-xp={st.xp}>
     {pf.rewards ? <><div className="cq-gm-lvl"><b>{G.level} {lv.level} · {G.levels[lv.level - 1]}</b><span>{st.xp} {G.xp}</span></div>
       <div className="cq-gm-bar" role="progressbar" aria-label={G.level + " " + lv.level + " · " + G.levels[lv.level - 1]} aria-valuetext={st.xp + " " + G.xp + " · " + (lv.next ? G.toNext.replace(RX_N, plN(lv.next - st.xp)) : G.maxLvl)} aria-valuemin={lv.from} aria-valuemax={lv.next || st.xp} aria-valuenow={st.xp}><i style={{ width: (lv.next ? Math.min(100, ((st.xp - lv.from) / (lv.next - lv.from)) * 100) : 100) + "%" }} /></div>
       <p className="cq-mt-note">{lv.next ? G.toNext.replace(RX_N, plN(lv.next - st.xp)) : G.maxLvl}</p>
       {pf.gems ? <p className="cq-gm-gems" data-gm-gems={gameGems(st)}>{G.gems.replace(RX_N, plN(gameGems(st)))}</p> : null}</> : <p className="cq-mt-note">{G.rewardsOff}</p>}
-  </div>;
+  </div></>;
   if (!cur) return <div className="cq-gm" data-gm="map">
     <h2 className="cq-lab-h"><bdi lang="en" dir="ltr">{G.title}</bdi></h2><p className="cq-mt-intro">{G.tag}</p>{header}
     <ReviewMissions lang={lang} G={G} st={st} onPlay={(id) => { cqSfx("click"); setCur(id); try { sessionStorage.setItem(GM_CUR, JSON.stringify({ id })); } catch (e) {} }} />
@@ -21801,7 +21836,7 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-sb-res{display:grid;gap:4px;margin:8px 0;}.cq-sb-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:5px 8px;border-radius:8px;border:1px solid #ffffff1a;font-size:13px;}.cq-sb-row b{font-weight:600;text-align:end;}
 .cq-sb-warn{margin:2px 0;font-size:13px;color:#E8C778;}.cq-hy{margin:10px 0;padding:8px 12px;border:1px dashed rgba(232,199,120,.45);border-radius:12px;background:rgba(232,199,120,.05);}.cq-hy summary{min-height:24px;cursor:pointer;color:#E8C778;}.cq-hy-opt{font-size:12px;opacity:.75;}.cq-hy-q{font-weight:600;margin:6px 0;}.cq-hy-why{display:block;font-size:13px;margin:8px 0;}.cq-hy-why input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:6px 8px;border-radius:8px;border:1px solid rgba(141,155,184,.5);background:transparent;color:inherit;font:inherit;}.cq-hy-pend{margin:6px 0;font-size:13.5px;}.cq-hy-clue{margin:4px 0;color:#9AE6F5;font-size:13px;}.cq-hy-cmp .cq-sb-row b{text-align:end;}.cq-veil{margin:8px 0;padding:10px;border-radius:10px;background:rgba(141,155,184,.12);font-size:13px;text-align:center;}.cq-mode[data-mode="jeu"]{white-space:nowrap;}.cq-med-atom:focus-visible,.cq-med-bondg:focus-visible{outline:none;}.cq-med-atom:focus-visible circle:first-of-type{stroke:#E8C778;stroke-width:3;}.cq-med-bondg:focus-visible .cq-med-bond{stroke:#E8C778;}.cq-at-q{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:12px;border:1px solid rgba(141,155,184,.5);background:transparent;color:inherit;font:inherit;margin:6px 0;}.cq-at-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;}.cq-at-item{width:100%;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:10px;border:1px solid rgba(141,155,184,.3);background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer;}.cq-at-item span{flex:1;}.cq-at-item i{font-style:normal;}.cq-at-names{display:inline-flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;}.cq-at-ms{margin:4px 0;padding-inline-start:20px;}.cq-gm-board.cq-at-draw .cq-med{max-height:min(30vh,220px);}.cq-gm-cx{height:min(46vh,360px);}.cq-gm-num{min-width:2.2em;text-align:center;font-size:18px;}
 .cq-gm-eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 4px;margin:10px 0;}.cq-gm-sp{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border:1px solid rgba(232,199,120,.3);border-radius:12px;}.cq-gm-goal bdi,.cq-gm-hint bdi,[data-gm-given] bdi{white-space:nowrap;}.cq-gm-list[hidden]{display:none;}.cq-hy-req{margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(232,199,120,.12);border:1px solid rgba(232,199,120,.45);font-size:14px;}.cq-hy-gate{margin:6px 0;font-size:13px;color:#E8C778;}.cq-hyreq-set{border:1px solid rgba(154,230,245,.25);border-radius:12px;padding:8px 12px;margin:10px 0;}.cq-hyreq-set .cq-ex-opt{display:flex;gap:8px;align-items:center;min-height:32px;}.cq-gm-tog{all:unset;box-sizing:border-box;display:flex;width:100%;min-height:44px;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;}.cq-gm-tog:focus-visible{outline:2px solid #E8C778;outline-offset:3px;border-radius:8px;}.cq-gm-prog{font-size:14px;color:#9ae6f5;white-space:nowrap;font-weight:500;}.cq-gm-grp{display:inline-flex;align-items:center;gap:4px;}.cq-gm-step{display:inline-flex;align-items:center;gap:2px;}.cq-gm-f{font-size:20px;font-weight:600;}.cq-gm-plus,.cq-gm-arrow{font-size:20px;color:#E8C778;padding:0 2px;}
-.cq-vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}.cq-gm-sign{margin-inline-start:8px;min-width:44px;min-height:44px;font-size:18px;line-height:1;}.cq-gm-tally{border-collapse:collapse;margin:8px auto;font-size:14px;min-width:240px;}.cq-gm-tally caption{text-align:start;color:#E8C778;margin-bottom:4px;}.cq-gm-tally th,.cq-gm-tally td{padding:4px 10px;border-bottom:1px solid rgba(154,230,245,.2);text-align:center;}.cq-gm-ok{color:#7fd18b;}.cq-gm-ko{color:#ffb38a;}.cq-gm-field{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-size:14px;}.cq-gm-field input{max-width:9em;padding:7px 10px;border-radius:10px;border:1px solid rgba(141,155,184,.5);background:transparent;color:inherit;font:inherit;}.cq-gm-unit{display:flex;align-items:center;gap:6px;}.cq-gm{max-width:760px;margin:0 auto;padding:4px 2px 18px;}.cq-gm-head{margin:8px 0 12px;padding:10px 12px;border:1px solid rgba(232,199,120,.35);border-radius:14px;background:rgba(232,199,120,.06);}.cq-gm-lvl{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#E8C778;}.cq-gm-bar{height:8px;border-radius:6px;background:rgba(141,155,184,.25);overflow:hidden;margin:6px 0 2px;}.cq-gm-bar i{display:block;height:100%;background:linear-gradient(90deg,#E8C778,#6FD3E8);}.cq-gm-gems{margin:4px 0 0;font-size:13.5px;}.cq-gm-camp{margin:14px 0;}.cq-gm-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;}.cq-gm-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1px solid rgba(141,155,184,.3);}.cq-gm-item.ok{border-color:rgba(127,209,139,.6);}.cq-gm-item.lock{opacity:.6;}.cq-gm-n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:rgba(111,211,232,.15);color:#6FD3E8;}.cq-gm-item.ok .cq-gm-n{background:rgba(127,209,139,.2);color:#7fd18b;}.cq-gm-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}.cq-gm-t small{font-size:12.5px;opacity:.8;}.cq-gm-tro{font-size:12.5px;padding:4px 8px;border-radius:10px;border:1px solid rgba(141,155,184,.3);opacity:.65;}.cq-gm-tro.on{opacity:1;border-color:rgba(232,199,120,.6);}.cq-gm-goal{margin:4px 0 8px;}.cq-gm-board .cq-med{width:100%;max-height:52vh;}.cq-gm-hint{margin:6px 0;padding:6px 10px;border-inline-start:3px solid #E8C778;font-size:13.5px;}.cq-gm-err{margin:8px 0;padding:8px 12px;border-radius:12px;border:1px solid rgba(154,230,245,.45);background:rgba(154,230,245,.07);}.cq-gm-err p{margin:3px 0;}.cq-gm-win{padding:12px;border-radius:14px;border:1px solid rgba(127,209,139,.5);background:rgba(127,209,139,.06);}.cq-gm-gain{font-size:18px;font-weight:700;color:#E8C778;margin:4px 0;}.cq-sb-ok{margin:4px 0;color:#7fd18b;font-size:13px;}
+.cq-vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}.cq-gm-sign{margin-inline-start:8px;min-width:44px;min-height:44px;font-size:18px;line-height:1;}.cq-gm-tally{border-collapse:collapse;margin:8px auto;font-size:14px;min-width:240px;}.cq-gm-tally caption{text-align:start;color:#E8C778;margin-bottom:4px;}.cq-gm-tally th,.cq-gm-tally td{padding:4px 10px;border-bottom:1px solid rgba(154,230,245,.2);text-align:center;}.cq-gm-ok{color:#7fd18b;}.cq-gm-ko{color:#ffb38a;}.cq-gm-field{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-size:14px;}.cq-gm-field input{max-width:9em;padding:7px 10px;border-radius:10px;border:1px solid rgba(141,155,184,.5);background:transparent;color:inherit;font:inherit;}.cq-gm-unit{display:flex;align-items:center;gap:6px;}.cq-gm{max-width:760px;margin:0 auto;padding:4px 2px 18px;}.cq-gm-safe{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;padding:10px 12px;border:1px solid rgba(232,199,120,.55);border-radius:12px;background:rgba(232,199,120,.10);}.cq-gm-safe p{margin:0;flex:1;font-size:14px;line-height:1.45;}.cq-gm-safe button{flex:none;min-height:36px;padding:0 12px;border-radius:9px;border:1px solid rgba(232,199,120,.6);background:transparent;color:inherit;font:inherit;cursor:pointer;}.cq-gm-head{margin:8px 0 12px;padding:10px 12px;border:1px solid rgba(232,199,120,.35);border-radius:14px;background:rgba(232,199,120,.06);}.cq-gm-lvl{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#E8C778;}.cq-gm-bar{height:8px;border-radius:6px;background:rgba(141,155,184,.25);overflow:hidden;margin:6px 0 2px;}.cq-gm-bar i{display:block;height:100%;background:linear-gradient(90deg,#E8C778,#6FD3E8);}.cq-gm-gems{margin:4px 0 0;font-size:13.5px;}.cq-gm-camp{margin:14px 0;}.cq-gm-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;}.cq-gm-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1px solid rgba(141,155,184,.3);}.cq-gm-item.ok{border-color:rgba(127,209,139,.6);}.cq-gm-item.lock{opacity:.6;}.cq-gm-n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:rgba(111,211,232,.15);color:#6FD3E8;}.cq-gm-item.ok .cq-gm-n{background:rgba(127,209,139,.2);color:#7fd18b;}.cq-gm-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}.cq-gm-t small{font-size:12.5px;opacity:.8;}.cq-gm-tro{font-size:12.5px;padding:4px 8px;border-radius:10px;border:1px solid rgba(141,155,184,.3);opacity:.65;}.cq-gm-tro.on{opacity:1;border-color:rgba(232,199,120,.6);}.cq-gm-goal{margin:4px 0 8px;}.cq-gm-board .cq-med{width:100%;max-height:52vh;}.cq-gm-hint{margin:6px 0;padding:6px 10px;border-inline-start:3px solid #E8C778;font-size:13.5px;}.cq-gm-err{margin:8px 0;padding:8px 12px;border-radius:12px;border:1px solid rgba(154,230,245,.45);background:rgba(154,230,245,.07);}.cq-gm-err p{margin:3px 0;}.cq-gm-win{padding:12px;border-radius:14px;border:1px solid rgba(127,209,139,.5);background:rgba(127,209,139,.06);}.cq-gm-gain{font-size:18px;font-weight:700;color:#E8C778;margin:4px 0;}.cq-sb-ok{margin:4px 0;color:#7fd18b;font-size:13px;}
 .cq-sb-scene{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:6px 0;}.cq-sb-beaker{width:150px;height:auto;}.cq-sb-hydro{width:220px;max-width:100%;height:auto;}
 .cq-sb-hist{margin:10px 0;font-size:13px;}.cq-sb-hist ol{margin:6px 0;padding-inline-start:20px;}.cq-mt-salt{max-width:360px;margin:0 auto;}
 .cq-mt{max-width:680px;margin:0 auto;text-align:start;}.cq-mt-crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:6px 0 8px;font-size:13px;}
