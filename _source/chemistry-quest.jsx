@@ -4419,6 +4419,18 @@ const ICONS = {
   qr: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1" /></>,
   heart: <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />,
   refresh: <><polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" /></>,
+  flask: <><path d="M9 3h6" /><path d="M10 3v6.2L4.6 18.4A1.8 1.8 0 0 0 6.2 21h11.6a1.8 1.8 0 0 0 1.6-2.6L14 9.2V3" /><path d="M7.5 15h9" /></>,
+  medal: <><circle cx="12" cy="14.5" r="5.5" /><path d="M8.5 10 6 3h4l2 5 2-5h4l-2.5 7" /><path d="m12 12.3.8 1.6 1.7.2-1.3 1.2.4 1.7-1.6-.9-1.6.9.4-1.7-1.3-1.2 1.7-.2z" /></>,
+  sliders: <><line x1="4" y1="6" x2="20" y2="6" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="18" x2="20" y2="18" /><circle cx="9" cy="6" r="2.2" fill="currentColor" /><circle cx="15" cy="12" r="2.2" fill="currentColor" /><circle cx="7" cy="18" r="2.2" fill="currentColor" /></>,
+  speaker: <><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><path d="M15.5 9a4 4 0 0 1 0 6" /><path d="M18 6.5a7.5 7.5 0 0 1 0 11" /></>,
+  speakerOff: <><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" /><line x1="16" y1="9.5" x2="21" y2="14.5" /><line x1="21" y1="9.5" x2="16" y2="14.5" /></>,
+  film: <><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" /></>,
+  projector: <><rect x="3" y="4" width="18" height="11" rx="1.5" /><line x1="12" y1="15" x2="12" y2="19" /><line x1="8" y1="21" x2="16" y2="21" /><path d="M7.5 11.5 10 8.5l2 2 2.5-3 2 3" /></>,
+  book: <><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z" /><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5" /><line x1="8.5" y1="8" x2="15.5" y2="8" /></>,
+  search: <><circle cx="11" cy="11" r="6.5" /><line x1="16" y1="16" x2="21" y2="21" /></>,
+  moon: <path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z" />,
+  sun: <><circle cx="12" cy="12" r="4" /><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" /></>,
+  half: <><circle cx="12" cy="12" r="8.5" /><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" /></>,
   menu: <><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></>,
 };
 function Icon({ name, size = 18 }) {
@@ -8992,10 +9004,10 @@ function ToolsPanel({ lang, L, rewards, auOn, classView, standalone, themeLabel,
     try { closeRef.current && closeRef.current.focus(); } catch (e) {} return () => window.removeEventListener("keydown", k); }, []);
   const it = (id, ico, label, extra) => ({ id, ico, label, extra });
   const groups = [
-    ["me", [it("backup", "💾", (BK_TXT[lang] || BK_TXT.fr).btn), rewards && it("passport", "🏅", (EX_TXT[lang] || EX_TXT.fr).btn), it("profile", "🎛", (PF_TXT[lang] || PF_TXT.fr).btn)]],
-    ["cls", [it("studio", "🎬", (ST_TXT[lang] || ST_TXT.fr).btn), it("class", "📽", (CLS_TXT[lang] || CLS_TXT.fr).on, { pressed: !!classView })]],
-    ["set", [it("sound", auOn ? "🎵" : "🔇", (AU_TXT[lang] || AU_TXT.fr).btn), it("theme", themeIcon, themeLabel)]],
-    ["dif", [it("share", null, L.share), !standalone && it("install", null, L.install)]],
+    ["me", [it("backup", "flask", (BK_TXT[lang] || BK_TXT.fr).btn), rewards && it("passport", "medal", (EX_TXT[lang] || EX_TXT.fr).btn), it("profile", "sliders", (PF_TXT[lang] || PF_TXT.fr).btn)]],
+    ["cls", [it("studio", "film", (ST_TXT[lang] || ST_TXT.fr).btn), it("class", "projector", (CLS_TXT[lang] || CLS_TXT.fr).on, { pressed: !!classView })]],
+    ["set", [it("sound", auOn ? "speaker" : "speakerOff", (AU_TXT[lang] || AU_TXT.fr).btn), it("theme", themeIcon, themeLabel)]],
+    ["dif", [it("share", "qr", L.share), !standalone && it("install", "download", L.install)]],
   ];
   return (
     <div className="cq-modal cq-tools-modal" onClick={onClose}>
@@ -9008,7 +9020,7 @@ function ToolsPanel({ lang, L, rewards, auOn, classView, standalone, themeLabel,
               {items.filter(Boolean).map((x) => (
                 <button key={x.id} type="button" className="cq-act cq-tools-item" data-tool={x.id} onClick={() => onPick(x.id)}
                         aria-pressed={x.extra && "pressed" in x.extra ? x.extra.pressed : undefined}>
-                  {x.ico ? <span aria-hidden="true">{x.ico}</span> : <Icon name={x.id === "share" ? "qr" : "download"} size={16} />}<span>{x.label}</span>
+                  <Icon name={x.ico} size={16} /><span>{x.label}</span>
                 </button>
               ))}
             </div>
@@ -20449,8 +20461,8 @@ export default function ChemistryQuest() {
           <h1 className="cq-title" aria-label="Chemistry Quest"><svg className="cq-wm" viewBox={CQ_WORDMARK_VB} aria-hidden="true" dangerouslySetInnerHTML={{ __html: CQ_WORDMARK }} /></h1>
         </div>
         <div className="cq-head-ctl">
-        <button type="button" className="cq-lang-btn cq-lx-btn" onClick={() => cqLex(null)} aria-haspopup="dialog" aria-label={(LX_TXT[lang] || LX_TXT.fr).btn} title={(LX_TXT[lang] || LX_TXT.fr).btn}>📖</button>
-        <button type="button" className="cq-lang-btn cq-sr-btn" onClick={() => setSrOpen(true)} aria-haspopup="dialog" aria-label={(KS_TXT[lang] || KS_TXT.fr).title + " (Ctrl + K)"} title={(KS_TXT[lang] || KS_TXT.fr).title + " (Ctrl + K)"}>🔍</button>
+        <button type="button" className="cq-lang-btn cq-lx-btn" onClick={() => cqLex(null)} aria-haspopup="dialog" aria-label={(LX_TXT[lang] || LX_TXT.fr).btn} title={(LX_TXT[lang] || LX_TXT.fr).btn}><Icon name="book" size={18} /></button>
+        <button type="button" className="cq-lang-btn cq-sr-btn" onClick={() => setSrOpen(true)} aria-haspopup="dialog" aria-label={(KS_TXT[lang] || KS_TXT.fr).title + " (Ctrl + K)"} title={(KS_TXT[lang] || KS_TXT.fr).title + " (Ctrl + K)"}><Icon name="search" size={18} /></button>
         <div className="cq-lang" role="group" aria-label="Language">
           <button className={"cq-lang-btn" + (lang === "fr" ? " on" : "")}
                   onClick={() => pickLang("fr")}>FR</button>
@@ -20460,7 +20472,8 @@ export default function ChemistryQuest() {
                   onClick={() => pickLang("ar")}>ع</button>
         </div>
         <button type="button" className="cq-lang-btn cq-theme-btn" onClick={() => { thApply(nextTheme); setTheme(nextTheme); }}
-                title={(THM_TXT[lang] || THM_TXT.fr)[theme]} aria-label={(THM_TXT[lang] || THM_TXT.fr)[theme] + " → " + (THM_TXT[lang] || THM_TXT.fr)[nextTheme]}>{THM_ICON[theme]}</button>
+                title={(THM_TXT[lang] || THM_TXT.fr)[theme]} aria-label={(THM_TXT[lang] || THM_TXT.fr)[theme] + " → " + (THM_TXT[lang] || THM_TXT.fr)[nextTheme]}><Icon name={THM_SVG[theme]} size={18} /></button>
+        <button type="button" className={"cq-lang-btn cq-snd-btn" + (auOn ? " on" : "")} onClick={() => setSoundOpen(true)} aria-haspopup="dialog" aria-label={(AU_TXT[lang] || AU_TXT.fr).title} title={(AU_TXT[lang] || AU_TXT.fr).title}><Icon name={auOn ? "speaker" : "speakerOff"} size={18} /></button>
         </div>
       </header>
 
@@ -20478,24 +20491,20 @@ export default function ChemistryQuest() {
         </button>
         <span className="cq-act-sep" aria-hidden="true" />
         <button className="cq-act" onClick={() => setBkOpen(true)} aria-haspopup="dialog">
-          <span aria-hidden="true">💾</span><span>{(BK_TXT[lang] || BK_TXT.fr).btn}</span>
+          <Icon name="flask" size={16} /><span>{(BK_TXT[lang] || BK_TXT.fr).btn}</span>
         </button>
         {pf.rewards && <button className="cq-act" onClick={() => setExOpen(true)} aria-haspopup="dialog">
-          <span aria-hidden="true">🏅</span><span>{(EX_TXT[lang] || EX_TXT.fr).btn}</span>
+          <Icon name="medal" size={16} /><span>{(EX_TXT[lang] || EX_TXT.fr).btn}</span>
         </button>}
         <button className="cq-act cq-pf-btn" onClick={() => setPfOpen(true)} aria-haspopup="dialog">
-          <span aria-hidden="true">🎛</span><span>{(PF_TXT[lang] || PF_TXT.fr).btn} · {(PF_TXT[lang] || PF_TXT.fr).p[pf.profile][0].replace(/^\S+\s/, "")}</span>
+          <Icon name="sliders" size={16} /><span>{(PF_TXT[lang] || PF_TXT.fr).btn} · {(PF_TXT[lang] || PF_TXT.fr).p[pf.profile][0].replace(/^\S+\s/, "")}</span>
         </button>
         <span className="cq-act-sep" aria-hidden="true" />
         <button className="cq-act" onClick={() => setStOpen(true)} aria-haspopup="dialog">
-          <span aria-hidden="true">🎬</span><span>{(ST_TXT[lang] || ST_TXT.fr).btn}</span>
+          <Icon name="film" size={16} /><span>{(ST_TXT[lang] || ST_TXT.fr).btn}</span>
         </button>
         <button className="cq-act" onClick={toggleClass} aria-pressed={classView}>
-          <span aria-hidden="true">📽</span><span>{(CLS_TXT[lang] || CLS_TXT.fr).on}</span>
-        </button>
-        <span className="cq-act-sep" aria-hidden="true" />
-        <button className={"cq-act" + (auOn ? " cq-act-on" : "")} onClick={() => setSoundOpen(true)} aria-haspopup="dialog">
-          <span aria-hidden="true">{auOn ? "🎵" : "🔇"}</span><span>{(AU_TXT[lang] || AU_TXT.fr).btn}</span>
+          <Icon name="projector" size={16} /><span>{(CLS_TXT[lang] || CLS_TXT.fr).on}</span>
         </button>
       </div>
       {/* TÉLÉPHONE : installer + un seul bouton « Outils » (les mêmes outils, regroupés par usage) */}
@@ -20510,7 +20519,7 @@ export default function ChemistryQuest() {
         </button>
       </div>
       {toolsOpen && <ToolsPanel lang={lang} L={L} rewards={pf.rewards} auOn={auOn} classView={classView} standalone={standalone}
-        themeLabel={(THM_TXT[lang] || THM_TXT.fr)[theme]} themeIcon={THM_ICON[theme]}
+        themeLabel={(THM_TXT[lang] || THM_TXT.fr)[theme]} themeIcon={THM_SVG[theme]}
         onClose={() => { setToolsOpen(false); setTimeout(() => { try { toolsBtnRef.current && toolsBtnRef.current.focus(); } catch (e) {} }, 0); }}
         onPick={(id) => { setToolsOpen(false); runTool(id); }} />}
       {stOpen && <LazyStudioPanel lang={lang} current={stCurrent} incoming={stIncoming} onClose={(id) => { setStOpen(false); if (id) { setStBar(id); try { localStorage.setItem(ST_BAR_KEY, id); } catch (e) {} } }} onPlay={(seq) => { setStOpen(false); stShow(seq, 0); }} />}
@@ -22030,6 +22039,8 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 /* Barre d'outils : complète (groupée) sur grand écran, « Outils » sur téléphone */
 .cq-act-sep{width:1px;align-self:stretch;margin:4px 2px;background:var(--line,rgba(255,255,255,.14));}
 .cq-actions-compact{display:none;}
+.cq-actions-full{gap:8px;}
+.cq-actions-full .cq-act{padding:0 14px;}
 @media (max-width:640px){
   .cq-actions-full{display:none;}
   .cq-actions-compact{display:flex;flex-wrap:nowrap;}
@@ -23066,4 +23077,5 @@ const CLS_TXT = { fr: { on: "Affichage classe", off: "Quitter l'affichage classe
   en: { on: "Classroom display", off: "Leave classroom display", quiz: "⏱ Big-screen challenge", quizD: "Timer and periodic table, to project in class" },
   ar: { on: "عرض القسم", off: "الخروج من عرض القسم", quiz: "⏱ تحدٍّ على الشاشة الكبيرة", quizD: "مؤقّت وجدول دوري، للعرض في القسم" } };
 const THM_ICON = { dark: "☾", light: "☀", auto: "◐" };
+const THM_SVG = { dark: "moon", light: "sun", auto: "half" };
 
