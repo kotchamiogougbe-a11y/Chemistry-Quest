@@ -706,23 +706,13 @@ function QuantumBoxes({ Z, charge, lang }) {
               <div className="cq-qboxes">
                 {boxesFor(s.l, s.count).map((bx, i) => (
                   <div className="cq-qcell" key={i}>
-                    <div className="cq-qbox-cell" style={{ borderColor: colour + "99" }}>
-                      {["up", "down"].map((dir) => {
-                        if (!bx[dir]) return <span className="cq-qgap" key={dir} />;
-                        const k = dir === "up" ? i + 1 : nb + i + 1;
-                        const on = isSelSub && cur.k === k;
-                        return (
-                          <button key={dir} type="button"
-                            className={"cq-qarrow" + (on ? " on" : "")}
-                            style={{ color: thc(colour) }}
-                            aria-pressed={on}
-                            aria-label={`${s.n}${SUB_LETTER[s.l]} ${dir === "up" ? "↑" : "↓"}`}
-                            onClick={() => pick(s, k)}>
-                            {dir === "up" ? "↑" : "↓"}
-                          </button>
-                        );
-                      })}
-                    </div>
+                    {/* la case entière est la zone à toucher (au moins 24 px, même pour les 7 cases f) ; côté touché = flèche choisie, toucher encore = l'autre flèche */}
+                    {(() => { const kU = i + 1, kD = nb + i + 1, here = isSelSub && ((bx.up && cur.k === kU) || (bx.down && cur.k === kD)), onD = here && cur.k === kD;
+                      const arrows = ["up", "down"].map((dir) => <span key={dir} className={"cq-qarrow" + (here && onD === (dir === "down") ? " on" : "")} style={{ color: thc(colour) }}>{bx[dir] ? (dir === "up" ? "↑" : "↓") : ""}</span>);
+                      if (!bx.up && !bx.down) return <div className="cq-qbox-cell" style={{ borderColor: colour + "99" }}>{arrows}</div>;
+                      return <button type="button" className="cq-qbox-cell" style={{ borderColor: colour + "99" }} data-q={s.n + SUB_LETTER[s.l] + mlStr(bx.ml)} aria-pressed={here}
+                        aria-label={`${s.n}${SUB_LETTER[s.l]}, m = ${mlStr(bx.ml)} : ${here ? (onD ? "↓" : "↑") : (bx.up ? "↑" : "") + (bx.down ? "↓" : "")}`}
+                        onClick={(ev) => { if (!bx.down) return pick(s, kU); if (here) return pick(s, onD ? kU : kD); const r = ev.currentTarget.getBoundingClientRect(); pick(s, ev.detail && ev.clientX > r.left + r.width / 2 ? kD : kU); }}>{arrows}</button>; })()}
                     {isSelSub && <span className="cq-qml">{mlStr(bx.ml)}</span>}
                   </div>
                 ))}
@@ -2413,7 +2403,7 @@ const I18N = {
     refIsotope:"Isotope de r\u00e9f\u00e9rence", abund:"Abondance naturelle", halfLife:"Demi-vie",
     unstableIso:"Isotope instable ou tr\u00e8s rare dans la nature.", radioIso:"Tous les isotopes de cet \u00e9l\u00e9ment sont radioactifs.",
     quantTitle:"Cases quantiques et nombres quantiques",
-    quantHint:"Touche une fl\u00e8che pour lire les quatre nombres quantiques de cet \u00e9lectron.",
+    quantHint:"Touche une case pour lire les quatre nombres quantiques d'un \u00e9lectron ; touche-la encore pour passer \u00e0 l'autre.",
     quantLast:"Dernier \u00e9lectron (ordre de remplissage)", quantSel:"\u00c9lectron s\u00e9lectionn\u00e9",
     qnN:"n : couche (1, 2, 3\u2026)", qnL:"\u2113 : sous-couche (s = 0, p = 1, d = 2, f = 3)",
     qnMl:"m\u2113 : case, de \u2212\u2113 \u00e0 +\u2113", qnMs:"ms : spin, +\u00bd (\u2191) ou \u2212\u00bd (\u2193)",
@@ -2829,7 +2819,7 @@ const I18N = {
     refIsotope:"Reference isotope", abund:"Natural abundance", halfLife:"Half-life",
     unstableIso:"Unstable or very rare isotope in nature.", radioIso:"All isotopes of this element are radioactive.",
     quantTitle:"Orbital boxes and quantum numbers",
-    quantHint:"Tap an arrow to read the four quantum numbers of that electron.",
+    quantHint:"Tap a box to read the four quantum numbers of an electron; tap it again for the other one.",
     quantLast:"Last electron (filling order)", quantSel:"Selected electron",
     qnN:"n: shell (1, 2, 3…)", qnL:"ℓ: subshell (s = 0, p = 1, d = 2, f = 3)",
     qnMl:"mℓ: box, from −ℓ to +ℓ", qnMs:"ms: spin, +½ (↑) or −½ (↓)",
@@ -3245,7 +3235,7 @@ const I18N = {
     refIsotope:"نظير مرجعي", abund:"الوفرة الطبيعية", halfLife:"عمر النصف",
     unstableIso:"نظير غير مستقرّ أو نادر جدًا في الطبيعة.", radioIso:"جميع نظائر هذا العنصر مشعّة.",
     quantTitle:"الخانات الكمّية والأعداد الكمّية",
-    quantHint:"المس سهمًا لقراءة الأعداد الكمّية الأربعة لهذا الإلكترون.",
+    quantHint:"المس خانة لقراءة الأعداد الكمّية الأربعة لإلكترون؛ والمسها مرّة أخرى للانتقال إلى الآخر.",
     quantLast:"الإلكترون الأخير (حسب ترتيب الملء)", quantSel:"الإلكترون المحدَّد",
     qnN:"n : الغلاف (1، 2، 3…)", qnL:"ℓ : الغلاف الفرعي (s = 0، p = 1، d = 2، f = 3)",
     qnMl:"mℓ : الخانة، من −ℓ إلى +ℓ", qnMs:"ms : اللفّ المغزلي (السبين)، +½ (↑) أو −½ (↓)",
@@ -4121,9 +4111,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "214";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "215";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.41";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.42";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -11503,14 +11493,14 @@ function NaDouble({ T, lang, seq, setSeq }) {
   const n = seq.length, hb = seq.split("").reduce((t, c, i) => t + NA_HB(c, comp[i]), 0), mis = seq.split("").filter((c, i) => !NA_HB(c, comp[i])).length;
   const gcN = seq.split("").filter((c) => c === "G" || c === "C").length, atN = n - gcN;
   const tm = n < 14 ? 2 * atN + 4 * gcN : 64.9 + (41 * (gcN - 16.4)) / Math.max(1, n);
-  const per = 10;
+  const per = typeof window !== "undefined" && window.innerWidth < 350 ? 8 : 10, VW = 40 + per * 30;   // très petit écran : 8 paires par ligne, pour des bases d'au moins 24 px
   return (<>
     <p className="cq-lab-intro">{T.dsIntro}</p>
     <div className="cq-rx-row cq-wi-btns" dir="ltr">{"ATGC".split("").map((c) => <button key={c} type="button" className="cq-orb-btn cq-na-add" style={{ color: thc(NA_B[c].col) }} onClick={() => add(c)}>+ {c}</button>)}
       <button type="button" className="cq-anim-btn" disabled={!n} onClick={() => { if (lock) setBot(comp.slice(0, -1)); setSeq(seq.slice(0, -1)); }}>⌫</button>
       <button type="button" className="cq-anim-btn" disabled={!n} onClick={() => { setSeq(""); setBot(lock ? [] : null); }}>↺ {T.clear}</button></div>
     <label className="cq-na-lock"><input type="checkbox" checked={lock} onChange={toggleLock} /> {T.lock}</label>
-    <svg viewBox={`0 0 340 ${Math.max(1, Math.ceil(n / per)) * 92 + 6}`} className="cq-rx-svg" role="group" aria-label={seq} dir="ltr">
+    <svg viewBox={`0 0 ${VW} ${Math.max(1, Math.ceil(n / per)) * 92 + 6}`} className="cq-rx-svg" role="group" aria-label={seq} dir="ltr">
       {Array.from({ length: Math.max(1, Math.ceil(n / per)) }, (_, r) => <g key={r} transform={`translate(0 ${r * 92})`}>
         <text x="4" y="22" fontSize="8" fill="#8d9bb8">5′</text><text x="4" y="78" fontSize="8" fill="#8d9bb8">3′</text>
         {seq.slice(r * per, r * per + per).split("").map((c, k) => {
@@ -11524,7 +11514,7 @@ function NaDouble({ T, lang, seq, setSeq }) {
             <text x={x} y="74" textAnchor="middle" fontSize="13" fontWeight="700" fill="#fff">{d}</text>
           </g>;
         })}
-        <text x="330" y="22" textAnchor="end" fontSize="8" fill="#8d9bb8">3′</text><text x="330" y="78" textAnchor="end" fontSize="8" fill="#8d9bb8">5′</text>
+        <text x={VW - 10} y="22" textAnchor="end" fontSize="8" fill="#8d9bb8">3′</text><text x={VW - 10} y="78" textAnchor="end" fontSize="8" fill="#8d9bb8">5′</text>
       </g>)}
     </svg>
     {n > 0 && <>
@@ -14179,6 +14169,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.42", { fr: "Cases quantiques plus faciles à toucher : il suffit de toucher la case, et non plus la petite flèche, pour lire les quatre nombres quantiques d'un électron ; toucher encore passe à l'autre électron de la case. Sur les très petits écrans, les bases de l'ADN sont aussi plus grandes.",
+    en: "Quantum boxes easier to tap: just tap the box, no longer the tiny arrow, to read the four quantum numbers of an electron; tap again for the other electron of the box. On very small screens, the DNA bases are larger too.",
+    ar: "خانات كمّية أسهل لمسًا: يكفي لمس الخانة، لا السهم الصغير، لقراءة الأعداد الكمّية الأربعة لإلكترون؛ ولمسها مرّة أخرى ينتقل إلى الإلكترون الآخر في الخانة. وعلى الشاشات الصغيرة جدًّا صارت قواعد الـDNA أكبر أيضًا." }],
   ["0.99.41", { fr: "Tableau périodique plus facile à toucher sur téléphone : les cases s'ouvrent à une taille confortable, deux fois plus grandes qu'avant, et le tableau se fait glisser de côté. Le bouton « Vue d'ensemble » montre les 118 éléments d'un coup, « Grandes cases » y revient. La mini-carte, placée au-dessus, ne cache plus aucune case, et le tableau suit la case choisie au clavier.",
     en: "Periodic table easier to tap on a phone: cells open at a comfortable size, twice as large as before, and the table slides sideways. The “Whole table” button shows all 118 elements at once, “Large cells” goes back. The mini-map, now above the table, no longer hides any cell, and the table follows the cell chosen with the keyboard.",
     ar: "جدول دوري أسهل لمسًا على الهاتف: تُفتح الخانات بحجم مريح، ضعف ما كانت عليه، ويُسحب الجدول جانبيًا. يُظهر زرّ «الجدول كاملًا» العناصر الـ118 دفعة واحدة، ويعيدك زرّ «خانات كبيرة» إليها. ولم تعد الخريطة المصغّرة، الموضوعة فوق الجدول، تخفي أي خانة، ويتبع الجدول الخانة المختارة بلوحة المفاتيح." }],
@@ -21273,13 +21266,13 @@ const CSS = `
 .cq-qboxes{display:flex;flex-wrap:wrap;gap:3px;min-width:0;}
 .cq-qcell{display:flex;flex-direction:column;align-items:center;gap:1px;}
 .cq-qbox-cell{display:flex;align-items:center;justify-content:center;width:min(42px,calc((100vw - 132px) / 7));height:34px;
-  border:1.5px solid;border-radius:5px;background:#ffffff06;box-sizing:border-box;}
-.cq-qarrow{all:unset;box-sizing:border-box;cursor:pointer;width:min(19px,calc((100vw - 132px) / 15));height:30px;display:flex;
+  border:1.5px solid;border-radius:5px;background:#ffffff06;box-sizing:border-box;padding:0;min-width:24px;font:inherit;color:inherit;}
+button.cq-qbox-cell{cursor:pointer;-webkit-tap-highlight-color:transparent;}
+button.cq-qbox-cell:focus-visible{outline:2px solid #fff;outline-offset:2px;}
+.cq-qarrow{box-sizing:border-box;width:min(19px,calc((100vw - 132px) / 15));height:30px;display:flex;
   align-items:center;justify-content:center;font-size:17px;font-weight:700;line-height:1;
-  border-radius:4px;-webkit-tap-highlight-color:transparent;}
+  border-radius:4px;}
 .cq-qarrow.on{background:#ffffff1f;box-shadow:0 0 0 1.5px currentColor;}
-.cq-qarrow:focus-visible{outline:2px solid #fff;outline-offset:1px;}
-.cq-qgap{width:min(19px,calc((100vw - 132px) / 15));height:30px;display:block;}
 .cq-qml{font-family:'Space Mono',monospace;font-size:9.5px;color:#9fb0c8;}
 .cq-qread{background:#ffffff0a;border:1px solid #ffffff12;border-radius:10px;padding:9px 11px;
   display:flex;flex-direction:column;gap:6px;}
@@ -21479,7 +21472,7 @@ body.cq-has-stbar{padding-bottom:130px;}
 @supports (width:1cqw){
   .cq-qrows{container-type:inline-size;}
   .cq-qbox-cell{width:min(42px,calc((100cqw - 62px) / 7));}
-  .cq-qarrow,.cq-qgap{width:min(19px,calc((100cqw - 62px) / 15));}
+  .cq-qarrow{width:min(19px,calc((100cqw - 62px) / 15));}
 }
 .cq-lazy{min-height:140px;display:flex;align-items:center;justify-content:center;}
 .cq-lazy-dot{width:28px;height:28px;border-radius:50%;border:3px solid #ffffff22;border-top-color:var(--gold-bright);animation:cqspin 1s linear infinite;}
@@ -21796,7 +21789,7 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-sb-act,.cq-sb-next{margin:8px 0;min-height:40px;}.cq-sb-bal{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:#050a1c;border:1px solid #8d9bb8;margin:6px 0;font-size:12.5px;}
 .cq-sb-bal output{font-family:'Space Grotesk',monospace;font-size:24px;color:#7fd18b;font-variant-numeric:tabular-nums;}
 .cq-sb-res{display:grid;gap:4px;margin:8px 0;}.cq-sb-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:5px 8px;border-radius:8px;border:1px solid #ffffff1a;font-size:13px;}.cq-sb-row b{font-weight:600;text-align:end;}
-.cq-sb-warn{margin:2px 0;font-size:13px;color:#E8C778;}.cq-hy{margin:10px 0;padding:8px 12px;border:1px dashed rgba(232,199,120,.45);border-radius:12px;background:rgba(232,199,120,.05);}.cq-hy summary{cursor:pointer;color:#E8C778;}.cq-hy-opt{font-size:12px;opacity:.75;}.cq-hy-q{font-weight:600;margin:6px 0;}.cq-hy-why{display:block;font-size:13px;margin:8px 0;}.cq-hy-why input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:6px 8px;border-radius:8px;border:1px solid rgba(141,155,184,.5);background:transparent;color:inherit;font:inherit;}.cq-hy-pend{margin:6px 0;font-size:13.5px;}.cq-hy-clue{margin:4px 0;color:#9AE6F5;font-size:13px;}.cq-hy-cmp .cq-sb-row b{text-align:end;}.cq-veil{margin:8px 0;padding:10px;border-radius:10px;background:rgba(141,155,184,.12);font-size:13px;text-align:center;}.cq-mode[data-mode="jeu"]{white-space:nowrap;}.cq-med-atom:focus-visible,.cq-med-bondg:focus-visible{outline:none;}.cq-med-atom:focus-visible circle:first-of-type{stroke:#E8C778;stroke-width:3;}.cq-med-bondg:focus-visible .cq-med-bond{stroke:#E8C778;}.cq-at-q{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:12px;border:1px solid rgba(141,155,184,.5);background:transparent;color:inherit;font:inherit;margin:6px 0;}.cq-at-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;}.cq-at-item{width:100%;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:10px;border:1px solid rgba(141,155,184,.3);background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer;}.cq-at-item span{flex:1;}.cq-at-item i{font-style:normal;}.cq-at-names{display:inline-flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;}.cq-at-ms{margin:4px 0;padding-inline-start:20px;}.cq-gm-board.cq-at-draw .cq-med{max-height:min(30vh,220px);}.cq-gm-cx{height:min(46vh,360px);}.cq-gm-num{min-width:2.2em;text-align:center;font-size:18px;}
+.cq-sb-warn{margin:2px 0;font-size:13px;color:#E8C778;}.cq-hy{margin:10px 0;padding:8px 12px;border:1px dashed rgba(232,199,120,.45);border-radius:12px;background:rgba(232,199,120,.05);}.cq-hy summary{min-height:24px;cursor:pointer;color:#E8C778;}.cq-hy-opt{font-size:12px;opacity:.75;}.cq-hy-q{font-weight:600;margin:6px 0;}.cq-hy-why{display:block;font-size:13px;margin:8px 0;}.cq-hy-why input{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:6px 8px;border-radius:8px;border:1px solid rgba(141,155,184,.5);background:transparent;color:inherit;font:inherit;}.cq-hy-pend{margin:6px 0;font-size:13.5px;}.cq-hy-clue{margin:4px 0;color:#9AE6F5;font-size:13px;}.cq-hy-cmp .cq-sb-row b{text-align:end;}.cq-veil{margin:8px 0;padding:10px;border-radius:10px;background:rgba(141,155,184,.12);font-size:13px;text-align:center;}.cq-mode[data-mode="jeu"]{white-space:nowrap;}.cq-med-atom:focus-visible,.cq-med-bondg:focus-visible{outline:none;}.cq-med-atom:focus-visible circle:first-of-type{stroke:#E8C778;stroke-width:3;}.cq-med-bondg:focus-visible .cq-med-bond{stroke:#E8C778;}.cq-at-q{width:100%;box-sizing:border-box;padding:9px 12px;border-radius:12px;border:1px solid rgba(141,155,184,.5);background:transparent;color:inherit;font:inherit;margin:6px 0;}.cq-at-list{list-style:none;margin:0;padding:0;display:grid;gap:6px;}.cq-at-item{width:100%;display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:10px;border:1px solid rgba(141,155,184,.3);background:transparent;color:inherit;font:inherit;text-align:start;cursor:pointer;}.cq-at-item span{flex:1;}.cq-at-item i{font-style:normal;}.cq-at-names{display:inline-flex;flex-wrap:wrap;gap:4px;justify-content:flex-end;}.cq-at-ms{margin:4px 0;padding-inline-start:20px;}.cq-gm-board.cq-at-draw .cq-med{max-height:min(30vh,220px);}.cq-gm-cx{height:min(46vh,360px);}.cq-gm-num{min-width:2.2em;text-align:center;font-size:18px;}
 .cq-gm-eq{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 4px;margin:10px 0;}.cq-gm-sp{display:inline-flex;flex-direction:column;align-items:center;gap:2px;padding:4px 6px;border:1px solid rgba(232,199,120,.3);border-radius:12px;}.cq-gm-goal bdi,.cq-gm-hint bdi,[data-gm-given] bdi{white-space:nowrap;}.cq-gm-list[hidden]{display:none;}.cq-hy-req{margin:6px 0;padding:8px 10px;border-radius:10px;background:rgba(232,199,120,.12);border:1px solid rgba(232,199,120,.45);font-size:14px;}.cq-hy-gate{margin:6px 0;font-size:13px;color:#E8C778;}.cq-hyreq-set{border:1px solid rgba(154,230,245,.25);border-radius:12px;padding:8px 12px;margin:10px 0;}.cq-hyreq-set .cq-ex-opt{display:flex;gap:8px;align-items:center;min-height:32px;}.cq-gm-tog{all:unset;box-sizing:border-box;display:flex;width:100%;min-height:44px;justify-content:space-between;align-items:center;gap:10px;cursor:pointer;}.cq-gm-tog:focus-visible{outline:2px solid #E8C778;outline-offset:3px;border-radius:8px;}.cq-gm-prog{font-size:14px;color:#9ae6f5;white-space:nowrap;font-weight:500;}.cq-gm-grp{display:inline-flex;align-items:center;gap:4px;}.cq-gm-step{display:inline-flex;align-items:center;gap:2px;}.cq-gm-f{font-size:20px;font-weight:600;}.cq-gm-plus,.cq-gm-arrow{font-size:20px;color:#E8C778;padding:0 2px;}
 .cq-vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}.cq-gm-sign{margin-inline-start:8px;min-width:44px;min-height:44px;font-size:18px;line-height:1;}.cq-gm-tally{border-collapse:collapse;margin:8px auto;font-size:14px;min-width:240px;}.cq-gm-tally caption{text-align:start;color:#E8C778;margin-bottom:4px;}.cq-gm-tally th,.cq-gm-tally td{padding:4px 10px;border-bottom:1px solid rgba(154,230,245,.2);text-align:center;}.cq-gm-ok{color:#7fd18b;}.cq-gm-ko{color:#ffb38a;}.cq-gm-field{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-size:14px;}.cq-gm-field input{max-width:9em;padding:7px 10px;border-radius:10px;border:1px solid rgba(141,155,184,.5);background:transparent;color:inherit;font:inherit;}.cq-gm-unit{display:flex;align-items:center;gap:6px;}.cq-gm{max-width:760px;margin:0 auto;padding:4px 2px 18px;}.cq-gm-head{margin:8px 0 12px;padding:10px 12px;border:1px solid rgba(232,199,120,.35);border-radius:14px;background:rgba(232,199,120,.06);}.cq-gm-lvl{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#E8C778;}.cq-gm-bar{height:8px;border-radius:6px;background:rgba(141,155,184,.25);overflow:hidden;margin:6px 0 2px;}.cq-gm-bar i{display:block;height:100%;background:linear-gradient(90deg,#E8C778,#6FD3E8);}.cq-gm-gems{margin:4px 0 0;font-size:13.5px;}.cq-gm-camp{margin:14px 0;}.cq-gm-list{list-style:none;margin:0;padding:0;display:grid;gap:8px;}.cq-gm-item{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;border:1px solid rgba(141,155,184,.3);}.cq-gm-item.ok{border-color:rgba(127,209,139,.6);}.cq-gm-item.lock{opacity:.6;}.cq-gm-n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:rgba(111,211,232,.15);color:#6FD3E8;}.cq-gm-item.ok .cq-gm-n{background:rgba(127,209,139,.2);color:#7fd18b;}.cq-gm-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;}.cq-gm-t small{font-size:12.5px;opacity:.8;}.cq-gm-tro{font-size:12.5px;padding:4px 8px;border-radius:10px;border:1px solid rgba(141,155,184,.3);opacity:.65;}.cq-gm-tro.on{opacity:1;border-color:rgba(232,199,120,.6);}.cq-gm-goal{margin:4px 0 8px;}.cq-gm-board .cq-med{width:100%;max-height:52vh;}.cq-gm-hint{margin:6px 0;padding:6px 10px;border-inline-start:3px solid #E8C778;font-size:13.5px;}.cq-gm-err{margin:8px 0;padding:8px 12px;border-radius:12px;border:1px solid rgba(154,230,245,.45);background:rgba(154,230,245,.07);}.cq-gm-err p{margin:3px 0;}.cq-gm-win{padding:12px;border-radius:14px;border:1px solid rgba(127,209,139,.5);background:rgba(127,209,139,.06);}.cq-gm-gain{font-size:18px;font-weight:700;color:#E8C778;margin:4px 0;}.cq-sb-ok{margin:4px 0;color:#7fd18b;font-size:13px;}
 .cq-sb-scene{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:6px 0;}.cq-sb-beaker{width:150px;height:auto;}.cq-sb-hydro{width:220px;max-width:100%;height:auto;}

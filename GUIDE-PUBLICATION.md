@@ -83,6 +83,14 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.42 — zones à toucher de toute l'application
+
+- **Contrôle** : `essai-cibles.mjs` parcourt tous les onglets, les fenêtres du haut et une mission de chaque type, et relève chaque zone de moins de 24 × 24 px (WCAG 2.2, critère 2.5.8). Vraies tailles d'écran : 320 et 360 px.
+- **Corrigé** : flèches des cases quantiques (12 à 17 px de large) : la case entière devient la zone à toucher (27 px au moins, même pour les 7 cases f) ; bases de l'ADN sur écran de moins de 350 px (8 paires par ligne au lieu de 10) ; titre « Ton hypothèse » (24 px de haut).
+- **Restent signalés, sans correction** : les liaisons de l'éditeur de molécules, dont la zone tactile réelle est invisible et plus large que le trait mesuré ; les noyaux de la réaction en chaîne à 320 px (22 px, assez espacés).
+- `essai-quantique.mjs` : toucher, clavier, uranium, trois langues.
+- Cache : `chemistry-quest-v215`.
+
 ## Version stable 0.99.41 — tableau périodique lisible au doigt
 
 - **Pourquoi** : à l'ouverture, une case mesurait 13,9 px sur un écran de 320 px et 17,4 px sur 390 px (minimum WCAG 2.2 : 24 px). Présentation validée par le fondateur le 29 décembre.
