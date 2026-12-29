@@ -23,6 +23,7 @@ import { RX_N, plN } from "./engines/plural.js";   // pluriel des compteurs (ara
 import { E0 as RX_E0, COUPLE as RX_COUPLE } from "./engines/redox.js";   // REDOX ENGINE 001   // ACID-BASE ENGINE 001
 import { RX, RX_SP, atomTally, minimalCoefs, formulaCounts as rxCounts, atomicMass as rxMass } from "./engines/reaction.js";   // REACTION ENGINE 001
 import { GAME_KEY, CAMPAIGNS, MISSIONS, missionById, checkMission, gameEmpty, gameLoad, completeMission, levelOf, unlocked, TROPHIES, gameGems, HINT_BONUS, STRUCTS } from "./engines/game.js";
+import { legible, legibleCss, watchDrawings } from "./engines/svgtext.js";   // textes des dessins : 11 px au moins
 import { ptReadScale } from "./engines/zoom.js";   // ouverture lisible du tableau périodique
 import { givenFor } from "./engines/given.js";   // GAME ENGINE 001 (Chemistry Quest Game)
 import { TH_BE, TH_RX, TH_G } from "./engines/thermo-game.js";
@@ -4111,9 +4112,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "215";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "216";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.42";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.43";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -4902,8 +4903,8 @@ function AstonCurve({ lang, inZN, outZN, onPick }) {
   const nm = (p) => (p.A > 1 ? SUPN(p.A) : "") + (p.z ? ELEMENTS[p.z - 1][0] : "n");
   return <div className="cq-fu-curve"><h4 className="cq-mt-h4">{T.curve}</h4>
     <svg viewBox={"0 0 " + W + " " + H} role="img" aria-label={T.curve} direction="ltr" style={{ direction: "ltr", width: "100%", height: "auto", display: "block" }}>
-      {[2, 4, 6, 8].map((b) => <g key={b}><line x1="30" x2={W - 6} y1={yB(b)} y2={yB(b)} style={{ stroke: "#8d9bb8", strokeOpacity: 0.25 }} /><text x="4" y={yB(b) + 3} style={{ fill: "#8d9bb8", fontSize: "9px" }}>{b} MeV</text></g>)}
-      {[2, 4, 12, 56, 238].map((A) => <text key={A} x={xA(A)} y={H - 6} textAnchor="middle" style={{ fill: "#8d9bb8", fontSize: "9px" }}>A={A}</text>)}
+      {[2, 4, 6, 8].map((b) => <g key={b}><line x1="30" x2={W - 6} y1={yB(b)} y2={yB(b)} style={{ stroke: "#8d9bb8", strokeOpacity: 0.25 }} /><text x="4" y={yB(b) + 3} style={{ fill: "#8d9bb8", fontSize: legible(9) }}>{b} MeV</text></g>)}
+      {[2, 4, 12, 56, 238].map((A) => <text key={A} x={A > 200 ? W - 2 : xA(A)} y={H - 6} textAnchor={A > 200 ? "end" : "middle"} style={{ fill: "#8d9bb8", fontSize: legible(9) }}>A={A}</text>)}
       <polyline points={line} style={{ fill: "none", stroke: "#6FD3E8", strokeOpacity: 0.55, strokeWidth: 1.2 }} />
       {pts.map((p, i) => { const on = isIn(p) || isOut(p); return <circle key={i} cx={xA(p.A)} cy={yB(p.BA)} r={on ? 5.5 : p.main ? 2.6 : 1.8} data-nuc={p.z + "-" + p.n} onClick={() => setSel(p)}
         style={{ fill: isOut(p) ? "#E8C778" : isIn(p) ? "#6FA8FF" : "#e6ecf8", fillOpacity: on ? 1 : 0.6, stroke: on ? "#0b1430" : "none", cursor: "pointer" }} />; })}
@@ -5514,7 +5515,7 @@ function BarrierLab({ L, lang, a, b, onFuse, triple, pp }) {
         <text x={(X0 + X1) / 2 + 20} y={yE - 4} textAnchor="middle" className="cq-bc-t cq-bc-te">E = {eFmt}</text>
         <text x={xr(ph.R) + 4} y={yv(ph.Vc) - 4} className="cq-bc-t cq-bc-tb">{L.bcBarrierShort} ≈ {fmtMeV(ph.Vc / 1000, lang)} MeV</text>
         {E < ph.Vc && rt < rMax * 1.001 && <text x={Math.min(xT + 3, X1 - 60)} y={Y0 - 6} className="cq-bc-t">{L.bcTurn}</text>}
-        {E < ph.Vc && rt > rMax && <text x={X1 - 22} y={Y0 + 15} textAnchor="end" className="cq-bc-t cq-bc-te">{L.bcTurn} → {fmtBig(rt, lang)} fm</text>}
+        {E < ph.Vc && rt > rMax && <text x={X1 - 22} y={Y0 + 12} textAnchor="end" className="cq-bc-t cq-bc-te">{L.bcTurn} → {fmtBig(rt, lang)} fm</text>}
         <text x={X0 + 3} y={Y0 + 27} className="cq-bc-t">{L.bcStrong}</text>
         <text x={X1} y={Y0 + 26} textAnchor="end" className="cq-bc-t cq-bc-dim">{L.bcAxisR}</text>
         <g transform={`translate(${xr(0)} ${Y0 + 10})`}><Particle id={a.id} /></g>
@@ -6588,8 +6589,8 @@ function EsterLab({ L, lang, onMol }) {
       <p className="cq-rx-hint">{L.ceMicroHint}</p>
 
       <h4 className="cq-bc-h">{L.ceGraphH}</h4>
-      <svg viewBox={`0 0 ${GW} ${GH + 12}`} className="cq-bc-svg" role="img" aria-label={L.ceGraphH} dir="ltr">
-        <rect x="0" y="0" width={GW} height={GH + 12} rx="12" className="cq-rx-bg" />
+      <svg viewBox={`0 0 ${GW + 8} ${GH + 12}`} className="cq-bc-svg" role="img" aria-label={L.ceGraphH} dir="ltr">
+        <rect x="0" y="0" width={GW + 8} height={GH + 12} rx="12" className="cq-rx-bg" />
         <line x1={x0} y1={y0} x2={x1} y2={y0} className="cq-bc-ax" /><line x1={x0} y1={y1} x2={x0} y2={y0} className="cq-bc-ax" />
         <line x1={x0} y1={Y(sim.xe)} x2={x1} y2={Y(sim.xe)} className="cq-ch-ref" />
         <text x={x1 - 2} y={Y(sim.xe) - 4} textAnchor="end" className="cq-bc-t cq-bc-te">{par.dry && !par.hyd ? L.ceTotal : L.ceEqLine}</text>
@@ -6720,8 +6721,8 @@ function TitrationLab({ L, lang }) {
         <text x="282" y="202" textAnchor="middle" className="cq-bc-t cq-bc-dim">{L.tiMeter}</text>
         <text x="282" y="224" textAnchor="middle" className="cq-ti-big">pH {fm(pH, 2)}</text>
         <line x1="236" y1="200" x2="212" y2="216" className="cq-bc-ax" />
-        <rect x="10" y="196" width="96" height="36" rx="8" className="cq-ti-meter" />
-        <text x="58" y="210" textAnchor="middle" className="cq-bc-t cq-bc-dim">{L["tiI_" + ind]}</text>
+        <rect x="8" y="180" width="100" height="52" rx="8" className="cq-ti-meter" />
+        {twoLines(L["tiI_" + ind], 13).map((s, k, a) => <text key={k} x="58" y={a.length > 1 ? 194 + k * 14 : 202} textAnchor="middle" className="cq-bc-t cq-bc-dim">{s}</text>)}
         <rect x="20" y="216" width="76" height="9" rx="4" style={{ fill: col, transition: "fill .25s" }} />
       </svg>
       <div className="cq-rx-row cq-ch-ctl">
@@ -7122,7 +7123,7 @@ function KnArrhenius({ T: X, lang }) {
     <div className="cq-rx-row cq-wi-btns">{[["fridge", 4], ["body", 37], ["cook", 100]].map(([k, v]) => <button key={k} type="button" className={"cq-orb-btn" + (tc === v ? " on" : "")} onClick={() => setTc(v)}>{X.pre[k]}</button>)}
       <button type="button" className={"cq-orb-btn" + (cat ? " on" : "")} aria-pressed={cat} onClick={() => setCat(!cat)}>⚗ {X.cat}</button></div>
     <svg viewBox="0 0 340 118" className="cq-rx-svg" role="img" aria-label={X.curve} dir="ltr">
-      <line x1={X0} y1="100" x2={X0 + W} y2="100" stroke="#ffffff40" /><text x={X0 + W} y="113" textAnchor="end" fontSize="8.5" fill="#8d9bb8">E (kJ/mol)</text>
+      <line x1={X0} y1="100" x2={X0 + W} y2="100" stroke="#ffffff40" /><text x={X0 + W} y="94" textAnchor="end" fontSize="8.5" fill="#8d9bb8">E (kJ/mol)</text>
       {[0, 5, 10, 15, 20].map((E) => <text key={E} x={xs(E)} y="112" textAnchor="middle" fontSize="8" fill="#8d9bb8">{E}</text>)}
       <polyline points={path(T1)} fill="none" stroke="#6FD3E8" strokeWidth="2" /><polyline points={path(T2)} fill="none" stroke="#ff9b4a" strokeWidth="2" strokeDasharray={tc === 25 ? "4 3" : ""} />
       <text x={X0 + 4} y="12" fontSize="8.5" fill="#6FD3E8">25 °C</text><text x={X0 + 44} y="12" fontSize="8.5" fill="#ff9b4a">{tc} °C</text>
@@ -7311,7 +7312,7 @@ function EzKinetics({ X, lang }) {
   const now = v(S, mode), cl = lang === "fr" ? " :" : ":";
   return (<>
     <p className="cq-lab-intro">{X.mIntro}</p>
-    <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={X.v} dir="ltr">
+    <svg viewBox="-26 0 366 150"className="cq-rx-svg" role="img" aria-label={X.v} dir="ltr">
       <line x1="34" y1="130" x2="328" y2="130" stroke="#ffffff40" /><line x1="34" y1="12" x2="34" y2="130" stroke="#ffffff40" />
       <line x1="34" x2="328" y1={ys(Vmax)} y2={ys(Vmax)} stroke="#E8C77888" strokeDasharray="4 3" /><text x="326" y={ys(Vmax) - 3} textAnchor="end" fontSize="8.5" fill="#E8C778">{X.vmax}</text>
       <line x1="34" x2={xs(Km)} y1={ys(Vmax / 2)} y2={ys(Vmax / 2)} stroke="#ff9b4a88" strokeDasharray="3 3" /><line x1={xs(Km)} x2={xs(Km)} y1={ys(Vmax / 2)} y2="130" stroke="#ff9b4a88" strokeDasharray="3 3" />
@@ -7477,9 +7478,9 @@ function EbQK({ X, lang }) {
     {sl(X.a, a, setA)}{sl(X.b, b, setB)}{sl(X.c, c, setC)}
     <p className="cq-mol-status" aria-live="polite">{X.q}{cl} <b dir="ltr">Q = {isFinite(Q0) ? ebNum(Q0, Q0 < 10 ? 2 : 0, lang) : "∞"}</b> · <span dir="ltr">K = {EB_K}</span></p>
     <p className="cq-nz-txt">{msg}</p>
-    <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={X.col} dir="ltr">
+    <svg viewBox="0 0 340 156"lassName="cq-rx-svg" role="img" aria-label={X.col} dir="ltr">
       {cur.map((v, i) => <g key={i}><rect x={40 + i * 70} y={120 - v * 50} width="46" height={v * 50} rx="4" fill={cols[i]} opacity="0.85" /><text x={63 + i * 70} y="135" textAnchor="middle" fontSize="10" fill="#e8eef8">{labs[i]}</text><text x={63 + i * 70} y={114 - v * 50} textAnchor="middle" fontSize="8.5" fill="#E8C778">{ebNum(v, 2, lang)}</text></g>)}
-      <rect x="262" y="30" width="56" height="90" rx="10" fill={`rgba(150,60,200,${Math.min(0.9, 0.05 + cur[1] * 0.45)})`} stroke="#ffffff44" /><text x="290" y="135" textAnchor="middle" fontSize="8.5" fill="#c9d3ea">{X.col}</text>
+      <rect x="262" y="30" width="56" height="90" rx="10" fill={`rgba(150,60,200,${Math.min(0.9, 0.05 + cur[1] * 0.45)})`} stroke="#ffffff44" />{twoLines(X.col, 12).map((s, k) => <text key={k} x="290" y={135 + k * 14} textAnchor="middle" fontSize="8.5" fill="#c9d3ea">{s}</text>)}
     </svg>
     <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => setAnim((n) => n + 1)} disabled={f >= 1}>▶ {X.go}</button><button type="button" className="cq-anim-btn" onClick={() => setF(0)}>↺ {X.reset}</button></div>
     {f >= 1 && <p className="cq-mol-status ok">{X.reached}{cl} <span dir="ltr">Q = [HI]²/([H₂][I₂]) = {cur[0] * cur[1] > 1e-9 ? ebNum((cur[2] * cur[2]) / (cur[0] * cur[1]), 1, lang) : "—"} ≈ K</span></p>}
@@ -7504,12 +7505,12 @@ function EbChatelier({ X, lang }) {
   const setT2 = (v) => { setPrev({ tc, P }); setTc(v); }, setP2 = (v) => { setPrev({ tc, P }); setP(v); };
   return (<>
     <p className="cq-lab-intro">{X.lIntro}</p>
-    <svg viewBox="0 0 340 140" className="cq-rx-svg" role="img" aria-label={X.y} dir="ltr">
+    <svg viewBox="0 0 340 146"className="cq-rx-svg" role="img" aria-label={X.y} dir="ltr">
       <line x1="34" y1="120" x2="326" y2="120" stroke="#ffffff40" /><line x1="34" y1="16" x2="34" y2="120" stroke="#ffffff40" />
       {[0, 25, 50, 75, 100].map((v) => <text key={v} x="30" y={ys(v) + 3} textAnchor="end" fontSize="8" fill="#8d9bb8">{v}</text>)}
-      {[200, 300, 400, 500, 600, 700].map((t) => <text key={t} x={xs(t)} y="132" textAnchor="middle" fontSize="8" fill="#8d9bb8">{t}</text>)}
-      <text x="326" y="114" textAnchor="end" fontSize="8" fill="#8d9bb8">°C</text><text x="38" y="14" fontSize="8.5" fill="#8d9bb8">% NH₃</text>
-      {curves.map((d, i) => <g key={i}><polyline points={d} fill="none" stroke={["#6FD3E866", "#6FD3E8aa", "#6FD3E8"][i]} strokeWidth="1.5" /><line x1="250" x2="266" y1={22 + i * 11} y2={22 + i * 11} stroke={["#6FD3E866", "#6FD3E8aa", "#6FD3E8"][i]} strokeWidth="2" /><text x="270" y={25 + i * 11} fontSize="8" fill="#6FD3E8">{[50, 200, 300][i]} bar</text></g>)}
+      {[200, 300, 400, 500, 600, 700].map((t) => <text key={t} x={xs(t)} y="138" textAnchor="middle" fontSize="8" fill="#8d9bb8">{t}</text>)}
+      <text x="326" y="100" textAnchor="end" fontSize="8" fill="#8d9bb8">°C</text><text x="38" y="14" fontSize="8.5" fill="#8d9bb8">% NH₃</text>
+      {curves.map((d, i) => <g key={i}><polyline points={d} fill="none" stroke={["#6FD3E866", "#6FD3E8aa", "#6FD3E8"][i]} strokeWidth="1.5" /><line x1="250" x2="266" y1={22 + i * 14} y2={22 + i * 14} stroke={["#6FD3E866", "#6FD3E8aa", "#6FD3E8"][i]} strokeWidth="2" /><text x="270" y={26 + i * 14} fontSize="8" fill="#6FD3E8">{[50, 200, 300][i]} bar</text></g>)}
       <rect x={xs(400)} y="16" width={xs(450) - xs(400)} height="104" fill="#E8C77814" />
       <circle cx={xs(tc)} cy={ys(y)} r="5" fill="#E8C778" />
     </svg>
@@ -10025,7 +10026,7 @@ function SrCompare({ X, lang, onNav }) {
     <svg viewBox="0 0 340 250" className="cq-rx-svg" role="img" aria-label={X.cIntro} dir="ltr">
       {[0, 2, 4, 6, 8].map((e) => <g key={e}><line x1={xs(Math.pow(10, e))} x2={xs(Math.pow(10, e))} y1="8" y2="236" stroke="#ffffff12" /><text x={xs(Math.pow(10, e))} y="246" textAnchor="middle" fontSize="8" fill="#8d9bb8">10{["⁰", "", "²", "", "⁴", "", "⁶", "", "⁸"][e]}</text></g>)}
       {SR_E.map(([k, v], i) => { const nuc = k === "fis" || k === "fus", y = 12 + i * 28; return <g key={k}><text x="8" y={y} fontSize="9" fill="#e8eef8">{X.e[k]} · <tspan fill={nuc ? "#ff9b4a" : "#6FD3E8"}>{nuc ? X.nuc : X.chem}</tspan></text>
-        <rect x="8" y={y + 4} width={Math.max(3, xs(v) - 8)} height="11" rx="3" fill={nuc ? "#ff9b4a" : "#6FD3E8"} />{nuc ? <text x={xs(v) - 4} y={y + 13} textAnchor="end" fontSize="8.5" fontWeight="700" fill="#1b1f2e">{nf(v)} MJ/kg</text> : <text x={xs(v) + 4} y={y + 13} fontSize="8.5" fill="#E8C778">{nf(v)} MJ/kg</text>}</g>; })}
+        <rect x="8" y={y + 4} width={Math.max(3, xs(v) - 8)} height="14" rx="3" fill={nuc ? "#ff9b4a" : "#6FD3E8"} />{nuc ? <text x={xs(v) - 4} y={y + 15} textAnchor="end" fontSize="8.5" fontWeight="700" fill="#1b1f2e">{nf(v)} MJ/kg</text> : <text x={xs(v) + 4} y={y + 15} fontSize="8.5" fill="#E8C778">{nf(v)} MJ/kg</text>}</g>; })}
     </svg>
     <p className="cq-nz-txt">{X.cT}</p>
     {onNav && <div className="cq-rx-row"><button type="button" className="cq-lab-go" onClick={() => onNav({ space: "labo", lab: { which: "nuc", tab: "fusion" } })}>☢ {X.goNuc}</button></div>}
@@ -11016,10 +11017,10 @@ function ForcesLab({ L, lang, init }) {
         </>}
         <div className="cq-so-row">
           <p className="cq-mol-name">{T.alk}</p>
-          <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={T.alk} dir="ltr">
+          <svg viewBox="-8 0 360 162"lassName="cq-rx-svg" role="img" aria-label={T.alk} dir="ltr">
             {[-150, -100, -50, 0, 50, 100].map((v) => <g key={v}><line x1="34" x2="335" y1={10 + (130 - v) * 0.42} y2={10 + (130 - v) * 0.42} stroke="#ffffff10" /><text x="30" y={13 + (130 - v) * 0.42} textAnchor="end" fontSize="8.5" fill="#8d9bb8">{v}</text></g>)}
             <polyline points={FM_ALK.map((a, i) => `${48 + i * 40},${10 + (130 - a[1]) * 0.42}`).join(" ")} fill="none" stroke="#9fb1d1" strokeWidth="2" />
-            {FM_ALK.map((a, i) => <g key={i}><circle cx={48 + i * 40} cy={10 + (130 - a[1]) * 0.42} r="4" fill="#E8C778" /><text x={48 + i * 40} y="146" textAnchor="middle" fontSize="8.5" fill="#c9d3ea">{a[0]}</text></g>)}
+            {FM_ALK.map((a, i) => <g key={i}><circle cx={48 + i * 40} cy={10 + (130 - a[1]) * 0.42} r="4" fill="#E8C778" /><text x={48 + i * 40} y={i % 2 ? 159 : 145} textAnchor="middle" fontSize="8.5" fill="#c9d3ea">{a[0]}</text></g>)}
           </svg>
           <p className="cq-nz-txt">{T.alkTxt} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
         </div>
@@ -11152,7 +11153,7 @@ function AaCurve({ groups, pH, pI, label }) {
       <polyline points={pts} fill="none" stroke="#E8C778" strokeWidth="2.2" />
       <line x1={X(pH)} x2={X(pH)} y1="14" y2="164" stroke="#fff" strokeWidth="1.2" />
       <circle cx={X(pH)} cy={Y(aaNet(groups, pH))} r="5" fill="#fff" />
-      <text x="330" y="174" textAnchor="end" fontSize="9" fill="#8d9bb8">pH</text>
+      <text x="330" y={Y(0) - 5} textAnchor="end" fontSize="9" fill="#8d9bb8">pH</text>
     </svg>
   );
 }
@@ -11221,8 +11222,8 @@ function AaPeptide({ T, lang }) {
             {nx && <><line x1={x} y1={y} x2={nx[0]} y2={nx[1]} stroke="#cfd8ea" strokeWidth="2.5" />{nx[1] === y && <text x={(x + nx[0]) / 2} y={y - 18} textAnchor="middle" fontSize="7" fill="#8d9bb8">CO–NH</text>}</>}
             <circle cx={x} cy={y} r="15" fill={a[2] === "np" ? "#3a3420" : a[2] === "pol" ? "#173a2a" : a[2] === "acid" ? "#3d1c22" : "#1a2c4a"} stroke={AA_COL[a[2]]} strokeWidth="2" className={i === n - 1 && pop ? "cq-aa-new" : ""} />
             <text x={x} y={y + 4} textAnchor="middle" fontSize="11" fontWeight="700" fill="#fff">{a[1]}</text>
-            {i === 0 && <text x={x} y={y + 27} textAnchor="middle" fontSize="8" fill="#6fa8ff">{T.nterm}</text>}
-            {i === n - 1 && n > 1 && <text x={x} y={y + 27} textAnchor="middle" fontSize="8" fill="#ff7b7b">{T.cterm}</text>}
+            {i === 0 && <text x={Math.max(40, Math.min(300, x))} y={y + 28} textAnchor="middle" fontSize="8" fill="#6fa8ff">{T.nterm}</text>}
+            {i === n - 1 && n > 1 && <text x={Math.max(40, Math.min(300, x))} y={y + (n === 2 ? 42 : 28)} textAnchor="middle" fontSize="8" fill="#ff7b7b">{T.cterm}</text>}
           </g>;
         })}
         {pop > 0 && n > 1 && <text key={pop} x="300" y="20" fontSize="11" fill="#6FD3E8" className="cq-aa-h2o">+ H₂O</text>}
@@ -11345,7 +11346,7 @@ function InsulinSS({ lang }) {
       {ss.map(([p, q], k) => { const [x1, y1] = pos(p), [x2, y2] = pos(q); return p[0] === q[0]
         ? <path key={k} d={`M${x1} ${y1 - 6} Q ${(x1 + x2) / 2} ${y1 - 34} ${x2} ${y2 - 6}`} fill="none" stroke="#f2d14a" strokeWidth="2.5" />
         : <line key={k} x1={x1} y1={y1 + 6} x2={x2} y2={y2 - 6} stroke="#f2d14a" strokeWidth="2.5" />; })}
-      {[[A, yA], [B, yB]].map(([s, y], r) => <g key={r}>{s.split("").map((c, i) => { const a = AA.find((x) => x[0] === c); return <g key={i}><circle cx={X(i)} cy={y} r="5" fill={c === "C" ? "#f2d14a" : AA_COL[a[2]] + "88"} />{c === "C" && <text x={X(i)} y={y + (r ? 18 : -10)} textAnchor="middle" fontSize="8" fill="#f2d14a">{(r ? "B" : "A") + (i + 1)}</text>}</g>; })}</g>)}
+      {[[A, yA], [B, yB]].map(([s, y], r) => <g key={r}>{s.split("").map((c, i) => { const a = AA.find((x) => x[0] === c); return <g key={i}><circle cx={X(i)} cy={y} r="5" fill={c === "C" ? "#f2d14a" : AA_COL[a[2]] + "88"} />{c === "C" && <text x={X(i) + (!r && i === 5 ? 4 : !r && i === 6 ? -4 : 0)} y={y + (r ? 18 : -10)} textAnchor={!r && i === 5 ? "end" : !r && i === 6 ? "start" : "middle"} fontSize="8" fill="#f2d14a">{(r ? "B" : "A") + (i + 1)}</text>}</g>; })}</g>)}
       <text x="330" y="150" textAnchor="end" fontSize="9" fill="#f2d14a">–S–S–</text>
     </svg>
     <p className="cq-nz-txt">{T.ssT} <WiTag k="obs" T={WI_TXT[lang] || WI_TXT.fr} /></p>
@@ -11468,8 +11469,8 @@ function NaNucleotide({ T, lang }) {
       <text x="110" y="90" textAnchor="middle" fontSize="8" fill="#8d9bb8">5′</text>
       <polygon points="122,98 142,74 172,78 176,108 146,118" fill={sg === "d" ? "#4a5b80" : "#5d4a80"} stroke="#cfd8ea" strokeWidth="1.5" />
       <text x="150" y="99" textAnchor="middle" fontSize="10" fill="#fff">{sg === "d" ? "dR" : "R"}</text>
-      <text x="152" y="134" textAnchor="middle" fontSize="10" fill={sg === "d" ? "#8d9bb8" : "#ffb3b3"}>2′: {sg === "d" ? "–H" : "–OH"}</text>
-      <text x="124" y="134" textAnchor="middle" fontSize="9" fill="#8d9bb8">3′–OH</text>
+      <text x="146" y="134" fontSize="10" fill={sg === "d" ? "#8d9bb8" : "#ffb3b3"}>2′: {sg === "d" ? "–H" : "–OH"}</text>
+      <text x="138" y="134" textAnchor="end" fontSize="9" fill="#8d9bb8">3′–OH</text>
       <line x1="172" y1="78" x2="196" y2="64" stroke="#cfd8ea" strokeWidth="2" /><text x="182" y="62" fontSize="8" fill="#8d9bb8">1′</text>
       {B.pur ? <><polygon points="196,64 214,50 234,58 234,80 214,88" fill={B.col + "55"} stroke={B.col} strokeWidth="2" /><polygon points="234,58 256,48 278,58 278,80 256,90 234,80" fill={B.col + "55"} stroke={B.col} strokeWidth="2" /></>
         : <polygon points="196,64 216,48 240,52 248,72 232,90 206,86" fill={B.col + "55"} stroke={B.col} strokeWidth="2" />}
@@ -11677,7 +11678,7 @@ function CbCoulomb({ T, lang }) {
       <line x1="30" y1="150" x2="330" y2="150" stroke="#ffffff40" /><line x1="30" y1="150" x2="30" y2="20" stroke="#ffffff40" />
       <polyline points={pts} fill="none" stroke="#E8C778" strokeWidth="2" />
       {F > 0 && <circle cx={30 + (r - 1) * 33} cy={150 - (F / fMax) * 110} r="5" fill="#fff" />}
-      <text x="330" y="164" textAnchor="end" fontSize="9" fill="#8d9bb8">r (cm)</text><text x="34" y="20" fontSize="9" fill="#8d9bb8">F</text>
+      <text x="330" y="140" textAnchor="end" fontSize="9" fill="#8d9bb8">r (cm)</text><text x="34" y="20" fontSize="9" fill="#8d9bb8">F</text>
       {[1, 2, 4, 6, 8, 10].map((d) => <text key={d} x={30 + (d - 1) * 33} y="162" textAnchor="middle" fontSize="8.5" fill="#8d9bb8">{d}</text>)}
     </svg>
     <p className="cq-mr-eq" dir="ltr" style={{ textAlign: "center" }}>{T.law}</p>
@@ -12290,7 +12291,7 @@ const CY_FLUX = [["photo", "atm", "veg", "≈ 120", 0], ["resp", "veg", "atm", "
 const CY_TXT = {
   fr: { stS: { n2: "N₂", nh4: "NH₄⁺", no2: "NO₂⁻", no3: "NO₃⁻", plant: "plante", animal: "animal", river: "rivière", n2o: "N₂O" }, peryr: "GtC/an", tab: "Cycles", sub: { c: "Carbone", co2: "Bilan du CO₂", n: "Azote" },
     cIntro: "Le carbone circule sans cesse entre l'air, les êtres vivants, les sols, l'océan et les roches. Les atomes ne disparaissent pas : ils changent de forme et de réservoir. Touche un réservoir ou un échange.",
-    unit: "GtC = milliard de tonnes de carbone", res: { atm: "Atmosphère", veg: "Végétation", soil: "Sols", surf: "Océan de surface", deep: "Océan profond", fos: "Combustibles fossiles", rock: "Roches (calcaires…)" },
+    unit: "GtC = milliard de tonnes de carbone", res: { atm: "Atmosphère", veg: "Végétation", soil: "Sols", surf: "Océan de surface", deep: "Océan profond", fos: "Combustibles fossiles", rock: "Roches (calcaires…)" }, resS: { surf: "Océan (surface)", fos: "Fossiles", rock: "Roches" },
     resT: { atm: "Surtout du CO₂ (419 ppm en 2023, contre 278 avant 1750), un peu de méthane CH₄.", veg: "Matière organique : cellulose, amidon, protéines… construite par la photosynthèse.", soil: "Matière organique morte, humus, racines ; elle se décompose lentement.", surf: "CO₂ dissous, ions hydrogénocarbonate HCO₃⁻ et carbonate CO₃²⁻ ; plancton.", deep: "Le plus grand réservoir actif : le carbone y reste des siècles.", fos: "Charbon, pétrole, gaz : restes d'êtres vivants enfouis il y a des millions d'années.", rock: "Calcaire (CaCO₃) et matière organique fossile des roches : de loin le plus grand réservoir, mais il n'échange que très lentement." },
     flux: { photo: "Photosynthèse", resp: "Respiration des êtres vivants", dec: "Décomposition des sols", oce: "Échange air-océan", pump: "Plongée vers l'océan profond", foss: "Combustion des fossiles", luc: "Déforestation", sinkO: "Puits océanique (net)", sinkL: "Puits terrestre (net)", weath: "Altération des roches", volc: "Volcanisme" },
     fluxT: { photo: ["6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂", "Avec l'énergie de la lumière, les plantes transforment le CO₂ en glucose, puis en toute leur matière."],
@@ -12339,7 +12340,7 @@ const CY_TXT = {
     goCarb: "Voir le glucose et l'ATP", goAA: "Voir les acides aminés", goRedox: "Voir l'oxydoréduction" },
   en: { stS: { n2: "N₂", nh4: "NH₄⁺", no2: "NO₂⁻", no3: "NO₃⁻", plant: "plant", animal: "animal", river: "river", n2o: "N₂O" }, peryr: "GtC/yr", tab: "Cycles", sub: { c: "Carbon", co2: "CO₂ budget", n: "Nitrogen" },
     cIntro: "Carbon constantly moves between the air, living things, soils, the ocean and rocks. Atoms never disappear: they change form and reservoir. Tap a reservoir or an exchange.",
-    unit: "GtC = billion tonnes of carbon", res: { atm: "Atmosphere", veg: "Vegetation", soil: "Soils", surf: "Surface ocean", deep: "Deep ocean", fos: "Fossil fuels", rock: "Rocks (limestone…)" },
+    unit: "GtC = billion tonnes of carbon", res: { atm: "Atmosphere", veg: "Vegetation", soil: "Soils", surf: "Surface ocean", deep: "Deep ocean", fos: "Fossil fuels", rock: "Rocks (limestone…)" }, resS: { rock: "Rocks" },
     resT: { atm: "Mostly CO₂ (419 ppm in 2023, against 278 before 1750), some methane CH₄.", veg: "Organic matter: cellulose, starch, proteins… built by photosynthesis.", soil: "Dead organic matter, humus, roots; it decomposes slowly.", surf: "Dissolved CO₂, hydrogencarbonate HCO₃⁻ and carbonate CO₃²⁻ ions; plankton.", deep: "The largest active reservoir: carbon stays there for centuries.", fos: "Coal, oil, gas: remains of living things buried millions of years ago.", rock: "Limestone (CaCO₃) and fossil organic matter in rocks: by far the largest reservoir, but it exchanges only very slowly." },
     flux: { photo: "Photosynthesis", resp: "Respiration of living things", dec: "Soil decomposition", oce: "Air-sea exchange", pump: "Sinking to the deep ocean", foss: "Burning fossil fuels", luc: "Deforestation", sinkO: "Ocean sink (net)", sinkL: "Land sink (net)", weath: "Rock weathering", volc: "Volcanism" },
     fluxT: { photo: ["6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂", "Using light energy, plants turn CO₂ into glucose, then into all their matter."],
@@ -12388,7 +12389,7 @@ const CY_TXT = {
     goCarb: "See glucose and ATP", goAA: "See amino acids", goRedox: "See redox" },
   ar: { stS: { n2: "N₂", nh4: "NH₄⁺", no2: "NO₂⁻", no3: "NO₃⁻", plant: "نبتة", animal: "حيوان", river: "نهر", n2o: "N₂O" }, peryr: "GtC/سنة", tab: "الدورات", sub: { c: "الكربون", co2: "ميزانية CO₂", n: "النيتروجين" },
     cIntro: "يتنقّل الكربون بلا توقّف بين الهواء والكائنات الحيّة والتربة والمحيط والصخور. لا تختفي الذرّات: إنها تغيّر شكلها وخزّانها. المس خزّانًا أو تبادلًا.",
-    unit: "GtC = مليار طنّ من الكربون", res: { atm: "الغلاف الجوّي", veg: "النباتات", soil: "التربة", surf: "سطح المحيط", deep: "أعماق المحيط", fos: "الوقود الأحفوري", rock: "الصخور (الكلس…)" },
+    unit: "GtC = مليار طنّ من الكربون", res: { atm: "الغلاف الجوّي", veg: "النباتات", soil: "التربة", surf: "سطح المحيط", deep: "أعماق المحيط", fos: "الوقود الأحفوري", rock: "الصخور (الكلس…)" }, resS: { rock: "الصخور" },
     resT: { atm: "غالبًا CO₂ (419 ppm سنة 2023 مقابل 278 قبل 1750)، وقليل من الميثان CH₄.", veg: "مادة عضوية: سليلوز ونشا وبروتينات… يبنيها التركيب الضوئي.", soil: "مادة عضوية ميتة ودبال وجذور؛ تتحلّل ببطء.", surf: "CO₂ مذاب وأيونات الهيدروجينوكربونات HCO₃⁻ والكربونات CO₃²⁻؛ عوالق.", deep: "أكبر خزّان نشِط: يبقى فيه الكربون قرونًا.", fos: "فحم ونفط وغاز: بقايا كائنات حيّة دُفنت منذ ملايين السنين.", rock: "الحجر الكلسي (CaCO₃) والمادة العضوية الأحفورية في الصخور: أكبر خزّان بفارق كبير، لكنه لا يتبادل إلا ببطء شديد." },
     flux: { photo: "التركيب الضوئي", resp: "تنفّس الكائنات الحيّة", dec: "تحلّل التربة", oce: "التبادل بين الهواء والمحيط", pump: "الغوص نحو أعماق المحيط", foss: "احتراق الوقود الأحفوري", luc: "إزالة الغابات", sinkO: "بالوعة المحيط (صافٍ)", sinkL: "بالوعة اليابسة (صافٍ)", weath: "تجوية الصخور", volc: "البراكين" },
     fluxT: { photo: ["6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂", "بطاقة الضوء تحوّل النباتات CO₂ إلى غلوكوز ثم إلى كل مادّتها."],
@@ -12441,15 +12442,15 @@ function CyCarbon({ T, lang, onNav }) {
   const [sel, setSel] = useState({ k: "res", id: "atm" });
   const box = (id) => { const [v, x, y] = CY_RES[id], on = sel.k === "res" && sel.id === id;
     return <g key={id} style={{ cursor: "pointer" }} onClick={() => setSel({ k: "res", id })} tabIndex={0} onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSel({ k: "res", id }); } }} role="button" aria-label={T.res[id] + " " + (v >= 1e6 ? "≈ 60 000 000" : "≈ " + cyNum(v, lang))} aria-pressed={on}>
-      <rect x={x - 46} y={y - 15} width="92" height="32" rx="8" fill={id === "rock" ? "#8d9bb822" : id === "fos" ? "#ff9b4a1a" : "#6FD3E81a"} stroke={on ? "#E8C778" : "#ffffff33"} strokeWidth={on ? 2 : 1} />
-      <text x={x} y={y - 2} textAnchor="middle" fontSize="8.5" fill="#e8eef8">{T.res[id]}</text>
+      <rect x={x - 54} y={y - 16} width="108" height="34" rx="8" fill={id === "rock" ? "#8d9bb822" : id === "fos" ? "#ff9b4a1a" : "#6FD3E81a"} stroke={on ? "#E8C778" : "#ffffff33"} strokeWidth={on ? 2 : 1} />
+      <text x={x} y={y - 2} textAnchor="middle" fontSize="8.5" fill="#e8eef8">{T.resS[id] || T.res[id]}</text>
       <text x={x} y={y + 11} textAnchor="middle" fontSize="9" fontWeight="700" fill="#E8C778">{v >= 1e6 ? "≈ 60 000 000" : "≈ " + cyNum(v, lang)}</text></g>; };
   const arrow = ([id, a, b, , hum]) => { const A = CY_RES[a], B = CY_RES[b], on = sel.k === "flux" && sel.id === id;
     // courbe de Bézier quadratique ; chaque flux a sa propre courbure pour ne pas se superposer
     const bend = { photo: -16, resp: 16, sinkL: -38, luc: 38, oce: -16, sinkO: 16, dec: 0, pump: 0, foss: 0, weath: 26, volc: 62 }[id] || 0;
     const mx = (A[1] + B[1]) / 2, my = (A[2] + B[2]) / 2, dx = B[1] - A[1], dy = B[2] - A[2], L0 = Math.hypot(dx, dy) || 1;
     const cx = mx - (dy / L0) * bend, cy = my + (dx / L0) * bend;
-    const edge = (P, Q, g) => { const ex = Q[0] - P[0], ey = Q[1] - P[1], l = Math.hypot(ex, ey) || 1, t = Math.min(48 / Math.abs(ex || 1e-6), 18 / Math.abs(ey || 1e-6)) + g / l; return [P[0] + ex * Math.min(t, 0.9), P[1] + ey * Math.min(t, 0.9)]; };
+    const edge = (P, Q, g) => { const ex = Q[0] - P[0], ey = Q[1] - P[1], l = Math.hypot(ex, ey) || 1, t = Math.min(56 / Math.abs(ex || 1e-6), 18 / Math.abs(ey || 1e-6)) + g / l; return [P[0] + ex * Math.min(t, 0.9), P[1] + ey * Math.min(t, 0.9)]; };
     const [x1, y1] = edge([A[1], A[2]], [cx, cy], 0), [x2, y2] = edge([B[1], B[2]], [cx, cy], 3);
     const col = on ? "#E8C778" : hum ? "#ff9b4a" : "#6FD3E8", d = `M${x1},${y1} Q${cx},${cy} ${x2},${y2}`;
     return <g key={id} style={{ cursor: "pointer" }} onClick={() => setSel({ k: "flux", id })}><path d={d} fill="none" stroke="transparent" strokeWidth="12" /><path d={d} fill="none" stroke={col} strokeWidth={on ? 3 : 1.8} markerEnd={`url(#cy-ar-${on ? "s" : hum ? "h" : "n"})`} opacity={on ? 1 : 0.8} /></g>; };
@@ -12489,7 +12490,7 @@ function CyBudget({ T, lang }) {
   const pts = useMemo(() => cySim(sc, e0), [sc, e0]);
   const nf = (v, d) => v.toFixed(d).replace(".", lang === "en" ? "." : ",");
   const X = (y) => 40 + (y - 2024) * 3.8, Y = (p) => 150 - (p - 250) * 0.4;
-  const bar = (items, x) => { let y0 = 150; return items.map(([v, col, lab], i) => { const h = v * 11; y0 -= h; return <g key={i}><rect x={x} y={y0} width="44" height={h} fill={col} rx="3" /><text x={x + 50} y={y0 + h / 2 + 3} fontSize="8.5" fill="#e8eef8">{lab} {nf(v, 1)}</text></g>; }); };
+  const bar = (items, x) => { let y0 = 150; return items.map(([v, col, lab], i) => { const h = v * 11; y0 -= h; return <g key={i}><rect x={x} y={y0} width="44" height={h} fill={col} rx="3" />{twoLines(lab, 11).map((s, q, a) => <text key={q} x={x + 50} y={y0 + h / 2 + 4 + (q - (a.length - 1) / 2) * 14} fontSize="8.5" fill="#e8eef8">{s}{q === a.length - 1 ? " " + nf(v, 1) : ""}</text>)}</g>; }); };
   const end = pts[pts.length - 1][1];
   return (<>
     <p className="cq-lab-intro">{T.sIntro}</p>
@@ -12530,7 +12531,7 @@ function CyNitrogen({ T, lang, onNav }) {
   const fmt = (o) => (o > 0 ? "+" + o : o < 0 ? "−" + Math.abs(o) : "0");
   return (<>
     <p className="cq-lab-intro">{T.nIntro}</p>
-    <svg viewBox="0 0 340 190" className="cq-rx-svg" role="img" aria-label={T.st[st]} dir="ltr">
+    <svg viewBox="-6 0 346 190"className="cq-rx-svg" role="img" aria-label={T.st[st]} dir="ltr">
       {[5, 3, 1, 0, -3].map((o) => <g key={o}><line x1="22" x2="330" y1={Y(o)} y2={Y(o)} stroke="#ffffff10" /><text x="16" y={Y(o) + 3} textAnchor="end" fontSize="9" fill="#8d9bb8">{fmt(o)}</text></g>)}
       <text x="4" y="186" fontSize="8.5" fill="#8d9bb8">{T.ox}</text>
       {hist.map((h, i) => <line key={i} x1={xs[h.from]} y1={ys[h.from]} x2={xs[h.to]} y2={ys[h.to]} stroke="#E8C778" strokeWidth="1.5" opacity={0.25 + (0.75 * (i + 1)) / hist.length} strokeDasharray="4 3" />)}
@@ -12548,9 +12549,9 @@ function CyNitrogen({ T, lang, onNav }) {
       <button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "aa", sub: "aa" } })}>↗ {T.goAA}</button>
       <button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "redox" } })}>↗ {T.goRedox}</button></div>}
     <p className="cq-mol-name">{T.fixTitle}</p>
-    <svg viewBox="0 0 340 150" className="cq-rx-svg" role="img" aria-label={T.fixTitle}>
-      {T.fix.map(([lab, v, hum], i) => <g key={i}><text x="4" y={18 + i * 23} fontSize="9" fill="#e8eef8">{lab}</text>
-        <rect x="4" y={22 + i * 23} width={v * 1.9} height="8" rx="3" fill={hum ? "#ff9b4a" : "#6FD3E8"} /><text x={10 + v * 1.9} y={30 + i * 23} fontSize="9" fill="#E8C778" dir="ltr">{v}</text></g>)}
+    <svg viewBox="0 0 340 168" className="cq-rx-svg" role="img" aria-label={T.fixTitle}>
+      {T.fix.map(([lab, v, hum], i) => <g key={i}><text x="4" y={16 + i * 26} fontSize="9" fill="#e8eef8">{lab}</text>
+        <rect x="4" y={21 + i * 26} width={v * 1.9} height="8" rx="3" fill={hum ? "#ff9b4a" : "#6FD3E8"} /><text x={10 + v * 1.9} y={29 + i * 26} fontSize="9" fill="#E8C778" dir="ltr">{v}</text></g>)}
     </svg>
     <p className="cq-nrg-src">{T.fixNote}</p>
   </>);
@@ -12708,7 +12709,7 @@ function CyFollow({ cyc, lang, onNav }) {
   const info = cyc === "p" ? T.info.p.all : T.info[cyc][st];
   return (<>
     <p className="cq-lab-intro">{T.intro[cyc]}</p>
-    <svg viewBox="0 0 340 192" className="cq-rx-svg" role="img" aria-label={T.st[cyc][st]} dir="ltr">
+    <svg viewBox="-10 0 350 192"className="cq-rx-svg" role="img" aria-label={T.st[cyc][st]} dir="ltr">
       {cyc === "h2o" && <><rect x="0" y="0" width="340" height="48" fill="#6FD3E80c" /><rect x="0" y="150" width="340" height="42" fill="#8d9bb812" /></>}
       {D.ticks && D.ticks.map((o) => { const y = Object.keys(ox).filter((k) => ox[k] === o).map((k) => P[k][1])[0]; return <g key={o}><line x1="18" x2="336" y1={y} y2={y} stroke="#ffffff10" /><text x="14" y={y + 3} textAnchor="end" fontSize="9" fill="#8d9bb8">{fmt(o)}</text></g>; })}
       {hist.map((h, i) => <line key={i} x1={P[h.from][0]} y1={P[h.from][1]} x2={P[h.to][0]} y2={P[h.to][1]} stroke="#E8C778" strokeWidth="1.5" opacity={0.25 + (0.75 * (i + 1)) / hist.length} strokeDasharray="4 3" />)}
@@ -12726,9 +12727,9 @@ function CyFollow({ cyc, lang, onNav }) {
     {cyc === "h2o" && <>
       {onNav && <div className="cq-rx-row"><button type="button" className="cq-anim-btn" onClick={() => onNav({ space: "labo", lab: { which: "chem", chem: "fm", sub: "sim" } })}>↗ {T.goForces}</button></div>}
       <p className="cq-mol-name">{T.resTitle}</p>
-      <svg viewBox="0 0 340 176" className="cq-rx-svg" role="img" aria-label={T.resTitle}>
-        {T.res.map(([lab, v], i) => { const w = ((Math.log10(v) + 4) / 6) * 230; return <g key={i}><text x="4" y={20 + i * 23} fontSize="9" fill="#e8eef8">{lab}</text>
-          <rect x="4" y={23 + i * 23} width={Math.max(3, w)} height="8" rx="3" fill="#6FD3E8" /><text x={10 + Math.max(3, w)} y={31 + i * 23} fontSize="9" fill="#E8C778" dir="ltr">{nf(v)} %</text></g>; })}
+      <svg viewBox="0 0 340 192" className="cq-rx-svg" role="img" aria-label={T.resTitle}>
+        {T.res.map(([lab, v], i) => { const w = ((Math.log10(v) + 4) / 6) * 230; return <g key={i}><text x="4" y={16 + i * 26} fontSize="9" fill="#e8eef8">{lab}</text>
+          <rect x="4" y={21 + i * 26} width={Math.max(3, w)} height="8" rx="3" fill="#6FD3E8" /><text x={10 + Math.max(3, w)} y={29 + i * 26} fontSize="9" fill="#E8C778" dir="ltr">{nf(v)} %</text></g>; })}
       </svg>
       <p className="cq-nrg-src">{T.resNote}</p></>}
   </>);
@@ -13448,8 +13449,8 @@ function SaltBench({ lang, T, nf, F, onBack }) {
       const h1 = [ox + Math.cos(a + 0.9) * hd, oy + Math.sin(a + 0.9) * hd], h2 = [ox + Math.cos(a - 0.9) * hd, oy + Math.sin(a - 0.9) * hd];
       return <g key={ang}><circle cx={ox} cy={oy} r="4.5" style={{ fill: "#ff5a5a" }} /><circle cx={h1[0]} cy={h1[1]} r="2.6" style={{ fill: "#f4f7fb" }} /><circle cx={h2[0]} cy={h2[1]} r="2.6" style={{ fill: "#f4f7fb" }} /></g>; };
     return <svg viewBox="0 0 220 90" className="cq-sb-hydro" role="img" aria-label={T.lg.na + ", " + T.lg.cl}>
-      {[0, 90, 180, 270].map((a) => w(55, 45, a, true))}<circle cx="55" cy="45" r="7" style={{ fill: "#a35ce8" }} /><text x="55" y="48" textAnchor="middle" style={{ fill: "#ffffff", fontSize: "7px", fontWeight: 700 }}>Na⁺</text>
-      {[45, 135, 225, 315].map((a) => w(160, 45, a, false))}<circle cx="160" cy="45" r="11" style={{ fill: "#2bd14b" }} /><text x="160" y="48" textAnchor="middle" style={{ fill: "#0b1430", fontSize: "7px", fontWeight: 700 }}>Cl⁻</text></svg>; };
+      {[0, 90, 180, 270].map((a) => w(55, 45, a, true))}<circle cx="55" cy="45" r="7" style={{ fill: "#a35ce8" }} /><text x="55" y="48" textAnchor="middle" style={{ fill: "#ffffff", fontSize: legible(7), fontWeight: 700 }}>Na⁺</text>
+      {[45, 135, 225, 315].map((a) => w(160, 45, a, false))}<circle cx="160" cy="45" r="11" style={{ fill: "#2bd14b" }} /><text x="160" y="48" textAnchor="middle" style={{ fill: "#0b1430", fontSize: legible(7), fontWeight: 700 }}>Cl⁻</text></svg>; };
   let panel = null;
   if (st.step === 0) panel = <>
     <label className="cq-mt-V">{B.mass}{co} <b><bdi dir="ltr">{nf(mTake, 1)} g</bdi></b><input type="range" min="1" max="50" step="0.5" value={mTake} onChange={(e) => setMTake(+e.target.value)} aria-label={B.mass} /></label>
@@ -14169,6 +14170,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.43", { fr: "Dessins et graphiques lisibles sur téléphone : leurs textes font maintenant au moins 11 pixels à l'écran, au lieu de 4 à 9 dans la plupart des laboratoires, et les légendes qui se touchaient ou étaient coupées ont été replacées. En arabe, les légendes des graphiques sont du bon côté. Sur grand écran, l'aspect change très peu.",
+    en: "Drawings and charts readable on a phone: their texts are now at least 11 pixels high on screen, instead of 4 to 9 in most laboratories, and captions that touched or were cut off have been moved. In Arabic, chart captions are now on the correct side. On a large screen, the look hardly changes.",
+    ar: "رسوم ومخطّطات مقروءة على الهاتف: صار حجم نصوصها 11 بكسل على الأقلّ على الشاشة، بدل 4 إلى 9 في أغلب المختبرات، ونُقلت التسميات التي كانت تتلامس أو تُقطع. وفي العربية صارت تسميات المخطّطات في الجهة الصحيحة. ولا يكاد المظهر يتغيّر على الشاشة الكبيرة." }],
   ["0.99.42", { fr: "Cases quantiques plus faciles à toucher : il suffit de toucher la case, et non plus la petite flèche, pour lire les quatre nombres quantiques d'un électron ; toucher encore passe à l'autre électron de la case. Sur les très petits écrans, les bases de l'ADN sont aussi plus grandes.",
     en: "Quantum boxes easier to tap: just tap the box, no longer the tiny arrow, to read the four quantum numbers of an electron; tap again for the other electron of the box. On very small screens, the DNA bases are larger too.",
     ar: "خانات كمّية أسهل لمسًا: يكفي لمس الخانة، لا السهم الصغير، لقراءة الأعداد الكمّية الأربعة لإلكترون؛ ولمسها مرّة أخرى ينتقل إلى الإلكترون الآخر في الخانة. وعلى الشاشات الصغيرة جدًّا صارت قواعد الـDNA أكبر أيضًا." }],
@@ -15017,16 +15021,16 @@ function HStatesLab({ lang, onOrbital }) {
   const pickLevel = (q) => { if (s.ion || q.n <= s.n) return; setE(+(bohrEnergy(q.n) - bohrEnergy(s.n)).toFixed(4)); setAct("ph"); };
   const diag = <svg viewBox={"0 0 " + W + " " + H} className="cq-hs-diag" role="img" aria-label={T.state} direction="ltr" style={{ direction: "ltr" }}>
     <rect x="40" y="2" width={W - 44} height="18" style={{ fill: "#6FD3E8", fillOpacity: 0.08 }} />
-    <line x1="40" x2={W - 4} y1={y(0)} y2={y(0)} style={{ stroke: "#6FD3E8", strokeDasharray: "4 3" }} /><text x={W - 6} y={y(0) - 4} textAnchor="end" style={{ fill: "#6FD3E8", fontSize: "9px" }}>E = 0 · H⁺ + e⁻</text>
-    {["s", "p", "d", "f"].map((c, l) => <text key={c} x={xL(l)} y={H - 4} textAnchor="middle" style={{ fill: "#8d9bb8", fontSize: "11px" }}>{c}</text>)}
-    {[1, 2, 3].map((n) => <text key={n} x="6" y={y(bohrEnergy(n)) + (n === 3 ? 7 : 3)} style={{ fill: "#8d9bb8", fontSize: "10px" }}>n={n} <tspan style={{ fontSize: "8.5px" }}>{f(bohrEnergy(n), 2)} eV</tspan></text>)}
+    <line x1="40" x2={W - 4} y1={y(0)} y2={y(0)} style={{ stroke: "#6FD3E8", strokeDasharray: "4 3" }} /><text x={W - 6} y={y(0) - 4} textAnchor="end" style={{ fill: "#6FD3E8", fontSize: legible(9) }}>E = 0 · H⁺ + e⁻</text>
+    {["s", "p", "d", "f"].map((c, l) => <text key={c} x={xL(l)} y={H - 4} textAnchor="middle" style={{ fill: "#8d9bb8", fontSize: legible(11) }}>{c}</text>)}
+    {[1, 2, 3].map((n) => <text key={n} x="6" y={y(bohrEnergy(n)) + (n === 3 ? 7 : 3)} style={{ fill: "#8d9bb8", fontSize: legible(10) }}>n={n} <tspan style={{ fontSize: legible(8.5) }}>{f(bohrEnergy(n), 2)} eV</tspan></text>)}
     {lv.map((q) => <g key={q.n + "-" + q.l} onClick={() => pickLevel(q)} style={{ cursor: !s.ion && q.n > s.n ? "pointer" : "default" }} data-lv={q.n + "" + "spdf"[q.l]}>
       <rect x={xL(q.l) - 24} y={y(bohrEnergy(q.n)) - 6} width="48" height="12" style={{ fill: "#ffffff", fillOpacity: 0.001 }} />
       <line x1={xL(q.l) - 22} x2={xL(q.l) + 22} y1={y(bohrEnergy(q.n))} y2={y(bohrEnergy(q.n))} style={{ stroke: cur(q) ? "#E8C778" : q.n === 2 && q.l === 0 ? "#c9b8ff" : "#e6ecf8", strokeWidth: cur(q) ? 3 : 1.4 }} /></g>)}
     {arrow ? <line x1={arrow.xa} y1={arrow.ya} x2={arrow.xb} y2={arrow.yb} markerEnd="url(#hsar)" style={{ stroke: arrow.c, strokeWidth: 2.2, strokeDasharray: arrow.dash ? "5 4" : "none" }} /> : null}
     <defs><marker id="hsar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style={{ fill: arrow ? arrow.c : "#E8C778" }} /></marker></defs>
     {mark ? <circle cx={mark.x} cy={mark.yy} r="5.5" style={{ fill: "#E8C778", stroke: "#0b1430", strokeWidth: 1.2 }} /> : <circle cx="300" cy="11" r="5.5" style={{ fill: "#E8C778" }} />}
-    {!s.ion && s.n > 6 ? <text x={mark.x + 10} y={mark.yy - 4} style={{ fill: "#E8C778", fontSize: "9px" }}>n = {s.n}</text> : null}
+    {!s.ion && s.n > 6 ? <text x={mark.x + 10} y={mark.yy - 4} style={{ fill: "#E8C778", fontSize: legible(9) }}>n = {s.n}</text> : null}
   </svg>;
   let panel = null;
   if (act === "ph") { const ab = absorptions(s, 6), em = emissions(s);
@@ -15977,13 +15981,15 @@ const SPC_TXT = {
     calc: "محسوب (بور، فراغ)", meas: "مقيس (NIST، هواء)", diff: "يعود الفرق الصغير أساسًا إلى الهواء: يسير فيه الضوء أبطأ قليلًا منه في الفراغ (نحو 0,03 %).", level: "المستوى",
     quiz: "طيف غامض", quizT: "أيّ عنصر أصدر هذا الطيف؟", newQ: "طيف آخر", ok: "أحسنت! إنّه", ko: "لا، كان", score: "النتيجة" },
 };
+// légende coupée en deux lignes au plus, au mot le plus proche du milieu
+const twoLines = (s, max) => { const w = s.split(" "); if (s.length <= max || w.length < 2) return [s]; let best = 1, d = 1e9; for (let k = 1; k < w.length; k++) { const e = Math.abs(w.slice(0, k).join(" ").length - s.length / 2); if (e < d) { d = e; best = k; } } return [w.slice(0, best).join(" "), w.slice(best).join(" ")]; };
 const spcNum = (x, lang, d = 1) => { const s = x.toFixed(d); return lang === "en" ? s : s.replace(".", ","); };
 function SpecStrip({ z, onPick, pick, h = 46, white }) {
   const W = 740, x = (nm) => ((nm - SPC_MIN) / (SPC_MAX - SPC_MIN)) * W;
   const L = white ? [] : SPC_LINES[z], mx = white ? 1 : Math.max(...L.map((l) => l[1]));
   const ticks = [400, 450, 500, 550, 600, 650, 700, 750];
   return (
-    <svg viewBox={`0 0 ${W} ${h + 16}`} className="cq-spc-strip" role={white ? undefined : "img"} aria-hidden={white ? "true" : undefined} aria-label={white ? undefined : (L.length + " × " + L.map((l) => (l[0] / 10).toFixed(1)).slice(0, 12).join(", ") + (L.length > 12 ? "…" : "") + " nm")} dir="ltr">
+    <svg viewBox={`0 0 ${W} ${h + 28}`} className="cq-spc-strip" role={white ? undefined : "img"} aria-hidden={white ? "true" : undefined} aria-label={white ? undefined : (L.length + " × " + L.map((l) => (l[0] / 10).toFixed(1)).slice(0, 12).join(", ") + (L.length > 12 ? "…" : "") + " nm")} dir="ltr">
       {white ? <><defs><linearGradient id="spcW" x1="0" x2="1">{Array.from({ length: 38 }, (_, i) => { const nm = SPC_MIN + (i * (SPC_MAX - SPC_MIN)) / 37; return <stop key={i} offset={i / 37} stopColor={spcRGB(nm)} />; })}</linearGradient></defs>
         <rect x="0" y="0" width={W} height={h} fill="url(#spcW)" rx="4" /></>
         : <rect x="0" y="0" width={W} height={h} fill="#05070d" rx="4" />}
@@ -15992,7 +15998,7 @@ function SpecStrip({ z, onPick, pick, h = 46, white }) {
           <rect x={x(nm) - 6} y="0" width="12" height={h} fill="transparent" />
           <rect x={x(nm) - 1.2} y="0" width="2.4" height={h} fill={spcRGB(nm)} opacity={o} />
           {sel && <rect x={x(nm) - 4} y="-1" width="8" height={h + 2} fill="none" stroke="#fff" strokeWidth="1.2" rx="2" />}</g>; })}
-      {ticks.map((t) => <g key={t}><line x1={x(t)} x2={x(t)} y1={h} y2={h + 4} stroke="#9fb0c8" /><text x={Math.min(W - 12, x(t))} y={h + 14} fontSize="10" fill="#9fb0c8" textAnchor="middle">{t}</text></g>)}
+      {ticks.map((t) => <g key={t}><line x1={x(t)} x2={x(t)} y1={h} y2={h + 4} stroke="#9fb0c8" /><text x={t > 740 ? W : x(t)} y={h + 25} fontSize="10" fill="#9fb0c8" textAnchor={t > 740 ? "end" : "middle"}>{t}</text></g>)}
     </svg>);
 }
 /* ===== Module « Tendances périodiques » (Periodic Explorer, phase 2) =====
@@ -16153,7 +16159,7 @@ function TrendsLab({ lang }) {
             <rect x={X(i) - 12} y={y0 - 10} width="24" height={H - y0 - 4} fill="transparent" style={{ cursor: "pointer" }} onClick={() => setSel(sel === p.z ? null : p.z)}>
               <title>{sym(p.z) + " : " + (p.v == null ? (prop === "ea" && EA_S[p.z - 1] === "u" ? T.unb : T.gap) : fmt(p.v) + (P.unit ? " " + P.unit : ""))}</title></rect>
           </g>)}
-          {P.unit && <text x={x0 - 6} y={12} textAnchor="end" className="cq-tr-tick">{P.unit}</text>}
+          {P.unit && <text x={x0 - 6} y={15} textAnchor="end" className="cq-tr-tick">{P.unit}</text>}
         </svg>
       </div>
       {pick && <p className="cq-tr-pick" dir="auto"><b>{NM(pick.z, lang)}</b> ({sym(pick.z)}, Z = {pick.z}) : <span dir="ltr">{pick.v == null ? (prop === "ea" && EA_S[pick.z - 1] === "u" ? T.unb : T.gap) : fmt(pick.v) + (P.unit ? " " + P.unit : "")}</span>{ptEst(pick.st) ? " ≈" : ""}</p>}
@@ -16309,7 +16315,7 @@ function CompareLab({ lang, init }) {
         <svg ref={svgRef} xmlns="http://www.w3.org/2000/svg" viewBox={`0 0 ${W} ${H}`} width={W} height={H} role="img" aria-label={view !== "scat" ? lab(bp) : lab(py) + " / " + lab(px)} dir="ltr" style={{ width: "100%", height: "auto", direction: "ltr" }}>
           <rect x="0" y="0" width={W} height={H} fill={fill} />
           {view === "bar" ? <>
-            {T2(x0 - 6, 14, cmpUnit(bp), { a: "end" })}
+            {T2(x0 - 6, 15, cmpUnit(bp), { a: "end" })}
             {bticks.map((t) => <g key={t}><line x1={x0} x2={x1} y1={BY(t)} y2={BY(t)} stroke={grid} />{T2(x0 - 6, BY(t) + 4, fmt(t), { a: "end" })}</g>)}
             {els.map((z, i) => { const v = barVals[i], est = v != null && ptEst(cmpSt(z, bp));
               return <g key={i}>{v != null ? <rect x={BX(i) - bw / 2} y={Math.min(BY(v), BY(0))} width={bw} height={Math.max(1, Math.abs(BY(0) - BY(v)))} rx="4" fill={est ? fill : CMP_C[i]} stroke={CMP_C[i]} strokeWidth="2" strokeDasharray={est ? "5 3" : undefined} />
@@ -16317,7 +16323,7 @@ function CompareLab({ lang, init }) {
                 {v != null && T2(BX(i), Math.min(BY(v), BY(0)) - 6, (est ? "≈ " : "") + fmt(v), { fill: ink, size: 12, w: 600 })}
                 {T2(BX(i), H0 - 18, sym(z), { fill: ink, size: 14, w: 700 })}</g>; })}
           </> : view === "line" ? (ls ? <>
-            {T2(x0 - 6, 14, cmpUnit(bp), { a: "end" })}
+            {T2(x0 - 6, 15, cmpUnit(bp), { a: "end" })}
             {(ls.log ? ls.ticks() : niceTicks(ls.lo, ls.hi, 4)).map((t) => <g key={"ly" + t}><line x1={x0} x2={x1} y1={LY(t)} y2={LY(t)} stroke={grid} />{T2(x0 - 6, LY(t) + 4, fmt(t), { a: "end", size: 11 })}</g>)}
             {[1, 10, 20, 30, 40, 50, 60, 70, 80].map((z) => <g key={"lx" + z}><line y1={y0} y2={y1} x1={LX(z)} x2={LX(z)} stroke={grid} />{T2(LX(z), y1 + 14, String(z), { size: 11 })}</g>)}
             {T2((x0 + x1) / 2, H0 - 6, T.zAx, { fill: ink, size: 12 })}
@@ -16436,9 +16442,9 @@ function PhaseLab({ lang }) {
           <rect x="0" y="0" width={W} height={H} fill="#0b1430" />
           {cells.map(([i, j, s]) => <rect key={i + "-" + j} x={x0 + i * cw} y={y1 - (j + 1) * ch} width={cw + 0.5} height={ch + 0.5} fill={PH_C[s]} fillOpacity="0.16" />)}
           {Array.from({ length: L1 - L0 + 1 }, (_, k) => L0 + k).filter((e, k, a) => a.length < 10 || k % 2 === 0).map((e) => <g key={"p" + e}><line x1={x0} x2={x1} y1={Y(10 ** e)} y2={Y(10 ** e)} stroke="#ffffff14" />{Tx(x0 - 6, Y(10 ** e) + 4, "10" + String(e).split("").map((c) => (c === "-" ? "⁻" : "⁰¹²³⁴⁵⁶⁷⁸⁹"[+c])).join(""), { a: "end" })}</g>)}
-          {ticksT.map((t) => { const k = tu === "K" ? t : t + 273.15; return k >= T0 && k <= T1 ? <g key={"t" + t}><line y1={y0} y2={y1} x1={X(k)} x2={X(k)} stroke="#ffffff14" />{Tx(X(k), y1 + 14, String(t).replace(".", lang === "en" ? "." : ","))}</g> : null; })}
-          {Tx((x0 + x1) / 2, H - 8, T.T + " (" + (tu === "K" ? "K" : "°C") + ")", { fill: ink, size: 12 })}
-          {Tx(6, y0 + 4, "Pa", { a: "start" })}
+          {ticksT.map((t) => { const k = tu === "K" ? t : t + 273.15; return k >= T0 && k <= T1 ? <g key={"t" + t}><line y1={y0} y2={y1} x1={X(k)} x2={X(k)} stroke="#ffffff14" />{Tx(X(k), y1 + 18, String(t).replace(".", lang === "en" ? "." : ","))}</g> : null; })}
+          {Tx((x0 + x1) / 2, H - 5, T.T + " (" + (tu === "K" ? "K" : "°C") + ")", { fill: ink, size: 12 })}
+          {Tx(x0 + 5, y0 + 16, "Pa", { a: "start", fill: ink })}
           <line x1={x0} x2={x1} y1={Y(ATM)} y2={Y(ATM)} stroke="#ffffff55" strokeDasharray="2 4" />{Tx(x1 - 2, Y(ATM) - 4, T.atm, { a: "end", fill: ink })}
           <polyline points={path(M.ps, T0, d.Tt)} fill="none" stroke="#e6ecf8" strokeWidth="1.6" strokeDasharray="5 4" />
           <polyline points={path(M.pv, d.Tt, d.Tc || T1)} fill="none" stroke="#e6ecf8" strokeWidth="2" strokeDasharray={M.approxV ? "5 4" : undefined} />
@@ -16736,7 +16742,7 @@ function HSeries({ lang }) {
     <p className="cq-nz-txt">{Zi === 1 ? T.intro : T.introIon}</p>
     <div className="cq-legend" role="group" aria-label={T.ion}>{[1, 2, 3].map((z) => <button key={z} type="button" className={"cq-leg-item" + (Zi === z ? " on" : "")} aria-pressed={Zi === z} onClick={() => setZi(z)}><bdi dir="ltr">{HS_IONS[z].sym}</bdi>&nbsp;(Z = {z})</button>)}</div>
     {Zi > 1 && <p className="cq-nz-txt">{T.ionNote.replace(/\{z2\}/g, Zi * Zi)}</p>}
-    <svg viewBox="0 0 360 140" className="cq-hs-svg cq-dark" dir="ltr" role="img" aria-label={T.h}>
+    <svg viewBox="-38 0 398 140" className="cq-hs-svg cq-dark" dir="ltr" role="img" aria-label={T.h}>
       <defs><linearGradient id="cq-hs-vis" x1="0" x2="1">{[380, 440, 490, 530, 580, 620, 700, 750].map((w) => <stop key={w} offset={`${((hsX(w) - hsX(380)) / (hsX(750) - hsX(380))) * 100}%`} stopColor={spcRGB(w)} stopOpacity=".35" />)}</linearGradient></defs>
       <rect x={hsX(lo)} y="8" width={Math.max(0, hsX(380) - hsX(lo))} height="112" fill="#7B61FF" fillOpacity=".08" />
       <rect x={hsX(380)} y="8" width={hsX(750) - hsX(380)} height="112" fill="url(#cq-hs-vis)" />
@@ -20054,6 +20060,7 @@ export default function ChemistryQuest() {
     return () => { window.removeEventListener("cq:audio", h); window.removeEventListener("pointerdown", g); };
   }, []);
   useEffect(() => { if (mode !== "labo") cqCtx(mode); if (mode === "mol" || mode === "nuc") cqLast({ space: mode }, L.spBuild, lang); if (mode !== "explore" && resume) setResume(null); }, [mode]);
+  useEffect(() => watchDrawings(), []);
   const [bkOpen, setBkOpen] = useState(false), [exOpen, setExOpen] = useState(false), [srOpen, setSrOpen] = useState(false), [lxOpen, setLxOpen] = useState(null);
   useEffect(() => { const h = (e) => setLxOpen({ id: (e.detail && e.detail.id) || null, k: Date.now() }); window.addEventListener("cq:lex", h); return () => window.removeEventListener("cq:lex", h); }, []);
   // recherche universelle : Ctrl + K (ou Cmd + K), ou « / » hors d'un champ de saisie
@@ -21118,8 +21125,8 @@ const CSS = `
 .cq-pk-x{margin-inline-start:auto;min-width:36px;min-height:36px;border-radius:50%;border:1px solid #ffffff33;background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;}
 .cq-pk-dot{display:inline-block;width:14px;height:14px;border-radius:50%;}
 .cq-zm-svg{width:100%;max-width:420px;height:auto;display:block;margin:6px auto;border-radius:14px;background:radial-gradient(circle at 50% 50%,#16244f,#070d22 80%);}
-.cq-zm-ax.cq-zm-cmp{fill:#ffd166;font-size:8.5px;}
-.cq-zm-ax{font-size:9px;fill:#cbd7ec;font-family:'Space Grotesk',sans-serif;}
+.cq-zm-ax.cq-zm-cmp{fill:#ffd166;font-size:max(8.5px,calc(11px*var(--u,1)));}
+.cq-zm-ax{font-size:max(9px,calc(11px*var(--u,1)));fill:#cbd7ec;font-family:'Space Grotesk',sans-serif;}
 .cq-zm-list{list-style:none;padding:0;margin:4px 0 8px;display:grid;gap:8px;font-size:13.5px;}
 .cq-zm-list small{color:var(--muted);}
 .cq-zm-src{font-size:12px;color:var(--muted);margin:6px 0;}.cq-zm-src summary{cursor:pointer;min-height:32px;display:flex;align-items:center;}
@@ -21145,9 +21152,9 @@ const CSS = `
 .cq-mc-trans .cq-env-btn{font-size:13px;min-height:36px;margin:2px 0 6px;}
 .cq-mc-trans .cq-pt-slider label{font-size:13px;}
 .cq-hs-svg{width:100%;max-width:560px;height:auto;display:block;border-radius:12px;margin:6px 0;}
-.cq-hs-reg{font-size:8px;fill:#cbd7ec;text-anchor:middle;font-family:'Space Grotesk',sans-serif;}
-.cq-hs-name{font-size:7.5px;fill:#cbd7ec;font-family:'Space Grotesk',sans-serif;}
-.cq-hs-ax{font-size:8px;fill:#9fb0c8;font-family:'Space Grotesk',sans-serif;}
+.cq-hs-reg{font-size:max(8px,calc(11px*var(--u,1)));fill:#cbd7ec;text-anchor:middle;font-family:'Space Grotesk',sans-serif;}
+.cq-hs-name{font-size:max(7.5px,calc(11px*var(--u,1)));fill:#cbd7ec;font-family:'Space Grotesk',sans-serif;}
+.cq-hs-ax{font-size:max(8px,calc(11px*var(--u,1)));fill:#9fb0c8;font-family:'Space Grotesk',sans-serif;}
 .cq-hs-lane{cursor:pointer;}
 .cq-ha-strip{width:100%;height:auto;display:block;margin:2px 0 6px;}
 .cq-ha-ax{display:flex;justify-content:space-between;font-size:11px;color:#9fb0c8;padding:0 4px;}
@@ -21561,14 +21568,14 @@ body.cq-has-stbar{padding-bottom:130px;}
 .cq-tr-chart{max-width:640px;background:#0b1430;border:1px solid #ffffff1a;border-radius:12px;padding:6px;margin:6px 0;}
 .cq-tr-chart svg{width:100%;height:auto;display:block;}
 .cq-tr-grid{stroke:#ffffff14;}
-.cq-tr-tick{fill:#9fb0d0;font-size:13px;}
-.cq-tr-sym{fill:#e6ecf8;font-size:14px;font-weight:600;}
+.cq-tr-tick{fill:#9fb0d0;font-size:max(13px,calc(11px*var(--u,1)));}
+.cq-tr-sym{fill:#e6ecf8;font-size:max(14px,calc(11px*var(--u,1)));font-weight:600;}
 .cq-tr-seg{stroke:#5fb4ff;stroke-width:2;}
 .cq-tr-seg.gap{stroke-dasharray:4 4;opacity:.6;}
 .cq-tr-seg.exc{stroke:#ff8a5c;stroke-width:3;}
 .cq-tr-pt{fill:#5fb4ff;stroke:#0b1430;stroke-width:1.5;}
 .cq-tr-pt.est{fill:#0b1430;stroke:#5fb4ff;stroke-width:2;}
-.cq-tr-gap{fill:#9fb0d0;font-size:13px;}
+.cq-tr-gap{fill:#9fb0d0;font-size:max(13px,calc(11px*var(--u,1)));}
 .cq-tr-pick{margin:4px 0;font-size:13px;}
 .cq-tr-why,.cq-tr-exc{margin:10px 0;padding:10px 12px;border:1px solid #ffffff1a;border-radius:12px;font-size:13px;line-height:1.5;}
 .cq-tr-whyh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;margin-bottom:4px;}
@@ -22026,7 +22033,7 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
   box-shadow:0 2px 8px #d8b15a33;}
 .cq-model-cap{margin:2px 2px 10px;font-size:12.5px;line-height:1.55;color:#c9d3ea;font-weight:300;min-height:3.1em;}
 .cq-model-cap b{font-weight:600;color:var(--gold);}
-.cq-shell-lbl text{fill:#9AD8FF;fill-opacity:.8;font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:600;}
+.cq-shell-lbl text{fill:#9AD8FF;fill-opacity:.8;font-family:'Space Grotesk',sans-serif;font-size:max(13px,calc(11px*var(--u,1)));font-weight:600;}
 .cq-rot-grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px;}
 .cq-rot-lab{font-family:'Space Grotesk',sans-serif;font-size:11px;letter-spacing:.06em;
   text-transform:uppercase;color:var(--muted);}
@@ -22128,8 +22135,8 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-emit-e{fill:#7FE3FF;stroke:#fff;stroke-width:1;}
 .cq-emit-e.cq-emit-pos{fill:#FF8FB8;}
 .cq-emit-nu{fill:#ffffff;fill-opacity:.55;}
-.cq-emit-lbl{fill:#e6ecf8;font-family:'Space Grotesk',sans-serif;font-size:15px;font-weight:600;}
-.cq-emit-nulbl{font-size:12px;fill-opacity:.8;}
+.cq-emit-lbl{fill:#e6ecf8;font-family:'Space Grotesk',sans-serif;font-size:max(15px,calc(11px*var(--u,1)));font-weight:600;}
+.cq-emit-nulbl{font-size:max(12px,calc(11px*var(--u,1)));fill-opacity:.8;}
 .cq-lab-tab{font-size:12.5px;}
 .cq-rx{margin-top:10px;}
 .cq-rx-tabs{display:flex;gap:6px;margin-bottom:8px;}
@@ -22167,7 +22174,7 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-bc-curve{fill:none;stroke:#FF8F7A;stroke-width:2.4;stroke-linejoin:round;}
 .cq-bc-e{stroke:#6FD3E8;stroke-width:1.6;stroke-dasharray:5 4;}
 .cq-bc-tun{fill:#6FD3E81f;}
-.cq-bc-t{direction:ltr;unicode-bidi:plaintext;fill:#dfe6f5;font-size:9.5px;font-family:'Space Grotesk',sans-serif;}
+.cq-bc-t{direction:ltr;unicode-bidi:plaintext;fill:#dfe6f5;font-size:max(9.5px,calc(11px*var(--u,1)));font-family:'Space Grotesk',sans-serif;}
 .cq-bc-tb{fill:#FFB4A6;}
 .cq-bc-te{fill:#9FE6F5;font-weight:600;}
 .cq-bc-dim{fill:#9aa6c2;color:#9aa6c2;}
@@ -22543,7 +22550,7 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-cb-tbl th{text-align:start;color:#E8C778;font-weight:600;padding:5px 6px;border-bottom:1px solid #ffffff22;}
 .cq-cb-tbl td{padding:5px 6px;border-bottom:1px solid #ffffff10;}
 .cq-topo{background:#0b1430;}
-.cq-topo-lbl{font:700 15px 'Space Grotesk',sans-serif;paint-order:stroke;stroke:#0b1430;stroke-width:5px;}
+.cq-topo-lbl{font:700 max(15px,calc(11px*var(--u,1))) 'Space Grotesk',sans-serif;paint-order:stroke;stroke:#0b1430;stroke-width:5px;}
 .cq-rp-info{margin:6px 0;padding:8px 10px;border-radius:12px;background:#ffffff06;border:1px solid #ffffff14;}
 .cq-mol-views{grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
 .cq-cram-lbl{font-size:13px;}
@@ -22651,9 +22658,12 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-el-q{fill:#E8C778;font-family:'Space Grotesk',sans-serif;paint-order:stroke;stroke:#081130;stroke-width:3px;}
 .cq-el-arr path{fill:none;stroke:#E8C778;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;}
 .cq-el-cnt .cq-link-chip.ok{border-color:#9df0c5aa;color:#d9fbe9;}
+${legibleCss()}
+/* dessins : sens de gauche à droite pour le placement ; chaque texte garde son propre sens de lecture (arabe) */
+svg[dir="ltr"] text,.cq-rx-svg text{direction:ltr;unicode-bidi:plaintext;}
 .cq-rx-svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto;}
 .cq-rx-bg{fill:#081130;stroke:#ffffff14;}
-.cq-rx-lbl{fill:#e6ecf8;font-family:'Space Mono',monospace;font-size:11px;font-weight:700;}
+.cq-rx-lbl{fill:#e6ecf8;font-family:'Space Mono',monospace;font-size:max(11px,calc(11px*var(--u,1)));font-weight:700;}
 .cq-rx-q{fill:#FFE9A8;font-family:'Space Mono',monospace;font-size:17px;font-weight:700;}
 .cq-rx-note{color:#f3e3b5;}
 .cq-orb-btn:disabled{opacity:.4;cursor:default;}
@@ -22688,7 +22698,7 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-med-hit{stroke:transparent;stroke-width:30;}
 .cq-med-bondg{cursor:pointer;}
 .cq-med-atom{cursor:pointer;}
-.cq-med-lbl{fill:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:14px;pointer-events:none;}
+.cq-med-lbl{fill:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:max(14px,calc(11px*var(--u,1)));pointer-events:none;}
 .cq-m3{display:block;width:100%;height:auto;max-height:340px;touch-action:none;border-radius:12px;margin-top:6px;background:#081130;cursor:grab;}
 .cq-m3-bond{stroke:#aab6cf;stroke-width:3.2;stroke-linecap:round;}
 .cq-m3-lbl{fill:#fff;font-family:'Space Mono',monospace;font-weight:700;font-size:11px;text-anchor:middle;pointer-events:none;}
@@ -22703,9 +22713,9 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-med-lp{fill:#E8C778;}
 .cq-med-qp{fill:#e8483b;stroke:#0b1430;stroke-width:1;}
 .cq-med-qm{fill:#3a8dff;stroke:#0b1430;stroke-width:1;}
-.cq-med-qt{fill:#fff;font-size:10px;font-weight:700;}
+.cq-med-qt{fill:#fff;font-size:max(10px,calc(11px*var(--u,1)));font-weight:700;}
 .cq-med-rad{fill:#6fe3ff;stroke:#0b1430;stroke-width:1;filter:drop-shadow(0 0 3px #6fe3ffaa);}
-.cq-med-h{font-size:12px;fill:#e6ecf8;}
+.cq-med-h{font-size:max(12px,calc(11px*var(--u,1)));fill:#e6ecf8;}
 .cq-mol-status{margin:0 0 6px;padding:5px 10px;border-radius:8px;font-size:12.5px;font-weight:600;display:inline-block;}
 .cq-mol-status.ok{color:#5fd39b;background:#5fd39b18;}
 .cq-mol-status.hyp{color:#f3e3b5;background:#e8c77818;}
@@ -22735,12 +22745,12 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-nz-frame{fill:#0a142e;stroke:#ffffff22;stroke-width:1;}
 .cq-nz-grid{stroke:#ffffff0f;stroke-width:1;}
 .cq-nz-eq{stroke:#9fb6e2;stroke-opacity:.55;stroke-width:1;stroke-dasharray:4 4;}
-.cq-nz-eqlbl{fill:#9fb6e2;font-size:9.5px;font-family:'Space Mono',monospace;}
+.cq-nz-eqlbl{fill:#9fb6e2;font-size:max(9.5px,calc(11px*var(--u,1)));font-family:'Space Mono',monospace;}
 .cq-nz-nat{stroke:#7fb2ff;stroke-opacity:.75;stroke-width:2.6;stroke-linecap:round;fill:none;}
 .cq-nz-you{fill:#E8C778;}
 .cq-nz-you-ring{fill:none;stroke:#E8C778;stroke-width:1.4;stroke-opacity:.8;}
-.cq-nz-tick{fill:#8d9bb8;font-size:9px;font-family:'Space Mono',monospace;}
-.cq-nz-ax{fill:#c9d3ea;font-size:10px;font-family:'Space Grotesk',sans-serif;font-weight:600;}
+.cq-nz-tick{fill:#8d9bb8;font-size:max(9px,calc(11px*var(--u,1)));font-family:'Space Mono',monospace;}
+.cq-nz-ax{fill:#c9d3ea;font-size:max(10px,calc(11px*var(--u,1)));font-family:'Space Grotesk',sans-serif;font-weight:600;}
 .cq-nz-leg{display:flex;flex-wrap:wrap;gap:6px 14px;padding:4px 11px 0;font-size:11.5px;color:#aebbd6;}
 .cq-nz-leg i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:5px;vertical-align:-1px;}
 .cq-nz-leg .d-nat{background:#7fb2ff;}

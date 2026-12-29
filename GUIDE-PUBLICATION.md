@@ -83,6 +83,16 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.43 — textes des dessins lisibles sur téléphone
+
+- **Constat** (94 dessins différents, 131 écrans, 360 px de large) : 82 dessins avaient un texte sous 11 px, jusqu'à 3,6 px ; en arabe, une vingtaine avaient en plus des légendes coupées ou du mauvais côté.
+- **Méthode** reprise de Physics Quest : `engines/svgtext.js` donne à chaque dessin son nombre d'unités par pixel (`--u`), la feuille de style en déduit une taille d'au moins 11 px. Un nouveau dessin en profite sans rien faire, si sa taille figure dans `TEXT_SIZES` (vérifié par test).
+- Une vingtaine de dessins retouchés à la main : légendes déplacées, coupées en deux lignes ou cadre élargi. Aucun calcul, aucune valeur modifiés.
+- Arabe : le placement se fait de gauche à droite, chaque texte garde son sens de lecture.
+- **Résultat** : 0 texte trop petit et 0 chevauchement à 360 px (trois langues), 768 px (arabe) et 1280 px (anglais). À 320 px, quelques légendes se touchent encore.
+- Non mesuré : les dessins qui n'apparaissent qu'après une action (missions du jeu, réactions en cours) ; ils suivent la même règle.
+- Contrôle : `essai-textes.mjs`. Cache : `chemistry-quest-v216`.
+
 ## Version stable 0.99.42 — zones à toucher de toute l'application
 
 - **Contrôle** : `essai-cibles.mjs` parcourt tous les onglets, les fenêtres du haut et une mission de chaque type, et relève chaque zone de moins de 24 × 24 px (WCAG 2.2, critère 2.5.8). Vraies tailles d'écran : 320 et 360 px.
