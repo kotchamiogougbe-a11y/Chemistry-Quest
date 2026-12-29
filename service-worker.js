@@ -3,17 +3,17 @@
    - « stale-while-revalidate » : réponse immédiate depuis le cache, rafraîchissement en arrière-plan ;
    - si une nouvelle version est détectée, la page reçoit un message et propose « Actualiser » ;
    - les polices sont intégrées (fichiers font-*.woff2), précachées : même aspect hors connexion. */
-const CACHE = "chemistry-quest-v220";
+const CACHE = "chemistry-quest-v221";
 const FONTS = "chemistry-quest-fonts";
 const ASSETS = [
   "./",
   "./index.html",
   "./app.js",
-  "./labs.js?v=220",
-  "./i18n-en.js?v=220",
-  "./i18n-ar.js?v=220",
-  "./labs-en.js?v=220",
-  "./labs-ar.js?v=220",
+  "./labs.js?v=221",
+  "./i18n-en.js?v=221",
+  "./i18n-ar.js?v=221",
+  "./labs-en.js?v=221",
+  "./labs-ar.js?v=221",
   "./manifest.json",
   "./favicon.svg?v=3",
   "./icon-192.png?v=3",

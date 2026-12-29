@@ -4115,9 +4115,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "220";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "221";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.47";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.48";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -4408,6 +4408,7 @@ const ICONS = {
   qr: <><rect x="3" y="3" width="7" height="7" rx="1" /><rect x="14" y="3" width="7" height="7" rx="1" /><rect x="3" y="14" width="7" height="7" rx="1" /><path d="M14 14h3v3h-3zM20 14v3M14 20h3M20 20h1" /></>,
   heart: <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />,
   refresh: <><polyline points="23 4 23 10 17 10" /><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" /></>,
+  menu: <><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></>,
 };
 function Icon({ name, size = 18 }) {
   return (
@@ -8934,9 +8935,12 @@ const KS_KW = {
   apl: ["quotidien|traitement de l'eau|engrais|mil|Sahel", "everyday|water treatment|fertiliser"], det: ["enquête|substance inconnue|détective|identifier", "investigation|unknown substance|identify"],
   explore: ["tableau périodique|atome|explorer", "periodic table|atom|explore"], mol: ["construire une molécule|constructeur|ajouter un méthyle|méthyle|hydroxyle|amino|fragment|groupement|plusieurs molécules|espace de travail", "build a molecule|builder|add a methyl|methyl|hydroxyl|amino|fragment|group|several molecules|workspace", "بناء جزيء|ميثيل|إضافة ميثيل|هيدروكسيل|أمينو|مجموعة|عدة جزيئات|مساحة العمل"],
   labo: ["laboratoire|expériences", "laboratory|experiments"], defi: ["défis|quiz|jeu", "challenges|quiz|game"],
-  passport: ["exploits|passeport scientifique|progrès", "achievements|science passport|progress"], backup: ["sauvegarde|reprendre|carnet à imprimer|exporter", "backup|restore|printable notebook|export"],
-  share: ["partager|QR code|lien", "share|QR code|link"], studio: ["studio enseignant|séquence|affichage classe|projeter", "teacher studio|sequence|classroom display"],
-  defs: ["définitions|lexique|vocabulaire", "definitions|glossary|vocabulary"],
+  passport: ["exploits|passeport scientifique|progrès", "achievements|science passport|progress", "إنجازات|جواز السفر العلمي|التقدّم"], backup: ["sauvegarde|reprendre|carnet à imprimer|exporter", "backup|restore|printable notebook|export", "حفظ|نسخة احتياطية|استعادة|تصدير|دفتر للطباعة"],
+  share: ["partager|QR code|lien", "share|QR code|link", "مشاركة|رمز QR|QR|رابط"], studio: ["studio enseignant|séquence|affichage classe|projeter", "teacher studio|sequence|classroom display", "استوديو الأستاذ|تسلسل|عرض القسم"],
+  defs: ["définitions|lexique|vocabulaire", "definitions|glossary|vocabulary", "تعريفات|معجم|مفردات"],
+  sound: ["son|musique|bruitages|volume|silence", "sound|music|sound effects|volume|mute", "صوت|موسيقى|مؤثرات صوتية|كتم"],
+  class: ["affichage classe|projeter|projecteur|grand écran|tableau blanc", "classroom display|project|projector|big screen", "عرض القسم|عرض الصف|جهاز العرض|شاشة كبيرة"],
+  install: ["installer|application|écran d'accueil|hors connexion", "install|app|home screen|offline", "تثبيت|تطبيق|الشاشة الرئيسية|دون اتصال"],
 };
 const ksKw = (id) => { const k = KS_KW[id] || ["", ""]; return { fr: k[0] ? k[0].split("|") : [], en: k[1] ? k[1].split("|") : [], ar: k[2] ? k[2].split("|") : [] }; };
 const L3 = (f) => ({ fr: f("fr"), en: f("en"), ar: f("ar") });
@@ -8960,8 +8964,48 @@ function ksEntries(lang3) {   // lang3(lng) : textes de l'interface dans la lang
   const tool = (id, label) => out.push({ type: "tool", id, label, kw: ksKw(id) });
   tool("passport", L3((l) => (EX_TXT[l] || EX_TXT.fr).title)); tool("backup", L3((l) => (BK_TXT[l] || BK_TXT.fr).btn)); tool("share", L3((l) => t(l).share));
   tool("profile", L3((l) => (PF_TXT[l] || PF_TXT.fr).title)); tool("studio", L3((l) => (ST_TXT[l] || ST_TXT.fr).btn)); tool("defs", L3((l) => t(l).defsTitle));
+  tool("sound", L3((l) => (AU_TXT[l] || AU_TXT.fr).title)); tool("class", L3((l) => (CLS_TXT[l] || CLS_TXT.fr).on)); tool("install", L3((l) => t(l).install));
   for (const c of WORLD.c) if (c[0]) out.push({ type: "country", id: c[0], label: { fr: c[1], en: c[2], ar: c[3] }, kw: { fr: ["pays"], en: ["country"], ar: ["دولة", "بلد"] } });
   return out;
+}
+/* ===================== Menu « Outils » (téléphone) : les outils de la barre, regroupés par usage. Rien n'est retiré :
+   chaque outil garde la même action que dans la barre complète et dans la recherche (runTool). ===================== */
+const TL_TXT = {
+  fr: { btn: "Outils", title: "Outils", close: "Fermer", g: { me: "Mon espace", cls: "En classe", set: "Réglages", dif: "Diffuser" } },
+  en: { btn: "Tools", title: "Tools", close: "Close", g: { me: "My space", cls: "In class", set: "Settings", dif: "Share" } },
+  ar: { btn: "الأدوات", title: "الأدوات", close: "إغلاق", g: { me: "فضائي", cls: "في القسم", set: "الإعدادات", dif: "النشر" } },
+};
+function ToolsPanel({ lang, L, rewards, auOn, classView, standalone, themeLabel, themeIcon, onClose, onPick }) {
+  const T = TL_TXT[lang] || TL_TXT.fr, closeRef = useRef(null);
+  useEffect(() => { const k = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k);
+    try { closeRef.current && closeRef.current.focus(); } catch (e) {} return () => window.removeEventListener("keydown", k); }, []);
+  const it = (id, ico, label, extra) => ({ id, ico, label, extra });
+  const groups = [
+    ["me", [it("backup", "💾", (BK_TXT[lang] || BK_TXT.fr).btn), rewards && it("passport", "🏅", (EX_TXT[lang] || EX_TXT.fr).btn), it("profile", "🎛", (PF_TXT[lang] || PF_TXT.fr).btn)]],
+    ["cls", [it("studio", "🎬", (ST_TXT[lang] || ST_TXT.fr).btn), it("class", "📽", (CLS_TXT[lang] || CLS_TXT.fr).on, { pressed: !!classView })]],
+    ["set", [it("sound", auOn ? "🎵" : "🔇", (AU_TXT[lang] || AU_TXT.fr).btn), it("theme", themeIcon, themeLabel)]],
+    ["dif", [it("share", null, L.share), !standalone && it("install", null, L.install)]],
+  ];
+  return (
+    <div className="cq-modal cq-tools-modal" onClick={onClose}>
+      <div className="cq-modal-card cq-au-card cq-tools-card" role="dialog" aria-modal="true" aria-label={T.title} onClick={(e) => e.stopPropagation()}>
+        <div className="cq-au-head"><b>{T.title}</b><button type="button" ref={closeRef} className="cq-anim-btn" onClick={onClose} aria-label={T.close}>✕</button></div>
+        {groups.map(([g, items]) => (
+          <section key={g} className="cq-tools-group" aria-label={T.g[g]}>
+            <h3 className="cq-tools-h">{T.g[g]}</h3>
+            <div className="cq-tools-list">
+              {items.filter(Boolean).map((x) => (
+                <button key={x.id} type="button" className="cq-act cq-tools-item" data-tool={x.id} onClick={() => onPick(x.id)}
+                        aria-pressed={x.extra && "pressed" in x.extra ? x.extra.pressed : undefined}>
+                  {x.ico ? <span aria-hidden="true">{x.ico}</span> : <Icon name={x.id === "share" ? "qr" : "download"} size={16} />}<span>{x.label}</span>
+                </button>
+              ))}
+            </div>
+          </section>
+        ))}
+      </div>
+    </div>
+  );
 }
 /* ===================== Dictionnaire interactif (KOTCHAMI KNOWLEDGE ENGINE 001) : ouvert par-dessus l'écran en cours, sans perdre le contexte ===================== */
 const LX_TXT = {
@@ -9128,7 +9172,7 @@ function SearchPanel({ lang, L3T, onClose, onNav, onTool }) {
         {res.fNo && <p className="cq-nrg-src cq-sr-fno">{T.fNo.replace("{f}", res.fNo)}</p>}
         {q.trim() && <p className="cq-sr-n" aria-live="polite">{res.list.length ? T.n.replace(RX_N, plN(res.list.length)) : T.none}</p>}
         <ul id="cq-sr-list" className="cq-sr-list" role="listbox" aria-label={T.title}>
-          {res.list.map((r, i) => <li key={r.e.type + r.e.id} id={"cq-sr-" + i} role="option" aria-selected={i === act}>
+          {res.list.map((r, i) => <li key={r.e.type + r.e.id} id={"cq-sr-" + i} role="option" aria-selected={i === act} data-ks-tool={r.e.type === "tool" ? r.e.id : undefined}>
             {r.e.type === "def" ? <div className={"cq-sr-item cq-sr-def" + (i === act ? " on" : "")}><span className="cq-sr-ic" aria-hidden="true">{KS_ICON.def}</span><span className="cq-sr-txt"><b>{name(r.e)}</b> <i className="cq-sr-ty">{T.types.def}</i><span className="cq-sr-sub">{sub(r)}</span></span></div>
               : <div className="cq-sr-row"><button type="button" className={"cq-sr-item" + (i === act ? " on" : "")} onClick={() => open(r)} onMouseEnter={() => setAct(i)}>
                 <span className="cq-sr-ic" aria-hidden="true">{r.e.type === "element" || r.e.type === "ion" ? <b dir="ltr">{r.e.type === "ion" ? r.e.id : r.e.sym}</b> : KS_ICON[r.e.type]}</span>
@@ -14173,6 +14217,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.48", { fr: "Sur téléphone, l'écran d'accueil va droit à la chimie : les outils (Mon labo, Passeport, Profil, Séquence, Affichage classe, Son, thème, Partager) sont rangés dans un seul bouton « Outils », par groupes : Mon espace, En classe, Réglages, Diffuser. Aucun outil n'a disparu, et l'atome apparaît dès le premier écran. Sur ordinateur, la barre reste visible, rangée par groupes. La recherche trouve aussi le son, l'affichage classe et l'installation, et ses mots-clés arabes sont plus complets.",
+    en: "On a phone, the home screen goes straight to chemistry: the tools (My lab, Passport, Profile, Sequence, Classroom display, Sound, theme, Share) are gathered under a single “Tools” button, in groups: My space, In class, Settings, Share. No tool has gone, and the atom appears on the very first screen. On a computer, the bar stays visible, arranged in groups. Search also finds sound, classroom display and installation, and its Arabic keywords are more complete.",
+    ar: "على الهاتف، تبدأ الشاشة الرئيسية بالكيمياء مباشرة: جُمعت الأدوات (مختبري، جواز السفر، الملف، التسلسل، عرض القسم، الصوت، السمة، المشاركة) في زرّ واحد «الأدوات»، ضمن مجموعات: فضائي، في القسم، الإعدادات، النشر. لم تختفِ أيّ أداة، وتظهر الذرّة من الشاشة الأولى. وعلى الحاسوب يبقى الشريط ظاهرًا، مرتَّبًا في مجموعات. ويجد البحث أيضًا الصوت وعرض القسم والتثبيت، وصارت كلماته المفتاحية بالعربية أكمل." }],
   ["0.99.47", { fr: "La page « Vision et feuille de route » existe maintenant en anglais et en arabe : le lien en bas de page ouvre la version dans la langue de l'application.",
     en: "The “Vision and roadmap” page now exists in English and Arabic: the link at the bottom of the page opens the version in the app's language.",
     ar: "صارت صفحة «الرؤية وخارطة الطريق» متاحة بالإنجليزية والعربية: يفتح الرابط في أسفل الصفحة النسخة بلغة التطبيق." }],
@@ -20030,6 +20077,15 @@ export default function ChemistryQuest() {
     return () => { if (mq.removeEventListener) mq.removeEventListener("change", h); else if (mq.removeListener) mq.removeListener(h); };
   }, [theme]);
   const nextTheme = { dark: "light", light: "auto", auto: "dark" }[theme];
+  const [toolsOpen, setToolsOpen] = useState(false), toolsBtnRef = useRef(null);
+  // une seule table d'actions pour la barre, le menu « Outils » et la recherche
+  const runTool = (id) => {
+    if (id === "profile") setPfOpen(true); else if (id === "passport") setExOpen(true); else if (id === "backup") setBkOpen(true);
+    else if (id === "share") openPanel("share"); else if (id === "studio") setStOpen(true); else if (id === "sound") setSoundOpen(true);
+    else if (id === "class") toggleClass(); else if (id === "install") (installEvt ? doInstall() : openPanel("install"));
+    else if (id === "theme") { thApply(nextTheme); setTheme(nextTheme); }
+    else if (id === "defs") { setShowDefs(true); scrollTo(".cq-defs", "start"); }
+  };
   // affichage classe (vidéoprojecteur) : texte agrandi, contraste renforcé, boutons secondaires masqués
   const [classView, setClassView] = useState(() => { try { return /[?&]classe=1\b/.test(window.location.search); } catch (e) { return false; } });
   useEffect(() => { document.documentElement.classList.toggle("cq-class", classView); }, [classView]);
@@ -20392,7 +20448,7 @@ export default function ChemistryQuest() {
       <p className="cq-lede">{L.lede}</p>
 
       {/* BARRE D'ACTIONS : installer · partager */}
-      <div className="cq-actions">
+      <div className="cq-actions cq-actions-full">
         {!standalone && (
           <button className="cq-act cq-act-gold" onClick={() => (installEvt ? doInstall() : openPanel("install"))}>
             <Icon name="download" size={16} /><span>{L.install}</span>
@@ -20401,6 +20457,7 @@ export default function ChemistryQuest() {
         <button className="cq-act" onClick={() => openPanel("share")}>
           <Icon name="qr" size={16} /><span>{L.share}</span>
         </button>
+        <span className="cq-act-sep" aria-hidden="true" />
         <button className="cq-act" onClick={() => setBkOpen(true)} aria-haspopup="dialog">
           <span aria-hidden="true">💾</span><span>{(BK_TXT[lang] || BK_TXT.fr).btn}</span>
         </button>
@@ -20410,16 +20467,33 @@ export default function ChemistryQuest() {
         <button className="cq-act cq-pf-btn" onClick={() => setPfOpen(true)} aria-haspopup="dialog">
           <span aria-hidden="true">🎛</span><span>{(PF_TXT[lang] || PF_TXT.fr).btn} · {(PF_TXT[lang] || PF_TXT.fr).p[pf.profile][0].replace(/^\S+\s/, "")}</span>
         </button>
-        <button className={"cq-act" + (auOn ? " cq-act-on" : "")} onClick={() => setSoundOpen(true)} aria-haspopup="dialog">
-          <span aria-hidden="true">{auOn ? "🎵" : "🔇"}</span><span>{(AU_TXT[lang] || AU_TXT.fr).btn}</span>
-        </button>
+        <span className="cq-act-sep" aria-hidden="true" />
         <button className="cq-act" onClick={() => setStOpen(true)} aria-haspopup="dialog">
           <span aria-hidden="true">🎬</span><span>{(ST_TXT[lang] || ST_TXT.fr).btn}</span>
         </button>
         <button className="cq-act" onClick={toggleClass} aria-pressed={classView}>
           <span aria-hidden="true">📽</span><span>{(CLS_TXT[lang] || CLS_TXT.fr).on}</span>
         </button>
+        <span className="cq-act-sep" aria-hidden="true" />
+        <button className={"cq-act" + (auOn ? " cq-act-on" : "")} onClick={() => setSoundOpen(true)} aria-haspopup="dialog">
+          <span aria-hidden="true">{auOn ? "🎵" : "🔇"}</span><span>{(AU_TXT[lang] || AU_TXT.fr).btn}</span>
+        </button>
       </div>
+      {/* TÉLÉPHONE : installer + un seul bouton « Outils » (les mêmes outils, regroupés par usage) */}
+      <div className="cq-actions cq-actions-compact">
+        {!standalone && (
+          <button className="cq-act cq-act-gold" onClick={() => (installEvt ? doInstall() : openPanel("install"))}>
+            <Icon name="download" size={16} /><span>{L.install}</span>
+          </button>
+        )}
+        <button className="cq-act cq-tools-btn" ref={toolsBtnRef} onClick={() => setToolsOpen(true)} aria-haspopup="dialog" data-cq-tools>
+          <Icon name="menu" size={16} /><span>{(TL_TXT[lang] || TL_TXT.fr).btn}</span>
+        </button>
+      </div>
+      {toolsOpen && <ToolsPanel lang={lang} L={L} rewards={pf.rewards} auOn={auOn} classView={classView} standalone={standalone}
+        themeLabel={(THM_TXT[lang] || THM_TXT.fr)[theme]} themeIcon={THM_ICON[theme]}
+        onClose={() => { setToolsOpen(false); setTimeout(() => { try { toolsBtnRef.current && toolsBtnRef.current.focus(); } catch (e) {} }, 0); }}
+        onPick={(id) => { setToolsOpen(false); runTool(id); }} />}
       {stOpen && <LazyStudioPanel lang={lang} current={stCurrent} incoming={stIncoming} onClose={(id) => { setStOpen(false); if (id) { setStBar(id); try { localStorage.setItem(ST_BAR_KEY, id); } catch (e) {} } }} onPlay={(seq) => { setStOpen(false); stShow(seq, 0); }} />}
       {stBar && !stOpen && !play && <StBar key={stBar} lang={lang} id={stBar} current={stCurrent} onOpen={() => setStOpen(true)} onHide={() => { setStBar(null); try { localStorage.removeItem(ST_BAR_KEY); } catch (e) {} }} />}
       {play && <StPlayer lang={lang} play={play} onGo={(i) => stShow(play.seq, i)} onStop={() => setPlay(null)} />}
@@ -20432,8 +20506,7 @@ export default function ChemistryQuest() {
       {!play && !classView && <QuestToast lang={lang} />}
       {lxOpen && <LexiconPanel key={lxOpen.k} lang={lang} L3T={(l) => I18N[l] || I18N.fr} init={lxOpen.id} onClose={() => setLxOpen(null)} onNav={(t) => { setLxOpen(null); go(t); }} />}
       {srOpen && <SearchPanel lang={lang} L3T={(l) => I18N[l] || I18N.fr} onClose={() => setSrOpen(false)} onNav={(t) => { setSrOpen(false); go(t); }}
-        onTool={(id) => { setSrOpen(false); if (id === "profile") setPfOpen(true); else if (id === "passport") setExOpen(true); else if (id === "backup") setBkOpen(true); else if (id === "share") openPanel("share"); else if (id === "studio") setStOpen(true);
-          else if (id === "defs") { setShowDefs(true); scrollTo(".cq-defs", "start"); } }} />}
+        onTool={(id) => { setSrOpen(false); runTool(id); }} />}
       {resume && <div className="cq-resume" role="region" aria-label={(RS_TXT[lang] || RS_TXT.fr).resume}>
         <span>↩ {(RS_TXT[lang] || RS_TXT.fr).resume}{resume.lang === lang && resume.label ? <>{lang === "fr" ? " : " : ": "}<b>{resume.label}</b></> : null}</span>
         <button type="button" className="cq-lab-go" onClick={() => { const r = resume; setResume(null); go(r.nav); }}>{(RS_TXT[lang] || RS_TXT.fr).go}</button>
@@ -21919,6 +21992,21 @@ button.cq-leg-item.on{border-color:var(--gold-bright);color:#fff;}
 .cq-au-sw b{font-size:12px;padding:3px 10px;border-radius:999px;background:#ffffff14;color:#9aa6bf;}
 .cq-au-sw.on b{background:#E8C778;color:#1b1f2e;}
 .cq-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-start;margin:2px 2px 12px;position:relative;z-index:2;}
+
+/* Barre d'outils : complète (groupée) sur grand écran, « Outils » sur téléphone */
+.cq-act-sep{width:1px;align-self:stretch;margin:4px 2px;background:var(--line,rgba(255,255,255,.14));}
+.cq-actions-compact{display:none;}
+@media (max-width:640px){
+  .cq-actions-full{display:none;}
+  .cq-actions-compact{display:flex;flex-wrap:nowrap;}
+  .cq-actions-compact .cq-act{flex:1 1 0;justify-content:center;}
+  .cq-act-sep{display:none;}
+}
+.cq-tools-card{max-width:440px;}
+.cq-tools-group{margin:14px 0 0;}
+.cq-tools-h{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-bright,#e9c46a);font-weight:600;}
+.cq-tools-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.cq-tools-item{justify-content:flex-start;min-height:44px;width:100%;}
 .cq-act:disabled{opacity:.42;cursor:not-allowed;filter:grayscale(.5);box-shadow:none;}
 .cq-st-hint{font-size:13px;line-height:1.5;margin:8px 2px 0;padding:8px 10px;border-radius:10px;background:#ffd16614;border:1px solid #ffd16655;}
 .cq-act{flex:1 1 auto;justify-content:center;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 17px;border-radius:12px;

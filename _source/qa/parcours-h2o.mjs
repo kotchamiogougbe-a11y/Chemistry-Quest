@@ -6,6 +6,14 @@ import path from "node:path";
 import { chromium } from "playwright-core";
 import { serve, OUT, CHROME, CONFIGS } from "./serveur.mjs";
 
+// « Mon labo » : sur téléphone, par le menu « Outils » (2 gestes) ; sur grand écran, par la barre
+async function openBackup(pg) {
+  const viaMenu = await pg.evaluate(() => { const b = document.querySelector("[data-cq-tools]"); if (!b) return false; const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
+  if (viaMenu) { await pg.click("[data-cq-tools]"); await pg.click(".cq-tools-item[data-tool=backup]"); }
+  else await pg.locator(".cq-actions-full button[aria-haspopup=dialog]", { hasText: "💾" }).first().click();
+  await pg.waitForSelector("[role=dialog]");
+}
+
 async function run(browser, base, [lang, theme, w, h]) {
   const name = `${lang}-${theme}-${w}`, steps = [], errs = [];
   const step = (n, label, ok, detail = "") => { steps.push({ n, label, ok: !!ok, detail }); if (!ok) throw new Error(`étape ${n} (${label}) : ${detail}`); };
@@ -67,7 +75,7 @@ async function run(browser, base, [lang, theme, w, h]) {
     const st2 = await page2.getAttribute('[data-gm-mission="c1.m02"]', "data-gm-state");
     step(11, "après redémarrage : progression retrouvée", st2 === "done" && (await page2.getAttribute(".cq-gm-head", "data-gm-xp")) === String(saved.xp), `état ${st2}, XP ${saved.xp}`);
     // export du fichier « Mon laboratoire »
-    await page2.locator("button[aria-haspopup=dialog]", { hasText: "💾" }).first().click(); await page2.waitForSelector("[role=dialog]");
+    await openBackup(page2);
     const [dl] = await Promise.all([page2.waitForEvent("download"), page2.locator("[role=dialog] button").nth(1).click()]);
     const file = path.join(OUT, `mon-labo-${name}${path.extname(dl.suggestedFilename()) || ".html"}`); await dl.saveAs(file);
     step(12, "export « Mon laboratoire »", fs.statSync(file).size > 1000 && fs.readFileSync(file, "utf8").includes("cq:game"), `${dl.suggestedFilename()}, ${fs.statSync(file).size} octets`);
@@ -77,7 +85,7 @@ async function run(browser, base, [lang, theme, w, h]) {
     const p3 = await ctx2.newPage(); p3.on("dialog", (d) => d.accept()); p3.on("pageerror", (e) => errs.push(e.message.slice(0, 160)));
     await open(p3);
     const before = await p3.evaluate(() => localStorage.getItem("cq:game"));
-    await p3.locator("button[aria-haspopup=dialog]", { hasText: "💾" }).first().click(); await p3.waitForSelector("[role=dialog]");
+    await openBackup(p3);
     await p3.setInputFiles("[role=dialog] input[type=file]", file); await p3.waitForTimeout(700);
     const go = p3.locator("[role=dialog] button").filter({ hasText: /Importer|Import|استيراد|Remplacer|Restaurer|Restore|استعادة/ });
     if (await go.count()) { await go.first().click(); await p3.waitForTimeout(900); }

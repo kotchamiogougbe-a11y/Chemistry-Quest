@@ -83,6 +83,13 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.48 — étape 1 de l'audit « Design, Élégance & Expérience 001 » : menu « Outils » (publiée le 29 déc. 2026)
+
+- Téléphone (≤ 640 px) : la barre de 8 outils est remplacée par « Installer » + un bouton « Outils » qui ouvre un volet groupé (Mon espace : Mon labo, Passeport, Profil ; En classe : Séquence, Affichage classe ; Réglages : Son, thème ; Diffuser : Partager, Installer). Grand écran : la barre complète reste, avec des séparateurs de groupes, Son en fin de rangée. Aucune fonction retirée.
+- Une seule table d'actions (`runTool`) pour la barre, le menu et la recherche. Recherche : nouveaux outils son, affichage classe, installation ; mots-clés arabes ajoutés pour partage, Mon labo, passeport, séquence, définitions (manque révélé par le nouveau contrôle).
+- Nouveau contrôle `qa/outils.mjs` (dans `npm run qa`) : barre adaptée à la largeur, atome visible au premier écran du téléphone, menu complet, axe-core sur le menu ouvert, Échap, chaque outil en deux gestes, recherche de chaque outil, dans les trois configurations.
+- Mesure : à 390 px, l'atome commence à 507 px (premier écran de 844 px) au lieu de plus de 840 px.
+
 ## Version stable 0.99.47 — vision en anglais et en arabe (publiée le 29 déc. 2026, publication automatique décidée par le fondateur)
 
 - `VISION.en.md` et `VISION.ar.md` (arabe en `<div dir="rtl">`), traductions de `VISION.md` ; les trois se renvoient l'une à l'autre. Le lien du bas de page ouvre la version de la langue de l'application (`hreflang` assorti) ; libellés sans « (en français) ».

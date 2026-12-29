@@ -1,0 +1,69 @@
+// Outils de la barre : chaque outil reste atteignable en deux gestes au plus, dans les trois langues.
+// Téléphone (≤ 640 px) : bouton « Outils » → menu groupé → l'outil ouvre son panneau. Grand écran : la barre complète.
+// Recherche : chaque outil se trouve aussi en le tapant. Le menu ouvert est contrôlé par axe-core (WCAG 2.0 à 2.2 AA).
+// Lancement : depuis _source/, `npm run qa:outils`. Résultat détaillé dans qa/resultats/ (non publié).
+import fs from "node:fs";
+import path from "node:path";
+import { createRequire } from "node:module";
+import { chromium } from "playwright-core";
+import { serve, OUT, CHROME, CONFIGS } from "./serveur.mjs";
+
+const AXE = fs.readFileSync(createRequire(import.meta.url).resolve("axe-core/axe.min.js"), "utf8");
+const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+// outils qui ouvrent un panneau (les autres basculent un état : thème, affichage classe, installation)
+const PANELS = ["backup", "passport", "profile", "studio", "sound", "share"];
+const SEARCH = { fr: { sound: "musique", class: "projecteur", install: "installer", backup: "sauvegarde", share: "QR code" },
+  en: { sound: "music", class: "projector", install: "install", backup: "backup", share: "QR code" },
+  ar: { sound: "موسيقى", class: "جهاز العرض", install: "تثبيت", backup: "نسخة احتياطية", share: "QR" } };
+
+async function run(browser, base, [lang, theme, w, h]) {
+  const name = `${lang}-${theme}-${w}`, res = [], errs = [];
+  const ok = (c, m) => res.push({ ok: !!c, m });
+  const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block" });
+  await ctx.addInitScript((t) => { localStorage.setItem("cq:theme", t); localStorage.setItem("cq:seenWhatsNew", "999"); }, theme);
+  const p = await ctx.newPage(); p.setDefaultTimeout(8000); p.on("pageerror", (e) => errs.push(String(e)));
+  await p.goto(`${base}/index.html?l=${lang}`); await p.waitForSelector(".cq-modes"); await p.evaluate(() => document.getElementById("splash")?.remove());
+  const phone = w <= 640;
+  const vis = (s) => p.evaluate((s) => { const e = document.querySelector(s); if (!e) return false; const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0; }, s);
+  ok(phone ? (await vis(".cq-actions-compact")) && !(await vis(".cq-actions-full")) : (await vis(".cq-actions-full")) && !(await vis(".cq-actions-compact")), "barre adaptée à la largeur");
+  const closeAll = async () => { for (let i = 0; i < 3 && (await p.$("[role=dialog]")); i++) { await p.keyboard.press("Escape"); await p.waitForTimeout(250); } };
+  if (phone) {
+    const atomTop = await p.evaluate(() => { const a = document.querySelector(".cq-cols"); return a ? a.getBoundingClientRect().top : 1e9; });
+    ok(atomTop < h, `atome visible au premier écran (haut à ${Math.round(atomTop)} px sur ${h})`);
+    await p.click("[data-cq-tools]"); await p.waitForSelector(".cq-tools-card"); await p.waitForTimeout(900);
+    const ids = await p.$$eval(".cq-tools-item", (b) => b.map((x) => x.dataset.tool));
+    ok(["backup", "passport", "profile", "studio", "class", "sound", "theme", "share"].every((x) => ids.includes(x)), `menu complet (${ids.join(", ")})`);
+    await p.addScriptTag({ content: AXE });
+    const v = await p.evaluate(async (tags) => (await axe.run(document.querySelector(".cq-tools-card"), { runOnly: { type: "tag", values: tags } })).violations.map((x) => x.id), TAGS);
+    ok(v.length === 0, `menu ouvert sans défaut d'accessibilité ${v.join(", ")}`);
+    await p.keyboard.press("Escape"); await p.waitForTimeout(250);
+    ok(await p.evaluate(() => !document.querySelector(".cq-tools-card") && document.activeElement?.hasAttribute("data-cq-tools")), "Échap ferme le menu et rend la main au bouton");
+    for (const id of PANELS) {
+      await p.click("[data-cq-tools]"); await p.waitForSelector(".cq-tools-card"); await p.click(`.cq-tools-item[data-tool=${id}]`); await p.waitForTimeout(500);
+      ok(await p.evaluate(() => !!document.querySelector("[role=dialog]") && !document.querySelector(".cq-tools-card")), `Outils → ${id} : le panneau s'ouvre (2 gestes)`);
+      await closeAll();
+    }
+    const c0 = await p.evaluate(() => document.documentElement.classList.contains("cq-class"));
+    await p.click("[data-cq-tools]"); await p.click(".cq-tools-item[data-tool=class]"); await p.waitForTimeout(400);
+    ok((await p.evaluate(() => document.documentElement.classList.contains("cq-class"))) !== c0, "Outils → affichage classe : il s'active");
+    await p.click(".cq-class-exit"); await p.waitForTimeout(300);
+  }
+  for (const [id, term] of Object.entries(SEARCH[lang])) {
+    await p.keyboard.press("Control+k"); await p.waitForTimeout(350); await p.keyboard.type(term); await p.waitForTimeout(450);
+    const found = await p.evaluate((id) => !!document.querySelector(`[role=dialog] [data-tool="${id}"], [role=dialog] [data-ks-tool="${id}"]`), id);
+    ok(found, `recherche « ${term} » propose l'outil ${id}`);
+    await closeAll();
+  }
+  ok(errs.length === 0, "aucune erreur JavaScript " + errs.join(" | "));
+  await ctx.close();
+  return { name, res };
+}
+
+const srv = await serve(); const base = `http://127.0.0.1:${srv.address().port}`;
+const browser = await chromium.launch({ executablePath: CHROME, args: ["--no-sandbox"] });
+let bad = 0; const all = [];
+for (const c of CONFIGS) { const r = await run(browser, base, c); all.push(r); const f = r.res.filter((x) => !x.ok); bad += f.length;
+  console.log((f.length ? "❌ " : "✅ ") + r.name + ` : ${r.res.length - f.length}/${r.res.length}`); f.forEach((x) => console.log("   ✗ " + x.m)); }
+await browser.close(); srv.close();
+fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, "outils.json"), JSON.stringify(all, null, 1));
+process.exit(bad ? 1 : 0);
