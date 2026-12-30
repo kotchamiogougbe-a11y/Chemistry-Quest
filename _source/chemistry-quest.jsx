@@ -23,6 +23,7 @@ import { RX_N, plN } from "./engines/plural.js";   // pluriel des compteurs (ara
 import { E0 as RX_E0, COUPLE as RX_COUPLE } from "./engines/redox.js";   // REDOX ENGINE 001   // ACID-BASE ENGINE 001
 import { RX, RX_SP, atomTally, minimalCoefs, formulaCounts as rxCounts, atomicMass as rxMass } from "./engines/reaction.js";   // REACTION ENGINE 001
 import { readGuarded, quarantine } from "./engines/safestore.js";
+import { UNDERSTAND, UNDERSTAND_UI, isolate as undIsolate } from "./contenus/understand.js";   // cartes « Comprendre et utiliser » des 33 laboratoires de chimie
 // lecture prudente des sauvegardes : ce qui ne se lit pas est mis de côté (cq:quarantaine:…) avant d'être remplacé, jamais écrasé sans copie
 const lsGuard = (key, check) => { try { return readGuarded(localStorage, key, check); } catch (e) { return { value: null, status: "unavailable", kept: null, safe: false }; } };
 import { GAME_KEY, CAMPAIGNS, MISSIONS, missionById, checkMission, gameEmpty, gameLoad, gameReadStore, completeMission, levelOf, unlocked, TROPHIES, gameGems, HINT_BONUS, STRUCTS } from "./engines/game.js";
@@ -4126,9 +4127,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "225";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "226";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.52";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.53";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -14218,6 +14219,50 @@ const CHEM_GROUPS = [
 ];
 const chemLabLabels = (L, lang) => ({ chr: "🎨 " + (CHR_TXT[lang] || CHR_TXT.fr).tab, sep: "🔻 " + (SEP_TXT[lang] || SEP_TXT.fr).tab, det: "🔎 " + (DT_TXT[lang] || DT_TXT.fr).tab, pr3: "🧬 " + (PR3_TXT[lang] || PR3_TXT.fr).tab, geo: "🌍 " + (GW_TXT[lang] || GW_TXT.fr).tab, mat: "🪨 " + (MT_TXT[lang] || MT_TXT.fr).tab, el: "e⁻→ " + (ELR_TXT[lang] || ELR_TXT.fr).tab, sr: "💥 " + (SR_TXT[lang] || SR_TXT.fr).tab, apl: "🏠 " + (AP_TXT[lang] || AP_TXT.fr).tab, th: "🌡 " + (TH_TXT[lang] || TH_TXT.fr).tab, met: "🔥 " + (MB_TXT[lang] || MB_TXT.fr).tab, eqb: "⇌ " + (EB_TXT[lang] || EB_TXT.fr).tab, enz: "🔑 " + (EZ_TXT[lang] || EZ_TXT.fr).tab, kin: "⏱ " + (KN_TXT[lang] || KN_TXT.fr).tab, cy: "♻ " + (CY_TXT[lang] || CY_TXT.fr).tab, mv: "🔭 " + (MV_TXT[lang] || MV_TXT.fr).tab, eq: "⚖ " + L.eqTab, lw: "e⁻ " + (LW_TXT[lang] || LW_TXT.fr).tab, vs: "📐 " + (VS_TXT[lang] || VS_TXT.fr).tab, po: "δ± " + (PO_TXT[lang] || PO_TXT.fr).tab, fm: "🧲 " + (FM_TXT[lang] || FM_TXT.fr).tab,
     ester: "⚗ " + L.ceEster, tit: "💧 " + L.tiTab, cond: "🌡 " + L.cdTab, sol: "🧪 " + L.soTab, redox: "⚡ " + L.rdTab, aa: "🧬 " + (AA_TXT[lang] || AA_TXT.fr).tab, na: "🧬 " + (NA_TXT[lang] || NA_TXT.fr).tab, cb: "± " + (CB_TXT[lang] || CB_TXT.fr).tab, iso: "⇄ " + (IS_TXT[lang] || IS_TXT.fr).tab, lp: "🫧 " + (LP_TXT[lang] || LP_TXT.fr).tab, gl: "🍬 " + (GL_TXT[lang] || GL_TXT.fr).tab, ma: "💊 " + (MA_TXT[lang] || MA_TXT.fr).tab });
+/* ===================== « Comprendre et utiliser » : la carte de chaque laboratoire de l'onglet Chimie =====================
+   Données et calculs : engines/understand.js (pourquoi, ce que cela traduit, la règle, un exercice calculé par « solve »,
+   la vie de tous les jours, l'erreur à éviter). Repliée par défaut, sous le laboratoire ; aucune donnée enregistrée. */
+const UND_NB = "\u00a0";
+// un nombre garde son unité, un calcul court ne se coupe pas ; en arabe, formules et calculs se lisent de gauche à droite
+function undTidy(s, li) {
+  let y = s.replace(/(\d) (kJ\/mol|g\/mol|g\/cm³|g\/m³|mg\/L|m³|cm³|mg|h|mol\/L|mol|mL|MJ|cm|nm|km|kg|min|°C|g|L|N|m)(?![\wÀ-ÿ/³])/g, "$1" + UND_NB + "$2")
+    .replace(/\S+(?: [×÷+−=≈] \S+)+/g, (m) => m.length < 26 ? m.replace(/ /g, UND_NB) : m.replace(/ ([×÷+−]) /g, UND_NB + "$1" + UND_NB).replace(/ ([=≈]) /g, " $1" + UND_NB));
+  if (li === 0) y = y.replace(/ ([:;?!»%])/g, UND_NB + "$1").replace(/« /g, "«" + UND_NB);
+  return li === 2 ? undIsolate(y) : y;
+}
+function UnderstandCard({ k, lang }) {
+  const x = UNDERSTAND[k], li = lang === "en" ? 1 : lang === "ar" ? 2 : 0, T = (key) => UNDERSTAND_UI[key][li];
+  const [wrong, setWrong] = useState([]), [done, setDone] = useState(false), [show, setShow] = useState(false);
+  if (!x) return null;
+  // « C_b » : la lettre après le trait bas s'affiche en indice
+  const s = (t) => undTidy(typeof t === "string" ? t : t[li], li).split(/_([a-z])/).map((part, i) => (i % 2 ? <sub key={i}>{part}</sub> : part)), good = x.ask.solve();
+  const unit = typeof x.ask.unit === "string" ? x.ask.unit : x.ask.unit ? x.ask.unit[li] : "";
+  const num = (v) => (li ? String(v) : String(v).replace(".", ",")).replace("-", "−");
+  return (
+    <details className="cq-und" dir={li === 2 ? "rtl" : "ltr"} lang={["fr", "en", "ar"][li]} data-und={k}>
+      <summary>💡 {T("open")}</summary>
+      <h4>{T("why")}</h4><p>{s(x.why)}</p>
+      <h4>{T("sense")}</h4><p>{s(x.sense)}</p>
+      <h4>{T("rule")}</h4><p>{s(x.rule)}</p>
+      <p className="cq-und-f" dir={typeof x.formula === "string" ? "ltr" : undefined}>{s(x.formula)}</p>
+      <h4>{T("ask")}</h4><p>{s(x.ask.text)}</p>
+      <div className="cq-und-ch" role="group" aria-label={T("ask")}>
+        {x.ask.choices.map((c) => {
+          const isGood = done && c === good, isBad = wrong.includes(c);
+          return <button key={c} type="button" className={"cq-und-c" + (isGood ? " good" : isBad ? " bad" : "")} data-c={c}
+                         disabled={isBad || (done && c !== good)} aria-pressed={isGood || undefined}
+                         onClick={() => { if (c === good) { setDone(true); cqSfx && cqSfx("success"); } else setWrong((w) => [...w, c]); }}>
+            <bdi dir={typeof x.ask.unit === "string" ? "ltr" : "auto"}>{num(c)}{unit ? (unit === "°" ? "" : UND_NB) + unit : ""}</bdi>
+          </button>;
+        })}
+      </div>
+      <p className={done ? "cq-und-ok" : "cq-und-no"} role="status" aria-live="polite">{done ? T("yes") : wrong.length ? s(UNDERSTAND_UI.no) : ""}</p>
+      {done || show ? <><h4>{T("method")}</h4><p>{s(x.ask.steps)}</p></> : <button type="button" className="cq-und-see" onClick={() => setShow(true)}>{T("see")}</button>}
+      <h4>{T("life")}</h4><ul>{x.life.map((t, i) => <li key={i}>{s(t)}</li>)}</ul>
+      <h4>{T("trap")}</h4><p className="cq-und-trap">{s(x.trap)}</p>
+    </details>
+  );
+}
 function ChemLab({ L, lang, onMol, init, onNav }) {
   const [exp, setExp] = useState((init && init.chem) || "eq"), [vsInit, setVsInit] = useState((init && init.vs) || null);
   const expFirst = useRef(true); useEffect(() => { if (expFirst.current) { expFirst.current = false; return; } cqSfx("transition"); }, [exp]);
@@ -14234,12 +14279,16 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
         {grp[2].map((k) => <button key={k} type="button" role="tab" aria-selected={exp === k} className={"cq-orb-btn" + (exp === k ? " on" : "")} onClick={() => { if (k === "vs") setVsInit(null); setExp(k); }}>{lab[k]}</button>)}
       </div>
       {exp === "chr" ? <ChromaLab lang={lang} init={sub} onNav={onNav} /> : exp === "sep" ? <SeparationLab lang={lang} init={sub} /> : exp === "det" ? <DetectiveLab lang={lang} /> : exp === "pr3" ? <ProteinLab3D lang={lang} onNav={onNav} /> : exp === "geo" ? <GeoLab lang={lang} init={sub} /> : exp === "mat" ? <MatterLab lang={lang} init={sub} onNav={onNav} /> : exp === "el" ? <ElectronLab lang={lang} init={sub} onNav={onNav} /> : exp === "sr" ? <SpectacleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "apl" ? <AppliedLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "th" ? <ThermoLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "met" ? <MetabolismLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "eqb" ? <EquilibriumLab L={L} lang={lang} init={sub} /> : exp === "enz" ? <EnzymeLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "kin" ? <KineticsLab L={L} lang={lang} init={sub} /> : exp === "cy" ? <CycleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "mv" ? <MolViewerLab L={L} lang={lang} onMol={onMol} onNav={onNav} /> : exp === "eq" ? <EquationLab L={L} lang={lang} /> : exp === "aa" ? <AminoLab L={L} lang={lang} onMol={onMol} init={sub} /> : exp === "na" ? <NucleicLab L={L} lang={lang} init={sub} /> : exp === "cb" ? <ChargesLab L={L} lang={lang} init={sub} /> : exp === "iso" ? <IsomerLab L={L} lang={lang} init={sub} /> : exp === "lp" ? <LipidLab L={L} lang={lang} init={sub} /> : exp === "gl" ? <CarbLab L={L} lang={lang} init={sub} /> : exp === "ma" ? <ActiveLab L={L} lang={lang} onMol={onMol} /> : exp === "lw" ? <LewisLab L={L} lang={lang} onMol={onMol} init={init && init.lw} onShape={(n, m, f) => { setVsInit({ n, m, f }); setExp("vs"); }} /> : exp === "po" ? <PolarityLab L={L} lang={lang} init={sub} /> : exp === "fm" ? <ForcesLab L={L} lang={lang} init={sub} /> : exp === "vs" ? <ShapeLab key={vsInit ? vsInit.f : "free"} L={L} lang={lang} init={vsInit} /> : exp === "ester" ? <EsterLab L={L} lang={lang} onMol={onMol} /> : exp === "tit" ? <TitrationLab L={L} lang={lang} /> : exp === "cond" ? <ConditionsLab L={L} lang={lang} /> : exp === "sol" ? <SolutionsLab L={L} lang={lang} /> : <RedoxLab L={L} lang={lang} />}
+      <UnderstandCard key={exp + lang} k={exp} lang={lang} />
       <Feedback L={L} ctx={fbCtx(["Labo chimie", exp, lang])} />
     </FsBox>
   );
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.53", { fr: "Nouveau : sous chacun des 33 laboratoires de l'onglet Chimie, une carte « Comprendre et utiliser ». Elle explique pourquoi le phénomène se produit, ce qu'il traduit et la règle qu'on en tire, propose un exercice à choix avec sa méthode, donne trois exemples de la vie de tous les jours et l'erreur à éviter. La carte est repliée : on l'ouvre quand on veut, après l'expérience.",
+    en: "New: under each of the 33 laboratories in the Chemistry tab, an “Understand and use” card. It explains why the phenomenon happens, what it tells us and the rule we draw from it, offers a multiple-choice exercise with its method, gives three everyday examples and the mistake to avoid. The card is folded: open it whenever you like, after the experiment.",
+    ar: "جديد: تحت كلّ مختبر من المختبرات الثلاثة والثلاثين في تبويب الكيمياء، بطاقة «افهم واستعمل». تشرح لماذا تحدث الظاهرة، وعلى ماذا تدلّ، والقاعدة المستخلصة منها، وتقترح تمرينًا باختيارات مع طريقته، وتعطي ثلاثة أمثلة من الحياة اليومية والخطأ الذي يجب تجنّبه. البطاقة مطويّة: تفتحها متى شئت، بعد التجربة." }],
   ["0.99.52", { fr: "Couleurs plus cohérentes : l'interface s'appuie maintenant sur une palette de 22 couleurs nommées, tirées du bleu nuit et de l'or de Chemistry Quest. Les teintes presque identiques ont été fusionnées ; la différence ne se voit pas à l'œil. Les couleurs scientifiques (familles d'éléments, palettes pour daltoniens, spectres) ne changent pas.",
     en: "More consistent colours: the interface now relies on a palette of 22 named colours, drawn from Chemistry Quest's midnight blue and gold. Near-identical shades have been merged; the difference cannot be seen by eye. Scientific colours (element families, colour-blind palettes, spectra) do not change.",
     ar: "ألوان أكثر انسجامًا: تعتمد الواجهة الآن على لوحة من 22 لونًا مسمّى، مستمدّة من الأزرق الليلي والذهبي في Chemistry Quest. دُمجت الدرجات المتطابقة تقريبًا؛ ولا يُرى الفرق بالعين. أمّا الألوان العلمية (عائلات العناصر، لوحات عمى الألوان، الأطياف) فلا تتغيّر." }],
@@ -22976,6 +23025,28 @@ svg[dir="ltr"] text,.cq-rx-svg text{direction:ltr;unicode-bidi:plaintext;}
 .cq-lab-fams .cq-lab-fam-row .cq-lab-tab{flex:1 1 auto;min-width:0;white-space:nowrap;}
 @media (max-width:900px){.cq-lab-tabs.cq-lab-fams{grid-template-columns:repeat(2,minmax(0,1fr));}}
 @media (max-width:640px){.cq-lab-fam{padding:6px 8px 8px;}.cq-lab-fams .cq-lab-fam-row .cq-lab-tab{font-size:12.5px;padding:7px 8px;min-height:36px;}}
+
+/* « Comprendre et utiliser » sous chaque laboratoire de chimie */
+.cq-und{margin:16px 0 4px;border:1px solid var(--line,rgba(255,255,255,.14));border-radius:14px;padding:0 14px;background:rgba(255,255,255,.03);}
+.cq-und>summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font-weight:600;color:var(--gold-bright,#e8c778);list-style:none;}
+.cq-und>summary::-webkit-details-marker{display:none;}
+.cq-und>summary::after{content:"▸";margin-inline-start:auto;}
+.cq-und[open]>summary::after{content:"▾";}
+.cq-und[open]{padding-bottom:14px;}
+.cq-und h4{margin:16px 0 4px;font-size:15px;color:var(--gold-bright,#e8c778);}
+.cq-und p,.cq-und li{font-size:15px;line-height:1.6;margin:0 0 6px;}
+.cq-und ul{margin:0;padding-inline-start:20px;}
+.cq-und-f{font-size:18px;font-weight:600;text-align:center;background:rgba(0,0,0,.22);border-radius:10px;padding:10px;overflow-wrap:anywhere;}
+.cq-und-ch{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin:10px 0 4px;}
+.cq-und-c{min-height:44px;border-radius:10px;border:1px solid var(--line,rgba(255,255,255,.2));background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:15px;cursor:pointer;}
+.cq-und-c.good{background:#5fd39b33;border-color:#5fd39b;}
+.cq-und-c.bad{opacity:.5;text-decoration:line-through;}
+.cq-und-ok{color:#7ee0a8;font-weight:600;}
+.cq-und-no{color:#ffb0a2;}
+/* thème clair : le vert calculé automatiquement resterait sous 4,5:1 ; valeur fixée en hsl(), que la conversion du thème ne réécrit pas */
+html.cq-light .cq-und.cq-und .cq-und-ok.cq-und-ok:not(.cq-dark *){color:hsl(146 62% 26%);}
+.cq-und-see{min-height:44px;margin:4px 0;border-radius:10px;border:1px solid var(--gold,#d8b15a);background:transparent;color:var(--gold-bright,#e8c778);font:inherit;font-size:15px;padding:0 14px;cursor:pointer;}
+@media (max-width:640px){.cq-und{padding:0 10px;}.cq-und p,.cq-und li{font-size:15.5px;}}
 
 `;
 

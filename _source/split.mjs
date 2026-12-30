@@ -49,7 +49,12 @@ export function split(srcFile, outDir) {
   const bIdx = new Set(BOUNDARY.map((b) => { const i = owner.get(b); if (i === undefined) throw new Error("composant introuvable : " + b); return i; }));
   const roots = S.map((_, i) => i).filter((i) => !S[i].names.length && S[i].n.type !== "ImportDeclaration");
   const core = close(roots, bIdx);
-  for (const i of S.keys()) if (S[i].n.type === "ImportDeclaration") core.add(i);
+  // imports : ceux de ./data et ./engines restent dans le cœur (partagés) ; un autre import n'y est gardé que si le cœur
+  // s'en sert (sinon il ne va qu'aux laboratoires, qui reprennent tous les imports d'origine) : premier chargement plus léger
+  const usedInCore = new Set(); for (const i of core) for (const r of S[i].refs) usedInCore.add(r);
+  const coreDrop = new Set();
+  for (const i of S.keys()) { const n = S[i].n; if (n.type !== "ImportDeclaration") continue;
+    if (SHARED_MOD.test(n.source.value) || !n.specifiers.length || n.specifiers.some((sp) => usedInCore.has(sp.local.name))) core.add(i); else coreDrop.add(i); }
   const labs = close([...bIdx], core); for (const i of core) labs.delete(i);
   // ce que les laboratoires prennent au cœur
   const need = new Set(); for (const i of labs) for (const r of S[i].refs) { const j = owner.get(r); if (j !== undefined && core.has(j)) need.add(r); }
@@ -57,12 +62,12 @@ export function split(srcFile, outDir) {
   for (const nm of need) { const j = owner.get(nm); if (S[j].kind === "let" || S[j].kind === "var") {
     const re = [...S.keys()].some((i) => S[i].assigned.has(nm)); if (re) throw new Error("variable réaffectée partagée entre cœur et laboratoires : " + nm); } }
   // déclarations utilisées nulle part : gardées dans le cœur (comportement d'avant)
-  for (const i of S.keys()) if (!core.has(i) && !labs.has(i)) core.add(i);
+  for (const i of S.keys()) if (!core.has(i) && !labs.has(i) && !coreDrop.has(i)) core.add(i);
 
   const cut = (set) => [...set].sort((a, b) => a - b);
   // cœur : le source moins les déclarations des laboratoires, puis les chargeurs à la demande
   let coreSrc = "", pos = 0;
-  for (const i of cut(labs)) { coreSrc += src.slice(pos, S[i].n.start); pos = S[i].n.end; }
+  for (const i of cut(new Set([...labs, ...coreDrop]))) { coreSrc += src.slice(pos, S[i].n.start); pos = S[i].n.end; }
   coreSrc += src.slice(pos);
   for (const b of BOUNDARY) coreSrc = coreSrc.replace(new RegExp("<" + b + "\\b", "g"), "<Lazy" + b);
   coreSrc += `

@@ -1,6 +1,6 @@
 {
   "name": "chemistry-quest",
-  "version": "0.99.52",
+  "version": "0.99.53",
   "private": true,
   "type": "module",
   "description": "Chemistry Quest — KOTCHAMI : tableau périodique interactif, atome 3D et défis (FR / EN / AR).",
@@ -10,9 +10,10 @@
     "qa:h2o": "node qa/parcours-h2o.mjs",
     "qa:a11y": "node qa/accessibilite.mjs",
     "qa:offline": "node qa/hors-connexion.mjs",
-    "qa": "node qa/parcours-h2o.mjs && node qa/sauvegardes.mjs && node qa/outils.mjs && node qa/accessibilite.mjs && node qa/hors-connexion.mjs",
+    "qa": "node qa/parcours-h2o.mjs && node qa/sauvegardes.mjs && node qa/outils.mjs && node qa/comprendre.mjs && node qa/accessibilite.mjs && node qa/hors-connexion.mjs",
     "qa:saves": "node qa/sauvegardes.mjs",
-    "qa:outils": "node qa/outils.mjs"
+    "qa:outils": "node qa/outils.mjs",
+    "qa:comprendre": "node qa/comprendre.mjs"
   },
   "dependencies": {
     "qrcode-generator": "1.4.4",

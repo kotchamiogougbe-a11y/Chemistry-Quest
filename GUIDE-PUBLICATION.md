@@ -83,6 +83,15 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.53 — cartes « Comprendre et utiliser » (publiée le 30 déc. 2026, à la demande du fondateur)
+
+- `contenus/understand.js` : les 33 cartes reçues le 30 déc. 2026 (artefact « Cartes « Comprendre et utiliser » »), intégrées sans modification (sha256 cee4a29a…). Relues : code limité à des données et des calculs (aucun accès réseau, stockage ni page) ; calculs refaits ; valeurs vérifiées (énergies de liaison, H₂S, NaCl, hélice α, masses molaires, masses volumiques) ; aucune erreur trouvée.
+- `tests/understand.test.mjs` : les 22 tests reçus, chemin d'import adapté (384 tests au total).
+- `UnderstandCard` : repliée sous chaque laboratoire de l'onglet Chimie (au-dessus du bouton de signalement) ; pourquoi, ce que cela traduit, la règle, la formule, l'exercice (mauvaise réponse barrée et expliquée, bonne confirmée, méthode), trois exemples, l'erreur à éviter ; arabe de droite à gauche avec formules et calculs isolés de gauche à droite ; « C_b » rendu en indice ; aucune donnée enregistrée.
+- Thème clair : le vert de « Oui » calculé automatiquement donnait 4,4:1 ; règle `hsl()` dédiée (≈ 6,4:1).
+- `split.mjs` : un import hors `./data` et `./engines` n'est plus recopié dans le cœur si le cœur ne s'en sert pas. Les cartes (116 Ko) vont ainsi seulement dans `labs.js`, chargé à la demande ; le premier chargement grossit de 1,7 Ko (styles de la carte).
+- Nouveau contrôle `qa/comprendre.mjs` (dans `npm run qa`) : 33 laboratoires × 3 configurations, carte repliée, 7 rubriques, exercice, sens de lecture, aucun débordement, axe-core après une mauvaise et une bonne réponse.
+
 ## Version stable 0.99.52 — étape 4 B : palette de 22 couleurs nommées (publiée le 30 déc. 2026, validée par le fondateur)
 
 - `engines/palette.js` : 22 couleurs nommées (`UI_PALETTE`) et exceptions (`UI_PALETTE_EXCEPTIONS`). Dans la feuille de style, les teintes à ΔE ≤ 6 d'une couleur nommée y sont ramenées (79 teintes fusionnées, 174 usages) : 199 couleurs distinctes → 120. Valeurs écrites en hexadécimal, pas en variables, car le thème clair (`lightCss`) est calculé à partir de ces valeurs.
