@@ -4126,9 +4126,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "223";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "224";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.50";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.51";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -14240,6 +14240,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.51", { fr: "Les outils ont maintenant des icônes dessinées, toutes au même trait : dictionnaire, recherche, thème, son, Mon labo, Passeport, Profil, Séquence, Affichage classe. Le réglage du son rejoint la langue et le thème en haut de l'écran (il reste aussi dans le menu « Outils »). Sur ordinateur, la barre d'outils tient sur une seule ligne.",
+    en: "Tools now have drawn icons, all in the same line style: dictionary, search, theme, sound, My lab, Passport, Profile, Sequence, Classroom display. The sound setting joins the language and theme at the top of the screen (it is also still in the “Tools” menu). On a computer, the toolbar fits on a single line.",
+    ar: "صارت للأدوات أيقونات مرسومة، كلّها بالخطّ نفسه: القاموس، البحث، السمة، الصوت، مختبري، جواز السفر، الملف، التسلسل، عرض القسم. وانضمّ ضبط الصوت إلى اللغة والسمة في أعلى الشاشة (ويبقى أيضًا في قائمة «الأدوات»). وعلى الحاسوب، صار شريط الأدوات في سطر واحد." }],
   ["0.99.50", { fr: "Expérimenter range ses laboratoires en quatre familles, visibles d'un coup d'œil : Atome et noyau ; Tableau et éléments ; Lumière, échelles et histoire ; Chimie et matière. Le Parcours reste en tête. Les douze laboratoires sont toujours là, chacun à un toucher.",
     en: "Experiment now arranges its laboratories in four families you can see at a glance: Atom and nucleus; Table and elements; Light, scales and history; Chemistry and matter. The Path stays at the top. All twelve laboratories are still there, each one tap away.",
     ar: "صار «جرِّب» يرتّب مختبراته في أربع عائلات تُرى بنظرة واحدة: الذرّة والنواة؛ الجدول والعناصر؛ الضوء والمقاييس والتاريخ؛ الكيمياء والمادة. ويبقى «المسار» في الأعلى. والمختبرات الاثنا عشر كلّها موجودة، كلٌّ منها بلمسة." }],
@@ -20490,20 +20493,20 @@ export default function ChemistryQuest() {
           <Icon name="qr" size={16} /><span>{L.share}</span>
         </button>
         <span className="cq-act-sep" aria-hidden="true" />
-        <button className="cq-act" onClick={() => setBkOpen(true)} aria-haspopup="dialog">
+        <button className="cq-act" onClick={() => setBkOpen(true)} data-tool="backup" aria-haspopup="dialog">
           <Icon name="flask" size={16} /><span>{(BK_TXT[lang] || BK_TXT.fr).btn}</span>
         </button>
-        {pf.rewards && <button className="cq-act" onClick={() => setExOpen(true)} aria-haspopup="dialog">
+        {pf.rewards && <button className="cq-act" onClick={() => setExOpen(true)} data-tool="passport" aria-haspopup="dialog">
           <Icon name="medal" size={16} /><span>{(EX_TXT[lang] || EX_TXT.fr).btn}</span>
         </button>}
-        <button className="cq-act cq-pf-btn" onClick={() => setPfOpen(true)} aria-haspopup="dialog">
+        <button className="cq-act cq-pf-btn" onClick={() => setPfOpen(true)} data-tool="profile" aria-haspopup="dialog">
           <Icon name="sliders" size={16} /><span>{(PF_TXT[lang] || PF_TXT.fr).btn} · {(PF_TXT[lang] || PF_TXT.fr).p[pf.profile][0].replace(/^\S+\s/, "")}</span>
         </button>
         <span className="cq-act-sep" aria-hidden="true" />
-        <button className="cq-act" onClick={() => setStOpen(true)} aria-haspopup="dialog">
+        <button className="cq-act" onClick={() => setStOpen(true)} data-tool="studio" aria-haspopup="dialog">
           <Icon name="film" size={16} /><span>{(ST_TXT[lang] || ST_TXT.fr).btn}</span>
         </button>
-        <button className="cq-act" onClick={toggleClass} aria-pressed={classView}>
+        <button className="cq-act" onClick={toggleClass} data-tool="class" aria-pressed={classView}>
           <Icon name="projector" size={16} /><span>{(CLS_TXT[lang] || CLS_TXT.fr).on}</span>
         </button>
       </div>

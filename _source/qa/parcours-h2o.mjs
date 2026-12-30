@@ -10,7 +10,7 @@ import { serve, OUT, CHROME, CONFIGS } from "./serveur.mjs";
 async function openBackup(pg) {
   const viaMenu = await pg.evaluate(() => { const b = document.querySelector("[data-cq-tools]"); if (!b) return false; const r = b.getBoundingClientRect(); return r.width > 0 && r.height > 0; });
   if (viaMenu) { await pg.click("[data-cq-tools]"); await pg.click(".cq-tools-item[data-tool=backup]"); }
-  else await pg.locator(".cq-actions-full button[aria-haspopup=dialog]", { hasText: "💾" }).first().click();
+  else await pg.click(".cq-actions-full [data-tool=backup]");
   await pg.waitForSelector("[role=dialog]");
 }
 

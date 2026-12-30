@@ -35,7 +35,7 @@ It is a KOTCHAMI RUCHE product, at [chimie.kotchami.com](https://chimie.kotchami
 
 ## What you can do today, and what is coming
 
-The current public version is 0.99.50 (December 2026). "Available" means: present in this version.
+The current public version is 0.99.51 (December 2026). "Available" means: present in this version.
 
 | Feature | What you do there | Status |
 | --- | --- | --- |

@@ -83,6 +83,13 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.51 — étape 4 A : icônes dessinées (publiée le 30 déc. 2026, validée par le fondateur)
+
+- Nouvelles icônes dans `ICONS` (flask, medal, sliders, speaker, speakerOff, film, projector, book, search, moon, sun, half) ; `THM_SVG`. Emoji remplacés dans l'en-tête (dictionnaire, recherche, thème), la barre complète et le menu « Outils » ; emoji des contenus inchangés.
+- Son : bouton icône dans l'en-tête (`cq-snd-btn`), retiré de la barre complète, gardé dans le menu « Outils » et la recherche. Barre d'ordinateur : écart 8 px, marge intérieure 14 px, sur une ligne à 1 280 px (fr, en, ar).
+- Boutons de la barre complète repérés par `data-tool` ; le test H₂O ouvre « Mon labo » par ce repère.
+- Planche de validation : artefact « Chemistry Quest — étape 4, planche à valider ». C (tailles) revu à la demande du fondateur : rien ne rétrécit, minimum lisible sur téléphone, ordinateur inchangé, en attente. D (arrondis) abandonné.
+
 ## Version stable 0.99.50 — étape 3 de l'audit : Expérimenter en familles (publiée le 29 déc. 2026)
 
 - Les 12 entrées d'Expérimenter passent d'une grille sans regroupement à `nav.cq-lab-fams` : Parcours en tête, puis 4 familles (`LAB_FAMS`, `LF_TXT`) : Atome et noyau (atome, noyau, enquêtes) ; Tableau et éléments (tableau, tendances, comparer) ; Lumière, échelles et histoire (spectres, échelles, histoire) ; Chimie et matière (chimie, phases). Boutons `aria-pressed` dans des groupes nommés (plus de `role=tab` hors d'une vraie liste d'onglets). Règles CSS en fin de feuille.
