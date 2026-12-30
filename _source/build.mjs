@@ -5,6 +5,7 @@
 import { build } from "esbuild";
 import fs from "fs";
 import { split } from "./split.mjs";
+import { makeRelease } from "./release.mjs";
 import { extract, packSource, LANGS } from "./i18n.mjs";
 import { transformSync } from "esbuild";
 
@@ -62,9 +63,6 @@ await build({
   outfile: "../labs.js",
   logLevel: "info",
 });
-// le service worker précharge labs.js à la même version que app.js
-const swf = "../service-worker.js", sw = fs.readFileSync(swf, "utf8");
-fs.writeFileSync(swf, sw.replace(/"\.\/(labs|i18n-en|i18n-ar|labs-en|labs-ar)\.js\?v=\d+"/g, (m, n) => `"./${n}.js?v=${APP_VERSION}"`));
 // la page de départ charge le paquet de la langue en même temps que app.js
 const ixf = "../index.html", ix = fs.readFileSync(ixf, "utf8");
 fs.writeFileSync(ixf, ix.replace(/var CQV = "\d+";/, `var CQV = "${APP_VERSION}";`));
@@ -82,3 +80,13 @@ await build({
   outfile: "../viewer3d.js",
   logLevel: "info",
 });
+
+// Orchestrateur des mises à jour, puis manifeste « version.json » (empreintes de chaque fichier) et service worker de cette version.
+// En dernier : les empreintes portent sur les fichiers définitifs.
+fs.copyFileSync("updater.js", "../updater.js");
+{
+  const src = fs.readFileSync("chemistry-quest.jsx", "utf8");
+  const version = (src.match(/const APP_SEMVER = "([^"]+)"/) || [])[1], dataFormat = Number((src.match(/const BK_FORMAT = (\d+)/) || [])[1]);
+  const m = makeRelease("..", { build: APP_VERSION, version, dataFormat });
+  console.log(`version.json : ${version} (construction ${m.build}), ${Object.keys(m.files).length} fichiers essentiels, ${Object.keys(m.lazy).length} à la demande`);
+}

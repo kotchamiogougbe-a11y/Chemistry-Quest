@@ -4127,9 +4127,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "227";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "228";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.54";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.55";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -8759,6 +8759,32 @@ const BK_FORMAT = 1, BK_UNDO = "cq:bk:before-import", BK_MAX = 3 * 1024 * 1024;
 const bkKeys = () => { const k = []; try { for (let i = 0; i < localStorage.length; i++) { const x = localStorage.key(i); if (x && x.indexOf("cq:") === 0 && x.indexOf("cq:bk:") !== 0) k.push(x); } } catch (e) {} return k.sort(); };
 const bkSnap = () => { const d = {}; bkKeys().forEach((k) => { try { d[k] = localStorage.getItem(k); } catch (e) {} }); return d; };
 function bkMigrate(o) { return o; }   // format 1 : rien à convertir pour l'instant
+/* Mise à jour sûre (0.99.55) : juste avant d'activer une nouvelle version, une copie complète des données de l'élève est rangée
+   dans IndexedDB (base « cq-securite », hors du localStorage : elle ne prend pas sa place). On peut la restaurer depuis
+   « Nouveautés › Version installée ». Une version dont le format de données est plus ancien que celui de l'appareil n'est jamais activée. */
+function cqSafeDb(mode, fn) {
+  return new Promise((ok, ko) => {
+    try {
+      const r = indexedDB.open("cq-securite", 1);
+      r.onupgradeneeded = () => r.result.createObjectStore("copies");
+      r.onerror = () => ko(r.error);
+      r.onsuccess = () => { const db = r.result, tx = db.transaction("copies", mode), q = fn(tx.objectStore("copies"));
+        tx.oncomplete = () => { db.close(); ok(q && q.result); }; tx.onerror = tx.onabort = () => { db.close(); ko(tx.error); }; };
+    } catch (e) { ko(e); }
+  });
+}
+const cqSafeLoad = () => cqSafeDb("readonly", (st) => st.get("avant-maj"));
+const cqUpdCompatible = () => { const n = window.__cqUpd && window.__cqUpd.next; return !(n && n.dataFormat != null && n.dataFormat < BK_FORMAT); };
+let cqApplying = false;
+function cqSafeApply() {
+  if (cqApplying || !window.__cqApplyUpdate || !window.__cqUpd || window.__cqUpd.state !== "ready" || !cqUpdCompatible()) return false;
+  cqApplying = true;
+  const n = window.__cqUpd.next || {};
+  const save = cqSafeDb("readwrite", (st) => st.put({ from: APP_SEMVER, to: n.version || "", at: new Date().toISOString(), data: bkSnap() }, "avant-maj"));
+  Promise.race([save, new Promise((r) => setTimeout(r, 1500))]).catch(() => {})
+    .then(() => { if (!window.__cqApplyUpdate()) cqApplying = false; });
+  return true;
+}
 // Le fichier enregistré est une page lisible (.html) qui contient aussi les données, dans un bloc JSON ; les anciens fichiers .json restent acceptés.
 const BK_TAG = "cq-mon-laboratoire";
 function bkCheck(txt) {
@@ -14288,6 +14314,9 @@ function ChemLab({ L, lang, onMol, init, onNav, exp: expC, setExp: setExpC, undB
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.55", { fr: "Mises à jour sûres : chaque nouvelle version est téléchargée en arrière-plan, puis vérifiée fichier par fichier (taille et empreinte) avant de pouvoir s'installer. Une version incomplète, modifiée, plus ancienne ou incompatible avec tes données est refusée, et ta version actuelle reste intacte. Juste avant chaque mise à jour, une copie de tes données est rangée sur l'appareil : tu peux la restaurer. Dans « Nouveautés », tu vois la version installée, l'état des mises à jour et l'historique complet.",
+    en: "Safe updates: each new version is downloaded in the background, then checked file by file (size and fingerprint) before it can install. A version that is incomplete, altered, older or incompatible with your data is refused, and your current version stays intact. Just before each update, a copy of your data is stored on the device: you can restore it. In “What's new” you can see the installed version, the update status and the full history.",
+    ar: "تحديثات آمنة: يُحمَّل كلّ إصدار جديد في الخلفية، ثم يُتحقَّق منه ملفًّا ملفًّا (الحجم والبصمة) قبل أن يُثبَّت. ويُرفَض كلّ إصدار ناقص أو معدَّل أو أقدم أو غير متوافق مع بياناتك، ويبقى إصدارك الحالي سليمًا. وقبل كلّ تحديث مباشرة، تُحفَظ نسخة من بياناتك على الجهاز ويمكنك استرجاعها. وفي «المستجدّات» ترى الإصدار المثبَّت وحالة التحديثات والسجلّ الكامل." }],
   ["0.99.54", { fr: "Sur téléphone, Expérimenter va droit au laboratoire : un fil d'Ariane indique où tu es (par exemple Chimie › Transformations), les flèches ‹ › ouvrent le laboratoire voisin, et le bouton « Laboratoires » montre les 44 laboratoires d'un coup, rangés par famille. L'expérience apparaît dès le premier écran. Le bouton « 💡 Comprendre » ouvre la carte du laboratoire sans la chercher en bas de page. Les mises à jour s'installent maintenant d'elles-mêmes : la nouvelle version, téléchargée en arrière-plan, s'applique à l'ouverture ou quand tu quittes l'application, jamais en pleine activité.",
     en: "On a phone, Experiment goes straight to the laboratory: a breadcrumb shows where you are (for example Chemistry › Transformations), the ‹ › arrows open the next laboratory, and the “Laboratories” button shows all 44 laboratories at once, arranged by family. The experiment appears on the very first screen. The “💡 Understand” button opens the laboratory's card without looking for it at the bottom of the page. Updates now install themselves: the new version, downloaded in the background, is applied when you open the app or leave it, never in the middle of an activity.",
     ar: "على الهاتف، يذهب «جرِّب» مباشرة إلى المختبر: مسار تنقّل يبيّن أين أنت (مثلًا الكيمياء ‹ التحوّلات)، والسهمان ‹ › يفتحان المختبر المجاور، وزرّ «المختبرات» يعرض المختبرات الأربعة والأربعين دفعة واحدة، مرتّبة حسب العائلة. وتظهر التجربة من الشاشة الأولى. ويفتح زرّ «💡 افهم» بطاقة المختبر دون البحث عنها في أسفل الصفحة. وصارت التحديثات تُثبَّت تلقائيًّا: يُطبَّق الإصدار الجديد، المحمَّل في الخلفية، عند فتح التطبيق أو مغادرته، ولا يُطبَّق أبدًا في أثناء نشاط." }],
@@ -14455,9 +14484,61 @@ const CHANGELOG = [
 ];
 /* Le bouton « Nouveautés » reste dans le cœur ; la liste (le journal, volumineux) n'est chargée qu'à l'ouverture.
    Avant 0.99.28-dev.6, le bouton seul suffisait à télécharger tous les laboratoires (≈ 940 Ko) dès le démarrage. */
+const VB_TXT = {
+  fr: { h: "Version installée", build: "construction", st: { idle: "À jour.", checking: "Recherche d'une nouvelle version…", downloading: "Nouvelle version en cours de téléchargement et de vérification, en arrière-plan.",
+      ready: "Version {v} téléchargée et vérifiée : elle s'installera d'elle-même.", failed: "Le dernier téléchargement n'a pas abouti. Ta version reste intacte ; nouvel essai automatique plus tard.",
+      offline: "Hors connexion : la recherche reprendra au retour du réseau.", nosw: "Ce navigateur gère lui-même les mises à jour.", incompatible: "Version {v} non installée : elle ne sait pas lire tes données actuelles. Tes données restent intactes." },
+    check: "Vérifier maintenant", now: "Installer maintenant", last: "Dernière vérification : {t}",
+    safe: "Copie de tes données faite avant la mise à jour du {d} (de la version {a} à la {b}).", restore: "Restaurer cette copie", sure: "Confirmer : remplacer mes données par cette copie",
+    sureNote: "Tes données actuelles seront gardées : « 💾 Mon labo » permettra d'annuler.", restored: "Copie restaurée.", hist: "Historique des versions" },
+  en: { h: "Installed version", build: "build", st: { idle: "Up to date.", checking: "Looking for a new version…", downloading: "New version being downloaded and checked, in the background.",
+      ready: "Version {v} downloaded and checked: it will install itself.", failed: "The last download did not complete. Your version is intact; another try will happen automatically later.",
+      offline: "Offline: the check will resume when the network is back.", nosw: "This browser handles updates itself.", incompatible: "Version {v} not installed: it cannot read your current data. Your data is intact." },
+    check: "Check now", now: "Install now", last: "Last check: {t}",
+    safe: "Copy of your data made before the update of {d} (from version {a} to {b}).", restore: "Restore this copy", sure: "Confirm: replace my data with this copy",
+    sureNote: "Your current data will be kept: “💾 My lab” will let you undo.", restored: "Copy restored.", hist: "Version history" },
+  ar: { h: "الإصدار المثبَّت", build: "البناء", st: { idle: "التطبيق محدَّث.", checking: "جارٍ البحث عن إصدار جديد…", downloading: "يُحمَّل الإصدار الجديد ويُتحقَّق منه في الخلفية.",
+      ready: "الإصدار {v} حُمِّل وتُحقِّق منه: سيُثبَّت تلقائيًّا.", failed: "لم يكتمل آخر تحميل. إصدارك سليم، وستُعاد المحاولة تلقائيًّا لاحقًا.",
+      offline: "دون اتصال: سيُستأنف البحث عند عودة الشبكة.", nosw: "يتولّى هذا المتصفّح التحديثات بنفسه.", incompatible: "لم يُثبَّت الإصدار {v}: لا يستطيع قراءة بياناتك الحالية. بياناتك سليمة." },
+    check: "تحقَّق الآن", now: "ثبِّت الآن", last: "آخر تحقُّق: {t}",
+    safe: "نسخة من بياناتك أُخذت قبل تحديث {d} (من الإصدار {a} إلى {b}).", restore: "استرجع هذه النسخة", sure: "تأكيد: استبدل بياناتي بهذه النسخة",
+    sureNote: "ستُحفَظ بياناتك الحالية: يتيح «💾 مختبري» التراجع.", restored: "استُرجِعت النسخة.", hist: "سجلّ الإصدارات" },
+};
+function VersionBox({ lang }) {
+  const T = VB_TXT[lang] || VB_TXT.fr, loc = lang === "ar" ? "ar" : lang === "en" ? "en-GB" : "fr-FR";
+  const [, tick] = useState(0), [copy, setCopy] = useState(null), [sure, setSure] = useState(false), [msg, setMsg] = useState("");
+  useEffect(() => { const f = () => tick((x) => x + 1); window.addEventListener("cq:update-state", f); window.addEventListener("cq:update-ready", f);
+    cqSafeLoad().then((c) => setCopy(c || null), () => {}); return () => { window.removeEventListener("cq:update-state", f); window.removeEventListener("cq:update-ready", f); }; }, []);
+  const U = window.__cqUpd || { state: "nosw" }, cur = U.current || {}, nx = U.next || {};
+  const dt = (iso, t) => { try { return new Date(iso).toLocaleString(loc, t ? { dateStyle: "short", timeStyle: "short" } : { dateStyle: "long" }); } catch (e) { return ""; } };
+  const st = U.state === "ready" && !cqUpdCompatible() ? "incompatible" : U.state;
+  const restore = () => {
+    try { localStorage.setItem(BK_UNDO, JSON.stringify(bkSnap())); bkKeys().forEach((k) => localStorage.removeItem(k)); Object.keys(copy.data).forEach((k) => localStorage.setItem(k, copy.data[k])); setMsg(T.restored); setTimeout(() => location.reload(), 900); } catch (e) {}
+  };
+  return (
+    <section className="cq-vb" aria-labelledby="cq-vb-h">
+      <h3 id="cq-vb-h" className="cq-tools-h">{T.h}</h3>
+      <p><b dir="ltr">v{APP_SEMVER}</b> · {T.build} <span dir="ltr">{APP_VERSION}</span>{cur.date ? <> · {dt(cur.date)}</> : null}</p>
+      <p className="cq-vb-st" role="status" data-vb={st}>{(T.st[st] || T.st.idle).replace("{v}", nx.version || "")}</p>
+      {U.checked ? <p className="cq-vb-small">{T.last.replace("{t}", dt(U.checked, true))}</p> : null}
+      <div className="cq-vb-row">
+        {st !== "nosw" && <button type="button" className="cq-act" data-vb-act="check" disabled={st === "checking" || st === "downloading"} onClick={() => window.__cqCheckUpdate && window.__cqCheckUpdate()}>{T.check}</button>}
+        {st === "ready" && <button type="button" className="cq-act cq-vb-now" data-vb-act="now" onClick={cqSafeApply}>{T.now}</button>}
+      </div>
+      {copy && copy.data && <div className="cq-vb-copy">
+        <p className="cq-vb-small">{T.safe.replace("{d}", dt(copy.at)).replace("{a}", copy.from || "?").replace("{b}", copy.to || "?")}</p>
+        {!sure ? <button type="button" className="cq-act" data-vb-act="restore" onClick={() => setSure(true)}>{T.restore}</button>
+          : <><p className="cq-vb-small">{T.sureNote}</p><button type="button" className="cq-act cq-vb-now" data-vb-act="sure" onClick={restore}>{T.sure}</button></>}
+        {msg && <p role="status">{msg}</p>}
+      </div>}
+    </section>
+  );
+}
 function WhatsNewList({ L, lang }) {
   return (
     <div className="cq-fb-box">
+      <VersionBox lang={lang} />
+      <h3 className="cq-tools-h">{(VB_TXT[lang] || VB_TXT.fr).hist}</h3>
       <p>{L.wnIntro}</p>
       <ul className="cq-wn">{CHANGELOG.map(([v, t]) => <li key={v}><b dir="ltr">v{semver(v)}</b> {t[lang] || t.fr}</li>)}</ul>
     </div>
@@ -20346,7 +20427,8 @@ export default function ChemistryQuest() {
 
   // Mises à jour : signaux envoyés par le service worker (voir entry.jsx)
   const [toast, setToast] = useState("");                  // "" | "update" | "updated" | "offline"
-  // Mise à jour automatique (31 déc. 2026) : la nouvelle version, déjà téléchargée en arrière-plan, s'installe d'elle-même.
+  // Mise à jour automatique (0.99.54, renforcée en 0.99.55) : la nouvelle version, téléchargée et vérifiée en arrière-plan par le service worker
+  // (voir updater.js et sw-template.js), s'active d'elle-même après une copie de sécurité des données.
   // - à l'ouverture, si l'élève n'a encore rien touché : rechargement immédiat ;
   // - sinon, au moment où l'application passe en arrière-plan (changement d'onglet ou d'application), jamais en pleine activité,
   //   et jamais pendant une saisie en cours. Les sauvegardes sont déjà écrites à chaque changement : rien n'est perdu.
@@ -20354,10 +20436,12 @@ export default function ChemistryQuest() {
     let t0 = Date.now(), touched = false;
     const mark = () => { touched = true; };
     window.addEventListener("pointerdown", mark, true); window.addEventListener("keydown", mark, true);
-    let fresh = false; try { const u = sessionStorage.getItem("cq:autoUpd"); if (u) { sessionStorage.removeItem("cq:autoUpd"); fresh = Date.now() - Number(u) < 60000; } } catch (e) {}
+    // garde-fou contre les rechargements en boucle : pas de nouvelle activation dans la minute qui suit une mise à jour
+    let freshAt = 0; try { const u = sessionStorage.getItem("cq:autoUpd"); if (u) { sessionStorage.removeItem("cq:autoUpd"); if (Date.now() - Number(u) < 60000) freshAt = Date.now(); } } catch (e) {}
+    const fresh = !!freshAt;
     if (fresh) { setToast("updated"); setTimeout(() => setToast((t) => (t === "updated" ? "" : t)), 6000); }
     const typing = () => { const a = document.activeElement; return !!(a && (a.isContentEditable || (/^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== "range" && a.value))); };
-    const apply = () => { if (fresh || typing()) return; try { sessionStorage.setItem("cq:autoUpd", String(Date.now())); } catch (e) {} window.location.reload(); };
+    const apply = () => { if ((freshAt && Date.now() - freshAt < 60000) || typing()) return; cqSafeApply(); };
     const onUpdate = () => { setToast((t) => (t === "updated" ? t : "update")); if (!touched && Date.now() - t0 < 15000) apply(); };
     // au retour sur l'application (installée et restée ouverte), on repart comme à une ouverture : sans geste dans les 15 s, la version s'installe aussitôt
     const onHide = () => { if (document.visibilityState === "hidden") { if (window.__cqUpdateReady) apply(); } else { t0 = Date.now(); touched = false; } };
@@ -20700,7 +20784,7 @@ export default function ChemistryQuest() {
         <div className={"cq-toast" + (toast === "update" ? " cq-toast-update" : "")} role="status" aria-live="polite">
           <span>{toast === "update" ? L.updateReady : toast === "updated" ? L.updated.replace("{v}", APP_SEMVER) : L.offlineReady}</span>
           {toast === "update" && (
-            <button className="cq-toast-btn" onClick={() => window.location.reload()}>
+            <button className="cq-toast-btn" onClick={() => { if (!cqSafeApply()) window.location.reload(); }}>
               <Icon name="refresh" size={14} />{L.updateBtn}
             </button>
           )}
@@ -23169,6 +23253,13 @@ html.cq-light .cq-und.cq-und .cq-und-ok.cq-und-ok:not(.cq-dark *){color:hsl(146 
 .cq-lc-list{display:flex;flex-wrap:wrap;gap:6px;}
 .cq-lc-item.cq-lc-item{min-height:44px;width:auto;}
 .cq-lc-item.on{border-color:#d8b15a;color:#e8c778;}
+/* Version installée et mises à jour (0.99.55) */
+.cq-vb{margin:0 0 14px;padding:0 0 12px;font-size:14px;border-bottom:1px solid rgba(255,255,255,.12);}
+.cq-vb p{margin:6px 0;}
+.cq-vb-small{font-size:13.5px;color:#9fb0c8;}
+.cq-vb-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;}
+.cq-vb-row .cq-act,.cq-vb-copy .cq-act{min-height:44px;width:auto;}
+.cq-vb-now.cq-vb-now{border-color:#d8b15a;color:#e8c778;}
 
 `;
 

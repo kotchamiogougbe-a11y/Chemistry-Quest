@@ -1,0 +1,369 @@
+{
+ "format": 1,
+ "app": "chemistry-quest",
+ "channel": "stable",
+ "version": "0.99.55",
+ "build": 228,
+ "date": "2026-12-30T09:54:29.717Z",
+ "dataFormat": 1,
+ "files": {
+  "index.html": {
+   "sha256": "64b3aeca69eba0a17162753d5385cf329a24ce6a9b9e1e3239ffb28441364d7b",
+   "size": 35092
+  },
+  "updater.js": {
+   "sha256": "e9a37cced3966d4ba84c399e263f326dba0eaa64669d2b306f7bc9071361f926",
+   "size": 4111
+  },
+  "app.js": {
+   "sha256": "bff37b155cc485ac3d5faa88b434a8ea7a33189f6f16049082a4cf690c52efa4",
+   "size": 983100
+  },
+  "labs.js": {
+   "sha256": "a6a0aa2ab6fafb3844a712771a0c0f077974c51c81f2aac7733dc7fe66dc9e99",
+   "size": 2072270
+  },
+  "i18n-en.js": {
+   "sha256": "f8957a16bbadfaa0e3cad158288819fd796911a857ab26f24f885f4bb9bde2f0",
+   "size": 109201
+  },
+  "i18n-ar.js": {
+   "sha256": "ce14fa44d42fd25f7fe4f7d6fed21baa7546f156259c69ffe9f236a718c9a1df",
+   "size": 154379
+  },
+  "labs-en.js": {
+   "sha256": "7cc8be5d5e38e5824ae742470f1c5ee57b731677e4bd9fe70c238229788a6def",
+   "size": 319119
+  },
+  "labs-ar.js": {
+   "sha256": "eff5cfca5661d89565300e52dd41f3ec593712bb1b78647a1b14a48e977749e1",
+   "size": 453644
+  },
+  "manifest.json": {
+   "sha256": "e60b99bb2add2c034a38a072306d4468dbeea534918488be63b9d27b0bbe2492",
+   "size": 2093
+  },
+  "favicon.svg": {
+   "sha256": "2eca5391f5bfce53a4d5990bdb006840b70690dbfcbae87692f137bd02a27c2b",
+   "size": 3855
+  },
+  "icon-192.png": {
+   "sha256": "3d965175d713cd8f6d5943aa1a8d48a0bd3311cd45ac97e45e5e4c58bddb6dde",
+   "size": 15387
+  },
+  "icon-512.png": {
+   "sha256": "e79fed0f8b7a2263aa68ee5b8f0dd1d82496d1b2021d0d64dd739a7e272069de",
+   "size": 61715
+  },
+  "apple-touch-180.png": {
+   "sha256": "e6a4f0469817884affd88b8c322860359a201d9b1849339cc7ee99e3bda537dc",
+   "size": 14208
+  },
+  "fonts.css": {
+   "sha256": "1160b0b79b147bfc9f88a07eb25c83e214c471d7dd71d1e27e1aa9848ccb9305",
+   "size": 8284
+  },
+  "font-cormorant-garamond-latin-400-normal.woff2": {
+   "sha256": "8048ac209bec741e1c29cd0cfac5aac1c0c2ba8c3ddbd4a58fa9bd92ef5c63c2",
+   "size": 22876
+  },
+  "font-cormorant-garamond-latin-500-italic.woff2": {
+   "sha256": "4fb55a7a6d564d428061fe12c82c896264bcc8b7f0b52840bf88e0db5b91256f",
+   "size": 23924
+  },
+  "font-cormorant-garamond-latin-500-normal.woff2": {
+   "sha256": "8197bf53615ddc8c423f444c7f0eec63b7fa0ba093fcfbec60dfdd28429b0fc8",
+   "size": 23312
+  },
+  "font-cormorant-garamond-latin-600-normal.woff2": {
+   "sha256": "ae062b6d5ae308e7edf61b28b07b9984bbb6e961b1f34d9b2c2f4389c33f21ea",
+   "size": 23396
+  },
+  "font-cormorant-garamond-latin-700-normal.woff2": {
+   "sha256": "21a0fc1c5c22708cf4aa0c147fd32982e25bf9e21efec0ca31a4495ba41753eb",
+   "size": 22340
+  },
+  "font-space-grotesk-latin-300-normal.woff2": {
+   "sha256": "a5de30e3b00eec05d96c3db37b9a90e36c6ed68f1bed5b38eb3e6871ff04a145",
+   "size": 12908
+  },
+  "font-space-grotesk-latin-400-normal.woff2": {
+   "sha256": "65fd17fcbd2e2f522940b5f67ead3d23329e02891aa5495e74d11a499c0b0673",
+   "size": 13388
+  },
+  "font-space-grotesk-latin-500-normal.woff2": {
+   "sha256": "1b1a8131d9edf975d9decee81e2f2bf504812f7a4f498e5500f28a613e22e64c",
+   "size": 13312
+  },
+  "font-space-grotesk-latin-600-normal.woff2": {
+   "sha256": "685bbbf69fa616df1ef81847c85fc76be097ddfb3468ff2257be54511ab3130f",
+   "size": 13284
+  },
+  "font-space-mono-latin-400-normal.woff2": {
+   "sha256": "fb4a81a2d0a893e5c38c394a7e716a1cef0b24610a0af49c96f6d529bd66bf2b",
+   "size": 16520
+  },
+  "font-space-mono-latin-700-normal.woff2": {
+   "sha256": "2d46bd159b53f55c41167a4f1540a074649464194fd1e416f5b4694a6c0f282c",
+   "size": 16724
+  }
+ },
+ "lazy": {
+  "404.html": {
+   "sha256": "95fa7852bae2cdec94d3d12ead916f5720df4aed64b83c55d127802da74d4b06",
+   "size": 2219
+  },
+  "amana.png": {
+   "sha256": "ed434766028593faa2250cd5cded1ecc2beba94d263c0c22cb6a643f18b3da42",
+   "size": 7913
+  },
+  "charte-chemistry-quest.png": {
+   "sha256": "7dceccef1b0888ec2c75d28a04f35d1e2d690db895c4b652afbe720e12672549",
+   "size": 1426460
+  },
+  "chemistry-quest-embleme-blanc.png": {
+   "sha256": "723a95187554ab73a05b3fd5cdf4378927719c20fe3e4bcc6551681d885199bd",
+   "size": 88156
+  },
+  "chemistry-quest-embleme-blanc.svg": {
+   "sha256": "e0be6fbcbab679d0a8eacba211d3d4ef86e332e8f58f764eb0f861d7b270732d",
+   "size": 1832
+  },
+  "chemistry-quest-embleme-marine.png": {
+   "sha256": "314478f9c51215660bdcbd361253765492dc9a1275cfabdea309dc9acc4a7b68",
+   "size": 109898
+  },
+  "chemistry-quest-embleme-marine.svg": {
+   "sha256": "f9b9dc854b2559840222d55d0e606822f99726faff47886f42062ef215bdd32d",
+   "size": 1832
+  },
+  "chemistry-quest-embleme-or.png": {
+   "sha256": "36389b0a3abdbda5ba3580b3f713c7912e99e8be972967bc6d82bb0a9203805c",
+   "size": 110070
+  },
+  "chemistry-quest-embleme-or.svg": {
+   "sha256": "2cabc8aa6f48ef7c5ad2a1cd377ae7b57c1a87aaefe55501160b532ee6eb90f8",
+   "size": 1832
+  },
+  "chemistry-quest-embleme-petite-taille.svg": {
+   "sha256": "ee0a85acb4c31138cdce3e50323839a9fd357fdbb5766cf78bbef38ae5d616ff",
+   "size": 3190
+  },
+  "chemistry-quest-embleme.png": {
+   "sha256": "6e7b9398f07519ff38ad68aaa95928fa8f61d0a36d8680d3d902ccc28b345661",
+   "size": 643966
+  },
+  "chemistry-quest-embleme.svg": {
+   "sha256": "2204e85f2a008be64ec2dcb7220eef90cae0d208e486c127e2fdd4018d63a37a",
+   "size": 4743
+  },
+  "chemistry-quest-icone.svg": {
+   "sha256": "e54b7948cbcdcc323c2b2acac06ddddd579239f303ca0a767f624bd18cebc550",
+   "size": 7782
+  },
+  "chemistry-quest-logo-avec-kotchami-ruche-transparent.png": {
+   "sha256": "17df3af6044979874dac6dc53f5022436771b22fb71b679b9fc0b15221fb606f",
+   "size": 633347
+  },
+  "chemistry-quest-logo-avec-kotchami-ruche-transparent.svg": {
+   "sha256": "f75eda3ae0b156c187f2a0bbd1881b09f1e1c21e5d1e20e2ddf9289cf6bfaa74",
+   "size": 32499
+  },
+  "chemistry-quest-logo-avec-kotchami-ruche.svg": {
+   "sha256": "f9392224f1a43e7a7fba18e1f735d777560605919c1a31d0e72aef77528d3723",
+   "size": 32546
+  },
+  "chemistry-quest-logo-horizontal-blanc.svg": {
+   "sha256": "6a6352dddab41d857db3386aa9abacfd9ba2b17e7592c22ed4857a0859165171",
+   "size": 8540
+  },
+  "chemistry-quest-logo-horizontal-fond-clair.svg": {
+   "sha256": "086182a46c8b34b3b66020dd70d6642675f421386b28eb6b9d7bbead54dadc3f",
+   "size": 11832
+  },
+  "chemistry-quest-logo-horizontal-marine.svg": {
+   "sha256": "2ef7954bcffb9876a66cb4111fd2920e37e5623f31dbbc213a10b51e718e0868",
+   "size": 8540
+  },
+  "chemistry-quest-logo-horizontal-or.svg": {
+   "sha256": "6f518d5e00d88bbaa9841a26f1b7ec79fb3abaafb4de20e53e63d82eeee580a6",
+   "size": 8540
+  },
+  "chemistry-quest-logo-horizontal-transparent.png": {
+   "sha256": "2cbd575a9ef192c684f2038af28ea5f119a2d45a21249e258c2f668acd8762c8",
+   "size": 374603
+  },
+  "chemistry-quest-logo-horizontal-transparent.svg": {
+   "sha256": "4a68f089682123b6be28452051d71f00efc711388e8f19289718aa9b06e6f4ef",
+   "size": 11867
+  },
+  "chemistry-quest-logo-horizontal.svg": {
+   "sha256": "0a48901bc01a9d4984dc564365da24394bb40e19e0535748c886b8900609373f",
+   "size": 11914
+  },
+  "chemistry-quest-logo-vertical-fond-clair.svg": {
+   "sha256": "c689298ec87f40f37f358e6ed6ac31037a1e1932a492740b5f804df54433163c",
+   "size": 12124
+  },
+  "chemistry-quest-logo-vertical-transparent.png": {
+   "sha256": "81ab65d79bbb2337cda4e05cf17d507b310fe5ff96c8d2afe2c07588289a4594",
+   "size": 792656
+  },
+  "chemistry-quest-logo-vertical-transparent.svg": {
+   "sha256": "ca3c5fb623b9aa1e6a7e4d1549c4b2a107c4548cdfb80102eb758b4b8e62b022",
+   "size": 12216
+  },
+  "chemistry-quest-logo-vertical.svg": {
+   "sha256": "0c6c131f019c85b66ac0564d64cdb768f22acfa76e86a10b55573f00801b4e86",
+   "size": 12263
+  },
+  "chemistry-quest-logo-with-kotchami-ruche-en.svg": {
+   "sha256": "88cdb9d351952359d1e50f775277be6953f069b4d231fddef3562dec9e9b76bc",
+   "size": 32902
+  },
+  "confidentialite.html": {
+   "sha256": "da0b5875b6f89ba56c2d6f34d95c218e1941f16cd7f4a7f82eefbea013619d1d",
+   "size": 18615
+  },
+  "ecran-de-lancement-ar.png": {
+   "sha256": "be8e58507dd9b6328c523b5fddc1a46590675eedd36fc741404809c19ae2ef16",
+   "size": 1220366
+  },
+  "ecran-de-lancement-en.png": {
+   "sha256": "5e90a194ca5bc3da8fdf5f5fa095e811c9a42311a3c8292dd92254185692f2e9",
+   "size": 1222620
+  },
+  "ecran-de-lancement-fr.png": {
+   "sha256": "d7ceec1c52b604fc1535caed76cb4caea258f0e3b9617d93524782c5b32b6e4b",
+   "size": 1222839
+  },
+  "favicon-32.png": {
+   "sha256": "dd50db76b4c84136fbb1b1efa1fe045a4cd781f1dcd6a82cc855f4d9a77181fc",
+   "size": 2044
+  },
+  "favicon-48.png": {
+   "sha256": "4c0691d529fb5beaf97cc5f0f3ffc2119c7da9ea8dc51b3fa2091f60937b3b14",
+   "size": 2893
+  },
+  "favicon.ico": {
+   "sha256": "db04d969d9f68bea6b0cc8e72f22138fad6f409bb1b297b463202ce3be3a5cd3",
+   "size": 8840
+  },
+  "feature-graphic-1024x500.png": {
+   "sha256": "b9abd75f380f305635bfbc5aac69720f1150f6054b1f4a2819f729f31a8d0b19",
+   "size": 65892
+  },
+  "font-cormorant-garamond-latin-ext-400-normal.woff2": {
+   "sha256": "375a088756d1cb10eb91a9a7de18ad5e9858689abe76496dd78e560fef0bbebb",
+   "size": 19888
+  },
+  "font-cormorant-garamond-latin-ext-500-italic.woff2": {
+   "sha256": "e4078de1cff9d0f515515d83cc4ecb8a1ddbaaa86b580bfbcee403d17980b1ed",
+   "size": 20388
+  },
+  "font-cormorant-garamond-latin-ext-500-normal.woff2": {
+   "sha256": "3de1b0f23516d8ff77cc1a5af88b6c19037a375ec52729a8a5633998f58aa609",
+   "size": 20200
+  },
+  "font-cormorant-garamond-latin-ext-600-normal.woff2": {
+   "sha256": "4993f7f4feb5e31d94f54e3b11428337a06f0c8c8d9ffef331aabd7e6a81b4c8",
+   "size": 20304
+  },
+  "font-cormorant-garamond-latin-ext-700-normal.woff2": {
+   "sha256": "f6cf9ae2417875c056a91df3669b14099da0a004ed66460324208d3541e7fa86",
+   "size": 19328
+  },
+  "font-space-grotesk-latin-ext-300-normal.woff2": {
+   "sha256": "18faaede6f5cfb5dbb352c7185169f7a9d420a49509ddf0334904226153077de",
+   "size": 11980
+  },
+  "font-space-grotesk-latin-ext-400-normal.woff2": {
+   "sha256": "a6658ce608a36f9ece7a65842725deebeb5f01df2debeb696b79c8536bf2ddc8",
+   "size": 12256
+  },
+  "font-space-grotesk-latin-ext-500-normal.woff2": {
+   "sha256": "ed7e064eda944f88ce2f40101ec20e214004decdf5c0b9ad9219ae21be2dbf13",
+   "size": 12272
+  },
+  "font-space-grotesk-latin-ext-600-normal.woff2": {
+   "sha256": "0bdc872e2806e0eb2ecca08221ea0b49d36efd9b9239a5744b81afbc0376e9cf",
+   "size": 12288
+  },
+  "font-space-mono-latin-ext-400-normal.woff2": {
+   "sha256": "44ad50c760fa8f5b62da3d489edb40adebabaf97988b9b0adbbc3f0be859050a",
+   "size": 15832
+  },
+  "font-space-mono-latin-ext-700-normal.woff2": {
+   "sha256": "52edd9a8959ec3e68d618e2a4757182c0e61bfeea61679850cad8744a68cadf3",
+   "size": 15808
+  },
+  "icon-1024-playstore.png": {
+   "sha256": "7ce2c37681a6da9f396e862e07bd5bc3b446774d95995843fe6def409c425cd7",
+   "size": 1096639
+  },
+  "icon-512-apercu.png": {
+   "sha256": "e4c4ceaba7e31b91b4ed29d2f273cecc1f37dce72a89315368eca55aaac66786",
+   "size": 46505
+  },
+  "icon-maskable-192.png": {
+   "sha256": "2f6f825bf8f80e2ac29159bf4c4535aaf15f3b3a9499eb019a79bab7a59960e9",
+   "size": 14591
+  },
+  "icon-maskable-512.png": {
+   "sha256": "d7cbd1ab3b0141193d398f4fc0604bbdda37e38705ecfaade9031adee73fa0ad",
+   "size": 60032
+  },
+  "icone-1024.png": {
+   "sha256": "7ce2c37681a6da9f396e862e07bd5bc3b446774d95995843fe6def409c425cd7",
+   "size": 1096639
+  },
+  "image-de-partage-1200x630.png": {
+   "sha256": "a488d474a5e48cc48e3554f6671c42a4189298279506245ee812fd1752ca96a3",
+   "size": 129098
+  },
+  "logo-K-transparent-512.png": {
+   "sha256": "9c27f6ed7a4b1f580ab23c57ca6d14a5440b3c586933dcbe7283c2d19a816c6a",
+   "size": 13022
+  },
+  "logo-lockup.svg": {
+   "sha256": "c58d4e35d29c94a108474c111be56623b5423a2389116c16907474552b476fed",
+   "size": 18591
+  },
+  "nita.png": {
+   "sha256": "42c929cacf61cc2fca0ecf679336da4181640bec5fd790772d808cb2fbe07c29",
+   "size": 9626
+  },
+  "play-store-icone-512.png": {
+   "sha256": "7e9d8ceec930f82f4c40bc5be575f737813afcfe3e48665523718f025ab3f403",
+   "size": 318083
+  },
+  "politique-confidentialite.html": {
+   "sha256": "693fc2f8df124b6454c4ead4f8d93c380ef8a86c700d186cb411a994c0d53e19",
+   "size": 2616
+  },
+  "social-preview.png": {
+   "sha256": "a488d474a5e48cc48e3554f6671c42a4189298279506245ee812fd1752ca96a3",
+   "size": 129098
+  },
+  "soutien-preview.html": {
+   "sha256": "be1849a9f516e78e4ce5a0078765bee45cc8db62c8950d2364ee6b96dca175e1",
+   "size": 22316
+  },
+  "viewer3d.js": {
+   "sha256": "518a67be0bd02854caf284788c394a356afd91e90793b93a716f4035d8b7b680",
+   "size": 570113
+  },
+  "wave.png": {
+   "sha256": "0816fc79cb78aa57e98ff6ca3f45b4f8759d0e647348b3d4288097106d4807ac",
+   "size": 3392
+  },
+  "world110.json": {
+   "sha256": "1a924186a24b40b0c552140d55a1575553bc496dc1f0890e274488aff14f903e",
+   "size": 120170
+  },
+  "world_towns.json": {
+   "sha256": "1123639bff5867a3478b9183dbe2711d4129798ccc117a7f5f2dc2dccec3343a",
+   "size": 34217
+  }
+ }
+}

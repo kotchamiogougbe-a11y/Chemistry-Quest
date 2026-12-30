@@ -1,157 +1,147 @@
-/* Service worker — Chemistry Quest
-   - précache de l'essentiel : l'application fonctionne ensuite sans connexion ;
-   - « stale-while-revalidate » : réponse immédiate depuis le cache, rafraîchissement en arrière-plan ;
-   - si une nouvelle version est détectée, la page reçoit un message et l'installe d'elle-même (à l'ouverture, ou quand l'application passe en arrière-plan) ;
-   - les polices sont intégrées (fichiers font-*.woff2), précachées : même aspect hors connexion. */
-const CACHE = "chemistry-quest-v227";
-const FONTS = "chemistry-quest-fonts";
-const ASSETS = [
-  "./",
-  "./index.html",
-  "./app.js",
-  "./labs.js?v=227",
-  "./i18n-en.js?v=227",
-  "./i18n-ar.js?v=227",
-  "./labs-en.js?v=227",
-  "./labs-ar.js?v=227",
-  "./manifest.json",
-  "./favicon.svg?v=3",
-  "./icon-192.png?v=3",
-  "./icon-512.png?v=3",
-  "./apple-touch-180.png?v=3",
-  "./fonts.css",
-  "./font-cormorant-garamond-latin-400-normal.woff2",
-  "./font-cormorant-garamond-latin-500-italic.woff2",
-  "./font-cormorant-garamond-latin-500-normal.woff2",
-  "./font-cormorant-garamond-latin-600-normal.woff2",
-  "./font-cormorant-garamond-latin-700-normal.woff2",
-  "./font-space-grotesk-latin-300-normal.woff2",
-  "./font-space-grotesk-latin-400-normal.woff2",
-  "./font-space-grotesk-latin-500-normal.woff2",
-  "./font-space-grotesk-latin-600-normal.woff2",
-  "./font-space-mono-latin-400-normal.woff2",
-  "./font-space-mono-latin-700-normal.woff2"
-];
-const WATCHED = ["app.js", "index.html"];   // un changement de ces fichiers déclenche le bandeau « nouvelle version »
-let notified = false;
+/* Service worker — Chemistry Quest, version 0.99.55 (construction 228).
+   Généré par _source/release.mjs à partir de _source/sw-template.js : ne pas modifier ce fichier à la main.
+
+   Mise à jour sûre (0.99.55) :
+   1. Le navigateur revérifie ce fichier à chaque ouverture (et l'application le lui redemande au retour et toutes les 3 h).
+      Il change à chaque version : la nouvelle version est alors détectée sans rien demander à l'élève.
+   2. Installation = rassemblement en arrière-plan de TOUS les fichiers essentiels listés dans version.json, dans un cache
+      propre à cette version : un fichier inchangé est repris de la version installée, les autres sont téléchargés.
+      Chaque fichier est vérifié (taille et empreinte SHA-256) ; 3 essais par fichier téléchargé.
+      Un seul échec (réseau coupé, fichier modifié, manifeste d'une autre version, retour en arrière) : le cache incomplet est
+      effacé et l'installation abandonnée. L'ancienne version reste en place, intacte, et l'essai reprendra plus tard.
+   3. La nouvelle version attend, prête. C'est l'application qui choisit le moment de l'activer (ouverture, passage en
+      arrière-plan), après une copie de sécurité des données ; la page se recharge alors une fois, en entier sur la nouvelle version.
+   4. Une page ne mélange jamais deux versions : chaque version ne sert que ses propres fichiers.
+   Les données de l'élève (localStorage, IndexedDB) ne sont jamais touchées par le service worker. */
+const APP = "chemistry-quest", BUILD = 228, VERSION = "0.99.55", MANIFEST_FORMAT = 1;
+const CACHE = "cq-v" + BUILD, MISC = "cq-divers", FONTS = "chemistry-quest-fonts";
+const TRIES = 3, PARALLEL = 4;
+
+const hex = (buf) => Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const rel = (url) => { const s = self.registration.scope; return url.startsWith(s) ? url.slice(s.length).split(/[?#]/)[0] : null; };
+
+/* Télécharge un fichier et vérifie qu'il est exactement celui annoncé par le manifeste. */
+async function fetchVerified(file, spec, mode) {
+  let last;
+  for (let i = 0; i < TRIES; i++) {
+    try {
+      const res = await fetch(new Request("./" + file, { cache: mode || "reload" }));
+      if (!res.ok) throw new Error("HTTP " + res.status + " " + file);
+      const buf = await res.arrayBuffer();
+      if (buf.byteLength !== spec.size) throw new Error("taille " + file);
+      if (hex(await crypto.subtle.digest("SHA-256", buf)) !== spec.sha256) throw new Error("empreinte " + file);
+      const h = new Headers(); const ct = res.headers.get("Content-Type"); if (ct) h.set("Content-Type", ct);
+      return new Response(buf, { status: 200, headers: h });
+    } catch (e) { last = e; if (i < TRIES - 1) await sleep(600 * (i + 1)); }
+  }
+  throw last;
+}
+
+/* Fichier identique dans une version déjà installée (même empreinte annoncée) : repris de l'appareil, revérifié, sans retéléchargement. */
+async function fromDevice(file, spec, prev) {
+  for (const [name, pm] of prev) {
+    const ps = (pm.files && pm.files[file]) || (pm.lazy && pm.lazy[file]);
+    if (!ps || ps.sha256 !== spec.sha256) continue;
+    try {
+      const r = await (await caches.open(name)).match("./" + file); if (!r) continue;
+      const buf = await r.arrayBuffer();
+      if (buf.byteLength !== spec.size || hex(await crypto.subtle.digest("SHA-256", buf)) !== spec.sha256) continue;
+      const h = new Headers(); const ct = r.headers.get("Content-Type"); if (ct) h.set("Content-Type", ct);
+      return new Response(buf, { status: 200, headers: h });
+    } catch (e) {}
+  }
+  return null;
+}
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(
-    caches.open(CACHE)
-      // « reload » : on ignore le cache HTTP du navigateur, pour ne jamais précacher une ancienne copie
-      .then((c) => Promise.all(ASSETS.map((u) => c.add(new Request(u, { cache: "reload" })).catch(() => {}))))
-      .then(() => self.skipWaiting())
-  );
+  e.waitUntil((async () => {
+    // refuse de revenir en arrière : une version plus récente est déjà installée sur cet appareil
+    const keys = await caches.keys();
+    if (keys.some((k) => /^cq-v\d+$/.test(k) && Number(k.slice(4)) > BUILD)) throw new Error("version plus ancienne refusée");
+    await caches.delete(CACHE);                                   // restes d'une installation interrompue : on repart de zéro
+    const mres = await fetch(new Request("./version.json", { cache: "reload" }));
+    if (!mres.ok) throw new Error("manifeste absent");
+    const m = await mres.json();
+    // le manifeste doit décrire exactement cette version, sur le canal stable
+    if (m.format !== MANIFEST_FORMAT || m.app !== APP || m.build !== BUILD || m.version !== VERSION || m.channel !== "stable") throw new Error("manifeste incompatible");
+    // manifestes des versions déjà complètes sur l'appareil
+    const prev = [];
+    for (const k of keys) if (/^cq-v\d+$/.test(k) && k !== CACHE) { try { const r = await (await caches.open(k)).match("./version.json"); if (r) prev.push([k, await r.json()]); } catch (err) {} }
+    const cache = await caches.open(CACHE);
+    try {
+      const list = Object.keys(m.files); let next = 0;
+      const worker = async () => { while (next < list.length) { const f = list[next++]; const sp = m.files[f];
+        await cache.put(new Request("./" + f), (await fromDevice(f, sp, prev)) || (await fetchVerified(f, sp))); } };
+      await Promise.all(Array.from({ length: PARALLEL }, worker));
+      // fichiers à la demande déjà sur l'appareil et inchangés (3D, cartes, polices étendues…) : repris aussi, sans téléchargement
+      for (const f of Object.keys(m.lazy || {})) { const r = await fromDevice(f, m.lazy[f], prev); if (r) await cache.put(new Request("./" + f), r); }
+      // le manifeste en dernier : sa présence signifie « version complète »
+      await cache.put(new Request("./version.json"), new Response(JSON.stringify(m), { headers: { "Content-Type": "application/json" } }));
+    } catch (err) { await caches.delete(CACHE); throw err; }
+    if (!self.registration.active) await self.skipWaiting();       // toute première installation : rien à remplacer
+  })());
 });
 
 self.addEventListener("activate", (e) => {
-  e.waitUntil(
-    caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
-      .then(() => self.clients.claim())
-  );
+  e.waitUntil((async () => {
+    const keys = await caches.keys();
+    // on ne retire les anciennes versions qu'une fois la nouvelle complète (garanti par l'installation)
+    if (await (await caches.open(CACHE)).match("./version.json")) {
+      await Promise.all(keys.filter((k) => k !== CACHE && (/^cq-v\d+$/.test(k) || /^chemistry-quest-v\d+$/.test(k))).map((k) => caches.delete(k)));
+    }
+    await self.clients.claim();
+  })());
 });
+
+let manifest = null;
+async function getManifest() {
+  if (manifest) return manifest;
+  try { const r = await (await caches.open(CACHE)).match("./version.json"); manifest = r ? await r.json() : null; } catch (e) { manifest = null; }
+  return manifest;
+}
 
 self.addEventListener("message", (e) => {
-  if (e.data && e.data.type === "SKIP_WAITING") self.skipWaiting();
+  const d = e.data || {};
+  if (d.type === "SKIP_WAITING") self.skipWaiting();
+  if (d.type === "VERSION" && e.ports && e.ports[0]) {
+    getManifest().then((m) => e.ports[0].postMessage({ version: VERSION, build: BUILD, date: m && m.date, dataFormat: m && m.dataFormat, complete: !!m }));
+  }
 });
 
-async function tell(type) {
-  const list = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
-  list.forEach((c) => c.postMessage({ type }));
-}
-
-async function digest(res) {
-  const buf = await res.clone().arrayBuffer();
-  const h = await crypto.subtle.digest("SHA-1", buf);
-  return Array.from(new Uint8Array(h)).map((b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-/* Compare l'ancienne et la nouvelle copie ; prévient la page seulement si le contenu a vraiment changé. */
-async function checkChanged(url, oldRes, newRes) {
-  if (notified || !oldRes) return;
-  const name = url.pathname.split("/").pop() || "index.html";
-  if (!WATCHED.includes(name)) return;
-  const oe = oldRes.headers.get("etag"), ne = newRes.headers.get("etag");
-  const ol = oldRes.headers.get("last-modified"), nl = newRes.headers.get("last-modified");
-  if ((oe && ne && oe === ne) || (!oe && !ne && ol && nl && ol === nl)) return;   // mêmes en-têtes : rien à comparer
-  try {
-    if ((await digest(oldRes)) !== (await digest(newRes))) {
-      notified = true;
-      await tell("cq-updated");
-    }
-  } catch (err) {}
-}
-
-function isWatched(url) {
-  return WATCHED.includes(url.pathname.split("/").pop() || "index.html");
-}
-
-async function staleWhileRevalidate(req, cacheName, matchOpts) {
-  const cache = await caches.open(cacheName);
-  const cached = await cache.match(req, matchOpts);
-  // copie de l'ancienne version, prise AVANT que la page ne consomme la réponse (sinon elle serait illisible)
-  const before = cached && cacheName === CACHE && isWatched(new URL(req.url)) ? cached.clone() : null;
-  const refresh = fetch(req, cacheName === CACHE ? { cache: "no-cache" } : undefined)
-    .then(async (res) => {
-      if (res && (res.ok || res.type === "opaque")) {
-        if (before) await checkChanged(new URL(req.url), before, res.clone());
-        await cache.put(req, res.clone());
-      }
-      return res;
-    })
-    .catch(() => null);
-  if (cached) { refresh.catch(() => {}); return cached; }
-  const fresh = await refresh;
-  return fresh || null;
+/* Fichiers hors manifeste (pages annexes) : réseau d'abord, copie de secours ensuite. */
+async function networkFirst(req) {
+  try { const res = await fetch(req); if (res && res.ok) { const c = await caches.open(MISC); c.put(req, res.clone()); } return res; }
+  catch (e) { const hit = await caches.match(req, { cacheName: MISC, ignoreSearch: true }); return hit || Response.error(); }
 }
 
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-
-  // polices Google
   if (url.hostname === "fonts.googleapis.com" || url.hostname === "fonts.gstatic.com") {
-    e.respondWith(staleWhileRevalidate(req, FONTS).then((r) => r || Response.error()));
+    e.respondWith(caches.open(FONTS).then(async (c) => (await c.match(req)) || fetch(req).then((r) => { if (r && (r.ok || r.type === "opaque")) c.put(req, r.clone()); return r; })).catch(() => Response.error()));
     return;
   }
   if (url.origin !== self.location.origin) return;
-
-  // Une page du site qui n'est PAS l'application (ex. confidentialite.html) est servie telle quelle :
-  // elle ne doit jamais être remplacée par l'écran de l'application.
-  if (req.mode === "navigate" && !/\/(index\.html)?$/.test(url.pathname)) {
-    e.respondWith(
-      staleWhileRevalidate(req, CACHE, { ignoreSearch: true }).then((r) => r || Response.error())
-    );
-    return;
-  }
-
-  // Application (« / » ou « index.html ») : on ignore les paramètres (?z=26&l=ar, ?source=pwa…)
-  // pour toujours retrouver la même page en cache
+  let file = rel(req.url);
+  if (file === null || file === "service-worker.js" || file === "version.json") return;   // toujours le réseau
   if (req.mode === "navigate") {
-    e.respondWith(
-      (async () => {
-        const cache = await caches.open(CACHE);
-        const cached = (await cache.match("./index.html")) || (await cache.match(req, { ignoreSearch: true }));
-        const before = cached ? cached.clone() : null;
-        const refresh = fetch(new Request("./index.html", { cache: "no-cache" }))
-          .then(async (res) => {
-            if (res && res.ok) {
-              await checkChanged(new URL("./index.html", self.location.href), before, res.clone());
-              await cache.put("./index.html", res.clone());
-            }
-            return res;
-          })
-          .catch(() => null);
-        if (cached) { refresh.catch(() => {}); return cached; }
-        return (await refresh) || Response.error();
-      })()
-    );
-    return;
+    if (file !== "" && file !== "index.html") { e.respondWith(networkFirst(req)); return; }   // pages annexes (confidentialité…)
+    file = "index.html";
   }
-
-  e.respondWith(
-    staleWhileRevalidate(req, CACHE, { ignoreSearch: true }).then((r) => r || Response.error())
-  );
+  if (file === "") file = "index.html";
+  e.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const hit = await cache.match("./" + file);
+    if (hit) return hit;                                           // fichier de CETTE version, vérifié à l'installation
+    const m = await getManifest();
+    const spec = m && m.lazy && m.lazy[file];
+    if (spec) {
+      // fichier à la demande : vérifié avant d'entrer dans le cache de la version
+      try { const r = await fetchVerified(file, spec, "no-cache"); await cache.put(new Request("./" + file), r.clone()); return r; }
+      catch (err) { try { return await fetch(req); } catch (e2) { return Response.error(); } }   // sur le serveur, une version plus récente attend : servi sans être gardé
+    }
+    return networkFirst(req);
+  })());
 });
