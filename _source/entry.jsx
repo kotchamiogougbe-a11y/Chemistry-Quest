@@ -40,7 +40,7 @@ if ("serviceWorker" in navigator) {
       .then((reg) => {
         // Une application installée reste ouverte longtemps : on revérifie quand l'utilisateur revient dessus
         document.addEventListener("visibilitychange", () => {
-          if (!document.hidden) reg.update().catch(() => {});
+          if (!document.hidden && reg) { try { reg.update().catch(() => {}); } catch (e) {} }
         });
       })
       .catch(() => {});

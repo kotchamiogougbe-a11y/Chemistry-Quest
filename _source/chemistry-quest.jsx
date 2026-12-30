@@ -2439,7 +2439,7 @@ const I18N = {
     installTitle:"Installer Chemistry Quest", installIntro:"Gratuit, sans magasin d'applications. Apr\u00e8s la premi\u00e8re visite, elle fonctionne aussi sans connexion.",
     installDetected:"Appareil d\u00e9tect\u00e9 : {d}", installDone:"D\u00e9j\u00e0 install\u00e9e : tu l'utilises comme une application. \u2713",
     installSteps:"Comment faire", installEverywhere:"Fonctionne sur Android, iPhone et iPad, Windows, Mac, Linux et Chromebook, dans un navigateur r\u00e9cent.",
-    updateReady:"Nouvelle version disponible", updateBtn:"Actualiser", offlineReady:"Pr\u00eate pour une utilisation hors connexion \u2713",
+    updateReady:"Nouvelle version prête : elle s'installera d'elle-même", updateBtn:"Actualiser", updated:"Application mise à jour : version {v}", offlineReady:"Pr\u00eate pour une utilisation hors connexion \u2713",
     searchPh:"Nom, symbole ou num\u00e9ro", searchLabel:"Chercher un \u00e9l\u00e9ment", searchNone:"Aucun \u00e9l\u00e9ment trouv\u00e9.",
     supportShow:"Afficher le num\u00e9ro", supportHide:"Masquer", supportHow:"Ouvre ton application et envoie ton soutien \u00e0 ce num\u00e9ro.", supportBenin:"Bénin", supportOwner:"Titulaire :", supportCheck:"Ton application doit montrer ce nom, parfois dans un autre ordre. Si c'est un autre nom, annule.",
     copyBtn:"Copier", copiedShort:"Copi\u00e9 \u2713",
@@ -2855,7 +2855,7 @@ const I18N = {
     installTitle:"Install Chemistry Quest", installIntro:"Free, no app store needed. After the first visit it also works without a connection.",
     installDetected:"Detected device: {d}", installDone:"Already installed: you are using it as an app. ✓",
     installSteps:"How to", installEverywhere:"Works on Android, iPhone and iPad, Windows, Mac, Linux and Chromebook, in a recent browser.",
-    updateReady:"New version available", updateBtn:"Refresh", offlineReady:"Ready to use offline ✓",
+    updateReady:"New version ready: it will install itself", updateBtn:"Refresh", updated:"App updated: version {v}", offlineReady:"Ready to use offline ✓",
     searchPh:"Name, symbol or number", searchLabel:"Search for an element", searchNone:"No element found.",
     supportShow:"Show number", supportHide:"Hide", supportHow:"Open your app and send your support to this number.", supportBenin:"Benin", supportOwner:"Account holder:", supportCheck:"Your app should show this name, sometimes in another order. If it is a different name, cancel.",
     copyBtn:"Copy", copiedShort:"Copied ✓",
@@ -3271,7 +3271,7 @@ const I18N = {
     installTitle:"تثبيت Chemistry Quest", installIntro:"مجاني ودون الحاجة إلى متجر التطبيقات. وبعد الزيارة الأولى يعمل أيضًا دون اتصال بالإنترنت.",
     installDetected:"الجهاز المكتشَف: {d}", installDone:"التطبيق مثبَّت بالفعل: أنت تستخدمه كتطبيق. ✓",
     installSteps:"الخطوات", installEverywhere:"يعمل على أندرويد وآيفون وآيباد وويندوز وماك ولينكس وكروم بوك، في متصفّح حديث.",
-    updateReady:"إصدار جديد متاح", updateBtn:"تحديث", offlineReady:"جاهز للاستخدام دون اتصال ✓",
+    updateReady:"إصدار جديد جاهز: سيُثبَّت تلقائيًّا", updateBtn:"تحديث", updated:"حُدِّث التطبيق: الإصدار {v}", offlineReady:"جاهز للاستخدام دون اتصال ✓",
     searchPh:"الاسم أو الرمز أو الرقم", searchLabel:"البحث عن عنصر", searchNone:"لم يُعثر على عنصر.",
     supportShow:"إظهار الرقم", supportHide:"إخفاء", supportHow:"افتح تطبيقك وأرسل دعمك إلى هذا الرقم.", supportBenin:"بنين", supportOwner:"صاحب الحساب:", supportCheck:"يجب أن يظهر هذا الاسم في تطبيقك، وأحيانًا بترتيب آخر. إذا ظهر اسم مختلف فألغِ العملية.",
     copyBtn:"نسخ", copiedShort:"تم النسخ ✓",
@@ -4127,9 +4127,9 @@ const SUPPORT = [
 
 /* ===================== PARTAGE · INSTALLATION · MÉMOIRE LOCALE ===================== */
 const APP_URL = "https://chimie.kotchami.com/";
-const APP_VERSION = "226";   // numéro de construction interne (cache, fichiers)
+const APP_VERSION = "227";   // numéro de construction interne (cache, fichiers)
 const semver = (v) => (/^\d+$/.test(v) ? "0." + v + ".0" : v);   // anciennes versions : 94 → 0.94.0
-const APP_SEMVER = "0.99.53";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
+const APP_SEMVER = "0.99.54";   // version affichée (MAJEUR.MINEUR.CORRECTIF)
 const STORE_KEY = "cq:v1";
 
 /* Lien profond : ?z=26&q=3&n=30&l=ar&mode=defi — ouvre l'atome partagé tel quel (élément, ion, isotope). */
@@ -9699,7 +9699,7 @@ const FS_TXT = {
   en: { on: "⛶ Full screen", off: "✕ Exit full screen", bare: "Hide texts", txt: "Show texts" },
   ar: { on: "⛶ ملء الشاشة", off: "✕ الخروج من ملء الشاشة", bare: "إخفاء النصوص", txt: "إظهار النصوص" },
 };
-function FsBox({ lang, children }) {
+function FsBox({ lang, children, extra }) {
   const T = FS_TXT[lang] || FS_TXT.fr, ref = useRef(null), nat = useRef(false);
   const [on, setOn] = useState(false), [bare, setBare] = useState(false);
   const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
@@ -9722,6 +9722,7 @@ function FsBox({ lang, children }) {
   return (
     <div ref={ref} className={"cq-fsbox" + (on ? " cq-fs-on" : "") + (on && bare ? " cq-fs-bare" : "")}>
       <div className="cq-fs-bar">
+        {extra}
         {on && <button type="button" className="cq-anim-btn" aria-pressed={bare} onClick={() => setBare(!bare)}>{bare ? T.txt : T.bare}</button>}
         <button type="button" className="cq-anim-btn cq-fs-btn" aria-pressed={on} onClick={on ? exit : enter}>{on ? T.off : T.on}</button>
       </div>
@@ -14263,20 +14264,21 @@ function UnderstandCard({ k, lang }) {
     </details>
   );
 }
-function ChemLab({ L, lang, onMol, init, onNav }) {
-  const [exp, setExp] = useState((init && init.chem) || "eq"), [vsInit, setVsInit] = useState((init && init.vs) || null);
-  const expFirst = useRef(true); useEffect(() => { if (expFirst.current) { expFirst.current = false; return; } cqSfx("transition"); }, [exp]);
+function ChemLab({ L, lang, onMol, init, onNav, exp: expC, setExp: setExpC, undBtn }) {
+  const [expS, setExpS] = useState((init && init.chem) || "eq"), [vsInit, setVsInit] = useState((init && init.vs) || null);
+  const exp = expC || expS, setExp = setExpC || setExpS;
+  const expFirst = useRef(true); useEffect(() => { if (expFirst.current) { expFirst.current = false; return; } setVsInit(null); cqSfx("transition"); }, [exp]);
   useEffect(() => { const g = CHEM_GROUPS.find((x) => x[2].includes(exp)); if (g) cqCtx(g[0]); cqLast({ space: "labo", lab: { which: "chem", chem: exp } }, lab[exp], lang); }, [exp]);
   const sub = init && init.sub;
   const lab = chemLabLabels(L, lang);
   const grp = CHEM_GROUPS.find((g) => g[2].includes(exp)) || CHEM_GROUPS[1];
   return (
-    <FsBox lang={lang}>
+    <FsBox lang={lang} extra={undBtn}>
       <div className="cq-chem-grp" role="tablist" aria-label={L.labChem}>
-        {CHEM_GROUPS.map((g) => <button key={g[0]} type="button" role="tab" aria-selected={grp === g} className={"cq-chem-g" + (grp === g ? " on" : "")} onClick={() => { if (grp !== g) { setVsInit(null); setExp(g[2][0]); } }}>{g[1][lang] || g[1].fr}</button>)}
+        {CHEM_GROUPS.map((g) => <button key={g[0]} type="button" role="tab" aria-selected={grp === g} data-grp={g[0]} className={"cq-chem-g" + (grp === g ? " on" : "")} onClick={() => { if (grp !== g) { setVsInit(null); setExp(g[2][0]); } }}>{g[1][lang] || g[1].fr}</button>)}
       </div>
-      <div className="cq-rx-tabs" role="tablist">
-        {grp[2].map((k) => <button key={k} type="button" role="tab" aria-selected={exp === k} className={"cq-orb-btn" + (exp === k ? " on" : "")} onClick={() => { if (k === "vs") setVsInit(null); setExp(k); }}>{lab[k]}</button>)}
+      <div className="cq-rx-tabs cq-chem-labs" role="tablist">
+        {grp[2].map((k) => <button key={k} type="button" role="tab" aria-selected={exp === k} data-lab={"chem:" + k} className={"cq-orb-btn" + (exp === k ? " on" : "")} onClick={() => { if (k === "vs") setVsInit(null); setExp(k); }}>{lab[k]}</button>)}
       </div>
       {exp === "chr" ? <ChromaLab lang={lang} init={sub} onNav={onNav} /> : exp === "sep" ? <SeparationLab lang={lang} init={sub} /> : exp === "det" ? <DetectiveLab lang={lang} /> : exp === "pr3" ? <ProteinLab3D lang={lang} onNav={onNav} /> : exp === "geo" ? <GeoLab lang={lang} init={sub} /> : exp === "mat" ? <MatterLab lang={lang} init={sub} onNav={onNav} /> : exp === "el" ? <ElectronLab lang={lang} init={sub} onNav={onNav} /> : exp === "sr" ? <SpectacleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "apl" ? <AppliedLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "th" ? <ThermoLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "met" ? <MetabolismLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "eqb" ? <EquilibriumLab L={L} lang={lang} init={sub} /> : exp === "enz" ? <EnzymeLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "kin" ? <KineticsLab L={L} lang={lang} init={sub} /> : exp === "cy" ? <CycleLab L={L} lang={lang} init={sub} onNav={onNav} /> : exp === "mv" ? <MolViewerLab L={L} lang={lang} onMol={onMol} onNav={onNav} /> : exp === "eq" ? <EquationLab L={L} lang={lang} /> : exp === "aa" ? <AminoLab L={L} lang={lang} onMol={onMol} init={sub} /> : exp === "na" ? <NucleicLab L={L} lang={lang} init={sub} /> : exp === "cb" ? <ChargesLab L={L} lang={lang} init={sub} /> : exp === "iso" ? <IsomerLab L={L} lang={lang} init={sub} /> : exp === "lp" ? <LipidLab L={L} lang={lang} init={sub} /> : exp === "gl" ? <CarbLab L={L} lang={lang} init={sub} /> : exp === "ma" ? <ActiveLab L={L} lang={lang} onMol={onMol} /> : exp === "lw" ? <LewisLab L={L} lang={lang} onMol={onMol} init={init && init.lw} onShape={(n, m, f) => { setVsInit({ n, m, f }); setExp("vs"); }} /> : exp === "po" ? <PolarityLab L={L} lang={lang} init={sub} /> : exp === "fm" ? <ForcesLab L={L} lang={lang} init={sub} /> : exp === "vs" ? <ShapeLab key={vsInit ? vsInit.f : "free"} L={L} lang={lang} init={vsInit} /> : exp === "ester" ? <EsterLab L={L} lang={lang} onMol={onMol} /> : exp === "tit" ? <TitrationLab L={L} lang={lang} /> : exp === "cond" ? <ConditionsLab L={L} lang={lang} /> : exp === "sol" ? <SolutionsLab L={L} lang={lang} /> : <RedoxLab L={L} lang={lang} />}
       <UnderstandCard key={exp + lang} k={exp} lang={lang} />
@@ -14286,6 +14288,9 @@ function ChemLab({ L, lang, onMol, init, onNav }) {
 }
 // Journal des versions, affiché dans « Nouveautés »
 const CHANGELOG = [
+  ["0.99.54", { fr: "Sur téléphone, Expérimenter va droit au laboratoire : un fil d'Ariane indique où tu es (par exemple Chimie › Transformations), les flèches ‹ › ouvrent le laboratoire voisin, et le bouton « Laboratoires » montre les 44 laboratoires d'un coup, rangés par famille. L'expérience apparaît dès le premier écran. Le bouton « 💡 Comprendre » ouvre la carte du laboratoire sans la chercher en bas de page. Les mises à jour s'installent maintenant d'elles-mêmes : la nouvelle version, téléchargée en arrière-plan, s'applique à l'ouverture ou quand tu quittes l'application, jamais en pleine activité.",
+    en: "On a phone, Experiment goes straight to the laboratory: a breadcrumb shows where you are (for example Chemistry › Transformations), the ‹ › arrows open the next laboratory, and the “Laboratories” button shows all 44 laboratories at once, arranged by family. The experiment appears on the very first screen. The “💡 Understand” button opens the laboratory's card without looking for it at the bottom of the page. Updates now install themselves: the new version, downloaded in the background, is applied when you open the app or leave it, never in the middle of an activity.",
+    ar: "على الهاتف، يذهب «جرِّب» مباشرة إلى المختبر: مسار تنقّل يبيّن أين أنت (مثلًا الكيمياء ‹ التحوّلات)، والسهمان ‹ › يفتحان المختبر المجاور، وزرّ «المختبرات» يعرض المختبرات الأربعة والأربعين دفعة واحدة، مرتّبة حسب العائلة. وتظهر التجربة من الشاشة الأولى. ويفتح زرّ «💡 افهم» بطاقة المختبر دون البحث عنها في أسفل الصفحة. وصارت التحديثات تُثبَّت تلقائيًّا: يُطبَّق الإصدار الجديد، المحمَّل في الخلفية، عند فتح التطبيق أو مغادرته، ولا يُطبَّق أبدًا في أثناء نشاط." }],
   ["0.99.53", { fr: "Nouveau : sous chacun des 33 laboratoires de l'onglet Chimie, une carte « Comprendre et utiliser ». Elle explique pourquoi le phénomène se produit, ce qu'il traduit et la règle qu'on en tire, propose un exercice à choix avec sa méthode, donne trois exemples de la vie de tous les jours et l'erreur à éviter. La carte est repliée : on l'ouvre quand on veut, après l'expérience.",
     en: "New: under each of the 33 laboratories in the Chemistry tab, an “Understand and use” card. It explains why the phenomenon happens, what it tells us and the rule we draw from it, offers a multiple-choice exercise with its method, gives three everyday examples and the mistake to avoid. The card is folded: open it whenever you like, after the experiment.",
     ar: "جديد: تحت كلّ مختبر من المختبرات الثلاثة والثلاثين في تبويب الكيمياء، بطاقة «افهم واستعمل». تشرح لماذا تحدث الظاهرة، وعلى ماذا تدلّ، والقاعدة المستخلصة منها، وتقترح تمرينًا باختيارات مع طريقته، وتعطي ثلاثة أمثلة من الحياة اليومية والخطأ الذي يجب تجنّبه. البطاقة مطويّة: تفتحها متى شئت، بعد التجربة." }],
@@ -17149,11 +17154,48 @@ const LAB_FAMS = [["atom", ["atom", "nuc", "inv"]], ["elem", ["table", "trend", 
 const LF_TXT = { fr: { nav: "Laboratoires", atom: "Atome et noyau", elem: "Tableau et éléments", light: "Lumière, échelles et histoire", matter: "Chimie et matière" },
   en: { nav: "Laboratories", atom: "Atom and nucleus", elem: "Table and elements", light: "Light, scales and history", matter: "Chemistry and matter" },
   ar: { nav: "المختبرات", atom: "الذرّة والنواة", elem: "الجدول والعناصر", light: "الضوء والمقاييس والتاريخ", matter: "الكيمياء والمادة" } };
+// A1 (proposition de simplification, 30 déc. 2026) : sur téléphone, un fil d'Ariane et un volet remplacent les trois niveaux d'onglets empilés.
+// Aucun laboratoire n'est retiré : tous restent dans le volet, à 2 gestes ; le voisin est à 1 geste par les flèches.
+const LB_TXT = {
+  fr: { bar: "Laboratoire en cours", change: "Changer de laboratoire", short: "Laboratoires", prev: "Laboratoire précédent", next: "Laboratoire suivant", und: "Comprendre", close: "Fermer", root: "Expérimenter" },
+  en: { bar: "Current laboratory", change: "Change laboratory", short: "Laboratories", prev: "Previous laboratory", next: "Next laboratory", und: "Understand", close: "Close", root: "Experiment" },
+  ar: { bar: "المختبر الحالي", change: "تغيير المختبر", short: "المختبرات", prev: "المختبر السابق", next: "المختبر التالي", und: "افهم", close: "إغلاق", root: "جرِّب" },
+};
+// tous les laboratoires, dans l'ordre des familles ; ceux de l'onglet Chimie s'écrivent « chem:k »
+const LAB_SEQ = ["path", ...LAB_FAMS.flatMap(([, it]) => it.flatMap((w) => (w === "chem" ? CHEM_GROUPS.flatMap((g) => g[2].map((k) => "chem:" + k)) : [w])))];
+function LabChooser({ lang, cur, name, chemName, onPick, onClose }) {
+  const T = LB_TXT[lang] || LB_TXT.fr, F = LF_TXT[lang] || LF_TXT.fr, ref = useRef(null);
+  useEffect(() => { const k = (e) => { if (e.key === "Escape") onClose(); }; window.addEventListener("keydown", k);
+    try { const b = ref.current && (ref.current.querySelector("[aria-current=true]") || ref.current.querySelector("button")); if (b) { b.focus(); b.scrollIntoView({ block: "center" }); } } catch (e) {}
+    return () => window.removeEventListener("keydown", k); }, []);
+  const btn = (id) => <button key={id} type="button" className={"cq-act cq-lc-item" + (id === cur ? " on" : "")} data-lab={id} aria-current={id === cur ? "true" : undefined} onClick={() => onPick(id)}>{name(id)}</button>;
+  return (
+    <div className="cq-modal cq-tools-modal" onClick={onClose}>
+      <div ref={ref} className="cq-modal-card cq-au-card cq-tools-card cq-lc-card" role="dialog" aria-modal="true" aria-label={T.change} onClick={(e) => e.stopPropagation()}>
+        <div className="cq-au-head"><b>{T.change}</b><button type="button" className="cq-anim-btn" onClick={onClose} aria-label={T.close}>✕</button></div>
+        <div className="cq-lc-list cq-lc-solo">{btn("path")}</div>
+        {LAB_FAMS.map(([fk, items]) => (
+          <section key={fk} className="cq-tools-group" aria-labelledby={"cq-lc-" + fk}>
+            <h3 id={"cq-lc-" + fk} className="cq-tools-h">{F[fk]}</h3>
+            {items.map((w) => w !== "chem" ? null : CHEM_GROUPS.map((g) => (
+              <div key={g[0]} className="cq-lc-sub" role="group" aria-label={chemName + " · " + (g[1][lang] || g[1].fr)}>
+                <h4 className="cq-lc-h4">{chemName} · {g[1][lang] || g[1].fr}</h4>
+                <div className="cq-lc-list">{g[2].map((k) => btn("chem:" + k))}</div>
+              </div>)))}
+            {items.some((w) => w !== "chem") && <div className="cq-lc-list">{items.filter((w) => w !== "chem").map(btn)}</div>}
+          </section>
+        ))}
+      </div>
+    </div>
+  );
+}
 const labTitleOf = (L, lang, which) => which === "atom" ? L.labTitle : which === "table" ? L.labTitle2 : which === "chem" ? L.ceTitle : which === "inv" ? L.invTitle : which === "path" ? (PATH_TXT[lang] || PATH_TXT.fr).tab : which === "zoom" ? (DZ_TXT[lang] || DZ_TXT.fr).tab : which === "spec" ? (SPC_TXT[lang] || SPC_TXT.fr).tab : which === "trend" ? (TR_TXT[lang] || TR_TXT.fr).tab : which === "cmp" ? (CMP_TXT[lang] || CMP_TXT.fr).tab : which === "phase" ? (PH_TXT[lang] || PH_TXT.fr).tab : which === "hist" ? (HI_TXT[lang] || HI_TXT.fr).tab : L.labTitle3;
 function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, onBuild, onMol, onModel, onNav }) {
   const [which, setWhich] = useState((init && init.which) || "atom");  // atom | table | nuc
   useEffect(() => { if (which !== "chem") { cqCtx(which); cqLast({ space: "labo", lab: { which } }, { path: "🧭 " + (PATH_TXT[lang] || PATH_TXT.fr).tab, atom: "⚛ " + L.labAtom, table: "▦ " + L.labTable, nuc: "☢ " + L.labNuc, inv: "🔍 " + L.labInv, zoom: "🔭 " + (DZ_TXT[lang] || DZ_TXT.fr).tab, spec: "🌈 " + (SPC_TXT[lang] || SPC_TXT.fr).tab }[which], lang); } }, [which]);
   const LABX = which === "atom" ? LAB : LAB_TABLE;
+  const [chemExp, setChemExp] = useState((init && init.which === "chem" && init.chem) || "eq");
+  const [chooser, setChooser] = useState(false), changeRef = useRef(null), barRef = useRef(null);
   const [cur, setCur] = useState(null);       // index de l'activité ouverte
   const [step, setStep] = useState("ask");    // ask | do | done
   const [pick, setPick] = useState(null);
@@ -17180,6 +17222,26 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
   };
   const nDone = LABX.filter((a) => labDone.has(a.id)).length;
   const nAtom = LAB.filter((a) => labDone.has(a.id)).length, nTable = LAB_TABLE.filter((a) => labDone.has(a.id)).length;
+  // nom d'un laboratoire, identique dans les onglets, le fil d'Ariane et le volet
+  const chemNames = chemLabLabels(L, lang);
+  const tabName = (w) => w.startsWith("chem:") ? chemNames[w.slice(5)] : w === "path" ? "🧭 " + (PATH_TXT[lang] || PATH_TXT.fr).tab : w === "atom" ? "⚛ " + L.labAtom : w === "table" ? "▦ " + L.labTable
+    : w === "nuc" ? "☢ " + L.labNuc : w === "inv" ? "🔍 " + L.labInv : w === "zoom" ? "🔭 " + (DZ_TXT[lang] || DZ_TXT.fr).tab : w === "spec" ? "🌈 " + (SPC_TXT[lang] || SPC_TXT.fr).tab
+    : w === "trend" ? "📈 " + (TR_TXT[lang] || TR_TXT.fr).tab : w === "cmp" ? "⚖ " + (CMP_TXT[lang] || CMP_TXT.fr).tab : w === "phase" ? "🌡 " + (PH_TXT[lang] || PH_TXT.fr).tab
+    : w === "hist" ? "📜 " + (HI_TXT[lang] || HI_TXT.fr).tab : "⚗ " + L.labChem;
+  const LB = LB_TXT[lang] || LB_TXT.fr, rtl = lang === "ar";
+  // flèches dessinées explicitement dans le sens de lecture (isolées en LTR : le navigateur ne les retourne pas toujours)
+  const arw = (back) => <span dir="ltr" aria-hidden="true">{back !== rtl ? "‹" : "›"}</span>;
+  const curId = which === "chem" ? "chem:" + chemExp : which, seqI = LAB_SEQ.indexOf(curId);
+  const fam = LAB_FAMS.find(([, it]) => it.includes(which)), cgrp = which === "chem" ? CHEM_GROUPS.find((g) => g[2].includes(chemExp)) : null;
+  const crumb = [LB.root, fam && (LF_TXT[lang] || LF_TXT.fr)[fam[0]], cgrp && L.labChem, cgrp && (cgrp[1][lang] || cgrp[1].fr)].filter(Boolean);
+  const goLab = (id, fromChooser) => {
+    if (id.startsWith("chem:")) { setWhich("chem"); setChemExp(id.slice(5)); } else setWhich(id);
+    setCur(null);
+    if (fromChooser) { setChooser(false); setTimeout(() => { try { const b = barRef.current; if (b && b.getBoundingClientRect().top < 0) b.scrollIntoView({ block: "start" }); changeRef.current && changeRef.current.focus({ preventScroll: true }); } catch (e) {} }, 60); }
+  };
+  const hasUnd = which === "chem" && !!UNDERSTAND[chemExp];
+  const openUnd = () => { try { const d = document.querySelector('.cq-lab .cq-und[data-und="' + chemExp + '"]'); if (!d) return; d.open = true;
+    d.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); const sm = d.querySelector("summary"); sm && sm.focus({ preventScroll: true }); } catch (e) {} };
 
   return (
     <section className="cq-lab" ref={panelRef} aria-labelledby="cq-lab-h">
@@ -17189,14 +17251,14 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
       </div>
       {/* Les laboratoires, rangés en familles (tout reste visible d'un coup d'œil ; aucun n'est retiré) */}
       <nav className="cq-lab-tabs cq-lab-fams" aria-label={(LF_TXT[lang] || LF_TXT.fr).nav}>
-        <button type="button" aria-pressed={which === "path"} className={"cq-lab-tab cq-lab-path" + (which === "path" ? " on" : "")}
+        <button type="button" aria-pressed={which === "path"} data-lab="path" className={"cq-lab-tab cq-lab-path" + (which === "path" ? " on" : "")}
                 onClick={() => { setWhich("path"); setCur(null); }}>🧭 {(PATH_TXT[lang] || PATH_TXT.fr).tab}</button>
         {LAB_FAMS.map(([fk, items]) => (
           <div key={fk} className="cq-lab-fam" role="group" aria-labelledby={"cq-lf-" + fk}>
             <span id={"cq-lf-" + fk} className="cq-lab-fam-h">{(LF_TXT[lang] || LF_TXT.fr)[fk]}</span>
             <div className="cq-lab-fam-row">
               {items.map((w) => (
-                <button key={w} type="button" aria-pressed={which === w} className={"cq-lab-tab" + (which === w ? " on" : "")}
+                <button key={w} type="button" aria-pressed={which === w} data-lab={w} className={"cq-lab-tab" + (which === w ? " on" : "")}
                         onClick={() => { setWhich(w); setCur(null); }}>
                   {w === "atom" ? <>⚛ {L.labAtom} <span dir="ltr">{nAtom}/{LAB.length}</span></>
                     : w === "table" ? <>▦ {L.labTable} <span dir="ltr">{nTable}/{LAB_TABLE.length}</span></>
@@ -17210,8 +17272,26 @@ function LabPanel({ L, lang, state, labDone, setLabDone, startAt, onLoad, init, 
           </div>
         ))}
       </nav>
+      {/* Sur téléphone : fil d'Ariane, laboratoire en cours, voisins, volet et carte « Comprendre ». Sur grand écran, seul le bouton « Comprendre » s'affiche. */}
+      <div ref={barRef} className="cq-lb" role="group" aria-label={LB.bar}>
+        <p className="cq-lb-crumb">{crumb.map((c, i) => <React.Fragment key={i}>{i ? <> {arw(false)} </> : null}{c}</React.Fragment>)}</p>
+        <div className="cq-lb-row cq-lb-top">
+          <b className="cq-lb-t" data-lb-cur={curId}>{tabName(curId)}</b>
+          <button type="button" className="cq-anim-btn cq-lb-arw" data-lb="prev" disabled={seqI <= 0}
+                  aria-label={seqI > 0 ? LB.prev + " : " + tabName(LAB_SEQ[seqI - 1]).replace(/^\S+\s/, "") : LB.prev} onClick={() => goLab(LAB_SEQ[seqI - 1])}>{arw(true)}</button>
+          <button type="button" className="cq-anim-btn cq-lb-arw" data-lb="next" disabled={seqI >= LAB_SEQ.length - 1}
+                  aria-label={seqI < LAB_SEQ.length - 1 ? LB.next + " : " + tabName(LAB_SEQ[seqI + 1]).replace(/^\S+\s/, "") : LB.next} onClick={() => goLab(LAB_SEQ[seqI + 1])}>{arw(false)}</button>
+        </div>
+        <div className="cq-lb-row">
+          <button type="button" ref={changeRef} className="cq-act cq-lb-change" aria-haspopup="dialog" onClick={() => setChooser(true)}><Icon name="menu" size={16} /><span>{LB.short}</span></button>
+          {hasUnd && <button type="button" className="cq-act cq-lb-und" data-lb="und" onClick={openUnd}>💡 {LB.und}</button>}
+        </div>
+      </div>
+      {chooser && <LabChooser lang={lang} cur={curId} name={tabName} chemName={L.labChem} onPick={(id) => goLab(id, true)}
+                              onClose={() => { setChooser(false); setTimeout(() => { try { changeRef.current && changeRef.current.focus(); } catch (e) {} }, 0); }} />}
       {which === "path" && <PathLab lang={lang} onNav={onNav} init={init && init.which === "path" ? init.pid : null} />}
-      {which === "chem" && <ChemLab L={L} lang={lang} onMol={onMol} onNav={onNav} init={init && init.which === "chem" ? init : null} />}
+      {which === "chem" && <ChemLab L={L} lang={lang} onMol={onMol} onNav={onNav} init={init && init.which === "chem" ? init : null} exp={chemExp} setExp={setChemExp}
+                                  undBtn={hasUnd ? <button type="button" className="cq-act cq-lb-und cq-lb-und-fs" data-lb="und" onClick={openUnd}>💡 {LB.und}</button> : null} />}
       {which === "inv" && <InvPanel L={L} lang={lang} onModel={onModel} init={init && init.which === "inv" ? init.sub : null} />}
       {which === "zoom" && <DeepZoom lang={lang} cur={state && state.Z ? { Z: state.Z, N: state.N, q: state.q } : null} init={init && init.which === "zoom" ? init : null} key={init && init.which === "zoom" ? "dz" + (init.lvl || "") + (init.nk || "") + (init.sm ? "sm" : "") + (init.from || "") + (init.z || "") : "dz"} />}
       {which === "spec" && <SpectraLab lang={lang} />}
@@ -20265,9 +20345,29 @@ export default function ChemistryQuest() {
   const canNativeShare = typeof navigator !== "undefined" && typeof navigator.share === "function";
 
   // Mises à jour : signaux envoyés par le service worker (voir entry.jsx)
-  const [toast, setToast] = useState("");                  // "" | "update" | "offline"
+  const [toast, setToast] = useState("");                  // "" | "update" | "updated" | "offline"
+  // Mise à jour automatique (31 déc. 2026) : la nouvelle version, déjà téléchargée en arrière-plan, s'installe d'elle-même.
+  // - à l'ouverture, si l'élève n'a encore rien touché : rechargement immédiat ;
+  // - sinon, au moment où l'application passe en arrière-plan (changement d'onglet ou d'application), jamais en pleine activité,
+  //   et jamais pendant une saisie en cours. Les sauvegardes sont déjà écrites à chaque changement : rien n'est perdu.
   useEffect(() => {
-    const onUpdate = () => setToast("update");
+    let t0 = Date.now(), touched = false;
+    const mark = () => { touched = true; };
+    window.addEventListener("pointerdown", mark, true); window.addEventListener("keydown", mark, true);
+    let fresh = false; try { const u = sessionStorage.getItem("cq:autoUpd"); if (u) { sessionStorage.removeItem("cq:autoUpd"); fresh = Date.now() - Number(u) < 60000; } } catch (e) {}
+    if (fresh) { setToast("updated"); setTimeout(() => setToast((t) => (t === "updated" ? "" : t)), 6000); }
+    const typing = () => { const a = document.activeElement; return !!(a && (a.isContentEditable || (/^(INPUT|TEXTAREA)$/.test(a.tagName) && a.type !== "range" && a.value))); };
+    const apply = () => { if (fresh || typing()) return; try { sessionStorage.setItem("cq:autoUpd", String(Date.now())); } catch (e) {} window.location.reload(); };
+    const onUpdate = () => { setToast((t) => (t === "updated" ? t : "update")); if (!touched && Date.now() - t0 < 15000) apply(); };
+    // au retour sur l'application (installée et restée ouverte), on repart comme à une ouverture : sans geste dans les 15 s, la version s'installe aussitôt
+    const onHide = () => { if (document.visibilityState === "hidden") { if (window.__cqUpdateReady) apply(); } else { t0 = Date.now(); touched = false; } };
+    document.addEventListener("visibilitychange", onHide); window.addEventListener("cq:update-ready", onUpdate);
+    if (window.__cqUpdateReady) onUpdate();                // le signal est parfois arrivé avant le montage
+    return () => { document.removeEventListener("visibilitychange", onHide); window.removeEventListener("cq:update-ready", onUpdate);
+      window.removeEventListener("pointerdown", mark, true); window.removeEventListener("keydown", mark, true); };
+  }, []);
+  useEffect(() => {
+    const onUpdate = () => setToast((t) => (t === "updated" ? t : "update"));
     const onOffline = () => {
       setToast((t) => (t === "update" ? t : "offline"));
       setTimeout(() => setToast((t) => (t === "offline" ? "" : t)), 5000);
@@ -20598,7 +20698,7 @@ export default function ChemistryQuest() {
       {/* BANDEAU : nouvelle version / prête hors connexion */}
       {toast && (
         <div className={"cq-toast" + (toast === "update" ? " cq-toast-update" : "")} role="status" aria-live="polite">
-          <span>{toast === "update" ? L.updateReady : L.offlineReady}</span>
+          <span>{toast === "update" ? L.updateReady : toast === "updated" ? L.updated.replace("{v}", APP_SEMVER) : L.offlineReady}</span>
           {toast === "update" && (
             <button className="cq-toast-btn" onClick={() => window.location.reload()}>
               <Icon name="refresh" size={14} />{L.updateBtn}
@@ -23047,6 +23147,28 @@ svg[dir="ltr"] text,.cq-rx-svg text{direction:ltr;unicode-bidi:plaintext;}
 html.cq-light .cq-und.cq-und .cq-und-ok.cq-und-ok:not(.cq-dark *){color:hsl(146 62% 26%);}
 .cq-und-see{min-height:44px;margin:4px 0;border-radius:10px;border:1px solid var(--gold,#d8b15a);background:transparent;color:var(--gold-bright,#e8c778);font:inherit;font-size:15px;padding:0 14px;cursor:pointer;}
 @media (max-width:640px){.cq-und{padding:0 10px;}.cq-und p,.cq-und li{font-size:15.5px;}}
+/* A1 : fil d'Ariane et volet « Changer de laboratoire » (téléphone) ; bouton « Comprendre » (toutes tailles) */
+.cq-lb{display:none;}
+.cq-lb-crumb{margin:0;font-size:13.5px;line-height:1.4;color:#9fb0c8;}
+.cq-lb-row{display:flex;gap:8px;align-items:center;}
+.cq-lb-t{flex:1;min-width:0;font-size:19px;font-weight:600;color:#e6ecf8;}
+.cq-lb-arw{min-width:44px;min-height:44px;font-size:20px;line-height:1;justify-content:center;}
+.cq-lb-arw:disabled{opacity:.35;cursor:default;}
+.cq-lb-change{flex:1 1 auto;min-height:44px;justify-content:center;}
+.cq-lb-und.cq-lb-und{min-height:44px;border-color:#d8b15a;color:#e8c778;white-space:nowrap;}
+.cq-lb-change{white-space:nowrap;}
+@media (max-width:640px){
+  .cq-lab .cq-lab-tabs.cq-lab-fams,.cq-lab .cq-chem-grp,.cq-lab .cq-chem-labs{display:none;}
+  .cq-lb{display:flex;flex-direction:column;gap:8px;margin:6px 0 12px;}
+}
+@media (min-width:641px){.cq-fs-bar .cq-lb-und-fs{min-height:36px;font-size:14px;padding:0 12px;}}
+@media (max-width:640px){.cq-fsbox:not(.cq-fs-on) .cq-lb-und-fs{display:none;}}
+.cq-lc-solo{margin-top:12px;}
+.cq-lc-sub{margin:6px 0 0;}
+.cq-lc-h4{margin:10px 0 6px;font-size:12.5px;font-weight:600;color:#9fb0c8;}
+.cq-lc-list{display:flex;flex-wrap:wrap;gap:6px;}
+.cq-lc-item.cq-lc-item{min-height:44px;width:auto;}
+.cq-lc-item.on{border-color:#d8b15a;color:#e8c778;}
 
 `;
 

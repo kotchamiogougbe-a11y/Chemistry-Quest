@@ -2,6 +2,7 @@
 // Téléphone (≤ 640 px) : bouton « Outils » → menu groupé → l'outil ouvre son panneau. Grand écran : la barre complète.
 // Recherche : chaque outil se trouve aussi en le tapant. Le menu ouvert est contrôlé par axe-core (WCAG 2.0 à 2.2 AA).
 // Lancement : depuis _source/, `npm run qa:outils`. Résultat détaillé dans qa/resultats/ (non publié).
+import { pickLab, ALL } from "./labo.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -63,13 +64,35 @@ async function run(browser, base, [lang, theme, w, h]) {
     ok(found, `recherche « ${term} » propose l'outil ${id}`);
     await closeAll();
   }
-  // Expérimenter en familles (étape 3) : Parcours + 4 familles, les 12 laboratoires présents, chacun s'ouvre, sans débordement
-  await p.goto(`${base}/index.html?l=${lang}&mode=labo`); await p.waitForSelector(".cq-lab-fams"); await p.evaluate(() => document.getElementById("splash")?.remove());
-  const fam = await p.evaluate(() => ({ f: document.querySelectorAll(".cq-lab-fam").length, t: document.querySelectorAll(".cq-lab-fams .cq-lab-tab").length, o: document.documentElement.scrollWidth > innerWidth }));
-  ok(fam.f === 4 && fam.t === 12 && !fam.o, `Expérimenter : ${fam.f} familles, ${fam.t} entrées, sans débordement`);
-  const nT = fam.t; let opened = 0;
-  for (let i = 0; i < nT; i++) { await p.locator(".cq-lab-fams .cq-lab-tab").nth(i).click(); await p.waitForTimeout(250); if (await p.locator(".cq-lab-fams .cq-lab-tab").nth(i).getAttribute("aria-pressed") === "true") opened++; }
-  ok(opened === nT, `chaque laboratoire s'ouvre d'un geste (${opened}/${nT})`);
+  // Expérimenter : sur grand écran, les familles (étape 3) ; sur téléphone, le fil d'Ariane et le volet « Laboratoires » (A1)
+  await p.goto(`${base}/index.html?l=${lang}&mode=labo`); await p.waitForSelector(".cq-lab-fams", { state: "attached" }); await p.evaluate(() => document.getElementById("splash")?.remove());
+  if (!phone) {
+    const fam = await p.evaluate(() => ({ f: document.querySelectorAll(".cq-lab-fam").length, t: document.querySelectorAll(".cq-lab-fams .cq-lab-tab").length, o: document.documentElement.scrollWidth > innerWidth }));
+    ok(fam.f === 4 && fam.t === 12 && !fam.o, `Expérimenter : ${fam.f} familles, ${fam.t} entrées, sans débordement`);
+    const nT = fam.t; let opened = 0;
+    for (let i = 0; i < nT; i++) { await p.locator(".cq-lab-fams .cq-lab-tab").nth(i).click(); await p.waitForTimeout(250); if (await p.locator(".cq-lab-fams .cq-lab-tab").nth(i).getAttribute("aria-pressed") === "true") opened++; }
+    ok(opened === nT, `chaque laboratoire s'ouvre d'un geste (${opened}/${nT})`);
+  } else {
+    // le volet : Parcours + 4 familles, les 44 laboratoires (dont les 33 de Chimie), le laboratoire en cours marqué, sans défaut d'accessibilité
+    await p.click(".cq-lb-change"); await p.waitForSelector(".cq-lc-card");
+    const sh = await p.evaluate(() => ({ f: document.querySelectorAll(".cq-lc-card .cq-tools-group").length, n: document.querySelectorAll(".cq-lc-card [data-lab]").length,
+      cur: document.querySelector(".cq-lc-card [aria-current=true]")?.dataset.lab, foc: document.activeElement?.dataset.lab, o: document.documentElement.scrollWidth > innerWidth }));
+    ok(sh.f === 4 && sh.n === ALL.length && sh.cur === "atom" && sh.foc === "atom" && !sh.o, `volet « Laboratoires » : ${sh.f} familles, ${sh.n}/${ALL.length} laboratoires, en cours marqué et sous le focus`);
+    await p.addScriptTag({ content: AXE });
+    const v = await p.evaluate(async (tags) => (await axe.run(document.querySelector(".cq-lc-card"), { runOnly: { type: "tag", values: tags } })).violations.map((x) => x.id), TAGS);
+    ok(v.length === 0, "volet ouvert sans défaut d'accessibilité " + v.join(", "));
+    await p.keyboard.press("Escape"); await p.waitForTimeout(150);
+    ok(!(await p.locator(".cq-lc-card").count()) && await p.evaluate(() => document.activeElement?.classList.contains("cq-lb-change")), "Échap ferme le volet et rend le focus au bouton");
+    // chaque laboratoire en 2 gestes au plus (volet, puis choix)
+    let opened = 0; for (const id of ALL) { try { await pickLab(p, id); opened++; } catch (e) {} }
+    ok(opened === ALL.length, `chaque laboratoire s'ouvre en 2 gestes (${opened}/${ALL.length})`);
+    // Cinétique : l'expérience commence dans le premier écran sous les espaces ; le voisin est à un geste
+    await pickLab(p, "chem:kin"); await p.waitForTimeout(400);
+    const pos = await p.evaluate(() => { const m = document.querySelector(".cq-modes").getBoundingClientRect().top + scrollY, s = document.querySelector(".cq-lab .cq-fsbox svg, .cq-lab .cq-fsbox canvas").getBoundingClientRect().top + scrollY; return Math.round((s - m) / innerHeight * 100) / 100; });
+    ok(pos < 1, `Cinétique : expérience à ${pos} écran sous les espaces (avant : 1,5)`);
+    await p.click('[data-lb="next"]'); await p.waitForTimeout(200);
+    ok(await p.evaluate(() => document.querySelector("[data-lb-cur]").dataset.lbCur) === "chem:eqb", "la flèche ouvre le laboratoire voisin d'un geste");
+  }
   ok(errs.length === 0, "aucune erreur JavaScript " + errs.join(" | "));
   await ctx.close();
   return { name, res };

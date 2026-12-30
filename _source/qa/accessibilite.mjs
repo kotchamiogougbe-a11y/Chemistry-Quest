@@ -1,5 +1,6 @@
 // Accessibilité (axe-core, WCAG 2.0 à 2.2 niveau AA) et affichage (débordement horizontal, images cassées, écran vide) de tous les écrans : les 5 modes, chaque laboratoire, chacun de ses
 // onglets, chaque groupe de « Chimie » et ses onglets, les onglets de « Construire ». Lancement : `npm run qa:a11y` depuis _source/.
+import { pickLab, ALL } from "./labo.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -41,18 +42,15 @@ async function run(browser, base, [lang, theme, w, h]) {
     await audit(p, mn, out);
     if (i === 1) { const n = await innerTabs(p); for (let k = 0; k < n; k++) { const t = await innerTab(p, k); await p.waitForTimeout(500); await audit(p, mn + " › " + t, out); } }
   }
+  // Expérimenter : chaque laboratoire (les 33 de l'onglet Chimie compris) puis ses onglets internes, par le fil d'Ariane sur téléphone
   await open("&mode=labo");
-  const labs = await p.locator(".cq-lab-tab").count();
-  for (let i = 0; i < labs; i++) {
-    const L = p.locator(".cq-lab-tab").nth(i); const ln = (await L.innerText()).trim().replace(/\s+/g, " "); await L.click(); await p.waitForTimeout(600);
+  const labTabs = () => p.evaluate(() => [...document.querySelectorAll(".cq-lab [role=tab]")].filter((e) => e.offsetParent && !e.closest(".cq-chem-grp,.cq-chem-labs,.cq-lab-tabs")).length);
+  const labTab = (i) => p.evaluate((i) => { const e = [...document.querySelectorAll(".cq-lab [role=tab]")].filter((e) => e.offsetParent && !e.closest(".cq-chem-grp,.cq-chem-labs,.cq-lab-tabs"))[i]; if (!e) return ""; e.click(); return (e.textContent || "").trim().slice(0, 30); }, i);
+  for (const id of ALL) {
+    await pickLab(p, id); await p.waitForTimeout(500);
+    const ln = await p.evaluate(() => document.querySelector("[data-lb-cur]").textContent.trim());
     await audit(p, ln, out);
-    const groups = await p.locator(".cq-chem-g").count();
-    if (groups) {
-      for (let g = 0; g < groups; g++) {
-        const G = p.locator(".cq-chem-g").nth(g); const gn = (await G.innerText()).trim().slice(0, 30); await G.click(); await p.waitForTimeout(600); await audit(p, ln + " › " + gn, out);
-        const n = await innerTabs(p); for (let k = 0; k < n; k++) { const t = await innerTab(p, k); await p.waitForTimeout(500); if (t) await audit(p, ln + " › " + gn + " › " + t, out); }
-      }
-    } else { const n = await innerTabs(p); for (let k = 0; k < n; k++) { const t = await innerTab(p, k); await p.waitForTimeout(500); if (t) await audit(p, ln + " › " + t, out); } }
+    const n = await labTabs(); for (let k = 0; k < n; k++) { const t = await labTab(k); await p.waitForTimeout(400); if (t) await audit(p, ln + " › " + t, out); }
   }
   await ctx.close();
   return { config: `${lang}-${theme}-${w}`, screens: out.length, bad: out.filter((o) => o.violations.length), view: out.filter((o) => o.problems.length), errs };

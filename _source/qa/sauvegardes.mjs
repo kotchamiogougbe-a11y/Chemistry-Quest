@@ -1,6 +1,7 @@
 // Protection des sauvegardes, dans un vrai navigateur : pour chaque sauvegarde d'élève, on dépose une valeur abîmée
 // puis une valeur de forme inattendue, on parcourt l'application, et on vérifie qu'une copie exacte de l'original existe
 // (cq:quarantaine:…) et que l'original n'a pas disparu sans copie. Lancement : `npm run qa:saves` depuis _source/.
+import { pickLab, TOP } from "./labo.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "playwright-core";
@@ -21,11 +22,10 @@ async function visit(p, base) {
   await open();
   for (let i = 0; i < 5; i++) { await p.locator(".cq-modes button").nth(i).click(); await p.waitForTimeout(700); }
   await open("&mode=labo");
-  const n = await p.locator(".cq-lab-tab").count();
-  for (let i = 0; i < n; i++) { await p.locator(".cq-lab-tab").nth(i).click(); await p.waitForTimeout(500); }
+  for (const id of TOP) { await pickLab(p, id); await p.waitForTimeout(500); }
   const carnet = p.locator("button", { hasText: /carnet/i }); if (await carnet.count()) { await carnet.first().click().catch(() => {}); await p.waitForTimeout(600); }
   // les notes ne sont lues qu'au moment d'en garder une : hypothèse sur la fusion ²H + ³H, puis « Garder dans mon carnet »
-  await open("&mode=labo"); await p.locator(".cq-lab-tab", { hasText: "Noyau" }).first().click(); await p.waitForTimeout(500);
+  await open("&mode=labo"); await pickLab(p, "nuc"); await p.waitForTimeout(500);
   await p.locator("button", { hasText: /^Fusion$/ }).first().click(); await p.waitForTimeout(400);
   await p.locator('[data-rx="dt"]').click(); await p.locator(".cq-hy summary").click(); await p.locator(".cq-hy [role=radio]").first().click();
   await p.locator(".cq-hy button", { hasText: "Je fais cette prédiction" }).click(); await p.locator("button", { hasText: "Voir le résultat" }).first().click(); await p.waitForTimeout(400);

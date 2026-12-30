@@ -1,19 +1,19 @@
 /* Service worker — Chemistry Quest
    - précache de l'essentiel : l'application fonctionne ensuite sans connexion ;
    - « stale-while-revalidate » : réponse immédiate depuis le cache, rafraîchissement en arrière-plan ;
-   - si une nouvelle version est détectée, la page reçoit un message et propose « Actualiser » ;
+   - si une nouvelle version est détectée, la page reçoit un message et l'installe d'elle-même (à l'ouverture, ou quand l'application passe en arrière-plan) ;
    - les polices sont intégrées (fichiers font-*.woff2), précachées : même aspect hors connexion. */
-const CACHE = "chemistry-quest-v226";
+const CACHE = "chemistry-quest-v227";
 const FONTS = "chemistry-quest-fonts";
 const ASSETS = [
   "./",
   "./index.html",
   "./app.js",
-  "./labs.js?v=226",
-  "./i18n-en.js?v=226",
-  "./i18n-ar.js?v=226",
-  "./labs-en.js?v=226",
-  "./labs-ar.js?v=226",
+  "./labs.js?v=227",
+  "./i18n-en.js?v=227",
+  "./i18n-ar.js?v=227",
+  "./labs-en.js?v=227",
+  "./labs-ar.js?v=227",
   "./manifest.json",
   "./favicon.svg?v=3",
   "./icon-192.png?v=3",

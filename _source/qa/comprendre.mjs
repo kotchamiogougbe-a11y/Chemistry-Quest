@@ -3,6 +3,7 @@
 // barrée et expliquée, la bonne est confirmée et révèle la méthode ; aucun débordement ; sens de lecture juste en arabe.
 // axe-core (WCAG 2.0 à 2.2 AA) contrôle la carte ouverte sur un laboratoire par groupe.
 // Lancement : depuis _source/, `npm run qa:comprendre`. Résultat détaillé dans qa/resultats/ (non publié).
+import { pickLab } from "./labo.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
@@ -22,17 +23,18 @@ async function run(browser, base, [lang, theme, w, h]) {
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, serviceWorkers: "block", reducedMotion: "reduce" });
   await ctx.addInitScript((t) => { localStorage.setItem("cq:theme", t); localStorage.setItem("cq:seenWhatsNew", "999"); }, theme);
   const p = await ctx.newPage(); p.setDefaultTimeout(10000); p.on("pageerror", (e) => errs.push(String(e)));
-  await p.goto(`${base}/index.html?l=${lang}&mode=labo`); await p.waitForSelector(".cq-lab-fams"); await p.evaluate(() => document.getElementById("splash")?.remove());
-  await p.locator(".cq-lab-fams .cq-lab-tab", { hasText: "⚗" }).first().click(); await p.waitForSelector(".cq-chem-grp");
+  await p.goto(`${base}/index.html?l=${lang}&mode=labo`); await p.waitForSelector(".cq-lb", { state: "attached" }); await p.evaluate(() => document.getElementById("splash")?.remove());
   let n = 0;
   for (let g = 0; g < GROUPS.length; g++) {
-    await p.locator(".cq-chem-g").nth(g).click(); await p.waitForTimeout(250);
     for (let j = 0; j < GROUPS[g].length; j++) {
       const k = GROUPS[g][j];
-      await p.locator(".cq-rx-tabs button").nth(j).click(); await p.waitForSelector(`.cq-und[data-und="${k}"]`); await p.waitForTimeout(150);
+      await pickLab(p, "chem:" + k); await p.waitForSelector(`.cq-und[data-und="${k}"]`); await p.waitForTimeout(150);
       const d = p.locator(`.cq-und[data-und="${k}"]`);
       const closed = !(await d.evaluate((e) => e.open));
-      await d.locator("summary").click();
+      // premier laboratoire de chaque groupe : la carte s'ouvre par le bouton « 💡 Comprendre » (A1), et le focus arrive sur la carte
+      if (j === 0) { await p.locator('[data-lb="und"]:visible').click(); await p.waitForTimeout(300);
+        ok(await d.evaluate((e) => e.open && document.activeElement === e.querySelector("summary") && e.getBoundingClientRect().top < innerHeight), `${k} : « Comprendre » ouvre la carte et y amène le focus`); }
+      else await d.locator("summary").click();
       const info = await d.evaluate((e) => ({ h: e.querySelectorAll("h4").length, ch: e.querySelectorAll(".cq-und-c").length, dir: e.dir, fdir: e.querySelector(".cq-und-f")?.getAttribute("dir"),
         over: e.scrollWidth > e.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth }));
       const x = UNDERSTAND[k], good = x.ask.solve(), bad = x.ask.choices.find((c) => c !== good);
