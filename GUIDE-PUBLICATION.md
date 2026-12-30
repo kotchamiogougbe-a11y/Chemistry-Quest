@@ -83,6 +83,13 @@ Contrôles automatiques avant chaque livraison : `npm test` dans `_source/` (cal
 - **Politique de sécurité du contenu (CSP)**, en balise `meta` dans `index.html`, `confidentialite.html` et `404.html` : le navigateur ne charge que des ressources du site lui-même (aucun service externe n'est utilisé) ; les plugins (`object`) et le changement d'adresse de base sont interdits. Limite honnête : les scripts intégrés à la page restent autorisés (`'unsafe-inline'`), car la page de départ en utilise ; la protection est donc partielle.
 - Les outils de contrôle signalent maintenant toute ressource bloquée par cette politique. Aucune n'a été bloquée.
 
+## Version stable 0.99.52 — étape 4 B : palette de 22 couleurs nommées (publiée le 30 déc. 2026, validée par le fondateur)
+
+- `engines/palette.js` : 22 couleurs nommées (`UI_PALETTE`) et exceptions (`UI_PALETTE_EXCEPTIONS`). Dans la feuille de style, les teintes à ΔE ≤ 6 d'une couleur nommée y sont ramenées (79 teintes fusionnées, 174 usages) : 199 couleurs distinctes → 120. Valeurs écrites en hexadécimal, pas en variables, car le thème clair (`lightCss`) est calculé à partir de ces valeurs.
+- Test `tests/palette.test.mjs` : aucune nouvelle couleur hors palette et exceptions (362 tests).
+- Comparaison 0.99.51 / 0.99.52, 16 captures (sombre et clair, 390 et 1 280 px) : aucun pixel ne change de plus de 16/255 (écart maximal 12).
+- Plus de prudence que la planche (ΔE ≤ 8 annoncé) : 79 % des usages couverts au lieu de 82 % ; les 98 couleurs rares restantes, à revoir une à une.
+
 ## Version stable 0.99.51 — étape 4 A : icônes dessinées (publiée le 30 déc. 2026, validée par le fondateur)
 
 - Nouvelles icônes dans `ICONS` (flask, medal, sliders, speaker, speakerOff, film, projector, book, search, moon, sun, half) ; `THM_SVG`. Emoji remplacés dans l'en-tête (dictionnaire, recherche, thème), la barre complète et le menu « Outils » ; emoji des contenus inchangés.
